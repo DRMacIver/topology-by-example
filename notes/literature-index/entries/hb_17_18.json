@@ -1,0 +1,2341 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_17_18",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch17",
+      "title": "Dowker Spaces",
+      "locator": "pp. 761-780",
+      "pdf_pages": [
+        741,
+        759
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–4, including the introductory normality problem, product criteria, exclusion results, conditional and ZFC examples, extensions and generalized Dowker spaces. No blanket separation convention found; retain T1 or regularity where established. Homotopy extension omitted."
+    },
+    {
+      "unit": "ch18",
+      "title": "Products of Normal Spaces",
+      "locator": "pp. 781-826",
+      "pdf_pages": [
+        760,
+        804
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–8. Complete regularity is a standing convention and maps are continuous; the chapter also uses Hausdorff separation implicitly (e.g. two-point subspaces and compactifications). Ordinals normally have the order topology. Keep uncountable-product and nontrivial-factor qualifications."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_17_18-dowker-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 763-765, Theorem 1.1",
+      "pdf_pages": [
+        742,
+        744
+      ],
+      "kind": "construction",
+      "title": "Detecting a Dowker space by a product",
+      "statement": "For a normal space, normality after taking the product with one infinite compact metrizable space is equivalent to countable paracompactness, and implies normality of the product with every such factor. The nested closed-set criterion characterizes failure.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Dowker [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-dowker-shrinking",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, Theorem 1.2",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "construction",
+      "title": "Nested closed-set witness for Dowker spaces",
+      "statement": "A normal space is Dowker exactly when it has a decreasing sequence of closed sets with empty intersection such that every sequence of open supersets has nonempty intersection.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-metric-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, §2 opening",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "nonexistence",
+      "title": "No metrizable Dowker space",
+      "statement": "A normal metrizable space cannot fail countable paracompactness.",
+      "properties": [
+        "P000013",
+        "P000002",
+        "P000053",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-countably-compact-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, §2 opening",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "nonexistence",
+      "title": "No countably compact Dowker space",
+      "statement": "A normal countably compact space cannot fail countable paracompactness.",
+      "properties": [
+        "P000013",
+        "P000002",
+        "P000019",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-pseudocompact-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, §2 opening",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "nonexistence",
+      "title": "No pseudocompact Dowker space",
+      "statement": "A normal pseudocompact space cannot fail countable paracompactness.",
+      "properties": [
+        "P000013",
+        "P000002",
+        "P000022",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-lindelof-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, §2 opening",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "nonexistence",
+      "title": "No regular Lindelöf Dowker space",
+      "statement": "Regular T1 Lindelöf spaces are paracompact and cannot be Dowker.",
+      "properties": [
+        "P000005",
+        "P000018",
+        "P000013",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-perfect-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 766, Theorem 2.1",
+      "pdf_pages": [
+        745,
+        745
+      ],
+      "kind": "nonexistence",
+      "title": "No perfect Dowker space",
+      "statement": "A perfect normal T1 space is countably paracompact.",
+      "properties": [
+        "P000002",
+        "P000013",
+        "P000132",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-moore-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 765, §2 opening",
+      "pdf_pages": [
+        744,
+        744
+      ],
+      "kind": "nonexistence",
+      "title": "No Moore Dowker space",
+      "statement": "A Moore normal T1 space is countably paracompact.",
+      "properties": [
+        "P000002",
+        "P000013",
+        "P000113",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-no-monotonically-normal-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 767-768, Theorem 2.3",
+      "pdf_pages": [
+        746,
+        747
+      ],
+      "kind": "nonexistence",
+      "title": "No monotonically normal Dowker space",
+      "statement": "A monotonically normal normal T1 space is countably paracompact.",
+      "properties": [
+        "P000002",
+        "P000013",
+        "P000109",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-ordered-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 766-767, Theorem 2.2",
+      "pdf_pages": [
+        745,
+        746
+      ],
+      "kind": "nonexistence",
+      "title": "No order-convex-base Dowker space",
+      "statement": "A normal space with a base of intervals for a linear ordering is countably paracompact.",
+      "properties": [
+        "P000133",
+        "P000013",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-club-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 768-769, §3.1(i)",
+      "pdf_pages": [
+        747,
+        748
+      ],
+      "kind": "existence",
+      "title": "Hereditarily separable Dowker space from ladders",
+      "statement": "The ladder topology on the product of the first uncountable ordinal with a countable discrete indexing set gives a hereditarily separable, hereditarily normal, collectionwise normal Dowker space that is neither first countable nor locally compact.",
+      "properties": [
+        "P000002",
+        "P000013",
+        "~P000032",
+        "P000180",
+        "P000014",
+        "P000088",
+        "P000050",
+        "~P000028",
+        "~P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Club principle (every uncountable subset of ω₁ contains a whole prescribed ladder cofinal in some countable limit ordinal)."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR mangles the symbol for the ladder principle; the substance is given in words in its definition.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-local-club-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 769, §3.1(ii)",
+      "pdf_pages": [
+        748,
+        748
+      ],
+      "kind": "existence",
+      "title": "Locally compact hereditarily separable Dowker space",
+      "statement": "An inductive version of the ladder construction has a base of compact open sets and produces a first-countable, locally compact, hereditarily separable Dowker space.",
+      "properties": [
+        "P000005",
+        "P000013",
+        "~P000032",
+        "P000028",
+        "P000130",
+        "P000180",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH",
+        "Club principle as in §3.1(i)."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The ladder symbol is garbled and the source says the example shares all previous properties despite explicitly reversing first countability and local compactness; only positively identified properties are indexed.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-weiss-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 769-771, §3.1(iii)",
+      "pdf_pages": [
+        748,
+        750
+      ],
+      "kind": "existence",
+      "title": "Locally countable Dowker space under MA and diamond",
+      "statement": "Rudin constructs a locally compact, first-countable, locally countable, nonseparable Dowker space on an ordinal ladder array.",
+      "properties": [
+        "P000005",
+        "P000013",
+        "~P000032",
+        "P000130",
+        "P000028",
+        "P000093",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "Continuum equals ℵ₂",
+        "Diamond on the ordinals below ω₂ of countable cofinality, or the specified paired ladder-guessing consequence."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Weiss [1981]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the exact diamond and ladder notation in the image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-weiss-separable-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 771-772, §3.1(iii), final paragraph",
+      "pdf_pages": [
+        750,
+        751
+      ],
+      "kind": "existence",
+      "title": "Separable locally compact Dowker space under MA and diamond",
+      "statement": "A quotient attaching the ladder Dowker space to a subspace of a Cantor-based construction produces a separable, locally compact, first-countable Dowker space.",
+      "properties": [
+        "P000013",
+        "~P000032",
+        "P000130",
+        "P000028",
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "Continuum equals ℵ₂",
+        "Diamond on the ordinals below ω₂ of countable cofinality, or the specified paired ladder-guessing consequence."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the exact ladder assumption and the quotient construction notation.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-rudin-zfc-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 763, Introduction; p. 772, §3.2(i) and opening of §3.2(ii)",
+      "pdf_pages": [
+        742,
+        751
+      ],
+      "kind": "existence",
+      "title": "Rudin’s ZFC Dowker space",
+      "statement": "A bounded-cofinality subspace of a box product of ordinals is a Dowker P-space. It is neither separable nor first countable and is strongly collectionwise normal.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "~P000032",
+        "P000147",
+        "~P000026",
+        "~P000028",
+        "P000207"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The box-product construction and its ordinal cofinality bounds are given in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin [1971]",
+        "Hart [1981]",
+        "Hart [1982]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "The bound is ω₁ ≤ cf(f(i)) < ωₖ uniformly over coordinates for some k < ω.",
+      "review": "corrected",
+      "review_notes": "The introduction gives the Hausdorff convention, ZFC status, and two failures. Page 772 confirms the cofinality bound, normality claim and Hart attribution. The heading of §3.2(ii) supplies the P-space assertion. The P207 glossary cites the corresponding Hart result."
+    },
+    {
+      "id": "hb_17_18-ed-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 772, §3.2(ii)",
+      "pdf_pages": [
+        751,
+        751
+      ],
+      "kind": "existence",
+      "title": "Extremally disconnected Dowker space",
+      "statement": "Embedding the ZFC Dowker P-space in a discrete Stone–Čech remainder and adjoining the discrete part gives an extremally disconnected Dowker space.",
+      "properties": [
+        "P000049",
+        "P000013",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Dow and van Mill [1982]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-screenable-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 772-773, §3.2(iii), Nagami theorem",
+      "pdf_pages": [
+        751,
+        752
+      ],
+      "kind": "implication",
+      "title": "Screenable normal countably paracompact spaces",
+      "statement": "A Hausdorff screenable normal countably paracompact space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000032"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Screenable: open covers have σ-disjoint open refinements."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Screenability is retained in conditions.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nagami [1955]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The printed theorem and continuation of its proof match the implication. The chapter explicitly defines spaces as Hausdorff on p. 763, so its convention belongs in the antecedent."
+    },
+    {
+      "id": "hb_17_18-screenable-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 773, §3.2(iii)",
+      "pdf_pages": [
+        752,
+        752
+      ],
+      "kind": "existence",
+      "title": "Conditional screenable Dowker space",
+      "statement": "Rudin gives a screenable Dowker space that is not first countable.",
+      "properties": [
+        "P000013",
+        "~P000032",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "The strengthening of diamond denoted ◇++ in §3.2(iii)."
+      ],
+      "conditions": [
+        "Screenable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin [1982]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the exact strong diamond symbol from the source image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-almost-dowker-warning",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 774-775, §4.2(i)",
+      "pdf_pages": [
+        753,
+        754
+      ],
+      "kind": "construction",
+      "title": "Almost Dowker terminology and a conflicting criterion",
+      "statement": "Almost Dowker spaces are regular spaces failing countable metacompactness. The discussion gives examples and relates the notion to the orthocompactness of a product with the unit interval. The sentence applying (*) to perfect spaces conflicts with Theorem 2.1 and its own use of (*).",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Scott [1975]",
+        "Scott [1978]",
+        "Chaber [1976]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the negation in the sentence about perfection, and the exact scope of the quoted orthocompactness assertion.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-almost-dowker-chaber",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 775, §4.2, Example (i.1)",
+      "pdf_pages": [
+        754,
+        754
+      ],
+      "kind": "existence",
+      "title": "Almost Dowker space from rational limits",
+      "statement": "A space built from almost disjoint sequences of irrationals converging to rationals is regular and fails countable metacompactness.",
+      "properties": [
+        "P000011",
+        "~P000033"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Chaber [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-almost-dowker-tails",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 775-776, §4.2, Example (i.2)",
+      "pdf_pages": [
+        754,
+        755
+      ],
+      "kind": "existence",
+      "title": "Almost Dowker space from ordinal tails",
+      "statement": "A topology on increasing functions on tails of ω produces an almost Dowker space.",
+      "properties": [
+        "P000011",
+        "~P000033"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The detailed basic-open-set formula and inequalities should be checked against the image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-wage-machine",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 776, §4.2(ii), Theorem (ii.1) and following paragraph",
+      "pdf_pages": [
+        755,
+        755
+      ],
+      "kind": "construction",
+      "title": "Constructing anti-Dowker spaces from separation failures",
+      "statement": "A normal perfect space that fails collectionwise normality yields an anti-Dowker space via two copies of the closed obstruction and a family of indexed replacements off that closed set. In particular a normal nonmetrizable Moore input yields a Moore output.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Wage [1976]",
+        "Wage [1977]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-moore-anti-dowker-yes",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 777, §4.2(ii), paragraph before Example (ii.2)",
+      "pdf_pages": [
+        756,
+        756
+      ],
+      "kind": "existence",
+      "title": "Conditional separable anti-Dowker Moore space",
+      "statement": "Under MA and failure of CH there is a separable Moore space that is countably paracompact and not normal.",
+      "properties": [
+        "P000026",
+        "P000113",
+        "P000032",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-moore-anti-dowker-no",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 777, §4.2(ii), paragraph before Example (ii.2)",
+      "pdf_pages": [
+        756,
+        756
+      ],
+      "kind": "nonexistence",
+      "title": "CH excludes separable anti-Dowker Moore spaces",
+      "statement": "Under CH, a separable countably paracompact Moore space cannot fail normality.",
+      "properties": [
+        "P000026",
+        "P000113",
+        "P000032",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner, Reed and Wage [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-first-countable-anti-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 777-778, §4.2, Example (ii.2)",
+      "pdf_pages": [
+        756,
+        757
+      ],
+      "kind": "existence",
+      "title": "Separable first-countable anti-Dowker space",
+      "statement": "A construction using a Hausdorff gap in eventual order gives a separable first-countable regular countably paracompact space that fails normality.",
+      "properties": [
+        "P000026",
+        "P000028",
+        "P000011",
+        "P000032",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-wage-anti-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 777, §4.2(ii), examples before (ii.2)",
+      "pdf_pages": [
+        756,
+        756
+      ],
+      "kind": "existence",
+      "title": "Wage’s anti-Dowker space",
+      "statement": "The cited ZFC anti-Dowker example is separable and submetrizable, as well as regular, countably paracompact and nonnormal.",
+      "properties": [
+        "P000011",
+        "P000032",
+        "~P000013",
+        "P000026",
+        "P000112"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Wage [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-van-douwen-anti-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 777, §4.2(ii), examples before (ii.2)",
+      "pdf_pages": [
+        756,
+        756
+      ],
+      "kind": "existence",
+      "title": "van Douwen’s anti-Dowker space",
+      "statement": "The cited ZFC anti-Dowker example is separable and locally compact, as well as regular, countably paracompact and nonnormal.",
+      "properties": [
+        "P000011",
+        "P000032",
+        "~P000013",
+        "P000026",
+        "P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-vaughan-anti-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "pp. 776–777, §4.2(ii), cited examples before (ii.2)",
+      "pdf_pages": [
+        755,
+        756
+      ],
+      "kind": "existence",
+      "title": "Vaughan’s anti-Dowker space",
+      "statement": "Vaughan’s ZFC anti-Dowker example is Hausdorff, regular, locally compact, countably compact and countably paracompact, and fails normality.",
+      "properties": [
+        "P000003",
+        "P000011",
+        "P000032",
+        "~P000013",
+        "P000130",
+        "P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Vaughan [1979]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Page 777 cites the example and its two compactness properties. Page 776 defines anti-Dowker, and p. 763 supplies Hausdorffness. Hausdorff regular local compactness supports the glossary’s compact-neighborhood basis."
+    },
+    {
+      "id": "hb_17_18-weiss-anti-dowker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 777, §4.2(ii), examples before (ii.2)",
+      "pdf_pages": [
+        756,
+        756
+      ],
+      "kind": "existence",
+      "title": "Weiss’s anti-Dowker space",
+      "statement": "The cited ZFC anti-Dowker example is locally compact, first countable, submetrizable and separable, as well as regular, countably paracompact and nonnormal.",
+      "properties": [
+        "P000011",
+        "P000032",
+        "~P000013",
+        "P000130",
+        "P000028",
+        "P000112",
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Weiss [1980]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-universal-normal-factor",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch17",
+      "locator": "p. 778, §4.3, final theorem",
+      "pdf_pages": [
+        757,
+        757
+      ],
+      "kind": "construction",
+      "title": "Factors preserving all normal spaces are discrete",
+      "statement": "If the product with a fixed space is normal for every normal space, then the fixed factor is discrete. The proof uses generalized Dowker spaces. Chapter 18, Example 2.5* gives the equivalent obstruction formulation.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-sorgenfrey-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 784-785, Example 2.1",
+      "pdf_pages": [
+        762,
+        763
+      ],
+      "kind": "construction",
+      "title": "Sorgenfrey square fails normality",
+      "statement": "The square of the hereditarily Lindelöf Sorgenfrey line is nonnormal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sorgenfrey [1947]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-dieudonne-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 785, Example 2.2",
+      "pdf_pages": [
+        763,
+        763
+      ],
+      "kind": "construction",
+      "title": "Normal ordinal times compact ordinal",
+      "statement": "The first uncountable ordinal times its successor compactification is nonnormal, though the ordinal factor is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Dieudonné [1939]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR loses the mark distinguishing the compactified ordinal from the first factor; the point with second coordinate ω₁ in the proof identifies the intended factor.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-michael-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 785-786, Example 2.3",
+      "pdf_pages": [
+        763,
+        764
+      ],
+      "kind": "construction",
+      "title": "Michael products fail normality",
+      "statement": "The paracompact Michael line times the irrationals is nonnormal. A Lindelöf factor times a suitable metrizable factor can also be nonnormal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Michael [1963]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-finite-powers-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 786-788, Example 2.6*",
+      "pdf_pages": [
+        764,
+        766
+      ],
+      "kind": "construction",
+      "title": "Lindelöf finite powers and nonnormal countable power",
+      "statement": "There is a space with all finite powers Lindelöf and nonnormal countable power.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Przymusiński [1980a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-uncountable-naturals",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 788, Example 2.7",
+      "pdf_pages": [
+        766,
+        766
+      ],
+      "kind": "existence",
+      "title": "Nonnormal power of the discrete naturals",
+      "statement": "The product of ℵ₁ copies of the discrete natural numbers is nonnormal.",
+      "properties": [
+        "P000006",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Stone [1948]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The visible power notation is OCR-damaged; prose spells out uncountably many factors.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-double-arrow-and-ordinal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 788, Example 2.8",
+      "pdf_pages": [
+        766,
+        766
+      ],
+      "kind": "construction",
+      "title": "Hereditary normality fails in compact products",
+      "statement": "Two hereditarily normal compact factors can have a non-hereditarily-normal product, as with the interval and the compact ordinal. The square of the hereditarily Lindelöf double arrow is another example.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the compact ordinal endpoint against the image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-finite-powers-hereditary-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 789, Example 2.9*",
+      "pdf_pages": [
+        767,
+        767
+      ],
+      "kind": "construction",
+      "title": "Hereditarily paracompact finite powers with a nonnormal countable power",
+      "statement": "A countable box power of a one-point ordinal-tail space has hereditarily paracompact finite powers and nonnormal countable ordinary power.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Vaughan [1975]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR obscures the endpoint of the tail space in its definition.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-uncountable-hereditary-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 790, Theorem 2.10",
+      "pdf_pages": [
+        768,
+        768
+      ],
+      "kind": "construction",
+      "title": "Uncountable products fail hereditary normality",
+      "statement": "A product of uncountably many spaces each containing at least two points is never hereditarily normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Pospíšil [1937]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-characterization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 790-792, Theorem 3.1 and Corollary 3.3",
+      "pdf_pages": [
+        768,
+        770
+      ],
+      "kind": "construction",
+      "title": "Normality of a product with a compact factor",
+      "statement": "The chapter gives a shrinking characterization for product normality. A normal space with paracompactness for covers of size at most the weight of the compact factor has normal product with that factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1961/2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compactifications-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 792, Corollary 3.4",
+      "pdf_pages": [
+        770,
+        770
+      ],
+      "kind": "construction",
+      "title": "Compactification products test paracompactness",
+      "statement": "A space is paracompact exactly when its product with some compactification is normal, equivalently when its product with every compactification is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1961/2]",
+        "Tamano [1962]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-times-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 793, Corollary 3.5",
+      "pdf_pages": [
+        771,
+        771
+      ],
+      "kind": "construction",
+      "title": "Compact factors preserve paracompactness",
+      "statement": "The product of a paracompact space with a compact space is paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Dieudonné [1944]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-ordinal-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 793, Corollary 3.7",
+      "pdf_pages": [
+        771,
+        771
+      ],
+      "kind": "construction",
+      "title": "Normality with an ordinal factor",
+      "statement": "For the ordinal factor addressed in the corollary, normality of the product is characterized by normality and cardinal-restricted paracompactness of the other factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR can erase the overline on the ordinal. Verify whether the factor is the ordinal or its successor compactification and confirm the cardinal bound.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-cube-tests-bounded-paracompactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 794, Corollaries 3.8–3.9",
+      "pdf_pages": [
+        772,
+        772
+      ],
+      "kind": "construction",
+      "title": "Compact cubes test bounded paracompactness",
+      "statement": "Normality of the product with the κ-fold unit-interval cube, equivalently with the κ-fold two-point cube, tests normality and κ-paracompactness. For countable paracompactness one may use any infinite compact metrizable factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1961/2]",
+        "Dowker [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-infinite-compact-necessary",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 795, Theorem 3.12 and Example 3.13",
+      "pdf_pages": [
+        773,
+        773
+      ],
+      "kind": "construction",
+      "title": "Necessary conditions for normality with an infinite compact factor",
+      "statement": "If a product with an infinite compact factor is normal, the other factor is countably paracompact and collectionwise normal for discrete closed families of size at most the weight of the compact factor. The two conditions do not suffice in general.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rudin [1975]",
+        "Dowker [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-alexandroff-factor",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 796, Theorem 3.14",
+      "pdf_pages": [
+        774,
+        774
+      ],
+      "kind": "construction",
+      "title": "Normality with a one-point compactified discrete factor",
+      "statement": "A product with the one-point compactification of an infinite discrete space of cardinality κ is normal exactly when the other factor is countably paracompact and κ-collectionwise normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Alas [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-tightness-paracompactness-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 796, Theorem 3.16",
+      "pdf_pages": [
+        774,
+        774
+      ],
+      "kind": "construction",
+      "title": "Tightness of a compact factor constrains covers of the other",
+      "statement": "Normality of a product with compact factor C forces the other factor to be λ-paracompact for every λ below the tightness of C, including the tightness itself unless it is weakly inaccessible.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Katuta [1971]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the displayed cardinal bounds in the image before reuse.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-successor-cardinal-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 798, Theorem 3.19 and remark",
+      "pdf_pages": [
+        776,
+        776
+      ],
+      "kind": "construction",
+      "title": "Ordinal product normality and tightness",
+      "statement": "The product of the successor cardinal of κ with a compact space is normal exactly when the compact space has tightness at most κ. The remark gives sufficiency for a paracompact factor of the same tightness bound.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nogura [1976]",
+        "Kombarov [1978]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The tightness inequality is OCR-damaged; check the relation and ordinal endpoint.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-weight-prescribed-tests",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 798, Theorem 3.20*",
+      "pdf_pages": [
+        776,
+        776
+      ],
+      "kind": "construction",
+      "title": "Testing the weight of compacta by product normality",
+      "statement": "For each κ there is a perfectly normal factor such that its product with a compactum is normal precisely when the compactum has weight at most κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Przymusiński [1975]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the displayed weight inequality.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-closed-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 799, Theorem 3.21*",
+      "pdf_pages": [
+        777,
+        777
+      ],
+      "kind": "construction",
+      "title": "Normality of closed images of compact-factor products",
+      "statement": "A product with a compact factor remains normal after taking closed continuous images of both factors, if the original product is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-sigma-locally-compact-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 799, Theorem 3.22",
+      "pdf_pages": [
+        777,
+        777
+      ],
+      "kind": "construction",
+      "title": "Paracompactness with σ-locally compact factors",
+      "statement": "Two paracompact spaces have paracompact product when one is σ-locally compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1963b]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-metric-normal-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 800-802, Theorem 4.1 and Corollary 4.3",
+      "pdf_pages": [
+        778,
+        780
+      ],
+      "kind": "construction",
+      "title": "Product normality with a non-discrete metric factor",
+      "statement": "A normal space times a non-discrete metrizable space is normal exactly when that product is countably paracompact. The chapter also gives a monotone closed-family criterion using a base of the metric factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1966]",
+        "Tamano [1960]",
+        "Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-three-factor-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 803, Corollary 4.4",
+      "pdf_pages": [
+        781,
+        781
+      ],
+      "kind": "construction",
+      "title": "Combining normal products with metric and compact factors",
+      "statement": "If both the product with a metric factor and the product with a compact factor are normal, their three-factor product is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-paracompact-metric-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 803, Corollary 4.5",
+      "pdf_pages": [
+        781,
+        781
+      ],
+      "kind": "equivalence",
+      "title": "Three covering and separation tests for metric-factor products",
+      "statement": "For a product of a paracompact space and a metrizable space, normality, countable paracompactness, and paracompactness are equivalent.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is a product of a paracompact and a metrizable factor."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-metric-closed-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 804, Corollaries 4.6–4.7",
+      "pdf_pages": [
+        782,
+        782
+      ],
+      "kind": "construction",
+      "title": "Closed images and perfect preimages in metric-factor products",
+      "statement": "Taking closed images in each factor preserves normality and paracompactness of a product when the second source and target factors are metrizable. In the reverse direction, perfect maps with nondiscrete metric factors preserve product normality provided the first source factor is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-perfect-normal-times-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 805, Corollary 4.9",
+      "pdf_pages": [
+        783,
+        783
+      ],
+      "kind": "construction",
+      "title": "Perfect normality survives a metric factor",
+      "statement": "A perfectly normal space times a metrizable space is perfectly normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1964]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-countably-compact-times-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 805, Corollary 4.10",
+      "pdf_pages": [
+        783,
+        783
+      ],
+      "kind": "construction",
+      "title": "A countably compact normal factor and a metric factor",
+      "statement": "A countably compact normal space times a metrizable space is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Stone [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-morita-p-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 806, Corollary 4.11",
+      "pdf_pages": [
+        784,
+        784
+      ],
+      "kind": "construction",
+      "title": "Metric factors characterize Morita P-spaces",
+      "statement": "A space has normal product with every metrizable space exactly when it is normal and a Morita P-space. The corresponding paracompact statements are also equivalent.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Morita P-space is a closed-family covering condition, distinct from the π-Base P-space property P000147."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1964]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-paracompact-p-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 809-810, Theorem 4.17 and Corollaries 4.18–4.21",
+      "pdf_pages": [
+        787,
+        788
+      ],
+      "kind": "construction",
+      "title": "Perfect maps and paracompact p-spaces",
+      "statement": "Paracompact p-spaces are exactly the spaces admitting perfect maps onto metrizable spaces. For a product of a paracompact space and a paracompact p-space, normality, countable paracompactness and paracompactness are equivalent. A paracompact p-space is productively paracompact exactly when it is σ-locally compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Lowercase p-space is the chapter’s p-space condition, distinct from Morita P-space and from π-Base P-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-katetov-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 811, Theorem 5.1",
+      "pdf_pages": [
+        789,
+        789
+      ],
+      "kind": "construction",
+      "title": "Hereditary normality constrains both factors",
+      "statement": "In a hereditarily normal product, either the first factor is perfectly normal or every countable subset of the second factor is closed and discrete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-hn-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 811, Corollary 5.2",
+      "pdf_pages": [
+        789,
+        789
+      ],
+      "kind": "construction",
+      "title": "Compact factors of a hereditarily normal product",
+      "statement": "For a hereditarily normal product of two infinite compact spaces, each factor is perfectly normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Both compact factors infinite; the proof uses this when applying Theorem 5.1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-gdelta-diagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 812, Theorem 5.3",
+      "pdf_pages": [
+        790,
+        790
+      ],
+      "kind": "equivalence",
+      "title": "Metrizability of compacta with Gδ-diagonal",
+      "statement": "For a compact Hausdorff space, having a Gδ-diagonal is equivalent to metrizability.",
+      "properties": [],
+      "requires": [
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff."
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sneider [1945]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-cube-hn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 812, Corollary 5.4",
+      "pdf_pages": [
+        790,
+        790
+      ],
+      "kind": "construction",
+      "title": "Compact cube tests metrizability",
+      "statement": "A compact Hausdorff space is metrizable exactly when its cube is hereditarily normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compact-square-hn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 812-813, Example 5.5",
+      "pdf_pages": [
+        790,
+        791
+      ],
+      "kind": "existence",
+      "title": "Conditional nonmetrizable compactum with hereditarily normal square",
+      "statement": "Under MA and failure of CH a quotient of a double-arrow compactum is nonmetrizable and has a hereditarily normal square.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Its square is hereditarily normal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nyikos [1977]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-compactification-perfect-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 813, Theorem 5.6",
+      "pdf_pages": [
+        791,
+        791
+      ],
+      "kind": "construction",
+      "title": "Perfectly normal compactification product tests separable metrizability",
+      "statement": "A space is separable metrizable exactly when it has a compactification whose product with it is perfectly normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The chapter assumes all spaces are completely regular."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The product criterion involves both a space and its compactification.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tamano [1962]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Theorem 5.6 states exactly the product criterion. Theorem 5.6 uses the complete regularity convention on p. 783."
+    },
+    {
+      "id": "hb_17_18-countable-prod-finite-subprod",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 814-815, Theorem 6.1",
+      "pdf_pages": [
+        792,
+        793
+      ],
+      "kind": "construction",
+      "title": "Countable products and normal finite subproducts",
+      "statement": "When the finite subproducts of a countable product are normal, the full product is normal exactly when it is countably paracompact. With paracompact or Lindelöf finite subproducts, the respective property of the full product is also equivalent.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Zenor [1969], [1971]",
+        "Nagami [1972]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-countable-prod-hereditary",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 815-816, Theorem 6.2 and Corollary 6.3",
+      "pdf_pages": [
+        793,
+        794
+      ],
+      "kind": "construction",
+      "title": "Hereditary properties of countable products",
+      "statement": "For countable products with every factor nontrivial, hereditary normality is equivalent to perfect normality of the product, or of all finite subproducts. The corresponding hereditary/perfect paracompact assertions are equivalent as well. Hereditary Lindelöfness of the product is equivalent to hereditary Lindelöfness of all finite subproducts.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Katětov [1948]",
+        "Okuyama [1968]",
+        "Michael [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-uncountable-prod-normal-limits",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 816, Theorem 6.4 and Corollary 6.5",
+      "pdf_pages": [
+        794,
+        794
+      ],
+      "kind": "construction",
+      "title": "Countable compactness in normal products",
+      "statement": "A normal product can have at most countably many factors failing countable compactness. For paracompact p-space factors the product is normal exactly when all but countably many factors are compact, equivalently when the product is paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty factors."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Stone [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-normal-large-power",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 817, Corollary 6.6",
+      "pdf_pages": [
+        795,
+        795
+      ],
+      "kind": "construction",
+      "title": "A sufficiently large normal power detects compactness",
+      "statement": "A space is compact exactly when every power is normal, equivalently when some uncountable power whose exponent is at least the weight of the space is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Noble [1971]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The exponent and weight inequality are OCR-damaged.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-ordinal-powers",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 817-819, Theorem 6.7 and Corollaries 6.9–6.10",
+      "pdf_pages": [
+        795,
+        797
+      ],
+      "kind": "construction",
+      "title": "Normality threshold for powers of uncountable cardinals",
+      "statement": "For an uncountable cardinal with its order topology and an exponent above one, normality of the power is characterized by regularity of the cardinal and the exponent being strictly smaller. The chapter distinguishes the natural-number power case separately.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR flattens superscripts and damages inequalities, especially in Corollary 6.10.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-sigma-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 819-821, Proposition 7.2 and Theorems 7.4–7.5*",
+      "pdf_pages": [
+        797,
+        799
+      ],
+      "kind": "construction",
+      "title": "Normality and nonparacompactness of Σ-products",
+      "statement": "A proper Σ-product contains a closed copy of the first uncountable ordinal, so fails paracompactness; Σ-products of metric spaces are normal. For proper Σ-products of paracompact p-spaces, normality and collectionwise normality are equivalent to countable tightness of each factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Gul’ko [1977]",
+        "Rudin [1977]",
+        "Kombarov [1978]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-sigma-product-witness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 819-821, Proposition 7.2 and Theorem 7.5*",
+      "pdf_pages": [
+        797,
+        799
+      ],
+      "kind": "existence",
+      "title": "Collectionwise normal nonparacompact Σ-product",
+      "statement": "The countable-support subspace of an uncountable two-point cube is collectionwise normal and nonparacompact.",
+      "properties": [
+        "P000006",
+        "P000088",
+        "P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Use the proper Σ-product, supported on at most countably many coordinates."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-historical-michael",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 822, Problem 7",
+      "pdf_pages": [
+        800,
+        800
+      ],
+      "kind": "open-question",
+      "title": "Michael space in ZFC",
+      "statement": "Does ZFC alone give a Lindelöf space whose product with the irrationals is nonnormal? This is indexed as the chapter’s historical question.",
+      "properties": [
+        "P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Product with the irrationals is nonnormal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-historical-katetov",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 822, Problem 8",
+      "pdf_pages": [
+        800,
+        800
+      ],
+      "kind": "open-question",
+      "title": "Compact nonmetrizable space with hereditarily normal square",
+      "statement": "Does ZFC alone give a nonmetrizable compactum with hereditarily normal square? This is indexed as the chapter’s historical question.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The square is hereditarily normal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-productive-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 807, Theorem 4.13*",
+      "pdf_pages": [
+        785,
+        785
+      ],
+      "kind": "construction",
+      "title": "Universal metric factors for normality and paracompactness",
+      "statement": "A metrizable factor preserves normality with every normal countably paracompact space precisely when it is σ-locally compact. Equivalently it preserves paracompactness with every paracompact space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1963a, b]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-normal-nonparacompact-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 807-808, Example 4.14* and following remarks",
+      "pdf_pages": [
+        785,
+        786
+      ],
+      "kind": "existence",
+      "title": "Normal nonparacompact square of a Lindelöf space",
+      "statement": "A Lindelöf factor can have a normal nonparacompact square. More generally the source reports a space with Lindelöf nth power and normal but nonparacompact next power for each positive finite n.",
+      "properties": [
+        "P000006",
+        "P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Output is a finite power of the specified space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Przymusiński [1980a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-small-sorgenfrey-squares",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "pp. 807-808, remarks after Example 4.14*",
+      "pdf_pages": [
+        785,
+        786
+      ],
+      "kind": "construction",
+      "title": "Normal squares of small Sorgenfrey subspaces",
+      "statement": "Under MA, the square of each subspace of the Sorgenfrey line of cardinality less than the continuum is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Przymusiński [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-metric-closed-image-obstruction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 808, Example 4.15*",
+      "pdf_pages": [
+        786,
+        786
+      ],
+      "kind": "construction",
+      "title": "Failure of product normality after a closed image",
+      "statement": "A product of a normal space with a metric space is normal, but a closed image of the metric factor makes the product nonnormal. The first factor is Bing’s normal space that fails collectionwise normality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Chiba and Chiba [1974]",
+        "Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_17_18-van-douwen-line-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch18",
+      "locator": "p. 808, Example 4.16*",
+      "pdf_pages": [
+        786,
+        786
+      ],
+      "kind": "construction",
+      "title": "Locally compact normal countably paracompact factor with nonnormal metric product",
+      "statement": "The van Douwen line is normal, locally compact and countably paracompact but has nonnormal product with a metrizable space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Product, additional parameter or uncovered concept is stated in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Douwen [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "The printed/OCR paragraph in §17.4.2 gives conflicting descriptions of (*) for perfect spaces; see the explicit uncertainty entry. The implication diagram in §17.4.3 is also internally inconsistent in extraction, so its individual arrows are not indexed.",
+    "Ordinal endpoints, club/Rudin combinatorics, and generalized cardinal invariants should be checked against the page images before reuse."
+  ]
+}

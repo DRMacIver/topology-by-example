@@ -1,0 +1,1594 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_13_14",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch13",
+      "title": "Initially κ-Compact and Related Spaces",
+      "locator": "Printed pp. 603-632",
+      "pdf_pages": [
+        587,
+        615
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–7. Cover cardinalities specify the compactness notions. Separation assumptions are local to individual results. Specialized filter and cardinal arithmetic results are included when they supply topological constructions, transfer or obstruction."
+    },
+    {
+      "unit": "ch14",
+      "title": "The Theory of Nonmetrizable Manifolds",
+      "locator": "Printed pp. 633-684",
+      "pdf_pages": [
+        616,
+        666
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–6. Spaces are regular Hausdorff, and manifolds are additionally connected and locally Euclidean of fixed finite positive dimension. The bundle and surface classification material is indexed where it yields properties or reusable constructions."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_13_14-initial-compactness-criteria",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "pp. 606–608, §2, Theorem 2.2",
+      "pdf_pages": [
+        589,
+        591
+      ],
+      "kind": "equivalence",
+      "title": "Characterizations of initial compactness",
+      "statement": "Initial κ-compactness can be tested by covers of size at most κ, adherence of filter bases of size at most κ, or existence of complete accumulation points of subsets of each infinite cardinality at most κ. The case κ = ℵ₀ is countable compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Generalized cardinality tests are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-singular-compactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 608, Theorem 2.3",
+      "pdf_pages": [
+        591,
+        591
+      ],
+      "kind": "implication",
+      "title": "Initial compactness at singular cardinals",
+      "statement": "For singular κ, initial λ-compactness for every cardinal λ below κ implies initial κ-compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ singular"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Initial compactness beyond countable compactness is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-interval-transfer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 609, Theorem 3.1",
+      "pdf_pages": [
+        592,
+        592
+      ],
+      "kind": "construction",
+      "title": "Closed subspaces and continuous images preserve interval compactness",
+      "statement": "Closed subspaces and continuous images preserve [δ, κ]-compactness, including the special cases of Lindelöfness, countable compactness and compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-initial-closed-fiber",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 609, Theorem 3.2",
+      "pdf_pages": [
+        592,
+        592
+      ],
+      "kind": "construction",
+      "title": "Initial compactness lifts through closed maps",
+      "statement": "A closed continuous surjection with initially κ-compact range and initially κ-compact fibers has initially κ-compact domain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-initial-pseudocharacter",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 609, Theorems 3.3–4",
+      "pdf_pages": [
+        592,
+        592
+      ],
+      "kind": "construction",
+      "title": "Initial compactness and Hausdorff pseudocharacter",
+      "statement": "An initially κ-compact subspace of a Hausdorff space of H-pseudocharacter at most κ is closed. An initially κ-compact Hausdorff space of H-pseudocharacter κ is regular and has character κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-adjoin-accumulation",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 610, Construction 3.5",
+      "pdf_pages": [
+        593,
+        593
+      ],
+      "kind": "construction",
+      "title": "Small initially compact hulls",
+      "statement": "In an initially κ-compact space, every subset of size at most 2^κ has an initially κ-compact superset of that size bound. Successively adjoin complete accumulation points. In a topological group the hull may be made a subgroup.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-bounded-sigma-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 614, Example 4.2",
+      "pdf_pages": [
+        597,
+        597
+      ],
+      "kind": "construction",
+      "title": "Small-support products of compact factors",
+      "statement": "The subspace of a product of κ⁺ compact factors where at most κ coordinates differ from the designated base point is κ-bounded. For T1 factors each with at least two points, it fails initial κ⁺-compactness. If all factors are topological groups, the base points may be chosen as identities to make it a group.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-bounded-small-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 614, Example 4.3",
+      "pdf_pages": [
+        597,
+        597
+      ],
+      "kind": "construction",
+      "title": "Bounded ordinal subspaces with controlled character",
+      "statement": "For infinite κ and λ there is a κ-bounded ordinal subspace of character at most κ and cardinality λ, obtained by retaining points of cofinality at most κ in [0, λ].",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-adjoin-ultrafilter-limits",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 615, Construction 4.5",
+      "pdf_pages": [
+        598,
+        598
+      ],
+      "kind": "construction",
+      "title": "Small ultrafilter-compact hulls",
+      "statement": "Choose a uniform ultrafilter on each infinite cardinal at most κ. In a space compact for this family of ultrafilters, every set of size at most 2^κ can be expanded to a subspace of that size bound by adjoining the corresponding ultrafilter limits. Topological groups admit subgroup hulls.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-delete-uniform-ultrafilters",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 615, Lemma 4.6",
+      "pdf_pages": [
+        598,
+        598
+      ],
+      "kind": "construction",
+      "title": "Bounded open subspaces of Stone–Čech compactifications",
+      "statement": "Remove the uniform ultrafilters from βκ. The remaining open subspace is θ-bounded for every infinite θ below cf(κ), but fails initial κ-compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ultrafilter-not-totally-initial",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 618, Corollary 4.11",
+      "pdf_pages": [
+        601,
+        601
+      ],
+      "kind": "construction",
+      "title": "Ultrafilter compactness without total initial compactness",
+      "statement": "For any selection of one uniform ultrafilter on each infinite cardinal at most κ, a subspace of βκ is compact for that family but fails total initial κ-compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-product-initial-compactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "pp. 619–621, Theorems 5.1–2, 5.4, 5.7",
+      "pdf_pages": [
+        602,
+        604
+      ],
+      "kind": "construction",
+      "title": "Product preservation for initial compactness and its refinements",
+      "statement": "Initial κ-compactness is productive for singular strong-limit κ. For any infinite κ, a totally initially κ-compact space times an initially κ-compact space is initially κ-compact, and arbitrary products of κ-total spaces are κ-total.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-product-small-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 621, Corollaries 5.5–6",
+      "pdf_pages": [
+        604,
+        604
+      ],
+      "kind": "construction",
+      "title": "Initial compactness in products with local compactness or small character",
+      "statement": "A product of at most κ initially κ-compact factors is initially κ-compact when all but one factor are each locally compact or of character at most κ. One may use κ⁺ factors if every factor meets the additional condition.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-power-not-totally-initial",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 624, Example 6.3",
+      "pdf_pages": [
+        607,
+        607
+      ],
+      "kind": "construction",
+      "title": "A power fails total initial compactness",
+      "statement": "For regular uncountable κ the locally compact, totally initially κ-compact space constructed in Theorem 4.8 has a power that fails total initial κ-compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-total-initial-product-questions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "pp. 624–625, Questions 6.4–6",
+      "pdf_pages": [
+        607,
+        608
+      ],
+      "kind": "open-question",
+      "title": "Productivity of total initial compactness",
+      "statement": "The chapter asks about initial κ-compactness of arbitrary products of totally initially κ-compact factors for uncountable κ, and about productivity of total initial κ-compactness for singular κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "These compactness refinements are outside the vocabulary.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-countably-compact-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 628, Theorem 6.15, countable case",
+      "pdf_pages": [
+        611,
+        611
+      ],
+      "kind": "construction",
+      "title": "Product counterexample with stronger interval compactness",
+      "statement": "Under MA, two subspaces of βω can each be initially θ-compact for every infinite θ below continuum yet have a product that is not countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-gch-initial-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 628, Theorem 6.15, uncountable case",
+      "pdf_pages": [
+        611,
+        611
+      ],
+      "kind": "construction",
+      "title": "Failure of finite productivity at regular uncountable cardinals",
+      "statement": "Under GCH, for each regular uncountable κ there are two initially κ-compact subspaces of βκ whose product is not initially κ-compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "GCH"
+      ],
+      "conditions": [
+        "κ regular uncountable"
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-initial-product-strong-limit",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "p. 629, Question 6.18",
+      "pdf_pages": [
+        612,
+        612
+      ],
+      "kind": "open-question",
+      "title": "Which cardinal bounds permit arbitrary products?",
+      "statement": "The chapter asks whether singular strong limits are exactly the cardinals κ at which initial κ-compactness is productive.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Initial κ-compactness beyond countable compactness is outside the vocabulary.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-cc-first-countable-no-omega1",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 636, Problem 1.3",
+      "pdf_pages": [
+        618,
+        618
+      ],
+      "kind": "open-question",
+      "title": "Countably compact first-countable space without a copy of ω₁",
+      "statement": "The chapter asks whether a first-countable countably compact noncompact space can omit all copies of ω₁.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000019",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Omits copies of ω₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The embedding obstruction is outside the vocabulary.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-manifold-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 637, Lemma 2.1 and Corollaries 2.2–3",
+      "pdf_pages": [
+        619,
+        619
+      ],
+      "kind": "equivalence",
+      "title": "Moore manifolds and submetacompactness",
+      "statement": "Manifolds have a base of countable order. For manifolds being a Moore space is equivalent to submetacompactness, which implies subparacompactness.",
+      "properties": [],
+      "requires": [
+        "P000113"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected Hausdorff manifold of fixed finite dimension"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Base of countable order and the separate consequence are recorded in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-manifold-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 637–638, Corollary 2.4 and Theorem 2.5",
+      "pdf_pages": [
+        619,
+        620
+      ],
+      "kind": "equivalence",
+      "title": "Metrization criteria for manifolds",
+      "statement": "For a connected Hausdorff manifold, metrizability, paracompactness, Lindelöfness and meta-Lindelöfness are equivalent.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected Hausdorff manifold of fixed finite dimension"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The other two equivalent conditions are recorded separately.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-type-i-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 640, Corollary 2.12",
+      "pdf_pages": [
+        622,
+        622
+      ],
+      "kind": "equivalence",
+      "title": "Metrization of separable Type I manifolds",
+      "statement": "A Type I manifold is metrizable exactly when it is separable.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected Hausdorff manifold of fixed finite dimension",
+        "Type I"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-type-i-pseudonormal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 640, Following Corollary 2.12",
+      "pdf_pages": [
+        622,
+        622
+      ],
+      "kind": "implication",
+      "title": "Type I manifolds are pseudonormal",
+      "statement": "Disjoint closed subsets can be separated by open sets whenever one is countable in a Type I manifold.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123"
+      ],
+      "ensures": [
+        "P000165"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Fixed finite positive dimension",
+        "Type I"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-open-hereditary",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 640, Lemma 2.13",
+      "pdf_pages": [
+        622,
+        622
+      ],
+      "kind": "construction",
+      "title": "Testing hereditary separation properties on open submanifolds",
+      "statement": "Hereditary normality, collectionwise normality, collectionwise Hausdorffness and its strong form are each equivalent to the corresponding property of every open submanifold of a manifold.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-normal-manifold-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 641–642, Corollary 2.16",
+      "pdf_pages": [
+        623,
+        624
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise Hausdorffness in normal manifolds",
+      "statement": "A normal manifold is collectionwise Hausdorff exactly when it is strongly collectionwise Hausdorff, or equivalently, every closed discrete subset is a Gδ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Strong collectionwise Hausdorffness and the closed-discrete condition are outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-perfect-manifold-hereditary-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 642, Corollary 2.17",
+      "pdf_pages": [
+        624,
+        624
+      ],
+      "kind": "construction",
+      "title": "Perfectly normal manifolds are hereditarily strongly collectionwise Hausdorff",
+      "statement": "Every subspace of a perfectly normal manifold is strongly collectionwise Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-perfect-manifold-hs",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 642, Corollary 2.18",
+      "pdf_pages": [
+        624,
+        624
+      ],
+      "kind": "implication",
+      "title": "Hereditarily separable perfectly normal manifolds",
+      "statement": "A separable perfectly normal manifold is hereditarily separable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000015",
+        "P000026"
+      ],
+      "ensures": [
+        "P000180"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Fixed finite positive dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-normal-manifold-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 642, Problem 2.19",
+      "pdf_pages": [
+        624,
+        624
+      ],
+      "kind": "open-question",
+      "title": "Collectionwise normality of normal manifolds",
+      "statement": "The chapter asks whether all normal manifolds are collectionwise normal.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000013",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Fixed finite positive dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-perfect-cwn-on-submetacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 642, Theorem 2.20",
+      "pdf_pages": [
+        624,
+        624
+      ],
+      "kind": "construction",
+      "title": "Collectionwise separation of closed submetacompact subsets",
+      "statement": "A regular Hausdorff perfectly normal, locally compact, locally connected space is collectionwise normal with respect to closed submetacompact subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-locally-compact-locally-connected-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 642, Theorem 2.21",
+      "pdf_pages": [
+        624,
+        624
+      ],
+      "kind": "implication",
+      "title": "A metrization criterion for normal Moore spaces",
+      "statement": "A locally compact, locally connected, normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000130",
+        "P000041",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reed and Zenor [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-long-line",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 643–644, Examples 3.2",
+      "pdf_pages": [
+        625,
+        626
+      ],
+      "kind": "existence",
+      "title": "A countably compact noncompact one-dimensional manifold",
+      "statement": "The long line is a connected Hausdorff one-dimensional manifold that is countably compact, noncompact and nonmetrizable.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000155",
+        "P000019",
+        "~P000016",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-double-prufer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 645–646, Examples 3.6–7",
+      "pdf_pages": [
+        627,
+        628
+      ],
+      "kind": "existence",
+      "title": "A separable nonnormal Moore surface",
+      "statement": "Doubling the tangent-wedge manifold-with-boundary by identifying corresponding boundary components gives a separable nonmetrizable Moore surface that is not normal.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000026",
+        "P000113",
+        "~P000053",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Dimension two"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The dimension value is retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-collared-prufer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 646, Examples 3.7",
+      "pdf_pages": [
+        628,
+        628
+      ],
+      "kind": "construction",
+      "title": "Collaring a manifold with boundary",
+      "statement": "Attach to each boundary component its product collar to get a manifold without boundary. Applied to the tangent-wedge example this gives the Prüfer manifold, a Moore manifold of cellularity continuum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-almost-dowker-manifold",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 650–651, Example 3.10",
+      "pdf_pages": [
+        632,
+        633
+      ],
+      "kind": "existence",
+      "title": "A countably nonmetacompact manifold",
+      "statement": "A modified open octant in a product of long lines gives a two-dimensional manifold that is not countably metacompact.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "~P000033"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Dimension two"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The dimension value is retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ch-separable-cc-manifold",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 651–653, Example 3.11",
+      "pdf_pages": [
+        633,
+        635
+      ],
+      "kind": "existence",
+      "title": "A separable countably compact nonmetrizable manifold",
+      "statement": "Using CH to enumerate countable subsets for adjoining limit points, construct a separable countably compact nonmetrizable manifold as an increasing union of open Euclidean charts. The author notes variants can be normal or nonnormal.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000026",
+        "P000019",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Fixed positive finite dimension"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The two normality variants are distinct.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-diamond-perfect-cc-manifold",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 653–655, Example 3.14",
+      "pdf_pages": [
+        635,
+        637
+      ],
+      "kind": "existence",
+      "title": "A perfectly normal countably compact nonmetrizable manifold",
+      "statement": "Under diamond, a refinement of the CH construction gives a perfectly normal, hereditarily separable, countably compact nonmetrizable manifold.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000015",
+        "P000180",
+        "P000019",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [
+        "Fixed positive finite dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-type-i-subparacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 657–658, Theorem 4.5",
+      "pdf_pages": [
+        639,
+        640
+      ],
+      "kind": "implication",
+      "title": "Subparacompactness of perfectly normal Type I spaces",
+      "statement": "Under MA plus failure of CH, perfectly normal locally compact Type I spaces are subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000015",
+        "P000130"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Type I"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-perfect-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 658, Theorem 4.6 and Corollary 4.7",
+      "pdf_pages": [
+        640,
+        640
+      ],
+      "kind": "implication",
+      "title": "Paracompactness of perfectly normal locally connected spaces",
+      "statement": "Under MA plus failure of CH, every perfectly normal locally compact locally connected space is paracompact. In particular every perfectly normal manifold is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000015",
+        "P000130",
+        "P000041"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-perfect-cwh-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 659, Theorem 4.8",
+      "pdf_pages": [
+        641,
+        641
+      ],
+      "kind": "implication",
+      "title": "Paracompactness from collectionwise Hausdorffness",
+      "statement": "Under MA plus failure of CH, every perfectly normal locally compact collectionwise Hausdorff space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000015",
+        "P000130",
+        "P000246"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-skeleton-paracompactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 659, Lemma 4.10",
+      "pdf_pages": [
+        641,
+        641
+      ],
+      "kind": "equivalence",
+      "title": "A skeleton test for paracompactness",
+      "statement": "For locally compact Type I spaces, paracompactness is equivalent to having an empty skeleton, and also to every skeleton having empty bones on a closed unbounded set of indices.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Type I decompositions and their skeletons are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-perfect-regular-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 661, Theorem 4.14",
+      "pdf_pages": [
+        643,
+        643
+      ],
+      "kind": "implication",
+      "title": "Paracompactness of perfectly regular locally compact collectionwise Hausdorff spaces",
+      "statement": "Under MA plus failure of CH, every perfectly regular locally compact collectionwise Hausdorff space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000132",
+        "P000130",
+        "P000246"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-ma-cwh-perfect-preimage",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 661, Theorem 4.16",
+      "pdf_pages": [
+        643,
+        643
+      ],
+      "kind": "construction",
+      "title": "An ordinal obstruction to metrizability",
+      "statement": "Under MA plus failure of CH, a collectionwise Hausdorff nonmetrizable manifold of weight below continuum contains a perfect preimage of ω₁.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-hn-manifold-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 661, Problem 4.18",
+      "pdf_pages": [
+        643,
+        643
+      ],
+      "kind": "open-question",
+      "title": "Hereditarily normal manifolds and metrizability",
+      "statement": "The chapter asks whether it is consistent that all hereditarily normal manifolds of dimension greater than one are metrizable.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000014",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Dimension greater than one"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The displayed profile is the one whose absence is queried.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-type-i-omega-bounded",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 663, Lemma 5.3 and Corollary 5.4",
+      "pdf_pages": [
+        645,
+        645
+      ],
+      "kind": "equivalence",
+      "title": "Countable compactness and ω-boundedness in Type I spaces",
+      "statement": "A locally separable Type I space, and in particular a Type I manifold, is ω-bounded exactly when it is countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Type I and ω-boundedness are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-bagpipe",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 666–667, Theorem 5.14",
+      "pdf_pages": [
+        648,
+        649
+      ],
+      "kind": "construction",
+      "title": "The bagpipe decomposition",
+      "statement": "An ω-bounded surface without boundary decomposes as a compact subsurface together with finitely many disjoint open long pipes.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-plane-chain",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 668–669, Lemma 6.1",
+      "pdf_pages": [
+        650,
+        651
+      ],
+      "kind": "construction",
+      "title": "Characterization of simply connected ω-bounded surfaces",
+      "statement": "A noncompact surface is simply connected and ω-bounded exactly when it is an increasing ω₁-union of open planes whose closures are nested in later planes.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-trunklike-noncompact-closed",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 671–672, Lemma 6.3 and Corollary 6.4",
+      "pdf_pages": [
+        653,
+        654
+      ],
+      "kind": "construction",
+      "title": "Restrictions on hereditarily normal ω-bounded manifolds",
+      "statement": "A hereditarily normal ω-bounded trunklike manifold cannot contain two disjoint closed noncompact subsets. A hereditarily normal ω-bounded surface with boundary has compact boundary.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-diamond-omega-bounded-hcwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 679–682, Example 6.17",
+      "pdf_pages": [
+        661,
+        664
+      ],
+      "kind": "existence",
+      "title": "A hereditarily collectionwise normal noncompact ω-bounded surface",
+      "statement": "Under diamond, augmenting a circle bundle over the long ray at its initial end gives a hereditarily collectionwise normal ω-bounded noncompact surface with no copy of ω₁.",
+      "properties": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000108",
+        "P000019",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [
+        "Dimension two",
+        "ω-bounded",
+        "omits copies of ω₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "ω-boundedness and the omitted subspace are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The scanned heading confirms diamond. The immediately preceding paragraph supplies the no-copy, ω-boundedness, and hereditary collectionwise normality claims."
+    },
+    {
+      "id": "hb_13_14-initially-compact-nontotal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch13",
+      "locator": "pp. 614–615, Example 4.4",
+      "pdf_pages": [
+        597,
+        598
+      ],
+      "kind": "construction",
+      "title": "Initially compact dense subspaces that are not κ-total",
+      "statement": "Take a product of 2^κ compact Hausdorff factors of at least two points and density at most κ. Use Construction 3.5 to extend a small dense set to an initially κ-compact dense subspace of size at most 2^κ. The dense set has noncompact closure in the subspace, so the subspace fails to be κ-total.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-manifold-metrization-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "pdf_pages": [
+        619,
+        620
+      ],
+      "kind": "equivalence",
+      "title": "Lindelöf metrization criterion for manifolds",
+      "statement": "A manifold is metrizable if and only if it is Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected Hausdorff manifold of fixed finite positive dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "pdf_pages": [
+        619,
+        620
+      ],
+      "kind": "equivalence",
+      "title": "Meta-Lindelöf metrization criterion for manifolds",
+      "statement": "A manifold is metrizable if and only if it is meta-Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected Hausdorff manifold of fixed finite positive dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-manifold-subparacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 637, Corollary 2.3",
+      "pdf_pages": [
+        619,
+        619
+      ],
+      "kind": "implication",
+      "title": "Submetacompact manifolds are subparacompact",
+      "statement": "Every submetacompact manifold is subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Fixed finite positive dimension"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Corollary 2.3 says exactly this. The chapter requires a Hausdorff connected manifold, and regularity holds by the chapter convention."
+    },
+    {
+      "id": "hb_13_14-manifold-developable-omega1",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 661, Problems 4.19–20",
+      "pdf_pages": [
+        643,
+        643
+      ],
+      "kind": "open-question",
+      "title": "Developability versus ordinal subspaces",
+      "statement": "The chapter asks whether, consistently with failure of CH, every manifold of weight less than continuum either is developable or contains a copy of ω₁, and asks the analogous question with a perfect preimage of ω₁.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "¬CH"
+      ],
+      "conditions": [
+        "Manifold of weight less than continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The alternatives are preserved in prose.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_13_14-bagpipe-higher-dimensions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch14",
+      "locator": "p. 668, Problem 5.17",
+      "pdf_pages": [
+        650,
+        650
+      ],
+      "kind": "open-question",
+      "title": "Higher-dimensional bagpipe decompositions",
+      "statement": "The chapter asks whether higher-dimensional ω-bounded manifolds also admit a compact piece with boundary and finitely many ends built from chains of products with the real line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The decomposition concerns multiple subspaces.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Set-theoretic hypotheses are reported as in the chapter. Historical questions record the chapter’s state of knowledge."
+  ]
+}

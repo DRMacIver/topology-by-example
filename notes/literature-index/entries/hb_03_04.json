@@ -1,0 +1,1919 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_03_04",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch3",
+      "title": "The Integers and Topology",
+      "locator": "pp. 111-168",
+      "pdf_pages": [
+        110,
+        165
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–13 and section notes. Regular includes T₁, and the opening convention says examples are zero-dimensional. Local compactness in regular Hausdorff spaces supplies a compact neighborhood basis. Sections 3–5 are primarily cardinal combinatorics, with an almost-disjoint construction retained for its later topological uses."
+    },
+    {
+      "unit": "ch4",
+      "title": "Box Products",
+      "locator": "pp. 169-200",
+      "pdf_pages": [
+        166,
+        196
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–6 and introduction. Unqualified “space” means infinite nondiscrete Tychonoff, and a product has an infinite index set unless otherwise indicated. Preserved the distinction between full box, product topology, Gδ modification and reduced box. Omitted intermediate forcing lemmas subordinate to the final paracompactness result."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_03_04-orthogonal-families",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 124, Theorem 4.1",
+      "pdf_pages": [
+        122,
+        122
+      ],
+      "kind": "construction",
+      "title": "Inseparable almost disjoint families on ω",
+      "statement": "There are two disjoint families of size ℵ₁ whose union is almost disjoint and whose uncountable subfamilies cannot be separated in the almost-inclusion order. The chapter uses these families in the gap-space and Ψ-space examples.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the source’s full separation quantifier before applying this construction directly.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-splitting-cube",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 129, Theorem 6.1",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "existence",
+      "title": "A Cantor cube at the threshold for sequential compactness",
+      "statement": "The splitting number 𝔰 is the least κ for which 2^κ is not sequentially compact and the least weight of a countably compact non-sequentially-compact regular T₁ space. The cube at κ = 𝔰 provides a compact example.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000050",
+        "~P000020"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The cube has weight exactly the splitting number 𝔰."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-small-weight-sequentially-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 129, Theorem 6.1",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "implication",
+      "title": "Sequential compactness below the splitting number",
+      "statement": "A regular T₁ countably compact space with weight less than the splitting number 𝔰 is sequentially compact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Weight is below the splitting number 𝔰."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-pseudointersection-fr-threshold",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 129–130, Theorem 6.2",
+      "pdf_pages": [
+        127,
+        128
+      ],
+      "kind": "construction",
+      "title": "A character threshold for finding subsequences",
+      "statement": "The pseudointersection number 𝔭 is the least character for a countably compact regular T₁ space in which some cluster point of a countably infinite set is not a limit of a subsequence of that set. The same threshold holds for compact spaces and for Cantor cubes.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The source’s subsequential condition tests countably infinite sets and their cluster points."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-compact-nonsequential-cardinal-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 130, Theorem 6.3",
+      "pdf_pages": [
+        128,
+        128
+      ],
+      "kind": "implication",
+      "title": "Size of compact spaces failing sequential compactness",
+      "statement": "A compact Hausdorff space that is not sequentially compact has cardinality at least 2^𝔱, where 𝔱 is the tower number.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "~P000020"
+      ],
+      "ensures": [
+        "~P000057"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Confirm the superscript in the displayed bound, OCR gives “21”.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-compact-closed-countably-compact-sequential",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 131, Corollary 6.4",
+      "pdf_pages": [
+        129,
+        129
+      ],
+      "kind": "implication",
+      "title": "Sequentiality of compact spaces from closedness of countably compact subspaces",
+      "statement": "Assuming 2^𝔱 > 𝔠, a compact Hausdorff space is sequential exactly when each countably compact subspace is closed.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000079"
+      ],
+      "assumptions": [
+        "2^𝔱 > 𝔠"
+      ],
+      "conditions": [
+        "For the mapped direction, every countably compact subspace is closed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The exponent in the printed axiom is flattened in OCR. The reverse implication is also in the source.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-countably-compact-hull",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 131, Fact 6.5",
+      "pdf_pages": [
+        129,
+        129
+      ],
+      "kind": "construction",
+      "title": "A bounded-size countably compact hull",
+      "statement": "For each subset S of a countably compact regular T₁ space there is a countably compact subspace T between S and its closure with |T| ≤ |S|^ℵ₀.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-countably-compact-nonsequential-minimum",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 131, Theorem 6.8",
+      "pdf_pages": [
+        129,
+        129
+      ],
+      "kind": "existence",
+      "title": "Minimum size of countably compact spaces failing sequential compactness",
+      "statement": "The minimum cardinality of a regular T₁ countably compact space that is not sequentially compact is the continuum.",
+      "properties": [
+        "P000005",
+        "P000019",
+        "~P000020",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-tower-number-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 132, Theorem 6.9",
+      "pdf_pages": [
+        130,
+        130
+      ],
+      "kind": "construction",
+      "title": "Products of sequentially compact spaces",
+      "statement": "A product of fewer than 𝔱 sequentially compact regular T₁ spaces is sequentially compact, and a product of at most 𝔱 such spaces is countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-historical-sequentially-compact-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 132, Questions 6.10–6.11",
+      "pdf_pages": [
+        130,
+        130
+      ],
+      "kind": "open-question",
+      "title": "Historical product questions for sequentially compact factors",
+      "statement": "The chapter asks for a set-theoretic expression for the least number of sequentially compact factors whose product fails sequential compactness, and whether ZFC gives such a product that even fails countable compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-franklin-rajagopalan",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 133–134, Example 7.1",
+      "pdf_pages": [
+        131,
+        132
+      ],
+      "kind": "existence",
+      "title": "A separable sequentially compact noncompact space",
+      "statement": "Using a tower in the almost-inclusion order of subsets of ω, the chapter constructs a separable locally compact zero-dimensional normal space that is sequentially compact and noncompact.",
+      "properties": [
+        "P000007",
+        "P000050",
+        "P000026",
+        "P000130",
+        "P000020",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-ordinal-remainder-tower",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 134–135, Remark 7.2",
+      "pdf_pages": [
+        132,
+        133
+      ],
+      "kind": "construction",
+      "title": "Ordinal remainders of compactifications of ω",
+      "statement": "The one-point compactification of the tower example is a compactification of ω with remainder homeomorphic to 𝔱 + 1 and is sequentially compact after removing the top remainder point. The chapter relates the same construction with other ordinal remainders to corresponding almost-inclusion chains.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-burke-vandouwen-m-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 135, Example 7.3",
+      "pdf_pages": [
+        133,
+        133
+      ],
+      "kind": "existence",
+      "title": "A normal M-space with an obstruction to countably compact extension",
+      "statement": "A separable locally compact normal Hausdorff space admits a continuous closed surjection onto a metrizable space with countably compact fibers. In any countably compact superspace it has a closed countably compact subset which fails to remain closed.",
+      "properties": [
+        "P000007",
+        "P000026",
+        "P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The map and extension obstruction concern several spaces.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-gap-space-nonnormal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 135–136, Example 7.4",
+      "pdf_pages": [
+        133,
+        134
+      ],
+      "kind": "existence",
+      "title": "A nonnormal collectionwise Hausdorff gap space",
+      "statement": "The first countable gap space is separable, locally compact, countably paracompact and collectionwise Hausdorff but is not normal. Two closed copies of ω₁ cannot be separated.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000026",
+        "P000130",
+        "P000032",
+        "P000246",
+        "~P000013",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-closed-fan-local-compactness-obstruction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 137, Lemma 8.3",
+      "pdf_pages": [
+        135,
+        135
+      ],
+      "kind": "implication",
+      "title": "Closed fan obstruction to local countable compactness",
+      "statement": "A first countable regular T₁ space is not locally countably compact exactly when it contains a closed copy of the metrizable countable fan used in §8.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000028"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Both local countable compactness and the closed-copy condition remain in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-countably-cofinal-compact-sets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 138, Proposition 8.5",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "implication",
+      "title": "Countable cofinal families of compact sets",
+      "statement": "For metrizable spaces, and more generally for first countable regular T₁ spaces whose closed countably compact subsets are compact, the compact subsets have a countable cofinal subfamily exactly when the space is both locally compact and σ-compact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000028"
+      ],
+      "ensures": [
+        "P000017",
+        "P000130"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Closed countably compact subsets of the space are compact, and its compact subsets have a countable cofinal family."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Only the forward direction of the criterion is mapped.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-analytic-nonsigma-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 141, Lemma 8.8",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "implication",
+      "title": "Closed irrational subspace in non-σ-compact analytic spaces",
+      "statement": "A metrizable continuous image of a separable completely metrizable space is non-σ-compact exactly when it contains a closed subspace homeomorphic to the irrationals.",
+      "properties": [],
+      "requires": [
+        "P000053",
+        "~P000017"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is a continuous image of a separable completely metrizable space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-perfect-maps-compact-invariants",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 142, Lemma 8.9",
+      "pdf_pages": [
+        140,
+        140
+      ],
+      "kind": "construction",
+      "title": "Invariants of compact sets under perfect maps",
+      "statement": "A perfect surjection preserves the three cardinal invariants from §8 defined through compact covers and cofinal families of compact subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-bernstein-compact-subsets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 144, Discussion following Question 8.11",
+      "pdf_pages": [
+        142,
+        142
+      ],
+      "kind": "existence",
+      "title": "A separable metrizable space with only countable compact subsets",
+      "statement": "The chapter uses a Bernstein subset of the reals of cardinality 𝔠, all of whose compact subsets are countable. In particular it is not σ-compact.",
+      "properties": [
+        "P000026",
+        "P000053",
+        "P000065",
+        "~P000017"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All compact subspaces are countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-closed-embedding-powers",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 146, Theorems 8.15–8.16",
+      "pdf_pages": [
+        144,
+        144
+      ],
+      "kind": "construction",
+      "title": "Closed embeddings of separable metric spaces in powers",
+      "statement": "Separable locally compact metrizable spaces and separable completely metrizable spaces embed as closed subspaces of countable powers of ℝ. For absolutely Borel separable metrizable spaces failing complete metrizability the least exponent is 𝔡. For zero-dimensional separable metrizable spaces the least exponent is unchanged on replacing ℝ by discrete ω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The typography of the bounding and dominating numbers is conflated in OCR. Verify the exponent in Theorem 8.15(c).",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-closed-embedding-compactification-remainder",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 146–147, Lemma 8.18 and Lemma 8.19",
+      "pdf_pages": [
+        144,
+        145
+      ],
+      "kind": "construction",
+      "title": "Compactification tests for closed power embeddings",
+      "statement": "The required exponent in a closed real-power representation can be evaluated via the weight and a cover of a compactification remainder by closed Gδ sets. Under the stated separability, metrizability, and failure of local compactness it is the compact covering number of the remainder of any compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-lambda-not-lambda-prime",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 148–149, Theorem 9.1 and Corollary 9.2",
+      "pdf_pages": [
+        146,
+        147
+      ],
+      "kind": "existence",
+      "title": "A real subspace that is a λ-set but not a λ′-set",
+      "statement": "There is an uncountable separable metrizable real subspace in which each countable subset is Gδ, and for which that property can fail upon adjoining a countable subset of the reals.",
+      "properties": [
+        "P000026",
+        "P000053",
+        "P000050",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The λ-set properties remain in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-bounding-sigma-compact-gdelta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 149, Lemma 9.3",
+      "pdf_pages": [
+        147,
+        147
+      ],
+      "kind": "construction",
+      "title": "Bounded families in the irrationals and relative Gδ sets",
+      "statement": "For a family B of irrationals, eventual boundedness under the identification of the irrationals with ω^ω is equivalent to containment in a σ-compact subspace of the irrationals, and to the rationals being Gδ in B together with the rationals.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-analytic-product-covering-threshold",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 151, Theorem 10.1",
+      "pdf_pages": [
+        149,
+        149
+      ],
+      "kind": "construction",
+      "title": "Covering threshold for products with analytic factors",
+      "statement": "The least κ of uncountable cofinality for which a κ-compact space can have a product with an analytic space that fails κ-compactness equals the bounding number 𝔟. The irrationals suffice as the analytic factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ-compact means that every open cover has a subcover of cardinality strictly below κ."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-bounding-omega1-michael",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 151–152, Theorem 10.2",
+      "pdf_pages": [
+        149,
+        150
+      ],
+      "kind": "existence",
+      "title": "Lindelöf Michael subspaces at 𝔟 = ℵ₁",
+      "statement": "The equality 𝔟 = ℵ₁ is equivalent to the existence of an uncountable Lindelöf subspace of the Michael line. It is also equivalent to existence of an uncountable regular T₁ Lindelöf space with Gδ points and exactly countably many nonisolated points. The construction in the Michael line is first countable.",
+      "properties": [
+        "P000005",
+        "P000018",
+        "P000191",
+        "P000028",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = ℵ₁"
+      ],
+      "conditions": [
+        "For the profile use the constructed Michael subspace."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-michael-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 152, Remark 10.5",
+      "pdf_pages": [
+        150,
+        150
+      ],
+      "kind": "existence",
+      "title": "A nonnormal product with the irrationals",
+      "statement": "The Michael line is hereditarily paracompact and its product with the separable metrizable irrationals is not normal. Under 𝔟 = ℵ₁ it can be restricted to a Lindelöf subspace containing the rationals while retaining failure of product normality.",
+      "properties": [
+        "P000005",
+        "~P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The profile describes the product, with the Michael line or suitable Lindelöf restriction as a factor."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The unrestricted construction is in ZFC. The Lindelöf-factor refinement uses 𝔟 = ℵ₁.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Michael [1963]",
+        "Michael [1971, p. 203]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-michael-product-failure-cardinal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 153, Remark 10.6",
+      "pdf_pages": [
+        151,
+        151
+      ],
+      "kind": "construction",
+      "title": "Bounding-number threshold for failures of product paracompactness",
+      "statement": "The least cardinality of a Michael-line subspace whose product with the irrationals is nonnormal equals the least size of a space with countably many nonisolated points and Gδ points whose product with a paracompact space fails paracompactness. Both are the bounding number 𝔟.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The bounding-number symbol appears as “o” in this paragraph’s OCR.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-psi-spaces-basic",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 154, Exercises 11.1–11.2",
+      "pdf_pages": [
+        152,
+        152
+      ],
+      "kind": "construction",
+      "title": "The Ψ-space construction and its characterization",
+      "statement": "An almost disjoint family of countably infinite subsets of a discrete space D gives a Ψ-space with a compact open base, with D dense and the family closed discrete. For countably infinite D it is a Moore space. Every first countable locally compact regular T₁ space with discrete derived set has this form.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-psi-nonnormal-omega1",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 154, Proposition 11.4",
+      "pdf_pages": [
+        152,
+        152
+      ],
+      "kind": "existence",
+      "title": "A nonnormal Ψ-space of size ℵ₁",
+      "statement": "A Ψ-space on ω built from the almost disjoint families of Theorem 4.1 has size ℵ₁ and is not normal. Its closed discrete derived set contains disjoint uncountable subsets that cannot have disjoint neighborhoods.",
+      "properties": [
+        "P000005",
+        "P000050",
+        "P000113",
+        "P000026",
+        "P000028",
+        "P000130",
+        "P000114",
+        "~P000013",
+        "~P000198"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-psi-separation-maximality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 154, Propositions 11.4 and 11.6",
+      "pdf_pages": [
+        152,
+        152
+      ],
+      "kind": "construction",
+      "title": "Separation and pseudocompactness tests for Ψ-spaces",
+      "statement": "Disjoint subfamilies of the almost disjoint family have disjoint neighborhoods exactly when they can be separated by almost containment on opposite sides of a subset of the isolated points. The Ψ-space is pseudocompact exactly when the family is maximal almost disjoint.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-small-derived-set-pseudonormal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 156, Theorem 12.2",
+      "pdf_pages": [
+        154,
+        154
+      ],
+      "kind": "implication",
+      "title": "Pseudonormality below the bounding number",
+      "statement": "A first-countable regular T₁ space with fewer than 𝔟 nonisolated points is pseudonormal. This bound is sharp. The theorem gives parallel bounds for properties D and wD and a separate sharp bound on the total size of a separable locally compact locally countable first-countable space failing wD.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000028"
+      ],
+      "ensures": [
+        "P000165"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The number of nonisolated points is below the bounding number 𝔟."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The theorem gives separate minima. The locally compact, separable, locally countable example is linked to failure of wD, not necessarily failure of pseudonormality."
+    },
+    {
+      "id": "hb_03_04-bounding-nonpseudonormal-example",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 156, Theorem 12.2 proof",
+      "pdf_pages": [
+        154,
+        154
+      ],
+      "kind": "existence",
+      "title": "A locally compact nonpseudonormal space of size 𝔟",
+      "statement": "An eventually increasing unbounded family yields a first countable separable locally countable locally compact regular T₁ space of size 𝔟 with disjoint closed discrete subsets, one countable, that lack disjoint neighborhoods.",
+      "properties": [
+        "P000005",
+        "P000026",
+        "P000028",
+        "P000093",
+        "P000130",
+        "~P000165"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The cardinality is the bounding number 𝔟."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-deleted-plank-first-countability",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 156–157, Example 12.3",
+      "pdf_pages": [
+        154,
+        155
+      ],
+      "kind": "existence",
+      "title": "Deleted Tychonoff plank and countable closed discrete sets",
+      "statement": "The deleted Tychonoff plank is a locally compact zero-dimensional pseudocompact regular T₁ space which is not first countable and has a countably infinite closed discrete subset that does not admit a discrete open expansion.",
+      "properties": [
+        "P000005",
+        "P000050",
+        "P000130",
+        "P000022",
+        "~P000028",
+        "~P000019",
+        "~P000165"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-separating-small-closed-sets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 157, Remark 12.4",
+      "pdf_pages": [
+        155,
+        155
+      ],
+      "kind": "construction",
+      "title": "Separating closed subsets under a covering bound",
+      "statement": "Disjoint closed Lindelöf subsets of a regular T₁ space have disjoint neighborhoods. More generally the closed-set covering bound can be relaxed to compactness number at most 𝔟 for one set if the other is countable and first countable in the ambient space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-historical-pseudocompact-countable-extent",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 157, Question 12.6",
+      "pdf_pages": [
+        155,
+        155
+      ],
+      "kind": "open-question",
+      "title": "Historical question on pseudocompactness and countable extent",
+      "statement": "The chapter asks for a first countable pseudocompact regular T₁ space of countable extent that is not countably compact, preferably separable and locally compact. Exercise 13.3 gives a conditional example.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000022",
+        "P000198",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-bounding-continuum-seqcompact-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 159–161, Example 13.1",
+      "pdf_pages": [
+        157,
+        159
+      ],
+      "kind": "existence",
+      "title": "A product of sequentially compact spaces that is not countably compact",
+      "statement": "If 𝔟 = 𝔠, a family of 2^𝔠 first countable locally compact countably compact spaces has a product failing countable compactness. Each factor is sequentially compact.",
+      "properties": [
+        "P000005",
+        "~P000019",
+        "~P000020"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = 𝔠"
+      ],
+      "conditions": [
+        "The witness is the product of the constructed factors."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR flattens the exponent for the size of the family.",
+      "review": "needs-review",
+      "review_notes": "Example 13.1 prints the conditional factor/product contrast. Retain the existing evidence flag because the product proof and OCR-sensitive parameters were not image-verified."
+    },
+    {
+      "id": "hb_03_04-pseudocompact-countable-extent",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 160, Exercise 13.3",
+      "pdf_pages": [
+        158,
+        158
+      ],
+      "kind": "existence",
+      "title": "A pseudocompact space of countable extent that is not countably compact",
+      "statement": "If 𝔟 = 𝔠, the chapter asks the reader to construct a separable first countable locally compact zero-dimensional pseudocompact space of countable extent failing countable compactness.",
+      "properties": [
+        "P000005",
+        "P000026",
+        "P000028",
+        "P000130",
+        "P000050",
+        "P000022",
+        "P000198",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = 𝔠"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-locally-compact-quasi-perfect-resolution",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 161, Theorem 13.4",
+      "pdf_pages": [
+        159,
+        159
+      ],
+      "kind": "construction",
+      "title": "Quasi-perfect locally compact resolutions",
+      "statement": "If 𝔟 = 𝔠, each first countable regular T₁ space of size at most 𝔠 is a continuous closed image of a locally compact space with countably compact fibers. Applying this to the rationals shows that such images can fail to be Baire.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = 𝔠"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-diamond-non-inductively-perfect",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 163, Example 13.7 and Exercise 13.8",
+      "pdf_pages": [
+        161,
+        161
+      ],
+      "kind": "existence",
+      "title": "A locally compact perfectly normal quasi-perfect resolution",
+      "statement": "Diamond supplies a locally compact perfectly normal, scattered, zero-dimensional Hausdorff space mapping quasi-perfectly onto the rationals such that no closed subspace maps onto them by a perfect restriction.",
+      "properties": [
+        "P000067",
+        "P000130",
+        "P000051",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Diamond (◇)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR renders the diamond glyph inconsistently.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-bounding-moore-non-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch3",
+      "locator": "p. 158, Remark 12.6",
+      "pdf_pages": [
+        156,
+        156
+      ],
+      "kind": "existence",
+      "title": "A Moore space failing collectionwise Hausdorff separation",
+      "statement": "The displayed Moore space can separate every closed discrete subset of size less than 𝔟 by pairwise disjoint open sets, but cannot do so for some closed discrete set of size 𝔟.",
+      "properties": [
+        "P000113",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-box-separation-projections",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 171, Proposition 1.2",
+      "pdf_pages": [
+        167,
+        167
+      ],
+      "kind": "construction",
+      "title": "Projections and separation in box products",
+      "statement": "Coordinate projections of a full box product are continuous and open. For nonempty factors, the box product is Hausdorff, regular or completely regular exactly when every factor has the corresponding property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The indexed equivalence concerns the projections of a nonempty product. The source’s additional unqualified equivalence for open or closed sub-boxes has an apparent empty-factor exception.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-infinite-box-profile",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 172–173, Theorem 1.3",
+      "pdf_pages": [
+        168,
+        169
+      ],
+      "kind": "existence",
+      "title": "Properties lost in infinite full box products",
+      "statement": "For infinitely many infinite nondiscrete Tychonoff factors, their full box product is Tychonoff but is neither locally compact, separable, connected, locally connected, first countable nor a Gδ space.",
+      "properties": [
+        "P000006",
+        "~P000130",
+        "~P000026",
+        "~P000036",
+        "~P000041",
+        "~P000028",
+        "~P000132"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The output is the full box product of infinitely many infinite nondiscrete Tychonoff factors."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-box-uniformity-completeness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 175, Theorem 1.10 and Corollaries 1.11–1.12",
+      "pdf_pages": [
+        171,
+        171
+      ],
+      "kind": "construction",
+      "title": "Uniformities and completeness in full box products",
+      "statement": "The boxes formed from compatible Hausdorff uniformity bases form a compatible uniformity base on the full box product. Full box products preserve topological groups and completeness for compatible complete Hausdorff uniformities.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The completeness notion is Dieudonné completeness, P000221, in this source.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-box-dieudonne-not-first-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 175, Corollary 1.12",
+      "pdf_pages": [
+        171,
+        171
+      ],
+      "kind": "existence",
+      "title": "A completely uniformizable space that is not first countable",
+      "statement": "A full countable box power of a compact metrizable nondiscrete space is completely uniformizable by Corollary 1.12 and is not first countable by Theorem 1.3.",
+      "properties": [
+        "P000006",
+        "P000221",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Take a compact metrizable infinite nondiscrete factor, and use the full countable box topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-complete-realcompact-criterion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 176, Lemma 1.14",
+      "pdf_pages": [
+        172,
+        172
+      ],
+      "kind": "implication",
+      "title": "Realcompactness of completely uniformizable spaces",
+      "statement": "For a Tychonoff space, realcompactness is equivalent to convergence of every countably complete zero-set ultrafilter. It is also equivalent to existence of a compatible complete Hausdorff uniformity and absence of closed discrete subspaces of measurable cardinality.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000221"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "There is no closed discrete subspace of measurable cardinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The one-space mapping gives the forward test with the displayed extra hypothesis.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-box-realcompactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 176, Theorem 1.15",
+      "pdf_pages": [
+        172,
+        172
+      ],
+      "kind": "construction",
+      "title": "Realcompactness of box products",
+      "statement": "A full box product of infinite nondiscrete realcompact spaces is realcompact exactly when the index set has cardinality below the first measurable cardinal, if one exists.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-paracompact-entourage-criterion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 177–178, Theorem 2.2 and Lemma 2.4",
+      "pdf_pages": [
+        173,
+        174
+      ],
+      "kind": "construction",
+      "title": "Cover refinements and completeness for paracompact spaces",
+      "statement": "For the chapter’s infinite nondiscrete Tychonoff spaces, paracompactness is equivalent to each open cover admitting a σ-locally finite open refinement, and also to refinement by the balls of a neighborhood of the diagonal. In that case these diagonal neighborhoods form a compatible complete uniformity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-paracompact-box-complete",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 177, Proposition 2.3",
+      "pdf_pages": [
+        173,
+        173
+      ],
+      "kind": "construction",
+      "title": "Complete uniformizability of boxes of paracompact spaces",
+      "statement": "The full box product of infinite nondiscrete paracompact Tychonoff spaces has a compatible complete Hausdorff uniformity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-hereditarily-normal-box-p-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 178, Proposition 2.5",
+      "pdf_pages": [
+        174,
+        174
+      ],
+      "kind": "implication",
+      "title": "A necessary condition for hereditary normality of boxes",
+      "statement": "A hereditarily normal full box product of infinitely many infinite nondiscrete Tychonoff factors is a P-space.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000014"
+      ],
+      "ensures": [
+        "P000147"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is a full box product of infinitely many infinite nondiscrete Tychonoff factors."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-boxes-not-hereditarily-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 178, Corollary 2.6",
+      "pdf_pages": [
+        174,
+        174
+      ],
+      "kind": "existence",
+      "title": "Infinite boxes that fail hereditary normality",
+      "statement": "The full box product of infinitely many infinite nondiscrete Tychonoff spaces, each compact or first countable, has a nonnormal subspace.",
+      "properties": [
+        "P000006",
+        "~P000014"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Each factor is infinite, nondiscrete, Tychonoff, and compact or first countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-kappa-metrizable-boxes",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 179, Lemma 2.8 and Theorem 2.9",
+      "pdf_pages": [
+        175,
+        175
+      ],
+      "kind": "construction",
+      "title": "Hereditary paracompactness of short box products",
+      "statement": "For regular infinite κ, a space with a compatible Hausdorff uniformity base ordered by reverse inclusion in type κ is paracompact. Full box products of fewer than κ spaces with such bases again have such a base and are hereditarily paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The factors are Tychonoff; each admits the indicated κ-ordered compatible uniformity base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-van-douwen-nonnormal-complete-metric-box",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 180, Example 2.10",
+      "pdf_pages": [
+        176,
+        176
+      ],
+      "kind": "existence",
+      "title": "A nonnormal box of separable complete metric spaces",
+      "statement": "The product of the irrationals with the full countable box power of ω + 1 is nonnormal. This is a full box product of separable completely metrizable factors, with just the irrational factor noncompact.",
+      "properties": [
+        "P000006",
+        "P000221",
+        "~P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The mapped output is the box product."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Douwen [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-nabla-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 181–182, Definition 3.1 and Lemmas 3.2–3.4",
+      "pdf_pages": [
+        177,
+        178
+      ],
+      "kind": "construction",
+      "title": "Reduced boxes modulo finite differences",
+      "statement": "The quotient of a countable full box product modulo equality except at finitely many coordinates is a P-space. Compatible uniformities on the factors induce a compatible uniformity with a cofinal family of clopen equivalence relations on the quotient.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-nabla-paracompact-criterion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 183–184, Nabla Lemma 3.6",
+      "pdf_pages": [
+        179,
+        180
+      ],
+      "kind": "construction",
+      "title": "Testing paracompactness through the reduced box",
+      "statement": "For countably many locally compact paracompact Tychonoff factors, their box product is paracompact iff their reduced box modulo finite coordinate changes is paracompact. This holds iff the reduced box of each family of compact subspaces of the factors is paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-compact-closed-gdelta-partition-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 184, Lemma 4.1",
+      "pdf_pages": [
+        180,
+        180
+      ],
+      "kind": "implication",
+      "title": "Bound on partitions of compact spaces by closed Gδ sets",
+      "statement": "A compact Hausdorff space has no partition into more than continuum many nonempty closed Gδ sets.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The compact space satisfies the chapter’s blanket separation conventions."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-compact-box-lindelof-degree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 186, Theorem 4.2",
+      "pdf_pages": [
+        182,
+        182
+      ],
+      "kind": "implication",
+      "title": "Lindelöf degree bound for paracompact boxes of compact factors",
+      "statement": "A paracompact full box product of countably many infinite nondiscrete compact Hausdorff factors has Lindelöf degree exactly 𝔠.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000006"
+      ],
+      "ensures": [
+        "~P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is a full box product of countably many infinite nondiscrete compact Hausdorff factors."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-gdelta-modification-reduced-box",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 186, Lemma 4.4",
+      "pdf_pages": [
+        182,
+        182
+      ],
+      "kind": "construction",
+      "title": "A closed copy of a Gδ modification in a reduced box",
+      "statement": "For infinite nondiscrete Tychonoff X, the topology generated by its Gδ sets embeds as a closed subspace of the reduced box of countably many copies of X, by taking the classes of constant sequences.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-nonnormality-not-needed-nonparacompact-compact-box",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 186–187, Example 4.5",
+      "pdf_pages": [
+        182,
+        183
+      ],
+      "kind": "existence",
+      "title": "A box power of a compact space that fails paracompactness",
+      "statement": "The full countable box power of the Stone–Čech compactification of a discrete space of size 𝔠⁺ is not paracompact. The proof uses the closed discrete original set in its Gδ modification and the bound from Theorem 4.2.",
+      "properties": [
+        "P000006",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The witness is the box power."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The exclusion of measurable size in the ultrafilter argument should be rechecked when reusing the construction.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-ordinal-box-lindelof-degree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 187, Theorem 4.6",
+      "pdf_pages": [
+        183,
+        183
+      ],
+      "kind": "construction",
+      "title": "Countable boxes of compact ordinals",
+      "statement": "The Gδ modification of a countable full box product of compact ordinal spaces is paracompact. Both the original box and its Gδ modification have Lindelöf degree 𝔠.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-p-space-small-lindelof-degree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 188, Lemma 5.1",
+      "pdf_pages": [
+        184,
+        184
+      ],
+      "kind": "implication",
+      "title": "Paracompact P-spaces of small Lindelöf degree",
+      "statement": "An infinite nondiscrete Tychonoff P-space of Lindelöf degree ℵ₁ is paracompact. The proof refines a clopen cover of size ℵ₁ by pairwise disjoint open sets.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000147"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Lindelöf degree exactly ℵ₁, and the space is infinite and nondiscrete."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-ch-compact-box-paracompact-criterion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 188, Theorem 5.2",
+      "pdf_pages": [
+        184,
+        184
+      ],
+      "kind": "construction",
+      "title": "Lindelöf-degree criterion for paracompact boxes under CH",
+      "statement": "Under CH, a countable full box product of infinite nondiscrete compact Hausdorff factors is paracompact exactly when its Lindelöf degree is 𝔠.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-box-compact-weight-omega2-nonnormal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 188–190, Example 5.3",
+      "pdf_pages": [
+        184,
+        186
+      ],
+      "kind": "existence",
+      "title": "A nonnormal box power of compact factors",
+      "statement": "The countable full box power of the compact Hausdorff cube [0,1]^ℵ₂ is not normal. The proof finds a nonnormal closed subspace in a Gδ modification.",
+      "properties": [
+        "P000006",
+        "~P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The witness is the box power; its compact factor has weight ℵ₂."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-historical-ordinal-box-paracompactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 190, Discussion following Example 5.3",
+      "pdf_pages": [
+        186,
+        186
+      ],
+      "kind": "open-question",
+      "title": "Historical question about paracompact boxes of compact ordinals",
+      "statement": "The chapter asks whether paracompactness of countable box products of compact ordinal spaces can be proved without CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-small-compact-box-paracompactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 191–192, Theorem 5.7 and Corollary 5.8",
+      "pdf_pages": [
+        187,
+        188
+      ],
+      "kind": "construction",
+      "title": "Cardinal hypotheses for paracompact compact-factor boxes",
+      "statement": "A full box product of countably many infinite nondiscrete compact Hausdorff factors is paracompact in any of the following three cases: 𝔡 = ℵ₁ and all weights at most ℵ₁; 𝔟 = 𝔡, factors first countable and all weights at most ℵ₁; or 𝔟 = 𝔠 and factors first countable. The corollary gives paracompactness for first countable factors of weight at most ℵ₁ when 𝔠 ≤ ℵ₂.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Three separate sufficient hypotheses as stated, with separate weight and first-countability requirements; see also corollary."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR conflates the bounding and dominating symbols and flattens the comparison in the corollary.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_03_04-ccc-iteration-compact-metric-boxes",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch4",
+      "locator": "p. 196–197, Theorem 6.7",
+      "pdf_pages": [
+        192,
+        193
+      ],
+      "kind": "construction",
+      "title": "Paracompact compact metric boxes in an iterated extension",
+      "statement": "In the specified finite-support ccc iteration of length of uncountable cofinality over a countable transitive ZFC model, countable full box products of compact metrizable spaces are paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "The extension is a finite-support ccc iterated extension over a countable transitive model with the setup in §6."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The theorem refers to a preceding definition of the iteration. Confirm any additional successor-stage nontriviality hypothesis before applying to an arbitrary iteration.",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Historical open questions are reported with their source-era status. Several formulas require visual verification and are flagged individually."
+  ]
+}

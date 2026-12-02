@@ -1,0 +1,1662 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_21_22",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch21",
+      "title": "Applications of the Proper Forcing Axiom",
+      "locator": "pp. 913–959, §§0–9 and references",
+      "pdf_pages": [
+        888,
+        933
+      ],
+      "status": "screened",
+      "notes": "Screened all sections. §§0–2 set up proper forcing, §§3–5 supply the main topological applications, §§6–9 concentrate on order embeddings, trees, reflection and consistency. No chapter-wide separation convention was identified."
+    },
+    {
+      "unit": "ch22",
+      "title": "Borel Measures",
+      "locator": "pp. 961–1043, §§1–15 and references",
+      "pdf_pages": [
+        934,
+        1015
+      ],
+      "status": "screened",
+      "notes": "Screened each section. Spaces are Hausdorff by §2, and for §14 also completely regular. Borel measures in the chapter are locally finite. Sections 1–3, 6–9, and 14–15 substantially concern technical measure properties outside the vocabulary. Real-valued measurability follows the chapter’s upward-closed convention (existence of a diffuse probability on the full power set)."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_21_22-club-zero",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch21",
+      "locator": "pp. 926 and 928, §3 discussion and Theorem 3.5",
+      "pdf_pages": [
+        900,
+        902
+      ],
+      "kind": "construction",
+      "title": "Club-zero subspace and the uncountable Baire condition",
+      "statement": "Let X be the subspace of the product of ω₁ copies of the discrete two-point space consisting of functions whose zero set contains a club. Under PFA, X is ω₁-Baire. In a ccc extension of a CH ground model, X fails ω₁-Baireness, including the usual construction of an MA model from CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "PFA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The asserted ω₁-Baire condition is stronger than ordinary Baire; the model-specific negative assertion is not a general consequence of MA.",
+      "evidence": "image-checked",
+      "evidence_notes": "The superscript on the left in the source means functions from ω₁ to 2.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Broverman, Ginsburg, Kunen and Tall (1978)"
+      ],
+      "review": "corrected",
+      "review_notes": "Page 926 gives failure in the ccc extension of a CH ground model. Theorem 3.5 actually appears on p. 928 and asks the reader to supply its PFA proof. Images verify both occurrences of the product notation."
+    },
+    {
+      "id": "hb_21_22-stone-image-small",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch21",
+      "locator": "p. 934, remark before Corollary 4.6",
+      "pdf_pages": [
+        908,
+        908
+      ],
+      "kind": "construction",
+      "title": "Small compacta as images of the Stone–Čech remainder",
+      "statement": "Under MA every compact Hausdorff space of weight strictly less than the continuum is a continuous image of βω minus ω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The compact-space statement appears after a Boolean algebra argument; check the scope of the indicated argument for general compacta and verify the inequality in the original.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-stone-image-failure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch21",
+      "locator": "p. 934, Corollary 4.6(b)",
+      "pdf_pages": [
+        908,
+        908
+      ],
+      "kind": "existence",
+      "title": "Compactum outside the images of the Stone–Čech remainder",
+      "statement": "Under PFA there is a compact Hausdorff space of weight continuum which is not a continuous image of βω minus ω. The chapter also reports relative consistency of the negation with ¬CH.",
+      "properties": [
+        "P000003",
+        "P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "PFA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The weight and restriction on continuous images are retained in prose.",
+      "evidence": "needs-check",
+      "evidence_notes": "Check the typography of the weight and remainder on the source image.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-no-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch21",
+      "locator": "p. 935, introduction to §5",
+      "pdf_pages": [
+        909,
+        909
+      ],
+      "kind": "nonexistence",
+      "title": "Exclusion of S-spaces under PFA",
+      "statement": "PFA implies that no regular Hausdorff hereditarily separable space fails to be hereditarily Lindelöf. The chapter notes that MA(ω₁) together with TOP suffices.",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "PFA"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Roitman, Handbook chapter 7"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ccc-separable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 970, §4.4(i)",
+      "pdf_pages": [
+        942,
+        942
+      ],
+      "kind": "implication",
+      "title": "Separability gives the countable chain condition",
+      "statement": "A separable Hausdorff space has the countable chain condition.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000026"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ch-baire",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 970, Proposition 4.5",
+      "pdf_pages": [
+        942,
+        942
+      ],
+      "kind": "construction",
+      "title": "Countable product of the compact ordinal interval",
+      "statement": "CH is equivalent to the assertion that fewer than continuum open dense sets in each nonempty compact Hausdorff space have nonempty intersection. For the reverse direction the counterexample is the countable power of the ordinal interval [0,ω₁], using the dense requirements that each isolated ordinal appear as a coordinate.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Confirm the cardinal inequality and ordinal product on the image.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 971, Theorem 4.8",
+      "pdf_pages": [
+        943,
+        943
+      ],
+      "kind": "implication",
+      "title": "Point-countable families in locally compact ccc spaces",
+      "statement": "Under MA and ¬CH, every point-countable family of open subsets of a locally compact Hausdorff ccc space is countable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000029"
+      ],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The restriction on open families has no pinned property ID.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-metal-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 971, Corollary 4.9",
+      "pdf_pages": [
+        943,
+        943
+      ],
+      "kind": "implication",
+      "title": "Locally compact ccc metalindelöf spaces are Lindelöf",
+      "statement": "Under MA and ¬CH, locally compact Hausdorff metalindelöf ccc spaces are Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000083",
+        "P000029"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-metal-local-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 972, Corollary 4.10",
+      "pdf_pages": [
+        944,
+        944
+      ],
+      "kind": "implication",
+      "title": "Locally ccc metalindelöf spaces are paracompact",
+      "statement": "Under MA and ¬CH, locally compact Hausdorff metalindelöf spaces that are locally ccc are paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000083"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Each point has a ccc neighborhood."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Local ccc is retained as a condition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-sorgenfrey-measure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 973, Example 5.2",
+      "pdf_pages": [
+        945,
+        945
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey interval with a non-Radon probability",
+      "statement": "The lower-limit interval [0,1) is hereditarily Lindelöf, has the usual Borel sets, and has only countable compact subsets. Its Lebesgue probability is regular and τ-additive, but is not Radon.",
+      "properties": [
+        "P000003",
+        "P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Measure properties and countable compact subspaces are retained in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kelley (1955), problem K, p. 59"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-split-measure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 974, Example 5.3",
+      "pdf_pages": [
+        946,
+        946
+      ],
+      "kind": "existence",
+      "title": "Split interval and its nonmeasurable half",
+      "statement": "The compact Hausdorff split interval is hereditarily Lindelöf and has a fully supported outer regular Radon measure obtained from Lebesgue measure. One of the two half-intervals is not measurable for the induced outer measure.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The measure and nonmeasurability are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Alexandroff and Urysohn (1929), Ch. V, §1.3"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-bernstein-measure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 974, Example 5.4",
+      "pdf_pages": [
+        946,
+        946
+      ],
+      "kind": "existence",
+      "title": "Bernstein subspace with non-Radon measure",
+      "statement": "A Bernstein subset of [0,1] in its Euclidean topology is Hausdorff, second countable and metrizable, with only countable compact subspaces. The chapter’s restriction of Lebesgue measure gives a fully supported regular τ-additive Borel measure that fails to be Radon.",
+      "properties": [
+        "P000003",
+        "P000027",
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Bernstein condition and measure behavior are retained in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hewitt and Stromberg [1965], (10.54), p. 146 (existence of Bernstein sets)"
+      ],
+      "review": "corrected",
+      "review_notes": "The construction uses a Bernstein subset of [0,1] and the restriction in Construction 3.5. The source does not introduce an additional normalization step. Its outer measure is already one since its complement has inner measure zero."
+    },
+    {
+      "id": "hb_21_22-dieudonne",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 974–975, Example 5.5",
+      "pdf_pages": [
+        946,
+        947
+      ],
+      "kind": "construction",
+      "title": "Club measure on an ordinal and its compactification",
+      "statement": "On a limit ordinal of uncountable cofinality with its order topology, the measure assigning value one exactly to Borel sets containing a club is locally trivial and regular. Extension by zero to the top point produces a weakly τ-additive, nonregular finite measure on the compact ordinal interval.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Dieudonné (1939)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-measurable-discrete",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 975, Example 5.6",
+      "pdf_pages": [
+        947,
+        947
+      ],
+      "kind": "construction",
+      "title": "One-point compactification of a measurable discrete space",
+      "statement": "A diffuse Borel probability on a discrete space of real-valued measurable cardinality is regular and locally trivial. Its extension by zero to the one-point compactification is weakly τ-additive and fails regularity, Radon inner regularity and τ-additivity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The discrete cardinal carries a diffuse probability on its full power set."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-jkr",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 976, Example 5.8",
+      "pdf_pages": [
+        948,
+        948
+      ],
+      "kind": "existence",
+      "title": "JKR topology extending the real line topology",
+      "statement": "Under CH the Juhász–Kunen–Rudin refinement of the Euclidean topology on ℝ is first countable, locally countable, locally compact, zero-dimensional, perfectly normal and hereditarily separable. It has the same Borel sets as the Euclidean line, but Lebesgue measure becomes locally trivial and fails weak τ-additivity.",
+      "properties": [
+        "P000003",
+        "P000028",
+        "P000093",
+        "P000130",
+        "P000050",
+        "P000015",
+        "P000180",
+        "P000166"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The shared Borel sets and the bad measure are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Juhász, Kunen and Rudin (1976)",
+        "Roitman, Handbook chapter 7, §4.1"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ostaszewski",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 976–977, Example 5.9",
+      "pdf_pages": [
+        948,
+        949
+      ],
+      "kind": "existence",
+      "title": "Ostaszewski’s locally countable topology",
+      "statement": "Diamond gives a first-countable, locally countable, locally compact, zero-dimensional, perfectly normal, hereditarily separable topology on ω₁. Open sets are countable or cocountable, giving a locally trivial non-Radon regular Borel probability.",
+      "properties": [
+        "P000003",
+        "P000028",
+        "P000093",
+        "P000130",
+        "P000050",
+        "P000015",
+        "P000180",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Open-set dichotomy and measure data are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Ostaszewski (1976)",
+        "Roitman, Handbook chapter 7, §5.3"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-kunen-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 977–980, Example 5.10, Claims 1–3",
+      "pdf_pages": [
+        949,
+        952
+      ],
+      "kind": "existence",
+      "title": "Kunen’s compact L-space",
+      "statement": "Under CH there is a zero-dimensional first-countable compact Hausdorff hereditarily Lindelöf ccc space of size ℵ₁, without isolated points and without a countable dense subset. It bears a diffuse Radon probability whose null sets are precisely the nowhere dense sets; those sets are second countable.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000050",
+        "P000028",
+        "P000131",
+        "P000029",
+        "P000114",
+        "~P000139",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The null-set and subspace properties are retained in the prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kunen (1981)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-density",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 980–981, Example 5.11, Claims 2–3",
+      "pdf_pages": [
+        952,
+        953
+      ],
+      "kind": "existence",
+      "title": "Countable chain condition in the density topology",
+      "statement": "The Lebesgue density topology on ℝ is regular T₁ and ccc, and has a coarser separable metrizable topology. In it the Lebesgue null sets, nowhere dense sets and closed discrete sets coincide. Each subspace is a union of a closed discrete subset and a ccc subset.",
+      "properties": [
+        "P000005",
+        "P000029",
+        "P000166"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Subspace decomposition and measure correspondence are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Oxtoby (1971), Theorems 22.5, 22.6, 22.9",
+        "Tall (1976)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-sierpinski-density",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 981, Example 5.11, Claims 4–6",
+      "pdf_pages": [
+        953,
+        953
+      ],
+      "kind": "existence",
+      "title": "Sierpiński sets as L-spaces",
+      "statement": "In the real line with the density topology, the nonseparable hereditarily Lindelöf subspaces are exactly the Sierpiński sets. CH gives such a subspace of [0,1] with a fully supported regular τ-additive Borel measure.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "~P000026",
+        "P000166"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The subspace criterion is unconditional; the existence assertion uses CH.",
+      "evidence": "needs-check",
+      "evidence_notes": "Claim 5 as extracted seems to select points inside individual null sets instead of outside the accumulated union. Inspect the printed proof before using it; the statement is separate from this issue.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tall (1976)",
+        "Sierpiński (1934)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-nonregular-bernstein",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 985, Example 6.12",
+      "pdf_pages": [
+        957,
+        957
+      ],
+      "kind": "existence",
+      "title": "Second-countable nonregular refinement from a Bernstein set",
+      "statement": "Refine the Euclidean topology of the unit interval by making a Bernstein set open. The space is Hausdorff and second countable but fails regularity.",
+      "properties": [
+        "P000003",
+        "P000027",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-compact-weak-measure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 986, Proposition 7.2 and Example 7.3",
+      "pdf_pages": [
+        958,
+        958
+      ],
+      "kind": "implication",
+      "title": "Compactness gives weak Borel measure completeness",
+      "statement": "Every compact Hausdorff space is weakly Borel measure-complete; the compact ordinal interval [0,ω₁] fails full Borel measure completeness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Both measure completeness notions are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-borel-small-pseudoc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 993, Theorem 8.8",
+      "pdf_pages": [
+        965,
+        965
+      ],
+      "kind": "implication",
+      "title": "Countable pseudocharacter and Borel completeness",
+      "statement": "In a Hausdorff space with Gδ singletons, weak Borel completeness for two-valued measures implies Borel completeness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000191"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Weakly Borel-complete for two-valued measures."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Measure completeness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-haydon",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1033, Example 14.9 (construction in 5.7, further properties in 8.9)",
+      "pdf_pages": [
+        1005,
+        1005
+      ],
+      "kind": "existence",
+      "title": "Haydon’s realcompact space is not measure-compact",
+      "statement": "Haydon’s subspace of an ordinal times a Euclidean subspace is realcompact but fails Baire measure-compactness.",
+      "properties": [
+        "P000006",
+        "P000162"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Measure-compactness is unmapped. The locator cross-reference to 5.1 appears erroneous since the construction is 5.7.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Haydon (1974)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-haydon-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1033, Example 14.9",
+      "pdf_pages": [
+        1005,
+        1005
+      ],
+      "kind": "existence",
+      "title": "First-countable hereditarily realcompact Haydon space",
+      "statement": "Under CH Haydon’s realcompact, non-measure-compact space is first countable and hereditarily realcompact.",
+      "properties": [
+        "P000006",
+        "P000028",
+        "P000215"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The negative measure property is unmapped; source’s final internal reference to hereditary realcompactness appears to point to the wrong item.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-haydon-refinability",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1001, comment following Example 10.5",
+      "pdf_pages": [
+        973,
+        973
+      ],
+      "kind": "construction",
+      "title": "Covering failure in Haydon’s construction",
+      "statement": "Projection of a weakly δθ-refinable subspace of a product along a second-countable factor preserves weak δθ-refinability (Lemma 10.4). The ordinal factor of Haydon’s space fails this covering condition, so Haydon’s space does also.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the OCR rendering of the weak δθ-refinability notation.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-compact-pre-radon",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1004, Proposition 11.3",
+      "pdf_pages": [
+        976,
+        976
+      ],
+      "kind": "implication",
+      "title": "Compact spaces are pre-Radon",
+      "statement": "Every compact Hausdorff space is pre-Radon. A space is Radon precisely when it is pre-Radon and Borel measure-complete.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The measure properties are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-regular-analytic",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1007–1008, Proposition 11.12 and Corollary 11.14",
+      "pdf_pages": [
+        979,
+        980
+      ],
+      "kind": "implication",
+      "title": "Regular K-analytic spaces are normal and Lindelöf",
+      "statement": "K-analytic Hausdorff spaces are Lindelöf. With regularity they are also normal and pre-Radon.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000018",
+        "P000013"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "K-analytic in the article’s compact-valued upper semicontinuous sense."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "K-analyticity and pre-Radon are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-cech-prerad",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1007, discussion before Theorem 11.10",
+      "pdf_pages": [
+        979,
+        979
+      ],
+      "kind": "implication",
+      "title": "Čech completeness gives pre-Radon",
+      "statement": "Every Čech-complete Tychonoff space is pre-Radon because it is a Borel subset of its Stone–Čech compactification.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000063"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Pre-Radon is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "corrected",
+      "review_notes": "The paragraph before Theorem 11.10 explicitly draws this consequence of Corollary 11.8. Chapter-wide Hausdorffness is included in Tychonoff, which is already implied by the P063 definition."
+    },
+    {
+      "id": "hb_21_22-metric-radon",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1007, Theorem 11.10",
+      "pdf_pages": [
+        979,
+        979
+      ],
+      "kind": "implication",
+      "title": "Radon criterion for complete metric spaces",
+      "statement": "A completely metrizable space is Radon if it has no discrete subspace of real-valued measurable cardinality.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "No discrete subspace of real-valued measurable cardinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Radon is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Marczewski and Sikorski (1948)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-radon-lc-metal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1009, Theorem 11.18",
+      "pdf_pages": [
+        981,
+        981
+      ],
+      "kind": "implication",
+      "title": "Radon criterion for locally compact hereditary metalindelöf spaces",
+      "statement": "Under MA and ¬CH, locally compact hereditarily metalindelöf Hausdorff spaces are Radon if ccc, or if locally ccc with no discrete subspace of real-valued measurable cardinality.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130"
+      ],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Hereditarily metalindelöf.",
+        "Either ccc, or locally ccc and without a discrete subspace of real-valued measurable cardinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Disjunctive hypotheses and Radon are retained in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-lc-metal-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1009–1010, Examples 11.20–11.21",
+      "pdf_pages": [
+        981,
+        982
+      ],
+      "kind": "existence",
+      "title": "Locally compact ccc non-Radon space",
+      "statement": "Under CH there is a locally compact Hausdorff hereditarily metalindelöf ccc space which is not Radon. The weaker local-ccc version uses the compact Kunen example and the ordinal ω₁; replacing the ordinal factor by the JKR space yields the ccc version.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000083",
+        "P000029"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Heredity and the negative measure property are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-refined-duplicate",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1010, Construction 11.22",
+      "pdf_pages": [
+        982,
+        982
+      ],
+      "kind": "construction",
+      "title": "Compact duplicate accommodating a finer locally compact topology",
+      "statement": "Given a compact Hausdorff topology and a finer locally compact topology on the same set, a two-layer topology gives a compact Hausdorff space embedding both, with the finer layer open and with the global character of the original compact space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-compact-nonradon",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1011, Example 11.24 and following note",
+      "pdf_pages": [
+        983,
+        983
+      ],
+      "kind": "existence",
+      "title": "First-countable compact Hausdorff non-Radon space",
+      "statement": "The duplicate of the Euclidean interval using the finer JKR topology gives a first-countable compact Hausdorff non-Radon space under CH. The chapter separately reports that Fremlin found a suitable finer locally compact topology in ZFC.",
+      "properties": [
+        "P000003",
+        "P000028",
+        "P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Radon is unmapped; the ZFC refinement is reported rather than constructed.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "D. H. Fremlin, communication reported after Example 11.24"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-radon-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1011–1014, Example 11.26",
+      "pdf_pages": [
+        983,
+        986
+      ],
+      "kind": "construction",
+      "title": "Two perfectly normal compact Radon spaces with non-Radon product",
+      "statement": "Under CH two zero-dimensional perfectly normal compact Hausdorff spaces are Radon but their product is not. An indicated Borel relative diagonal has the Euclidean Borel algebra and only countable compact subsets, so supports a non-Radon probability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-measure-support-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1015, Corollary 12.2",
+      "pdf_pages": [
+        987,
+        987
+      ],
+      "kind": "implication",
+      "title": "Full support of a σ-finite measure implies ccc",
+      "statement": "A Hausdorff space that is the support of a σ-finite Borel measure has ccc.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is the support of a σ-finite Borel measure."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The measure hypothesis is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-tangent-grid",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1016–1018, Example 12.7 and paragraph following it",
+      "pdf_pages": [
+        988,
+        990
+      ],
+      "kind": "existence",
+      "title": "Separable submetacompact space that is not metalindelöf",
+      "statement": "A zero-dimensional locally compact separable Hausdorff space with a dense countable grid of isolated points and an uncountable closed discrete remainder is hereditarily submetacompact and fails metalindelöfness, metacompactness and Lindelöfness. All open sets are Fσ.",
+      "properties": [
+        "P000003",
+        "P000050",
+        "P000130",
+        "P000026",
+        "P000194",
+        "~P000083",
+        "~P000031",
+        "~P000018",
+        "P000227"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The hereditary covering conclusion is stronger than its mapped counterpart.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-kunen-grid",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1019–1020, Example 12.12",
+      "pdf_pages": [
+        991,
+        992
+      ],
+      "kind": "existence",
+      "title": "Locally compact metalindelöf nonmetacompact space",
+      "statement": "Under CH, inflating the countable grid of isolated points of Example 12.7 by copies of Kunen’s compactum gives a locally compact zero-dimensional space of size ℵ₁ which is hereditarily metalindelöf and submetacompact, but not metacompact.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000050",
+        "P000114",
+        "P000083",
+        "P000194",
+        "~P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Heredity and the Radon-measure obstruction to outer regularity are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ordinal-weak-refine",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1021, Corollary 13.5",
+      "pdf_pages": [
+        993,
+        993
+      ],
+      "kind": "existence",
+      "title": "The first uncountable ordinal fails weak refinement",
+      "statement": "The first uncountable ordinal with its order topology is not weakly δθ-refinable.",
+      "properties": [
+        "P000003",
+        "P000133",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The failed covering property is unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "The Greek letters of weak refinement are OCR-corrupted.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-lc-hs-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1023, proof of Proposition 13.11",
+      "pdf_pages": [
+        995,
+        995
+      ],
+      "kind": "implication",
+      "title": "Locally compact hereditarily separable spaces are Lindelöf",
+      "statement": "Under MA and ¬CH a locally compact hereditarily separable Hausdorff space is Lindelöf. The proof invokes the absence of an S-space in its one-point compactification.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000180"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Roitman, Handbook chapter 7, §6.4, comment 5"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-s-nonsigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1024–1029, Example 13.14",
+      "pdf_pages": [
+        996,
+        1001
+      ],
+      "kind": "existence",
+      "title": "Perfectly normal locally compact S-space with a non-σ-finite measure",
+      "statement": "Under CH a refinement elaborating the JKR example gives a zero-dimensional first-countable locally compact perfectly normal S-space, carrying a diffuse outer regular Radon measure which is not σ-finite.",
+      "properties": [
+        "P000003",
+        "P000050",
+        "P000028",
+        "P000130",
+        "P000015",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The measure properties are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-realcompact-measure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1032, Theorem 14.5",
+      "pdf_pages": [
+        1004,
+        1004
+      ],
+      "kind": "implication",
+      "title": "Two-valued Baire measure characterization of realcompactness",
+      "statement": "A Tychonoff space is realcompact exactly when every two-valued Baire probability has nonempty support, equivalently when every such probability is a Baire Dirac measure.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000162"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Equivalent measure formulations are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-hereditary-realcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1032, Proposition 14.8",
+      "pdf_pages": [
+        1004,
+        1004
+      ],
+      "kind": "implication",
+      "title": "Realcompactness is hereditary in the Gδ-point case",
+      "statement": "A realcompact space with Gδ singletons is hereditarily realcompact.",
+      "properties": [],
+      "requires": [
+        "P000162",
+        "P000191"
+      ],
+      "ensures": [
+        "P000215"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-sorgenfrey-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1033, Example 14.10",
+      "pdf_pages": [
+        1005,
+        1005
+      ],
+      "kind": "existence",
+      "title": "Hereditarily realcompact Sorgenfrey square",
+      "statement": "The square of the lower-limit interval is hereditarily realcompact and hereditarily weakly θ-refinable, but fails Baire measure-compactness. The additional assertion of Borel measure completeness requires that the continuum not be real-valued measurable.",
+      "properties": [
+        "P000006",
+        "P000215"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Measure and weak hereditary refinement properties are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Moran (1968)",
+        "Lutzer (1972)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-dowker-realcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1036, comment after Corollary 14.15",
+      "pdf_pages": [
+        1008,
+        1008
+      ],
+      "kind": "existence",
+      "title": "Rudin’s Dowker space is not realcompact",
+      "statement": "Rudin’s Dowker space is normal Hausdorff and fails countable paracompactness and realcompactness, although it is closed-complete in the chapter’s measure sense.",
+      "properties": [
+        "P000007",
+        "~P000032",
+        "~P000162"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Closed completeness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Simon (1971)",
+        "Rudin (1971)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-measure-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1038–1039, Theorem 15.3 and results 15.4–15.8",
+      "pdf_pages": [
+        1010,
+        1011
+      ],
+      "kind": "construction",
+      "title": "Baire measure-compactness of real and integer powers",
+      "statement": "For a cardinal κ, ℝ^κ and the κth power of the discrete positive integers are measure-compact exactly when, in every Hausdorff space with a Radon measure, every κ-indexed family of null Borel sets has union of inner measure zero. Both powers fail at κ = c. Under MA both are measure-compact for κ < c. In particular at κ = ω₁ both fail under CH and both hold under MA plus ¬CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "image-checked",
+      "evidence_notes": "Theorem 15.3 uses the subscript star for inner measure; Corollaries 15.5, 15.7 and 15.8 display the respective hypotheses.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "corrected",
+      "review_notes": "The images distinguish inner measure from outer measure. The quantified Radon measure can live on any Hausdorff space by the chapter convention. The first two assertions and the threshold at c are unconditional, while the ω₁ specializations have their own axioms."
+    },
+    {
+      "id": "hb_21_22-compact-bad-ordinal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 986, Example 7.3, citing Example 5.5",
+      "pdf_pages": [
+        958,
+        958
+      ],
+      "kind": "existence",
+      "title": "Weak Borel measure completeness without full completeness",
+      "statement": "The compact Hausdorff ordinal interval ending at ω₁ is weakly Borel measure-complete but not Borel measure-complete.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000133",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The distinction between the measure properties is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ccc-partial-open",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 972, Theorem 4.13(iv)",
+      "pdf_pages": [
+        944,
+        944
+      ],
+      "kind": "construction",
+      "title": "The continuum is not real-valued measurable under MA",
+      "statement": "Under MA the power set of a discrete set of size continuum cannot support a diffuse probability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kunen (1968)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-realcompact-inheritance",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1032, Proposition 14.7",
+      "pdf_pages": [
+        1004,
+        1004
+      ],
+      "kind": "construction",
+      "title": "Baire and closed subspaces of a realcompact space",
+      "statement": "A closed subspace or a Baire-measurable subspace of a realcompact Tychonoff space is realcompact. The analogous inheritance holds for measure-compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-normal-realcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "pp. 1035–1036, Corollary 14.15",
+      "pdf_pages": [
+        1007,
+        1008
+      ],
+      "kind": "implication",
+      "title": "Realcompactness criterion under countable paracompactness",
+      "statement": "For a countably paracompact normal Hausdorff space, realcompactness is equivalent both to weak Borel completeness and to closed completeness, using two-valued measures.",
+      "properties": [],
+      "requires": [
+        "P000007",
+        "P000032"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The two measure-theoretic predicates are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-first-tightness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1022, end of §13",
+      "pdf_pages": [
+        994,
+        994
+      ],
+      "kind": "implication",
+      "title": "First countability gives countable tightness",
+      "statement": "Every first-countable Hausdorff space has countable tightness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000028"
+      ],
+      "ensures": [
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-hs-tightness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1022, end of §13",
+      "pdf_pages": [
+        994,
+        994
+      ],
+      "kind": "implication",
+      "title": "Hereditary separability gives countable tightness",
+      "statement": "Every hereditarily separable Hausdorff space has countable tightness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000180"
+      ],
+      "ensures": [
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-split-square-duplicates",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1011, Example 11.25",
+      "pdf_pages": [
+        983,
+        983
+      ],
+      "kind": "construction",
+      "title": "Split-interval square and its uncountable discrete set",
+      "statement": "The square of the compact split interval has a continuum-sized discrete subset, is hereditarily weakly θ-refinable, and is Radon exactly when the continuum is not real-valued measurable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Check the Greek covering-property notation in the original.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Lutzer (1972)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_21_22-ccc-full-support-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch22",
+      "locator": "p. 1029, Theorem 13.15 with Corollary 13.8 and Example 13.14",
+      "pdf_pages": [
+        1001,
+        1001
+      ],
+      "kind": "construction",
+      "title": "Relative consistency of σ-finiteness for regular spaces",
+      "statement": "The chapter reports relative consistency with ZFC that every diffuse outer regular Radon measure on a regular Hausdorff space is σ-finite. Its Example 13.14 supplies a counterexample under CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The positive consistency argument is cited; no extra axiom is inferred solely from the citation.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Roitman, Handbook chapter 7, §7.2"
+      ],
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Section-range screening includes theorem statements and example openings; technical probability and forcing proofs were not independently audited.",
+    "Needs-check flags attach to exact places where notation, proof text or source scope deserves review."
+  ]
+}

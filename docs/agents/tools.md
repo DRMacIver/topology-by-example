@@ -6,6 +6,12 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `literature_index.py find --query 'property,~other property' [--text TERM]
+  [--source ID] [--direct] [--format json]`: retrieve unformalised textbook
+  reference leads across all π-Base properties. `check --complete` validates
+  records and the declared screening scope; `stats` and `coverage` report the
+  index. See [the index guide](../../notes/literature-index/README.md). This
+  tool never changes canonical knowledge or proves a study classification.
 - `chart_images_2e.py [--pdf PATH]`: reads the `steen-seebach-2e` PDF (default path in the
   script; see `work/refs/FILES.md`). `prepare` extracts and deskews the chart pages,
   fits cell grids and cuts strips into `work/<source>/charts/` (needs

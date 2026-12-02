@@ -1,0 +1,4932 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "enc_jk",
+  "source": "encyclopedia-general-topology",
+  "coverage": [
+    {
+      "unit": "j-1",
+      "title": "Descriptive set theory",
+      "locator": "417-418",
+      "pdf_pages": [
+        400,
+        401
+      ],
+      "status": "screened",
+      "notes": "Polish means separable completely metrizable. Baire property of a subset is distinct from Baireness of the subspace. Screened descriptive hierarchies and determinacy."
+    },
+    {
+      "unit": "j-2",
+      "title": "Consistency results in topology, I: Quotable principles",
+      "locator": "419-422",
+      "pdf_pages": [
+        402,
+        405
+      ],
+      "status": "screened",
+      "notes": "Relative consistency interleaved with direct deductions. The consistency proof for PFA uses a supercompact cardinal. CH, diamond, MA variants and OCA kept separate."
+    },
+    {
+      "unit": "j-3",
+      "title": "Consistency results in topology, II: Forcing and large cardinals",
+      "locator": "423-427",
+      "pdf_pages": [
+        406,
+        410
+      ],
+      "status": "screened",
+      "notes": "The opening distinguishes relative consistency from implication. A model specification is retained when the article supplies only a model and not a named-axiom deduction."
+    },
+    {
+      "unit": "j-4",
+      "title": "Digital topology",
+      "locator": "428-432",
+      "pdf_pages": [
+        411,
+        415
+      ],
+      "status": "screened",
+      "notes": "Digital adjacency connectivity is distinct from ordinary connectedness. Khalimsky topology, finite inverse systems and skew compactness are topological passages."
+    },
+    {
+      "unit": "j-5",
+      "title": "Computer science and topology",
+      "locator": "433-435",
+      "pdf_pages": [
+        416,
+        418
+      ],
+      "status": "screened",
+      "notes": "Application-driven account of graphical recognition and computation. Only general topological conclusions from its classical theorem examples indexed."
+    },
+    {
+      "unit": "j-6",
+      "title": "Non standard topology",
+      "locator": "436-438",
+      "pdf_pages": [
+        419,
+        421
+      ],
+      "status": "screened",
+      "notes": "Nonstandard enlargement and monads are auxiliary objects, with ordinary compactness and separation conclusions."
+    },
+    {
+      "unit": "j-7",
+      "title": "Topological games",
+      "locator": "439-442",
+      "pdf_pages": [
+        422,
+        425
+      ],
+      "status": "screened",
+      "notes": "Menger uses finite selections with union covering the space, and strategy means full-history strategy unless qualified. Historical game questions kept historical."
+    },
+    {
+      "unit": "j-8",
+      "title": "Fuzzy topological spaces",
+      "locator": "443-445",
+      "pdf_pages": [
+        426,
+        428
+      ],
+      "status": "screened",
+      "notes": "Fuzzy openness is distinct from ordinary openness. The ordinary-to-fuzzy comparison is retained and the internal categorical classification is screened."
+    },
+    {
+      "unit": "k-1",
+      "title": "Banach spaces and topology (I)",
+      "locator": "449-453",
+      "pdf_pages": [
+        429,
+        433
+      ],
+      "status": "screened",
+      "notes": "Banach norm topology default. Weak and weak-star topologies are explicitly separated. Abstract Banach-space properties are retained in prose when needed."
+    },
+    {
+      "unit": "k-2",
+      "title": "Banach spaces and topology (II)",
+      "locator": "454-458",
+      "pdf_pages": [
+        434,
+        438
+      ],
+      "status": "screened",
+      "notes": "Banach spaces are real unless specified. Renorming and Banach-space constructions are screened for consequences of weak and weak-star topology."
+    },
+    {
+      "unit": "k-3",
+      "title": "Measure theory, I",
+      "locator": "459-463",
+      "pdf_pages": [
+        439,
+        443
+      ],
+      "status": "screened",
+      "notes": "Topological Radon conditions are different from measure completeness. Relative consistency and the distinction between analytical spaces and analytic sets preserved."
+    },
+    {
+      "unit": "k-4",
+      "title": "Measure theory, II",
+      "locator": "464-469",
+      "pdf_pages": [
+        444,
+        449
+      ],
+      "status": "screened",
+      "notes": "All vector spaces real. Weak-star measure-space topologies and underlying-space topologies distinguished."
+    },
+    {
+      "unit": "k-5",
+      "title": "Polyhedra and complexes",
+      "locator": "470-473",
+      "pdf_pages": [
+        450,
+        453
+      ],
+      "status": "screened",
+      "notes": "Simplicial complexes carry either weak or strong topology as specified. Cellular approximation and simplicial set theory screened."
+    },
+    {
+      "unit": "k-6",
+      "title": "Homology",
+      "locator": "474-479",
+      "pdf_pages": [
+        454,
+        459
+      ],
+      "status": "screened",
+      "notes": "Mostly algebraic invariants, dualities and dimensions. Standard topological representation and Euclidean complement consequences indexed."
+    },
+    {
+      "unit": "k-7",
+      "title": "Homotopy, I",
+      "locator": "480-484",
+      "pdf_pages": [
+        460,
+        464
+      ],
+      "status": "screened",
+      "notes": "Arcwise connected is read as path connected when the discussion uses maps from the interval, and no stronger separation or injectivity assumption is inferred."
+    },
+    {
+      "unit": "k-8",
+      "title": "Homotopy, II",
+      "locator": "485-488",
+      "pdf_pages": [
+        465,
+        468
+      ],
+      "status": "screened",
+      "notes": "Mostly invariants and homotopy extension and lifting. The Whitehead implication is recorded with the CW hypothesis."
+    },
+    {
+      "unit": "k-9",
+      "title": "Shape theory",
+      "locator": "489-493",
+      "pdf_pages": [
+        469,
+        473
+      ],
+      "status": "screened",
+      "notes": "Shape equivalence is separate from homeomorphism and homotopy equivalence. Examples use metric compacta or compact Hausdorff spaces as indicated."
+    },
+    {
+      "unit": "k-10",
+      "title": "Manifold",
+      "locator": "494-496",
+      "pdf_pages": [
+        474,
+        476
+      ],
+      "status": "screened",
+      "notes": "Manifold here means Hausdorff locally Euclidean without second countability. For example the long ray is only mapped to locally half-Euclidean, not pi-Base manifold with boundary."
+    },
+    {
+      "unit": "k-11",
+      "title": "Infinite-dimensional topology",
+      "locator": "497-502",
+      "pdf_pages": [
+        477,
+        482
+      ],
+      "status": "screened",
+      "notes": "Hilbert and Hilbert-cube manifolds are infinite-dimensional modeled spaces, distinct from the finite-dimensional pi-Base properties. AR and ANR are outside the pinned property vocabulary."
+    }
+  ],
+  "entries": [
+    {
+      "id": "enc_jk-j-1-polish",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "417",
+      "pdf_pages": [
+        400,
+        400
+      ],
+      "kind": "equivalence",
+      "title": "Polish",
+      "statement": "A Polish space is precisely a separable completely metrizable space",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000055"
+      ],
+      "ensures": [
+        "P000116"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-1-analytic-continuum",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "417",
+      "pdf_pages": [
+        400,
+        400
+      ],
+      "kind": "construction",
+      "title": "Analytic continuum",
+      "statement": "An uncountable analytic subset of a Polish space contains a homeomorphic copy of Cantor space, and therefore has cardinality continuum",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-1-analytic-operations",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "417",
+      "pdf_pages": [
+        400,
+        400
+      ],
+      "kind": "construction",
+      "title": "Analytic operations",
+      "statement": "Analytic subsets of Polish spaces are preserved by continuous images into Polish spaces and by countable unions and intersections; the paper gives a projection characterization",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-lusin",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "existence",
+      "title": "Lusin",
+      "statement": "Under CH an uncountable subspace of the real line meeting every nowhere dense set in a countable set is obtained by a transfinite enumeration of closed nowhere dense sets",
+      "properties": [
+        "P000097",
+        "P000114",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-strongly-infinite-dimensional",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "existence",
+      "title": "Strongly infinite dimensional",
+      "statement": "Under CH a transfinite construction gives a strongly infinite dimensional subspace of the Hilbert cube all of whose finite dimensional subsets are countable",
+      "properties": [
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Dimension conditions fall outside the property vocabulary",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-jones",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "implication",
+      "title": "Jones",
+      "statement": "The stated cardinal inequality makes each closed discrete subspace of a separable normal T1 space countable by Jones’ lemma",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000013",
+        "P000026"
+      ],
+      "ensures": [
+        "P000198"
+      ],
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-separable-moore",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "implication",
+      "title": "Separable moore",
+      "statement": "CH makes separable normal Moore spaces metrizable",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-normal-moore",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "existence",
+      "title": "Normal moore",
+      "statement": "CH yields a nonmetrizable normal Moore space, necessarily nonseparable by the previous result",
+      "properties": [
+        "P000113",
+        "P000013",
+        "~P000053",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 16"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ma-category",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "420 §2",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "construction",
+      "title": "Ma category",
+      "statement": "Under MA any union of fewer than continuum nowhere dense subsets of a compact Hausdorff ccc space has dense complement",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ma-compact-s",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "420 §2",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "nonexistence",
+      "title": "Ma compact s",
+      "statement": "Under MA and failure of CH there is no compact Hausdorff hereditarily separable space with a non-Lindelöf subspace",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The article defines S-spaces on p. 419 using failure of Lindelöfness, then speaks of compact S-spaces. The mapped interpretation of the latter is compact hereditarily separable and not hereditarily Lindelöf.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The article uses a literal non-Lindelöf S-space definition on p. 419, then refers to compact S-spaces on pp. 420–421. Those uses are inconsistent if read literally. The mapped intended hereditary meaning is explicit in the paraphrase. The compact result is asserted under the joint hypothesis."
+    },
+    {
+      "id": "enc_jk-j-2-ma-compact-l",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "420 §2",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "nonexistence",
+      "title": "Ma compact l",
+      "statement": "MA plus failure of CH rules out compact Hausdorff L-spaces",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ma-normal-moore",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "420 §2",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "existence",
+      "title": "Ma normal moore",
+      "statement": "MA plus failure of CH yields separable normal nonmetrizable Moore spaces",
+      "properties": [
+        "P000113",
+        "P000013",
+        "P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-pfa-tight",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §3",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "implication",
+      "title": "Pfa tight",
+      "statement": "PFA implies that compact Hausdorff spaces of countable tightness are sequential",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000081"
+      ],
+      "ensures": [
+        "P000079"
+      ],
+      "assumptions": [
+        "PFA (consistency established relative to a supercompact cardinal",
+        " see p. 422)"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-pfa-s",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §3",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "nonexistence",
+      "title": "Pfa s",
+      "statement": "PFA rules out regular Hausdorff S-spaces, meaning hereditarily separable spaces failing hereditary Lindelöfness",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "PFA (consistency established relative to a supercompact cardinal",
+        " see p. 422)"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-suslin-line",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §4",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "existence",
+      "title": "Suslin line",
+      "statement": "Diamond yields a Souslin tree and therefore a ccc nonseparable linearly ordered topological space",
+      "properties": [
+        "P000133",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "diamond"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[Ku] VII B9"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-club-dowker",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §4",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "existence",
+      "title": "Club dowker",
+      "statement": "The club principle yields a Dowker space on the product set omega-one times omega",
+      "properties": [
+        "P000127",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "club principle"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 17"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ostaszewski",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §4",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "existence",
+      "title": "Ostaszewski",
+      "statement": "Diamond yields Ostaszewski’s countably compact perfectly normal noncompact space",
+      "properties": [
+        "P000003",
+        "P000019",
+        "P000015",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "diamond"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-fedorchuk",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §4",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "existence",
+      "title": "Fedorchuk",
+      "statement": "Diamond yields Fedorchuk’s compact Hausdorff S-space of cardinality 2^𝔠, in which every convergent sequence is eventually constant.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000180",
+        "~P000131",
+        "P000167",
+        "P000250"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "diamond"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "S-space is interpreted in the hereditary sense because the example is compact.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms 2^c and diamond. “No convergent sequences” means no nontrivial ones, and in this Hausdorff space every convergent sequence is eventually constant."
+    },
+    {
+      "id": "enc_jk-j-2-oca-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "422 §5",
+      "pdf_pages": [
+        405,
+        405
+      ],
+      "kind": "construction",
+      "title": "Oca images",
+      "statement": "Under OCA the Stone space of the measure algebra, the square of the natural-number remainder, and the real-line remainder are not continuous images of the natural-number remainder",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "OCA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-oca-automorphisms",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "422 §5",
+      "pdf_pages": [
+        405,
+        405
+      ],
+      "kind": "construction",
+      "title": "Oca automorphisms",
+      "statement": "Under the joint assumptions OCA and MA every autohomeomorphism of the natural-number Stone–Čech remainder is induced by a bijection of cofinite subsets of N",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "OCA",
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-oca-cometrizable",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "422 §5",
+      "pdf_pages": [
+        405,
+        405
+      ],
+      "kind": "construction",
+      "title": "Oca cometrizable",
+      "statement": "Under OCA a cometrizable space has a countable network, has an uncountable discrete subspace, or contains an uncountable subspace of the Sorgenfrey line",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "OCA"
+      ],
+      "conditions": [
+        "Cometrizability requires a coarser metric topology whose closed sets furnish neighborhood bases"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-extent",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "construction",
+      "title": "Extent",
+      "statement": "For a normal space, the inequality with the exponential of extent strictly exceeding the exponential of density requires weakly inaccessible extent. The article gives consistency of a counterexample to the reverse inequality relative to an inaccessible cardinal",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Consistency of an inaccessible cardinal for the counterexample direction"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-discrete-realcompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "equivalence",
+      "title": "Discrete realcompact",
+      "statement": "A discrete space is realcompact exactly when its cardinality is not Ulam-measurable",
+      "properties": [],
+      "requires": [
+        "P000052",
+        "P000164"
+      ],
+      "ensures": [
+        "P000052",
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-gdelta-cardinal",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "implication",
+      "title": "Gdelta cardinal",
+      "statement": "A Lindelöf space with G-delta points has cardinality below the first measurable cardinal",
+      "properties": [],
+      "requires": [
+        "P000018",
+        "P000191"
+      ],
+      "ensures": [
+        "P000164"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-irresolvable",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "existence",
+      "title": "Irresolvable",
+      "statement": "The existence of an irresolvable Baire space without isolated points is equiconsistent with the existence of a measurable cardinal",
+      "properties": [
+        "P000064",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Relative consistency in both directions with a measurable cardinal"
+      ],
+      "conditions": [
+        "Irresolvable means any two dense subsets meet"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-strongly-compact-dowker",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "existence",
+      "title": "Strongly compact dowker",
+      "statement": "Watson constructs a sigma-discrete hereditarily normal Dowker space given a strongly compact cardinal",
+      "properties": [
+        "P000127",
+        "P000014"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A strongly compact cardinal exists"
+      ],
+      "conditions": [
+        "Sigma-discrete as a union of discrete subspaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Watson, cited via Dowker spaces article"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-pmea",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "implication",
+      "title": "Pmea",
+      "statement": "PMEA implies the collectionwise normality of normal Hausdorff spaces whose character is less than continuum",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "conditions": [
+        "Character less than continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 16"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Section 2 gives the precise character bound and PMEA. The Hausdorff hypothesis is explicit in the mapped formulation and is safe for the article’s normality claim."
+    },
+    {
+      "id": "enc_jk-j-3-pmea-upper",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "implication",
+      "title": "Pmea upper",
+      "statement": "Relative to the consistency of a strongly compact cardinal, it is consistent that every normal Moore space is metrizable, using PMEA",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "In a model of PMEA obtained relative to a strongly compact cardinal"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Nyikos and Kunen",
+        "[KV] Chapter 16"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-normal-moore-lower",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "construction",
+      "title": "Normal moore lower",
+      "statement": "The assertion that every normal Moore space is metrizable entails failure of the covering lemma used in Fleissner’s argument and exhibits large-cardinal consistency strength",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner",
+        "[KV] Chapter 16"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-shelah-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "nonexistence",
+      "title": "Shelah lindelof",
+      "statement": "Relative to consistency of a weakly compact cardinal, there is a model with no Lindelöf space of size aleph-two with all points G-delta",
+      "properties": [
+        "P000018",
+        "P000191"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In a forcing model relative to a weakly compact cardinal"
+      ],
+      "conditions": [
+        "Cardinality exactly aleph-two"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Shelah"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-covering-dowker",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "existence",
+      "title": "Covering dowker",
+      "statement": "The covering lemma used by Good entails the existence of a first-countable Dowker space",
+      "properties": [
+        "P000028",
+        "P000127"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Covering lemma in Good’s form as cited"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The text discusses multiple forms of covering; use the original theorem to pin the exact assumption",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The text discusses multiple forms of covering; use the original theorem to pin the exact assumption",
+      "review": "needs-review",
+      "review_notes": "The passage says the Covering Lemma yields Good’s example and separately mentions the equivalence for L with nonexistence of 0#. The Dowker article describes Good’s hypothesis as an E-set with diamond(E). The bridge from the covering statement to that combinatorial hypothesis remains unverified."
+    },
+    {
+      "id": "enc_jk-j-3-cohen-supercompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "construction",
+      "title": "Cohen supercompact",
+      "statement": "In the model formed by adding supercompact-cardinal-many Cohen reals, spaces of character less than continuum whose subspaces of size less than continuum are metrizable are themselves metrizable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Cohen extension with the indicated supercompact ground-model cardinal"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-cohen-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "construction",
+      "title": "Cohen countable",
+      "statement": "Forcing with countable partial functions from a regular cardinal at least aleph-two to two gives a model in which normal spaces of character below that cardinal are aleph-one-collectionwise Hausdorff",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Indicated forcing extension"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-ma-s-space",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426 §3",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "existence",
+      "title": "Ma s space",
+      "statement": "Szentmiklóssy’s S-space survives suitable forcing, giving consistency of an S-space together with MA and the failure of CH",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In a model of MA + not CH, relative to consistency of ZFC"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-ma-baire-small",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3, Preservation under forcing",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "existence",
+      "title": "Ma baire small",
+      "statement": "There is a model of MA and failure of CH with a Baire space of cardinality aleph-one and without isolated points",
+      "properties": [
+        "P000064",
+        "P000114",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In a model of MA + not CH as described"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The exact result occurs on PDF 410, printed p. 427, under the preservation discussion. It is a consistency result rather than a consequence in every MA + ¬CH model."
+    },
+    {
+      "id": "enc_jk-j-3-katetov",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426–427 §3",
+      "pdf_pages": [
+        409,
+        410
+      ],
+      "kind": "construction",
+      "title": "Katetov",
+      "statement": "A Souslin-tree forcing construction makes it consistent that a compact Hausdorff space with hereditarily normal square is metrizable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In the Larson–Todorcevic forcing model described"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Larson and Todorcevic"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-perfect-manifolds",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "implication",
+      "title": "Perfect manifolds",
+      "statement": "It is consistent that every locally compact perfectly normal Hausdorff space is paracompact",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000015"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "In a model constructed relative to a supercompact cardinal"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Larson and Tall"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-compact-tight-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "implication",
+      "title": "Compact tight ch",
+      "statement": "There is a CH model in which every countably tight compact Hausdorff space is sequentially compact and has points of character at most aleph-one",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000081"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [
+        "In a proper forcing model with CH as described"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The information about point characters is outside the vocabulary",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-no-small-local",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "nonexistence",
+      "title": "No small local",
+      "statement": "There is a model with no separable hereditarily normal locally compact Hausdorff space of size aleph-one",
+      "properties": [
+        "P000026",
+        "P000014",
+        "P000003",
+        "P000130",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In the Eisworth–Nyikos–Shelah model",
+        " 2^aleph0 < 2^aleph1 and not CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Eisworth, Nyikos and Shelah"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-local-metacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "existence",
+      "title": "Local metacompact",
+      "statement": "Gruenhage and Koszmider construct a locally compact normal metacompact Hausdorff space failing paracompactness in a forcing model",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000031",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In the Gruenhage–Koszmider forcing model described"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gruenhage and Koszmider"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-finite-inverse-continua",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "430–431 Thm. 5",
+      "pdf_pages": [
+        413,
+        414
+      ],
+      "kind": "construction",
+      "title": "Finite inverse continua",
+      "statement": "Compact connected Hausdorff spaces can be recovered as the minimal-point subspace of inverse limits of finite connected spaces with chaining maps",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Chaining maps in the article’s sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[15] Kopperman and Wilson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-finite-inverse-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "431 Thm. 5",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "construction",
+      "title": "Finite inverse compact",
+      "statement": "Compact Hausdorff spaces are precisely minimal-point subspaces of inverse limits of finite spaces connected by chaining maps",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Chaining maps in the article’s sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[15] Kopperman and Wilson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-skew-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "431 Thm. 6",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "construction",
+      "title": "Skew normal",
+      "statement": "For a skew compact space, normality is equivalent to representability as an inverse limit of finite spaces with normalizing maps and to each point closure having a unique closed point. The associated map to closed points is the Hausdorff reflection",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[15] Kopperman and Wilson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-spectral",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "431",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "construction",
+      "title": "Spectral",
+      "statement": "Spectral spaces are precisely inverse limits of finite T0 spaces with continuous maps",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[17]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-ring-spectrum",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "431",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "construction",
+      "title": "Ring spectrum",
+      "statement": "For a compact Hausdorff X, the prime spectrum of the ring of continuous real functions on X is completely normal and spectral. Its subspace of maximal ideals is homeomorphic to X",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2] Gillman and Jerison, 7M and 14.8"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-5-jordan",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-5",
+      "locator": "434–435",
+      "pdf_pages": [
+        417,
+        418
+      ],
+      "kind": "construction",
+      "title": "Jordan",
+      "statement": "A simple closed curve in the plane has complement with exactly two connected components. This explains the distinction between interior and exterior for the polygon application",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-5-brouwer",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-5",
+      "locator": "435",
+      "pdf_pages": [
+        418,
+        418
+      ],
+      "kind": "existence",
+      "title": "Brouwer",
+      "statement": "Every finite simplex has the fixed point property by Brouwer’s theorem",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-6-nonstandard-tests",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-6",
+      "locator": "436",
+      "pdf_pages": [
+        419,
+        419
+      ],
+      "kind": "construction",
+      "title": "Nonstandard tests",
+      "statement": "In a nonstandard enlargement Hausdorffness means distinct standard points have disjoint monads, while compactness means every enlarged point is near standard. The article also gives separate monad tests for regularity and normality",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-6-near-standard",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-6",
+      "locator": "437",
+      "pdf_pages": [
+        420,
+        420
+      ],
+      "kind": "construction",
+      "title": "Near standard",
+      "statement": "A subset of a regular space is relatively compact exactly when all points of its nonstandard extension are near standard",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-6-uniform-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-6",
+      "locator": "437",
+      "pdf_pages": [
+        420,
+        420
+      ],
+      "kind": "construction",
+      "title": "Uniform compact",
+      "statement": "A uniform space is compact exactly when the given uniformity is both complete and precompact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-6-ep-dimension",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-6",
+      "locator": "437",
+      "pdf_pages": [
+        420,
+        420
+      ],
+      "kind": "construction",
+      "title": "Ep dimension",
+      "statement": "The paper’s ep dimension in a linearly ordered topological space is zero for totally disconnected spaces and one otherwise",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Use the article’s disconnectedness definition"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The dimension is not represented by a pi-Base ID",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-menger-game",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "construction",
+      "title": "Menger game",
+      "statement": "A space is Menger exactly when the first player has no winning strategy in the finite-selection open-cover game",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hurewicz"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-strategic-menger",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439–440",
+      "pdf_pages": [
+        422,
+        423
+      ],
+      "kind": "equivalence",
+      "title": "Strategic menger",
+      "statement": "For metrizable spaces a winning strategy for the selecting player in the Menger game is equivalent to sigma-compactness",
+      "properties": [],
+      "requires": [
+        "P000053",
+        "P000069"
+      ],
+      "ensures": [
+        "P000053",
+        "P000017"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[16] Telgársky"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-menger-nonsigma",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "existence",
+      "title": "Menger nonsigma",
+      "statement": "Fremlin and Miller give a subspace of the real line in which neither player wins the Menger game by strategy, hence a Menger space that is not sigma-compact",
+      "properties": [
+        "P000097",
+        "P000066",
+        "~P000017",
+        "~P000069"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fremlin and Miller"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-baire-game",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439 §1",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "construction",
+      "title": "Baire game",
+      "statement": "A space is Baire exactly when the first player has no winning strategy in the Banach–Mazur nested-open-set game",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Banach and Oxtoby"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-baire-box",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439 §1",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "construction",
+      "title": "Baire box",
+      "statement": "If the second player has a winning strategy in the Banach–Mazur game, then all box powers of the space are Baire",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-galvin-box-consistency",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439 §1",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "construction",
+      "title": "Galvin box consistency",
+      "statement": "If the existence of a proper class of measurable cardinals is consistent, the converse from all box powers being Baire to a winning second-player strategy is consistent",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Relative to consistency of a proper class of measurable cardinals"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-ck-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "439 §1",
+      "pdf_pages": [
+        422,
+        422
+      ],
+      "kind": "construction",
+      "title": "Ck paracompact",
+      "statement": "For locally compact completely regular X, the second player wins the Banach–Mazur game on the compact-open function space Ck(X) exactly when X is paracompact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[9] Ma"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-two-tactics",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "440 §1",
+      "pdf_pages": [
+        423,
+        423
+      ],
+      "kind": "construction",
+      "title": "Two tactics",
+      "statement": "Debs gives a space where the second player can win the Banach–Mazur game using the two most recent opposing moves, but cannot win using just the latest move",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Debs"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-strategic-rothberger",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "440 §2",
+      "pdf_pages": [
+        423,
+        423
+      ],
+      "kind": "equivalence",
+      "title": "Strategic rothberger",
+      "statement": "In a first-countable space the choosing player has a winning strategy in the Rothberger game exactly when the space is countable",
+      "properties": [],
+      "requires": [
+        "P000028",
+        "P000151"
+      ],
+      "ensures": [
+        "P000028",
+        "P000057"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Literal source statement has a counterexample without separation. The Galvin paper was not independently checked.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[4] Galvin"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "needs-review",
+      "review_notes": "The source on p. 440 explicitly states this for first-countable spaces without a separation hypothesis. The pinned pi-Base snapshot supplies uncountable non-T1 examples (including S000006) as counterexample candidates. Preserve this as an unresolved source/definition disagreement; check the original Galvin result and separation conventions before use. The source and P000151 refer to the same game, but the quoted unrestricted first-countable formulation is false: an uncountable indiscrete space is first-countable, and every open cover contains the whole space. A likely intended setting is T1, pending confirmation in Galvin [4]. Retain and flag the source’s statement or withhold it from implication queries. The snapshot’s deleted-integer topology and uncountable excluded-point topology provide further non-T1 candidates."
+    },
+    {
+      "id": "enc_jk-j-7-productively-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "440–441 §2",
+      "pdf_pages": [
+        423,
+        424
+      ],
+      "kind": "construction",
+      "title": "Productively paracompact",
+      "statement": "A paracompact space with a winning second-player strategy for the article’s game on covers of discrete unions of compact subsets has paracompact product with every paracompact space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Telgársky"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-productively-subparacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "440–441 §2",
+      "pdf_pages": [
+        423,
+        424
+      ],
+      "kind": "construction",
+      "title": "Productively subparacompact",
+      "statement": "For a regular subparacompact space the same covering-game strategy yields subparacompact products with all subparacompact factors",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Yajima",
+        "[MN] Chapter 13"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-productively-metacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "441 §2",
+      "pdf_pages": [
+        424,
+        424
+      ],
+      "kind": "construction",
+      "title": "Productively metacompact",
+      "statement": "For a regular metacompact P-space the same covering-game strategy yields metacompact products with all metacompact factors",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Yajima",
+        "[MN] Chapter 13"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-moving-off",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "441 §2",
+      "pdf_pages": [
+        424,
+        424
+      ],
+      "kind": "construction",
+      "title": "Moving off",
+      "statement": "In a locally compact noncompact Hausdorff space, the winning second-player strategy in the moving-off game with locally finite output is equivalent to paracompactness",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gruenhage"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-gru-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "441 §2",
+      "pdf_pages": [
+        424,
+        424
+      ],
+      "kind": "construction",
+      "title": "Gru compact",
+      "statement": "Gruenhage’s games characterize when deleting a subset from a countably tight compact space leaves a meta-Lindelöf space and when deleting a subset from a scattered compact space leaves a metacompact space. The diagonal game on the square characterizes Corson compacta",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gruenhage"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-rothberger-game",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "441 §2",
+      "pdf_pages": [
+        424,
+        424
+      ],
+      "kind": "construction",
+      "title": "Rothberger game",
+      "statement": "The Rothberger property is equivalent to the absence of a winning first-player strategy in the single-selection open-cover game",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11] Pawlikowski"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-7-point-open-type",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-7",
+      "locator": "441 §2",
+      "pdf_pages": [
+        424,
+        424
+      ],
+      "kind": "open-question",
+      "title": "Point open type",
+      "statement": "The article asks whether the point-open type of every infinite subspace of the real line is a limit ordinal",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Point-open type uses the least length of the single-selection covering game with a winning second-player strategy"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unindexed game invariant",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-khalimsky",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "429–430 Thm. 3",
+      "pdf_pages": [
+        412,
+        413
+      ],
+      "kind": "existence",
+      "title": "Khalimsky",
+      "statement": "The Khalimsky topology on the integer lattice in positive finite dimension is simply connected. On the integer line its three-point subbasic sets and isolated even integers give a countable Alexandrov T0 space failing T1",
+      "properties": [
+        "P000057",
+        "P000001",
+        "P000090",
+        "P000200",
+        "~P000002"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5] Khalimsky, Kopperman and Meyer",
+        "[7] Kong"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-8-ordinary-embedding",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-8",
+      "locator": "443",
+      "pdf_pages": [
+        426,
+        426
+      ],
+      "kind": "construction",
+      "title": "Ordinary embedding",
+      "statement": "Assign to an ordinary space the fuzzy topology consisting of lower semicontinuous unit-interval-valued functions. This defines a fully faithful embedding of ordinary topological spaces into fuzzy spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-banach-baire",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "450 §2(A)",
+      "pdf_pages": [
+        430,
+        430
+      ],
+      "kind": "existence",
+      "title": "Banach baire",
+      "statement": "Banach spaces with their norm topology are completely metrizable Baire topological real vector spaces",
+      "properties": [
+        "P000055",
+        "P000064",
+        "P000238"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Use the underlying real vector space for complex scalars"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-open-mapping",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "450",
+      "pdf_pages": [
+        430,
+        430
+      ],
+      "kind": "construction",
+      "title": "Open mapping",
+      "statement": "A surjective continuous linear map between Banach spaces is open, so a continuous linear bijection between Banach spaces is a homeomorphism",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-selection",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "450",
+      "pdf_pages": [
+        430,
+        430
+      ],
+      "kind": "construction",
+      "title": "Selection",
+      "statement": "A lower semicontinuous multifunction on a paracompact space with nonempty closed convex values in a Banach space has a continuous selection. In particular a continuous linear Banach-space surjection admits a continuous right inverse",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael",
+        "Bartle–Graves",
+        "[4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-extension",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "450",
+      "pdf_pages": [
+        430,
+        430
+      ],
+      "kind": "construction",
+      "title": "Extension",
+      "statement": "A continuous map from a closed subset of a metric space to a normed space admits a continuous extension over the domain",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Borsuk and Dugundji",
+        "[4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-banach-classification",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "451",
+      "pdf_pages": [
+        431,
+        431
+      ],
+      "kind": "construction",
+      "title": "Banach classification",
+      "statement": "Two infinite-dimensional Banach spaces are homeomorphic exactly when their norm densities are equal",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[13] Toruńczyk"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-banach-stone",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "451",
+      "pdf_pages": [
+        431,
+        431
+      ],
+      "kind": "construction",
+      "title": "Banach stone",
+      "statement": "The supremum-norm real Banach space C(K) determines compact Hausdorff K up to homeomorphism when considered up to linear isometry. Linear isomorphism alone does not distinguish any two uncountable compact metric spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Banach–Stone",
+        "Milutin"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-weak-embedding",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Weak embedding",
+      "statement": "Every compact Hausdorff space has an embedding as a weak-star compact subset of a dual Banach space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-rn",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Rn",
+      "statement": "Every Eberlein compactum is Radon–Nikodým compact; the reverse implication fails",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-weak-normal-para",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(B)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "equivalence",
+      "title": "Weak normal para",
+      "statement": "In a Banach space with its weak topology, normality and paracompactness are equivalent",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Weak topology of a Banach space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reznichenko",
+        "[6] Corson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The weak-topology paragraph gives both normal iff Lindelöf and paracompact iff Lindelöf. The weak topology of a Banach space is Hausdorff."
+    },
+    {
+      "id": "enc_jk-k-1-weak-para-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(B)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "equivalence",
+      "title": "Weak para lindelof",
+      "statement": "In a Banach space with its weak topology, paracompactness is equivalent to Lindelöfness",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Weak topology of a Banach space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[6] Corson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-wcg",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(B)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "implication",
+      "title": "Wcg",
+      "statement": "A weakly compactly generated Banach space is Lindelöf in its weak topology. The converse fails",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Weak topology of a weakly compactly generated Banach space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[12] Talagrand"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-ec-corson",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(B)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "implication",
+      "title": "Ec corson",
+      "statement": "Eberlein compacta are Corson compacta, via the intervening Talagrand and Gul’ko classes. Each inclusion is proper",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [
+        "P000077"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Negrepontis in [KV]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-ec-function",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(B)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Ec function",
+      "statement": "A compact Hausdorff K is Eberlein compact exactly when the Banach space C(K) is weakly compactly generated",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1] Amir and Lindenstrauss"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-2-wld",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-2",
+      "locator": "454 §1",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "construction",
+      "title": "Wld",
+      "statement": "A Banach space is weakly Lindelöf determined exactly when its dual unit ball with the weak-star topology is Corson compact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mercourakis and Negrepontis [HvM]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-2-weak-lindelof-square",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-2",
+      "locator": "454 §1",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "open-question",
+      "title": "Weak lindelof square",
+      "statement": "The article asks whether the square of every weak-Lindelöf Banach space is Lindelöf",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Weak topology on a Banach space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The question compares a space and its square",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-2-weak-unit-ball",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-2",
+      "locator": "454 §1",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "construction",
+      "title": "Weak unit ball",
+      "statement": "The weak unit ball of a Banach space is hereditarily Baire exactly when the space has the point-of-continuity property. For a separable Banach space the weak unit ball is Polish exactly when the space has that property and its dual is norm-separable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3] Edgar and Wheeler"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The opening point-of-continuity paragraph gives both criteria, keeping separability of the Banach space in the Polish characterization and norm separability of its dual."
+    },
+    {
+      "id": "enc_jk-k-2-weak-cech",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-2",
+      "locator": "454 §1",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "construction",
+      "title": "Weak cech",
+      "statement": "The weak unit ball of a Banach space is Čech-complete exactly when the Banach space is isomorphic to a direct sum of a reflexive space and a separable space whose weak unit ball is Polish",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3] Edgar and Wheeler"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-stone-baire",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "459",
+      "pdf_pages": [
+        439,
+        439
+      ],
+      "kind": "implication",
+      "title": "Stone baire",
+      "statement": "A compact Hausdorff space is Baire",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-measure-algebra-topology",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "460",
+      "pdf_pages": [
+        440,
+        440
+      ],
+      "kind": "construction",
+      "title": "Measure algebra topology",
+      "statement": "The article’s measure-algebra topology is Hausdorff exactly for semifinite measure algebras, and metrizable exactly for sigma-finite measure algebras",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-analytic-radon",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "461 §3",
+      "pdf_pages": [
+        441,
+        441
+      ],
+      "kind": "construction",
+      "title": "Analytic radon",
+      "statement": "An analytic Hausdorff space is Radon: its locally finite Borel measures extend to Radon measures via inner regularity on compact sets",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-cubes-radon",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "461 §3",
+      "pdf_pages": [
+        441,
+        441
+      ],
+      "kind": "construction",
+      "title": "Cubes radon",
+      "statement": "A power of the two-point discrete space or the closed interval is a Radon space exactly when its index set is countable. For uncountable index sets use the closed copy of omega-one plus one with the Dieudonné measure",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-split-interval",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "461 §3",
+      "pdf_pages": [
+        441,
+        441
+      ],
+      "kind": "existence",
+      "title": "Split interval",
+      "statement": "The Alexandroff split interval is a hereditarily Lindelöf compact Hausdorff Radon space",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The Radon-space conclusion has no pi-Base property ID"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-haar",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "462 §3",
+      "pdf_pages": [
+        442,
+        442
+      ],
+      "kind": "construction",
+      "title": "Haar",
+      "statement": "A locally compact Hausdorff topological group has finite Haar measure exactly when compact, and sigma-finite Haar measure exactly when sigma-compact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Haar"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-ma-radon-cube",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "463",
+      "pdf_pages": [
+        443,
+        443
+      ],
+      "kind": "construction",
+      "title": "Ma radon cube",
+      "statement": "Under the indicated fragment of Martin’s Axiom, a compact Hausdorff space has a nonseparable Radon measure exactly when it maps continuously onto the cube of weight aleph-one",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA(aleph1)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-3-haydon",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-3",
+      "locator": "463",
+      "pdf_pages": [
+        443,
+        443
+      ],
+      "kind": "existence",
+      "title": "Haydon",
+      "statement": "Under CH there is a compact Hausdorff space with a nonseparable Radon measure that does not map continuously onto the cube of weight aleph-one",
+      "properties": [
+        "P000003",
+        "P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The measure and continuous-image conditions are outside the single-space vocabulary",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[7] Haydon"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-cantor-aleph-one",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "464 §1",
+      "pdf_pages": [
+        444,
+        444
+      ],
+      "kind": "existence",
+      "title": "Cantor aleph one",
+      "statement": "The Cantor cube of weight aleph-one is separable but not second countable",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000050",
+        "P000026",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-positive",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "464 §1",
+      "pdf_pages": [
+        444,
+        444
+      ],
+      "kind": "construction",
+      "title": "Positive",
+      "statement": "A space supports a strictly positive measure exactly when its nonempty open sets split into countably many families of positive intersection number. Locally compact Hausdorff spaces admitting such a measure admit a finite Radon one. In particular separable spaces support strictly positive measures",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5] Kelley"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-positive-group",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "464 Thm. 1",
+      "pdf_pages": [
+        444,
+        444
+      ],
+      "kind": "construction",
+      "title": "Positive group",
+      "statement": "A locally compact Hausdorff topological group supports a strictly positive measure",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-convergence-measure",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "465–466",
+      "pdf_pages": [
+        445,
+        446
+      ],
+      "kind": "construction",
+      "title": "Convergence measure",
+      "statement": "Convergence in measure on the corresponding L0 space is Hausdorff exactly for semifinite measure. Metrizability coincides with that of the measure algebra topology",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-dirac",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "467",
+      "pdf_pages": [
+        447,
+        447
+      ],
+      "kind": "construction",
+      "title": "Dirac",
+      "statement": "A locally compact Hausdorff space is homeomorphic, by the Dirac map, to the extreme points of its space of probability measures in the stated weak-star topology",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-ec-ccc",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "467",
+      "pdf_pages": [
+        447,
+        447
+      ],
+      "kind": "implication",
+      "title": "Ec ccc",
+      "statement": "An Eberlein compactum satisfying ccc is second countable",
+      "properties": [],
+      "requires": [
+        "P000091",
+        "P000029"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rosenthal",
+        "[8, 9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-ec-measures",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "468",
+      "pdf_pages": [
+        448,
+        448
+      ],
+      "kind": "construction",
+      "title": "Ec measures",
+      "statement": "On an Eberlein compactum every Radon measure has separable support and is separable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-convex-corson",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "468",
+      "pdf_pages": [
+        448,
+        448
+      ],
+      "kind": "existence",
+      "title": "Convex corson",
+      "statement": "Under CH a compact convex subset of a real Sigma-product can carry a nonseparable Radon measure",
+      "properties": [
+        "P000077"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Convexity and measure separability lie outside the vocabulary",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[7] Plebanek"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-corson-weak-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "468 Thm. 4",
+      "pdf_pages": [
+        448,
+        448
+      ],
+      "kind": "construction",
+      "title": "Corson weak lindelof",
+      "statement": "On a Corson compactum all Radon measures are separable exactly when the space of all continuous real functions with its Banach-space weak topology is Lindelöf",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2] Argyros, Mercourakis and Negrepontis"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-strong-realization",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "471 §2",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Strong realization",
+      "statement": "A simplicial complex with the strong metric realization is compact exactly when the complex is finite, locally compact exactly when it is locally finite, and second countable exactly when it is countable. Every such realization is locally contractible",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-weak-realization",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "471 §2",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Weak realization",
+      "statement": "The identity from the weak realization of a simplicial complex to the strong metric realization is continuous and a homotopy equivalence. It is a homeomorphism exactly for locally finite complexes",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[4] Thm. 1",
+        "[12] Appendix 1.1.3 Thm. 10"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-absolute-extensor",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "471 §2",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Absolute extensor",
+      "statement": "A convex subset of a locally convex topological vector space is an absolute extensor for metrizable spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Dugundji",
+        "[12] I.3.1 Thm. 3"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-nerve",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "472",
+      "pdf_pages": [
+        452,
+        452
+      ],
+      "kind": "construction",
+      "title": "Nerve",
+      "statement": "A normal cover, and hence any open cover of a paracompact Hausdorff space, admits a subordinate partition of unity giving a continuous map to the geometric realization of the nerve",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-polyhedron-cw",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "472 §3",
+      "pdf_pages": [
+        452,
+        452
+      ],
+      "kind": "construction",
+      "title": "Polyhedron cw",
+      "statement": "Every polyhedron with its weak topology is a regular CW complex, but some CW complexes are not polyhedra. Every CW complex embeds as a closed neighborhood retract of a weak polyhedron",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[6] §3.4",
+        "[2] Cauty Thm. 8"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-open-cw",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "473 §3",
+      "pdf_pages": [
+        453,
+        453
+      ],
+      "kind": "construction",
+      "title": "Open cw",
+      "statement": "An open subspace of a polyhedron is a polyhedron. An open subspace of a CW complex need not be a CW complex",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Cauty (1992)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-6-inverse-polyhedra",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-6",
+      "locator": "476",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Inverse polyhedra",
+      "statement": "Every compact metrizable space is the limit of an inverse sequence of finite polyhedra",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-6-invariance-domain",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-6",
+      "locator": "476",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Invariance domain",
+      "statement": "A continuous injective map from an open subset of Euclidean n-space into Euclidean n-space has open image and is a homeomorphism to that image",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-6-jordan-brouwer",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-6",
+      "locator": "476",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Jordan brouwer",
+      "statement": "The complement of a topological embedded sphere of codimension one in Euclidean space has two connected components",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-7-contractible-simply-connected",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-7",
+      "locator": "481",
+      "pdf_pages": [
+        461,
+        461
+      ],
+      "kind": "implication",
+      "title": "Contractible simply connected",
+      "statement": "Every contractible space is simply connected",
+      "properties": [],
+      "requires": [
+        "P000199"
+      ],
+      "ensures": [
+        "P000200"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-7-spheres",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-7",
+      "locator": "481",
+      "pdf_pages": [
+        461,
+        461
+      ],
+      "kind": "existence",
+      "title": "Spheres",
+      "statement": "For each n at least two, the n-sphere is compact Hausdorff, connected, metrizable, and simply connected",
+      "properties": [
+        "P000188",
+        "P000053",
+        "P000200"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-7-circle",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-7",
+      "locator": "482",
+      "pdf_pages": [
+        462,
+        462
+      ],
+      "kind": "existence",
+      "title": "Circle",
+      "statement": "The circle has fundamental group the integers and hence is not simply connected",
+      "properties": [
+        "P000188",
+        "P000053",
+        "~P000200"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-7-orbit-coverings",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-7",
+      "locator": "482–483",
+      "pdf_pages": [
+        462,
+        463
+      ],
+      "kind": "construction",
+      "title": "Orbit coverings",
+      "statement": "Integer translation on the real line gives the circle as quotient and a covering projection. The two-element group acting antipodally on the n-sphere gives a covering projection onto real projective space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-8-cw-extension",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-8",
+      "locator": "485 §1",
+      "pdf_pages": [
+        465,
+        465
+      ],
+      "kind": "construction",
+      "title": "Cw extension",
+      "statement": "A CW complex and a subcomplex have the homotopy extension property, as do a metric ANR and a closed ANR subspace",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-8-whitehead-contractibility",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-8",
+      "locator": "487 §4",
+      "pdf_pages": [
+        467,
+        467
+      ],
+      "kind": "implication",
+      "title": "Whitehead contractibility",
+      "statement": "A weakly contractible CW complex is contractible, by Whitehead's theorem applied to its map to a point",
+      "properties": [],
+      "requires": [
+        "P000240",
+        "P000242"
+      ],
+      "ensures": [
+        "P000199"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Whitehead theorem II"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-9-complements",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-9",
+      "locator": "491",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Complements",
+      "statement": "Two compact metric spaces embedded as Z-sets in the Hilbert cube have equal shape exactly when their complements in the cube are homeomorphic",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2] Chapman"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-9-plane-circular",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-9",
+      "locator": "491",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Plane circular",
+      "statement": "A circle-like metric continuum embeds in the plane exactly when it is movable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Circle-like and movable in the sense of shape theory"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-9-connected-representative",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-9",
+      "locator": "491",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Connected representative",
+      "statement": "A metric continuum has a locally connected continuum in its shape class exactly when it is pointed one-movable",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Krasinkiewicz (1977)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-9-hyperspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-9",
+      "locator": "491–492",
+      "pdf_pages": [
+        471,
+        472
+      ],
+      "kind": "construction",
+      "title": "Hyperspace",
+      "statement": "The Vietoris hyperspace of nonempty closed subsets of a compact Hausdorff space is compact Hausdorff",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-9-shape-beta",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-9",
+      "locator": "492",
+      "pdf_pages": [
+        472,
+        472
+      ],
+      "kind": "construction",
+      "title": "Shape beta",
+      "statement": "For a connected Tychonoff space the inclusion in its Stone–Čech compactification is a shape equivalence exactly when the space is pseudocompact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-manifold-local",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "implication",
+      "title": "Manifold local",
+      "statement": "Hausdorff locally Euclidean manifolds are locally compact and regular",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000123"
+      ],
+      "ensures": [
+        "P000130",
+        "P000011"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Manifold means Hausdorff and locally Euclidean in the article",
+        " no second countability requirement"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-long-ray",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "existence",
+      "title": "Long ray",
+      "statement": "The lexicographically ordered long ray is a normal nonmetrizable one-manifold with boundary",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000236",
+        "~P000053",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-perfect-normal-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "existence",
+      "title": "Perfect normal ch",
+      "statement": "Under CH Rudin and Zenor construct a perfectly normal nonmetrizable manifold",
+      "properties": [
+        "P000003",
+        "P000122",
+        "P000015",
+        "~P000053",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[13] Rudin and Zenor"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-perfect-normal-ma",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "implication",
+      "title": "Perfect normal ma",
+      "statement": "Under Martin’s Axiom and failure of CH every perfectly normal manifold is metrizable",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000123",
+        "P000015"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[12] Rudin"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-fedorchuk-four",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "existence",
+      "title": "Fedorchuk four",
+      "statement": "Under CH there is a perfectly normal four-manifold whose covering dimension exceeds four",
+      "properties": [
+        "P000003",
+        "P000123",
+        "P000015"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Inductive and covering dimension are not mapped to pi-Base properties",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5] Fedorchuk"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-doubling",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "construction",
+      "title": "Doubling",
+      "statement": "Every manifold with boundary is a retract of a boundaryless manifold obtained by doubling it along its boundary",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-frechet-model",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "497",
+      "pdf_pages": [
+        477,
+        477
+      ],
+      "kind": "construction",
+      "title": "Frechet model",
+      "statement": "Every infinite-dimensional separable Fréchet topological vector space is homeomorphic to separable Hilbert space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kadec–Anderson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-cauty",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "498",
+      "pdf_pages": [
+        478,
+        478
+      ],
+      "kind": "existence",
+      "title": "Cauty",
+      "statement": "Cauty’s separable completely metrizable real topological vector space is locally contractible and not locally compact but fails to be an absolute retract and is not a Hilbert manifold",
+      "properties": [
+        "P000116",
+        "P000238",
+        "~P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Absolute retract and Hilbert-manifold conditions are outside the property vocabulary. The local contractibility convention is not defined finely enough here to choose between the pi-Base versions",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[4] Cauty"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-anr-groups",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "498",
+      "pdf_pages": [
+        478,
+        478
+      ],
+      "kind": "construction",
+      "title": "Anr groups",
+      "statement": "A separable completely metrizable ANR topological group is either locally compact and a Lie group, or is a separable Hilbert manifold",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-measurable-function",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "498",
+      "pdf_pages": [
+        478,
+        478
+      ],
+      "kind": "construction",
+      "title": "Measurable function",
+      "statement": "For any nontrivial separable completely metrizable space, the space of measurable functions on the unit interval modulo almost-everywhere equality with convergence in measure is homeomorphic to separable Hilbert space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2] Bessaga and Pełczyński"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-convex-cube",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "498–499",
+      "pdf_pages": [
+        478,
+        479
+      ],
+      "kind": "construction",
+      "title": "Convex cube",
+      "statement": "An infinite-dimensional compact convex subset of a Banach space, or of a Fréchet topological vector space, is homeomorphic to the Hilbert cube. For compact convex subsets of general metric linear spaces, the same conclusion is equivalent to the absolute retract property",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Keller",
+        "Klee",
+        "Toruńczyk"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-hyperspace-cube",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "499",
+      "pdf_pages": [
+        479,
+        479
+      ],
+      "kind": "construction",
+      "title": "Hyperspace cube",
+      "statement": "The hyperspace of nonempty closed subsets is a Hilbert cube exactly for nondegenerate Peano continua, and the subcontinuum hyperspace is a Hilbert cube exactly for nondegenerate Peano continua without free arcs",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-hilbert-manifold",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "499",
+      "pdf_pages": [
+        479,
+        479
+      ],
+      "kind": "construction",
+      "title": "Hilbert manifold",
+      "statement": "A separable Hilbert manifold embeds both as an open subspace and as a closed subspace of separable Hilbert space and is homeomorphic to the product of separable Hilbert space with a locally compact metrizable polyhedron",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-hilbert-cube-factor",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "499",
+      "pdf_pages": [
+        479,
+        479
+      ],
+      "kind": "construction",
+      "title": "Hilbert cube factor",
+      "statement": "Taking the product of a locally compact metrizable absolute neighborhood retract with the Hilbert cube gives a Hilbert-cube manifold",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Edwards"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-cube-manifold",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "499",
+      "pdf_pages": [
+        479,
+        479
+      ],
+      "kind": "construction",
+      "title": "Cube manifold",
+      "statement": "Every Hilbert-cube manifold is homeomorphic to the product of a locally compact metrizable polyhedron with the Hilbert cube",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-cell-like",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "500",
+      "pdf_pages": [
+        480,
+        480
+      ],
+      "kind": "construction",
+      "title": "Cell like",
+      "statement": "A locally compact ANR is a cell-like image of a Hilbert-cube manifold, and a cell-like map from a Hilbert-cube manifold onto a locally compact ANR becomes a near-homeomorphism after multiplication by the identity on the Hilbert cube",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Miller and West"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-banach-mazur",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "500",
+      "pdf_pages": [
+        480,
+        480
+      ],
+      "kind": "existence",
+      "title": "Banach mazur",
+      "statement": "The two-dimensional Banach–Mazur compactum of isometry classes is metrizable and an absolute retract, but is not homeomorphic to the Hilbert cube",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000199"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-hilbert-smith",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "500",
+      "pdf_pages": [
+        480,
+        480
+      ],
+      "kind": "open-question",
+      "title": "Hilbert smith",
+      "statement": "The article asks whether a locally compact topological group acting continuously and effectively on a finite-dimensional manifold must be a Lie group",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Effective group action on a manifold"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "An action and Lie group status are outside the property vocabulary",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-absorbing",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "501",
+      "pdf_pages": [
+        481,
+        481
+      ],
+      "kind": "construction",
+      "title": "Absorbing",
+      "statement": "Absolute-retract absorbing spaces are homogeneous. Some cannot carry either a compatible group structure or a compatible convex structure",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-1-projective-perfect-set",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "418",
+      "pdf_pages": [
+        401,
+        401
+      ],
+      "kind": "construction",
+      "title": "Projective perfect set",
+      "statement": "Projective determinacy implies the perfect set property for projective subsets of the real line, so each uncountable projective subset has cardinality continuum. The article gives infinitely many Woodin cardinals as the large-cardinal setting for projective determinacy",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Projective determinacy"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Martin and Steel",
+        "[3] Kanamori"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-1-silver",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "418",
+      "pdf_pages": [
+        401,
+        401
+      ],
+      "kind": "construction",
+      "title": "Silver",
+      "statement": "A coanalytic equivalence relation on a Polish space with uncountably many classes has a perfect subset meeting each class in at most one point",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Silver"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-stationary-diamond-cwh",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "421 §4",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "construction",
+      "title": "Stationary diamond cwh",
+      "statement": "Diamond for stationary systems implies that a first-countable normal space is collectionwise Hausdorff for closed discrete sets of cardinality aleph-one",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "diamond for stationary systems"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 15"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-weakly-compact-absolute",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "425 §2",
+      "pdf_pages": [
+        408,
+        408
+      ],
+      "kind": "construction",
+      "title": "Weakly compact absolute",
+      "statement": "For an inaccessible cardinal with its order topology, weak compactness is equivalent to normality of its absolute",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Inaccessible cardinal endowed with its order topology"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-property-k-suslin",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "426 §3",
+      "pdf_pages": [
+        409,
+        409
+      ],
+      "kind": "existence",
+      "title": "Property k suslin",
+      "statement": "A suitable iteration yields a Souslin line together with Martin’s Axiom restricted to partial orders with property K",
+      "properties": [
+        "P000133",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In a forcing model of Martin’s Axiom for property K partial orders"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-3-tight-subspaces",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-3",
+      "locator": "427 §3",
+      "pdf_pages": [
+        410,
+        410
+      ],
+      "kind": "construction",
+      "title": "Tight subspaces",
+      "statement": "In the model obtained by the PFA version of the Souslin-tree strategy, hereditary separability and hereditary Lindelöfness coincide for subspaces of countably tight compact Hausdorff spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "In the Todorcevic forcing model described"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Todorcevic"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-ec-frechet",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "implication",
+      "title": "Ec frechet",
+      "statement": "The weak topology of every Banach space is angelic, and its weakly compact subspaces are therefore Fréchet–Urysohn",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[7] Grothendieck"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-ec-representation",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Ec representation",
+      "statement": "Every Eberlein compactum is homeomorphic to a weakly compact subspace of a suitable c-zero Banach space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1] Amir and Lindenstrauss"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-banach-alaoglu",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Banach alaoglu",
+      "statement": "The weak-star topology on the dual unit ball of a normed space is compact Hausdorff",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-1-weak-convex-hull",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-1",
+      "locator": "452 §3(A)",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "construction",
+      "title": "Weak convex hull",
+      "statement": "The closed convex hull of a weakly compact subset of a Banach space is weakly compact",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Krein and Šmulian (1940)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-2-weak-k-analytic",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-2",
+      "locator": "454 §1",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "construction",
+      "title": "Weak k analytic",
+      "statement": "A Banach space which is K-analytic in its weak topology is Lindelöf in that topology. This covers all weakly compactly generated Banach spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-10-separable-nonnormal",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-10",
+      "locator": "494",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "existence",
+      "title": "Separable nonnormal",
+      "statement": "The article gives a separable Hausdorff two-manifold that is not normal and contains an uncountable closed discrete subspace",
+      "properties": [
+        "P000003",
+        "P000123",
+        "P000026",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Manifold here does not require second countability",
+        " the uncountable closed discrete subset is stated without exact cardinality"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The remaining hypotheses are retained in conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-1-absolute-borel",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-1",
+      "locator": "417",
+      "pdf_pages": [
+        400,
+        400
+      ],
+      "kind": "construction",
+      "title": "Absolute borel",
+      "statement": "A separable metrizable space that is Borel in its metric completion is Borel in every metrizable space in which it embeds",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ch-s-space",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "existence",
+      "title": "Ch s space",
+      "statement": "Under CH there are regular T1 hereditarily separable spaces with a non-Lindelöf subspace",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 8 §4"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-2-ch-l-space",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-2",
+      "locator": "419 §1",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "existence",
+      "title": "Ch l space",
+      "statement": "Under CH there are regular T1 hereditarily Lindelöf nonseparable spaces",
+      "properties": [
+        "P000005",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[KV] Chapter 8 §4"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-j-4-metric-analogue",
+      "source": "encyclopedia-general-topology",
+      "unit": "j-4",
+      "locator": "429–430 §2",
+      "pdf_pages": [
+        412,
+        413
+      ],
+      "kind": "construction",
+      "title": "Metric analogue",
+      "statement": "The quotient which collapses each interval between consecutive even integers to its odd integer label, and preserves the even integers, gives an open quotient from the real line to the Khalimsky integer line that induces isomorphisms on homotopy groups",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-4-free-abelian-measure",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-4",
+      "locator": "465 §1",
+      "pdf_pages": [
+        445,
+        445
+      ],
+      "kind": "existence",
+      "title": "Free abelian measure",
+      "statement": "The free Abelian topological group on the one-point compactification of a discrete continuum-sized space is sigma-compact but admits no strictly positive measure",
+      "properties": [
+        "P000087",
+        "P000017"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The measure condition has no property ID",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11] Todorcevic"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-subcomplex",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "471 §2",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Subcomplex",
+      "statement": "Every subcomplex has a neighborhood retract in the strong metric realization. In the weak realization it is also closed",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-5-cw-compact-subsets",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-5",
+      "locator": "472 §3",
+      "pdf_pages": [
+        452,
+        452
+      ],
+      "kind": "construction",
+      "title": "Cw compact subsets",
+      "statement": "Every compact subset of a CW complex lies in a finite subcomplex and meets only finitely many open cells",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-7-path-connectedness",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-7",
+      "locator": "480",
+      "pdf_pages": [
+        460,
+        460
+      ],
+      "kind": "construction",
+      "title": "Path connectedness",
+      "statement": "For a nonempty target space, the pointed homotopy classes of maps from the zero-sphere correspond to its path components, so the class set is a singleton precisely when the target is path connected",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-cp-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "501",
+      "pdf_pages": [
+        481,
+        481
+      ],
+      "kind": "construction",
+      "title": "Cp countable",
+      "statement": "For countable nondiscrete regular spaces the pointwise real function space is homeomorphic to the countable power of the finite-support real sequences exactly when it is absolute F-sigma-delta. The article notes that the latter condition holds for countable metrizable spaces",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11] Dobrowolski, Marciszewski and Mogilski"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_jk-k-11-hilbert-countable-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "k-11",
+      "locator": "501",
+      "pdf_pages": [
+        481,
+        481
+      ],
+      "kind": "construction",
+      "title": "Hilbert countable product",
+      "statement": "The countable product of real lines with product topology is homeomorphic to separable Hilbert space, as is every infinite-dimensional separable Banach space",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relational construction or characterization involving maps, subspaces, products, or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bessaga and Pełczyński"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Text-indexed source statements are unreviewed. Historical open problems reflect publication-era status.",
+    "Cover-to-cover screening covers all assigned articles. Several specialize in properties outside the pi-Base vocabulary; relational statements are retained without flattening.",
+    "Printed pagination is PDF page plus seventeen in J and plus twenty in K."
+  ]
+}

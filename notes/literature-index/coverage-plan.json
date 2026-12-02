@@ -1,0 +1,1753 @@
+{
+  "format": "topology-literature-index-coverage-plan-v1",
+  "purpose": "first screening pass, not exhaustive extraction or proof verification",
+  "sources": {
+    "encyclopedia-general-topology": [
+      {
+        "task": "enc_ab",
+        "unit": "a-1",
+        "title": "Topological spaces",
+        "authors": "Sakai, Masami",
+        "printed_pages": "3-7",
+        "pdf_pages": "5-9"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-2",
+        "title": "Modified open and closed sets (semi-open set etc.)",
+        "authors": "Noiri, Takashi",
+        "printed_pages": "8-10",
+        "pdf_pages": "10-12"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-3",
+        "title": "Cardinal functions, Part I",
+        "authors": "Tamano, Ken-ichi",
+        "printed_pages": "11-14",
+        "pdf_pages": "13-16"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-4",
+        "title": "Cardinal functions, Part II",
+        "authors": "Tamano, Ken-ichi",
+        "printed_pages": "15-17",
+        "pdf_pages": "17-19"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-5",
+        "title": "Convergence",
+        "authors": "Nogura, Tsugunori; Dolecki, Szymon",
+        "printed_pages": "18-21",
+        "pdf_pages": "20-23"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-6",
+        "title": "Several topologies on one set",
+        "authors": "Reilly, Ivan L.",
+        "printed_pages": "22-23",
+        "pdf_pages": "24-25"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "a-7",
+        "title": "Comparison of topologies (minimal and maximal topologies)",
+        "authors": "McCluskey, Aisling E.",
+        "printed_pages": "24-27",
+        "pdf_pages": "26-29"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-1",
+        "title": "Subspaces (hereditary (P)-spaces)",
+        "authors": "Okuyama, Akihiro",
+        "printed_pages": "31-32",
+        "pdf_pages": "30-31"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-2",
+        "title": "Relative properties",
+        "authors": "Yasui, Yoshikazu",
+        "printed_pages": "33-36",
+        "pdf_pages": "32-35"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-3",
+        "title": "Product spaces",
+        "authors": "Chiba, Keiko",
+        "printed_pages": "37-42",
+        "pdf_pages": "36-41"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-4",
+        "title": "Quotient spaces and decompositions",
+        "authors": "Tanaka, Yoshio",
+        "printed_pages": "43-46",
+        "pdf_pages": "42-45"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-5",
+        "title": "Adjunction spaces",
+        "authors": "Mizokami, Takemi; Shimane, Norihito",
+        "printed_pages": "47-48",
+        "pdf_pages": "46-47"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-6",
+        "title": "Hyperspaces",
+        "authors": "Mizokami, Takemi; Shimane, Norihito",
+        "printed_pages": "49-52",
+        "pdf_pages": "48-51"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-7",
+        "title": "Cleavable (splittable) spaces",
+        "authors": "Shakhmatov, Dmitri",
+        "printed_pages": "53-55",
+        "pdf_pages": "52-54"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-8",
+        "title": "Inverse systems and direct systems",
+        "authors": "Watanabe, Tadashi",
+        "printed_pages": "56-59",
+        "pdf_pages": "55-58"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-9",
+        "title": "Covering properties",
+        "authors": "Yajima, Yukinobu",
+        "printed_pages": "60-64",
+        "pdf_pages": "59-63"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-10",
+        "title": "Locally (P )-spaces",
+        "authors": "Hoshina, Takao",
+        "printed_pages": "65-66",
+        "pdf_pages": "64-65"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-11",
+        "title": "Rim(P)-spaces",
+        "authors": "Tuncali, H. Murat",
+        "printed_pages": "67-73",
+        "pdf_pages": "66-72"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-12",
+        "title": "Categorical topology",
+        "authors": "Hušek, Miroslav",
+        "printed_pages": "74-75",
+        "pdf_pages": "73-74"
+      },
+      {
+        "task": "enc_ab",
+        "unit": "b-13",
+        "title": "Special spaces",
+        "authors": "Ohta, Haruto",
+        "printed_pages": "76-79",
+        "pdf_pages": "75-78"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-1",
+        "title": "Continuous and topological mappings",
+        "authors": "Nagata, Jun-iti",
+        "printed_pages": "83-85",
+        "pdf_pages": "79-81"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-2",
+        "title": "Open maps",
+        "authors": "McAuley, Louis F.",
+        "printed_pages": "86-88",
+        "pdf_pages": "82-84"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-3",
+        "title": "Closed maps",
+        "authors": "Choban, M.M.",
+        "printed_pages": "89-91",
+        "pdf_pages": "85-87"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-4",
+        "title": "Perfect maps",
+        "authors": "Burke, Dennis K.",
+        "printed_pages": "92-96",
+        "pdf_pages": "88-92"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-5",
+        "title": "Cell-like maps",
+        "authors": "Daverman, Robert J.",
+        "printed_pages": "97-99",
+        "pdf_pages": "93-95"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-6",
+        "title": "Extensions of maps",
+        "authors": "Heath, Robert W.",
+        "printed_pages": "100-102",
+        "pdf_pages": "96-98"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-7",
+        "title": "Topological embeddings (universal spaces)",
+        "authors": "Chigogidze, Alex",
+        "printed_pages": "103-106",
+        "pdf_pages": "99-102"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-8",
+        "title": "Continuous selections",
+        "authors": "Michael, E.",
+        "printed_pages": "107-109",
+        "pdf_pages": "103-105"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-9",
+        "title": "Multivalued functions",
+        "authors": "Borges, Carlos R.",
+        "printed_pages": "110-112",
+        "pdf_pages": "106-108"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-10",
+        "title": "Applications of the Baire Category Theorem to real analysis",
+        "authors": "Bruckner, Andrew",
+        "printed_pages": "113-116",
+        "pdf_pages": "109-112"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-11",
+        "title": "Absolute retracts",
+        "authors": "West, James E.",
+        "printed_pages": "117-121",
+        "pdf_pages": "113-117"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-12",
+        "title": "Extensors",
+        "authors": "Dranishnikov, Alexander",
+        "printed_pages": "122-125",
+        "pdf_pages": "118-121"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-13",
+        "title": "Generalized continuities",
+        "authors": "Ciesielski, Krzysztof",
+        "printed_pages": "126-130",
+        "pdf_pages": "122-126"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-14",
+        "title": "Spaces of functions in pointwise convergence",
+        "authors": "Arhangel'skiĭ, A.V.",
+        "printed_pages": "131-137",
+        "pdf_pages": "127-133"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-15",
+        "title": "Radon–Nikodým compacta",
+        "authors": "Namioka, I.",
+        "printed_pages": "138-139",
+        "pdf_pages": "134-135"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-16",
+        "title": "Corson compacta",
+        "authors": "Arhangel'skiĭ, A.V.",
+        "printed_pages": "140-141",
+        "pdf_pages": "136-137"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-17",
+        "title": "Rosenthal compacta",
+        "authors": "Marciszewski, Witold",
+        "printed_pages": "142-144",
+        "pdf_pages": "138-140"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-18",
+        "title": "Eberlein compacta",
+        "authors": "Arhangel'skiĭ, A.V.",
+        "printed_pages": "145-146",
+        "pdf_pages": "141-142"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-19",
+        "title": "Topological entropy",
+        "authors": "Misiurewicz, Michał",
+        "printed_pages": "147-149",
+        "pdf_pages": "143-145"
+      },
+      {
+        "task": "enc_c",
+        "unit": "c-20",
+        "title": "Function spaces",
+        "authors": "Hart, Klaas Pieter",
+        "printed_pages": "150-151",
+        "pdf_pages": "146-147"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-1",
+        "title": "The low separation axioms T0 and T1",
+        "authors": "Hofmann, Karl Heinrich",
+        "printed_pages": "155-157",
+        "pdf_pages": "148-150"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-2",
+        "title": "Higher separation axioms",
+        "authors": "Kemoto, Nobuyuki",
+        "printed_pages": "158-161",
+        "pdf_pages": "151-154"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-3",
+        "title": "Fréchet and sequential spaces",
+        "authors": "Simon, Petr",
+        "printed_pages": "162-164",
+        "pdf_pages": "155-157"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-4",
+        "title": "Pseudoradial spaces",
+        "authors": "Bella, Angelo; Tironi, Gino",
+        "printed_pages": "165-168",
+        "pdf_pages": "158-161"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-5",
+        "title": "Compactness (local compactness, sigma-compactness etc.)",
+        "authors": "Błaszczyk, Aleksander",
+        "printed_pages": "169-173",
+        "pdf_pages": "162-166"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-6",
+        "title": "Countable compactness",
+        "authors": "Vaughan, Jerry E.",
+        "printed_pages": "174-176",
+        "pdf_pages": "167-169"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-7",
+        "title": "Pseudocompact spaces",
+        "authors": "Stephenson, R.M.",
+        "printed_pages": "177-181",
+        "pdf_pages": "170-174"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-8",
+        "title": "The Lindelöf property",
+        "authors": "Good, Chris",
+        "printed_pages": "182-184",
+        "pdf_pages": "175-177"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-9",
+        "title": "Realcompactness",
+        "authors": "Schommer, John J.",
+        "printed_pages": "185-188",
+        "pdf_pages": "178-181"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-10",
+        "title": "k-spaces",
+        "authors": "Brown, Ronald",
+        "printed_pages": "189-191",
+        "pdf_pages": "182-184"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-11",
+        "title": "Dyadic compacta",
+        "authors": "Shapiro, Leonid B.",
+        "printed_pages": "192-194",
+        "pdf_pages": "185-187"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-12",
+        "title": "Paracompact spaces",
+        "authors": "Michael, E.",
+        "printed_pages": "195-197",
+        "pdf_pages": "188-190"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-13",
+        "title": "Generalizations of paracompactness",
+        "authors": "Junnila, Heikki J.K.",
+        "printed_pages": "198-201",
+        "pdf_pages": "191-194"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-14",
+        "title": "Countable paracompactness, countable metacompactness, and related concepts",
+        "authors": "Nyikos, P.J.",
+        "printed_pages": "202-203",
+        "pdf_pages": "195-196"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-15",
+        "title": "Extensions of topological spaces",
+        "authors": "Pelant, Jan",
+        "printed_pages": "204-207",
+        "pdf_pages": "197-200"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-16",
+        "title": "Remainders",
+        "authors": "Dow, Alan; Hart, Klaas Pieter",
+        "printed_pages": "208-209",
+        "pdf_pages": "201-202"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-17",
+        "title": "The Čech–Stone compactification",
+        "authors": "Dow, Alan; Hart, Klaas Pieter",
+        "printed_pages": "210-212",
+        "pdf_pages": "203-205"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-18",
+        "title": "The Čech–Stone compactifications of N and R",
+        "authors": "Dow, Alan; Hart, Klaas Pieter",
+        "printed_pages": "213-217",
+        "pdf_pages": "206-210"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-19",
+        "title": "Wallman–Shanin compactification",
+        "authors": "Aarts, J.M.",
+        "printed_pages": "218-220",
+        "pdf_pages": "211-213"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-20",
+        "title": "H -closed spaces",
+        "authors": "Porter, Jack; Vermeer, Johannes",
+        "printed_pages": "221-222",
+        "pdf_pages": "214-215"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-21",
+        "title": "Connectedness",
+        "authors": "Mioduszewski, Jerzy",
+        "printed_pages": "223-226",
+        "pdf_pages": "216-219"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-22",
+        "title": "Connectifications",
+        "authors": "Wilson, Richard G.",
+        "printed_pages": "227-228",
+        "pdf_pages": "220-221"
+      },
+      {
+        "task": "enc_d",
+        "unit": "d-23",
+        "title": "Special constructions",
+        "authors": "Fedorchuk, Vitaly; Hart, Klaas Pieter",
+        "printed_pages": "229-232",
+        "pdf_pages": "222-225"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-1",
+        "title": "Metric spaces",
+        "authors": "Hattori, Yasunao",
+        "printed_pages": "235-238",
+        "pdf_pages": "226-229"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-2",
+        "title": "Classical metrization theorems",
+        "authors": "Hodel, Richard E.",
+        "printed_pages": "239-241",
+        "pdf_pages": "230-232"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-3",
+        "title": "Modern metrization theorems",
+        "authors": "Hodel, Richard E.",
+        "printed_pages": "242-246",
+        "pdf_pages": "233-237"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-4",
+        "title": "Special metrics",
+        "authors": "Hattori, Yasunao",
+        "printed_pages": "247-250",
+        "pdf_pages": "238-241"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-5",
+        "title": "Completeness",
+        "authors": "Chaber, J.; Pol, R.",
+        "printed_pages": "251-254",
+        "pdf_pages": "242-245"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-6",
+        "title": "Baire spaces",
+        "authors": "Chaber, J.; Pol, R.",
+        "printed_pages": "255-258",
+        "pdf_pages": "246-249"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-7",
+        "title": "Uniform spaces, I",
+        "authors": "Hart, Klaas Pieter",
+        "printed_pages": "259-263",
+        "pdf_pages": "250-254"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-8",
+        "title": "Uniform spaces, II",
+        "authors": "Mancio-Toledo, Rubén; García-Máynez, Adalberto",
+        "printed_pages": "264-265",
+        "pdf_pages": "255-256"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-9",
+        "title": "Quasi-uniform spaces",
+        "authors": "Künzi, Hans-Peter A.",
+        "printed_pages": "266-270",
+        "pdf_pages": "257-261"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-10",
+        "title": "Proximity spaces",
+        "authors": "Naimpally, Somashekhar",
+        "printed_pages": "271-272",
+        "pdf_pages": "262-263"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-11",
+        "title": "Generalized metric spaces, Part I",
+        "authors": "Gartside, Paul",
+        "printed_pages": "273-275",
+        "pdf_pages": "264-266"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-12",
+        "title": "Generalized metric spaces, Part II",
+        "authors": "Burke, Dennis K.",
+        "printed_pages": "276-280",
+        "pdf_pages": "267-271"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-13",
+        "title": "Generalized metric spaces III: Linearly stratifiable spaces and analogous classes of spaces",
+        "authors": "Nyikos, P.J.",
+        "printed_pages": "281-285",
+        "pdf_pages": "272-276"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-14",
+        "title": "Monotone normality",
+        "authors": "Rudin, Mary Ellen",
+        "printed_pages": "286-287",
+        "pdf_pages": "277-278"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-15",
+        "title": "Probabilistic metric spaces",
+        "authors": "Sempi, Carlo",
+        "printed_pages": "288-292",
+        "pdf_pages": "279-283"
+      },
+      {
+        "task": "enc_e",
+        "unit": "e-16",
+        "title": "Approach spaces",
+        "authors": "Lowen, Robert",
+        "printed_pages": "293-296",
+        "pdf_pages": "284-287"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-1",
+        "title": "Continuum theory",
+        "authors": "Mayer, John C.; Oversteegen, Lex G.",
+        "printed_pages": "299-303",
+        "pdf_pages": "288-292"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-2",
+        "title": "Continuum theory (general)",
+        "authors": "Tymchatyn, E.D.",
+        "printed_pages": "304-307",
+        "pdf_pages": "293-296"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-3",
+        "title": "Dimension theory (general theory)",
+        "authors": "Pasynkov, Boris A.",
+        "printed_pages": "308-313",
+        "pdf_pages": "297-302"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-4",
+        "title": "Dimension of metrizable spaces",
+        "authors": "Pol, E.",
+        "printed_pages": "314-317",
+        "pdf_pages": "303-306"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-5",
+        "title": "Dimension theory: Infinite dimension",
+        "authors": "Toruńczyk, Henryk",
+        "printed_pages": "318-322",
+        "pdf_pages": "307-311"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-6",
+        "title": "Zero-dimensional spaces",
+        "authors": "Balcar, Bohuslav; Coplakova, Eva",
+        "printed_pages": "323-325",
+        "pdf_pages": "312-314"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-7",
+        "title": "Linearly ordered and generalized ordered spaces",
+        "authors": "Bennett, Harold; Lutzer, David",
+        "printed_pages": "326-330",
+        "pdf_pages": "315-319"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-8",
+        "title": "Unicoherence and multicoherence",
+        "authors": "Charatonik, Janusz J.",
+        "printed_pages": "331-333",
+        "pdf_pages": "320-322"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-9",
+        "title": "Topological characterizations of separable metrizable zero-dimensional spaces",
+        "authors": "van Mill, Jan",
+        "printed_pages": "334-336",
+        "pdf_pages": "323-325"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-10",
+        "title": "Topological characterizations of spaces",
+        "authors": "West, James E.",
+        "printed_pages": "337-340",
+        "pdf_pages": "326-329"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "f-11",
+        "title": "Higher-dimensional local connectedness",
+        "authors": "Nowak, Sławomir",
+        "printed_pages": "341-342",
+        "pdf_pages": "330-331"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "g-1",
+        "title": "Extremally disconnected spaces",
+        "authors": "Terasawa, Jun",
+        "printed_pages": "345-349",
+        "pdf_pages": "332-336"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "g-2",
+        "title": "Scattered spaces",
+        "authors": "Soukup, Lajos",
+        "printed_pages": "350-353",
+        "pdf_pages": "337-340"
+      },
+      {
+        "task": "enc_fg",
+        "unit": "g-3",
+        "title": "Dowker spaces",
+        "authors": "Balogh, Zoltan T.",
+        "printed_pages": "354-356",
+        "pdf_pages": "341-343"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-1",
+        "title": "Topological groups",
+        "authors": "Dikranjan, Dikran",
+        "printed_pages": "359-364",
+        "pdf_pages": "344-349"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-2",
+        "title": "Topological rings, division rings, fields and lattices",
+        "authors": "Shakhmatov, Dmitri",
+        "printed_pages": "365-371",
+        "pdf_pages": "350-356"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-3",
+        "title": "Free topological groups",
+        "authors": "Yamada, Kohzo",
+        "printed_pages": "372-375",
+        "pdf_pages": "357-360"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-4",
+        "title": "Homogeneous spaces",
+        "authors": "Terada, Toshiji",
+        "printed_pages": "376-378",
+        "pdf_pages": "361-363"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-5",
+        "title": "Transformation groups and semigroups",
+        "authors": "Kawakami, Tomohiro",
+        "printed_pages": "379-384",
+        "pdf_pages": "364-369"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-6",
+        "title": "Topological discrete dynamical systems",
+        "authors": "Aoki, Nobuo; Hiraide, Koichi",
+        "printed_pages": "385-401",
+        "pdf_pages": "370-386"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-7",
+        "title": "Fixed point theorems",
+        "authors": "Kawamura, Kazuhiro",
+        "printed_pages": "402-408",
+        "pdf_pages": "387-393"
+      },
+      {
+        "task": "enc_h",
+        "unit": "h-8",
+        "title": "Topological representations of algebraic systems",
+        "authors": "Trnková, Věra",
+        "printed_pages": "409-414",
+        "pdf_pages": "394-399"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-1",
+        "title": "Descriptive set theory",
+        "authors": "Miller, Arnold W.",
+        "printed_pages": "417-418",
+        "pdf_pages": "400-401"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-2",
+        "title": "Consistency results in topology, I: Quotable principles",
+        "authors": "Tall, Franklin D.; Hart, Klaas Pieter",
+        "printed_pages": "419-422",
+        "pdf_pages": "402-405"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-3",
+        "title": "Consistency results in topology, II: Forcing and large cardinals",
+        "authors": "Tall, Franklin D.",
+        "printed_pages": "423-427",
+        "pdf_pages": "406-410"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-4",
+        "title": "Digital topology",
+        "authors": "Kopperman, Ralph; Yung Kong, T.",
+        "printed_pages": "428-432",
+        "pdf_pages": "411-415"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-5",
+        "title": "Computer science and topology",
+        "authors": "Itō, Munehiko",
+        "printed_pages": "433-435",
+        "pdf_pages": "416-418"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-6",
+        "title": "Non standard topology",
+        "authors": "Brunet, Bernard",
+        "printed_pages": "436-438",
+        "pdf_pages": "419-421"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-7",
+        "title": "Topological games",
+        "authors": "Scheepers, Marion",
+        "printed_pages": "439-442",
+        "pdf_pages": "422-425"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "j-8",
+        "title": "Fuzzy topological spaces",
+        "authors": "Lowen, Robert",
+        "printed_pages": "443-445",
+        "pdf_pages": "426-428"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-1",
+        "title": "Banach spaces and topology (I)",
+        "authors": "Cascales, B.; Namioka, I.; Orihuela, J.; Raja, M.",
+        "printed_pages": "449-453",
+        "pdf_pages": "429-433"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-2",
+        "title": "Banach spaces and topology (II)",
+        "authors": "Cascales, B.; Namioka, I.; Orihuela, J.; Raja, M.",
+        "printed_pages": "454-458",
+        "pdf_pages": "434-438"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-3",
+        "title": "Measure theory, I",
+        "authors": "Hirschorn, James",
+        "printed_pages": "459-463",
+        "pdf_pages": "439-443"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-4",
+        "title": "Measure theory, II",
+        "authors": "Hirschorn, James",
+        "printed_pages": "464-469",
+        "pdf_pages": "444-449"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-5",
+        "title": "Polyhedra and complexes",
+        "authors": "Mardešić, Sibe",
+        "printed_pages": "470-473",
+        "pdf_pages": "450-453"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-6",
+        "title": "Homology",
+        "authors": "Dranishnikov, Alexander",
+        "printed_pages": "474-479",
+        "pdf_pages": "454-459"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-7",
+        "title": "Homotopy, I",
+        "authors": "Koyama, A.",
+        "printed_pages": "480-484",
+        "pdf_pages": "460-464"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-8",
+        "title": "Homotopy, II",
+        "authors": "Koyama, A.",
+        "printed_pages": "485-488",
+        "pdf_pages": "465-468"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-9",
+        "title": "Shape theory",
+        "authors": "Mardešić, Sibe",
+        "printed_pages": "489-493",
+        "pdf_pages": "469-473"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-10",
+        "title": "Manifold",
+        "authors": "Daverman, Robert J.",
+        "printed_pages": "494-496",
+        "pdf_pages": "474-476"
+      },
+      {
+        "task": "enc_jk",
+        "unit": "k-11",
+        "title": "Infinite-dimensional topology",
+        "authors": "Marciszewski, Witold; Dobrowolski, Tadeusz",
+        "printed_pages": "497-502",
+        "pdf_pages": "477-482"
+      }
+    ],
+    "engelking": [
+      {
+        "task": "eng_01_02",
+        "unit": "1.1",
+        "title": "Topological spaces section 1.1",
+        "printed_pages": "11-20",
+        "pdf_pages": "17-26"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.2",
+        "title": "Topological spaces section 1.2",
+        "printed_pages": "20-24",
+        "pdf_pages": "26-30"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.3",
+        "title": "Topological spaces section 1.3",
+        "printed_pages": "24-27",
+        "pdf_pages": "30-33"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.4",
+        "title": "Topological spaces section 1.4",
+        "printed_pages": "27-36",
+        "pdf_pages": "33-42"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.5",
+        "title": "Topological spaces section 1.5",
+        "printed_pages": "36-49",
+        "pdf_pages": "42-55"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.6",
+        "title": "Topological spaces section 1.6",
+        "printed_pages": "49-56",
+        "pdf_pages": "55-62"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "1.7",
+        "title": "Topological spaces section 1.7",
+        "printed_pages": "56-65",
+        "pdf_pages": "62-71"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.1",
+        "title": "Operations on spaces section 2.1",
+        "printed_pages": "65-74",
+        "pdf_pages": "71-80"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.2",
+        "title": "Operations on spaces section 2.2",
+        "printed_pages": "74-77",
+        "pdf_pages": "80-83"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.3",
+        "title": "Operations on spaces section 2.3",
+        "printed_pages": "77-90",
+        "pdf_pages": "83-96"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.4",
+        "title": "Operations on spaces section 2.4",
+        "printed_pages": "90-98",
+        "pdf_pages": "96-104"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.5",
+        "title": "Operations on spaces section 2.5",
+        "printed_pages": "98-105",
+        "pdf_pages": "104-111"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.6",
+        "title": "Operations on spaces section 2.6",
+        "printed_pages": "105-112",
+        "pdf_pages": "111-118"
+      },
+      {
+        "task": "eng_01_02",
+        "unit": "2.7",
+        "title": "Operations on spaces section 2.7",
+        "printed_pages": "112-123",
+        "pdf_pages": "118-129"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.1",
+        "title": "Compact spaces section 3.1",
+        "printed_pages": "123-136",
+        "pdf_pages": "129-142"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.2",
+        "title": "Compact spaces section 3.2",
+        "printed_pages": "136-148",
+        "pdf_pages": "142-154"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.3",
+        "title": "Compact spaces section 3.3",
+        "printed_pages": "148-156",
+        "pdf_pages": "154-162"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.4",
+        "title": "Compact spaces section 3.4",
+        "printed_pages": "156-166",
+        "pdf_pages": "162-172"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.5",
+        "title": "Compact spaces section 3.5",
+        "printed_pages": "166-172",
+        "pdf_pages": "172-178"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.6",
+        "title": "Compact spaces section 3.6",
+        "printed_pages": "172-182",
+        "pdf_pages": "178-188"
+      },
+      {
+        "task": "eng_03a",
+        "unit": "3.7",
+        "title": "Compact spaces section 3.7",
+        "printed_pages": "182-192",
+        "pdf_pages": "188-198"
+      },
+      {
+        "task": "eng_03b",
+        "unit": "3.8",
+        "title": "Compact spaces section 3.8",
+        "printed_pages": "192-196",
+        "pdf_pages": "198-202"
+      },
+      {
+        "task": "eng_03b",
+        "unit": "3.9",
+        "title": "Compact spaces section 3.9",
+        "printed_pages": "196-202",
+        "pdf_pages": "202-208"
+      },
+      {
+        "task": "eng_03b",
+        "unit": "3.10",
+        "title": "Compact spaces section 3.10",
+        "printed_pages": "202-214",
+        "pdf_pages": "208-220"
+      },
+      {
+        "task": "eng_03b",
+        "unit": "3.11",
+        "title": "Compact spaces section 3.11",
+        "printed_pages": "214-220",
+        "pdf_pages": "220-226"
+      },
+      {
+        "task": "eng_03b",
+        "unit": "3.12",
+        "title": "Compact spaces section 3.12",
+        "printed_pages": "220-248",
+        "pdf_pages": "226-254"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "4.1",
+        "title": "Metric and metrizable spaces section 4.1",
+        "printed_pages": "248-258",
+        "pdf_pages": "254-264"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "4.2",
+        "title": "Metric and metrizable spaces section 4.2",
+        "printed_pages": "258-266",
+        "pdf_pages": "264-272"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "4.3",
+        "title": "Metric and metrizable spaces section 4.3",
+        "printed_pages": "266-280",
+        "pdf_pages": "272-286"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "4.4",
+        "title": "Metric and metrizable spaces section 4.4",
+        "printed_pages": "280-288",
+        "pdf_pages": "286-294"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "4.5",
+        "title": "Metric and metrizable spaces section 4.5",
+        "printed_pages": "288-299",
+        "pdf_pages": "294-305"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "5.1",
+        "title": "Paracompact spaces section 5.1",
+        "printed_pages": "299-316",
+        "pdf_pages": "305-322"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "5.2",
+        "title": "Paracompact spaces section 5.2",
+        "printed_pages": "316-322",
+        "pdf_pages": "322-328"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "5.3",
+        "title": "Paracompact spaces section 5.3",
+        "printed_pages": "322-329",
+        "pdf_pages": "328-335"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "5.4",
+        "title": "Paracompact spaces section 5.4",
+        "printed_pages": "329-337",
+        "pdf_pages": "335-343"
+      },
+      {
+        "task": "eng_04_05",
+        "unit": "5.5",
+        "title": "Paracompact spaces section 5.5",
+        "printed_pages": "337-352",
+        "pdf_pages": "343-358"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "6.1",
+        "title": "Connected spaces section 6.1",
+        "printed_pages": "352-360",
+        "pdf_pages": "358-366"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "6.2",
+        "title": "Connected spaces section 6.2",
+        "printed_pages": "360-372",
+        "pdf_pages": "366-378"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "6.3",
+        "title": "Connected spaces section 6.3",
+        "printed_pages": "372-383",
+        "pdf_pages": "378-389"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "7.1",
+        "title": "Dimension section 7.1",
+        "printed_pages": "383-394",
+        "pdf_pages": "389-400"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "7.2",
+        "title": "Dimension section 7.2",
+        "printed_pages": "394-402",
+        "pdf_pages": "400-408"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "7.3",
+        "title": "Dimension section 7.3",
+        "printed_pages": "402-418",
+        "pdf_pages": "408-424"
+      },
+      {
+        "task": "eng_06_07",
+        "unit": "7.4",
+        "title": "Dimension section 7.4",
+        "printed_pages": "418-426",
+        "pdf_pages": "424-432"
+      },
+      {
+        "task": "eng_08",
+        "unit": "8.1",
+        "title": "Uniform and proximity spaces section 8.1",
+        "printed_pages": "426-438",
+        "pdf_pages": "432-444"
+      },
+      {
+        "task": "eng_08",
+        "unit": "8.2",
+        "title": "Uniform and proximity spaces section 8.2",
+        "printed_pages": "438-444",
+        "pdf_pages": "444-450"
+      },
+      {
+        "task": "eng_08",
+        "unit": "8.3",
+        "title": "Uniform and proximity spaces section 8.3",
+        "printed_pages": "444-451",
+        "pdf_pages": "450-457"
+      },
+      {
+        "task": "eng_08",
+        "unit": "8.4",
+        "title": "Uniform and proximity spaces section 8.4",
+        "printed_pages": "451-460",
+        "pdf_pages": "457-466"
+      },
+      {
+        "task": "eng_08",
+        "unit": "8.5",
+        "title": "Uniform and proximity spaces section 8.5",
+        "printed_pages": "460-469",
+        "pdf_pages": "466-475"
+      },
+      {
+        "task": "eng_08",
+        "unit": "tables",
+        "title": "Relations and preservation tables",
+        "printed_pages": "508-510",
+        "pdf_pages": "514-516"
+      }
+    ],
+    "handbook-set-theoretic-topology": [
+      {
+        "task": "hb_01_02",
+        "unit": "ch1",
+        "title": "Cardinal Functions I",
+        "authors": "R. Hodel",
+        "printed_pages": "1-62",
+        "pdf_pages": "4-63",
+        "body_offset": "-2"
+      },
+      {
+        "task": "hb_01_02",
+        "unit": "ch2",
+        "title": "Cardinal Functions II",
+        "authors": "I. Juhász",
+        "printed_pages": "63-110",
+        "pdf_pages": "64-109",
+        "body_offset": "+0"
+      },
+      {
+        "task": "hb_03_04",
+        "unit": "ch3",
+        "title": "The Integers and Topology",
+        "authors": "Eric K. van Douwen",
+        "printed_pages": "111-168",
+        "pdf_pages": "110-165",
+        "body_offset": "+2"
+      },
+      {
+        "task": "hb_03_04",
+        "unit": "ch4",
+        "title": "Box Products",
+        "authors": "Scott W. Williams",
+        "printed_pages": "169-200",
+        "pdf_pages": "166-196",
+        "body_offset": "+4"
+      },
+      {
+        "task": "hb_05_06",
+        "unit": "ch5",
+        "title": "Special Subsets of the Real Line",
+        "authors": "Arnold W. Miller",
+        "printed_pages": "201-234",
+        "pdf_pages": "197-228",
+        "body_offset": "+5"
+      },
+      {
+        "task": "hb_05_06",
+        "unit": "ch6",
+        "title": "Trees and Linearly Ordered Sets",
+        "authors": "S. Todorcevic",
+        "printed_pages": "235-294",
+        "pdf_pages": "229-286",
+        "body_offset": "+7"
+      },
+      {
+        "task": "hb_07_08",
+        "unit": "ch7",
+        "title": "Basic S and L",
+        "authors": "Judy Roitman",
+        "printed_pages": "295-326",
+        "pdf_pages": "287-317",
+        "body_offset": "+9"
+      },
+      {
+        "task": "hb_07_08",
+        "unit": "ch8",
+        "title": "Martin's Axiom and First-Countable S- and L-Spaces",
+        "authors": "U. Abraham and S. Todorcevic",
+        "printed_pages": "327-346",
+        "pdf_pages": "318-336",
+        "body_offset": "+10"
+      },
+      {
+        "task": "hb_09_10",
+        "unit": "ch9",
+        "title": "Covering Properties",
+        "authors": "Dennis K. Burke",
+        "printed_pages": "347-422",
+        "pdf_pages": "337-411",
+        "body_offset": "+11"
+      },
+      {
+        "task": "hb_09_10",
+        "unit": "ch10",
+        "title": "Generalized Metric Spaces",
+        "authors": "Gary Gruenhage",
+        "printed_pages": "423-502",
+        "pdf_pages": "412-489",
+        "body_offset": "+12"
+      },
+      {
+        "task": "hb_11_12",
+        "unit": "ch11",
+        "title": "An Introduction to βω",
+        "authors": "Jan van Mill",
+        "printed_pages": "503-568",
+        "pdf_pages": "490-553",
+        "body_offset": "+14"
+      },
+      {
+        "task": "hb_11_12",
+        "unit": "ch12",
+        "title": "Countably Compact and Sequentially Compact Spaces",
+        "authors": "J.E. Vaughan",
+        "printed_pages": "569-602",
+        "pdf_pages": "554-586",
+        "body_offset": "+16"
+      },
+      {
+        "task": "hb_13_14",
+        "unit": "ch13",
+        "title": "Initially κ-Compact and Related Spaces",
+        "authors": "R.M. Stephenson, Jr.",
+        "printed_pages": "603-632",
+        "pdf_pages": "587-615",
+        "body_offset": "+17"
+      },
+      {
+        "task": "hb_13_14",
+        "unit": "ch14",
+        "title": "The Theory of Nonmetrizable Manifolds",
+        "authors": "Peter Nyikos",
+        "printed_pages": "633-684",
+        "pdf_pages": "616-666",
+        "body_offset": "+18"
+      },
+      {
+        "task": "hb_15_16",
+        "unit": "ch15",
+        "title": "Normality versus Collectionwise Normality",
+        "authors": "Franklin D. Tall",
+        "printed_pages": "685-732",
+        "pdf_pages": "667-713",
+        "body_offset": "+19"
+      },
+      {
+        "task": "hb_15_16",
+        "unit": "ch16",
+        "title": "The Normal Moore Space Conjecture and Large Cardinals",
+        "authors": "William G. Fleissner",
+        "printed_pages": "733-760",
+        "pdf_pages": "714-740",
+        "body_offset": "+20"
+      },
+      {
+        "task": "hb_17_18",
+        "unit": "ch17",
+        "title": "Dowker Spaces",
+        "authors": "Mary Ellen Rudin",
+        "printed_pages": "761-780",
+        "pdf_pages": "741-759",
+        "body_offset": "+21"
+      },
+      {
+        "task": "hb_17_18",
+        "unit": "ch18",
+        "title": "Products of Normal Spaces",
+        "authors": "Teodor C. Przymusiński",
+        "printed_pages": "781-826",
+        "pdf_pages": "760-804",
+        "body_offset": "+22"
+      },
+      {
+        "task": "hb_19_20",
+        "unit": "ch19",
+        "title": "Versions of Martin's Axiom",
+        "authors": "William Weiss",
+        "printed_pages": "827-886",
+        "pdf_pages": "805-863",
+        "body_offset": "+23"
+      },
+      {
+        "task": "hb_19_20",
+        "unit": "ch20",
+        "title": "Random and Cohen Reals",
+        "authors": "Kenneth Kunen",
+        "printed_pages": "887-912",
+        "pdf_pages": "864-887",
+        "body_offset": "+24"
+      },
+      {
+        "task": "hb_21_22",
+        "unit": "ch21",
+        "title": "Applications of the Proper Forcing Axiom",
+        "authors": "James E. Baumgartner",
+        "printed_pages": "913-960",
+        "pdf_pages": "888-933",
+        "body_offset": "+26"
+      },
+      {
+        "task": "hb_21_22",
+        "unit": "ch22",
+        "title": "Borel Measures",
+        "authors": "R.J. Gardner and W.F. Pfeffer",
+        "printed_pages": "961-1044",
+        "pdf_pages": "934-1015",
+        "body_offset": "+28"
+      },
+      {
+        "task": "hb_23_24",
+        "unit": "ch23",
+        "title": "Banach Spaces and Topology",
+        "authors": "S. Negrepontis",
+        "printed_pages": "1045-1142",
+        "pdf_pages": "1016-1112",
+        "body_offset": "+30"
+      },
+      {
+        "task": "hb_23_24",
+        "unit": "ch24",
+        "title": "Topological Groups",
+        "authors": "W.W. Comfort",
+        "printed_pages": "1143-1263",
+        "pdf_pages": "1113-1232",
+        "body_offset": "+31"
+      }
+    ],
+    "willard": [
+      {
+        "task": "willard_01_16",
+        "unit": "section-01",
+        "locator": "section 1"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-02",
+        "locator": "section 2"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-03",
+        "locator": "section 3"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-04",
+        "locator": "section 4"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-05",
+        "locator": "section 5"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-06",
+        "locator": "section 6"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-07",
+        "locator": "section 7"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-08",
+        "locator": "section 8"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-09",
+        "locator": "section 9"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-10",
+        "locator": "section 10"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-11",
+        "locator": "section 11"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-12",
+        "locator": "section 12"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-13",
+        "locator": "section 13"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-14",
+        "locator": "section 14"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-15",
+        "locator": "section 15"
+      },
+      {
+        "task": "willard_01_16",
+        "unit": "section-16",
+        "locator": "section 16"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-17",
+        "locator": "section 17"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-18",
+        "locator": "section 18"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-19",
+        "locator": "section 19"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-20",
+        "locator": "section 20"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-21",
+        "locator": "section 21"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-22",
+        "locator": "section 22"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-23",
+        "locator": "section 23"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-24",
+        "locator": "section 24"
+      },
+      {
+        "task": "willard_17_25",
+        "unit": "section-25",
+        "locator": "section 25"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-26",
+        "locator": "section 26"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-27",
+        "locator": "section 27"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-28",
+        "locator": "section 28"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-29",
+        "locator": "section 29"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-30",
+        "locator": "section 30"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-31",
+        "locator": "section 31"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-32",
+        "locator": "section 32"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-33",
+        "locator": "section 33"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-34",
+        "locator": "section 34"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-35",
+        "locator": "section 35"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-36",
+        "locator": "section 36"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-37",
+        "locator": "section 37"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-38",
+        "locator": "section 38"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-39",
+        "locator": "section 39"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-40",
+        "locator": "section 40"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-41",
+        "locator": "section 41"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-42",
+        "locator": "section 42"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-43",
+        "locator": "section 43"
+      },
+      {
+        "task": "willard_26_44",
+        "unit": "section-44",
+        "locator": "section 44"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1710 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "eng_08",
+  "source": "engelking",
+  "coverage": [
+    {
+      "unit": "8.1",
+      "title": "Uniformities and uniform spaces",
+      "locator": "pp. 425–438",
+      "pdf_pages": [
+        431,
+        444
+      ],
+      "status": "screened",
+      "notes": "Includes the chapter opening on pp. 425–426. Uniformities are separated by definition, so uniformizability here is Tychonoff uniformizability. Source proximity is unrelated to the pinned game property."
+    },
+    {
+      "unit": "8.2",
+      "title": "Operations on uniform spaces",
+      "locator": "pp. 438–444",
+      "pdf_pages": [
+        444,
+        450
+      ],
+      "status": "screened",
+      "notes": "Examines embeddings, products, sums, and uniform function spaces. Ascoli statements use Tychonoff range and the source k-space convention."
+    },
+    {
+      "unit": "8.3",
+      "title": "Totally bounded and complete uniform spaces",
+      "locator": "pp. 444–451",
+      "pdf_pages": [
+        450,
+        457
+      ],
+      "status": "screened",
+      "notes": "Uniformities are separated. Compact implies Hausdorff. Completeness and total boundedness are properties of a chosen uniformity."
+    },
+    {
+      "unit": "8.4",
+      "title": "Proximities and proximity spaces",
+      "locator": "pp. 451–460",
+      "pdf_pages": [
+        457,
+        466
+      ],
+      "status": "screened",
+      "notes": "Separated proximity relations induce Tychonoff spaces. This is the classical compactification meaning of proximity. Nothing here identifies the pinned proximal game property."
+    },
+    {
+      "unit": "8.5",
+      "title": "Uniformity and proximity problems",
+      "locator": "pp. 460–468",
+      "pdf_pages": [
+        466,
+        474
+      ],
+      "status": "screened",
+      "notes": "Includes the final problem and its hint through p. 468. Printed p. 469 begins bibliography, outside the chapter. Realcompactness uses the source measurable-cardinal convention."
+    },
+    {
+      "unit": "tables",
+      "title": "Relationships and preservation tables",
+      "locator": "pp. 508–510",
+      "pdf_pages": [
+        514,
+        516
+      ],
+      "status": "screened",
+      "notes": "All three pages visually inspected. Selected high-value rows and historical question marks indexed; routine duplicates and cells with compact footnote notation left to the main text. A minus denotes lack of preservation, not that every output fails a property."
+    }
+  ],
+  "entries": [
+    {
+      "id": "eng_08-8-1-10-13",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.10–13, pp. 430–431",
+      "pdf_pages": [
+        436,
+        437
+      ],
+      "kind": "construction",
+      "title": "Metric quotients generate uniformities",
+      "statement": "Each entourage of a separated uniformity can be approximated by a bounded uniform pseudometric entourage, giving a base and a Tychonoff topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-1-17",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.17, pp. 432–433",
+      "pdf_pages": [
+        438,
+        439
+      ],
+      "kind": "implication",
+      "title": "Tychonoff topological groups",
+      "statement": "A T1 topological group admits a compatible separated uniformity obtained from identity-neighborhoods and group translations.",
+      "properties": [],
+      "requires": [
+        "P000087",
+        "P000002"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Use the source's separated group convention."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-1-18-20",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.18–20, pp. 433–434",
+      "pdf_pages": [
+        439,
+        440
+      ],
+      "kind": "construction",
+      "title": "Uniformity from continuous functions",
+      "statement": "A topology is induced by a separated uniformity exactly when Tychonoff. Continuous real functions, or continuous functions into the closed unit interval, give compatible initial uniformities.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-1-21",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.21, pp. 434–435",
+      "pdf_pages": [
+        440,
+        441
+      ],
+      "kind": "construction",
+      "title": "Countable uniform bases and metrics",
+      "statement": "A separated uniformity is generated by a single metric exactly when it has a countable base. A metrizable topology can also admit uniformities with uncountable weight.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-1-c",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.C, p. 437",
+      "pdf_pages": [
+        443,
+        443
+      ],
+      "kind": "construction",
+      "title": "Finest compatible uniformity",
+      "statement": "There is a finest compatible uniformity on each Tychonoff space. Every continuous map from a Tychonoff space with this uniformity to a Tychonoff space with any compatible uniformity is uniformly continuous.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-1-g-a",
+      "source": "engelking",
+      "unit": "8.1",
+      "locator": "8.1.G(a), p. 437",
+      "pdf_pages": [
+        443,
+        443
+      ],
+      "kind": "equivalence",
+      "title": "First-countable topological group metrization",
+      "statement": "A separated topological group is metrizable exactly when first countable.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Separated topological group."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Birkhoff [1936]",
+        "Kakutani [1936]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-2-3-4",
+      "source": "engelking",
+      "unit": "8.2",
+      "locator": "8.2.3–4, pp. 439–440",
+      "pdf_pages": [
+        445,
+        446
+      ],
+      "kind": "construction",
+      "title": "Uniform embedding in metric products",
+      "statement": "Every separated uniform space embeds uniformly in a product of metric spaces, by passing to metric quotients of uniform pseudometrics.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-2-6-7",
+      "source": "engelking",
+      "unit": "8.2",
+      "locator": "8.2.6–7, pp. 441–442",
+      "pdf_pages": [
+        447,
+        448
+      ],
+      "kind": "construction",
+      "title": "Uniform convergence on compact sets",
+      "statement": "For Hausdorff domain and uniform target, convergence uniformly on compacta induces the compact-open topology on continuous maps. For compact Hausdorff domain, ordinary uniform convergence gives that topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-2-10-11",
+      "source": "engelking",
+      "unit": "8.2",
+      "locator": "8.2.10–11, p. 443",
+      "pdf_pages": [
+        449,
+        449
+      ],
+      "kind": "construction",
+      "title": "Ascoli compactness criterion",
+      "statement": "For a k-space domain and Tychonoff uniform target, a closed family in the compact-open function space is compact exactly when evaluations have compact closures and the family is equicontinuous. Equicontinuity may equivalently be checked on each compact subspace of the domain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Source k-space convention."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-2-b",
+      "source": "engelking",
+      "unit": "8.2",
+      "locator": "8.2.B, p. 444",
+      "pdf_pages": [
+        450,
+        450
+      ],
+      "kind": "construction",
+      "title": "Uniformities on sums",
+      "statement": "The disjoint-union topology of separated uniform spaces is induced by a uniformity allowing independent entourage choices on summands.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-2-3",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.2–3, p. 445",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Stability of total boundedness",
+      "statement": "Uniform subspaces and closures of totally bounded uniform subspaces are totally bounded. A product with nonempty factors is totally bounded exactly when all factors are.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-6-9",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.6–9, pp. 446–447",
+      "pdf_pages": [
+        452,
+        453
+      ],
+      "kind": "construction",
+      "title": "Stability of uniform completeness",
+      "statement": "In a complete separated uniform space a subspace is complete exactly when closed. Products of nonempty complete uniform spaces are complete. Each complete uniform space embeds uniformly as a closed subspace of a product of complete metric spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-10-12",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.10–12, pp. 447–448",
+      "pdf_pages": [
+        453,
+        454
+      ],
+      "kind": "construction",
+      "title": "Uniform completion and extension",
+      "statement": "A separated uniform space has an essentially unique dense complete extension with the same uniform weight. Uniformly continuous maps into complete spaces extend uniquely from a dense uniform subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-13-17",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.13–17, pp. 448–449",
+      "pdf_pages": [
+        454,
+        455
+      ],
+      "kind": "construction",
+      "title": "Uniform characterization of compact Hausdorff spaces",
+      "statement": "A compact Hausdorff space has a unique compatible uniformity, based on open neighborhoods of the diagonal. A separated uniform space is compact exactly when complete and totally bounded, and its completion is compact exactly when it is totally bounded.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-15",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.15, p. 448",
+      "pdf_pages": [
+        454,
+        454
+      ],
+      "kind": "implication",
+      "title": "Compact Hausdorff spaces are Dieudonné complete",
+      "statement": "The compatible uniformity of a compact Hausdorff space is complete.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000221"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-18-19",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.18–19, p. 449",
+      "pdf_pages": [
+        455,
+        455
+      ],
+      "kind": "construction",
+      "title": "Uniform constructions of Stone–Čech and Hewitt extensions",
+      "statement": "Complete the uniformity induced by all continuous unit-interval-valued functions to obtain the Stone–Čech compactification of a Tychonoff space. The uniformity from all continuous real-valued functions completes to its Hewitt realcompactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-20-21",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.20–21, p. 450",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Cauchy criteria",
+      "statement": "A uniformity is complete exactly when every Cauchy net converges, equivalently when every Cauchy filter converges.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-a-b",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.A(b), p. 450",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Finer compatible uniformities preserve completeness",
+      "statement": "A uniformity finer than a complete uniformity inducing the same topology is complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Compatibility of both uniformities with the same topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-c",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.C, p. 450",
+      "pdf_pages": [
+        456,
+        456
+      ],
+      "kind": "construction",
+      "title": "Complete uniform function spaces",
+      "statement": "If the target uniformity is complete, the uniform convergence structure on continuous functions is complete. Uniform convergence on compacta is also complete for a k-space domain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-e-b",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.E(b), p. 451",
+      "pdf_pages": [
+        457,
+        457
+      ],
+      "kind": "construction",
+      "title": "Products of uniform completions",
+      "statement": "The completion of a product uniformity is the product of the individual completions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-f",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.F, p. 451",
+      "pdf_pages": [
+        457,
+        457
+      ],
+      "kind": "construction",
+      "title": "Realcompactification from countable normal refinements",
+      "statement": "The completion of the uniformity generated by covers admitting countable normal refinements gives the Hewitt realcompactification of a Tychonoff space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Shirota [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-3-i",
+      "source": "engelking",
+      "unit": "8.3",
+      "locator": "8.3.I, p. 451",
+      "pdf_pages": [
+        457,
+        457
+      ],
+      "kind": "construction",
+      "title": "Entourage chains and compact connectedness",
+      "statement": "In a connected uniform space every pair of points can be joined by a finite chain of any given entourage size. Compactness makes this criterion sufficient.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-4-5-8-4-8-9",
+      "source": "engelking",
+      "unit": "8.4",
+      "locator": "8.4.5, 8.4.8–9, pp. 454–457",
+      "pdf_pages": [
+        460,
+        463
+      ],
+      "kind": "construction",
+      "title": "Uniform spaces and classical proximities",
+      "statement": "A uniformity induces a compatible separated proximity. A separated proximity arises from a totally bounded compatible uniformity, and a topology admits such a proximity exactly when Tychonoff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-4-10-14",
+      "source": "engelking",
+      "unit": "8.4",
+      "locator": "8.4.10–14, pp. 458–459",
+      "pdf_pages": [
+        464,
+        465
+      ],
+      "kind": "construction",
+      "title": "Compactifications classified by proximities",
+      "statement": "Compatible separated proximities on a Tychonoff space correspond bijectively to Hausdorff compactifications. Closeness means that closures meet in the compactification. In the compact Hausdorff case the proximity is unique, and the relation of failure of complete separation corresponds to Stone–Čech.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-4-d-a",
+      "source": "engelking",
+      "unit": "8.4",
+      "locator": "8.4.D(a), p. 460",
+      "pdf_pages": [
+        466,
+        466
+      ],
+      "kind": "construction",
+      "title": "Coarsest uniformity inducing a fixed proximity",
+      "statement": "The totally bounded uniformity constructed from a proximity is the coarsest uniformity inducing that proximity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Smirnov [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-2",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.2, p. 460",
+      "pdf_pages": [
+        466,
+        466
+      ],
+      "kind": "implication",
+      "title": "Open diagonal neighborhoods characterize paracompactness",
+      "statement": "A regular T1 space is paracompact exactly when every open cover has a refinement by balls of some open diagonal neighborhood.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All open covers admit the stated refinement for the implication as encoded."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kelley [1955]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-3",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.3, pp. 460–461",
+      "pdf_pages": [
+        466,
+        467
+      ],
+      "kind": "construction",
+      "title": "p-adic uniformity",
+      "statement": "Congruence modulo powers of a fixed prime gives a countable uniform base and induces the p-adic group topology on the integers.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-4-a",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.4(a), p. 461",
+      "pdf_pages": [
+        467,
+        467
+      ],
+      "kind": "construction",
+      "title": "Products of topological groups",
+      "statement": "An arbitrary product of topological groups with coordinatewise operations is a topological group.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-6-a",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.6(a), p. 462",
+      "pdf_pages": [
+        468,
+        468
+      ],
+      "kind": "construction",
+      "title": "Uniform pseudometric extension",
+      "statement": "A bounded uniform pseudometric on a subspace extends to a bounded uniform pseudometric on the ambient uniform space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Isbell [1959]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-7-a",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.7(a), p. 462",
+      "pdf_pages": [
+        468,
+        468
+      ],
+      "kind": "construction",
+      "title": "Samuel compactification",
+      "statement": "A separated compatible uniformity has a finest totally bounded coarsening, generated by its uniformly continuous unit-interval-valued maps. Its completion is the Samuel compactification, which contains the completion under the original uniformity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Samuel [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-8-a-b",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.8(a–b), p. 463",
+      "pdf_pages": [
+        469,
+        469
+      ],
+      "kind": "construction",
+      "title": "Universal uniformity and two canonical extensions",
+      "statement": "The Samuel compactification for the finest compatible uniformity is Stone–Čech, while completion under the finest compatible uniformity itself gives a subspace of the Hewitt realcompactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-9",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.9, p. 463",
+      "pdf_pages": [
+        469,
+        469
+      ],
+      "kind": "implication",
+      "title": "Coarsest compatible uniformity",
+      "statement": "A Tychonoff space has a coarsest compatible uniformity precisely when it is locally compact.",
+      "properties": [],
+      "requires": [
+        "P000006"
+      ],
+      "ensures": [
+        "P000130"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Existence of a coarsest compatible uniformity for the implication as encoded."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Samuel [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-10",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.10, p. 463",
+      "pdf_pages": [
+        469,
+        469
+      ],
+      "kind": "implication",
+      "title": "Pseudocompactness via total boundedness of all uniformities",
+      "statement": "A Tychonoff space is pseudocompact exactly when every compatible uniformity is totally bounded, equivalently when the initial uniformities from real-valued and unit-interval-valued continuous functions coincide.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000022"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Conclusion involves uniformity, outside the pinned vocabulary."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Doss [1947]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-11-12",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.11–12, pp. 463–464",
+      "pdf_pages": [
+        469,
+        470
+      ],
+      "kind": "implication",
+      "title": "Unique compactification obstructs complete uniformizability",
+      "statement": "For a Tychonoff space uniqueness of Hausdorff compactification is equivalent to uniqueness of compatible uniformity and to uniqueness of totally bounded compatible uniformity. If the space is noncompact and these uniqueness conditions hold, it admits no complete compatible uniformity.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "~P000016"
+      ],
+      "ensures": [
+        "~P000221"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Unique compactification up to equivalence."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Doss [1949]",
+        "Dieudonné [1939a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-a",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(a), p. 464",
+      "pdf_pages": [
+        470,
+        470
+      ],
+      "kind": "construction",
+      "title": "Product and inverse-limit models for Dieudonné completeness",
+      "statement": "Dieudonné complete spaces are exactly closed subspaces of products of metrizable spaces, with the same characterization using completely metrizable factors. They are also exactly inverse limits of systems of metrizable spaces, or of completely metrizable spaces. Completeness is preserved by products and by closed subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Dieudonné [1939]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-a-35",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(a), p. 464",
+      "pdf_pages": [
+        470,
+        470
+      ],
+      "kind": "implication",
+      "title": "Realcompactness implies Dieudonné completeness",
+      "statement": "A realcompact space is Dieudonné complete.",
+      "properties": [],
+      "requires": [
+        "P000162"
+      ],
+      "ensures": [
+        "P000221"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-a-b-d",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(a,b,d), pp. 464–465",
+      "pdf_pages": [
+        470,
+        471
+      ],
+      "kind": "implication",
+      "title": "Paracompact Hausdorff spaces are Dieudonné complete",
+      "statement": "A Hausdorff paracompact space admits a complete compatible uniformity.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000221"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kac [1954]",
+        "Frolík [1961b]",
+        "Tamano [1962]",
+        "Nagata [1950a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Parts (a), (b), and (d) explicitly give paracompactness implying Dieudonné completeness; the source bundles Hausdorffness into paracompactness."
+    },
+    {
+      "id": "eng_08-8-5-13-b",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(b), pp. 464–465",
+      "pdf_pages": [
+        470,
+        471
+      ],
+      "kind": "construction",
+      "title": "Stone–Čech characterization of Dieudonné completeness",
+      "statement": "A Tychonoff space is Dieudonné complete exactly when each point of its Stone–Čech remainder can be excluded by some paracompact intermediate subspace. Equivalently it can be excluded from closures of all members of a locally finite cozero cover of the space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kac [1954]",
+        "Frolík [1961b]",
+        "Tamano [1962]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-c",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(c), p. 465",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact Dieudonné complete spaces",
+      "statement": "For Dieudonné complete spaces, compactness, countable compactness and pseudocompactness coincide.",
+      "properties": [],
+      "requires": [
+        "P000221",
+        "P000022"
+      ],
+      "ensures": [
+        "P000019",
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-e-f",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(e–f), p. 465",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Inheritance of Dieudonné completeness",
+      "statement": "A subspace of a Dieudonné complete space is Dieudonné complete when each outside point lies in a G-delta subset of the complement. In particular the property passes to F-sigma subspaces, but open subspaces can fail it.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kac [1954]",
+        "Dieudonné [1939]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-g",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(g), p. 465",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Refinements preserve Dieudonné completeness under first countability",
+      "statement": "A finer Tychonoff topology on a first-countable Dieudonné complete space is Dieudonné complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Dieudonné [1939b]",
+        "Kac [1954]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-h",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(h), p. 465",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "implication",
+      "title": "Realcompactness from cardinality and complete uniformizability",
+      "statement": "A Tychonoff space admitting a compatible complete uniformity is realcompact exactly when its closed discrete subspaces are realcompact. It suffices that the cardinality of each closed discrete subspace, or each disjoint family of nonempty open sets, is nonmeasurable in the source sense. In particular, a Tychonoff space admitting a compatible complete uniformity and of size less than every measurable cardinal is realcompact.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000221",
+        "P000164"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The mapped sufficient condition bounds the cardinality of the whole space. The source's other criteria bound the cardinalities of subspaces or families, or require their realcompactness.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Shirota [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The §8.5.13 definition says complete uniformity, then explicitly characterizes the source property using Tychonoff plus completeness of the universal uniformity. Part (a) also uses closed subspaces of metrizable products. The π-Base P000221 property allows non-Hausdorff spaces, so preserve the source separation premise."
+    },
+    {
+      "id": "eng_08-8-5-13-i",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(i), p. 465",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "construction",
+      "title": "Dieudonné completeness of a hyperspace",
+      "statement": "The nonempty compact closed-set Vietoris hyperspace is Dieudonné complete exactly when its base space is Dieudonné complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Zenor [1970]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-13-j",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.13(j), pp. 465–466",
+      "pdf_pages": [
+        471,
+        472
+      ],
+      "kind": "equivalence",
+      "title": "Dieudonné completeness of ordered spaces",
+      "statement": "For a linearly ordered topological space, Dieudonné completeness is equivalent to paracompactness. Nonparacompact examples have a stationary ordinal obstruction.",
+      "properties": [],
+      "requires": [
+        "P000221"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Linearly ordered topological space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Ishii [1959]",
+        "Engelking and Lutzer [1977] for the hint"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-14",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.14, p. 466",
+      "pdf_pages": [
+        472,
+        472
+      ],
+      "kind": "construction",
+      "title": "Uniform completion by minimal Cauchy filters",
+      "statement": "The minimal Cauchy filters of a separated uniform space form its completion with an entourage defined by sharing a sufficiently small filter member.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Samuel [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-15",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.15, p. 466",
+      "pdf_pages": [
+        472,
+        472
+      ],
+      "kind": "construction",
+      "title": "Uniform completion of Abelian topological groups",
+      "statement": "The completion of a separated Abelian topological group in its group uniformity again supports an Abelian topological group operation extending the original one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-16",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.16, pp. 466–467",
+      "pdf_pages": [
+        472,
+        473
+      ],
+      "kind": "construction",
+      "title": "Uniform hyperspace and singleton embedding",
+      "statement": "Mutual containment in entourage neighborhoods defines a Hausdorff-style uniformity on the nonempty closed-set hyperspace of a separated uniform space. The singleton map is a closed uniform embedding.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-20",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.20, p. 468",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "construction",
+      "title": "Samuel compactification from the induced proximity",
+      "statement": "A uniformity and its finest totally bounded coarsening induce the same proximity; the corresponding Hausdorff compactification is the Samuel compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Smirnov [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-8-5-22-23",
+      "source": "engelking",
+      "unit": "8.5",
+      "locator": "8.5.22–23, p. 468",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "construction",
+      "title": "Existence and failure of a finest uniformity for one proximity",
+      "statement": "An example on the square of the naturals has no finest uniformity inducing its specified proximity, while every proximity induced by a metric has such a finest uniformity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Katětov [1959]",
+        "Dowker [1961]",
+        "Smirnov [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-implication-diagram-sequence-chain",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Implication diagram, sequence chain, p. 508",
+      "pdf_pages": [
+        514,
+        514
+      ],
+      "kind": "implication",
+      "title": "First countability, Fréchet, sequentiality and k-spaces",
+      "statement": "The summary diagrams first countable spaces as Fréchet–Urysohn, Fréchet–Urysohn spaces as sequential, and sequential spaces as k-spaces.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000080",
+        "P000079",
+        "P000140"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-implication-diagram-local-compactness-chain",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Implication diagram, local compactness chain, p. 508",
+      "pdf_pages": [
+        514,
+        514
+      ],
+      "kind": "implication",
+      "title": "Local compactness and completeness",
+      "statement": "The summary diagrams local compact Hausdorff spaces as Čech-complete, and Čech-complete spaces as k-spaces and Tychonoff spaces.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000003"
+      ],
+      "ensures": [
+        "P000063",
+        "P000140",
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-implication-diagram-lindel-f-chain",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Implication diagram, Lindelöf chain, p. 508",
+      "pdf_pages": [
+        514,
+        514
+      ],
+      "kind": "implication",
+      "title": "Covering consequences of regular Lindelöfness",
+      "statement": "The summary diagrams regular T1 Lindelöf spaces as realcompact and strongly paracompact.",
+      "properties": [],
+      "requires": [
+        "P000018",
+        "P000005"
+      ],
+      "ensures": [
+        "P000162",
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-implication-diagram-perfect-normality-chain",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Implication diagram, perfect normality chain, p. 508",
+      "pdf_pages": [
+        514,
+        514
+      ],
+      "kind": "implication",
+      "title": "Perfect normality and countable paracompactness",
+      "statement": "The summary diagrams perfectly normal Hausdorff spaces as hereditarily normal and as normal countably paracompact.",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [
+        "P000008",
+        "P000007",
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-operations-table-realcompact-column",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Operations table, realcompact column, p. 509",
+      "pdf_pages": [
+        515,
+        515
+      ],
+      "kind": "open-question",
+      "title": "Historical question on realcompact sums",
+      "statement": "The table marks preservation of realcompactness by arbitrary topological sums with a question mark. Finite sums, closed subspaces, products, and inverse limits are marked as preserving it.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The table records a historical question mark."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-operations-table-compactness-columns",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Operations table, compactness columns, p. 509",
+      "pdf_pages": [
+        515,
+        515
+      ],
+      "kind": "construction",
+      "title": "Products distinguish compactness properties",
+      "statement": "The table marks arbitrary products as preserving compactness, countable products as preserving sequential compactness, and even finite products as failing to preserve countable compactness and pseudocompactness in general under the book's conventions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-operations-table-disconnectedness-columns",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Operations table, disconnectedness columns, p. 509",
+      "pdf_pages": [
+        515,
+        515
+      ],
+      "kind": "construction",
+      "title": "Disconnectedness under products and subspaces",
+      "statement": "The table marks singleton components and clopen bases as preserved by all products and subspaces. Strong zero-dimensionality and extremal disconnectedness may fail in finite products and closed subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-mapping-table-connected-and-disconnected-columns",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Mapping table, connected and disconnected columns, p. 510",
+      "pdf_pages": [
+        516,
+        516
+      ],
+      "kind": "construction",
+      "title": "Connectedness and open or perfect maps",
+      "statement": "The summary marks connectedness as preserved by surjections of all its displayed kinds. Open perfect surjections preserve zero-dimensionality, strong zero-dimensionality and extremal disconnectedness, while general perfect surjections need not.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-mapping-table-covering-columns",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Mapping table, covering columns, p. 510",
+      "pdf_pages": [
+        516,
+        516
+      ],
+      "kind": "construction",
+      "title": "Perfect-map invariance of covering properties",
+      "statement": "The summary marks paracompactness, countable paracompactness, and metacompactness as preserved and reflected by perfect maps. Strong paracompactness is reflected by perfect maps, and preserved by open perfect maps, but need not be preserved by general perfect maps.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_08-mapping-table-closed-and-open-row",
+      "source": "engelking",
+      "unit": "tables",
+      "locator": "Mapping table, closed-and-open row, p. 510",
+      "pdf_pages": [
+        516,
+        516
+      ],
+      "kind": "open-question",
+      "title": "Historical questions on closed-and-open images",
+      "statement": "The table marks preservation of Čech completeness, realcompactness and strong paracompactness under closed-and-open continuous surjections with question marks.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "These are questions as marked in the 1989 edition."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Engelking uses Hausdorff compactness and T1 regularity. Required separation is retained where the pinned property omits it.",
+    "These are unreviewed source claims. Numbering and displays with uncertain OCR are flagged."
+  ]
+}

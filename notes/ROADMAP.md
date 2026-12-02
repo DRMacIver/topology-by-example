@@ -4,14 +4,24 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
+**Current interruption:** study goal execution remains paused. The owner's
+requested [textbook result index](literature-index/README.md) now has 2,828
+unformalised entries from a complete first screening of the Encyclopedia,
+Engelking, the Handbook and Willard. Its query vocabulary contains all 251
+π-Base properties; 184 currently have signed mappings. Separate source/mapping
+review covered 123 entries, not the whole index.
+The saved mathematical integration below remains pending.
+Before commissioning later mathematics, consult this index and verify the
+cited passage; its claims never count as proved study outcomes.
+
 ## Current verified state
 
 The owner now prioritizes **completion of the 28-property study through reusable
 mechanical automation**. The construction-tooling goal is complete; the revised
 [execution plan](../plans/unified-completion.md) makes the study its client.
 Book and literature obligations remain preserved, with active work selected for
-its contribution to the study. The owner has activated the study goal;
-execution has **resumed**. The latest clarification treats a checked
+its contribution to the study after the indexing interruption above. The latest
+clarification treats a checked
 resolution under an explicit consistent extension of ZFC as nearly as good as
 a ZFC resolution. Expensive removal of assumptions or pursuit of the opposite
 case becomes an open question; prioritize rows with no checked resolution.
@@ -32,7 +42,7 @@ including both publishing modes. See [batch verification](unified-execution/batc
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
 | Main cells | 15,846: 15,830 Lean-backed, 16 researched questions |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,052 |
+| Theorem records | 1,059 |
 | Operators / axioms / published studies | 7 / 10 / 6 |
 | Pinned source differences | 78 |
 
@@ -56,6 +66,15 @@ patterns have checked witnesses under diamond: **432 patterns have a checked
 resolution, 645 still have none**. This closes the zero-dimensional stratum under
 the revised priority. The Python finishing gate has passed; see the
 [resumed integration](study-automation/batch-2.md#resumed-integration).
+
+[Batch 3](study-automation/batch-3.md) adds nine more ZFC patterns: its complete
+**436-witness** certificate, clean library build, lint and all 1,143 Python tests
+passed. The projection remains 1,077. A fresh run using only tracked recipes
+reproduces the exact source bundle. The earlier five diamond results remain
+accepted mathematics; the refreshed conditional batch is not yet accepted.
+It discovered ten additional patterns, but compilation exposed an unnecessary
+same-universe restriction in the paracompact-product theorem used by one chosen
+witness. Repair that shared theorem before crediting the new conditional batch.
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -89,15 +108,22 @@ initial sweep of all 22 recorded contexts completed with those five additional
 patterns and no conditional SAT refutations. Expensive assumption removal
 for those five patterns is a refinement, not the next completion task.
 
-The next mathematical batch has eight ultraconnected-product patterns and one
-closed-extension pattern with worker-checked certificates. These remain staged
-until serial integration and its combined gate. Targeted conditional enumeration
-has also found three further exact recipes; those still require compilation.
-The next automation parcel will reuse unaffected recipe computations across
-contexts and prioritize newly enabled conditional ingredients. The first complete
-context sweep spent 699.8 seconds within contexts; a dependency audit found 91.38%
-of recipe/context pairs unchanged, and a 1,024-recipe sample was 13.9 times faster
-with safe cache priming. Full-run performance remains to be measured.
+The ultraconnected-product and closed-extension packages are integrated.
+Conditional replay now takes 223.7 seconds within contexts against 699.8
+previously; the 21 contexts with identical recipe inputs have identical full-state
+classifications and agendas. A generic bounded priority search found all three
+previously missed targets plus seven more in 1,000 evaluations and 2.38 seconds.
+The checked-conditional opportunity reader is independently reviewed and tested;
+its real acceptance waits for the repaired proof batch.
+
+Four further patterns from a corrected open-extension arc package are staged
+with worker-checked certificates and independent mathematics/prose approval.
+Combine them with the universe correction at the next canonical gate. The
+publication audit identifies a narrow extension of the existing sparse-study
+page: explicit incomplete publication, distinct conditional results, proof links
+and honestly unclassified candidates. The supplied Solomon primary paper now
+supports the scattered, completely regular, non-zero-dimensional construction
+lead; assess its exact profile before commissioning its formalisation.
 The continuing loop is:
 
 1. Generate a ranked report of property strata, common unresolved combinations
@@ -125,7 +151,7 @@ external non-topological theorems may be cited trusted inputs under the recorded
 policy, with explicit deferred-proof disclosure and dependency tracking.
 
 The 28-property study is not yet the published seventh study. Its current merged
-Lean certificate proves **427–1,077**. The older fifth-batch certificate covered
+Lean certificate proves **436–1,077**. The older fifth-batch certificate covered
 418 witnesses, with 95 canonical minimal unresolved triples and 94 source-assisted
 triples; these frontier counts have not yet been refreshed. The
 [frozen review](unified-execution/batch-5/review.md) records that evidence.

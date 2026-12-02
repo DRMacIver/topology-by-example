@@ -1,0 +1,4225 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "enc_fg",
+  "source": "encyclopedia-general-topology",
+  "coverage": [
+    {
+      "unit": "f-1",
+      "title": "Continuum theory",
+      "locator": "pp. 299-303",
+      "pdf_pages": [
+        288,
+        292
+      ],
+      "status": "read",
+      "notes": "Mostly metric continua. Screened dynamics, planar fixed-point problems, high-dimensional and homogeneous continuum questions, and convex metrics; omitted specialized open problems and non-pinned dynamical properties."
+    },
+    {
+      "unit": "f-2",
+      "title": "Continuum theory (general)",
+      "locator": "pp. 304-307",
+      "pdf_pages": [
+        293,
+        296
+      ],
+      "status": "read",
+      "notes": "Compactum means compact Hausdorff and continuum means connected compactum. The article distinguishes generalized arcs from ordinary metric arcs. Screened map classes, hyperspaces, inverse limits, images of arcs and separation by finite sets."
+    },
+    {
+      "unit": "f-3",
+      "title": "Dimension theory (general theory)",
+      "locator": "pp. 308-313",
+      "pdf_pages": [
+        297,
+        302
+      ],
+      "status": "screened",
+      "notes": "Distinguishes covering dimension dim, small inductive dimension ind, and large inductive dimension Ind. Screened sum, addition, subspace, product, compactification, comparison and map theorems; specialist dimension inequalities and display formulas largely omitted."
+    },
+    {
+      "unit": "f-4",
+      "title": "Dimension of metrizable spaces",
+      "locator": "pp. 314-317",
+      "pdf_pages": [
+        303,
+        306
+      ],
+      "status": "read",
+      "notes": "Metrizable spaces, with separate separability hypotheses where required. Screened dimension comparisons, subspace and product results, universality, characterizations, and dimension-raising/lowering maps."
+    },
+    {
+      "unit": "f-5",
+      "title": "Dimension theory: Infinite dimension",
+      "locator": "pp. 318-322",
+      "pdf_pages": [
+        307,
+        311
+      ],
+      "status": "screened",
+      "notes": "Metric spaces throughout; complete means completely metrizable. Screened countable-dimensional and transfinite dimensions, universality, compactifications, completions, dimension-raising maps, selection and homotopy methods."
+    },
+    {
+      "unit": "f-6",
+      "title": "Zero-dimensional spaces",
+      "locator": "pp. 323-325",
+      "pdf_pages": [
+        312,
+        314
+      ],
+      "status": "read",
+      "notes": "Zero-dimensional means nonempty T1 with a clopen basis; total disconnectedness here means total separation. Screened all topics including Boolean duality and fixed point refinements."
+    },
+    {
+      "unit": "f-7",
+      "title": "Linearly ordered and generalized ordered spaces",
+      "locator": "pp. 326-330",
+      "pdf_pages": [
+        315,
+        319
+      ],
+      "status": "read",
+      "notes": "LOTS uses order topology; GO includes Hausdorff and a convex neighborhood base; perfect means closed sets are Gδ. Screened orderability, covering and metrization results, embedding and image questions, and function-space and product applications."
+    },
+    {
+      "unit": "f-8",
+      "title": "Unicoherence and multicoherence",
+      "locator": "pp. 331-333",
+      "pdf_pages": [
+        320,
+        322
+      ],
+      "status": "screened",
+      "notes": "Screened degree, covering and hyperspace results and permanence under maps and products. Primary organizing properties are unicoherence and multicoherence, neither pinned."
+    },
+    {
+      "unit": "f-9",
+      "title": "Topological characterizations of separable metrizable zero-dimensional spaces",
+      "locator": "pp. 334-336",
+      "pdf_pages": [
+        323,
+        325
+      ],
+      "status": "read",
+      "notes": "Section 1 is separable metrizable by convention; section 2 concerns Tychonoff spaces. Total disconnectedness means total separation in the article. Screened canonical examples, embeddings and general compactizations."
+    },
+    {
+      "unit": "f-10",
+      "title": "Topological characterizations of spaces",
+      "locator": "pp. 337-340",
+      "pdf_pages": [
+        326,
+        329
+      ],
+      "status": "screened",
+      "notes": "Main setting separable metric. Screened characterizations of the interval and Cantor set, plane and sphere, pseudo-arc, Menger spaces and manifolds, Hilbert cube and characterization criteria; much of the property signature is unpinned."
+    },
+    {
+      "unit": "f-11",
+      "title": "Higher-dimensional local connectedness",
+      "locator": "pp. 341-342",
+      "pdf_pages": [
+        330,
+        331
+      ],
+      "status": "read",
+      "notes": "LC uses contractibility inside the larger neighborhood, not necessarily a basis of contractible neighborhoods. Screened extension, approximation, function-space, hyperspace, and homological variants. The isolated phrase about arc connectedness in dimension zero omits the local qualification and is not indexed as written."
+    },
+    {
+      "unit": "g-1",
+      "title": "Extremally disconnected spaces",
+      "locator": "pp. 345-349",
+      "pdf_pages": [
+        332,
+        336
+      ],
+      "status": "read",
+      "notes": "Tychonoff setting, including Hausdorff compacta; source bundles regularity into ED. Screened ED, F and BD properties, Stone duality, absolutes, cardinal invariants and embedding theorems. Some cardinal arithmetic and diagram-based implications omitted where text alone is insufficient."
+    },
+    {
+      "unit": "g-2",
+      "title": "Scattered spaces",
+      "locator": "pp. 350-353",
+      "pdf_pages": [
+        337,
+        340
+      ],
+      "status": "read",
+      "notes": "All spaces Hausdorff. Screened separation, preservation, compactification and cardinal sequences. The Cantor–Bendixson cardinal-function diagram is not represented from text alone."
+    },
+    {
+      "unit": "g-3",
+      "title": "Dowker spaces",
+      "locator": "pp. 354-356",
+      "pdf_pages": [
+        341,
+        343
+      ],
+      "status": "read",
+      "notes": "Normal in the Dowker definition includes Hausdorff. Screened ZFC examples, transfinite construction and conditional examples; the set formulas for Rudin and Kojman–Shelah are not transcribed."
+    }
+  ],
+  "entries": [
+    {
+      "id": "enc_fg-ed-consequences",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, opening and §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "implication",
+      "title": "Extremally disconnected spaces",
+      "statement": "A regular Hausdorff extremally disconnected space is zero-dimensional and admits no convergent sequence of distinct points.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000049"
+      ],
+      "ensures": [
+        "P000050",
+        "P000167"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "The article includes regularity in ED and works in the Tychonoff setting.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, opening",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "implication",
+      "title": "Metrizable ED spaces are discrete",
+      "statement": "Metrizability forces an extremally disconnected space to be discrete.",
+      "properties": [],
+      "requires": [
+        "P000049",
+        "P000053"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-stone-duality",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §1",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "Stone spaces of complete Boolean algebras",
+      "statement": "The Stone space of a Boolean algebra is compact Hausdorff and zero-dimensional, and is extremally disconnected exactly when the algebra is complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-open-closures",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "equivalence",
+      "title": "Disjoint open sets have disjoint closures",
+      "statement": "For Tychonoff spaces, extremal disconnectedness is equivalent to disjoint open sets having disjoint closures, and also to every open subset, or every dense subset, being C*-embedded.",
+      "properties": [],
+      "requires": [
+        "P000049"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is Tychonoff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The closure and extension tests are unmapped.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gillman and Jerison, Rings of Continuous Functions"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-beta",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "Extremal disconnectedness and compactification",
+      "statement": "A Tychonoff space is ED exactly when its Stone–Čech compactification is ED. Every intermediate subspace containing the original ED space is ED.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-subspaces",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "ED subspaces and images",
+      "statement": "Dense, open and ccc subspaces of a Tychonoff ED space are ED, as are its retracts and its open continuous images in the Tychonoff category. Closed subspaces need not be ED: the remainder of the discrete countable space is a counterexample.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-hereditary",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "implication",
+      "title": "Hereditary normality preserves ED in subspaces",
+      "statement": "Every subspace of a hereditarily normal Tychonoff ED space is ED. In particular this holds for countable Tychonoff ED spaces.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000014",
+        "P000049"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Hereditary ED has no pinned ID.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-countable-nondiscrete",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "existence",
+      "title": "Countable nondiscrete ED space",
+      "statement": "Adjoin one free ultrafilter to the natural numbers as a subspace of their Stone–Čech compactification. The result is countable, Tychonoff and ED, with a unique nonisolated point.",
+      "properties": [
+        "P000006",
+        "P000049",
+        "P000181",
+        "~P000052",
+        "P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-countable-crowded",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "existence",
+      "title": "Countable crowded ED space",
+      "statement": "There exist countably infinite Tychonoff ED spaces without isolated points.",
+      "properties": [
+        "P000006",
+        "P000049",
+        "P000181",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen, §10.1, article reference [4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-separable-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "Universal space for separable ED spaces",
+      "statement": "A separable Tychonoff space is ED exactly when it embeds in the Stone–Čech compactification of the countably infinite discrete space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-compact-copy",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "Copies of Stone–Čech compactifications",
+      "statement": "Every infinite compact Hausdorff ED space contains a copy of βℕ. A compact Hausdorff ED space of cellularity greater than an infinite cardinal λ contains a copy of βλ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-irreducible",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "construction",
+      "title": "Closed irreducible surjections onto ED spaces",
+      "statement": "A closed irreducible surjection from a Hausdorff space onto a Tychonoff ED space is a homeomorphism. A compact Hausdorff space mapping continuously onto a compact Hausdorff ED space contains a copy of the latter.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-connectification",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "existence",
+      "title": "ED space with a connected compactification",
+      "statement": "Some Tychonoff ED space has a connected compactification.",
+      "properties": [
+        "P000006",
+        "P000049"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Admits a connected compactification"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen, §13.1, article reference [4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-historical-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 345, §2",
+      "pdf_pages": [
+        332,
+        332
+      ],
+      "kind": "open-question",
+      "title": "Paracompactness of locally compact normal ED spaces",
+      "statement": "The article records the problem of whether locally compact normal ED spaces are paracompact, with a partial negative result involving a weakly compact cardinal.",
+      "properties": [
+        "P000006",
+        "P000130",
+        "P000013",
+        "P000049",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-clopen-algebra",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "equivalence",
+      "title": "ED through the algebra of clopen sets",
+      "statement": "A zero-dimensional Tychonoff space is ED exactly when its clopen algebra is complete. A compact Hausdorff zero-dimensional space is basically disconnected exactly when that algebra is countably complete.",
+      "properties": [],
+      "requires": [
+        "P000049"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is zero-dimensional and Tychonoff; second assertion assumes compactness"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-compact-dimension",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "equivalence",
+      "title": "Dimension zero in compact Hausdorff spaces",
+      "statement": "In compact Hausdorff spaces, total disconnectedness, a clopen basis and strong zero-dimensionality coincide.",
+      "properties": [],
+      "requires": [
+        "P000047"
+      ],
+      "ensures": [
+        "P000050",
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is compact Hausdorff"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-f-space-sequences",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "implication",
+      "title": "F-spaces have no nontrivially convergent sequences",
+      "statement": "Every countable subspace of a Tychonoff F-space is C*-embedded, ruling out convergent sequences of distinct points.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000248"
+      ],
+      "ensures": [
+        "P000167"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-f-space-ccc",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "implication",
+      "title": "ccc F-spaces are ED",
+      "statement": "A Tychonoff F-space with the countable chain condition is extremally disconnected.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000248",
+        "P000029"
+      ],
+      "ensures": [
+        "P000049"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-f-space-remainders",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "construction",
+      "title": "F-space remainders",
+      "statement": "The Stone–Čech remainder of a locally compact σ-compact Hausdorff space is an F-space. The remainder of the closed real half-line is connected.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gillman and Jerison, Rings of Continuous Functions, 14.27"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-f-space-not-bd",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §3",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "existence",
+      "title": "Compact F-space failing basic disconnectedness",
+      "statement": "The Stone–Čech remainder of the discrete natural numbers is a compact Hausdorff F-space which is not basically disconnected.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000248",
+        "~P000085",
+        "~P000049",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-absolute",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 346, §4.1",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "construction",
+      "title": "Absolute of a Tychonoff space",
+      "statement": "Every Tychonoff space admits an irreducible perfect surjection from an ED space, unique up to a homeomorphism over the target. For compact spaces this is the Gleason cover.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-nonmeasurable-products",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 347, §4.4",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "construction",
+      "title": "Discrete factors of ED products",
+      "statement": "If the product of two Tychonoff spaces is ED and has Ulam nonmeasurable cardinality, one factor is discrete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Product has Ulam nonmeasurable cardinality"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Isbell (1955); Blair, On a theorem of Isbell concerning extremally disconnected P-spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ed-maximal",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 347, §4.5",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "implication",
+      "title": "Maximal crowded topologies are ED when regular",
+      "statement": "If a regular Hausdorff crowded topology is maximal among crowded topologies on its set, it is ED.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "~P000139"
+      ],
+      "ensures": [
+        "P000049"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The topology is maximal among crowded topologies on the same set"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hewitt, A problem of set-theoretic topology, Theorem 32"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-minimal-prime-remainder",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 347, §4.6",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "existence",
+      "title": "Countably compact nowhere locally compact space",
+      "statement": "The space of minimal prime ideals of C(ω*) with the hull-kernel topology is zero-dimensional, Tychonoff, countably compact and nowhere locally compact. It is noncompact.",
+      "properties": [
+        "P000050",
+        "P000006",
+        "P000019",
+        "~P000130",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Henriksen and Jerison, article reference [17]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-parovicenko-maps",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 348, §4.9",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "construction",
+      "title": "Parovičenko universality",
+      "statement": "Each compact Hausdorff space of weight at most ℵ₁ is a continuous image of every Parovičenko space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The article defines this class by dimension zero, compact Hausdorff, the F-space property, weight continuum, and infinite interior of every nonempty Gδ.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-omega-star-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 348, §4.10",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "construction",
+      "title": "Universal ω* embedding under CH",
+      "statement": "Under CH a compact Hausdorff space embeds in ω* exactly when it is a zero-dimensional F-space of weight at most the continuum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Louveau, article reference [22]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-zfc",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 354, §1, first paragraphs",
+      "pdf_pages": [
+        341,
+        341
+      ],
+      "kind": "existence",
+      "title": "Rudin’s ordinal box Dowker space",
+      "statement": "Rudin constructed a Dowker space as a subspace of a countable box product of ordinal spaces.",
+      "properties": [
+        "P000127",
+        "P000007",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Handbook of Set-Theoretic Topology, chapter 17"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-pcf",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 354, §1, Kojman–Shelah paragraph",
+      "pdf_pages": [
+        341,
+        341
+      ],
+      "kind": "existence",
+      "title": "A small Dowker space by PCF theory",
+      "statement": "There is a closed Dowker subspace of Rudin’s ordinal box example whose cardinality is the successor of ℵ_ω.",
+      "properties": [
+        "P000127",
+        "P000007",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Cardinality ℵ_(ω+1)"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kojman and Shelah, A ZFC Dowker space in ℵω+1: an application of PCF theory"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-screenable",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §1, screenable example",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Screenable Dowker space",
+      "statement": "There is a Dowker space in which each open cover admits a σ-disjoint open refinement.",
+      "properties": [
+        "P000127",
+        "P000007",
+        "~P000032",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Screenable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Balogh, A normal screenable nonparacompact space in ZFC"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-meta-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §1, Balogh examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Realcompact meta-Lindelöf Dowker space",
+      "statement": "There is a hereditarily collectionwise normal, realcompact, meta-Lindelöf Dowker space.",
+      "properties": [
+        "P000127",
+        "P000108",
+        "P000162",
+        "P000083",
+        "P000007",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Balogh, Dowker spaces and paracompactness questions"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-small",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §1, first Balogh construction",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Hereditarily normal Dowker space",
+      "statement": "Balogh constructed a hereditarily normal Dowker space which is a countable union of discrete subspaces.",
+      "properties": [
+        "P000127",
+        "P000008",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Countable union of discrete subspaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Balogh, A small Dowker space in ZFC"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-group",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §1, applications",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Dowker groups and Dowker P-spaces",
+      "statement": "Hart, Junnila and van Mill construct a Dowker topological group from a Dowker P-space.",
+      "properties": [
+        "P000127",
+        "P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-p",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §1, applications",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Dowker P-space",
+      "statement": "Rudin’s ordinal box example is a Dowker P-space.",
+      "properties": [
+        "P000127",
+        "P000147"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-souslin",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "First-countable Dowker space from a Souslin tree",
+      "statement": "Rudin obtained a first-countable Dowker space of cardinality ℵ₁ from a Souslin tree.",
+      "properties": [
+        "P000127",
+        "P000028",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A Souslin tree exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [12]; Handbook of Set-Theoretic Topology, chapter 17"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-diamond",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "De Caux Dowker space",
+      "statement": "Under diamond there is a Dowker space of cardinality ℵ₁ that is a countable union of discrete subspaces.",
+      "properties": [
+        "P000127",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Diamond"
+      ],
+      "conditions": [
+        "Countable union of discrete subspaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Hereditarily separable Dowker space",
+      "statement": "Under CH there is a hereditarily separable Dowker space due to Rudin, with a locally compact modification due to Juhász.",
+      "properties": [
+        "P000127",
+        "P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-weiss",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "First-countable locally compact Dowker space",
+      "statement": "Weiss constructed a first-countable locally compact Dowker space using both MA(ℵ₁) and diamond on ℵ₂.",
+      "properties": [
+        "P000127",
+        "P000028",
+        "P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA(ℵ₁)",
+        "Diamond(ℵ₂)"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-bell",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Bell first-countable Dowker space",
+      "statement": "Bell constructed a first-countable Dowker space assuming the pseudointersection number equals the continuum.",
+      "properties": [
+        "P000127",
+        "P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔭 = 𝔠"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-good",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Good first-countable Dowker space",
+      "statement": "Good constructed a first-countable Dowker space using an E-set carrying diamond.",
+      "properties": [
+        "P000127",
+        "P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "An E-set E with Diamond(E) exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-luzin",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, special-model examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "existence",
+      "title": "Dowker space from a Lusin set",
+      "statement": "Szeptycki obtained a Dowker space assuming a Lusin set exists.",
+      "properties": [
+        "P000127"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A Lusin set exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-sigma-disjoint-base",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 355, §2, opening examples",
+      "pdf_pages": [
+        342,
+        342
+      ],
+      "kind": "open-question",
+      "title": "Dowker space with σ-disjoint base",
+      "statement": "The article asks about a Dowker space with a σ-disjoint base.",
+      "properties": [
+        "P000127"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Has a σ-disjoint base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-second-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Cantor–Bendixson decomposition",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "implication",
+      "title": "Second-countable scattered spaces are countable",
+      "statement": "A Hausdorff scattered space has cardinality at most its weight, so a second-countable one is countable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000051",
+        "P000027"
+      ],
+      "ensures": [
+        "P000057"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-not-regular",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "existence",
+      "title": "Hausdorff scattered nonregular space",
+      "statement": "Make the remainder of the discrete natural numbers discrete by taking the least such refinement of the Stone–Čech topology. The resulting space is Hausdorff and scattered but not regular.",
+      "properties": [
+        "P000003",
+        "P000051",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-not-completely-regular",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "existence",
+      "title": "Regular scattered space failing complete regularity",
+      "statement": "There is a regular Hausdorff scattered space that is not completely regular.",
+      "properties": [
+        "P000005",
+        "P000051",
+        "~P000012"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking, General Topology, Example 1.5.9"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-not-zero-dimensional",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "existence",
+      "title": "Tychonoff scattered space without a clopen basis",
+      "statement": "Rajagopalan, Solomon and Terasawa each supply scattered Tychonoff examples without a clopen basis.",
+      "properties": [
+        "P000006",
+        "P000051",
+        "~P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Coordinator checked g-2 p. 350: the article explicitly assumes Hausdorff throughout and names the three completely regular scattered non-zero-dimensional constructions. P000006 correctly bundles the separation assumption. This checks the index mapping, not the original proofs."
+    },
+    {
+      "id": "enc_fg-scattered-disconnected",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "implication",
+      "title": "Scattered Hausdorff spaces are totally disconnected",
+      "statement": "Every connected subspace of a Hausdorff scattered space has at most one point.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000051"
+      ],
+      "ensures": [
+        "P000047"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-locally-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "implication",
+      "title": "Locally compact scattered spaces are zero-dimensional",
+      "statement": "A locally compact Hausdorff scattered space has a clopen basis and separates distinct points by clopens.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000051"
+      ],
+      "ensures": [
+        "P000050",
+        "P000048"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-psi",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Axioms of separation",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "existence",
+      "title": "Nonnormal scattered Ψ-space",
+      "statement": "The Ψ-space of a Lusin almost disjoint family is an uncountable locally compact zero-dimensional Hausdorff scattered space of height two which is not normal.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000051",
+        "P000050",
+        "~P000013",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Cantor–Bendixson height two"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-products",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Preservation theorems",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "construction",
+      "title": "Finite scattered products and countable counterexample",
+      "statement": "Scatteredness passes to subspaces and finite products of Hausdorff spaces. A countable power of a discrete two-point space is crowded and not scattered.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-closed-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 350, §1, Preservation theorems",
+      "pdf_pages": [
+        337,
+        337
+      ],
+      "kind": "construction",
+      "title": "Scatteredness can fail under closed images",
+      "statement": "A closed continuous image of a zero-dimensional Hausdorff scattered source can be zero-dimensional Hausdorff and nonscattered.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kannan and Rajagopalan, Scattered spaces. II"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-interval-image",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "pp. 350–351, §1, Preservation theorems",
+      "pdf_pages": [
+        337,
+        338
+      ],
+      "kind": "construction",
+      "title": "Closed interval image of a scattered space under CH",
+      "statement": "Under CH a locally compact, locally countable, scattered, first-countable, sequentially compact separable Hausdorff space admits a closed continuous surjection onto the unit interval.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kannan and Rajagopalan, Scattered spaces. II"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-compactification",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, Scattered compactification",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "existence",
+      "title": "Scattered space with no scattered compactification",
+      "statement": "Nyikos obtained a scattered Tychonoff space that admits no Hausdorff scattered compactification.",
+      "properties": [
+        "P000006",
+        "P000051"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Has no scattered compactification"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-pseudoradial",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, first paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "implication",
+      "title": "Compact scattered spaces are pseudoradial",
+      "statement": "Compact Hausdorff scattered spaces are pseudoradial.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000051"
+      ],
+      "ensures": [
+        "P000173"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mrówka, Rajagopalan and Soudararajan, A characterization of compact scattered spaces through chain limits"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-countably-compact-not-pseudoradial",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, first paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "existence",
+      "title": "Nonpseudoradial scattered countably compact space",
+      "statement": "There is a Tychonoff scattered countably compact space that is not pseudoradial.",
+      "properties": [
+        "P000006",
+        "P000051",
+        "P000019",
+        "~P000173"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-left-separated",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, Gerlits–Juhász paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "implication",
+      "title": "Left-separated compacta are sequential and scattered",
+      "statement": "A left-separated compact Hausdorff space is sequential and scattered.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000051",
+        "P000079"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Left-separated"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gerlits and Juhász, On left-separated compact spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-function-hyperspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, function and hyperspace paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "construction",
+      "title": "Scatteredness detected in function and hyperspaces",
+      "statement": "For compact Hausdorff X, scatteredness is equivalent to the Fréchet–Urysohn property of C_p(X) and also to normality of the Pixley–Roy hyperspace. If C_p(X) embeds in a sequential space then X is scattered.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gerlits and Nagy, Some properties of C(X)",
+        "Przymusiński, Normality and paracompactness of Pixley–Roy hyperspaces",
+        "Malykhin, On subspaces of sequential spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-monotone-ordinal",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, Nyikos–Purisch paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "construction",
+      "title": "Compact ordinal images",
+      "statement": "The monotonically normal compact Hausdorff scattered spaces are exactly the continuous images of compact ordinal spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-coarser-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §2, Banach question paragraph",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "construction",
+      "title": "Coarser compact topologies",
+      "statement": "A countable regular Hausdorff space admits a coarser compact Hausdorff topology exactly when it is scattered. There is a scattered Tychonoff example of cardinality ℵ₃ with no such coarser topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Katětov, On mappings of countable spaces",
+        "Juhász and Szentmiklóssy, Spaces with no smaller normal or compact topologies"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-one-point",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §3, Compact spaces",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "construction",
+      "title": "One-point compactification of scattered spaces",
+      "statement": "The one-point compactification of a noncompact locally compact Hausdorff scattered space is scattered. The description of the added point as a new final level needs a hypothesis excluding a compact tail of the derivative sequence.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-countable-ordinal",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 351, §3, Compact spaces",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "implication",
+      "title": "Countable compact scattered spaces are ordinal spaces",
+      "statement": "A countable compact Hausdorff scattered space is homeomorphic to a compact ordinal space, with type determined by its Cantor–Bendixson height and the size of its final level.",
+      "properties": [],
+      "requires": [
+        "P000057",
+        "P000016",
+        "P000003",
+        "P000051"
+      ],
+      "ensures": [
+        "P000190"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mazurkiewicz and Sierpiński, Contributions à la topologie des ensembles dénombrables"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-thin-tall",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 352, §3, Telgársky question paragraph",
+      "pdf_pages": [
+        339,
+        339
+      ],
+      "kind": "existence",
+      "title": "Thin tall scattered spaces",
+      "statement": "In ZFC there is a locally compact Hausdorff scattered space of height ω₁ all of whose levels are countably infinite. More generally each height below ω₂ can be realized with width ℵ₀.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000051",
+        "P000026",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "For the first assertion, height ω₁ and each level countably infinite; second assertion varies the height"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rajagopalan, A chain compact space which is not strongly scattered",
+        "Juhász and Weiss, On thin-tall scattered spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-thin-very-tall-positive",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 352, §3, delta-function paragraph",
+      "pdf_pages": [
+        339,
+        339
+      ],
+      "kind": "existence",
+      "title": "Consistent thin very tall scattered spaces",
+      "statement": "Baumgartner and Shelah obtain consistent existence of a locally compact Hausdorff scattered space of height ω₂ and width ℵ₀ by ccc forcing over a model with a delta-function.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000051",
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Generic extension by the Baumgartner–Shelah ccc forcing over a model with a delta-function"
+      ],
+      "conditions": [
+        "Height ω₂ and width ℵ₀"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-scattered-thin-very-tall-negative",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-2",
+      "locator": "p. 352, §3, Just paragraph",
+      "pdf_pages": [
+        339,
+        339
+      ],
+      "kind": "nonexistence",
+      "title": "Cohen model excludes thin very tall spaces",
+      "statement": "Adding ℵ₂ Cohen reals over CH produces a model with neither thin very tall nor very thin thick locally compact Hausdorff scattered spaces.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000051"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Extension of a CH model by ℵ₂ Cohen reals"
+      ],
+      "conditions": [
+        "Either of the article’s thin very tall and very thin thick level profiles"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-peano-arcwise",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-1",
+      "locator": "p. 299, §2, first paragraph",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "implication",
+      "title": "Locally connected metric continua are arcwise connected",
+      "statement": "A locally connected metric continuum is arcwise connected.",
+      "properties": [],
+      "requires": [
+        "P000188",
+        "P000041",
+        "P000053"
+      ],
+      "ensures": [
+        "P000095",
+        "P000038"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-pseudo-arc",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-1",
+      "locator": "p. 299, §2, pseudo-arc paragraph",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "existence",
+      "title": "Homogeneous metric continuum failing local connectedness",
+      "statement": "The pseudo-arc is a nontrivial hereditarily indecomposable homogeneous metric continuum, hence nowhere locally connected.",
+      "properties": [
+        "P000188",
+        "P000053",
+        "P000086",
+        "~P000041",
+        "P000125"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Hereditarily indecomposable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dendroid-fixed-point",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-1",
+      "locator": "p. 300, Dendroids discussion",
+      "pdf_pages": [
+        289,
+        289
+      ],
+      "kind": "implication",
+      "title": "Fixed points on λ-dendroids",
+      "statement": "Every hereditarily decomposable tree-like metric continuum has the fixed point property.",
+      "properties": [],
+      "requires": [
+        "P000188",
+        "P000053"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Tree-like and hereditarily decomposable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-peano-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-1",
+      "locator": "p. 301, §3, opening",
+      "pdf_pages": [
+        290,
+        290
+      ],
+      "kind": "construction",
+      "title": "Peano curves",
+      "statement": "Each locally connected metric continuum is an image of the unit interval.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hahn–Mazurkiewicz theorem"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-nonmetric-homogeneous-indecomposable",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-1",
+      "locator": "p. 301, Homogeneous indecomposable continua",
+      "pdf_pages": [
+        290,
+        290
+      ],
+      "kind": "existence",
+      "title": "Nonmetrizable homogeneous continua of large dimension",
+      "statement": "There are nonmetrizable homogeneous indecomposable continua of arbitrarily large finite dimension.",
+      "properties": [
+        "P000188",
+        "P000086",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Indecomposable; arbitrarily large dimension"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-local-arc-metric-continuum",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-2",
+      "locator": "p. 304, opening",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "equivalence",
+      "title": "Local connectedness and local arc connectedness",
+      "statement": "A metric continuum is locally connected exactly when it is locally arc connected.",
+      "properties": [],
+      "requires": [
+        "P000041"
+      ],
+      "ensures": [
+        "P000096"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a metrizable Hausdorff continuum"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-locally-connected-not-arc-connected",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-2",
+      "locator": "p. 307, rim properties paragraph",
+      "pdf_pages": [
+        296,
+        296
+      ],
+      "kind": "existence",
+      "title": "Locally connected continuum without arc connectivity",
+      "statement": "Drozdovskii constructed a locally connected rim-countable Hausdorff continuum which is not arc connected.",
+      "properties": [
+        "P000188",
+        "P000041",
+        "~P000095"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Rim-countable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Drozdovskii (1999)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-nonmetric-metric-proper-subcontinua",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-2",
+      "locator": "p. 305, indecomposable continua discussion",
+      "pdf_pages": [
+        294,
+        294
+      ],
+      "kind": "existence",
+      "title": "Nonmetrizable continuum with metrizable proper subcontinua",
+      "statement": "Smith constructed an indecomposable nonmetrizable continuum whose proper subcontinua are all metrizable.",
+      "properties": [
+        "P000188",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Indecomposable; all proper subcontinua metrizable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-peano-surjection-from-continuum",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-2",
+      "locator": "p. 306, maps onto locally connected continua",
+      "pdf_pages": [
+        295,
+        295
+      ],
+      "kind": "construction",
+      "title": "Each nondegenerate metric continuum maps onto each Peano continuum",
+      "statement": "A nondegenerate metric continuum maps onto the interval by a continuous real-valued function, and hence continuously onto any locally connected metric continuum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-no-local-cut-cantor-arc",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-2",
+      "locator": "p. 307, closing arc theorem paragraph",
+      "pdf_pages": [
+        296,
+        296
+      ],
+      "kind": "construction",
+      "title": "Arcs containing Cantor sets",
+      "statement": "In a locally connected metric continuum without local cut points, every Cantor subspace lies in an arc.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Whyburn (1931)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zero-dimension-sum-failure",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-3",
+      "locator": "p. 309, §1, Sum theorem",
+      "pdf_pages": [
+        298,
+        298
+      ],
+      "kind": "construction",
+      "title": "Two zero-dimensional zero sets can have positive-dimensional union",
+      "statement": "A Tychonoff space of positive covering dimension can be the union of two zero sets each of covering dimension zero.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zero-dimension-product-failure",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-3",
+      "locator": "p. 310, §4, product counterexamples",
+      "pdf_pages": [
+        299,
+        299
+      ],
+      "kind": "construction",
+      "title": "Positive covering dimension of a product",
+      "statement": "For each specified positive dimension, including infinite dimension, there is a separable first-countable Lindelöf space of covering dimension zero whose square is normal and has that dimension.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-covering-dimension-beta",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-3",
+      "locator": "p. 311, §5, opening",
+      "pdf_pages": [
+        300,
+        300
+      ],
+      "kind": "construction",
+      "title": "Covering dimension under Stone–Čech compactification",
+      "statement": "The Stone–Čech compactification of a Tychonoff space has the same covering dimension as the space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-roy",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-4",
+      "locator": "p. 314, opening dimension comparison",
+      "pdf_pages": [
+        303,
+        303
+      ],
+      "kind": "existence",
+      "title": "Completely metrizable zero-dimensional space which is not strongly zero-dimensional",
+      "statement": "Roy’s example is a nonseparable completely metrizable space with a clopen basis but covering dimension one.",
+      "properties": [
+        "P000055",
+        "~P000026",
+        "P000050",
+        "~P000217"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Covering dimension one"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Roy’s example"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-pol-totally-separated",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-4",
+      "locator": "p. 315, §1, empty partitions",
+      "pdf_pages": [
+        304,
+        304
+      ],
+      "kind": "existence",
+      "title": "Polish totally separated spaces of positive dimension",
+      "statement": "For each positive finite n there is a separable completely metrizable space of dimension n whose distinct points can be separated by complementary clopens. It cannot have a clopen basis.",
+      "properties": [
+        "P000116",
+        "P000048",
+        "~P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Covering dimension n, where n is a positive integer"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-covering-dimension-completion",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-4",
+      "locator": "p. 315, §1, Enlargement theorem",
+      "pdf_pages": [
+        304,
+        304
+      ],
+      "kind": "construction",
+      "title": "Covering-dimension-preserving metrizable completion",
+      "statement": "Every metrizable space embeds densely in a completely metrizable space of the same covering dimension.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zero-parametrization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-4",
+      "locator": "p. 317, closed finite-to-one parametrization",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "construction",
+      "title": "Zero-dimensional closed preimages of finite-dimensional metric spaces",
+      "statement": "Every metrizable space of covering dimension at most n admits a closed surjection from a metrizable space of covering dimension at most zero and weight at most that of the target, with fibers of size at most n+1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-ultrametric-dimension",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-4",
+      "locator": "p. 317, special metrics paragraph",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "equivalence",
+      "title": "Ultrametrizability and strong zero-dimensionality",
+      "statement": "In nonempty metrizable spaces, covering dimension zero is equivalent to admitting an ultrametric, giving the strong zero-dimensional criterion.",
+      "properties": [],
+      "requires": [
+        "P000217"
+      ],
+      "ensures": [
+        "P000220"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is nonempty and metrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "The article calls the metric non-Archimedean and states the result in terms of covering dimension.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-infinite-dimensional-totally-disconnected",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-5",
+      "locator": "p. 320, ZFC completely metrizable examples, (a)",
+      "pdf_pages": [
+        309,
+        309
+      ],
+      "kind": "existence",
+      "title": "Polish totally disconnected spaces of infinite dimension",
+      "statement": "There are separable completely metrizable totally disconnected strongly infinite-dimensional spaces.",
+      "properties": [
+        "P000116",
+        "P000047",
+        "~P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Strongly infinite-dimensional"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rubin; Schori; Walsh; Pol"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-infinite-dimensional-cell-like",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-5",
+      "locator": "p. 320, cell-like dimension increase paragraph",
+      "pdf_pages": [
+        309,
+        309
+      ],
+      "kind": "construction",
+      "title": "Cell-like maps can raise dimension to infinity",
+      "statement": "There is a cell-like continuous surjection from a finite-dimensional metrizable compactum onto an infinite-dimensional metrizable compactum. The article reports constructions with source dimension three and two.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Dranishnikov; Dydak and Walsh"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-relationships",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Definitions and basic facts and Related notions",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Zero-dimensional spaces are totally separated under T1",
+      "statement": "A T₁ space with a clopen basis is completely regular and Hausdorff. Its clopen sets separate distinct points, and the space is totally disconnected.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000050"
+      ],
+      "ensures": [
+        "P000048",
+        "P000047",
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The note on the clopen basis and complete regularity is above Related notions. Total separation follows directly under the entry’s explicit T1 hypothesis, which is necessary for the pi-Base clopen-basis definition to imply separation."
+    },
+    {
+      "id": "enc_fg-ed-strong-zd",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Related notions",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Regular Hausdorff ED spaces are strongly zero-dimensional",
+      "statement": "An extremally disconnected regular Hausdorff space is strongly zero-dimensional and has a clopen basis.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000049"
+      ],
+      "ensures": [
+        "P000217",
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Definitions and basic facts",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Lindelöf zero-dimensional spaces are strongly zero-dimensional",
+      "statement": "A nonempty Lindelöf T₁ space with a clopen basis is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000018",
+        "P000050"
+      ],
+      "ensures": [
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-go",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Examples, (iii)",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Zero-dimensional GO spaces are strongly zero-dimensional",
+      "statement": "A GO-space with a clopen basis is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000154",
+        "P000050"
+      ],
+      "ensures": [
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-small",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Examples, (ii)",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Small Tychonoff spaces are strongly zero-dimensional",
+      "statement": "A Tychonoff space with fewer points than the continuum is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000058"
+      ],
+      "ensures": [
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-scattered-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Examples, (iv)",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Compact scattered spaces are strongly zero-dimensional",
+      "statement": "Compact Hausdorff scattered spaces are strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000051"
+      ],
+      "ensures": [
+        "P000217",
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-locally-compact-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323-324, Important fact",
+      "pdf_pages": [
+        312,
+        313
+      ],
+      "kind": "equivalence",
+      "title": "Dimension zero under local compactness and paracompactness",
+      "statement": "For nonempty locally compact paracompact Hausdorff spaces, total disconnectedness, total separation, a clopen basis and strong zero-dimensionality are equivalent.",
+      "properties": [],
+      "requires": [
+        "P000047"
+      ],
+      "ensures": [
+        "P000048",
+        "P000050",
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is nonempty, locally compact, paracompact and Hausdorff"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 323, Definitions and basic facts",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "construction",
+      "title": "Products and subspaces at dimension zero",
+      "statement": "Having a clopen basis is hereditary and productive. Strong zero-dimensionality can fail on a zero set or in products of hereditarily normal spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pol, Some examples in the dimension theory of Tychonoff spaces",
+        "Engelking, General Topology, §7.4.6"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-beta",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Compactifications",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "construction",
+      "title": "Zero-dimensional Stone–Čech compactifications",
+      "statement": "A Tychonoff space has a zero-dimensional Stone–Čech compactification exactly when it is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-metric-compactification",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Metrizable case",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "construction",
+      "title": "Metrizable zero-dimensional compactifications",
+      "statement": "A zero-dimensional metrizable space has a zero-dimensional metrizable compactification exactly when it is separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-metric-dense",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Metrizable case",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "construction",
+      "title": "Dense strongly zero-dimensional subspaces",
+      "statement": "A metrizable space has a σ-discrete dense subspace, which is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-mrowka-no-completion",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Metrizable case",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "existence",
+      "title": "Zero-dimensional metric space without zero-dimensional completion",
+      "statement": "Under S(ℵ₀) there is a zero-dimensional metric space whose metric completion fails zero-dimensionality.",
+      "properties": [
+        "P000053",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "S(ℵ₀)"
+      ],
+      "conditions": [
+        "Specified metric has completion of positive small inductive dimension"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The article states that consistency of the hypothesis follows from a large-cardinal assumption.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mrówka, Small inductive dimension of completions of metric spaces",
+        "Dougherty, Narrow coverings of ω-ary product spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-hyperspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Stone duality, hyperspace paragraph",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "construction",
+      "title": "Dimension zero of Vietoris hyperspaces",
+      "statement": "The Vietoris hyperspace of a Stone space is a Stone space. For a normal Hausdorff source the hyperspace is zero-dimensional exactly when the source is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-zd-hyperspace-nonnormal",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 324, Stone duality, hyperspace paragraph",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "existence",
+      "title": "Nonnormal zero-dimensional hyperspace",
+      "statement": "The Vietoris hyperspace of the discrete natural numbers is strongly zero-dimensional and completely regular but not normal.",
+      "properties": [
+        "P000217",
+        "P000012",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking, General Topology, Example 6.3.22"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-infinite-stonean-nonhomogeneous",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-6",
+      "locator": "p. 325, Frolík fixed-point discussion",
+      "pdf_pages": [
+        314,
+        314
+      ],
+      "kind": "implication",
+      "title": "Infinite Stonean spaces are not homogeneous",
+      "statement": "An infinite compact Hausdorff extremally disconnected space admits a self-embedding into a nowhere dense set and cannot be homogeneous.",
+      "properties": [],
+      "requires": [
+        "P000119",
+        "~P000078"
+      ],
+      "ensures": [
+        "~P000086"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Balcar and Franěk, Independent families in complete Boolean algebras",
+        "Frolík, Fixed points of maps of extremally disconnected spaces and complete Boolean algebras"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-sorgenfrey-go-not-lots",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 326, opening example",
+      "pdf_pages": [
+        315,
+        315
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey line is suborderable but not orderable",
+      "statement": "The Sorgenfrey line embeds in the lexicographic double of the reals but is not the order topology of any linear ordering.",
+      "properties": [
+        "P000154",
+        "~P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The opening lexicographically ordered product example explicitly rules out all possible reorderings of the subspace."
+    },
+    {
+      "id": "enc_fg-go-closed-lots",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 326, definition and canonical extension",
+      "pdf_pages": [
+        315,
+        315
+      ],
+      "kind": "construction",
+      "title": "GO spaces embed as closed subspaces of LOTS",
+      "statement": "GO-spaces are precisely the subspaces of LOTS. Each has a canonical closed embedding in a LOTS which is metrizable exactly when the GO-space is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-strong-zd-metric-orderable",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 326, Herrlich orderability paragraph",
+      "pdf_pages": [
+        315,
+        315
+      ],
+      "kind": "implication",
+      "title": "Strongly zero-dimensional metric spaces are orderable",
+      "statement": "Every strongly zero-dimensional metrizable space is orderable.",
+      "properties": [],
+      "requires": [
+        "P000217",
+        "P000053"
+      ],
+      "ensures": [
+        "P000133"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking, General Topology, Problem 6.4.2"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-stone-metric-orderable",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 326, Stone example",
+      "pdf_pages": [
+        315,
+        315
+      ],
+      "kind": "existence",
+      "title": "Stone’s uncountable strongly zero-dimensional metric space",
+      "statement": "Stone’s example is uncountable, metrizable and strongly zero-dimensional, hence orderable. Each separable subspace is countable, and the space is not the union of countably many relatively discrete subspaces.",
+      "properties": [
+        "~P000057",
+        "P000053",
+        "P000217",
+        "P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Every separable subspace is countable; not a countable union of relatively discrete subspaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "A.H. Stone, article reference [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-compact-order-selection",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, selection criterion paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "Vietoris selections characterize compact LOTS",
+      "statement": "A compact Hausdorff space is orderable exactly when its nonempty closed-set Vietoris hyperspace, or just its subspace of two-element sets, has a continuous selection.",
+      "properties": [],
+      "requires": [
+        "P000133"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is compact Hausdorff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Mill and Wattel (1981), as cited"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-normal-covering",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, GO normality and covering paragraphs",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "implication",
+      "title": "Normality and covering properties of GO spaces",
+      "statement": "Every GO-space is monotonically normal, hereditarily collectionwise normal, countably paracompact and shrinking.",
+      "properties": [],
+      "requires": [
+        "P000154"
+      ],
+      "ensures": [
+        "P000109",
+        "P000108",
+        "P000032",
+        "P000193"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-paracompact-metacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, paracompactness paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "GO paracompactness and metacompactness",
+      "statement": "In a GO-space paracompactness is equivalent to metacompactness.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000031"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a GO-space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-paracompact-meta-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, paracompactness paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "GO paracompactness and the meta-Lindelöf property",
+      "statement": "In a GO-space paracompactness is equivalent to the meta-Lindelöf property.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a GO-space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-paracompact-submetacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, paracompactness paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "GO paracompactness and submetacompactness",
+      "statement": "In a GO-space paracompactness is equivalent to submetacompactness.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a GO-space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-perfect-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, stationary-set obstruction paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "implication",
+      "title": "Perfect GO-spaces are paracompact",
+      "statement": "A GO-space in which each closed set is Gδ is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000154",
+        "P000132"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-stationary-paracompactness",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, Engelking–Lutzer criterion",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "Stationary-set obstruction to paracompactness",
+      "statement": "A GO-space is paracompact exactly when it has no closed subspace homeomorphic to a stationary subset of a regular uncountable cardinal. Balogh and Rudin extend this criterion to monotonically normal spaces.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is monotonically normal Hausdorff, in particular a GO-space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking and Lutzer, article reference [8]",
+        "Balogh and Rudin, as cited"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-lots-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, Lutzer metrization paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "Gδ-diagonal metrizes LOTS",
+      "statement": "A LOTS is metrizable exactly when its diagonal is Gδ.",
+      "properties": [],
+      "requires": [
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a LOTS"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-diagonal-counterexample",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, Lutzer metrization paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "existence",
+      "title": "Nonmetrizable GO spaces with Gδ diagonals",
+      "statement": "The Sorgenfrey and Michael lines are nonmetrizable GO-spaces with Gδ diagonals.",
+      "properties": [
+        "P000154",
+        "P000106",
+        "~P000053",
+        "~P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-developable",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 328, metrization equivalences (a)–(d)",
+      "pdf_pages": [
+        317,
+        317
+      ],
+      "kind": "equivalence",
+      "title": "Developability characterizes metrizable GO spaces",
+      "statement": "A GO-space is metrizable exactly when it is developable. Equivalent conditions also include a σ-locally countable base and semistratifiability.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000110"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a GO-space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-go-diagonal-compression",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 328, Przymusiński paragraph",
+      "pdf_pages": [
+        317,
+        317
+      ],
+      "kind": "implication",
+      "title": "GO-spaces with diagonal Gδ are submetrizable",
+      "statement": "A GO-space with Gδ diagonal admits a coarser metrizable GO topology for the same order.",
+      "properties": [],
+      "requires": [
+        "P000154",
+        "P000106"
+      ],
+      "ensures": [
+        "P000112"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-lots-small-diagonal-counterexample",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 328, small diagonal paragraph",
+      "pdf_pages": [
+        317,
+        317
+      ],
+      "kind": "existence",
+      "title": "Paracompact Čech-complete LOTS which is nonmetrizable",
+      "statement": "A construction from Stone’s space gives a paracompact perfect Čech-complete LOTS with a small diagonal and a σ-closed-discrete dense subset which is not metrizable.",
+      "properties": [
+        "P000133",
+        "P000030",
+        "P000132",
+        "P000063",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Small diagonal; σ-closed-discrete dense subset"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-lots-ccc-hl",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 327, cardinal functions paragraph",
+      "pdf_pages": [
+        316,
+        316
+      ],
+      "kind": "equivalence",
+      "title": "ccc and hereditary Lindelöfness in LOTS",
+      "statement": "A LOTS satisfies the countable chain condition exactly when it is hereditarily Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000029"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is a LOTS"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-monotone-normal-compact-image",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-7",
+      "locator": "p. 329, generalized Hahn–Mazurkiewicz discussion",
+      "pdf_pages": [
+        318,
+        318
+      ],
+      "kind": "construction",
+      "title": "Images of compact LOTS and images of ordered continua",
+      "statement": "Rudin characterized compact monotonically normal spaces as continuous images of compact LOTS. The compact Hausdorff images of a compact connected LOTS are exactly the compact connected locally connected monotonically normal spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin, as cited",
+        "Treybig and Nikiel, [HvM], chapter 15, Theorem 6.6"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-unicoherent-inverse-limit",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-8",
+      "locator": "p. 332, §3, Nadler paragraph",
+      "pdf_pages": [
+        321,
+        321
+      ],
+      "kind": "construction",
+      "title": "Inverse limits preserve hereditary unicoherence",
+      "statement": "An inverse limit of Hausdorff continua with onto bonding maps remains unicoherent if each factor is unicoherent, and remains hereditarily unicoherent if every factor is hereditarily unicoherent.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unicoherence and hereditary unicoherence lack pinned IDs.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-real-zero-dimensional",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 334, §1, first paragraph",
+      "pdf_pages": [
+        323,
+        323
+      ],
+      "kind": "implication",
+      "title": "Zero-dimensional separable metrizable spaces embed in the real line",
+      "statement": "Every separable metrizable space with a clopen basis embeds in the real line. A nonempty real subspace has a clopen basis exactly when it contains no nondegenerate interval.",
+      "properties": [],
+      "requires": [
+        "P000050"
+      ],
+      "ensures": [
+        "P000097"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is nonempty and separable metrizable; converse also requires absence of nondegenerate intervals"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Only the forward direction follows from the mapped property lists.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-cantor-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 334, §1, Brouwer characterization",
+      "pdf_pages": [
+        323,
+        323
+      ],
+      "kind": "existence",
+      "title": "Cantor space profile",
+      "statement": "Up to homeomorphism the Cantor space is the unique nonempty compact metrizable space with a clopen basis and no isolated points.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000050",
+        "~P000139",
+        "~P000137"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [5], Theorem 1.5.5"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-rational-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 335, §1, Sierpiński and Hurewicz paragraph",
+      "pdf_pages": [
+        324,
+        324
+      ],
+      "kind": "existence",
+      "title": "Rational space profile",
+      "statement": "The rationals are, up to homeomorphism, the unique nonempty countable metrizable space without isolated points. Every non-Baire separable metrizable space contains a closed copy.",
+      "properties": [
+        "P000181",
+        "P000053",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [5], Theorems 1.9.6 and 1.9.12"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-irrational-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 335, §1, Alexandroff–Urysohn paragraph",
+      "pdf_pages": [
+        324,
+        324
+      ],
+      "kind": "existence",
+      "title": "Baire space profile",
+      "statement": "The irrational line, equivalently the countable power of the countable discrete space, is the unique nonempty zero-dimensional Polish space that is nowhere locally compact.",
+      "properties": [
+        "P000116",
+        "P000050",
+        "~P000130",
+        "~P000137"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Nowhere locally compact"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [5], Theorem 1.9.8"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-cantor-surjection",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 334, §1, Cantor universality",
+      "pdf_pages": [
+        323,
+        323
+      ],
+      "kind": "construction",
+      "title": "Compact metrizable spaces are Cantor images",
+      "statement": "Every nonempty compact metrizable space is a continuous image of the Cantor space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [5], Theorem 1.5.10"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-homogeneous-not-group",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-9",
+      "locator": "p. 335, §1, homogeneous spaces paragraph",
+      "pdf_pages": [
+        324,
+        324
+      ],
+      "kind": "existence",
+      "title": "Homogeneous separable metric space without group structure",
+      "statement": "Van Mill gives a strongly homogeneous zero-dimensional separable metrizable space which admits no compatible group operation and is a union of a completely metrizable subspace and a countable subspace.",
+      "properties": [
+        "P000026",
+        "P000053",
+        "P000050",
+        "P000086",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Strong homogeneity; union of a completely metrizable subspace and a countable subspace"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-urysohn-metrization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-10",
+      "locator": "p. 337, opening",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "equivalence",
+      "title": "Second-countable regular Hausdorff spaces are separable metrizable",
+      "statement": "A space is separable metrizable exactly when it is second-countable and regular Hausdorff.",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000053"
+      ],
+      "ensures": [
+        "P000027",
+        "P000005"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-contractible-local-lc1",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-11",
+      "locator": "p. 341, opening definitions and strictness paragraph",
+      "pdf_pages": [
+        330,
+        330
+      ],
+      "kind": "implication",
+      "title": "Local contraction in neighborhoods implies LC¹",
+      "statement": "If each neighborhood of a point contains a neighborhood that contracts in it, then every point is locally n-connected for every finite n. In particular the space is LC¹.",
+      "properties": [],
+      "requires": [
+        "P000225"
+      ],
+      "ensures": [
+        "P000232"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-lc-zero-not-lc-one",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-11",
+      "locator": "p. 341, strictness paragraph",
+      "pdf_pages": [
+        330,
+        330
+      ],
+      "kind": "existence",
+      "title": "Compact locally path-connected space failing LC¹",
+      "statement": "The compact metric examples separating successive local connectivity conditions include one which is LC⁰ but not LC¹.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000042",
+        "~P000232"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-lc-one-not-lc",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-11",
+      "locator": "p. 341, strictness paragraph",
+      "pdf_pages": [
+        330,
+        330
+      ],
+      "kind": "existence",
+      "title": "Compact LC¹ space without local contraction",
+      "statement": "There is a compact metrizable space that is LCⁿ for every finite n yet fails the local contraction condition LC.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000232",
+        "~P000225"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "LCⁿ for every finite n"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-compact-f-nonhomogeneous",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 348, §4.13",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "implication",
+      "title": "Infinite compact Hausdorff F-spaces are not homogeneous",
+      "statement": "No infinite compact Hausdorff F-space is homogeneous.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000248",
+        "~P000078"
+      ],
+      "ensures": [
+        "~P000086"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-compact-f-products-nonhomogeneous",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 348, §4.13",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "construction",
+      "title": "Products of compact Hausdorff F-spaces and first-countable compacta",
+      "statement": "A product of compact Hausdorff spaces, each first countable or an infinite F-space, is not homogeneous if at least one factor is not first countable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Frankiewicz, Kunen and Zbierski, article reference [13]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-stonean-splits-embedding",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 349, §4.14",
+      "pdf_pages": [
+        336,
+        336
+      ],
+      "kind": "construction",
+      "title": "Factoring embeddings of Stonean spaces through one factor",
+      "statement": "If a Stonean space of weight λ embeds in a product of τ compact Hausdorff spaces, for 2 ≤ τ < cf(λ), then it embeds in one of the factors.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Šapirovskiĭ, article reference [25], Theorem 6"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the lower bound 2 ≤ τ and strict upper bound τ < cf(λ). The ambient convention concerns Tychonoff spaces."
+    },
+    {
+      "id": "enc_fg-parovicenko-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-1",
+      "locator": "p. 348, §4.9",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "construction",
+      "title": "Parovičenko uniqueness and universality under CH",
+      "statement": "Under CH, ω* is the unique Parovičenko space and every compact Hausdorff space of weight at most the continuum is its continuous image.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Section 4.9 states uniqueness under CH and surjectivity onto compact spaces of the specified weight. The g-1 Tychonoff convention gives Hausdorffness."
+    },
+    {
+      "id": "enc_fg-line-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-10",
+      "locator": "p. 337, The Real Line",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "implication",
+      "title": "Characterization of the real line",
+      "statement": "A nonempty locally compact connected metrizable space whose complement of every point has exactly two components is homeomorphic to the real line.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000036",
+        "P000053",
+        "~P000137"
+      ],
+      "ensures": [
+        "P000097"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Complement of every point has exactly two components"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-interval-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-10",
+      "locator": "p. 337, The Closed Interval",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "implication",
+      "title": "Characterization of the unit interval",
+      "statement": "A compact connected metrizable space with exactly two points whose complements are connected is homeomorphic to the unit interval.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000036",
+        "P000053"
+      ],
+      "ensures": [
+        "P000097"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Exactly two points have connected complements"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-circle-characterization",
+      "source": "encyclopedia-general-topology",
+      "unit": "f-10",
+      "locator": "p. 337, The Circle",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "existence",
+      "title": "A compact connected metric example with no cut point",
+      "statement": "The circle is a nondegenerate compact connected metrizable space with no cut point; the complement of every two distinct points has exactly two components.",
+      "properties": [
+        "P000125",
+        "P000016",
+        "P000036",
+        "P000053",
+        "~P000204"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Complement of any two distinct points has exactly two components"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_fg-dowker-increasing-cover",
+      "source": "encyclopedia-general-topology",
+      "unit": "g-3",
+      "locator": "p. 354, opening characterization",
+      "pdf_pages": [
+        341,
+        341
+      ],
+      "kind": "equivalence",
+      "title": "Dowker spaces and increasing countable covers",
+      "statement": "A normal Hausdorff space is Dowker exactly when it has an increasing countable open cover that cannot be refined by a closed cover indexed subordinate to the same terms.",
+      "properties": [],
+      "requires": [
+        "P000127"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is normal Hausdorff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Handbook of Set-Theoretic Topology, chapter 17"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The first paragraphs give the same Dowker definition and the indexed increasing-cover characterization."
+    }
+  ],
+  "notes": [
+    "Source claims are unreviewed. Section-specific conventions and special set-theoretic hypotheses matter. The index omits specialized dimension and cardinal-function formulas where the text layer is not sufficient."
+  ]
+}

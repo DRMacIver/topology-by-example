@@ -1,0 +1,5702 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_09_10",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch9",
+      "title": "Covering Properties",
+      "locator": "pp. 347–422, §§1–9",
+      "pdf_pages": [
+        337,
+        411
+      ],
+      "status": "screened",
+      "notes": "Sections 1–3 introduce the Hausdorff convention and refinement characterizations. Sections 4–7 give comparisons, maps, products, subspaces and sums. Sections 8–9 add local, compactness and cardinal hypotheses. Auxiliary cover manipulations and reference list were screened; θ and δθ refinements are distinct."
+    },
+    {
+      "unit": "ch10",
+      "title": "Generalized Metric Spaces",
+      "locator": "pp. 423–502, §§1–11",
+      "pdf_pages": [
+        412,
+        489
+      ],
+      "status": "screened",
+      "notes": "Default regular T₁ convention, with explicit T₀ exceptions in §1. Screened diagonal and generalized compactness classes (§§2–3), networks and monotonic classes (§§4–6), covering bases (§§7–8), symmetric and quasi-metric classes (§§9–10) and k-networks (§11), followed by references and index. Several classes and base conditions lack pi-Base IDs."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_09_10-9-regular-refinements",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 351, Theorem 2.1",
+      "pdf_pages": [
+        340,
+        340
+      ],
+      "kind": "equivalence",
+      "title": "Recognizing paracompactness from refinements",
+      "statement": "A regular Hausdorff space is paracompact exactly when every open cover has a locally finite refinement, a locally finite closed refinement, or a countable union of locally finite open families refining the cover.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Assume regularity. The alternative refinement properties are not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "E. A. Michael [1953], [1957], [1959]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-additional-refinements",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 353–355, Theorem 2.3; Corollary 2.4 on p. 355",
+      "pdf_pages": [
+        342,
+        344
+      ],
+      "kind": "equivalence",
+      "title": "Additional paracompactness criteria",
+      "statement": "For regular Hausdorff spaces, the open-cover refinement criterion for paracompactness can use σ-closure-preserving open, closure-preserving closed, σ-cushioned open, cushioned, or σ-discrete open refinements.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Assume regularity. The alternative refinement properties are not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "E. A. Michael [1953], [1957], [1959]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-fully-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 356, Theorem 2.6",
+      "pdf_pages": [
+        345,
+        345
+      ],
+      "kind": "equivalence",
+      "title": "Paracompactness and fully normality",
+      "statement": "For Hausdorff spaces, paracompactness is equivalent to admitting an open star-refinement of each open cover.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000034"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-metric-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 357, Corollary 2.7",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "implication",
+      "title": "Metric spaces are paracompact",
+      "statement": "Every metrizable space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-beta-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 359, Theorem 2.10",
+      "pdf_pages": [
+        348,
+        348
+      ],
+      "kind": "construction",
+      "title": "Stone–Čech product test for paracompactness",
+      "statement": "A Tychonoff space X is paracompact exactly when X × βX is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "X is Tychonoff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-partitions-of-unity",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 360, Theorem 2.11",
+      "pdf_pages": [
+        349,
+        349
+      ],
+      "kind": "equivalence",
+      "title": "Paracompactness via partitions of unity",
+      "statement": "A Hausdorff space is paracompact exactly when every open cover admits a subordinate partition of unity. The partitions can be chosen locally finite.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000034"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The pi-Base definition of full normality lists both partition-of-unity formulations as equivalents.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-subparacompact-criteria",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 360, Theorem 3.1",
+      "pdf_pages": [
+        349,
+        349
+      ],
+      "kind": "equivalence",
+      "title": "Equivalent tests for subparacompactness",
+      "statement": "Subparacompactness can be tested by asking for σ-locally finite closed, σ-closure-preserving closed, or σ-cushioned refinements of arbitrary open covers.",
+      "properties": [],
+      "requires": [
+        "P000115"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The refinement criteria are not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-metacompact-criteria",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 365, Theorem 3.5",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "equivalence",
+      "title": "Equivalent tests for metacompactness",
+      "statement": "It suffices to test for point-finite open refinements on well-monotone open covers, or for closure-preserving closed refinements on directed open covers.",
+      "properties": [],
+      "requires": [
+        "P000031"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The restricted cover tests are not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-submetacompact-criteria",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 366, Theorem 3.6",
+      "pdf_pages": [
+        355,
+        355
+      ],
+      "kind": "equivalence",
+      "title": "Equivalent tests for submetacompactness",
+      "statement": "It suffices to ask for θ-sequences of open refinements of well-monotone open covers, or for σ-closure-preserving closed refinements of directed open covers.",
+      "properties": [],
+      "requires": [
+        "P000194"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The restricted cover tests are not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-paralindelof-criterion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 367, Theorem 3.8",
+      "pdf_pages": [
+        356,
+        356
+      ],
+      "kind": "equivalence",
+      "title": "A refinement criterion for para-Lindelöf spaces",
+      "statement": "It suffices that each open cover admits a locally countable refinement such that the star of each point contains a neighborhood of that point.",
+      "properties": [],
+      "requires": [
+        "P000105"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The refinement criterion is not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-star-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 369, Theorem 3.12",
+      "pdf_pages": [
+        358,
+        358
+      ],
+      "kind": "equivalence",
+      "title": "Strong paracompactness via star-countable covers",
+      "statement": "In a regular Hausdorff space, star-countable open refinements of arbitrary open covers suffice for strong paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000145"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The space is regular.",
+        "The star-countable refinement property is not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-regular-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf spaces are strongly paracompact",
+      "statement": "The covering-property diagram places regular Lindelöf spaces in the strongly paracompact class.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-paracompact-weaker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "implication",
+      "title": "Covering properties implied by paracompactness",
+      "statement": "Paracompact Hausdorff spaces are subparacompact, metacompact, submetacompact, para-Lindelöf, and meta-Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000115",
+        "P000031",
+        "P000194",
+        "P000105",
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The diagram arrows are garbled in OCR. These consequences follow from the adjacent definitions and the discussion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-metacompact-weaker",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "implication",
+      "title": "Weaker properties implied by metacompactness",
+      "statement": "A metacompact Hausdorff space is submetacompact and meta-Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000031"
+      ],
+      "ensures": [
+        "P000194",
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-subparacompact-submetacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "implication",
+      "title": "Subparacompactness implies submetacompactness",
+      "statement": "Subparacompact Hausdorff spaces are submetacompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000115"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-para-meta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "implication",
+      "title": "Para-Lindelöf implies meta-Lindelöf",
+      "statement": "Every para-Lindelöf Hausdorff space is meta-Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000105"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-grid-nonsubpara",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 371, Example 4.2",
+      "pdf_pages": [
+        360,
+        360
+      ],
+      "kind": "existence",
+      "title": "Locally compact metacompact space failing subparacompactness",
+      "statement": "The example changes the topology on a punctured ω₂ by ω₂ grid by isolating points off the two axes and giving axis points cofinite row or column neighborhoods.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000031",
+        "~P000115"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-strip-nonpara",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 371–372, Example 4.3",
+      "pdf_pages": [
+        360,
+        361
+      ],
+      "kind": "existence",
+      "title": "Locally compact subparacompact metacompact space failing paracompactness",
+      "statement": "A closed strip in the preceding example is locally compact, metacompact and subparacompact, and fails normality and paracompactness.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000031",
+        "P000115",
+        "~P000030",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-psi",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 372, Example 4.4",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "existence",
+      "title": "Almost disjoint family Moore space",
+      "statement": "The Ψ-space built from the specified almost disjoint family on the natural numbers is a locally compact Moore space, subparacompact but not meta-Lindelöf or metacompact.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000113",
+        "P000115",
+        "~P000083",
+        "~P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Gillman and Jerison [1960], Exercise 5I"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-omega1-psi",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 372, Example 4.5",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "existence",
+      "title": "Locally compact space failing submetacompactness",
+      "statement": "An almost disjoint family construction over ω₁ is weakly θ-refinable but fails submetacompactness and even the weaker submeta-Lindelöf property.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The weak covering properties have no separate property IDs."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-support",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 373, Example 4.6",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "existence",
+      "title": "Meta-Lindelöf space failing submetacompactness",
+      "statement": "A refinement of the topology of a binary cube on points with nonempty countable support gives a Tychonoff meta-Lindelöf space that is not submetacompact.",
+      "properties": [
+        "P000003",
+        "P000006",
+        "P000083",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-screenable-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 374, Example 4.7",
+      "pdf_pages": [
+        363,
+        363
+      ],
+      "kind": "existence",
+      "title": "Moore space failing para-Lindelöfness",
+      "statement": "A metacompact Moore space is screenable and admits a σ-locally countable base but fails the para-Lindelöf property.",
+      "properties": [
+        "P000003",
+        "P000113",
+        "P000031",
+        "~P000105"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Screenability and the stated base property are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ordinal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 374, Example 4.8",
+      "pdf_pages": [
+        363,
+        363
+      ],
+      "kind": "existence",
+      "title": "Covering failures of the first uncountable ordinal",
+      "statement": "The order topology on ω₁ is collectionwise normal, orthocompact, and fails weak δθ-refinability. It consequently fails the stronger covering properties in Diagram 4.1.",
+      "properties": [
+        "P000003",
+        "P000190",
+        "P000133",
+        "P000114",
+        "P000088",
+        "~P000030",
+        "~P000031",
+        "~P000115",
+        "~P000194",
+        "~P000018",
+        "~P000083",
+        "~P000105",
+        "~P000145"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is orthocompact and not weakly δθ-refinable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-bing-subspace-i",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.9(i)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal weakly θ-refinable subspace",
+      "statement": "A subspace of Bing’s F gives the indicated separation of covering properties.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The construction chooses the parameter set P larger than the continuum.",
+        "Weakly θ-refinable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The comparison |P| > c is repeated clearly in the proof but OCR drops an absolute-value bar in the heading.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-bing-subspace-ii",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.9(ii)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal metacompact subspace",
+      "statement": "When the parameter set P has cardinality greater than the continuum, a subspace of Bing’s F is Hausdorff, normal and metacompact but not subparacompact.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000031",
+        "~P000115"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The construction chooses the parameter set P larger than the continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "corrected",
+      "review_notes": "The four cases in the prose clearly identify (ii), including |P| > continuum."
+    },
+    {
+      "id": "hb_09_10-9-bing-subspace-iii",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.9(iii)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal meta-Lindelöf subspace",
+      "statement": "A subspace of Bing’s F gives the indicated separation of covering properties.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000083",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The construction chooses the parameter set P larger than the continuum.",
+        "Not screenable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The comparison |P| > c is repeated clearly in the proof but OCR drops an absolute-value bar in the heading.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-bing-subspace-iv",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.9(iv)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal submetacompact subspace",
+      "statement": "A subspace of Bing’s F gives the indicated separation of covering properties.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000194",
+        "~P000031",
+        "~P000115"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The construction chooses the parameter set P larger than the continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The comparison |P| > c is repeated clearly in the proof but OCR drops an absolute-value bar in the heading.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-bing-h",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.10",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Bing’s H",
+      "statement": "Bing’s H is a normal σ-space, hence perfectly normal and subparacompact, and is not metacompact.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000177",
+        "P000015",
+        "P000115",
+        "~P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ch-meta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.11",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "CH separation of meta-Lindelöfness and weak θ-refinability",
+      "statement": "Under CH, a meta-Lindelöf space can fail weak θ-refinability.",
+      "properties": [
+        "P000003",
+        "P000083"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "The failed weak covering property has no ID."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gruenhage and Gardner [1978]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-constructible-screenable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.12",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Constructible collectionwise normal space failing paracompactness",
+      "statement": "Under V = L there is a collectionwise normal screenable space failing paracompactness and submetacompactness.",
+      "properties": [
+        "P000003",
+        "P000088",
+        "~P000030",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [
+        "Screenable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "M. E. Rudin [1981]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-navy-zfc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.13(i)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal para-Lindelöf space failing collectionwise normality",
+      "statement": "There is a normal para-Lindelöf space that is not collectionwise normal or paracompact.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000105",
+        "~P000088",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Navy [1980]",
+        "Fleissner, Chapter 16, §5"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-navy-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 375, Example 4.13(ii)",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "existence",
+      "title": "Normal para-Lindelöf Moore space failing paracompactness",
+      "statement": "Under MA plus failure of CH, there is a normal para-Lindelöf Moore space that is not paracompact.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000105",
+        "P000113",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR drops the negation glyph in the joint MA + ¬CH hypothesis.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Navy [1980]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-club",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 376, Example 4.14",
+      "pdf_pages": [
+        365,
+        365
+      ],
+      "kind": "existence",
+      "title": "Club example failing submetacompactness",
+      "statement": "Axiom Club yields a collectionwise normal weakly θ-refinable space that is not submetacompact.",
+      "properties": [
+        "P000003",
+        "P000088",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Axiom Club"
+      ],
+      "conditions": [
+        "Weakly θ-refinable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "de Caux [1976]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-cwn-115",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 376, Theorem 4.16(i),(ii)",
+      "pdf_pages": [
+        365,
+        365
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise normality and paracompactness",
+      "statement": "For Hausdorff spaces, paracompactness is equivalent to the conjunction of collectionwise normality and the weaker covering property shown.",
+      "properties": [],
+      "requires": [
+        "P000088",
+        "P000115"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-cwn-31",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 376, Theorem 4.16(i),(iii)",
+      "pdf_pages": [
+        365,
+        365
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise normality and paracompactness",
+      "statement": "For Hausdorff spaces, paracompactness is equivalent to the conjunction of collectionwise normality and the weaker covering property shown.",
+      "properties": [],
+      "requires": [
+        "P000088",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-cwn-194",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 376, Theorem 4.16(i),(iv)",
+      "pdf_pages": [
+        365,
+        365
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise normality and paracompactness",
+      "statement": "For Hausdorff spaces, paracompactness is equivalent to the conjunction of collectionwise normality and the weaker covering property shown.",
+      "properties": [],
+      "requires": [
+        "P000088",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-weak",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 377, Theorem 4.17(i)",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "implication",
+      "title": "Perfect weakly θ-refinable spaces",
+      "statement": "If every closed set is Gδ and the space is weakly θ-refinable, it is subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000132"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Weakly θ-refinable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bennett and Lutzer [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfectly-normal-screenable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 377, Theorem 4.17(ii)",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "implication",
+      "title": "Perfectly normal screenable spaces",
+      "statement": "Perfect normality together with screenability implies paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000015"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Screenable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-moore-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 377, Example 4.18",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "implication",
+      "title": "Normal nonmetrizable metacompact Moore space",
+      "statement": "Under MA plus failure of CH, a normal metacompact nonmetrizable Moore space is perfectly normal and subparacompact but fails paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000113",
+        "P000013",
+        "~P000053",
+        "P000031"
+      ],
+      "ensures": [
+        "P000015",
+        "P000115",
+        "~P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR drops the negation glyph in the joint MA + ¬CH hypothesis.",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-theta-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 379, Theorem 4.21",
+      "pdf_pages": [
+        368,
+        368
+      ],
+      "kind": "equivalence",
+      "title": "Subparacompactness via collectionwise δ-normality",
+      "statement": "A space is subparacompact exactly when it is submetacompact and collectionwise δ-normal.",
+      "properties": [],
+      "requires": [
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The submetacompact side also requires collectionwise δ-normality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-small-open-covers",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 380, Theorem 4.23",
+      "pdf_pages": [
+        369,
+        369
+      ],
+      "kind": "construction",
+      "title": "Small open covers in θ-normal spaces",
+      "statement": "In a δ-normal submetacompact space, covers of cardinality at most the continuum have σ-discrete closed refinements.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "δ-normal; open cover cardinality ≤ continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the ≤ sign and the δ notation on the image.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countable-closed-refinements",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 382, Corollary 4.25",
+      "pdf_pages": [
+        371,
+        371
+      ],
+      "kind": "equivalence",
+      "title": "Subparacompactness via locally countable closed refinements",
+      "statement": "Submetacompactness and the availability of σ-locally countable closed refinements for all open covers are together equivalent to subparacompactness.",
+      "properties": [],
+      "requires": [
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The submetacompact side requires the stated refinement property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-small-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 382, Corollary 4.26",
+      "pdf_pages": [
+        371,
+        371
+      ],
+      "kind": "equivalence",
+      "title": "Submetacompactness and subparacompactness under size bounds",
+      "statement": "Regular spaces of weight at most ℵ₁, or with Lindelöf number at most ℵ₁, are subparacompact exactly when submetacompact.",
+      "properties": [],
+      "requires": [
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Regular; weight ≤ ℵ₁ or ℵ₁-Lindelöf."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify inequality and the subscript in the size bound.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-cwn-lindelof-sets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 383, Theorem 4.27",
+      "pdf_pages": [
+        372,
+        372
+      ],
+      "kind": "construction",
+      "title": "Separation of discrete closed Lindelöf families",
+      "statement": "A regular para-Lindelöf space is collectionwise normal for discrete families of closed Lindelöf subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Restricted collectionwise normality is not the full pi-Base property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-locally-separable-meta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 383, Theorem 4.28",
+      "pdf_pages": [
+        372,
+        372
+      ],
+      "kind": "implication",
+      "title": "Locally separable meta-Lindelöf spaces",
+      "statement": "Regular locally separable meta-Lindelöf spaces are strongly paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000005",
+        "P000083"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Locally separable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Traylor [1964]",
+        "Hodel [1969]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-closed-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 384, Theorem 5.1",
+      "pdf_pages": [
+        373,
+        373
+      ],
+      "kind": "construction",
+      "title": "Closed maps preserve four covering properties",
+      "statement": "A closed continuous surjection carries paracompactness, metacompactness, subparacompactness and submetacompactness to the range.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Michael [1958]",
+        "Worrell [1966b]",
+        "Burke [1969]",
+        "Junnila [1978]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-lindelof-fiber-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 385, Theorems 5.3 and 5.5; Example 5.4",
+      "pdf_pages": [
+        374,
+        374
+      ],
+      "kind": "construction",
+      "title": "Closed maps with Lindelöf fibers",
+      "statement": "Such a map preserves para-Lindelöfness, but can fail to preserve σ-para-Lindelöfness even from a regular domain. A perfect map preserves the latter property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-image-failures",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 386, Examples 5.6–5.7",
+      "pdf_pages": [
+        375,
+        375
+      ],
+      "kind": "construction",
+      "title": "Covering properties lost under perfect maps",
+      "statement": "A finite-to-one perfect image of a screenable Moore space can fail screenability, and a perfect image of an orthocompact space can fail orthocompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-images-and-preimages",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 387, Theorems 5.8–5.9",
+      "pdf_pages": [
+        376,
+        376
+      ],
+      "kind": "construction",
+      "title": "Perfect presentations and covering properties",
+      "statement": "Every paracompact space is a perfect image of a strongly paracompact space. Apart from orthocompactness, the properties in Diagram 4.1 lift along closed surjections with Lindelöf fibers from regular domains.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The discussion also distinguishes strong paracompactness, which need not survive perfect images but is preserved by open perfect maps."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-open-image-failure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 388, Example 5.11",
+      "pdf_pages": [
+        377,
+        377
+      ],
+      "kind": "construction",
+      "title": "An open two-sheeted construction losing subparacompactness",
+      "statement": "A locally compact paracompact space maps by an open finite-to-one surjection onto a non-subparacompact space. The domain is the sum of two subspaces of the grid in Example 4.2.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-pseudo-open",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 389, Theorem 5.12",
+      "pdf_pages": [
+        378,
+        378
+      ],
+      "kind": "construction",
+      "title": "Pseudopen compact images of paracompact spaces",
+      "statement": "A pseudopen continuous surjection with compact fibers from a paracompact domain has a metacompact range.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-sigma-compact-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 389, Theorem 6.1",
+      "pdf_pages": [
+        378,
+        378
+      ],
+      "kind": "construction",
+      "title": "Products with regular σ-compact factors",
+      "statement": "Taking the product of a regular space with a regular σ-compact space preserves the space’s Diagram 4.1 covering properties except strong paracompactness and orthocompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "For preservation of para-Lindelöfness the first factor is assumed normal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-product-failures",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 390, Example 6.2",
+      "pdf_pages": [
+        379,
+        379
+      ],
+      "kind": "construction",
+      "title": "Two covering failures in products",
+      "statement": "The product ω₁ × (ω₁+1) fails orthocompactness despite an orthocompact first factor and compact second factor. Two metrizable factors, one strongly paracompact and one σ-compact, can have a product failing strong paracompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-sorgenfrey",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 390, Example 6.3(i),(iii),(iv)",
+      "pdf_pages": [
+        379,
+        379
+      ],
+      "kind": "construction",
+      "title": "Covering properties of Sorgenfrey powers",
+      "statement": "The Sorgenfrey line is hereditarily Lindelöf. Its square is neither normal, paracompact nor metacompact. Finite and countable powers are perfect and subparacompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Sorgenfrey [1947]",
+        "Heath and Michael [1971]",
+        "Lutzer [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-small-sorgenfrey",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 390, Example 6.3(ii)",
+      "pdf_pages": [
+        379,
+        379
+      ],
+      "kind": "existence",
+      "title": "Normal nonparacompact squares under MA",
+      "statement": "Under MA plus failure of CH, a subspace of the Sorgenfrey line of cardinality strictly between countable and continuum has a normal nonparacompact square.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Square of a Sorgenfrey subspace whose size is strictly between ℵ₀ and the continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The MA + ¬CH negation and cardinal comparisons should be verified on the image.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Przymusiński [1973]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-michael-line",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 391, Example 6.4",
+      "pdf_pages": [
+        380,
+        380
+      ],
+      "kind": "construction",
+      "title": "Michael line products",
+      "statement": "The Michael line is hereditarily paracompact. Its product with the irrationals is hereditarily metacompact and hereditarily subparacompact but fails normality. Its finite powers are paracompact and its countable power is not normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [1963], [1971]",
+        "Nyikos [1978]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-metric-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 392, Theorem 6.5; Corollary 6.7",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "construction",
+      "title": "Normality of products with metrizable factors",
+      "statement": "The product of a metrizable and a paracompact space is normal exactly when paracompact. For a separable metrizable factor and a regular Lindelöf factor these are also equivalent to the product being Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-dense-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 392, Proposition 6.6",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "implication",
+      "title": "Dense Lindelöf subspaces of paracompact spaces",
+      "statement": "A paracompact space with a dense Lindelöf subspace is Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A dense Lindelöf subspace exists."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Willard [1971]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-lindelof-product-obstructions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 393–395, Examples 6.10–6.11 and Corollary 6.12",
+      "pdf_pages": [
+        382,
+        384
+      ],
+      "kind": "construction",
+      "title": "Covering failures for Lindelöf products",
+      "statement": "A separable metrizable factor and a Lindelöf factor can have a non-Lindelöf, nonnormal, nonparacompact product. One can also arrange failure of submetacompactness with a first countable separable Lindelöf second factor, and obtain a first countable separable Lindelöf space whose square fails submetacompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-lindelof-square-witness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 395, Corollary 6.12",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "existence",
+      "title": "A separable first countable Lindelöf space with a bad square",
+      "statement": "The square fails submetacompactness.",
+      "properties": [
+        "P000003",
+        "P000028",
+        "P000026",
+        "P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The square is not submetacompact."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-finite-versus-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 396, Theorem 6.19",
+      "pdf_pages": [
+        385,
+        385
+      ],
+      "kind": "construction",
+      "title": "Lindelöf finite powers with non-Lindelöf countable power",
+      "statement": "Isolating distinct pieces of a partition of the real line yields a countable family with all finite subproducts Lindelöf but non-Lindelöf total product. Its topological sum has first countable Lindelöf finite powers and a non-Lindelöf nonnormal countable power.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-finite-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 397, Theorem 6.20",
+      "pdf_pages": [
+        386,
+        386
+      ],
+      "kind": "construction",
+      "title": "Passing covering properties from finite to countable products",
+      "statement": "Assume every finite initial product is perfect. If each has a fixed property in Diagram 4.1 other than strong paracompactness, the countable product has that property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "For para-Lindelöfness include normality in the property being transferred."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-power-cutoffs",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 398–399, Examples 6.22–6.23",
+      "pdf_pages": [
+        387,
+        388
+      ],
+      "kind": "construction",
+      "title": "Lindelöf power cutoffs and an uncountable product",
+      "statement": "For each finite k there is a Lindelöf space whose k-th power is Lindelöf but whose next power fails submetacompactness. The product of ω₁ copies of countably infinite discrete space also fails submetacompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the superscript ω₁ in Example 6.23, flattened by OCR.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-p-sigma-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 400, Theorem 6.25",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "construction",
+      "title": "Products of a P-space in Burke’s sense and a Σ-space",
+      "statement": "For a P-space in Burke’s sense and a Σ-space, a shared covering property of paracompactness, regular Lindelöfness, regular subparacompactness or submetacompactness transfers to the product.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Burke’s uppercase P here does not mean that countable intersections of open sets are open."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-metric-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 401, Corollary 6.26",
+      "pdf_pages": [
+        390,
+        390
+      ],
+      "kind": "construction",
+      "title": "Products of perfect regular spaces and metric spaces",
+      "statement": "In a product of a regular perfect space and a metrizable space, any of Lindelöfness, paracompactness, subparacompactness, metacompactness and submetacompactness passes to the product when both factors have it.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-sigma-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 402, Theorem 6.28",
+      "pdf_pages": [
+        391,
+        391
+      ],
+      "kind": "construction",
+      "title": "Countable products of Σ-spaces",
+      "statement": "For a countable family of Σ-spaces, a shared covering property of paracompactness, regular Lindelöfness, subparacompactness, metacompactness or submetacompactness transfers to the product, which also remains a Σ-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-f-sigma-subspaces",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 402–403, Theorem 7.1; Example 7.2",
+      "pdf_pages": [
+        391,
+        392
+      ],
+      "kind": "construction",
+      "title": "Inheritance by Fσ subspaces",
+      "statement": "The properties in Diagram 4.1 except strong paracompactness pass to Fσ subspaces, with normality assumed for the para-Lindelöf case. A strongly paracompact metric space can have an Fσ subspace failing strong paracompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countable-closed-sums",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 403, Theorem 7.3",
+      "pdf_pages": [
+        392,
+        392
+      ],
+      "kind": "construction",
+      "title": "Covering properties of countable closed sums",
+      "statement": "Lindelöfness, subparacompactness and submetacompactness pass to countable closed sums. Strong paracompactness, paracompactness, para-Lindelöfness, metacompactness and meta-Lindelöfness can fail to pass.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-locally-finite-sums",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 404, Theorem 7.4",
+      "pdf_pages": [
+        393,
+        393
+      ],
+      "kind": "construction",
+      "title": "Covering properties of locally finite closed sums",
+      "statement": "Paracompactness, subparacompactness, metacompactness, submetacompactness, para-Lindelöfness and σ-para-Lindelöfness pass to locally finite closed sums.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-closure-preserving-sums",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 404, Example 7.5; Theorem 7.6",
+      "pdf_pages": [
+        393,
+        393
+      ],
+      "kind": "construction",
+      "title": "Closure-preserving sums of compact subspaces",
+      "statement": "A closure-preserving cover by compact subspaces guarantees metacompactness, with a converse for locally compact spaces. Even finite pieces in such a cover need not give subparacompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-local-normal-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 405, §8 opening paragraph",
+      "pdf_pages": [
+        394,
+        394
+      ],
+      "kind": "implication",
+      "title": "Metrization of normal Moore spaces with local hypotheses",
+      "statement": "A locally compact locally connected normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000041",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reed and Zenor [1976]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ccc-transfer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 405, Lemma 8.1 and preceding discussion",
+      "pdf_pages": [
+        394,
+        394
+      ],
+      "kind": "construction",
+      "title": "Countable chain condition under subspaces and through dense sets",
+      "statement": "The countable chain condition passes to open subspaces and is equivalent for a dense subspace and its ambient space. Separability and hereditary Lindelöfness each imply it.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-baire-cover-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 405–406, Lemma 8.2",
+      "pdf_pages": [
+        394,
+        395
+      ],
+      "kind": "equivalence",
+      "title": "Testing the Baire property with point-finite covers",
+      "statement": "A space is Baire if and only if every point-finite open cover is locally finite at a dense set of points.",
+      "properties": [],
+      "requires": [
+        "P000064"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "The cover test has no separate ID."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-locally-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 406, Corollary 8.4",
+      "pdf_pages": [
+        395,
+        395
+      ],
+      "kind": "implication",
+      "title": "Locally ccc metacompact Baire spaces",
+      "statement": "Regular metacompact Baire spaces that are locally ccc are strongly paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000005",
+        "P000031",
+        "P000064"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Locally ccc."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tall [1974]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-perfect-local-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 406, Corollary 8.5",
+      "pdf_pages": [
+        395,
+        395
+      ],
+      "kind": "implication",
+      "title": "Perfect locally compact metacompact spaces",
+      "statement": "A perfect locally compact metacompact space is strongly paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000132",
+        "P000130",
+        "P000031"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Arhangel’skii [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-regular-cardinal-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 407, Theorem 8.6(i)",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "construction",
+      "title": "Separating closed discrete sets at regular cardinals",
+      "statement": "Assume V = L. If X is normal and λ-collectionwise Hausdorff for every λ below a regular cardinal κ, closed discrete subsets of size κ whose points have character at most κ can be separated.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Normal; regular κ; λ-collectionwise Hausdorff for every λ < κ; point character at most κ on the indicated set."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner [1974], [1977]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-singular-cardinal-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 407, Theorem 8.6(ii)",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "construction",
+      "title": "Separating closed discrete sets at singular cardinals",
+      "statement": "Under GCH the corresponding separation at singular κ holds if point characters on the size-κ closed discrete subset are bounded by one cardinal below κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "GCH"
+      ],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Normal; singular κ; λ-collectionwise Hausdorff for every λ < κ; a uniform character bound strictly below κ."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner [1974], [1977]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-vl-locally-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 407, Theorem 8.7",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "implication",
+      "title": "Constructible paracompactness criterion",
+      "statement": "Under V = L, normal locally compact spaces are collectionwise normal with respect to compact sets, yielding paracompactness when they are also submetacompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "The intermediate separation assertion only involves families of compact sets.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-bounded-meta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 407, §8 opening discussion",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "implication",
+      "title": "Boundedly metacompact normal locally compact spaces",
+      "statement": "Normality and local compactness imply paracompactness if each open cover has an open refinement with a finite global bound on the point orders.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Bounded metacompactness, with the bound allowed to depend on the cover."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Daniels [1981]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-normal-meta-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 407, §8 opening discussion",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "open-question",
+      "title": "Historical question on locally compact normal metacompact spaces",
+      "statement": "The chapter asks whether every normal locally compact metacompact space is paracompact in ZFC.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000031",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-restricted-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 408–409, Theorem 8.8(i); Theorem 8.9",
+      "pdf_pages": [
+        397,
+        398
+      ],
+      "kind": "construction",
+      "title": "Separation of closed submetacompact sets",
+      "statement": "Normal locally compact spaces that separate discrete families of compact sets also separate discrete families of closed submetacompact sets. Perfectly normal locally compact locally connected spaces have the latter separation property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-normal-locally-connected",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 410, Corollary 8.10; Theorem 8.11(i)",
+      "pdf_pages": [
+        399,
+        399
+      ],
+      "kind": "implication",
+      "title": "A paracompactness criterion in locally connected spaces",
+      "statement": "Normal locally compact locally connected submetacompact spaces are paracompact. Corollary 8.10 states the perfectly normal special case.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-rim-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 410, Theorem 8.11(ii)",
+      "pdf_pages": [
+        399,
+        399
+      ],
+      "kind": "implication",
+      "title": "Normal rim-compact locally connected spaces",
+      "statement": "A normal rim-compact locally connected subparacompact space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000041",
+        "P000115"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Rim compact."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ma-compact-sets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 412, Theorem 8.14",
+      "pdf_pages": [
+        401,
+        401
+      ],
+      "kind": "implication",
+      "title": "Paracompactness from compact-set separation under MA",
+      "statement": "Under MA plus failure of CH, a perfectly normal locally compact space that is collectionwise normal with respect to compact sets is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Collectionwise normality for discrete families of compact sets."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR drops the negation glyph in MA + ¬CH.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ma-locally-connected",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 412, Theorem 8.15",
+      "pdf_pages": [
+        401,
+        401
+      ],
+      "kind": "implication",
+      "title": "Locally connected paracompactness under MA",
+      "statement": "Under MA plus failure of CH, perfectly normal locally compact locally connected spaces are paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "P000041"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR drops the negation glyph in MA + ¬CH.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ma-small-subpara",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 413, §8 closing discussion at start of page",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "implication",
+      "title": "Subparacompactness for small perfectly normal locally compact spaces",
+      "statement": "Under MA, a perfectly normal locally compact space of size at most the continuum is subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "P000163"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "needs-check",
+      "evidence_notes": "The inequality sign in the cardinality bound is garbled.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gruenhage [1981]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-ma-subpara-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 413, §8 closing discussion at start of page",
+      "pdf_pages": [
+        402,
+        402
+      ],
+      "kind": "open-question",
+      "title": "Historical question on perfectly normal locally compact spaces",
+      "statement": "The chapter asks whether MA plus failure of CH makes every perfectly normal locally compact space subparacompact.",
+      "properties": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "~P000115"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "In the Hausdorff setting, the locally compact terminology agrees with the compact-neighborhood basis definition.",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR drops the negation glyph in the joint hypothesis.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "pp. 413–414, Theorem 9.2; Corollary 9.3",
+      "pdf_pages": [
+        402,
+        403
+      ],
+      "kind": "implication",
+      "title": "Compactness from countable compactness and weak refinements",
+      "statement": "In a countably compact space, the weak refinement property specified in Theorem 9.2 forces compactness. In particular, weak δθ-refinability suffices, hence so do the stronger covering properties above it in Diagram 4.1.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Theorem 9.2 assumes weak [ω₁,∞)-refinability with a superscript convention; use Corollary 9.3 for weak δθ-refinability."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR garbles the superscript on the interval and the δθ symbols.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Worrell and Wicke [1979]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-30",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact paracompact spaces",
+      "statement": "A Hausdorff countably compact paracompact space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000030"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the Diagram 4.1 arrows and the δθ qualifier, which are garbled in OCR.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-31",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact metacompact spaces",
+      "statement": "A Hausdorff countably compact metacompact space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000031"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the Diagram 4.1 arrows and the δθ qualifier, which are garbled in OCR.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-115",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact subparacompact spaces",
+      "statement": "A Hausdorff countably compact subparacompact space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000115"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the Diagram 4.1 arrows and the δθ qualifier, which are garbled in OCR.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-194",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact submetacompact spaces",
+      "statement": "A Hausdorff countably compact submetacompact space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000194"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the Diagram 4.1 arrows and the δθ qualifier, which are garbled in OCR.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-83",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact meta-Lindelöf spaces",
+      "statement": "A Hausdorff countably compact meta-Lindelöf space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000083"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the Diagram 4.1 arrows and the δθ qualifier, which are garbled in OCR.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-105",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Corollary 9.3; p. 370, Diagram 4.1",
+      "pdf_pages": [
+        359,
+        403
+      ],
+      "kind": "implication",
+      "title": "Countably compact para-Lindelöf spaces",
+      "statement": "A Hausdorff countably compact para-Lindelöf space is compact, using the finite-subcover result for weak δθ-covers.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000105"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Burke is working in Hausdorff spaces; this follows by composing the covering implications in Diagram 4.1 with Corollary 9.3.",
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "corrected",
+      "review_notes": "Diagram 4.1 was visually checked: para-Lindelöf ⇒ σ-para-Lindelöf ⇒ meta-Lindelöf ⇒ submeta-Lindelöf ⇒ weakly δθ-refinable. Corollary 9.3 gives a finite subcover for such a refinement."
+    },
+    {
+      "id": "hb_09_10-9-limit-ordinal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 414, Example 9.4",
+      "pdf_pages": [
+        403,
+        403
+      ],
+      "kind": "existence",
+      "title": "A countably compact ordinal without weak refinements",
+      "statement": "A limit ordinal of uncountable cofinality, with the order topology, is countably compact and noncompact and fails weak δθ-refinability.",
+      "properties": [
+        "P000003",
+        "P000133",
+        "P000190",
+        "P000019",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Limit ordinal of uncountable cofinality; fails weak δθ-refinability."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-pseudo-characterization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 415, Lemma 9.5(i)",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "equivalence",
+      "title": "Pseudocompactness via open families",
+      "statement": "A Tychonoff space is pseudocompact exactly when every locally finite family of nonempty open sets is finite.",
+      "properties": [],
+      "requires": [
+        "P000022"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are Hausdorff.",
+        "Tychonoff; the family condition is not separately indexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-pseudo-meta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 415, Theorem 9.6",
+      "pdf_pages": [
+        404,
+        404
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact metacompact spaces",
+      "statement": "A Tychonoff pseudocompact metacompact space is compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000006",
+        "P000022",
+        "P000031"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-pseudo-para",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 416, Theorem 9.7",
+      "pdf_pages": [
+        405,
+        405
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact para-Lindelöf spaces",
+      "statement": "A Tychonoff pseudocompact para-Lindelöf space is compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000006",
+        "P000022",
+        "P000105"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-9-pseudo-meta-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch9",
+      "locator": "p. 416, Example 9.8",
+      "pdf_pages": [
+        405,
+        405
+      ],
+      "kind": "existence",
+      "title": "Pseudocompact meta-Lindelöf noncompact space",
+      "statement": "CH gives a Tychonoff pseudocompact meta-Lindelöf space that is not compact.",
+      "properties": [
+        "P000003",
+        "P000006",
+        "P000022",
+        "P000083",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-bing-nagata-smirnov",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 426, Theorem 1.1",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "equivalence",
+      "title": "Metrizability and σ-locally finite bases",
+      "statement": "A regular Hausdorff space is metrizable if and only if it has a σ-locally finite base, equivalently a σ-discrete base.",
+      "properties": [],
+      "requires": [
+        "P000054"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]",
+        "Nagata [1950]",
+        "Smirnov [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-bing-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 426–428, Theorem 1.2",
+      "pdf_pages": [
+        414,
+        416
+      ],
+      "kind": "equivalence",
+      "title": "Metrizing collectionwise normal Moore spaces",
+      "statement": "A space is metrizable exactly when it is a collectionwise normal Moore space.",
+      "properties": [],
+      "requires": [
+        "P000088",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-star-devel",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 427, Theorems 1.4–1.5 and Corollary 1.6",
+      "pdf_pages": [
+        415,
+        415
+      ],
+      "kind": "equivalence",
+      "title": "Developments with star-refinement",
+      "statement": "A T₀ space is metrizable exactly when it has a development in which each subsequent cover star-refines the previous one in the point-star sense. Theorem 1.4 gives the equivalent local neighborhood-star test.",
+      "properties": [],
+      "requires": [
+        "P000001"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The cover-sequence qualifications belong to the T₀ side of the equivalence."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Moore [1953]",
+        "Alexandrov and Urysohn [1923]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-moore-subpara",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 428, §1 following Definition 1.7",
+      "pdf_pages": [
+        416,
+        416
+      ],
+      "kind": "implication",
+      "title": "Moore spaces are subparacompact",
+      "statement": "A Moore development supplies a σ-discrete closed refinement for each open cover.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000113"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-diagonal-sequence",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 429, Theorem 2.2",
+      "pdf_pages": [
+        417,
+        417
+      ],
+      "kind": "equivalence",
+      "title": "Cover test for a Gδ-diagonal",
+      "statement": "A Gδ-diagonal is equivalent to a countable sequence of open covers whose point stars have intersection equal to the given singleton.",
+      "properties": [],
+      "requires": [
+        "P000106"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The sequence condition is unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-ordered-diagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 429, Theorem 2.3",
+      "pdf_pages": [
+        417,
+        417
+      ],
+      "kind": "implication",
+      "title": "Metrizing ordered spaces with a Gδ-diagonal",
+      "statement": "A linearly ordered space with its order topology and a Gδ-diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000133",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Lutzer [1969]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-submetric-star-sequence",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 430–431, Theorem 2.5",
+      "pdf_pages": [
+        418,
+        419
+      ],
+      "kind": "equivalence",
+      "title": "Submetrizability via diagonal sequences",
+      "statement": "A Gδ-diagonal sequence of open covers can be chosen with successive star-refinements exactly when a coarser metrizable topology exists. A sequence with successive regular refinements also suffices.",
+      "properties": [],
+      "requires": [
+        "P000112"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The sequence conditions are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-submetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 432, Corollary 2.9",
+      "pdf_pages": [
+        420,
+        420
+      ],
+      "kind": "implication",
+      "title": "Paracompact Gδ-diagonal spaces are submetrizable",
+      "statement": "Paracompactness and a Gδ-diagonal suffice for submetrizability.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000030",
+        "P000106"
+      ],
+      "ensures": [
+        "P000112"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Borges [1966]",
+        "Okuyama [1964]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-submeta-strengthen",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 432, Theorem 2.11",
+      "pdf_pages": [
+        420,
+        420
+      ],
+      "kind": "construction",
+      "title": "Strengthening the diagonal of a submetacompact space",
+      "statement": "A submetacompact space with a Gδ-diagonal has a strengthened diagonal sequence in which the intersection of the closures of the point stars is the singleton.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The strengthened diagonal condition has no separate ID."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The diagonal superscript and closure bars are unreliable in OCR; the preceding definition controls the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-compact-diagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 433–434, Theorems 2.13–2.14",
+      "pdf_pages": [
+        421,
+        422
+      ],
+      "kind": "implication",
+      "title": "Metrizing compactness with a Gδ-diagonal",
+      "statement": "A countably compact space with a Gδ-diagonal is metrizable, and thus compact. The previous theorem treats the compact case.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053",
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sneider [1945]",
+        "Chaber [1976]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-lc-connected-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 434–435, Theorem 2.15(a); Remark 2.16",
+      "pdf_pages": [
+        422,
+        423
+      ],
+      "kind": "implication",
+      "title": "Moore spaces from a strengthened diagonal",
+      "statement": "A locally compact, locally connected space with the strengthened Gδ-diagonal of Theorem 2.11 is a Moore space. Local peripheral compactness can replace local compactness.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000130",
+        "P000041",
+        "P000106"
+      ],
+      "ensures": [
+        "P000113"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Gδ*-diagonal in the chapter’s sense."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the superscript on the diagonal symbol.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-lc-connected-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 434–435, Theorem 2.15(b); Remark 2.16",
+      "pdf_pages": [
+        422,
+        423
+      ],
+      "kind": "implication",
+      "title": "Metrizability from a regular diagonal",
+      "statement": "A locally compact, locally connected space with a regular Gδ-diagonal is metrizable. Local peripheral compactness can replace local compactness.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000130",
+        "P000041",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Regular Gδ-diagonal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-normal-moore-submetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 435, §2 following Remark 2.16",
+      "pdf_pages": [
+        423,
+        423
+      ],
+      "kind": "open-question",
+      "title": "Historical question on submetrizability of normal Moore spaces",
+      "statement": "The chapter asks whether every normal Moore space is submetrizable.",
+      "properties": [
+        "P000005",
+        "P000113",
+        "P000013",
+        "~P000112"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-bernstein-submetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 435, Example 2.17",
+      "pdf_pages": [
+        423,
+        423
+      ],
+      "kind": "existence",
+      "title": "Submetrizable locally compact space that is not perfect",
+      "statement": "Isolating the points of a Bernstein set and making selected sequences converge to added points gives a locally compact submetrizable space with a closed non-Gδ set. It is not a Moore space.",
+      "properties": [
+        "P000005",
+        "P000130",
+        "P000112",
+        "~P000132",
+        "~P000113"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-wdelta-development",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 436–437, Theorem 3.3 and Corollary 3.4",
+      "pdf_pages": [
+        424,
+        425
+      ],
+      "kind": "equivalence",
+      "title": "Factorization of developability",
+      "statement": "Developability is equivalent to being a wΔ-space with the strengthened Gδ-diagonal. Consequently, for submetacompact spaces a wΔ structure and a Gδ-diagonal yield a Moore space; paracompactness in place of submetacompactness yields metrizability.",
+      "properties": [],
+      "requires": [
+        "P000110"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The wΔ property and strengthened diagonal are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR obscures the superscript on the strengthened diagonal in Theorem 3.3.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hodel [1971]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-metric-preimages",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 437–438, Theorem 3.6; Corollary 3.7",
+      "pdf_pages": [
+        425,
+        426
+      ],
+      "kind": "construction",
+      "title": "Mapping presentations of M-spaces",
+      "statement": "M-spaces are exactly closed preimages of metrizable spaces with countably compact fibers. The paracompact M-spaces are exactly perfect preimages of metrizable spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morita [1964]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-m-space-diagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 438, Corollary 3.8",
+      "pdf_pages": [
+        426,
+        426
+      ],
+      "kind": "implication",
+      "title": "A Gδ-diagonal metrizes M-spaces",
+      "statement": "An M-space with a Gδ-diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "M-space in the sense of the chapter."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-m-space-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 439, Corollary 3.9 and Example 3.10",
+      "pdf_pages": [
+        427,
+        427
+      ],
+      "kind": "construction",
+      "title": "Products of M-spaces",
+      "statement": "Countable products preserve paracompact M-spaces. Two M-spaces can have a product that is not even a wΔ-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The counterexample uses countably compact factors from chapter 12, Example 3.1, or Engelking [1977], Example 3.10.19."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-m-space-embeddings",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 440, Theorem 3.12; Example 3.14",
+      "pdf_pages": [
+        428,
+        428
+      ],
+      "kind": "construction",
+      "title": "Embedding paracompact M-spaces into products",
+      "statement": "Paracompact M-spaces are precisely the closed subspaces of products of a compact space and a metrizable space. An M-space need not embed as a closed subspace even with a countably compact factor in place of a compact one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nagata [1969]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-p-space-operations",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 442–443, Theorem 3.16; Corollary 3.18; Theorem 3.19",
+      "pdf_pages": [
+        430,
+        431
+      ],
+      "kind": "construction",
+      "title": "Products and relationships of p-space variants",
+      "statement": "Countable products of p-spaces are p-spaces. Moore spaces are strict p-spaces, and strict p-spaces are wΔ-spaces. The strict p, p, and wΔ conditions coincide for submetacompact spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "A lowercase p-space is unrelated to the pi-Base P-space property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-p-to-k",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 444, Theorem 3.22",
+      "pdf_pages": [
+        432,
+        432
+      ],
+      "kind": "implication",
+      "title": "p-spaces are compactly generated",
+      "statement": "A p-space is a k-space, with closedness detected by compact subspaces.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000140",
+        "P000142"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Lowercase p-space in the chapter’s sense. Compact subspaces are Hausdorff."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-countably-compact-not-k",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 445, Example 3.23",
+      "pdf_pages": [
+        433,
+        433
+      ],
+      "kind": "existence",
+      "title": "A countably compact non-k-space in βℕ",
+      "statement": "A subspace of βℕ is countably compact but not a k-space.",
+      "properties": [
+        "P000005",
+        "P000006",
+        "P000019",
+        "~P000140",
+        "~P000142"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-p-space-network-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 446, Theorem 4.2",
+      "pdf_pages": [
+        434,
+        434
+      ],
+      "kind": "implication",
+      "title": "Network weight agrees with weight for p-spaces",
+      "statement": "For a p-space, network weight equals weight. Thus a p-space with a countable network is second countable and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000182"
+      ],
+      "ensures": [
+        "P000027",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Lowercase p-space in the chapter’s sense."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-18",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.4",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Small paracompact σ-spaces",
+      "statement": "Among paracompact σ-spaces, Lindelöfness is equivalent to having a countable network.",
+      "properties": [],
+      "requires": [
+        "P000018"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Paracompact σ-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-26",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.4",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Small paracompact σ-spaces",
+      "statement": "Among paracompact σ-spaces, separability is equivalent to having a countable network.",
+      "properties": [],
+      "requires": [
+        "P000026"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Paracompact σ-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-29",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.4",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Small paracompact σ-spaces",
+      "statement": "Among paracompact σ-spaces, the countable chain condition is equivalent to having a countable network.",
+      "properties": [],
+      "requires": [
+        "P000029"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Paracompact σ-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-131",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.4",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Small paracompact σ-spaces",
+      "statement": "Among paracompact σ-spaces, hereditary Lindelöfness is equivalent to having a countable network.",
+      "properties": [],
+      "requires": [
+        "P000131"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Paracompact σ-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-180",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.4",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Small paracompact σ-spaces",
+      "statement": "Among paracompact σ-spaces, hereditary separability is equivalent to having a countable network.",
+      "properties": [],
+      "requires": [
+        "P000180"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Paracompact σ-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-moore-sigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorems 4.5–4.6",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "implication",
+      "title": "Moore spaces are σ-spaces",
+      "statement": "Moore spaces have a σ-discrete network and consequently have a Gδ-diagonal.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000113"
+      ],
+      "ensures": [
+        "P000177",
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-diagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Theorem 4.6",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "implication",
+      "title": "σ-spaces have a Gδ-diagonal",
+      "statement": "The square of a σ-space is a σ-space in which the closed diagonal is Gδ.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000177"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-p-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Corollary 4.7(i)",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Moore spaces via σ-spaces",
+      "statement": "A σ-space is a Moore space exactly when it is a p-space, equivalently a wΔ-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000113"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Restrict to σ-spaces. The p or wΔ condition belongs to the side without the Moore property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-m-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 447, Corollary 4.7(ii)",
+      "pdf_pages": [
+        435,
+        435
+      ],
+      "kind": "equivalence",
+      "title": "Metrizing σ-spaces that are M-spaces",
+      "statement": "A σ-space which is an M-space is metrizable, with the converse for metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000177"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The σ-space side also requires an M-space structure."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-finer-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 448, Theorem 4.8",
+      "pdf_pages": [
+        436,
+        436
+      ],
+      "kind": "construction",
+      "title": "Finer metrizable topologies on σ-spaces",
+      "statement": "A σ-space with network weight at most κ admits a finer metrizable topology with weight at most κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Network weight ≤ κ."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The comparison signs in the two cardinal bounds are garbled in OCR.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-cosmic-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 448, Theorem 4.9",
+      "pdf_pages": [
+        436,
+        436
+      ],
+      "kind": "construction",
+      "title": "Continuous image characterization of cosmic spaces",
+      "statement": "A regular T₁ space has a countable network exactly when it is a continuous image of a separable metrizable space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-closed-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 449–450, Theorem 4.11; Corollary 4.12",
+      "pdf_pages": [
+        437,
+        438
+      ],
+      "kind": "construction",
+      "title": "Equivalent networks and closed images of σ-spaces",
+      "statement": "A σ-locally finite network can be replaced by a σ-discrete closed or σ-closure-preserving closed network. Closed images that satisfy the chapter’s regular T₁ convention remain σ-spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-capital-sigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 451, Theorem 4.15",
+      "pdf_pages": [
+        439,
+        439
+      ],
+      "kind": "equivalence",
+      "title": "Gδ-diagonals in Σ-spaces",
+      "statement": "A regular T₁ space is a σ-space exactly when it is a Σ-space with a Gδ-diagonal.",
+      "properties": [],
+      "requires": [
+        "P000106"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The Gδ-diagonal side also requires a Σ-space structure."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-sigma-countable-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 452, Corollary 4.17; Example 4.18",
+      "pdf_pages": [
+        440,
+        440
+      ],
+      "kind": "construction",
+      "title": "Countable products preserve paracompact σ-spaces",
+      "statement": "Countable products of paracompact σ-spaces are paracompact σ-spaces. A closed image of a paracompact locally compact space need not be a Σ-space; the example identifies the terminal points in a sum of copies of ω₁+1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-m1-nonmetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 453, §5 following Definition 5.1",
+      "pdf_pages": [
+        441,
+        441
+      ],
+      "kind": "existence",
+      "title": "Nonmetrizable spaces with σ-closure-preserving bases",
+      "statement": "The examples include the union of ℕ and one point of βℕ outside ℕ. It is an M₁-space, hence perfectly normal and paracompact, but nonmetrizable.",
+      "properties": [
+        "P000005",
+        "P000015",
+        "P000030",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "M₁-space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-metric-closed-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 455, Theorem 5.5",
+      "pdf_pages": [
+        443,
+        443
+      ],
+      "kind": "construction",
+      "title": "Closed images of metrizable spaces are stratifiable",
+      "statement": "A closed continuous image of a metrizable space is an M₁-space, hence stratifiable and paracompact under the chapter convention.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The discussion of M₁-spaces on p. 453 supplies the other properties."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Slaughter [1973]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-stratifiable-package",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 457–458, Theorems 5.7, 5.9–5.11",
+      "pdf_pages": [
+        445,
+        446
+      ],
+      "kind": "construction",
+      "title": "Covering properties of stratifiable and semistratifiable spaces",
+      "statement": "Stratifiable spaces are paracompact and σ-spaces; σ-spaces are semistratifiable. Semistratifiable spaces are subparacompact and have a Gδ-diagonal. Both stratifiability and semistratifiability pass to subspaces and countable products.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semistratifiable-closed",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 459, Theorem 5.13",
+      "pdf_pages": [
+        447,
+        447
+      ],
+      "kind": "construction",
+      "title": "Closed images of semistratifiable spaces",
+      "statement": "Semistratifiability passes to regular T₁ closed images.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-monotone-strat",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 460–461, Theorem 5.16; Theorem 5.17",
+      "pdf_pages": [
+        448,
+        449
+      ],
+      "kind": "construction",
+      "title": "Monotone normality and stratifiability",
+      "statement": "Stratifiability is equivalent to semistratifiability together with monotone normality. Monotone normality and stratifiability pass to closed images.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-monotone-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 461–462, Theorem 5.18 and item 5.20",
+      "pdf_pages": [
+        449,
+        450
+      ],
+      "kind": "implication",
+      "title": "Monotone normality gives hereditary collectionwise normality",
+      "statement": "Monotonically normal spaces are collectionwise normal, and all subspaces retain monotone normality.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000109"
+      ],
+      "ensures": [
+        "P000088",
+        "P000108"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-go-monotone",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 462, Item 5.21",
+      "pdf_pages": [
+        450,
+        450
+      ],
+      "kind": "implication",
+      "title": "Suborderable spaces are monotonically normal",
+      "statement": "Subspaces of linearly ordered topological spaces are monotonically normal.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000154"
+      ],
+      "ensures": [
+        "P000109"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-strat-ordinal-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 463, Theorem 5.22",
+      "pdf_pages": [
+        451,
+        451
+      ],
+      "kind": "construction",
+      "title": "Testing stratifiability with a convergent-sequence factor",
+      "statement": "A space is stratifiable exactly when its product with the ordinal ω+1 is monotonically normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-strat-extension",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 464, Theorem 5.23",
+      "pdf_pages": [
+        452,
+        452
+      ],
+      "kind": "construction",
+      "title": "Linear extension from a closed subspace",
+      "statement": "For a closed subspace of a stratifiable space, there is a linear function extension operator on real continuous functions that keeps the extended range within the convex hull of the original range.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Borges [1966]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-strat-m2",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 467, Theorem 5.27",
+      "pdf_pages": [
+        455,
+        455
+      ],
+      "kind": "equivalence",
+      "title": "Stratifiability and M₂-spaces",
+      "statement": "Stratifiability is equivalent to the existence of a σ-closure-preserving quasi-base.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Both the stratifiable and M₂ properties are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Gruenhage [1976]",
+        "Junnila [1978]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-bco-operations",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 471, Theorems 6.4–6.6",
+      "pdf_pages": [
+        459,
+        459
+      ],
+      "kind": "implication",
+      "title": "Subspaces and countable products of spaces with a base of countable order",
+      "statement": "For the chapter’s regular T₁ spaces, a base of countable order is inherited by subspaces and countable products and follows from having such a base locally. A submetacompact regular T₁ space with a base of countable order is developable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000194"
+      ],
+      "ensures": [
+        "P000110"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "X has a base of countable order (unindexed)."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "corrected",
+      "review_notes": "Theorems 6.4–6.6 cover operations on BCO and the distinct conditional implication; keep the BCO condition attached to the implication."
+    },
+    {
+      "id": "hb_09_10-10-point-countable-open-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 472, Theorem 7.1",
+      "pdf_pages": [
+        460,
+        460
+      ],
+      "kind": "construction",
+      "title": "Open image characterization of point-countable bases",
+      "statement": "A point-countable base is equivalent to being an open continuous image of a metrizable space by a map with separable fibers. A domain with a point-countable base also suffices.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Ponomarev [1960]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-suslin-tree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 473, §7 following proof of Theorem 7.1",
+      "pdf_pages": [
+        461,
+        461
+      ],
+      "kind": "existence",
+      "title": "Branch L-space from a Souslin tree",
+      "statement": "Under existence of a Souslin tree the branch space with the indicated basic sets is hereditarily Lindelöf and nonseparable and has a point-countable base.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "There exists a Souslin tree"
+      ],
+      "conditions": [
+        "Point-countable base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-point-countable-model",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 473, §7 closing discussion",
+      "pdf_pages": [
+        461,
+        461
+      ],
+      "kind": "open-question",
+      "title": "Historical model question for point-countable bases",
+      "statement": "The chapter asks whether there is a model in which every perfectly normal paracompact space with a point-countable base is metrizable.",
+      "properties": [
+        "P000005",
+        "P000015",
+        "P000030",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Point-countable base. The question asks whether all such witnesses can consistently be excluded."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-local-separable-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 474, Theorem 7.2",
+      "pdf_pages": [
+        462,
+        462
+      ],
+      "kind": "implication",
+      "title": "Locally separable spaces with point-countable bases",
+      "statement": "A locally separable space with a point-countable base is a topological sum of second countable clopen subspaces, and thus metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Locally separable; point-countable base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-separable-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 474, §7 immediately before Theorem 7.2",
+      "pdf_pages": [
+        462,
+        462
+      ],
+      "kind": "implication",
+      "title": "Point-countable bases in separable spaces",
+      "statement": "A point-countable base of a separable space is countable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000026"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Point-countable base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-countably-compact-submetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 474–475, §7 immediately before Lemma 7.4 and Theorem 7.6 on p. 475",
+      "pdf_pages": [
+        462,
+        463
+      ],
+      "kind": "implication",
+      "title": "Countably compact submetrizable spaces are compact metrizable",
+      "statement": "A coarser metrizable topology supplies a point-countable T₁-separating open cover. With countable compactness the theorem yields compact metrizability.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000112"
+      ],
+      "ensures": [
+        "P000016",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-countably-compact-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 475, Theorem 7.6",
+      "pdf_pages": [
+        463,
+        463
+      ],
+      "kind": "implication",
+      "title": "Metrizability from separating point-countable covers",
+      "statement": "A countably compact space is compact metrizable if it has a point-countable T₁-separating open cover.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000016",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Point-countable T₁-separating open cover as in Definition 7.3."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-beta-countably-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 476, Theorem 7.8",
+      "pdf_pages": [
+        464,
+        464
+      ],
+      "kind": "implication",
+      "title": "Countable metacompactness of β-spaces",
+      "statement": "β-spaces are countably metacompact, including Moore spaces, countably compact spaces, σ-spaces and other listed generalized metric classes. A β-space with the indicated strengthened diagonal is semistratifiable.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000033"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "β-space. The strengthened diagonal condition is unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR does not preserve the diagonal superscript in part (ii).",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-beta-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 476–477, Theorem 7.9; Corollaries 7.10–7.11",
+      "pdf_pages": [
+        464,
+        465
+      ],
+      "kind": "implication",
+      "title": "Point-countable covers in submetacompact β-spaces",
+      "statement": "A submetacompact β-space with a point-countable T₁-separating open cover has a Gδ-diagonal. A point-countable base gives developability under the same β and covering hypotheses. The corollaries give related characterizations of developability and metrizability.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000194"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "β-space; point-countable T₁-separating open cover."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-delta-theta-base",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 478, Theorem 8.2 and Corollary 8.3",
+      "pdf_pages": [
+        466,
+        466
+      ],
+      "kind": "implication",
+      "title": "Development from δθ-bases",
+      "statement": "A submetacompact β-space with a δθ-base is developable. With a δθ-base, stratifiability or the M-space property is sufficient for metrizability.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000194"
+      ],
+      "ensures": [
+        "P000110"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "β-space; δθ-base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Chaber [1977]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-theta-base",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 479, Theorem 8.5",
+      "pdf_pages": [
+        467,
+        467
+      ],
+      "kind": "equivalence",
+      "title": "Characterizing quasi-developability",
+      "statement": "Quasi-developability is equivalent to having a θ-base.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "Neither property has a separate ID."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bennett and Lutzer [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-metric-quotient-symmetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 482, Theorem 9.4",
+      "pdf_pages": [
+        470,
+        470
+      ],
+      "kind": "construction",
+      "title": "Recognizing symmetric metric quotients",
+      "statement": "For a quotient map from a metric space, symmetrizability of the quotient is characterized by the fiber-distance formula and positive-distance condition from a point fiber to the inverse image of a closed set missing that point. Compact point fibers automatically suffice.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Inspect the formula and positive-distance clause visually before using the criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semimetric-28",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 482, Theorem 9.6",
+      "pdf_pages": [
+        470,
+        470
+      ],
+      "kind": "equivalence",
+      "title": "Factoring semimetrizability",
+      "statement": "Semimetrizability is equivalent to symmetrizability together with first countability.",
+      "properties": [],
+      "requires": [
+        "P000104",
+        "P000028"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semimetric-80",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 482, Theorem 9.6",
+      "pdf_pages": [
+        470,
+        470
+      ],
+      "kind": "equivalence",
+      "title": "Factoring semimetrizability",
+      "statement": "Semimetrizability is equivalent to symmetrizability together with the Fréchet–Urysohn property.",
+      "properties": [],
+      "requires": [
+        "P000104",
+        "P000080"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semistrat-semimetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 483, Theorem 9.8",
+      "pdf_pages": [
+        471,
+        471
+      ],
+      "kind": "equivalence",
+      "title": "Semimetrizability via semistratifiability",
+      "statement": "A first countable semistratifiable space is semimetrizable, and every semimetrizable space is first countable and semistratifiable.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The first countable side also requires semistratifiability."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Creede [1970]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetric-nondiagonal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 484–485, Example 9.9",
+      "pdf_pages": [
+        472,
+        473
+      ],
+      "kind": "existence",
+      "title": "Symmetrizable space without a Gδ-diagonal",
+      "statement": "A symmetrizable regular T₁ space fails the Gδ-diagonal property, perfection and submetacompactness. The remarks after the proof also record failure of countable metacompactness and normality.",
+      "properties": [
+        "P000005",
+        "P000104",
+        "~P000106",
+        "~P000132",
+        "~P000194",
+        "~P000033",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semi-nonsigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 485, Example 9.10",
+      "pdf_pages": [
+        473,
+        473
+      ],
+      "kind": "existence",
+      "title": "Semimetrizable non-σ-space",
+      "statement": "A semimetrizable space need not be a σ-space.",
+      "properties": [
+        "P000005",
+        "P000102",
+        "~P000177"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetric-cwn-questions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 485, §9 following Example 9.9",
+      "pdf_pages": [
+        473,
+        473
+      ],
+      "kind": "open-question",
+      "title": "Historical questions on collectionwise normal symmetrizable spaces",
+      "statement": "The chapter asks whether collectionwise normal symmetrizable spaces must be subparacompact.",
+      "properties": [
+        "P000005",
+        "P000088",
+        "P000104",
+        "~P000115"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetric-point-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 485, §9 following Example 9.9",
+      "pdf_pages": [
+        473,
+        473
+      ],
+      "kind": "open-question",
+      "title": "Historical question on points Gδ in symmetrizable spaces",
+      "statement": "The chapter asks whether regular symmetrizable spaces have all points Gδ. It mentions a Hausdorff counterexample when regularity is relaxed.",
+      "properties": [
+        "P000005",
+        "P000104",
+        "~P000191"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-perfect-image-semi",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 486, Example 9.11",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "construction",
+      "title": "Perfect image losing semimetrizability",
+      "statement": "A perfect image of a semimetrizable space can fail first countability, and can fail even symmetrizability despite retaining the Fréchet property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-hl-semi-b",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 486, Remark following Example 9.10",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "existence",
+      "title": "Hereditary Lindelöfness without the σ-space property",
+      "statement": "If b = ℵ₁, in particular under CH, Example 9.10 has a hereditarily Lindelöf subspace that is not a σ-space. The subspace retains semimetrizability.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "P000102",
+        "~P000177"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "The subscript in the bounding-number equality is degraded in OCR.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Burke and Davis, Subsets of ωω and generalized metric spaces, Pacific J. Math., listed as forthcoming"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-semi-operations",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 486, §9 following Example 9.10",
+      "pdf_pages": [
+        474,
+        474
+      ],
+      "kind": "construction",
+      "title": "Semimetrizability under subspaces and countable products",
+      "statement": "Every subspace of a semimetrizable space and every countable product of semimetrizable spaces is semimetrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetrizable-extent",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 487, Lemma 9.12",
+      "pdf_pages": [
+        475,
+        475
+      ],
+      "kind": "implication",
+      "title": "Symmetrizability with countable extent",
+      "statement": "A symmetrizable space with countable extent is hereditarily Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000104",
+        "P000198"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetric-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 487, Theorem 9.13",
+      "pdf_pages": [
+        475,
+        475
+      ],
+      "kind": "construction",
+      "title": "Metrization tests for symmetrizable spaces",
+      "statement": "A symmetrizable space is a Moore space exactly when it is a p-space, a wΔ-space or has a δθ-base. It is metrizable exactly when it is an M-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁.",
+        "The additional generalized metric and base conditions are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-symmetric-distance-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 488, Theorem 9.14",
+      "pdf_pages": [
+        476,
+        476
+      ],
+      "kind": "implication",
+      "title": "Metrization using distance from compact to closed sets",
+      "statement": "A compatible symmetric yields metrizability if disjoint compact and closed sets always have positive distance, equivalently if it satisfies the specified sequential triangle condition.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000104"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A symmetric inducing the topology has the stated positive-distance or sequential property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Arhangel’skii [1966]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-quasimetric-criteria",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 489–490, Theorem 10.2; Theorem 10.3",
+      "pdf_pages": [
+        477,
+        478
+      ],
+      "kind": "construction",
+      "title": "Recognizing quasi-metrizable spaces",
+      "statement": "Quasi-metrizability can be tested by the chapter’s nested neighborhood assignment. Non-Archimedean quasi-metrizability is equivalent to a σ-interior-preserving base.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nedev [1967]",
+        "Fletcher and Lindgren [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-quasimetric-plane",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 490, §10 following Theorem 10.3",
+      "pdf_pages": [
+        478,
+        478
+      ],
+      "kind": "existence",
+      "title": "A quasi-metrizable example outside the non-Archimedean class",
+      "statement": "Neighborhoods made from tangent disks above each point give a quasi-metrizable modification of the plane that is not non-Archimedean quasi-metrizable and is not a Moore space.",
+      "properties": [
+        "P000005",
+        "~P000113"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Quasi-metrizable but not non-Archimedean quasi-metrizable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kofner [1973], [1980]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-moore-not-quasimetric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 490–491, Example 10.4 and §10 following Definition 10.5",
+      "pdf_pages": [
+        478,
+        479
+      ],
+      "kind": "existence",
+      "title": "Moore space without a quasi-metric or γ-property",
+      "statement": "The cited examples give a Moore space that is not quasi-metrizable and therefore not a γ-space, since the latter imply quasi-metrizability in developable spaces.",
+      "properties": [
+        "P000005",
+        "P000113"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The two negative properties are unindexed."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kofner [1973]",
+        "Heath [1972]",
+        "Junnila [1978]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-gamma-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 491–492, Theorem 10.6; Theorem 10.7; Corollary 10.8",
+      "pdf_pages": [
+        479,
+        480
+      ],
+      "kind": "construction",
+      "title": "Metrization tests for γ-spaces",
+      "statement": "A γ-space which is also a β-space is developable. For γ-spaces, metrizability follows from the M-space property, stratifiability, or the conjunction of collectionwise normality and symmetrizability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hodel [1972]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-aleph-sigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 493, §11 following Definition 11.1",
+      "pdf_pages": [
+        481,
+        481
+      ],
+      "kind": "implication",
+      "title": "Generalized metric properties from k-networks",
+      "statement": "An ℵ-space is a σ-space, hence subparacompact and perfect, with a Gδ-diagonal.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000178"
+      ],
+      "ensures": [
+        "P000177",
+        "P000115",
+        "P000132",
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-metric-aleph",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 493, §11 following Definition 11.1",
+      "pdf_pages": [
+        481,
+        481
+      ],
+      "kind": "implication",
+      "title": "Metrizable spaces have σ-locally finite k-networks",
+      "statement": "A σ-locally finite base is also a k-network, so every metrizable space is an ℵ-space.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000053"
+      ],
+      "ensures": [
+        "P000178"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-aleph-operations",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "pp. 493–494, Theorem 11.2",
+      "pdf_pages": [
+        481,
+        482
+      ],
+      "kind": "construction",
+      "title": "Preservation of ℵ and ℵ₀ spaces",
+      "statement": "The chapter describes stability of σ-locally finite and countable k-networks under subspaces and countable products, including preservation of the class of paracompact ℵ-spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-aleph0-quotient",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 494, Theorem 11.3",
+      "pdf_pages": [
+        482,
+        482
+      ],
+      "kind": "construction",
+      "title": "Quotient characterization of compactly generated ℵ₀-spaces",
+      "statement": "A regular T₁ space is a quotient of a separable metrizable space exactly when it is an ℵ₀-space and has its topology determined by compact subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Michael [1966]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-aleph-first-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 495, Theorem 11.4",
+      "pdf_pages": [
+        483,
+        483
+      ],
+      "kind": "implication",
+      "title": "Metrizing first countable ℵ-spaces",
+      "statement": "A first countable ℵ-space is metrizable. The theorem also gives stratifiability for Fréchet–Urysohn ℵ-spaces.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000178",
+        "P000028"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "O’Meara [1971]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_09_10-10-aleph0-function-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch10",
+      "locator": "p. 496, Theorem 11.5",
+      "pdf_pages": [
+        484,
+        484
+      ],
+      "kind": "construction",
+      "title": "Compact-open function spaces with countable k-networks",
+      "statement": "The compact-open space of continuous maps between two ℵ₀-spaces is an ℵ₀-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All spaces are regular T₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Michael [1966]"
+      ],
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "The last printed number in each range can include an omitted blank. Result locators use the chapter body offsets, not the title page offset.",
+    "The entries report source claims. Historical questions remain historical. OCR warnings identify formulas to inspect before reuse.",
+    "In chapter 9 the uppercase P-space in §6 has a covering definition and is not pi-Base P000147. In chapter 10 the lowercase p-space is also different."
+  ]
+}

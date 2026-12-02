@@ -1,0 +1,4185 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "eng_01_02",
+  "source": "engelking",
+  "coverage": [
+    {
+      "unit": "1.1",
+      "title": "Topological spaces and bases",
+      "locator": "pp. 11-19",
+      "pdf_pages": [
+        17,
+        26
+      ],
+      "status": "screened",
+      "notes": "Axioms for arbitrary spaces, with discrete and one-point extension examples. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.2",
+      "title": "Methods of generating topologies",
+      "locator": "pp. 20-23",
+      "pdf_pages": [
+        26,
+        30
+      ],
+      "status": "screened",
+      "notes": "Construction criteria by bases, local bases, closed families and operators. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.3",
+      "title": "Boundaries, derived sets and density",
+      "locator": "pp. 24-26",
+      "pdf_pages": [
+        30,
+        33
+      ],
+      "status": "screened",
+      "notes": "Density and derived-set examples screened. Borel calculations omitted. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.4",
+      "title": "Mappings and homeomorphisms",
+      "locator": "pp. 27-35",
+      "pdf_pages": [
+        33,
+        42
+      ],
+      "status": "screened",
+      "notes": "Continuity, initial topologies, open and closed maps and cardinal invariants. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.5",
+      "title": "Separation axioms",
+      "locator": "pp. 36-48",
+      "pdf_pages": [
+        42,
+        55
+      ],
+      "status": "screened",
+      "notes": "Regular, completely regular and normal each include T1. Perfect normality includes T1 as well. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.6",
+      "title": "Nets, filters and sequences",
+      "locator": "pp. 49-55",
+      "pdf_pages": [
+        55,
+        62
+      ],
+      "status": "screened",
+      "notes": "Fréchet means Fréchet–Urysohn here, and definitions of sequential and Fréchet spaces do not impose separation. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "1.7",
+      "title": "Problems on topological spaces",
+      "locator": "pp. 56-64",
+      "pdf_pages": [
+        62,
+        71
+      ],
+      "status": "screened",
+      "notes": "Screened order topology, separation, cardinal functions, semicontinuity and convergence constructions. Semiregular in Problem 1.7.8 bundles Hausdorffness, which pi-Base treats separately. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.1",
+      "title": "Subspaces",
+      "locator": "pp. 65-73",
+      "pdf_pages": [
+        71,
+        80
+      ],
+      "status": "screened",
+      "notes": "Includes subspace inheritance, extension, closed discrete obstructions and gluing. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.2",
+      "title": "Sums of spaces",
+      "locator": "pp. 74-76",
+      "pdf_pages": [
+        80,
+        83
+      ],
+      "status": "screened",
+      "notes": "Disjoint sums and clopen components. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.3",
+      "title": "Cartesian products",
+      "locator": "pp. 77-89",
+      "pdf_pages": [
+        83,
+        96
+      ],
+      "status": "screened",
+      "notes": "Product transfer, cardinal bounds, universal cubes and examples. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.4",
+      "title": "Quotient and adjunction spaces",
+      "locator": "pp. 90-97",
+      "pdf_pages": [
+        96,
+        104
+      ],
+      "status": "screened",
+      "notes": "Quotients, gluing, mapping counterexamples and characterizations of sequential and Fréchet–Urysohn spaces. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.5",
+      "title": "Limits of inverse systems",
+      "locator": "pp. 98-104",
+      "pdf_pages": [
+        104,
+        111
+      ],
+      "status": "screened",
+      "notes": "Limits realized as thread spaces, with inheritance and failure examples. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.6",
+      "title": "Pointwise and uniform convergence",
+      "locator": "pp. 105-111",
+      "pdf_pages": [
+        111,
+        118
+      ],
+      "status": "screened",
+      "notes": "The function spaces consist of continuous maps. Screened separation, metrizability and basic transfer. The final page may be shared with the next section; numbered exercises identify the section."
+    },
+    {
+      "unit": "2.7",
+      "title": "Problems on operations",
+      "locator": "pp. 112-122",
+      "pdf_pages": [
+        118,
+        129
+      ],
+      "status": "screened",
+      "notes": "Includes products, subspaces, inverse systems, sigma-products and hyperspaces. The final page may be shared with the next section; numbered exercises identify the section."
+    }
+  ],
+  "entries": [
+    {
+      "id": "eng_01_02-discrete-arbitrary",
+      "source": "engelking",
+      "unit": "1.1",
+      "locator": "p. 15, Example 1.1.7",
+      "pdf_pages": [
+        21,
+        21
+      ],
+      "kind": "existence",
+      "title": "Discrete spaces of arbitrary size",
+      "statement": "The power-set topology on any set gives a first-countable discrete space. Its weight is the underlying cardinality.",
+      "properties": [
+        "P000052",
+        "P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Any prescribed underlying cardinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-one-point-cofinite",
+      "source": "engelking",
+      "unit": "1.1",
+      "locator": "p. 15, Example 1.1.8",
+      "pdf_pages": [
+        21,
+        21
+      ],
+      "kind": "existence",
+      "title": "One nonisolated point",
+      "statement": "On an infinite set distinguish one point, allow all subsets omitting it, and use cofinite neighborhoods at that point. The other points have clopen singletons and the distinguished point is closed but not open.",
+      "properties": [
+        "P000002",
+        "P000050",
+        "P000139",
+        "~P000052"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Any prescribed infinite cardinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-euclidean-line-interval",
+      "source": "engelking",
+      "unit": "1.1",
+      "locator": "p. 16, Examples 1.1.9–1.1.10",
+      "pdf_pages": [
+        22,
+        22
+      ],
+      "kind": "existence",
+      "title": "Usual line and interval",
+      "statement": "The usual real line and closed unit interval are second-countable and first-countable.",
+      "properties": [
+        "P000027",
+        "P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-weight-subcover",
+      "source": "engelking",
+      "unit": "1.1",
+      "locator": "p. 17, Theorems 1.1.14–1.1.15",
+      "pdf_pages": [
+        23,
+        23
+      ],
+      "kind": "construction",
+      "title": "Small bases and open covers",
+      "statement": "A space of weight at most an infinite cardinal has a subcover of that size for every open cover and a subfamily of any given base that is again a base and has at most that size.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-second-lindelof",
+      "source": "engelking",
+      "unit": "1.1",
+      "locator": "p. 17, Theorem 1.1.14",
+      "pdf_pages": [
+        23,
+        23
+      ],
+      "kind": "implication",
+      "title": "Second-countable spaces are Lindelöf",
+      "statement": "The countable-weight instance gives a countable subcover of every open cover.",
+      "properties": [],
+      "requires": [
+        "P000027"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-generate-topology",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "pp. 21–23, Propositions 1.2.1, 1.2.3, 1.2.5, 1.2.7 and 1.2.9",
+      "pdf_pages": [
+        27,
+        29
+      ],
+      "kind": "construction",
+      "title": "Topology generation criteria",
+      "statement": "One can specify a topology by a cover satisfying the local refinement axiom for a base, a compatible assignment of local bases, a family satisfying the closed-set axioms, or operators satisfying the closure or interior axioms.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sorgenfrey-base",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "p. 21, Example 1.2.2",
+      "pdf_pages": [
+        27,
+        27
+      ],
+      "kind": "existence",
+      "title": "Lower-limit real line",
+      "statement": "Taking left-closed, right-open bounded intervals as a base on the real line gives the Sorgenfrey topology and countable local bases.",
+      "properties": [
+        "P000028",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "First countability follows by choosing a sequence of right endpoints descending to the left endpoint.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-niemytski-base",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "pp. 21–22, Example 1.2.4",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "kind": "existence",
+      "title": "Tangent-disc plane",
+      "statement": "Give interior points of the upper half-plane their usual local bases. At a boundary point use that point together with open discs tangent from above and with radius tending to zero.",
+      "properties": [
+        "P000028",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The result gives countable local bases directly.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-cofinite",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "pp. 22–37, Example 1.2.6 and §1.5",
+      "pdf_pages": [
+        28,
+        43
+      ],
+      "kind": "existence",
+      "title": "Infinite cofinite topology",
+      "statement": "An infinite set with the cofinite topology is T1 and is not Hausdorff.",
+      "properties": [
+        "P000222",
+        "P000002",
+        "~P000003"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Underlying set infinite."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed",
+      "locator_notes": "The profile combines Example 1.2.6 with the separation definitions in section 1.5; the cited range crosses section boundaries."
+    },
+    {
+      "id": "eng_01_02-excluded-point",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "pp. 22–23, Example 1.2.8",
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "kind": "existence",
+      "title": "Excluded-point topology",
+      "statement": "The topology whose proper open sets omit a distinguished point is T0 and fails T1 on sets with at least two points. The distinguished point has the only closed singleton.",
+      "properties": [
+        "P000125",
+        "P000001",
+        "~P000002",
+        "P000107",
+        "P000202"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-indistinguishable-points",
+      "source": "engelking",
+      "unit": "1.2",
+      "locator": "p. 23, Example 1.2.10",
+      "pdf_pages": [
+        29,
+        29
+      ],
+      "kind": "existence",
+      "title": "One block of indistinguishable points",
+      "statement": "For a subset with complement of at least two points, declare its subsets and the whole underlying set open. The space fails T0. Taking the subset empty gives an indiscrete space with at least two points.",
+      "properties": [
+        "P000125",
+        "~P000001"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The designated subset has at least two points outside it."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-second-separable",
+      "source": "engelking",
+      "unit": "1.3",
+      "locator": "p. 25, Corollary 1.3.8",
+      "pdf_pages": [
+        31,
+        31
+      ],
+      "kind": "implication",
+      "title": "Countable base gives separability",
+      "statement": "A choice of a point from each nonempty basic open set is dense.",
+      "properties": [],
+      "requires": [
+        "P000027"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-discrete-separable",
+      "source": "engelking",
+      "unit": "1.3",
+      "locator": "pp. 25–26, Examples 1.3.9",
+      "pdf_pages": [
+        31,
+        32
+      ],
+      "kind": "equivalence",
+      "title": "Separable discrete spaces",
+      "statement": "A discrete space is separable exactly when its underlying set is countable.",
+      "properties": [],
+      "requires": [
+        "P000026"
+      ],
+      "ensures": [
+        "P000057"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is discrete."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-two-separable-lines",
+      "source": "engelking",
+      "unit": "1.3",
+      "locator": "pp. 25–26, Examples 1.3.9",
+      "pdf_pages": [
+        31,
+        32
+      ],
+      "kind": "existence",
+      "title": "Separable Sorgenfrey and Niemytzki examples",
+      "statement": "Both the lower-limit real line and the tangent-disc plane have countable dense subsets.",
+      "properties": [
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-open-crowded",
+      "source": "engelking",
+      "unit": "1.3",
+      "locator": "p. 27, Exercise 1.3.F",
+      "pdf_pages": [
+        33,
+        33
+      ],
+      "kind": "construction",
+      "title": "Open subspaces of crowded spaces",
+      "statement": "An open subspace of a space without isolated points has no isolated points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-discrete-surjection",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 29, Example 1.4.2",
+      "pdf_pages": [
+        35,
+        35
+      ],
+      "kind": "construction",
+      "title": "Discrete spaces as universal sources",
+      "statement": "Every map out of a discrete space and every map into an indiscrete space is continuous. In particular every space admits a continuous bijection from a discrete space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-initial-topology",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 31, Proposition 1.4.8",
+      "pdf_pages": [
+        37,
+        37
+      ],
+      "kind": "construction",
+      "title": "Initial topology",
+      "statement": "A family of maps into spaces generates the coarsest topology on its common source that makes all the maps continuous, using the inverse images of open sets as a subbase.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-continuous-image-separable",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 31, Corollary 1.4.11",
+      "pdf_pages": [
+        37,
+        37
+      ],
+      "kind": "construction",
+      "title": "Continuous images preserve separability",
+      "statement": "A continuous surjection sends a countable dense subset to a countable dense subset.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-open-image-countability",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 33, Theorem 1.4.16",
+      "pdf_pages": [
+        39,
+        39
+      ],
+      "kind": "construction",
+      "title": "Open images preserve countability axioms",
+      "statement": "A continuous open surjection preserves first and second countability. The proof bounds the character at any image point by that at any chosen preimage and bounds the weight of the image by that of the source.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-collapse-integers",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 33, Example 1.4.17",
+      "pdf_pages": [
+        39,
+        39
+      ],
+      "kind": "existence",
+      "title": "Collapse the positive integers in the line",
+      "statement": "A closed quotient of the second-countable real line identifies the positive integers to a point with no countable local base. The quotient fails both first and second countability.",
+      "properties": [
+        "~P000028",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra information concerns the closed quotient map and its source.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-cardinality-homeomorphism",
+      "source": "engelking",
+      "unit": "1.4",
+      "locator": "p. 35, Examples 1.4.20",
+      "pdf_pages": [
+        41,
+        41
+      ],
+      "kind": "construction",
+      "title": "Discrete and pointed cofinite families",
+      "statement": "Two discrete spaces of equal cardinality are homeomorphic. The pointed cofinite examples of 1.1.8 likewise depend only on their infinite cardinality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-separation-chain",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 36–40, Definitions and observations",
+      "pdf_pages": [
+        42,
+        46
+      ],
+      "kind": "implication",
+      "title": "Basic separation chain",
+      "statement": "T1 implies T0, Hausdorff implies T1, regular T1 implies Hausdorff, and completely regular T1 implies regular T1.",
+      "properties": [],
+      "requires": [
+        "P000006"
+      ],
+      "ensures": [
+        "P000005",
+        "P000003",
+        "P000002",
+        "P000001"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Only the longest chain is encoded. Intermediate implications are also stated.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-t1-t0",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 37, Definitions and following text",
+      "pdf_pages": [
+        43,
+        43
+      ],
+      "kind": "implication",
+      "title": "Separation axiom implication",
+      "statement": "The source notes that the stronger axiom implies the weaker one, using its T1-bundled conventions.",
+      "properties": [],
+      "requires": [
+        "P000002"
+      ],
+      "ensures": [
+        "P000001"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-t2-t1",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 37, Definitions and following text",
+      "pdf_pages": [
+        43,
+        43
+      ],
+      "kind": "implication",
+      "title": "Separation axiom implication",
+      "statement": "The source notes that the stronger axiom implies the weaker one, using its T1-bundled conventions.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [
+        "P000002"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-t3-t2",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 38, Definitions and following text",
+      "pdf_pages": [
+        44,
+        44
+      ],
+      "kind": "implication",
+      "title": "Separation axiom implication",
+      "statement": "Every regular T₁ space is Hausdorff.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000003"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Page 38 explicitly explains why regularity includes T₁ and implies Hausdorffness."
+    },
+    {
+      "id": "eng_01_02-t4-t3",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 40, Definitions and following text",
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "kind": "implication",
+      "title": "Separation axiom implication",
+      "statement": "The source notes that the stronger axiom implies the weaker one, using its T1-bundled conventions.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [
+        "P000005"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-t0-cardinal",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 36, Theorem 1.5.1",
+      "pdf_pages": [
+        42,
+        42
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound from weight",
+      "statement": "A T0 space has cardinality at most two to the power of its weight. In the second-countable case its cardinality is at most continuum.",
+      "properties": [],
+      "requires": [
+        "P000001",
+        "P000027"
+      ],
+      "ensures": [
+        "P000163"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The formula is recovered from the prose proof counting all subfamilies of a base.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-t1-gdelta",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 37, Text preceding Proposition 1.5.2",
+      "pdf_pages": [
+        43,
+        43
+      ],
+      "kind": "implication",
+      "title": "Singletons in first-countable T1 spaces",
+      "statement": "Every singleton in a first-countable T1 space is an intersection of countably many open sets.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000028"
+      ],
+      "ensures": [
+        "P000191"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hausdorff-cardinal",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 37–38, Theorem 1.5.3 and proof",
+      "pdf_pages": [
+        43,
+        44
+      ],
+      "kind": "implication",
+      "title": "Cardinality bounds for Hausdorff spaces",
+      "statement": "A Hausdorff space has cardinality at most 2^(2^d), and at most d^χ, with d its density and χ its character. In particular separability gives the double-continuum bound.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000026"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The second general bound uses unindexed character and the formula is corroborated by the argument counting families of traces.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-separable-first-hausdorff-cardinal",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 37–38, Theorem 1.5.3",
+      "pdf_pages": [
+        43,
+        44
+      ],
+      "kind": "implication",
+      "title": "Cardinality of first-countable separable Hausdorff spaces",
+      "statement": "The density-to-the-character bound gives cardinality at most continuum for a first-countable separable Hausdorff space.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000026",
+        "P000028"
+      ],
+      "ensures": [
+        "P000163"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-subbase",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 38–39, Propositions 1.5.5 and 1.5.8",
+      "pdf_pages": [
+        44,
+        45
+      ],
+      "kind": "construction",
+      "title": "Subbase tests for regularity",
+      "statement": "For a T1 space it suffices to check shrinking into each subbasic neighborhood to establish regularity, or to find a continuous separating function from its complement to establish complete regularity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-k-topology",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 39, Example 1.5.6",
+      "pdf_pages": [
+        45,
+        45
+      ],
+      "kind": "existence",
+      "title": "Hausdorff nonregular modified line",
+      "statement": "Modify the usual local base at zero by excluding the nonzero integer reciprocals. This gives a first-countable Hausdorff space in which the reciprocals form a closed set that cannot be separated from zero by disjoint open sets.",
+      "properties": [
+        "P000003",
+        "P000028",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-weight",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 39, Theorem 1.5.7",
+      "pdf_pages": [
+        45,
+        45
+      ],
+      "kind": "construction",
+      "title": "Weight bound from density in regular spaces",
+      "statement": "A regular T1 space has weight at most two to the power of its density. The proof counts interiors of closures of subsets of a dense set.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-mysior",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 40, Example 1.5.9",
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "kind": "existence",
+      "title": "Mysior’s regular non-Tychonoff space",
+      "statement": "The modified upper half-plane with an extra point is regular T1 and fails complete regularity. At height zero use cofinite neighborhoods along two rays, and above the boundary isolate each point.",
+      "properties": [
+        "P000005",
+        "~P000012"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Mysior [1981a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-niemytzki-separation",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 41, Example 1.5.10 and preceding text",
+      "pdf_pages": [
+        47,
+        47
+      ],
+      "kind": "existence",
+      "title": "Niemytzki plane fails normality",
+      "statement": "The Niemytzki plane is separable and Tychonoff. Its boundary line is closed discrete of size continuum, and a counting argument using the dense subset precludes normality.",
+      "properties": [
+        "P000006",
+        "P000026",
+        "P000227",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-urysohn-normal",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 41–42, Theorem 1.5.11",
+      "pdf_pages": [
+        47,
+        48
+      ],
+      "kind": "implication",
+      "title": "Urysohn separation in normal spaces",
+      "statement": "Disjoint closed sets in a normal T1 space are separated by a continuous unit-interval-valued function. The point-versus-closed-set instance yields a Tychonoff space.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Functional separation of two arbitrary closed sets is also part of the source result.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-second-perfect",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 44–45, Theorem 1.5.16 and paragraph before Theorem 1.5.19",
+      "pdf_pages": [
+        50,
+        51
+      ],
+      "kind": "implication",
+      "title": "Countable base gives perfect normality under regularity",
+      "statement": "A second-countable regular T1 space is normal, and a second-countable normal T1 space is perfectly normal.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000027"
+      ],
+      "ensures": [
+        "P000067"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-countable-perfect",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 44–45, Theorem 1.5.17 and paragraph before Theorem 1.5.19",
+      "pdf_pages": [
+        50,
+        51
+      ],
+      "kind": "implication",
+      "title": "Countable regular spaces are perfectly normal",
+      "statement": "A countable regular T1 space is normal. All subsets of such a space are countable unions of closed singletons, giving perfect normality.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000057"
+      ],
+      "ensures": [
+        "P000067"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-point-finite-shrink",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 44–45, Theorem 1.5.18",
+      "pdf_pages": [
+        50,
+        51
+      ],
+      "kind": "construction",
+      "title": "Normality shrinks point-finite covers",
+      "statement": "In a normal T1 space a point-finite open cover admits an indexed open cover whose closures lie inside the respective original sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-perfect-normal-zero-sets",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "pp. 45–46, Theorem 1.5.19",
+      "pdf_pages": [
+        51,
+        52
+      ],
+      "kind": "equivalence",
+      "title": "Zero-set criterion for perfect normality",
+      "statement": "In a T1 space, perfect normality is equivalent to every closed set being a zero-set, equivalently every open set being a cozero-set. It is also equivalent to exact separation of every disjoint closed pair as the zero and one fibers of a single continuous interval-valued function.",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is T1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The functional criterion is unindexed.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sorgenfrey-perfect",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 45, Text preceding Theorem 1.5.19",
+      "pdf_pages": [
+        51,
+        51
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey line is perfectly normal",
+      "statement": "The lower-limit real line is normal, and each lower-limit open set is a countable union of lower-limit closed sets.",
+      "properties": [
+        "P000067"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-one-point-not-perfect",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 45, Text preceding Theorem 1.5.19",
+      "pdf_pages": [
+        51,
+        51
+      ],
+      "kind": "existence",
+      "title": "Uncountable pointed cofinite space is not perfect",
+      "statement": "The normal space of Example 1.1.8 on an uncountable set fails perfect normality, since its distinguished singleton is not a G-delta.",
+      "properties": [
+        "P000007",
+        "~P000132",
+        "~P000191"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Underlying set uncountable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-closed-image-separation",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 46, Theorem 1.5.20",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "construction",
+      "title": "Closed images preserve several separation properties",
+      "statement": "Under continuous closed surjections, T1, normal T1, and perfect normality are each preserved.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-closed-image-nonhausdorff",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 46, Text following Theorem 1.5.20",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "construction",
+      "title": "Closed Tychonoff quotient can fail to be Hausdorff",
+      "statement": "In a nonnormal Tychonoff space choose a pair of disjoint closed sets that cannot be separated by disjoint open sets. Collapsing each to its own point gives a T1 non-Hausdorff closed quotient.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-open-closed-loss-t0",
+      "source": "engelking",
+      "unit": "1.5",
+      "locator": "p. 46, Examples 1.5.21–1.5.22",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "construction",
+      "title": "Loss of separation under open maps",
+      "statement": "The integer upper-tail topology is T0 and admits a closed open map onto the two-point indiscrete space via parity. Even a usual real line has a continuous open surjection onto that space by splitting rationals from irrationals.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-net-filter-hausdorff",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "pp. 51–53, Propositions 1.6.7 and 1.6.11",
+      "pdf_pages": [
+        57,
+        59
+      ],
+      "kind": "construction",
+      "title": "Hausdorff criteria by convergence",
+      "statement": "A space is Hausdorff exactly when every net has at most one limit, and exactly when every filter has at most one limit.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-first-frechet",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 53, Theorem 1.6.14",
+      "pdf_pages": [
+        59,
+        59
+      ],
+      "kind": "implication",
+      "title": "First-countable spaces are Fréchet–Urysohn",
+      "statement": "A decreasing countable local base at a point in the closure produces a sequence from the original set converging to the point.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-frechet-sequential",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 53, Theorem 1.6.14",
+      "pdf_pages": [
+        59,
+        59
+      ],
+      "kind": "implication",
+      "title": "Fréchet–Urysohn spaces are sequential",
+      "statement": "If every closure point is the limit of a sequence from the set, sequentially closed sets are closed.",
+      "properties": [],
+      "requires": [
+        "P000080"
+      ],
+      "ensures": [
+        "P000079"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sequential-continuity",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "pp. 53–54, Proposition 1.6.15",
+      "pdf_pages": [
+        59,
+        60
+      ],
+      "kind": "construction",
+      "title": "Sequential sources detect continuity",
+      "statement": "A map from a sequential space is continuous exactly when it preserves every sequence limit.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-us-t1",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 54, Proposition 1.6.16",
+      "pdf_pages": [
+        60,
+        60
+      ],
+      "kind": "implication",
+      "title": "Unique sequential limits force T1",
+      "statement": "A constant sequence would converge to each point of the closure of its singleton, so uniqueness entails T1.",
+      "properties": [],
+      "requires": [
+        "P000099"
+      ],
+      "ensures": [
+        "P000002"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-first-us-hausdorff",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 54, Proposition 1.6.17",
+      "pdf_pages": [
+        60,
+        60
+      ],
+      "kind": "equivalence",
+      "title": "Hausdorff criterion in first-countable spaces",
+      "statement": "Under first countability, uniqueness of sequential limits is equivalent to Hausdorff separation.",
+      "properties": [],
+      "requires": [
+        "P000099"
+      ],
+      "ensures": [
+        "P000003"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "First countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-frechet-not-first",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 54, Example 1.6.18",
+      "pdf_pages": [
+        60,
+        60
+      ],
+      "kind": "existence",
+      "title": "Fréchet–Urysohn non-first-countable quotient",
+      "statement": "The space obtained by collapsing the positive integers in the usual real line is Fréchet–Urysohn but fails first countability.",
+      "properties": [
+        "P000080",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-arens-sequential",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "pp. 54–55, Example 1.6.19",
+      "pdf_pages": [
+        60,
+        61
+      ],
+      "kind": "existence",
+      "title": "Countable sequential space failing Fréchet–Urysohn",
+      "statement": "The two-level convergent-sequence construction gives a countable perfectly normal sequential space that is not Fréchet–Urysohn or first countable. Its basic sets are clopen.",
+      "properties": [
+        "P000057",
+        "P000067",
+        "P000079",
+        "~P000080",
+        "~P000028",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Franklin [1965]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-arens-nonsequential",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 55, Example 1.6.20",
+      "pdf_pages": [
+        61,
+        61
+      ],
+      "kind": "existence",
+      "title": "Countable perfectly normal nonsequential space",
+      "statement": "A modification of Example 1.6.19 makes a subset of the isolated points sequentially closed but not closed, while keeping perfect normality and countability.",
+      "properties": [
+        "P000057",
+        "P000067",
+        "~P000079"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Arens [1950]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Example 1.6.20 explicitly gives a countable perfectly normal nonsequential subspace by deleting the reciprocals in the preceding example; Engelking bundles T₁ into perfect normality."
+    },
+    {
+      "id": "eng_01_02-us-frechet-not-hausdorff",
+      "source": "engelking",
+      "unit": "1.6",
+      "locator": "p. 56, Exercise 1.6.E",
+      "pdf_pages": [
+        62,
+        62
+      ],
+      "kind": "existence",
+      "title": "Fréchet–Urysohn unique-limit space can fail Hausdorff",
+      "statement": "The exercise asks for a non-Hausdorff Fréchet–Urysohn space with unique sequential limits.",
+      "properties": [
+        "P000080",
+        "P000099",
+        "~P000003"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-alexandroff-order",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 56, Problems 1.7.2–1.7.3",
+      "pdf_pages": [
+        62,
+        62
+      ],
+      "kind": "construction",
+      "title": "Order descriptions of Alexandrov T0 spaces",
+      "statement": "The lower sets of a partial order form a topology closed under arbitrary intersections. Every T0 topology closed under arbitrary intersections has a corresponding partial order.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-lots-sequential",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 57, Problem 1.7.4(e)",
+      "pdf_pages": [
+        63,
+        63
+      ],
+      "kind": "implication",
+      "title": "Sequential ordered spaces are first countable",
+      "statement": "For a topology induced by a linear order, sequentiality implies first countability.",
+      "properties": [],
+      "requires": [
+        "P000133",
+        "P000079"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Meyer [1969]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-urysohn-chain",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.7",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "implication",
+      "title": "Urysohn lies between regular T1 and Hausdorff",
+      "statement": "A regular T1 space has disjoint closed neighborhoods of distinct points, which in turn implies Hausdorff separation.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000004"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Urysohn [1925]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-urysohn-hausdorff",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.7",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "implication",
+      "title": "Urysohn spaces are Hausdorff",
+      "statement": "Disjoint closed neighborhoods give disjoint open neighborhoods of distinct points.",
+      "properties": [],
+      "requires": [
+        "P000004"
+      ],
+      "ensures": [
+        "P000003"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hausdorff-not-urysohn",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.7",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Hausdorff not urysohn",
+      "statement": "The exercise asks for a space with the indicated profile: hausdorff not urysohn.",
+      "properties": [
+        "P000003",
+        "~P000004"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-urysohn-not-regular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.7",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Urysohn not regular",
+      "statement": "The exercise asks for a space with the indicated profile: urysohn not regular.",
+      "properties": [
+        "P000004",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hausdorff-not-semiregular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(a)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Hausdorff not semiregular",
+      "statement": "The exercise asks for a space with the indicated profile: hausdorff not semiregular.",
+      "properties": [
+        "P000003",
+        "~P000010"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-semiregular-urysohn-not-regular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(a)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Semiregular urysohn not regular",
+      "statement": "The exercise asks for a space with the indicated profile: semiregular urysohn not regular.",
+      "properties": [
+        "P000004",
+        "P000010",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-urysohn-not-semiregular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(c)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Urysohn not semiregular",
+      "statement": "The exercise asks for a space with the indicated profile: urysohn not semiregular.",
+      "properties": [
+        "P000004",
+        "~P000010"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-semiregular-not-urysohn",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(c)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Semiregular not urysohn",
+      "statement": "The exercise asks for a space with the indicated profile: semiregular not urysohn.",
+      "properties": [
+        "P000003",
+        "P000010",
+        "~P000004"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-semiregular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(a)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "implication",
+      "title": "Regular T1 spaces are semiregular",
+      "statement": "In a regular T1 space the regular open sets form a base.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000010"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-semiregularization",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(b)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "construction",
+      "title": "Semiregularizing a Hausdorff topology",
+      "statement": "For a Hausdorff space, the regular open sets form a base for a coarser Hausdorff semiregular topology having the same regular open sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "M. H. Stone [1937]",
+        "Katětov [1947]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-countable-urysohn-nowhere-semiregular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(d)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Countable Urysohn space with no regular-open local base",
+      "statement": "The exercise asks for a countable Urysohn space where no point has a local base of regular open sets.",
+      "properties": [
+        "P000057",
+        "P000004",
+        "~P000010"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-countable-semiregular-urysohn-nowhere-regular",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.8(e)",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "existence",
+      "title": "Countable semiregular Urysohn space with no regular point",
+      "statement": "The exercise asks for a countable semiregular Urysohn space in which each point has a neighborhood containing the closure of no neighborhood of that point.",
+      "properties": [
+        "P000057",
+        "P000004",
+        "P000010",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-semiregular-mapping-failures",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 58, Problem 1.7.9",
+      "pdf_pages": [
+        64,
+        64
+      ],
+      "kind": "construction",
+      "title": "Closed mapping failures for Urysohn and semiregular spaces",
+      "statement": "Neither Urysohn separation nor Hausdorff semiregularity is preserved by closed surjections with finite fibers or by continuous closed open surjections.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-scattered-crowded",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 59, Problem 1.7.10",
+      "pdf_pages": [
+        65,
+        65
+      ],
+      "kind": "construction",
+      "title": "Crowded kernel and scattered remainder",
+      "statement": "The union of all crowded subsets is closed and crowded, and its complement is scattered. The exercise asks for this decomposition of any space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sequential-tightness",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 60, Problem 1.7.13(c)",
+      "pdf_pages": [
+        66,
+        66
+      ],
+      "kind": "implication",
+      "title": "Sequential spaces have countable tightness",
+      "statement": "Sequential spaces have countable tightness.",
+      "properties": [],
+      "requires": [
+        "P000079"
+      ],
+      "ensures": [
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-normal-insertion",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "p. 61, Problem 1.7.15(b)",
+      "pdf_pages": [
+        67,
+        67
+      ],
+      "kind": "equivalence",
+      "title": "Normality and insertion",
+      "statement": "For a T1 space, normality is characterized by insertion of a continuous real-valued function between ordered upper and lower semicontinuous real-valued functions.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The semicontinuous insertion criterion is unindexed.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sequence-convergence-axioms",
+      "source": "engelking",
+      "unit": "1.7",
+      "locator": "pp. 63–64, Problems 1.7.18–1.7.20",
+      "pdf_pages": [
+        69,
+        70
+      ],
+      "kind": "construction",
+      "title": "Topologies from abstract sequential limits",
+      "statement": "The exercises develop conditions on single-valued abstract sequence limits and compare the closure and sequential topology they induce with the original topology for Fréchet–Urysohn and sequential spaces. The topology-to-limit direction requires unique sequence limits.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-subspaces-separation",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 68, Theorem 2.1.6",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "construction",
+      "title": "Hereditary separation properties",
+      "statement": "Subspaces preserve T0, T1, Hausdorff, regular T1, Tychonoff and perfect normality. Closed subspaces also preserve normal T1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-subspaces-countability",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 68, Text preceding Theorem 2.1.6",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "construction",
+      "title": "Countability and separability on subspaces",
+      "statement": "Subspaces preserve first and second countability, and open subspaces preserve separability. Separability can fail in a closed subspace, as the boundary of the Niemytzki plane shows.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-perfect-hereditarily-normal",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 68, Text following Theorem 2.1.6",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "implication",
+      "title": "Perfect normality implies hereditary normality",
+      "statement": "Perfectly normal spaces are hereditarily normal.",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [
+        "P000008",
+        "P000014"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hereditary-normal-closed-image",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 68, Text following Theorem 2.1.6",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "construction",
+      "title": "Closed images preserve hereditary normality",
+      "statement": "A closed surjection restricts to a closed surjection over any subspace of the target. Hence a continuous closed surjection from a hereditarily normal T1 space has hereditarily normal T1 target.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-open-hereditary-normal",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 69, Theorem 2.1.7",
+      "pdf_pages": [
+        75,
+        75
+      ],
+      "kind": "equivalence",
+      "title": "Characterizations of hereditary normality",
+      "statement": "For a T1 space, hereditary normality is equivalent to normality of every open subspace and to disjoint open separation of every separated pair of subsets.",
+      "properties": [],
+      "requires": [
+        "P000008"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The alternative criteria are kept in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-tietze",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "pp. 69–70, Theorem 2.1.8 and following paragraph",
+      "pdf_pages": [
+        75,
+        76
+      ],
+      "kind": "equivalence",
+      "title": "Tietze–Urysohn extension",
+      "statement": "A T1 space is normal exactly when continuous real-valued functions on each closed subspace extend continuously to the entire space. The source also gives the unit interval as a target.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The function extension property is unindexed.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-jones-lemma",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "pp. 70–71, Corollary 2.1.10",
+      "pdf_pages": [
+        76,
+        77
+      ],
+      "kind": "nonexistence",
+      "title": "Closed discrete continuum obstruction",
+      "statement": "A separable normal T1 space cannot contain a closed discrete subspace of cardinality continuum.",
+      "properties": [
+        "P000007",
+        "P000026",
+        "P000227"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Jones [1937]",
+        "Katětov [1950]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-glue-continuous-maps",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 71, Propositions 2.1.11 and 2.1.13",
+      "pdf_pages": [
+        77,
+        77
+      ],
+      "kind": "construction",
+      "title": "Gluing continuous maps",
+      "statement": "Compatible continuous maps on an open cover, or on a locally finite closed cover, combine into a continuous map.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sorgenfrey-hereditary-separable",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 74, Exercise 2.1.I",
+      "pdf_pages": [
+        80,
+        80
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey line is hereditarily separable",
+      "statement": "The exercise gives hereditary separability of the lower-limit real line.",
+      "properties": [
+        "P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sum-separation",
+      "source": "engelking",
+      "unit": "2.2",
+      "locator": "pp. 74–75, Theorem 2.2.7 and Propositions 2.2.2, 2.2.6",
+      "pdf_pages": [
+        80,
+        81
+      ],
+      "kind": "construction",
+      "title": "Sums preserve separation",
+      "statement": "Each summand is clopen and maps out combine continuously when each restriction is continuous. T0 through Tychonoff, and normal, hereditarily normal and perfectly normal T1, are each preserved by arbitrary disjoint sums.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-discrete-sum",
+      "source": "engelking",
+      "unit": "2.2",
+      "locator": "p. 76, Examples 2.2.8",
+      "pdf_pages": [
+        82,
+        82
+      ],
+      "kind": "construction",
+      "title": "Discrete spaces as sums",
+      "statement": "A sum of singleton spaces indexed by a given set is discrete and has that cardinality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-subspace-density",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 78, Proposition 2.3.2 and Corollaries 2.3.4–2.3.5",
+      "pdf_pages": [
+        84,
+        84
+      ],
+      "kind": "construction",
+      "title": "Products of subspaces, closed sets and dense sets",
+      "statement": "The product of subspaces has its subspace topology in the ambient product. For nonempty factors and nonempty coordinate subsets the product of the subsets is closed, respectively dense, exactly when each subset is closed, respectively dense.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-separation",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 80, Theorem 2.3.11",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "construction",
+      "title": "Product transfer for separation axioms",
+      "statement": "T0, T1, Hausdorff, regular T1 and Tychonoff are each preserved by arbitrary products. A nonempty product with one of these properties, or with normality, hereditary normality or perfect normality in the T1 sense, has that property in every factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sorgenfrey-plane",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 80, Example 2.3.12",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "existence",
+      "title": "The Sorgenfrey square is nonnormal",
+      "statement": "The square of the perfectly normal Sorgenfrey line is separable and Tychonoff but has a closed discrete subset of size continuum, supported on the opposite-coordinate diagonal, so it is not normal.",
+      "properties": [
+        "P000026",
+        "P000006",
+        "P000227",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sorgenfrey [1947]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-countability-products",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 81, Theorem 2.3.13 and Corollary 2.3.14",
+      "pdf_pages": [
+        87,
+        87
+      ],
+      "kind": "construction",
+      "title": "Countable products preserve the countability axioms",
+      "statement": "A countable product of first-countable spaces is first countable, and a countable product of second-countable spaces is second countable. The weight bound generalizes to an infinite cardinal upper bound on both number of factors and factor weights.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hmp",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 81, Theorem 2.3.15 and Corollary 2.3.16",
+      "pdf_pages": [
+        87,
+        87
+      ],
+      "kind": "construction",
+      "title": "Separable products indexed by at most continuum",
+      "statement": "The product of at most continuum many separable spaces is separable. More generally, for infinite m, if at most 2^m factors each have a dense set of size at most m, the product has a dense set of size at most m.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Pondiczery [1944]",
+        "Hewitt [1946]",
+        "Marczewski [1947]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-ccc-separable-products",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "pp. 81–82, Theorem 2.3.17 and Corollary 2.3.18",
+      "pdf_pages": [
+        87,
+        88
+      ],
+      "kind": "construction",
+      "title": "Arbitrary products of separable spaces have the countable chain condition",
+      "statement": "Products of any number of separable spaces have no uncountable pairwise disjoint family of nonempty open subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Marczewski [1947]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-cube-universality",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "pp. 83–84, Theorems 2.3.23 and 2.3.26",
+      "pdf_pages": [
+        89,
+        90
+      ],
+      "kind": "construction",
+      "title": "Embedding in interval and Sierpiński cubes",
+      "statement": "For infinite m, every Tychonoff space of weight m embeds in the m-fold power of the unit interval. The corresponding m-fold power of the Sierpiński space works for T0 spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tychonoff [1930]",
+        "Alexandroff [1936]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-cube-character",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 84, Theorem 2.3.24 and Corollary 2.3.25",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "Character of infinite cubes",
+      "statement": "For infinite m the character at each point of the m-fold power of the two-point discrete space or of the unit interval equals m.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-deleted-corner",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "pp. 86–87, Example 2.3.36",
+      "pdf_pages": [
+        92,
+        93
+      ],
+      "kind": "existence",
+      "title": "Normal product with nonnormal open subspace",
+      "statement": "Take the product of two one-point compactifications of infinite discrete spaces, one countable and the other of size continuum. The product is normal; deleting the point formed by the two nonisolated points gives a nonnormal subspace.",
+      "properties": [
+        "P000007",
+        "~P000014"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tychonoff [1930]",
+        "Novak [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-countable-dense-cube",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 87, Example 2.3.37",
+      "pdf_pages": [
+        93,
+        93
+      ],
+      "kind": "existence",
+      "title": "Countable space nowhere first countable",
+      "statement": "A countable dense subspace of the continuum power of the two-point discrete space is nowhere first countable.",
+      "properties": [
+        "P000057",
+        "P000006",
+        "P000050",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-closed-diagonal",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 88, Exercise 2.3.C(a)",
+      "pdf_pages": [
+        94,
+        94
+      ],
+      "kind": "construction",
+      "title": "Diagonal tests for separation and discreteness",
+      "statement": "The diagonal in the square is closed exactly for Hausdorff spaces, and open exactly for discrete spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-uncountable-baire-power",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 88, Exercise 2.3.E(a)",
+      "pdf_pages": [
+        94,
+        94
+      ],
+      "kind": "existence",
+      "title": "Uncountable power of countable discrete space",
+      "statement": "The power of the countably infinite discrete space indexed by the first uncountable ordinal is nonnormal.",
+      "properties": [
+        "P000006",
+        "~P000013",
+        "P000029",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Other profile entries follow from the earlier product results.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "A. H. Stone [1948]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-separability-obstruction",
+      "source": "engelking",
+      "unit": "2.3",
+      "locator": "p. 89, Exercise 2.3.F(c)–(d)",
+      "pdf_pages": [
+        95,
+        95
+      ],
+      "kind": "construction",
+      "title": "Size obstruction to separability of Hausdorff products",
+      "statement": "A product of more than continuum many Hausdorff factors, each with at least two points, fails separability. The exercise also asks for a T1 space with at least two points all of whose powers are separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-quotient-criterion",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "pp. 91–92, Proposition 2.4.3 and Corollaries 2.4.4–2.4.8",
+      "pdf_pages": [
+        97,
+        98
+      ],
+      "kind": "construction",
+      "title": "Quotient map criteria",
+      "statement": "A surjection is quotient exactly when inverse image reflects and preserves openness or equivalently closedness. Continuous open or closed surjections are quotient, and quotient maps compose.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-collapse-finitely-many",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "p. 93, Example 2.4.12",
+      "pdf_pages": [
+        99,
+        99
+      ],
+      "kind": "construction",
+      "title": "Finite closed collapses",
+      "statement": "Collapsing each of finitely many disjoint closed subsets to its own point gives a closed quotient, with a homeomorphism on the complements of the collapsed sets and points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-adjunction",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "pp. 93–94, Definition following Example 2.4.12",
+      "pdf_pages": [
+        99,
+        100
+      ],
+      "kind": "construction",
+      "title": "Attach along a closed subspace",
+      "statement": "Use the quotient of a disjoint sum by identifying each point of a closed subspace of the first space with its image under a continuous map into the second.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-quotient-products-fail",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "p. 96, Proposition 2.4.19 and Example 2.4.20",
+      "pdf_pages": [
+        102,
+        102
+      ],
+      "kind": "construction",
+      "title": "Product behavior of quotient maps",
+      "statement": "Products of open quotient maps are open quotient maps. Even the product of a closed quotient map with an identity map need not be quotient.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-quotient-hausdorff",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "p. 97, Exercise 2.4.C(b)–(c)",
+      "pdf_pages": [
+        103,
+        103
+      ],
+      "kind": "construction",
+      "title": "Separation tests for equivalence relations",
+      "statement": "An equivalence relation open as a subset of the square gives a discrete quotient. A Hausdorff quotient forces the relation to be closed in the square. For an open quotient map, a closed relation suffices for Hausdorffness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sequential-quotient-characterization",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "pp. 97–98, Exercise 2.4.G(a)–(b)",
+      "pdf_pages": [
+        103,
+        104
+      ],
+      "kind": "construction",
+      "title": "Quotient descriptions of sequential and Fréchet–Urysohn spaces",
+      "statement": "Sequential spaces are exactly quotients of first-countable spaces, and Fréchet–Urysohn spaces are exactly hereditarily quotient images of first-countable spaces. A space is hereditarily sequential exactly when it is Fréchet–Urysohn.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Arhangel’skiĭ [1963a]",
+        "Franklin [1965] and [1967]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-not-sequential",
+      "source": "engelking",
+      "unit": "2.4",
+      "locator": "p. 98, Exercise 2.4.G(c)",
+      "pdf_pages": [
+        104,
+        104
+      ],
+      "kind": "construction",
+      "title": "Sequentiality can fail in a product",
+      "statement": "A normal second-countable space and a normal Fréchet–Urysohn space can have a nonsequential product. The exercise points to the quotient product counterexample.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-limit-closed",
+      "source": "engelking",
+      "unit": "2.5",
+      "locator": "pp. 98–99, Proposition 2.5.1 and Theorem 2.5.2",
+      "pdf_pages": [
+        104,
+        105
+      ],
+      "kind": "construction",
+      "title": "Separation and closedness for inverse limits",
+      "statement": "An inverse limit of Hausdorff spaces is a closed subspace of the product. T0, T1, Hausdorff, regular T1 and Tychonoff separation are each preserved by inverse limits.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-limit-constructions",
+      "source": "engelking",
+      "unit": "2.5",
+      "locator": "p. 99, Examples 2.5.3–2.5.4",
+      "pdf_pages": [
+        105,
+        105
+      ],
+      "kind": "construction",
+      "title": "Products and intersections as limits",
+      "statement": "A product is the inverse limit of its finite subproducts with projection maps. An intersection of subspaces directed downward by inclusion is the inverse limit of those subspaces with inclusion maps.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-limit-representation",
+      "source": "engelking",
+      "unit": "2.5",
+      "locator": "p. 101, Theorem 2.5.8",
+      "pdf_pages": [
+        107,
+        107
+      ],
+      "kind": "construction",
+      "title": "Closed product subspaces as inverse limits",
+      "statement": "For a property closed-hereditary and preserved by finite products, inverse limits of Hausdorff spaces with that property are exactly closed subspaces of products of Hausdorff spaces with that property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-countability",
+      "source": "engelking",
+      "unit": "2.5",
+      "locator": "p. 105, Exercise 2.5.E(a)–(b) and following remark",
+      "pdf_pages": [
+        111,
+        111
+      ],
+      "kind": "construction",
+      "title": "Countability and separability failures for inverse limits",
+      "statement": "Inverse sequences preserve first and second countability, but arbitrary inverse systems of second-countable spaces need not yield a first-countable limit. Inverse sequences can fail to preserve separability. A remark also notes that an inverse sequence of Fréchet–Urysohn spaces can have a nonsequential limit.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The entry groups the stated preservation facts and failures.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-pointwise-subspace",
+      "source": "engelking",
+      "unit": "2.6",
+      "locator": "p. 107, Proposition 2.6.3 and Theorem 2.6.4",
+      "pdf_pages": [
+        113,
+        113
+      ],
+      "kind": "construction",
+      "title": "Pointwise function spaces inherit separation",
+      "statement": "The space of continuous maps with the pointwise topology is a subspace of the full product of copies of the target. It inherits T0, T1, Hausdorff, regular T1 and Tychonoff from the target.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-uniform-real",
+      "source": "engelking",
+      "unit": "2.6",
+      "locator": "pp. 105–106, Discussion and Proposition 2.6.1",
+      "pdf_pages": [
+        111,
+        112
+      ],
+      "kind": "construction",
+      "title": "Uniform convergence on real-valued maps",
+      "statement": "The topology of uniform convergence on continuous real-valued functions can be generated from uniform-distance bounds; truncation of uniform distance at one gives a metric. The source also treats interval-valued functions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "Metric description is the bounded uniform-distance interpretation of the neighborhoods.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-pointwise-not-normal",
+      "source": "engelking",
+      "unit": "2.6",
+      "locator": "p. 108, Example 2.6.7",
+      "pdf_pages": [
+        114,
+        114
+      ],
+      "kind": "construction",
+      "title": "Pointwise convergence can lose perfect normality",
+      "statement": "For the two-point discrete domain and the perfectly normal Sorgenfrey target, the pointwise function space is the nonnormal Sorgenfrey square.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-exponential-evaluation",
+      "source": "engelking",
+      "unit": "2.6",
+      "locator": "pp. 110–111, Propositions 2.6.11–2.6.12",
+      "pdf_pages": [
+        116,
+        117
+      ],
+      "kind": "construction",
+      "title": "Evaluation and exponential function topologies",
+      "statement": "Admissibility of a topology on continuous maps is equivalent to continuity of evaluation. A proper topology, which makes currying continuous on each continuous family, is contained in every admissible topology, so a topology having both properties is unique if it exists.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-normal-fsigma",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 112, Problem 2.7.2(b)",
+      "pdf_pages": [
+        118,
+        118
+      ],
+      "kind": "construction",
+      "title": "F-sigma subspaces of normal spaces",
+      "statement": "A subspace that is a countable union of closed subsets of a normal T1 space is normal T1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Urysohn [1925]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-lots-normal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 114, Problem 2.7.5(c)",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "implication",
+      "title": "Ordered spaces are hereditarily normal",
+      "statement": "The topology induced by a linear order is hereditarily normal and T1.",
+      "properties": [],
+      "requires": [
+        "P000133"
+      ],
+      "ensures": [
+        "P000008"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Bourbaki [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-urysohn-semiregular",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 114, Problem 2.7.6",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "construction",
+      "title": "Products and subspaces of Urysohn or semiregular spaces",
+      "statement": "Urysohn separation is inherited by subspaces and arbitrary products. Hausdorff semiregularity passes to arbitrary products and to open or dense subspaces, but can fail in closed subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-power-embedding",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 114, Problem 2.7.7",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "construction",
+      "title": "Criterion for embedding in powers of a fixed space",
+      "statement": "For a T0 space, embeddability into a power of a fixed target is equivalent to having a subbase formed from inverse images of target opens by continuous maps into that target.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Sanin [1944]",
+        "Mrówka [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-no-universal-t1",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 114, Problem 2.7.8",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "construction",
+      "title": "Power embeddings for T1 spaces",
+      "statement": "There is no fixed T1 space whose powers contain all T1 spaces as subspaces. With both cardinality and weight bounded by an infinite m, the mth power of the cofinite space of size m does suffice.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mrówka [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-hausdorff-hccc-not-hs",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 115, Problem 2.7.9(f)",
+      "pdf_pages": [
+        121,
+        121
+      ],
+      "kind": "existence",
+      "title": "Hereditarily CCC Hausdorff example",
+      "statement": "Real intervals with countable sets deleted generate a Hausdorff topology with hereditary countable chain condition and without hereditary separability.",
+      "properties": [
+        "P000003",
+        "P000029",
+        "~P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Hereditary countable chain condition has no separate indexed ID.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Sierpiński [1921a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-ch-hnormal-hccc-not-hs",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 115, Remark to Problem 2.7.9(f)",
+      "pdf_pages": [
+        121,
+        121
+      ],
+      "kind": "existence",
+      "title": "Hereditarily CCC non-hereditarily-separable examples under CH",
+      "statement": "Under CH there exists a hereditarily normal T1 space with hereditary countable chain condition that is not hereditarily separable.",
+      "properties": [
+        "P000008",
+        "P000029",
+        "~P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Hereditary countable chain condition has no separate indexed ID.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hajnal and Juhász [1974]",
+        "van Douwen, Tall and Weiss [1977]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-ccc-product-finite",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 116, Problem 2.7.10(d)",
+      "pdf_pages": [
+        122,
+        122
+      ],
+      "kind": "construction",
+      "title": "Countable chain condition of products detected by finite subproducts",
+      "statement": "A product of nonempty factors satisfies the countable chain condition exactly when every finite subproduct does.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All factors nonempty."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-souslin-square",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 115, Problem 2.7.10(b)",
+      "pdf_pages": [
+        121,
+        121
+      ],
+      "kind": "construction",
+      "title": "Square of a Souslin space fails CCC",
+      "statement": "A nonseparable linearly ordered space satisfying the countable chain condition has a square failing the countable chain condition.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kurepa [1950]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-caliber-product",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 116, Problem 2.7.11(b)",
+      "pdf_pages": [
+        122,
+        122
+      ],
+      "kind": "construction",
+      "title": "Products preserve a common regular caliber",
+      "statement": "A regular infinite cardinal that is a caliber of every factor is a caliber of their product. A caliber is a size of family of nonempty open sets for which one can choose a subfamily of the same size with common intersection.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Sanin [1948] (announcement [1946a])"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-countable-coordinate-factorization",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 117, Problem 2.7.12(d)",
+      "pdf_pages": [
+        123,
+        123
+      ],
+      "kind": "construction",
+      "title": "Countably many coordinates suffice for maps into second-countable Hausdorff spaces",
+      "statement": "A continuous map from a product of separable spaces into a second-countable Hausdorff space factors continuously through a countable subproduct.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mazur [1952]",
+        "Corson [1959]",
+        "Corson and Isbell [1960]",
+        "Ross and Stone [1964]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-ccc-coordinate-criterion",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "pp. 117–118, Problem 2.7.13(b)",
+      "pdf_pages": [
+        123,
+        124
+      ],
+      "kind": "construction",
+      "title": "Countable coordinate criteria for product CCC",
+      "statement": "In an uncountable product of nontrivial Tychonoff spaces, CCC is equivalent to closures of open sets depending on countably many coordinates, and to continuous real functions on open subspaces depending on countably many coordinates.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Uncountably many factors, each Tychonoff and with more than one point."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Noble and Ulmer [1972]",
+        "Ščepin [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sigma-product-factorization",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 118, Problem 2.7.14(a)–(c)",
+      "pdf_pages": [
+        124,
+        124
+      ],
+      "kind": "construction",
+      "title": "Countable coordinate factorization on sigma-products",
+      "statement": "From a sigma-product of separable spaces, any continuous map into a Hausdorff space with G-delta points factors through a countable subproduct and extends over the full product. An open subspace of the full product also has factorization through its projection onto some countable subproduct.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Corson [1959]",
+        "A. M. Gleason cited in Isbell [1964]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sigma-product-normal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 118, Problem 2.7.15",
+      "pdf_pages": [
+        124,
+        124
+      ],
+      "kind": "construction",
+      "title": "Normal sigma-products",
+      "statement": "If all countable subproducts are hereditarily separable and normal T1, every subspace of the product consisting of points differing from a fixed point in at most countably many coordinates is normal T1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kombarov and Malyhin [1973]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-katetov-obstruction",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 119, Problem 2.7.16(a)",
+      "pdf_pages": [
+        125,
+        125
+      ],
+      "kind": "construction",
+      "title": "Hereditary normality obstruction for two-factor products",
+      "statement": "If a product is hereditarily normal T1, its first factor is perfectly normal or all countable subsets of its second factor are closed.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "For the useful factor interpretation take both factors nonempty."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-perfect-normal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 119, Problem 2.7.16(b)–(d)",
+      "pdf_pages": [
+        125,
+        125
+      ],
+      "kind": "construction",
+      "title": "Perfect normality in countable products and limits",
+      "statement": "Inverse limits of sequences of perfectly normal spaces are perfectly normal. Countable products are perfectly normal if all initial finite subproducts are perfectly normal; the converse holds for nonempty products. For a countable sequence of factors each with at least two points, perfect normality of the product is equivalent to hereditary normality in the T1 sense.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Cook and Fitzpatrick [1968]",
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-michael-inverse-normal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 119, Remark to Problem 2.7.16",
+      "pdf_pages": [
+        125,
+        125
+      ],
+      "kind": "construction",
+      "title": "Hereditarily paracompact finite products with nonnormal countable product",
+      "statement": "The cited example has nonnormal countable product despite all initial finite products being hereditarily paracompact in the source’s Hausdorff sense.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-regular-functionally-constant",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 119, Problem 2.7.17(b)",
+      "pdf_pages": [
+        125,
+        125
+      ],
+      "kind": "existence",
+      "title": "Regular spaces with only constant real functions",
+      "statement": "There exists a regular T1 space with at least two points on which every continuous real-valued function is constant. The construction identifies points in a disjoint sum of copies of a regular space with a pair of points not distinguished by such functions.",
+      "properties": [
+        "P000005",
+        "P000125",
+        "P000022",
+        "~P000009"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Functional constancy implies the two indexed consequences.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hewitt [1946]",
+        "Novak [1948]",
+        "van Douwen [1972]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-no-universal-regular",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "pp. 119–120, Problem 2.7.18",
+      "pdf_pages": [
+        125,
+        126
+      ],
+      "kind": "construction",
+      "title": "Regular spaces resisting embeddings in fixed powers",
+      "statement": "For each T1 target there exists a nontrivial regular T1 space from which every continuous map to that target is constant. Hence no fixed T1 target has powers that contain all regular T1 spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Herrlich [1965a]",
+        "Brandenburg and Mysior [1984]",
+        "Ramer [1965]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-inverse-projection-transfer",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 120, Problem 2.7.19(b)–(e)",
+      "pdf_pages": [
+        126,
+        126
+      ],
+      "kind": "construction",
+      "title": "Projection map transfer in inverse sequences",
+      "statement": "Open surjective bonding maps yield open projections, with counterexamples without surjectivity. Closed bonding maps yield closed projections, and hereditarily quotient bonding maps yield hereditarily quotient projections. The corresponding arbitrary-system assertions can fail.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Lokucievskiĭ [1954]",
+        "Zenor [1969]",
+        "E. Pol [1973]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-vietoris-construction",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 120, Problem 2.7.20(a)–(b)",
+      "pdf_pages": [
+        126,
+        126
+      ],
+      "kind": "construction",
+      "title": "Vietoris hyperspace and finite subsets",
+      "statement": "The hyperspace of nonempty closed subsets has a base given by containment in a finite union of open sets and meeting every member of that finite family. For T1 spaces the finite nonempty subsets are dense in this hyperspace, the singleton subspace recovers the original space, and the hyperspace and base space have the same density when the base space is infinite.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Vietoris [1922]",
+        "Michael [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-vietoris-separation",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 121, Problem 2.7.20(e)",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "construction",
+      "title": "Vietoris separation criteria",
+      "statement": "The Vietoris hyperspace is T0, and T1 whenever the original space is T1, and the converse can fail. For a T1 base space the hyperspace is Hausdorff exactly when the base space is regular, and regular or completely regular exactly when the base space is normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Michael [1951]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-vietoris-discrete-nonnormal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 121, Problem 2.7.20(f)",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "existence",
+      "title": "Vietoris hyperspace of a countable discrete space is nonnormal",
+      "statement": "The Vietoris space of the nonempty subsets of a countably infinite discrete space is separable but has a closed discrete subset of cardinality continuum, precluding normality.",
+      "properties": [
+        "P000026",
+        "P000227",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Ivanova [1955]",
+        "Keesling [1970]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-vietoris-intersection-normal",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 121, Problem 2.7.21",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "equivalence",
+      "title": "Normality via hyperspace intersection",
+      "statement": "A T1 space is normal exactly when the intersection operation on pairs of nonempty closed subsets is upper semicontinuous as a set-valued map, using the Vietoris topology on the inputs.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is T1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The hyperspace map criterion is unindexed.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kuratowski [1963]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "Checked the key notation or separation hypotheses in the printed page image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-frechet-and-sequential-subspaces",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 74, Exercise 2.1.H",
+      "pdf_pages": [
+        80,
+        80
+      ],
+      "kind": "construction",
+      "title": "Fréchet–Urysohn is hereditary and sequentiality is open- and closed-hereditary",
+      "statement": "Every subspace of a Fréchet–Urysohn space is Fréchet–Urysohn. Sequentiality is preserved by open or closed subspaces, and may fail for other subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-pointed-space-hereditarily-normal",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 68, Text following Theorem 2.1.6",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "existence",
+      "title": "Hereditarily normal space failing perfect normality",
+      "statement": "The pointed cofinite topology of Example 1.1.8 on an uncountable set is hereditarily normal but not perfectly normal.",
+      "properties": [
+        "P000008",
+        "~P000015"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Underlying set uncountable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-normal-extension-niemytzki",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 73, Exercise 2.1.E(b)",
+      "pdf_pages": [
+        79,
+        79
+      ],
+      "kind": "construction",
+      "title": "One-point normal extension of the tangent-disc plane",
+      "statement": "The exercise asks for a normal T1 space obtained by adding one point to the Niemytzki plane.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-closed-map-extension",
+      "source": "engelking",
+      "unit": "2.1",
+      "locator": "p. 74, Exercise 2.1.J",
+      "pdf_pages": [
+        80,
+        80
+      ],
+      "kind": "construction",
+      "title": "Criterion for extending interval-valued maps from a subspace",
+      "statement": "All continuous interval-valued functions on a subspace extend over the ambient space exactly when disjoint zero-sets in the subspace can be separated there by a continuous interval-valued function on the ambient space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Gillman and Jerison [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-sorgenfrey-square-spread",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 115, Problem 2.7.10(a)",
+      "pdf_pages": [
+        121,
+        121
+      ],
+      "kind": "construction",
+      "title": "Hereditary countability invariants lost in a square",
+      "statement": "The exercise asks for a perfectly normal hereditarily separable space of countable spread whose square has spread and hereditary density continuum. The hint points to hereditary separability of the Sorgenfrey line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-souslin-line-hccc",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 115, Remark to Problem 2.7.9(f)",
+      "pdf_pages": [
+        121,
+        121
+      ],
+      "kind": "existence",
+      "title": "Souslin lines give hereditarily CCC nonseparable spaces",
+      "statement": "A Souslin line has hereditary countable chain condition and is nonseparable. The source discusses independent existence of Souslin lines and does not settle existence of regular hereditarily CCC non-hereditarily-separable spaces in ZFC.",
+      "properties": [
+        "P000133",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A Souslin line exists."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Hereditary countable chain condition has no separate indexed ID.",
+      "source_treatment": "stated",
+      "primary_references": [
+        "Jech [1967]",
+        "Tennenbaum [1968]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_01_02-product-functions-local-finiteness",
+      "source": "engelking",
+      "unit": "2.7",
+      "locator": "p. 117, Problem 2.7.13(a)",
+      "pdf_pages": [
+        123,
+        123
+      ],
+      "kind": "construction",
+      "title": "Countable coordinate dependence and local finiteness",
+      "statement": "In an uncountable product of nontrivial Tychonoff spaces all continuous real-valued functions depend on countably many coordinates exactly when every locally finite family of nonempty open subsets is countable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Uncountably many factors, each Tychonoff and with more than one point."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "The indexed result concerns a relation between spaces or an unindexed criterion.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Noble and Ulmer [1972]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Scope uses the pinned pi-Base glossary. Engelking’s regular, completely regular and normal all include T1, and his compactness convention bundles Hausdorff. A negation of regularity or normality is mapped to the unbundled negation only where T1 is established.",
+    "Coverage boundaries use the task ranges. A few section heads or exercises spill onto an adjacent assigned-range page; individual entries use the printed page actually containing the cited material.",
+    "These are source claims and exercises. Mapping to an output profile can include a direct consequence justified elsewhere in these sections. General constructions and map-transfer results concern multiple spaces and therefore keep their signatures in prose."
+  ]
+}

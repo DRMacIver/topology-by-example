@@ -1,0 +1,1322 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_07_08",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch7",
+      "title": "Basic S and L",
+      "locator": "pp. 295-326",
+      "pdf_pages": [
+        287,
+        317
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–7, including the all-Hausdorff convention in §2. S- and L-spaces also require regularity. Strong S/L refers to positive finite powers. Forcing proofs screened for consequences, with model-sensitive statements kept conditional."
+    },
+    {
+      "unit": "ch8",
+      "title": "Martin's Axiom and First-Countable S- and L-Spaces",
+      "locator": "pp. 327-346",
+      "pdf_pages": [
+        318,
+        336
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–6 and introduction. The chapter uses regular Hausdorff, right- or left-separated spaces of size ℵ₁ as its S/L witnesses. Most forcing combinatorics supplies preservation and relative consistency rather than single-space properties."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_07_08-hausdorff-not-regular-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 297, §1.1",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "existence",
+      "title": "Real refinement separates hereditary separability from Lindelöfness",
+      "statement": "On an uncountable real subspace well ordered in type ω₁, add the initial segments to the topology as open sets. The result is Hausdorff and hereditarily separable, but non-Lindelöf and nonregular.",
+      "properties": [
+        "P000003",
+        "P000180",
+        "~P000018",
+        "~P000011",
+        "P000114",
+        "P000166"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hajnal–Juhász (1968)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-hausdorff-not-regular-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 297, §1.1",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "existence",
+      "title": "Real refinement separates hereditary Lindelöfness from separability",
+      "statement": "On an uncountable real subspace well ordered in type ω₁, declare initial segments closed. The refinement is Hausdorff and hereditarily Lindelöf, but nonseparable and nonregular.",
+      "properties": [
+        "P000003",
+        "P000131",
+        "~P000026",
+        "~P000011",
+        "P000114",
+        "P000166"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hajnal–Juhász (1968)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-hs-moore-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 297, §1.2",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "implication",
+      "title": "Hereditarily separable Moore spaces are metrizable",
+      "statement": "A hereditarily separable Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000113",
+        "P000180"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The chapter states the implication directly; Moore already includes regular T₁ in the glossary."
+    },
+    {
+      "id": "hb_07_08-rudin-suslin-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 297, §1.2",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "existence",
+      "title": "An S-space from a Suslin line",
+      "statement": "Rudin constructs a regular Hausdorff hereditarily separable space which fails hereditary Lindelöfness from a Suslin line.",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Failure of the Suslin Hypothesis"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "M. E. Rudin (1972)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The source attributes the construction from a Suslin line to Rudin and uses regular Hausdorff S-spaces."
+    },
+    {
+      "id": "hb_07_08-historical-l-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 298, §1.2",
+      "pdf_pages": [
+        289,
+        289
+      ],
+      "kind": "open-question",
+      "title": "Consistency of the absence of L-spaces",
+      "statement": "The survey asks whether the nonexistence of regular Hausdorff hereditarily Lindelöf spaces that fail hereditary separability is consistent.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "~P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-historical-s-l-equivalence",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 298, §1.2",
+      "pdf_pages": [
+        289,
+        289
+      ],
+      "kind": "open-question",
+      "title": "Existence of S-spaces versus existence of L-spaces",
+      "statement": "The survey asks whether the existence of an S-space is equivalent to the existence of an L-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "This is a question about two existence assertions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-finite-support-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 299, §2.2",
+      "pdf_pages": [
+        290,
+        290
+      ],
+      "kind": "existence",
+      "title": "Finite-support cube subspace is ccc",
+      "statement": "The finite-support subspace of the binary cube indexed by ω₁ satisfies the countable chain condition.",
+      "properties": [
+        "P000003",
+        "P000029",
+        "P000050",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-simple-limit",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 300, §2.3, Observations 2.3.1–2.3.2",
+      "pdf_pages": [
+        291,
+        291
+      ],
+      "kind": "construction",
+      "title": "Simple limits of chains of open extensions",
+      "statement": "For an increasing chain of compatible open extensions, take the union of the topologies as a base. Hausdorffness and zero dimensionality pass from all stages to the limit. The open embeddings preserve existing compact subsets, closure membership, and neighborhood bases at old points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-separated-subspace-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 301–302, §3, Theorem 3.1 and Corollary 3.2",
+      "pdf_pages": [
+        292,
+        293
+      ],
+      "kind": "construction",
+      "title": "Well-separated subspaces detect failure of hereditary properties",
+      "statement": "Failure of hereditary separability is equivalent to containing an uncountable left-separated subspace. Failure of hereditary Lindelöfness is equivalent to containing an uncountable right-separated subspace. In either case a witness may be taken in order type ω₁.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hajnal–Juhász"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-countable-spread-right",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 302, §3, Proposition 3.3",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "implication",
+      "title": "Countable spread in a right-separated space",
+      "statement": "A regular Hausdorff right-separated space of type ω₁ is an S-space exactly when it has countable spread.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000114",
+        "P000197"
+      ],
+      "ensures": [
+        "P000180",
+        "~P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Right separation in type ω₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The statement also includes the converse conditional on right separation.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-countable-spread-left",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 302, §3, Proposition 3.3",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "implication",
+      "title": "Countable spread in a left-separated space",
+      "statement": "A regular Hausdorff left-separated space of type ω₁ is an L-space exactly when it has countable spread.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000114",
+        "P000197"
+      ],
+      "ensures": [
+        "P000131",
+        "~P000026"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Left separation in type ω₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The statement also includes the converse conditional on left separation.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-small-local-neighborhoods",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 302, §3 after Proposition 3.3",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "implication",
+      "title": "Small neighborhoods yield a clopen base",
+      "statement": "A completely regular space in which every point has a neighborhood of size less than continuum is zero dimensional.",
+      "properties": [],
+      "requires": [
+        "P000012",
+        "P000003"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Each point has a neighborhood of cardinality smaller than the continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The source’s Hausdorff convention is explicit.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-regular-locally-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 302, §3 after Proposition 3.3",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "implication",
+      "title": "Local countability upgrades regularity",
+      "statement": "A regular Hausdorff locally countable space is completely regular.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000093"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-regular-lindelof-tychonoff",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 302, §3 after Proposition 3.3",
+      "pdf_pages": [
+        293,
+        293
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf Hausdorff spaces are normal",
+      "statement": "The source uses that a regular Lindelöf Hausdorff space is normal and hence completely regular.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000007",
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-canonical-s-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 302–303, §3, Canonical Forms 3.4–3.7",
+      "pdf_pages": [
+        293,
+        294
+      ],
+      "kind": "construction",
+      "title": "Zero-dimensional cube forms for S- and L-spaces",
+      "statement": "Every S-space contains a right-separated zero-dimensional S-subspace of type ω₁. Under ¬CH, every L-space contains a left-separated zero-dimensional L-subspace of type ω₁. Such witnesses can be taken in the binary cube on ω₁ by weakening the topology. For existence in the CH case the author instead uses the specific CH constructions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-strong-s-l-duality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 304, §3, Proposition 3.9 and preceding paragraph",
+      "pdf_pages": [
+        295,
+        295
+      ],
+      "kind": "construction",
+      "title": "Finite-power S/L duality",
+      "statement": "An ω₁-indexed subspace of the binary cube has all finite powers hereditarily separable exactly when the transposed subspace has all finite powers hereditarily Lindelöf. The cited theorem of Zenor gives equivalence of existence for strong S-spaces and strong L-spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Zenor (1980)",
+        "Roitman (1979b)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-kunen-line",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 305–306, §4.1",
+      "pdf_pages": [
+        296,
+        297
+      ],
+      "kind": "existence",
+      "title": "Kunen’s first-countable locally compact S-space",
+      "statement": "Under CH, the Kunen line refines the real topology to give a zero-dimensional, first-countable, hereditarily separable, non-Lindelöf space. The construction can enforce compact clopen neighborhoods.",
+      "properties": [
+        "P000006",
+        "P000050",
+        "P000028",
+        "P000180",
+        "~P000018",
+        "P000130",
+        "~P000133",
+        "P000166",
+        "P000114",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Juhász–Kunen–Rudin (1976)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-hfd-hfc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 307–308, §4.2.1–4.2.4",
+      "pdf_pages": [
+        298,
+        299
+      ],
+      "kind": "construction",
+      "title": "Cube criteria for hereditary separability and Lindelöfness",
+      "statement": "Hereditarily finally dense sets in the binary cube on ω₁ are hereditarily separable. Hereditarily finally covered sets are hereditarily Lindelöf. The constructions under CH arrange right or left separation, respectively, yielding S- and L-spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH for existence of the constructed examples"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The two criterion implications are unconditional; CH is used for the examples.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hajnal–Juhász (1974)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-luzin-topology",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 308–309, §4.3",
+      "pdf_pages": [
+        299,
+        300
+      ],
+      "kind": "implication",
+      "title": "Regular crowded Luzin spaces have countable spread and are hereditarily Lindelöf",
+      "statement": "A regular Hausdorff uncountable crowded space where every nowhere dense set is countable has countable spread and is hereditarily Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "~P000057",
+        "~P000139"
+      ],
+      "ensures": [
+        "P000197",
+        "P000131"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All nowhere dense subsets are countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The defining nowhere-dense condition is outside the pinned vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "White (1974)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-luzin-baire-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 308–309, §4.3",
+      "pdf_pages": [
+        299,
+        300
+      ],
+      "kind": "construction",
+      "title": "Luzin subspaces in ccc Baire spaces under CH",
+      "statement": "A crowded ccc Baire space of π-weight at most ℵ₁ can be used to construct a Luzin subspace. In the nonseparable case it gives an L-space. The chapter notes that the Pixley–Roy hyperspace on the nonempty compact nowhere dense subsets of the line yields a first-countable L-space by this method.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Regular Hausdorff ambient space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Amirdžanov–Šapirovskiĭ (1974)",
+        "van Douwen–Tall–Weiss (1977)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-no-luzin-spaces",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 309, §4.3, final paragraph",
+      "pdf_pages": [
+        300,
+        300
+      ],
+      "kind": "nonexistence",
+      "title": "MA excludes topological Luzin spaces",
+      "statement": "Under MA and failure of CH, there are no uncountable regular Hausdorff crowded spaces in which all nowhere dense subsets are countable.",
+      "properties": [
+        "P000005",
+        "~P000057",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "All nowhere dense subsets are countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The nowhere-dense condition is essential.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kunen (1976)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-large-hfd-open-sets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 310, §5.1",
+      "pdf_pages": [
+        301,
+        301
+      ],
+      "kind": "existence",
+      "title": "Large hereditarily separable Hausdorff spaces",
+      "statement": "There are forcing models satisfying CH in which hereditarily separable zero-dimensional subspaces of the cube on ω₁ have cardinality 2 to the power ℵ₁, which may exceed ℵ₂. Subspaces of size ℵ₂ then have exactly ℵ₂ open sets.",
+      "properties": [
+        "P000003",
+        "P000050",
+        "P000180",
+        "P000250",
+        "~P000163"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH and 2^{ℵ₁} > ℵ₂ in the forcing models described in §5.1"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hajnal–Juhász (1973a)"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The exponent and comparison glyphs are garbled in the text. Under CH, 2 to the power ℵ₁ equals 2 to the power continuum.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-cohen-strong-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 311–312, §5.2",
+      "pdf_pages": [
+        302,
+        303
+      ],
+      "kind": "existence",
+      "title": "Strong L-space after adding a Cohen real",
+      "statement": "Adding one Cohen real yields a regular zero-dimensional L-subspace of the binary cube on ω₁, every positive finite power of which is hereditarily Lindelöf.",
+      "properties": [
+        "P000005",
+        "P000050",
+        "P000131",
+        "~P000026",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A forcing extension by one Cohen real over a ground model of ZFC"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The finite-power conclusion is stronger than the signed properties. The source remarks that the construction generalizes to a random real.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Roitman (1979b)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ostaszewski-line",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 312–314, §5.3",
+      "pdf_pages": [
+        303,
+        305
+      ],
+      "kind": "existence",
+      "title": "Ostaszewski’s countably compact perfectly normal S-space",
+      "statement": "Diamond yields a first-countable, locally countable, locally compact, zero-dimensional, perfectly normal Hausdorff space that is countably compact but noncompact and non-Lindelöf. It is hereditarily separable and is not orderable.",
+      "properties": [
+        "P000067",
+        "P000028",
+        "P000093",
+        "P000130",
+        "P000050",
+        "P000019",
+        "~P000016",
+        "~P000018",
+        "P000180",
+        "~P000133",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Ostaszewski (1976)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ginsburg-perfect-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 314, §5.3, final construction",
+      "pdf_pages": [
+        305,
+        305
+      ],
+      "kind": "construction",
+      "title": "Perfect S-subspaces of certain countably compact spaces",
+      "statement": "Under the club principle, a regular Hausdorff countably compact space with no nontrivial convergent sequences yields a perfect S-subspace by the Ginsburg construction. An F-space application gives a hereditarily normal, hereditarily extremally disconnected perfect S-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "♣"
+      ],
+      "conditions": [
+        "Infinite ambient space is needed; finite spaces satisfy the printed ambient properties vacuously."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Ginsburg (1977)"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Printed assertion needs an infinite ambient space. OCR does not reliably identify the club-principle glyph.",
+      "review": "needs-review",
+      "review_notes": "Roitman states the ambient result without the necessary exclusion of finite spaces. Preserve the printed assertion and the qualification. Axiom glyph and construction details are not independently checked visually."
+    },
+    {
+      "id": "hb_07_08-ma-compact-hl",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 315, §6.2",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "implication",
+      "title": "MA turns compact hereditarily Lindelöf spaces into hereditarily separable spaces",
+      "statement": "Under MA and failure of CH, every compact Hausdorff hereditarily Lindelöf space is hereditarily separable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000131"
+      ],
+      "ensures": [
+        "P000180"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Juhász (1975)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-no-strong-s-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 315–316, §6.3",
+      "pdf_pages": [
+        306,
+        307
+      ],
+      "kind": "nonexistence",
+      "title": "MA excludes strong S-spaces and strong L-spaces",
+      "statement": "Under MA and failure of CH, no S-space has all finite powers hereditarily separable, and no L-space has all finite powers hereditarily Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Two separate finite-product obstructions are expressed in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kunen (1977)",
+        "Zenor (1980)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-no-compact-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 316, §6.4, Theorem 6.4.1 and comment (1)",
+      "pdf_pages": [
+        307,
+        307
+      ],
+      "kind": "implication",
+      "title": "MA makes locally compact hereditarily separable Hausdorff spaces hereditarily Lindelöf",
+      "statement": "Under MA and failure of CH, every compact Hausdorff hereditarily separable space is hereditarily Lindelöf. Taking the one-point compactification gives the same conclusion for locally compact Hausdorff spaces.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000180"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Szentmiklóssy (1977)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-countably-tight-compact-no-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 316–317, §6.4, paragraph before Theorem 6.4.1 and comment (5)",
+      "pdf_pages": [
+        307,
+        308
+      ],
+      "kind": "construction",
+      "title": "No S-subspaces of compact countably tight spaces under MA",
+      "statement": "Under MA and failure of CH, compact Hausdorff spaces of countable tightness have no S-subspace. The source credits Balogh for the stronger assertion that every right-separated subspace is a countable union of discrete subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Szentmiklóssy (1977)",
+        "Balogh, forthcoming in the chapter"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-perfectly-normal-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 316, §6.4, comment (3)",
+      "pdf_pages": [
+        307,
+        307
+      ],
+      "kind": "implication",
+      "title": "Compact perfectly normal Hausdorff spaces are first countable",
+      "statement": "A compact perfectly normal Hausdorff space is first countable and therefore countably tight.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000067"
+      ],
+      "ensures": [
+        "P000028",
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-perfectly-normal-compact-no-s-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 316, §6.4, comment (3)",
+      "pdf_pages": [
+        307,
+        307
+      ],
+      "kind": "construction",
+      "title": "No S- or L-subspaces of compact perfectly normal spaces under MA",
+      "statement": "Under MA and failure of CH, a compact perfectly normal Hausdorff space contains neither an S-subspace nor an L-subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ch-indestructible-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "pp. 321–322, §7.1, Theorems 7.1.7 and 7.1.10",
+      "pdf_pages": [
+        312,
+        313
+      ],
+      "kind": "existence",
+      "title": "CH gives a ccc-indestructible S-space",
+      "statement": "Under CH there is a strengthened finally dense cube subspace which is an S-space and remains so under ccc forcing.",
+      "properties": [
+        "P000005",
+        "P000050",
+        "P000180",
+        "~P000131",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "THFD and ccc indestructibility are auxiliary.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Szentmiklóssy"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-top-no-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch7",
+      "locator": "p. 323, §7.2, Theorems 7.2.2–7.2.3",
+      "pdf_pages": [
+        314,
+        314
+      ],
+      "kind": "nonexistence",
+      "title": "MA plus the Thinning-out Principle excludes S-spaces",
+      "statement": "Under MA, failure of CH, and TOP, every regular Hausdorff hereditarily separable space is hereditarily Lindelöf. The source also gives relative consistency for the joint hypotheses over ZFC via a direct forcing route.",
+      "properties": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH",
+        "Thinning-out Principle (TOP)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The cited consistency argument uses the joint assumptions as a package.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Todorcevic (1981)",
+        "Baumgartner"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ccc-first-countable-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 330, §1, Theorem 1.1",
+      "pdf_pages": [
+        320,
+        320
+      ],
+      "kind": "existence",
+      "title": "A first-countable S-space in a ccc extension",
+      "statement": "The finite-condition construction yields a zero-dimensional regular Hausdorff first-countable S-space of size ℵ₁ with a right-separated enumeration, so it is non-Lindelöf.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000050",
+        "P000180",
+        "~P000018",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "The ccc forcing extension of §1"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-first-countable-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 330, Introduction, Theorem 1",
+      "pdf_pages": [
+        320,
+        320
+      ],
+      "kind": "existence",
+      "title": "MA is consistent with a first-countable S-space",
+      "statement": "Relative to ZFC, there is a model of MA and failure of CH containing a zero-dimensional first-countable S-space of size ℵ₁, right separated and therefore non-Lindelöf.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000050",
+        "P000180",
+        "~P000018",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH",
+        "The model constructed in §§4–5"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Relative consistency over ZFC, rather than implication from the MA and ¬CH axioms alone.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-no-first-countable-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 335, §2, Theorem 2.1",
+      "pdf_pages": [
+        325,
+        325
+      ],
+      "kind": "nonexistence",
+      "title": "MA excludes first-countable L-spaces",
+      "statement": "Under MA and failure of CH there is no regular Hausdorff first-countable hereditarily Lindelöf space that fails hereditary separability.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000131",
+        "~P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Szentmiklóssy (1980)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-reverse-s-l-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 330, Introduction after Theorem 1",
+      "pdf_pages": [
+        320,
+        320
+      ],
+      "kind": "open-question",
+      "title": "Does first-countable L-space existence imply first-countable S-space existence?",
+      "statement": "The chapter asks whether the existence of a first-countable L-space entails the existence of a first-countable S-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The question relates two existence claims.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-star-indestructible-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "pp. 338–339, §4, Definition 4.2 and Lemmas 4.4–4.5",
+      "pdf_pages": [
+        328,
+        329
+      ],
+      "kind": "construction",
+      "title": "A preservation criterion for first-countable S-spaces",
+      "statement": "Property (*) on a zero-dimensional first-countable topology generated by specified clopen neighborhoods of countable ordinals implies that the space is an S-space. The criterion survives every ccc forcing extension, with the old base generating the extension topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The displayed combinatorial criterion following 4.2 is not fully extracted. The consequences are stated in prose.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-star-relative-consistency",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 339, §5, Theorem 5.1",
+      "pdf_pages": [
+        329,
+        329
+      ],
+      "kind": "existence",
+      "title": "Relative consistency of a ccc-indestructible first-countable S-space",
+      "statement": "A first-countable right-separated S-space satisfying the ccc-indestructibility criterion (*) is consistent relative to ZFC.",
+      "properties": [
+        "P000005",
+        "P000028",
+        "P000050",
+        "P000180",
+        "~P000018",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "The extension constructed in §5"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "GCH is used in the ground model of the proof and is not an extra consistency assumption.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_07_08-ma-non-first-countable-l",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch8",
+      "locator": "p. 344, §6, Theorem 6.1",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "existence",
+      "title": "MA is consistent with a non-first-countable L-space",
+      "statement": "Relative to ZFC there is a model of MA and failure of CH containing a left-separated zero-dimensional L-space of size ℵ₁. It is nonseparable and, by Theorem 2.1, fails first countability.",
+      "properties": [
+        "P000005",
+        "P000050",
+        "P000131",
+        "~P000026",
+        "~P000028",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH",
+        "The model outlined in §6"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The source gives an outline rather than a full proof.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "All open questions reflect the source date. The chapter’s S- and L-space labels distinguish hereditary properties. Global Lindelöfness or separability failure is recorded only when the relevant well-separated witness is available."
+  ]
+}

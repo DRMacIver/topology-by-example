@@ -1,0 +1,3369 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "enc_e",
+  "source": "encyclopedia-general-topology",
+  "coverage": [
+    {
+      "unit": "e-1",
+      "title": "Metric spaces",
+      "locator": "pp. 235-238",
+      "pdf_pages": [
+        226,
+        229
+      ],
+      "status": "screened",
+      "notes": "Default metric convention separates distinct points. Screened metrization, universal spaces, images, strong and ultrametric variants, and pseudometric and symmetric variants."
+    },
+    {
+      "unit": "e-2",
+      "title": "Classical metrization theorems",
+      "locator": "pp. 239-241",
+      "pdf_pages": [
+        230,
+        232
+      ],
+      "status": "screened",
+      "notes": "Blanket T₁ convention; regular plus T₁ is mapped to regular Hausdorff. Screened the development, base and neighbourhood-assignment theorems."
+    },
+    {
+      "unit": "e-3",
+      "title": "Modern metrization theorems",
+      "locator": "pp. 242-246",
+      "pdf_pages": [
+        233,
+        237
+      ],
+      "status": "screened",
+      "notes": "Blanket regular T₁ convention. Screened base, neighbourhood, collectionwise normal, p- and M-space, point-countable and hereditary metrization criteria; some strengthen structures without pinned IDs."
+    },
+    {
+      "unit": "e-4",
+      "title": "Special metrics",
+      "locator": "pp. 247-250",
+      "pdf_pages": [
+        238,
+        241
+      ],
+      "status": "screened",
+      "notes": "Metrizable spaces; distinguishes metric completeness from complete metrizability. Screened midsets and metric order, uniform and Hausdorff metrics, hyperspace topologies and u-normal metrics."
+    },
+    {
+      "unit": "e-5",
+      "title": "Completeness",
+      "locator": "pp. 251-254",
+      "pdf_pages": [
+        242,
+        245
+      ],
+      "status": "screened",
+      "notes": "Uniform, covering, sieve and Čech completeness are distinguished. Hausdorff/Tychonoff used when discussing Hausdorff compactification or separation. Screened metric completion, Čech completeness, maps, games and Dieudonné completion."
+    },
+    {
+      "unit": "e-6",
+      "title": "Baire spaces",
+      "locator": "pp. 255-258",
+      "pdf_pages": [
+        246,
+        249
+      ],
+      "status": "screened",
+      "notes": "Baire category is a property of spaces; Baire property of a subset is a distinct notion. Screened permanence, Baire spaces from games, applications and joint continuity."
+    },
+    {
+      "unit": "e-7",
+      "title": "Uniform spaces, I",
+      "locator": "pp. 259-263",
+      "pdf_pages": [
+        250,
+        254
+      ],
+      "status": "screened",
+      "notes": "Uniform spaces can be nonseparated; Hausdorff hypotheses made explicit for compactifications. Screened the uniformity, fine uniformity, completion, compactness, and Dieudonné and Shirota material."
+    },
+    {
+      "unit": "e-8",
+      "title": "Uniform spaces, II",
+      "locator": "pp. 264-265",
+      "pdf_pages": [
+        255,
+        256
+      ],
+      "status": "screened",
+      "notes": "Screened Wallman–Shanin bases, uniform covers, continuous functions and uniform completions. Interpret compactification and realcompactness results in the article’s completely regular Hausdorff setting."
+    },
+    {
+      "unit": "e-9",
+      "title": "Quasi-uniform spaces",
+      "locator": "pp. 266-270",
+      "pdf_pages": [
+        257,
+        261
+      ],
+      "status": "screened",
+      "notes": "Quasi-uniformities and quasi-pseudometrics are asymmetric. Screened transitivity, compactifications, several completeness concepts and hyperspaces and function spaces."
+    },
+    {
+      "unit": "e-10",
+      "title": "Proximity spaces",
+      "locator": "pp. 271-272",
+      "pdf_pages": [
+        262,
+        263
+      ],
+      "status": "screened",
+      "notes": "Starts with nonempty underlying sets. Screened LO and EF proximities, separation and compactifications, and metric applications."
+    },
+    {
+      "unit": "e-11",
+      "title": "Generalized metric spaces, Part I",
+      "locator": "pp. 273-275",
+      "pdf_pages": [
+        264,
+        266
+      ],
+      "status": "screened",
+      "notes": "Blanket regular Hausdorff convention. Screened σ-, Σ-, cosmic, stratifiable, ℵ- and ℵ₀-space properties and map characterizations."
+    },
+    {
+      "unit": "e-12",
+      "title": "Generalized metric spaces, Part II",
+      "locator": "pp. 276-280",
+      "pdf_pages": [
+        267,
+        271
+      ],
+      "status": "screened",
+      "notes": "Blanket Hausdorff convention. Screened development, Moore spaces, symmetrizable spaces, p- and M-space conditions, and diagonal and point-countable base criteria."
+    },
+    {
+      "unit": "e-13",
+      "title": "Generalized metric spaces III: Linearly stratifiable spaces and analogous classes of spaces",
+      "locator": "pp. 281-285",
+      "pdf_pages": [
+        272,
+        276
+      ],
+      "status": "screened",
+      "notes": "Ordinal-indexed generalizations; P with an ordinal index is not the generalized metric p-space. Screened permanence, generalized metrization, box products and orderability."
+    },
+    {
+      "unit": "e-14",
+      "title": "Monotone normality",
+      "locator": "pp. 286-287",
+      "pdf_pages": [
+        277,
+        278
+      ],
+      "status": "screened",
+      "notes": "Monotone normality includes T₁. Screened ordinary and acyclic operators, stationary-set obstruction, cardinal bounds, and compact LOTS image characterization."
+    },
+    {
+      "unit": "e-15",
+      "title": "Probabilistic metric spaces",
+      "locator": "pp. 288-292",
+      "pdf_pages": [
+        279,
+        283
+      ],
+      "status": "screened",
+      "notes": "Screened probabilistic distance definitions, examples, the strong topology, products and probabilistic normed spaces. Core probabilistic structures lie outside pinned properties."
+    },
+    {
+      "unit": "e-16",
+      "title": "Approach spaces",
+      "locator": "pp. 293-296",
+      "pdf_pages": [
+        284,
+        287
+      ],
+      "status": "screened",
+      "notes": "Screened κ-metrizability, approach structures, quantifications of compactness and completeness, and comparison of compactification functors."
+    }
+  ],
+  "entries": [
+    {
+      "id": "enc_e-metric-basic",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 236, metric-space properties paragraph",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "implication",
+      "title": "Basic properties of metric spaces",
+      "statement": "All metrizable spaces are paracompact, perfectly normal and first countable.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000030",
+        "P000067",
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-metric-separable-second-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 236, metric-space properties paragraph",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "equivalence",
+      "title": "Separability in metrizable spaces",
+      "statement": "Separability, second countability and Lindelöfness are individually equivalent for metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000026"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-metric-separable-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 236, metric-space properties paragraph",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "equivalence",
+      "title": "Separability in metrizable spaces",
+      "statement": "Separability, second countability and Lindelöfness are individually equivalent for metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000026"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-metric-closed-image",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 236, Morita–Hanai–Stone paragraph",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "construction",
+      "title": "When a closed image of a metrizable space is metrizable",
+      "statement": "A continuous closed surjection from a metrizable space has a metrizable target exactly when the target is first countable, or equivalently the boundary of each fiber is compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetrizable-not-first-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 237, identifying n and 1/n example",
+      "pdf_pages": [
+        228,
+        228
+      ],
+      "kind": "existence",
+      "title": "Symmetrizable space without first countability",
+      "statement": "Identifying n with 1/n in the real line for each positive integer gives a symmetrizable space that is neither first countable nor semimetrizable.",
+      "properties": [
+        "P000104",
+        "~P000028",
+        "~P000102"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetrizable-first-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 237, conditions (a)–(c)",
+      "pdf_pages": [
+        228,
+        228
+      ],
+      "kind": "equivalence",
+      "title": "First-countable symmetrizable spaces",
+      "statement": "A Hausdorff symmetrizable space is semimetrizable exactly when it is first countable, equivalently when it is Fréchet–Urysohn.",
+      "properties": [],
+      "requires": [
+        "P000102"
+      ],
+      "ensures": [
+        "P000028",
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is Hausdorff and symmetrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetrizable-countable-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 237, metrization paragraph",
+      "pdf_pages": [
+        228,
+        228
+      ],
+      "kind": "implication",
+      "title": "Countably compact symmetrizable spaces are metrizable",
+      "statement": "A countably compact Hausdorff symmetrizable space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000104",
+        "P000019"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-semimetric-subparacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 237, semimetrizable covering properties",
+      "pdf_pages": [
+        228,
+        228
+      ],
+      "kind": "implication",
+      "title": "Semimetrizable spaces are subparacompact",
+      "statement": "Every semimetrizable space is subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000102"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-semimetric-cwn",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-1",
+      "locator": "p. 237, semimetrizable covering properties",
+      "pdf_pages": [
+        228,
+        228
+      ],
+      "kind": "implication",
+      "title": "Collectionwise normal semimetrizable spaces",
+      "statement": "A collectionwise normal semimetrizable space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000088",
+        "P000102"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The stated implication is explicit. The source uses a positive definite symmetric and the neighborhood-ball formulation from P000102."
+    },
+    {
+      "id": "enc_e-urysohn",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-2",
+      "locator": "p. 239, Theorem 2",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "implication",
+      "title": "Urysohn metrization",
+      "statement": "Every regular T₁ space with a countable base is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000027"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-nagata-smirnov",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-2",
+      "locator": "p. 239, Theorem 3",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "equivalence",
+      "title": "Nagata–Smirnov metrization",
+      "statement": "A regular T₁ space is metrizable exactly when it has a σ-locally finite base.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000054"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is regular T₁"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-bing-base",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-2",
+      "locator": "p. 239, Theorem 4",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "equivalence",
+      "title": "Bing base metrization theorem",
+      "statement": "A regular T₁ space is metrizable exactly when it has a σ-discrete base.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is regular T₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-bing-cwn",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-2",
+      "locator": "p. 240, Theorem 7",
+      "pdf_pages": [
+        231,
+        231
+      ],
+      "kind": "equivalence",
+      "title": "Bing development metrization theorem",
+      "statement": "A T₁ space is metrizable exactly when it is collectionwise normal and developable.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000088",
+        "P000110"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is T₁"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-regular-development",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-2",
+      "locator": "p. 239, Theorem 1",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "equivalence",
+      "title": "Metrization by a regular development",
+      "statement": "A T₁ space is metrizable exactly when it has a regular development.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is T₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cwn-submetacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, summary before Theorem 10",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise normal submetacompact spaces",
+      "statement": "In regular T₁ spaces paracompactness is equivalent to collectionwise normality and submetacompactness together.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000088",
+        "P000194"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is regular T₁"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-compact-gdelta",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, §4, condition (Š)",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "implication",
+      "title": "Gδ-diagonal metrizes compact Hausdorff spaces",
+      "statement": "A compact Hausdorff space with a Gδ-diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-compact-point-countable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, §4, condition (M)",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "implication",
+      "title": "A point-countable base metrizes a compact Hausdorff space",
+      "statement": "A compact Hausdorff space with a point-countable base is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Has a point-countable base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-paracompact-p-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, Theorem 12(2)",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "implication",
+      "title": "Gδ-diagonal metrizes paracompact p-spaces",
+      "statement": "A paracompact regular T₁ p-space with a Gδ-diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000030",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "p-space in the generalized metric sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-p-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, Theorem 13",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "implication",
+      "title": "Gδ-diagonal metrizes monotonically normal p-spaces",
+      "statement": "A monotonically normal regular T₁ p-space with a Gδ-diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000109",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "p-space in the generalized metric sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-compact-deleted-square",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 245, discussion before Theorem 14",
+      "pdf_pages": [
+        236,
+        236
+      ],
+      "kind": "implication",
+      "title": "Paracompact deleted squares metrize countably compact spaces",
+      "statement": "A regular T₁ countably compact space is metrizable if its square with the diagonal removed is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Deleted square is paracompact"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-countably-compact-small-subspaces",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 245, Theorem 18",
+      "pdf_pages": [
+        236,
+        236
+      ],
+      "kind": "implication",
+      "title": "Metrization from small subspaces",
+      "statement": "A countably compact regular T₁ space has a countable base and is metrizable if all subspaces of cardinality at most ℵ₁ have point-countable bases. It suffices that those subspaces are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000053",
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every subspace of cardinality at most ℵ₁ has a point-countable base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-perfect-preimages-p",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 244, Theorem 11",
+      "pdf_pages": [
+        235,
+        235
+      ],
+      "kind": "construction",
+      "title": "Perfect preimages of metrizable spaces",
+      "statement": "A regular T₁ space is a paracompact p-space exactly when it is a perfect preimage of a metrizable space. The analogous statement for paracompact M-spaces uses quasi-perfect maps.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-totally-bounded-compatible",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-4",
+      "locator": "p. 247, opening",
+      "pdf_pages": [
+        238,
+        238
+      ],
+      "kind": "equivalence",
+      "title": "Separable spaces admit totally bounded metrics",
+      "statement": "A metrizable space is separable exactly when it has a compatible totally bounded metric.",
+      "properties": [],
+      "requires": [
+        "P000026"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-order-one-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-4",
+      "locator": "p. 248, metric order, item (a)",
+      "pdf_pages": [
+        239,
+        239
+      ],
+      "kind": "existence",
+      "title": "Metric order characterizes the irrationals",
+      "statement": "Up to homeomorphism the irrationals are the unique separable metrizable space with a compatible complete metric of order one in Currie’s sense.",
+      "properties": [
+        "P000116",
+        "P000050",
+        "~P000130"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Admits a compatible complete metric with exactly one point at each positive distance from each point"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[HM], chapter 10, Theorem 4.2"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-complete-gdelta",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 251, Complete metrizability and Čech-completeness",
+      "pdf_pages": [
+        242,
+        242
+      ],
+      "kind": "construction",
+      "title": "Gδ characterization of complete metrizability",
+      "statement": "A metrizable space is completely metrizable exactly when it is Gδ in its metric completion; this is independent of the compatible metric chosen for the completion. Gδ subspaces of completely metrizable spaces are completely metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-complete-cech",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 251, Complete metrizability and Čech-completeness",
+      "pdf_pages": [
+        242,
+        242
+      ],
+      "kind": "equivalence",
+      "title": "Čech-completeness for metrizable spaces",
+      "statement": "On metrizable spaces complete metrizability is equivalent to Čech-completeness.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [
+        "P000063"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-local-compact-cech",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 252, opening",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "implication",
+      "title": "Locally compact Hausdorff spaces are Čech-complete",
+      "statement": "Local compactness and Hausdorff separation imply Čech-completeness and the Baire property.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000003"
+      ],
+      "ensures": [
+        "P000063",
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cech-baire",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 252, opening",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "implication",
+      "title": "Čech-complete spaces are Baire",
+      "statement": "Every Čech-complete space is Baire.",
+      "properties": [],
+      "requires": [
+        "P000063"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cech-permanence",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 252, opening",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "construction",
+      "title": "Čech-completeness permanence",
+      "statement": "Closed and Gδ subspaces and countable products preserve Čech-completeness. Perfect surjections preserve Čech-completeness in both directions among Tychonoff spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-complete-open-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 252, open maps paragraph",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "construction",
+      "title": "Open images of complete spaces",
+      "statement": "Open continuous surjections between metrizable spaces preserve complete metrizability. An open surjection from a Čech-complete space onto a paracompact Hausdorff space restricts to a perfect surjection on a closed Gδ subspace of the source.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-not-cech",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 253, sieve-complete Moore space paragraph",
+      "pdf_pages": [
+        244,
+        244
+      ],
+      "kind": "existence",
+      "title": "Sieve-complete Moore space failing Čech-completeness",
+      "statement": "Rudin gives a Tychonoff Moore space which is sieve-complete without being Čech-complete.",
+      "properties": [
+        "P000006",
+        "P000113",
+        "~P000063"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Sieve-complete"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-scattered-baire",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 252, cover-complete spaces paragraph",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "implication",
+      "title": "Regular Hausdorff scattered spaces are Baire",
+      "statement": "A regular Hausdorff scattered space is cover-complete, hence Baire.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000051"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-strong-choquet",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 253, game characterization paragraph",
+      "pdf_pages": [
+        244,
+        244
+      ],
+      "kind": "equivalence",
+      "title": "Strong Choquet game characterizes metric completeness",
+      "statement": "For a metrizable space, having a compatible complete metric is equivalent to the second player having a winning strategy in the strong Choquet game.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [
+        "P000206"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-strong-choquet-baire",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 254, opening",
+      "pdf_pages": [
+        245,
+        245
+      ],
+      "kind": "implication",
+      "title": "Strong Choquet spaces are Baire",
+      "statement": "The strong Choquet property implies the ordinary Choquet property and hence the Baire property.",
+      "properties": [],
+      "requires": [
+        "P000206"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-dieudonne-cc-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-5",
+      "locator": "p. 254, Dieudonné completion paragraph",
+      "pdf_pages": [
+        245,
+        245
+      ],
+      "kind": "implication",
+      "title": "Countably compact Dieudonné-complete spaces are paracompact",
+      "statement": "A countably compact Dieudonné-complete Tychonoff space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000019",
+        "P000221"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-baire-subspaces",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 255, §1, permanence",
+      "pdf_pages": [
+        246,
+        246
+      ],
+      "kind": "construction",
+      "title": "Baire subspaces and dense extensions",
+      "statement": "Open and dense Gδ subspaces of Baire spaces are Baire. A space containing a dense Baire subspace is Baire. Gδ subspaces of countably compact spaces are Baire in the source’s setting.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Use regular Hausdorff countably compact spaces for the final assertion"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The countably compact statement is conservatively restricted to regular Hausdorff spaces.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-density-topology",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 255, §1, density topology example",
+      "pdf_pages": [
+        246,
+        246
+      ],
+      "kind": "existence",
+      "title": "Density topology is hereditarily Baire",
+      "statement": "The real line with its Lebesgue density topology is Tychonoff and all of its subspaces are Baire. Its meager subsets coincide with the Lebesgue null sets.",
+      "properties": [
+        "P000006",
+        "P000064",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Every subspace is Baire"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-baire-closed-rationals",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 255, §1, Hurewicz criterion",
+      "pdf_pages": [
+        246,
+        246
+      ],
+      "kind": "equivalence",
+      "title": "Closed rationals detect failure of hereditary Baireness",
+      "statement": "In a metrizable space, all closed subspaces are Baire exactly when no closed subspace is homeomorphic to the rationals.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-baire-product-hereditary",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 255, §1, product paragraph",
+      "pdf_pages": [
+        246,
+        246
+      ],
+      "kind": "construction",
+      "title": "Products of hereditarily Baire metrizable spaces",
+      "statement": "Arbitrary products of hereditarily Baire metrizable spaces are Baire, but even two such subspaces of the real line can have a product that is not hereditarily Baire.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-baire-choquet-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 256, Choquet game paragraph",
+      "pdf_pages": [
+        247,
+        247
+      ],
+      "kind": "construction",
+      "title": "Products involving Choquet spaces",
+      "statement": "Arbitrary products of Choquet spaces are Choquet. The product of a Choquet space and a Baire space is Baire. A metrizable space is Choquet exactly when it has a dense completely metrizable subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-uniformizable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 260, Uniformizable spaces",
+      "pdf_pages": [
+        251,
+        251
+      ],
+      "kind": "equivalence",
+      "title": "Complete regularity characterizes uniformizability",
+      "statement": "A space has a compatible uniformity exactly when it is completely regular. In the Hausdorff case one can choose a separated uniformity.",
+      "properties": [],
+      "requires": [
+        "P000012"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-compact-uniform",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 261, Completeness and total boundedness",
+      "pdf_pages": [
+        252,
+        252
+      ],
+      "kind": "equivalence",
+      "title": "Uniform compactness criterion",
+      "statement": "A Hausdorff uniform space is compact exactly when its uniformity is complete and totally bounded.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is Hausdorff and equipped with a compatible uniformity"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-omega1-unique-uniformity",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 261, Completeness and total boundedness",
+      "pdf_pages": [
+        252,
+        252
+      ],
+      "kind": "existence",
+      "title": "Noncompact space with a unique totally bounded uniformity",
+      "statement": "The space of countable ordinals has only one compatible uniformity, and it is totally bounded although the space is not compact.",
+      "properties": [
+        "P000190",
+        "P000114",
+        "P000006",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Unique compatible uniformity, which is totally bounded"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-paracompact-dieudonne",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 262, Dieudonné completeness",
+      "pdf_pages": [
+        253,
+        253
+      ],
+      "kind": "implication",
+      "title": "Paracompact Hausdorff spaces are Dieudonné complete",
+      "statement": "For a paracompact Hausdorff space the fine uniformity is complete.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000221"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-shirota-dieudonne",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 262, Dieudonné completeness",
+      "pdf_pages": [
+        253,
+        253
+      ],
+      "kind": "implication",
+      "title": "Shirota realcompactness criterion",
+      "statement": "A Dieudonné-complete Tychonoff space is realcompact if all of its closed discrete subspaces have Ulam nonmeasurable cardinality.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000221"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "All closed discrete subspaces have Ulam nonmeasurable cardinality"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-uniform-compactifications",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-7",
+      "locator": "p. 262, Continuity versus uniform continuity",
+      "pdf_pages": [
+        253,
+        253
+      ],
+      "kind": "construction",
+      "title": "Compactification through uniform completion",
+      "statement": "Completing the totally bounded reflection of the fine uniformity on a Tychonoff space produces its Stone–Čech compactification. Every compatible totally bounded uniformity gives a Hausdorff compactification via completion.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-lindelof-realcompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-8",
+      "locator": "p. 264, §4, Some completions",
+      "pdf_pages": [
+        255,
+        255
+      ],
+      "kind": "implication",
+      "title": "Tychonoff Lindelöf spaces are realcompact",
+      "statement": "A Lindelöf Tychonoff space is realcompact.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000018"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-realcompact-dieudonne",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-8",
+      "locator": "p. 264, §4, Some completions",
+      "pdf_pages": [
+        255,
+        255
+      ],
+      "kind": "implication",
+      "title": "Realcompact spaces are Dieudonné complete",
+      "statement": "A realcompact space is topologically complete in the sense of admitting a compatible complete uniformity.",
+      "properties": [],
+      "requires": [
+        "P000162"
+      ],
+      "ensures": [
+        "P000221"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-quasi-nonarchimedean-base",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-9",
+      "locator": "p. 266, opening examples",
+      "pdf_pages": [
+        257,
+        257
+      ],
+      "kind": "equivalence",
+      "title": "Non-Archimedean quasi-pseudometrics and bases",
+      "statement": "A space admits a compatible non-Archimedean quasi-pseudometric exactly when it has a σ-interior-preserving base.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-quasi-joincompactification",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-9",
+      "locator": "p. 267, Bicompletions paragraph",
+      "pdf_pages": [
+        258,
+        258
+      ],
+      "kind": "construction",
+      "title": "A compact join topology from bicompletion",
+      "statement": "Bicompletion of a totally bounded T₀ quasi-uniformity gives an extension whose topology for the joined uniformity is compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-lodato-r0",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-10",
+      "locator": "p. 271, LO proximity axioms and converse paragraph",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "equivalence",
+      "title": "R₀ spaces admit Lodato proximities",
+      "statement": "A nonempty space admits a compatible LO-proximity exactly when it is R₀.",
+      "properties": [],
+      "requires": [
+        "P000135"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is nonempty"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-lo-extension",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-10",
+      "locator": "p. 271, Theorem 1",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "construction",
+      "title": "Compact T₁ extensions of separated Lodato spaces",
+      "statement": "Every separated LO-proximity arises by restricting the closure-intersection proximity from a compact T₁ extension in which the original space is dense.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-ef-smirnov",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-10",
+      "locator": "p. 271, Theorem 2",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "construction",
+      "title": "Proximities and Hausdorff compactifications",
+      "statement": "Compatible separated Efremovič proximities on a Tychonoff space correspond to its Hausdorff compactifications. The fine proximity gives the Stone–Čech compactification; a coarsest proximity exists exactly in the locally compact case.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-ef-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-10",
+      "locator": "p. 271, paragraph before Theorem 2",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "equivalence",
+      "title": "Normality detected by a fine proximity",
+      "statement": "A Tychonoff space is normal exactly when its fine Lodato and fine Efremovič proximities coincide.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is Tychonoff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-semimetric-proximity",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-10",
+      "locator": "p. 272, Theorem 4",
+      "pdf_pages": [
+        263,
+        263
+      ],
+      "kind": "construction",
+      "title": "Metrization by a proximity from a semimetric",
+      "statement": "A space is metrizable exactly when it has a compatible semimetric that induces an Efremovič proximity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The statement relates metrizability to a compatible semimetric inducing an Efremovič proximity.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Theorem 4(b) verifies the characterization. The proximity condition is presently outside the glossary."
+    },
+    {
+      "id": "enc_e-sigma-network",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, definitions",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "equivalence",
+      "title": "σ-spaces and σ-locally finite networks",
+      "statement": "A regular Hausdorff space is a σ-space exactly when it has a σ-locally finite network.",
+      "properties": [],
+      "requires": [
+        "P000177"
+      ],
+      "ensures": [
+        "P000117"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is regular Hausdorff"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-sigma-permanence",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, preservation paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "construction",
+      "title": "σ-space permanence",
+      "statement": "Subspaces, closed continuous images and countable products of regular Hausdorff σ-spaces are σ-spaces, when the resulting spaces are regular Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The preservation paragraph matches the three operations. The regular Hausdorff blanket convention is explicit. A σ-locally finite network is the relevant definition."
+    },
+    {
+      "id": "enc_e-sigma-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, semistratifiability paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "implication",
+      "title": "σ-spaces have Gδ-diagonals",
+      "statement": "A regular Hausdorff σ-space is semistratifiable and has a Gδ-diagonal; its closed sets are Gδ.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000177"
+      ],
+      "ensures": [
+        "P000106",
+        "P000132"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-sigma-extent-cosmic",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, cosmic paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "implication",
+      "title": "Countable extent gives cosmicity in σ-spaces",
+      "statement": "A regular Hausdorff σ-space with countable extent is cosmic.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000177",
+        "P000198"
+      ],
+      "ensures": [
+        "P000074"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-sigma-cwn-ccc-cosmic",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, cosmic paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "implication",
+      "title": "Cosmicity of ccc collectionwise normal σ-spaces",
+      "statement": "A regular Hausdorff σ-space which is collectionwise normal and ccc is cosmic.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000177",
+        "P000088",
+        "P000029"
+      ],
+      "ensures": [
+        "P000074"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cosmic-consequences",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, cosmic paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "implication",
+      "title": "Consequences of cosmicity",
+      "statement": "A regular Hausdorff cosmic space is hereditarily Lindelöf and hereditarily separable; these properties also hold in each finite power, which is paracompact and collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000074"
+      ],
+      "ensures": [
+        "P000131",
+        "P000180",
+        "P000030",
+        "P000088"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cosmic-permanence",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 273, §2, cosmic paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "construction",
+      "title": "Cosmicity permanence",
+      "statement": "Cosmicity passes to subspaces, continuous images and countable products within the regular Hausdorff category.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-aleph-network",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 274, ℵ-spaces paragraph",
+      "pdf_pages": [
+        265,
+        265
+      ],
+      "kind": "equivalence",
+      "title": "ℵ-spaces and σ-locally finite k-networks",
+      "statement": "A regular Hausdorff space is an ℵ-space exactly when it has a σ-locally finite k-network.",
+      "properties": [],
+      "requires": [
+        "P000178"
+      ],
+      "ensures": [
+        "P000118"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is regular Hausdorff"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-aleph-sigma",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-11",
+      "locator": "p. 274, ℵ-spaces paragraph",
+      "pdf_pages": [
+        265,
+        265
+      ],
+      "kind": "implication",
+      "title": "ℵ-spaces are σ-spaces",
+      "statement": "Every regular Hausdorff ℵ-space is a σ-space, since each k-network is a network.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000178"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-plane",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Moore plane properties paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "existence",
+      "title": "Niemytzki plane profile",
+      "statement": "The Moore plane is a separable Tychonoff Moore space that is connected, locally connected, Baire and Čech-complete. Its boundary is closed discrete of size continuum. It fails hereditary separability, Lindelöfness, local compactness, normality and metrizability.",
+      "properties": [
+        "P000006",
+        "P000113",
+        "P000026",
+        "P000036",
+        "P000041",
+        "P000064",
+        "P000063",
+        "P000227",
+        "~P000180",
+        "~P000018",
+        "~P000130",
+        "~P000013",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-ccc-nonseparable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Dense metrizable subspaces paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "existence",
+      "title": "A ccc Moore space that is not separable",
+      "statement": "There is a ccc nonseparable Moore space without a dense metrizable subspace.",
+      "properties": [
+        "P000113",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "No dense metrizable subspace"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reed, article reference [11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-baire-dense-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Dense metrizable subspaces paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "implication",
+      "title": "Baire Moore spaces have dense metrizable subspaces",
+      "statement": "Every Baire Moore space has a σ-discrete π-base and a dense metrizable subspace.",
+      "properties": [],
+      "requires": [
+        "P000113",
+        "P000064"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-developable-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Metrization paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "implication",
+      "title": "Paracompact Hausdorff developable spaces are metrizable",
+      "statement": "A paracompact Hausdorff developable space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030",
+        "P000110"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-jones",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Moore Space Conjecture paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "implication",
+      "title": "Cardinal inequality metrizes ccc normal Moore spaces",
+      "statement": "If 2 to the countable power is strictly less than 2 to the power ℵ₁, every ccc normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000113",
+        "P000029",
+        "P000013",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "2^ℵ₀ < 2^ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the strict inequality and the extension from separable normal Moore spaces to the ccc case under that inequality. The article assumes Hausdorff throughout."
+    },
+    {
+      "id": "enc_e-moore-q-set",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 276, Moore Space Conjecture paragraph",
+      "pdf_pages": [
+        267,
+        267
+      ],
+      "kind": "existence",
+      "title": "A Q-set gives a nonmetrizable normal Moore space",
+      "statement": "From an uncountable Q-set one can obtain a separable nonmetrizable normal Moore subspace of the Moore plane. The converse implication at the level of existence is also reported.",
+      "properties": [
+        "P000113",
+        "P000026",
+        "P000007",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "An uncountable Q-set exists"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-pmea",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, PMEA paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "PMEA metrizes normal Moore spaces",
+      "statement": "Under the Product Measure Extension Axiom every normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "Product Measure Extension Axiom"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-vl",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Fleissner paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "Constructibility metrizes locally compact normal Moore spaces",
+      "statement": "Under V=L, locally compact Hausdorff normal Moore spaces are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "V=L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-local-zfc",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Reed–Zenor paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "Locally compact and connected normal Moore spaces are metrizable",
+      "statement": "A locally compact locally connected normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000041",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reed and Zenor, article reference [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-local-ccp",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Fleissner paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "open-question",
+      "title": "Locally compact locally connected countably paracompact Moore spaces",
+      "statement": "The article asks whether ZFC admits a nonmetrizable locally compact locally connected countably paracompact Moore space.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000041",
+        "P000032",
+        "P000113",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-ccp-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Countably paracompact analogue paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "CH metrizes separable countably paracompact Moore spaces",
+      "statement": "Under CH, separable countably paracompact Moore spaces are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000026",
+        "P000032",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-ccp-pmea",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Countably paracompact analogue paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "PMEA metrizes countably paracompact Moore spaces",
+      "statement": "Under PMEA, countably paracompact Moore spaces are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000032",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "Product Measure Extension Axiom"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetric-sequential",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Symmetric distance paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "Hausdorff symmetrizable spaces are sequential",
+      "statement": "Every Hausdorff symmetrizable space is sequential.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000104"
+      ],
+      "ensures": [
+        "P000079"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-semimetric-perfect-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Semimetric covering properties",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "implication",
+      "title": "Semimetrizable spaces are perfect and have Gδ-diagonals",
+      "statement": "Every Hausdorff semimetrizable space has closed sets Gδ and has a Gδ-diagonal.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000102"
+      ],
+      "ensures": [
+        "P000132",
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetrizability-subspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Symmetric distance paragraph",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "construction",
+      "title": "Permanence of symmetrizability and semimetrizability",
+      "statement": "Open and closed subspaces of Hausdorff symmetrizable spaces remain symmetrizable, but arbitrary subspaces need not. Semimetrizability is hereditary.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-symmetric-not-submetacompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 277, Semimetric covering properties",
+      "pdf_pages": [
+        268,
+        268
+      ],
+      "kind": "existence",
+      "title": "Regular symmetrizable non-submetacompact space",
+      "statement": "There is a regular Hausdorff symmetrizable space that is not submetacompact.",
+      "properties": [
+        "P000005",
+        "P000104",
+        "~P000194"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Handbook of Set-Theoretic Topology, chapter 10"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-sigma-semimetric",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 278, σ-space paragraph",
+      "pdf_pages": [
+        269,
+        269
+      ],
+      "kind": "equivalence",
+      "title": "First countability characterizes semimetrizable σ-spaces",
+      "statement": "A Hausdorff σ-space is semimetrizable exactly when first countable.",
+      "properties": [],
+      "requires": [
+        "P000102"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is Hausdorff and is a σ-space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-sigma-symmetric",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 278, σ-space paragraph",
+      "pdf_pages": [
+        269,
+        269
+      ],
+      "kind": "equivalence",
+      "title": "Weak first countability characterizes symmetrizable σ-spaces",
+      "statement": "A Hausdorff σ-space is symmetrizable exactly when weakly first countable.",
+      "properties": [],
+      "requires": [
+        "P000104"
+      ],
+      "ensures": [
+        "P000228"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is Hausdorff and is a σ-space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-moore-sigma",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 278, σ-space paragraph",
+      "pdf_pages": [
+        269,
+        269
+      ],
+      "kind": "implication",
+      "title": "Moore spaces are σ-spaces",
+      "statement": "A Hausdorff Moore space is a σ-space.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000113"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-lindelof-semimetric-not-sigma",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 278, σ-space paragraph",
+      "pdf_pages": [
+        269,
+        269
+      ],
+      "kind": "existence",
+      "title": "Lindelöf semimetrizable non-σ-space",
+      "statement": "There exists a Lindelöf semimetrizable space without a σ-discrete network under equality of the bounding number and the continuum. The article also cites Michael’s construction under CH.",
+      "properties": [
+        "P000018",
+        "P000102",
+        "~P000177"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "𝔟 = 𝔠"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The paragraph gives CH and the weaker bounding-number equality, and explicitly concludes failure of the σ-discrete network condition. In the regular setting this is equivalent to failure of the σ-locally finite network condition."
+    },
+    {
+      "id": "enc_e-localcompact-gdelta-not-development",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 279, Gδ-diagonal examples",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "existence",
+      "title": "Locally compact Hausdorff space without a development",
+      "statement": "A locally compact Hausdorff space with a Gδ-diagonal need not be developable.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000106",
+        "~P000110"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-countablecompact-gdelta-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 279, Chaber paragraph",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "implication",
+      "title": "Gδ-diagonal and countable compactness imply metrizability",
+      "statement": "A Hausdorff countably compact space with a Gδ-diagonal is compact and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000106"
+      ],
+      "ensures": [
+        "P000016",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-countablycompact-pointcountable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 279, Point-countable bases paragraph",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "implication",
+      "title": "Point-countable bases metrize countably compact spaces",
+      "statement": "A Hausdorff countably compact space with a point-countable base is compact and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019"
+      ],
+      "ensures": [
+        "P000016",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Has a point-countable base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-cech-pointcountable-not-developable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 279, Davis example",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "existence",
+      "title": "Čech-complete space with point-countable base but no development",
+      "statement": "Davis constructed a Čech-complete space with a point-countable base which is not developable.",
+      "properties": [
+        "P000063",
+        "~P000110"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Has a point-countable base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-linearly-stratifiable-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-13",
+      "locator": "p. 283, dimension zero discussion",
+      "pdf_pages": [
+        274,
+        274
+      ],
+      "kind": "implication",
+      "title": "Linearly stratifiable spaces are paracompact",
+      "statement": "A linearly stratifiable space is paracompact and normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000030",
+        "P000013"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Linearly stratifiable in the article’s sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-ultraparacompact-strongly-zd",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-13",
+      "locator": "p. 283, dimension zero discussion",
+      "pdf_pages": [
+        274,
+        274
+      ],
+      "kind": "equivalence",
+      "title": "Ultraparacompactness from covering and dimension",
+      "statement": "A Tychonoff space is ultraparacompact exactly when paracompact and strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000146"
+      ],
+      "ensures": [
+        "P000030",
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is Tychonoff"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-ordered-td-metric-strong-zero",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-13",
+      "locator": "p. 284, non-Archimedean paragraph",
+      "pdf_pages": [
+        275,
+        275
+      ],
+      "kind": "equivalence",
+      "title": "Orderability and total disconnectedness characterize strong dimension zero in metric spaces",
+      "statement": "A metrizable space is strongly zero-dimensional exactly when it is linearly orderable and totally disconnected.",
+      "properties": [],
+      "requires": [
+        "P000217"
+      ],
+      "ensures": [
+        "P000133",
+        "P000047"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Read disconnectedness in the order topology. The article also supplies an equivalent compatible non-Archimedean metric criterion.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-metrizable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, §1, first consequences",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "implication",
+      "title": "A source of monotonically normal spaces",
+      "statement": "Metrizable spaces and subspaces of linearly ordered spaces are monotonically normal.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000109"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "This signature represents one of the two sufficient conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-generalized-ordered",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, §1, first consequences",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "implication",
+      "title": "A source of monotonically normal spaces",
+      "statement": "Metrizable spaces and subspaces of linearly ordered spaces are monotonically normal.",
+      "properties": [],
+      "requires": [
+        "P000154"
+      ],
+      "ensures": [
+        "P000109"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "This signature represents one of the two sufficient conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-consequences",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, §1, first consequences and Theorem 1",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "implication",
+      "title": "Monotone normality forces hereditary separation and shrinking",
+      "statement": "Monotonically normal spaces are hereditarily collectionwise normal and admit shrinkings of all open covers, hence are neither Dowker nor non-countably-paracompact.",
+      "properties": [],
+      "requires": [
+        "P000109"
+      ],
+      "ensures": [
+        "P000108",
+        "P000193",
+        "P000032",
+        "~P000127"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-permanence",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, §1, first consequences",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "construction",
+      "title": "Permanence of monotone normality",
+      "statement": "Subspaces and closed continuous images preserve monotone normality in the T₁ setting.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-paracompact",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, Theorem 1 and following paragraph",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "equivalence",
+      "title": "Stationary-set obstruction to paracompactness",
+      "statement": "A monotonically normal space is paracompact exactly when it has no closed subspace homeomorphic to a stationary subset of a regular uncountable cardinal.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Monotonically normal"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Read with the stationary-set clause in Theorem 1; the following sentence uses a looser paraphrase.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-compact-image",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "pp. 286–287, Nikiel conjecture and resolution paragraphs",
+      "pdf_pages": [
+        277,
+        278
+      ],
+      "kind": "construction",
+      "title": "Compact monotonically normal spaces as ordered images",
+      "statement": "The compact Hausdorff monotonically normal spaces are exactly the continuous images of compact LOTS in the compact Hausdorff category.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin’s solution of Nikiel’s conjecture, as cited"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-probabilistic-strong-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-15",
+      "locator": "pp. 289–290, Strong topology discussion",
+      "pdf_pages": [
+        280,
+        281
+      ],
+      "kind": "implication",
+      "title": "Metrization of probabilistic metric spaces",
+      "statement": "A probabilistic metric space with continuous triangle function has metrizable strong topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Strong topology of a probabilistic metric space with continuous triangle function"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-kappa-metrizable-cw",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-16",
+      "locator": "p. 293, κ-metrizability examples",
+      "pdf_pages": [
+        284,
+        284
+      ],
+      "kind": "implication",
+      "title": "κ-metrizability metrizes CW complexes",
+      "statement": "A κ-metrizable CW complex is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000240"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "κ-metrizable in the sense of Shchepin"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Suzuki, Tamano and Tanaka, article reference [16]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-kappa-metrizable-stratifiable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-16",
+      "locator": "p. 293, κ-metrizability examples",
+      "pdf_pages": [
+        284,
+        284
+      ],
+      "kind": "implication",
+      "title": "κ-metrizable stratifiable spaces are metrizable",
+      "statement": "A stratifiable space which is κ-metrizable is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Stratifiable",
+        "κ-metrizable in the sense of Shchepin"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Isiwata, article reference [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-hausdorff-metric-completeness",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-4",
+      "locator": "p. 249, §4, Hausdorff metric properties",
+      "pdf_pages": [
+        240,
+        240
+      ],
+      "kind": "construction",
+      "title": "Completeness of Hausdorff hyperspaces",
+      "statement": "For a metric space, its Hausdorff metric hyperspace of nonempty closed sets, allowing infinite distance, is complete exactly when the original metric is complete. Compactness and total boundedness also pass in both directions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-fine-metric-compact-derived",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-4",
+      "locator": "p. 250, u-normal topological criteria",
+      "pdf_pages": [
+        241,
+        241
+      ],
+      "kind": "equivalence",
+      "title": "Metrizability of the fine uniformity",
+      "statement": "A metrizable space admits a compatible metric making every real-valued continuous function uniformly continuous exactly when its set of nonisolated points is compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Space is metrizable"
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-monotone-nonacyclic",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-14",
+      "locator": "p. 286, acyclic monotonicity examples",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "existence",
+      "title": "Zero-dimensional separable monotonically normal space without a monotone compactification",
+      "statement": "There is a separable zero-dimensional monotonically normal space with no monotonically normal compactification and no acyclic monotone normality operator.",
+      "properties": [
+        "P000026",
+        "P000050",
+        "P000109"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "No monotonically normal compactification; no acyclic operator"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Article reference [8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-crowded-aleph1-baire-model",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-6",
+      "locator": "p. 255, §1, cardinality paragraph",
+      "pdf_pages": [
+        246,
+        246
+      ],
+      "kind": "nonexistence",
+      "title": "Consistent absence of a crowded regular Baire space of size ℵ₁",
+      "statement": "There are models of ZFC in which no crowded regular Hausdorff Baire space has size ℵ₁.",
+      "properties": [
+        "P000005",
+        "P000064",
+        "P000114",
+        "~P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A model with the Shelah–Todorcevic nonexistence result; the article does not specify its axioms here"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Shelah; Todorcevic"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-localcompact-pointcountable",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-12",
+      "locator": "p. 279, Point-countable bases paragraph",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "implication",
+      "title": "A point-countable base metrizes locally compact Hausdorff spaces",
+      "statement": "A locally compact Hausdorff space with a point-countable base is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Has a point-countable base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_e-perfect-normal-all-p",
+      "source": "encyclopedia-general-topology",
+      "unit": "e-3",
+      "locator": "p. 245, Theorem 17",
+      "pdf_pages": [
+        236,
+        236
+      ],
+      "kind": "implication",
+      "title": "Perfect normality and hereditary paracompact p-space structure",
+      "statement": "A perfectly normal Hausdorff space all of whose subspaces are paracompact p-spaces is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every subspace is a paracompact p-space in the generalized metric sense"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Source claims are unreviewed. The scope is pinned properties and useful constructions. Formula-heavy variants of generalized metrics and most analytic applications were screened rather than transcribed."
+  ]
+}

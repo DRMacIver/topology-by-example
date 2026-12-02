@@ -5,6 +5,15 @@ search, witness exporter and Lean certificate checker as one resumable job.
 It writes research artifacts to a managed output directory. Publication and
 changes to canonical content remain separate integration steps.
 
+Before commissioning a new construction or obstruction proof, query the
+[textbook result index](../notes/literature-index/README.md) with the unresolved
+property combination and relevant construction names. Its unformalised claims
+are research leads only: inspect the cited passage, check definitions and all
+hypotheses, and include the entry ID and exact reference in the proof brief.
+An empty result means the index found no lead, not that the combination is open
+or impossible. Accepted mathematics enters the existing formal workflow after
+proof checking; the index never supplies canonical premises.
+
 ## Run the current study
 
 From the repository root:

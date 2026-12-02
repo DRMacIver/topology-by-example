@@ -1,0 +1,2698 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_01_02",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch1",
+      "title": "Cardinal Functions I",
+      "locator": "pp. 1-62",
+      "pdf_pages": [
+        4,
+        63
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–14 and the example list. Spaces are nonempty, compact spaces Hausdorff, and T₃ includes T₁. Most purely combinatorial lemmas, estimates on families of functions and intermediate calculations are omitted except where useful for a transfer or obstruction."
+    },
+    {
+      "unit": "ch2",
+      "title": "Cardinal Functions II",
+      "locator": "pp. 63-110",
+      "pdf_pages": [
+        64,
+        109
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–8 and introduction. Follows Hodel’s conventions except the explicit suspension of Hausdorff compactness in §4. Forcing and tree lemmas are omitted where they only provide proofs of separately indexed topological conclusions."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_01_02-beta-omega-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 10, §2",
+      "pdf_pages": [
+        12,
+        12
+      ],
+      "kind": "construction",
+      "title": "Cardinality of the Stone–Čech compactification of the integers",
+      "statement": "An independent family of continuum many subsets of the discrete integers yields distinct ultrafilters for all binary assignments, giving exactly 2^𝔠 points in βω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-t0-cardinal-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 10, Theorem 3.1",
+      "pdf_pages": [
+        12,
+        12
+      ],
+      "kind": "implication",
+      "title": "Weight bounds the size of a T₀ space",
+      "statement": "The number of points of a T₀ space is at most 2 raised to its weight. In particular, second countability bounds its size by the continuum.",
+      "properties": [],
+      "requires": [
+        "P000001",
+        "P000027"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-separable-hausdorff-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 11, Theorem 3.2",
+      "pdf_pages": [
+        13,
+        13
+      ],
+      "kind": "implication",
+      "title": "Size of separable Hausdorff spaces",
+      "statement": "A separable Hausdorff space has at most 2^𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000026"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-regular-separable-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 11, Theorem 3.3",
+      "pdf_pages": [
+        13,
+        13
+      ],
+      "kind": "implication",
+      "title": "Weight of separable regular spaces",
+      "statement": "A separable regular space has a base of size at most 𝔠, since a regular open set is determined by its trace on a dense subset.",
+      "properties": [],
+      "requires": [
+        "P000011",
+        "P000026"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Weight ≤ 𝔠 has no mapped output.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-tightness-from-density",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 17, Theorem 3.8",
+      "pdf_pages": [
+        19,
+        19
+      ],
+      "kind": "implication",
+      "title": "Tightness from hereditary separability",
+      "statement": "Hereditary separability implies countable tightness. The chapter also shows that hereditary countable π-character bounds tightness by ℵ₀.",
+      "properties": [],
+      "requires": [
+        "P000180"
+      ],
+      "ensures": [
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-regular-separable-points-gdelta-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 18, Theorems 4.1–4.2",
+      "pdf_pages": [
+        20,
+        20
+      ],
+      "kind": "implication",
+      "title": "Size of regular separable spaces with Gδ points",
+      "statement": "A separable regular T₁ space with Gδ points has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000026",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-network-points-gdelta-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 18, Theorem 4.1",
+      "pdf_pages": [
+        20,
+        20
+      ],
+      "kind": "implication",
+      "title": "Network bound with Gδ points",
+      "statement": "A T₁ space with Gδ points and a network of size at most 𝔠 has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A nonempty space with a network of size at most 𝔠."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-first-countable-density-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 19, 4.4",
+      "pdf_pages": [
+        21,
+        21
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for first countable density size",
+      "statement": "A first countable Hausdorff space with a dense set of size at most 𝔠 has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000028"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty. A dense set has size at most 𝔠."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-arhangelskii",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 19, 4.5",
+      "pdf_pages": [
+        21,
+        21
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for arhangelskii",
+      "statement": "A first countable Lindelöf Hausdorff space has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000018"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-first-countable-ccc-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 20, 4.7",
+      "pdf_pages": [
+        22,
+        22
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for first countable ccc size",
+      "statement": "A first countable ccc Hausdorff space has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000029"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-spread-points-gdelta-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 20, 4.9",
+      "pdf_pages": [
+        22,
+        22
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for spread points gdelta size",
+      "statement": "A T₁ space with countable spread and Gδ points has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000197",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hereditary-lindelof-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 21, 4.10",
+      "pdf_pages": [
+        23,
+        23
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for hereditary lindelof size",
+      "statement": "A hereditarily Lindelöf Hausdorff space has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000131"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-weakly-lindelof-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 22, 4.13",
+      "pdf_pages": [
+        24,
+        24
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for weakly lindelof size",
+      "statement": "A first countable weakly Lindelöf normal Hausdorff space has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000007",
+        "P000028",
+        "P000062"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ccc-pi-character-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 25, 6.4",
+      "pdf_pages": [
+        27,
+        27
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for ccc pi character size",
+      "statement": "A ccc regular T₁ space of countable π-character with Gδ points has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000029",
+        "P000244",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-countable-spread-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 21, Theorem 4.12",
+      "pdf_pages": [
+        23,
+        23
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound from countable spread",
+      "statement": "A Hausdorff space of countable spread has at most 2^𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000197"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-spread-density-network",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 22–23, Theorems 5.1–5.3",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "kind": "construction",
+      "title": "Bounds from spread and bounded-size dense approximation",
+      "statement": "For Hausdorff X of spread at most κ there is a set of at most 2^κ points whose subsets of size at most κ have closures covering X. Hereditary density is at most 2^κ, and regular T₁ spaces also have a network of size at most 2^κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-regular-open-algebra-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 24–25, Theorems 6.1–6.2",
+      "pdf_pages": [
+        26,
+        27
+      ],
+      "kind": "construction",
+      "title": "Cellularity bounds the regular open algebra",
+      "statement": "The size of the regular open algebra is bounded by π-weight to the power cellularity. For regular spaces, weight is at most the size of this algebra, and the latter is bounded by π-character to the power cellularity.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-points-gdelta-first-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 25, 7.1",
+      "pdf_pages": [
+        27,
+        27
+      ],
+      "kind": "implication",
+      "title": "Compact points gdelta first countable",
+      "statement": "For compact Hausdorff spaces, character and pseudocharacter coincide, so Gδ points imply first countability.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000191"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-countable-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 26, 7.2",
+      "pdf_pages": [
+        28,
+        28
+      ],
+      "kind": "implication",
+      "title": "Compact countable metric",
+      "statement": "Countable compact Hausdorff spaces have a countable base and are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000057"
+      ],
+      "ensures": [
+        "P000027",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-network-base",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 26, 7.4",
+      "pdf_pages": [
+        28,
+        28
+      ],
+      "kind": "implication",
+      "title": "Compact network base",
+      "statement": "A compact Hausdorff space with a countable network has a countable base.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000182"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-diagonal-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 27, 7.6",
+      "pdf_pages": [
+        29,
+        29
+      ],
+      "kind": "implication",
+      "title": "Compact diagonal metric",
+      "statement": "A compact Hausdorff space with a Gδ diagonal is second countable and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000106"
+      ],
+      "ensures": [
+        "P000027",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-hs-pi-base",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 29, 7.14",
+      "pdf_pages": [
+        31,
+        31
+      ],
+      "kind": "implication",
+      "title": "Compact hs pi base",
+      "statement": "Every subspace of a hereditarily separable compact Hausdorff space has a countable π-base.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000180"
+      ],
+      "ensures": [
+        "P000243"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-spread-tightness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 29, 7.15",
+      "pdf_pages": [
+        31,
+        31
+      ],
+      "kind": "implication",
+      "title": "Compact spread tightness",
+      "statement": "Compact Hausdorff spaces of countable spread have countable tightness.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000197"
+      ],
+      "ensures": [
+        "P000081"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-metric-local-invariants",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 32, 8.1",
+      "pdf_pages": [
+        34,
+        34
+      ],
+      "kind": "implication",
+      "title": "Metric local invariants",
+      "statement": "Infinite metrizable spaces are first countable, have Gδ points, have a Gδ diagonal and have countable tightness and π-character.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000028",
+        "P000191",
+        "P000106",
+        "P000081",
+        "P000244"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is infinite."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-points-gdelta-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 26, Theorem 7.3",
+      "pdf_pages": [
+        28,
+        28
+      ],
+      "kind": "implication",
+      "title": "Size of compact spaces with Gδ points",
+      "statement": "A compact Hausdorff space with Gδ points has at most 𝔠 points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The sharper bound |X| ≤ 𝔠 is retained in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-point-countable-separator",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 27, Corollary 7.5",
+      "pdf_pages": [
+        29,
+        29
+      ],
+      "kind": "implication",
+      "title": "Separating covers of compact spaces",
+      "statement": "A compact Hausdorff space admitting a point-countable separating open cover is second countable and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000027",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A nonempty space with a point-countable separating open cover."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-tightness-pi-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 27–28, Theorems 7.8, 7.12–7.13",
+      "pdf_pages": [
+        29,
+        30
+      ],
+      "kind": "implication",
+      "title": "Hereditary π-character of compact spaces",
+      "statement": "Hereditary π-character equals tightness for a compact Hausdorff space. Thus every subspace of one with countable tightness has countable π-character. Tightness is also the supremum of the lengths of free sequences, rounded up to ℵ₀.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000081"
+      ],
+      "ensures": [
+        "P000244"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-perfectly-normal-pi-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 29–30, Theorem 7.17 and Corollary 7.18",
+      "pdf_pages": [
+        31,
+        32
+      ],
+      "kind": "implication",
+      "title": "π-weight of perfectly normal compact spaces",
+      "statement": "A compact Hausdorff space of spread κ has hereditary density at most κ⁺. A perfectly normal compact Hausdorff space therefore has a π-base of size at most ℵ₁.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000067"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-first-countable-dichotomy",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 31, Theorem 7.20",
+      "pdf_pages": [
+        33,
+        33
+      ],
+      "kind": "implication",
+      "title": "Size dichotomy for first countable compact spaces",
+      "statement": "An uncountable first countable compact Hausdorff space has exactly continuum many points.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003",
+        "P000028",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-beta-omega-profile",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 32–32, Example 7.22",
+      "pdf_pages": [
+        34,
+        34
+      ],
+      "kind": "existence",
+      "title": "Cardinal profile of βω",
+      "statement": "The Stone–Čech compactification of the discrete integers is compact Hausdorff, separable, ccc and has countable extent, π-weight and π-character. Its cardinality is 2^𝔠. Its spread, hereditary density, hereditary Lindelöf number, tightness, pseudocharacter and weight are 𝔠.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000026",
+        "P000029",
+        "P000198",
+        "P000243",
+        "P000244",
+        "P000059",
+        "~P000065",
+        "~P000197",
+        "~P000180",
+        "~P000131",
+        "~P000081",
+        "~P000191",
+        "~P000027",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-complete-metric-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 33–34, Theorems 8.2–8.3",
+      "pdf_pages": [
+        35,
+        36
+      ],
+      "kind": "implication",
+      "title": "Cardinality of completely metrizable spaces",
+      "statement": "A completely metrizable space of infinite weight κ has size κ or κ^ℵ₀. If every nonempty open set is infinite and has weight at least κ, the space has size at least κ^ℵ₀.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Arbitrary-weight cardinal alternatives remain in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-complete-separable-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 34, Theorem 8.3",
+      "pdf_pages": [
+        36,
+        36
+      ],
+      "kind": "implication",
+      "title": "Size of uncountable separable completely metrizable spaces",
+      "statement": "An uncountable separable completely metrizable space has cardinality 𝔠.",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000055",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Countable weight in the metric setting follows from separability.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-metric-closed-subsets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 34, Theorem 8.5",
+      "pdf_pages": [
+        36,
+        36
+      ],
+      "kind": "construction",
+      "title": "Numbers of closed sets in metric spaces",
+      "statement": "An infinite metrizable space of weight κ has 2^κ closed sets of full size. For ℵ₀ ≤ λ ≤ κ the number of closed sets of size λ is κ^λ. For κ < λ < |X| it is either zero or 2^κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hl-compact-subsets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 36, Theorem 9.1",
+      "pdf_pages": [
+        38,
+        38
+      ],
+      "kind": "implication",
+      "title": "Compact sets of hereditarily Lindelöf spaces",
+      "statement": "A hereditarily Lindelöf Hausdorff space has at most 𝔠 compact subsets.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000131"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The number of compact subsets is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-extent-point-countable-cover",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 37, Lemma 9.2",
+      "pdf_pages": [
+        39,
+        39
+      ],
+      "kind": "implication",
+      "title": "Countable subcovers of point-countable open covers",
+      "statement": "Each point-countable open cover of a T₁ space of countable extent has a countable subcover.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000198"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "A nonempty space and a point-countable open cover."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-extent-compact-subsets",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 37–38, Theorems 9.3–9.5",
+      "pdf_pages": [
+        39,
+        40
+      ],
+      "kind": "implication",
+      "title": "Compact sets of countable-extent spaces",
+      "statement": "A Hausdorff space of countable extent has at most 𝔠 compact subsets if it is perfect, has a Gδ diagonal, or admits a point-countable separating open cover.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000198"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "At least one of perfectness, a Gδ diagonal or a point-countable separating open cover."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The alternative hypotheses and number of compact subsets remain in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-jones-lemma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 39, Theorem 10.2",
+      "pdf_pages": [
+        41,
+        41
+      ],
+      "kind": "implication",
+      "title": "Closed discrete subspaces of normal separable spaces",
+      "statement": "In a normal space, the number of real-valued continuous functions is at least 2^|D| for every closed discrete D. If the space is separable, 2^|D| ≤ 𝔠.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000026"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The bound concerns the size of closed discrete subspaces, with no general countable bound in the stated result.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hewitt-marczewski-pondiczery",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 42, Theorem 11.2",
+      "pdf_pages": [
+        44,
+        44
+      ],
+      "kind": "construction",
+      "title": "Products of separable spaces",
+      "statement": "The product of at most 𝔠 nonempty separable spaces is separable. More generally, density at most κ is preserved by products of at most 2^κ such factors for each infinite κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ccc-product-conditions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 43, Corollary 11.3 and discussion preceding Theorem 11.6",
+      "pdf_pages": [
+        45,
+        45
+      ],
+      "kind": "construction",
+      "title": "When products of ccc spaces remain ccc",
+      "statement": "Products of separable spaces are ccc. Under MA(ℵ₁) arbitrary products of ccc spaces are ccc, whereas a Souslin line has a non-ccc square.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The last two claims have separate assumptions. The cited result on Souslin squares is attributed to Kurepa.",
+      "source_treatment": "stated",
+      "primary_references": [
+        "Kurepa [1950]",
+        "Kunen [1980, p. 61]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-product-cellularity",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 43–44, Theorems 11.6–11.7",
+      "pdf_pages": [
+        45,
+        46
+      ],
+      "kind": "construction",
+      "title": "Cellularity of products",
+      "statement": "The cellularity of a product of nonempty spaces is bounded by a common infinite bound for the cellularities of its finite subproducts. If all factors have cellularity at most κ, the full product has cellularity at most 2^κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-cantor-cube-profile",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 44, Example 11.8",
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "kind": "existence",
+      "title": "Cardinal profile of uncountable Cantor cubes",
+      "statement": "For every uncountable κ the Cantor cube 2^κ is compact Hausdorff, ccc and has countable extent. It has cardinality 2^κ, weight, spread, tightness, character and pseudocharacter κ, and density the least infinite λ for which κ ≤ 2^λ. In particular it is nonseparable when κ > 𝔠.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000029",
+        "P000198",
+        "P000050",
+        "~P000197",
+        "~P000081",
+        "~P000191",
+        "~P000028",
+        "~P000244",
+        "~P000131",
+        "~P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ is an uncountable cardinal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Example 11.8 gives the cardinal functions; the compact Hausdorff and clopen-base statements also follow from the named cube description. Nonseparability is restricted to κ > 𝔠 in the statement and is absent from the unconditional signature."
+    },
+    {
+      "id": "hb_01_02-countable-not-first-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 43, Example 11.4",
+      "pdf_pages": [
+        45,
+        45
+      ],
+      "kind": "existence",
+      "title": "Countable space without countable π-character",
+      "statement": "A countable dense subspace of the Cantor cube of weight 𝔠 is regular Hausdorff and at each point has π-character 𝔠.",
+      "properties": [
+        "P000005",
+        "P000057",
+        "~P000244",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-cellularity-attainment",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 45, Theorems 12.1–12.2",
+      "pdf_pages": [
+        47,
+        47
+      ],
+      "kind": "construction",
+      "title": "Attaining bounds on cellularity",
+      "statement": "An infinite Hausdorff space has infinitely many pairwise disjoint nonempty open sets. If its cellularity is singular, a disjoint family of that size exists.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-spread-attainment",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 47, Corollary 12.4 and Theorems 12.5–12.6",
+      "pdf_pages": [
+        49,
+        49
+      ],
+      "kind": "construction",
+      "title": "Attaining singular spread",
+      "statement": "A Hausdorff space of size at least κ has a discrete subspace of size κ for singular strong limit κ. For spread κ of countable cofinality, the chapter also gives attainment under its stronger Hausdorff separation condition, or under the separate cardinal and Martin-axiom hypotheses of Theorem 12.6.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the precise cardinal comparisons and scope of MA in Theorem 12.6.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-open-sets-cardinality-gch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 48, Theorem 13.1",
+      "pdf_pages": [
+        50,
+        50
+      ],
+      "kind": "implication",
+      "title": "Number of open sets under GCH",
+      "statement": "Under GCH and the existence of an inaccessible cardinal, the number of open sets of a Hausdorff space is a cardinal power of two.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [],
+      "assumptions": [
+        "GCH",
+        "An inaccessible cardinal exists"
+      ],
+      "conditions": [
+        "The space is nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The output is a cardinal qualification on the topology.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-cannot-omit-omega",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 49, Theorem 13.2",
+      "pdf_pages": [
+        51,
+        51
+      ],
+      "kind": "implication",
+      "title": "Countable closed subsets of small compact spaces",
+      "statement": "A compact Hausdorff space of size below 2^ℵ₁ cannot omit ℵ₀ as a closed-subspace cardinality.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "ℵ₀ < ",
+        "X",
+        " < 2^ℵ₁."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-regular-gdelta-countable-closed",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 50, Theorem 13.3",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "implication",
+      "title": "Countable closed subsets with Gδ points",
+      "statement": "An infinite regular T₁ space with Gδ points has |X|^ℵ₀ closed countably infinite subsets.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000191"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space is infinite."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The theorem expressly assumes infinitude and T₃ with countable pseudocharacter, i.e. Gδ points with the chapter conventions."
+    },
+    {
+      "id": "hb_01_02-separable-large-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 50, Example 14.2",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "existence",
+      "title": "Separable Hausdorff spaces with very large weight",
+      "statement": "For every infinite κ there is a Hausdorff space of density κ and weight 2^(2^(2^κ)). At κ = ℵ₀ this gives a separable Hausdorff space that is not second countable.",
+      "properties": [
+        "P000003",
+        "P000026",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Juhász and Kunen [1973]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR flattens the nested exponents in the weight formula.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-large-regular-ccc-countably-tight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 50, Example 14.3",
+      "pdf_pages": [
+        52,
+        52
+      ],
+      "kind": "existence",
+      "title": "Large ccc countably tight spaces with Gδ points",
+      "statement": "For each infinite cardinal κ there is a regular T₁ space of size κ that is ccc and countably tight, with Gδ points. In particular these can have size above 2^𝔠.",
+      "properties": [
+        "P000005",
+        "P000029",
+        "P000081",
+        "P000191",
+        "~P000059"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "For the listed profile take κ > 2^𝔠."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-double-arrow",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.4",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "The double arrow space",
+      "statement": "The double arrow space is first countable, compact Hausdorff, hereditarily Lindelöf and hereditarily separable. It has cardinality and weight 𝔠, so it is not second countable.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000028",
+        "P000131",
+        "P000180",
+        "P000065",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-double-arrow-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.5",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "Compact first countable space of large spread",
+      "statement": "The square of the double arrow space gives a separable first countable compact Hausdorff space with countable π-weight and spread and weight 𝔠.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000026",
+        "P000028",
+        "P000243",
+        "P000065",
+        "~P000197",
+        "~P000027"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-tangent-disc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.6",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "A nonnormal separable Moore space",
+      "statement": "The tangent-disc space is a separable nonnormal Moore space with cardinality, spread, weight and Lindelöf number all equal to 𝔠.",
+      "properties": [
+        "P000113",
+        "P000026",
+        "~P000013",
+        "~P000018",
+        "~P000027",
+        "~P000197",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-sierpinski-l-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.7",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "A Hausdorff L-space construction",
+      "statement": "Refining the real line by deleting countable sets from usual open sets gives a hereditarily Lindelöf Hausdorff space that is not separable.",
+      "properties": [
+        "P000131",
+        "P000003",
+        "~P000026",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-sierpinski-s-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.8",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "A Hausdorff S-space construction",
+      "statement": "On a subset of the reals indexed by ω₁, adjoin initial segments of the indexing as open sets. The resulting Hausdorff space is hereditarily separable and fails to be Lindelöf.",
+      "properties": [
+        "P000180",
+        "P000003",
+        "~P000018",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hajnal and Juhász [1968]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-suslin-compact-l-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 51, Example 14.9",
+      "pdf_pages": [
+        53,
+        53
+      ],
+      "kind": "existence",
+      "title": "A compact L-space from a Souslin line",
+      "statement": "A Souslin line gives a compact Hausdorff hereditarily Lindelöf space that is not separable.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A Souslin line exists."
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ch-point-countable-base-l-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example 14.11",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "A point-countable-base L-space under CH",
+      "statement": "CH gives a hereditarily Lindelöf regular T₁ space with a point-countable base that is not separable.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "P000028",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "The example has a point-countable base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ostaszewski",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example 14.12",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "Ostaszewski’s countably compact noncompact example",
+      "statement": "Diamond gives a countably compact, perfectly normal, locally compact, hereditarily separable space that is not compact.",
+      "properties": [
+        "P000019",
+        "P000015",
+        "P000180",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Diamond (◇)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Local compactness is left in prose here because no local-compactness convention was specified for the claim.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The principle appears as “0” in OCR; the cited Ostaszewski construction is described in chapter 7.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-fedorcuk",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example 14.13",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "Fedorčuk’s large compact example",
+      "statement": "Diamond gives a compact Hausdorff, hereditarily normal, hereditarily separable space with countable π-weight that is not hereditarily Lindelöf. Every infinite closed subspace has 2^𝔠 points.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000014",
+        "P000180",
+        "P000243",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Diamond (◇)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fedorčuk [1975]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR misreads the diamond glyph and flattens the exponent on the cardinal of infinite closed sets.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ch-perfectly-normal-s-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example labelled 14.5 after 14.14",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "A perfectly normal S-space under CH",
+      "statement": "CH gives a hereditarily separable, perfectly normal, locally compact non-Lindelöf space, attributed to Juhász, Kunen and Rudin.",
+      "properties": [
+        "P000180",
+        "P000015",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Local compactness is left in prose because the claim gives no local-compactness convention.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-comfort-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example 14.16",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "Small countably compact space of larger weight",
+      "statement": "For each infinite κ with κ^ℵ₀ = κ there is a countably compact regular T₁ space of size κ and weight strictly greater than κ.",
+      "properties": [
+        "P000019",
+        "P000005"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ^ℵ₀ = κ."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR flattens the exponent in the hypothesis.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-beta-remainder-omission",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch1",
+      "locator": "p. 52, Example 14.17",
+      "pdf_pages": [
+        54,
+        54
+      ],
+      "kind": "existence",
+      "title": "A compact remainder omitting a singular cardinal",
+      "statement": "For singular strong limit κ of countable cofinality, the Stone–Čech remainder of discrete κ has more than κ points and no closed subspace of size κ.",
+      "properties": [
+        "P000016",
+        "P000003"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ is a singular strong limit of countable cofinality."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-gdelta-points-above-density",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 65–66, Theorem 1.0",
+      "pdf_pages": [
+        65,
+        66
+      ],
+      "kind": "existence",
+      "title": "Zero-dimensional spaces larger than their density",
+      "statement": "For every infinite regular κ there is a zero-dimensional Hausdorff space of density κ and cardinality κ⁺ whose points are Gδ. The construction makes κ points isolated and attaches one point per member of an almost disjoint family, with neighborhoods selected by countably incomplete uniform ultrafilters.",
+      "properties": [
+        "P000050",
+        "P000003",
+        "P000191",
+        "P000139"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ is an infinite regular cardinal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-generalized-suslin-ordered-example",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 66–67, Theorem 1.1",
+      "pdf_pages": [
+        66,
+        67
+      ],
+      "kind": "existence",
+      "title": "A generalized ordered space from an ℵ₁-Suslin line",
+      "statement": "Under CH, an ℵ₁-Suslin line yields a generalized ordered space by taking points of countable left character and using half-open intervals. The resulting hereditarily collectionwise normal space has cardinality above ℵ₁, both cellularity and spread equal to ℵ₁, and countable character and pseudocharacter.",
+      "properties": [
+        "P000005",
+        "P000108",
+        "~P000029",
+        "~P000197",
+        "P000028",
+        "P000191",
+        "~P000057",
+        "~P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH",
+        "An ℵ₁-Suslin line exists."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The exact cellularity, spread and strict lower cardinal bound remain in the statement; the displayed profile absent on p. 66 is repeated on p. 67.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-consistent-large-lindelof-gdelta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 68–74, Theorem 1.6, Lemma 1.5 and Theorem 1.12",
+      "pdf_pages": [
+        68,
+        74
+      ],
+      "kind": "existence",
+      "title": "Consistently large Lindelöf spaces with Gδ points",
+      "statement": "Relative to consistency of ZF, there is a model of ZFC and CH containing zero-dimensional Hausdorff ccc Lindelöf spaces of size ℵ₂ with Gδ points. The construction uses two topologies from a generic flexible binary function.",
+      "properties": [
+        "P000050",
+        "P000003",
+        "P000029",
+        "P000018",
+        "P000191",
+        "~P000065",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Relative consistency over ZF of ZFC + CH + the specified flexible-function forcing outcome."
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-lindelof-gdelta-large-cardinals",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 74, Proposition 1.13",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "implication",
+      "title": "Large cardinal bound for Lindelöf spaces with Gδ points",
+      "statement": "A Lindelöf space with Gδ points has size less than the first measurable cardinal, if one exists, and its size cannot be weakly compact.",
+      "properties": [],
+      "requires": [
+        "P000018",
+        "P000191"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The size consequences are outside the property vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-historical-lindelof-gdelta-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 74, Discussion following Proposition 1.13",
+      "pdf_pages": [
+        74,
+        74
+      ],
+      "kind": "open-question",
+      "title": "Historical cardinal bound problem for Lindelöf spaces with Gδ points",
+      "statement": "The chapter asks for the precise cardinality bound for regular or Hausdorff Lindelöf spaces with Gδ points.",
+      "properties": [
+        "P000003",
+        "P000018",
+        "P000191"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Historical formulation and status only.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-pfa-spread-cardinality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 74–75, Theorem 2.1 and Lemmas 2.3–2.4",
+      "pdf_pages": [
+        74,
+        75
+      ],
+      "kind": "implication",
+      "title": "Size of countable-spread Hausdorff spaces under PFA",
+      "statement": "PFA implies that a Hausdorff space of countable spread has at most 𝔠 points. The proof gives hereditary weak Lindelöfness under the auxiliary principle (H), itself a consequence of PFA. A hereditarily weakly Lindelöf Hausdorff space has Gδ points.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000197"
+      ],
+      "ensures": [
+        "P000059",
+        "P000062",
+        "P000191"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The hereditary weak-Lindelöf condition and sharper size bound remain in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hereditary-weak-lindelof-gdelta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 75, Lemma 2.3",
+      "pdf_pages": [
+        75,
+        75
+      ],
+      "kind": "implication",
+      "title": "Gδ points from hereditary weak Lindelöfness",
+      "statement": "A Hausdorff space is of countable pseudocharacter if every subspace is weakly Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [
+        "P000191"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every subspace is weakly Lindelöf."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hfd-transfer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 76, Proposition 2.6",
+      "pdf_pages": [
+        76,
+        76
+      ],
+      "kind": "construction",
+      "title": "Hereditary separability of HFD subspaces of a Cantor cube",
+      "statement": "If every countably infinite subset of X is dense on a co-countable tail of the coordinates of its Cantor cube, then X is hereditarily separable. The proposition also gives a hereditary collectionwise normality test using countable modifications into a Σ-product.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the exact additional conditions on the countable modifications before applying the normality test.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-consistent-large-hfd",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 77–78, Theorems 2.8–2.9 and Corollary 2.10",
+      "pdf_pages": [
+        77,
+        78
+      ],
+      "kind": "existence",
+      "title": "Consistently large hereditarily separable and collectionwise normal space",
+      "statement": "A Cohen forcing construction gives a hereditarily collectionwise normal, hereditarily separable space of countable spread and cardinality 2^𝔠 under the cardinal conditions in Corollary 2.10.",
+      "properties": [
+        "P000108",
+        "P000180",
+        "P000197",
+        "P000059",
+        "~P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "The forcing model of Theorems 2.8–2.9, with λ = 2^κ as in Corollary 2.10."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the flattened exponent identities and the regularity assumptions on κ and λ in the forcing construction.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-hfd-right-separated",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 78, Theorem 2.11",
+      "pdf_pages": [
+        78,
+        78
+      ],
+      "kind": "existence",
+      "title": "Right-separated hereditarily separable space from an HFD set",
+      "statement": "An HFD subset of 2^κ of size κ gives a right-separated hereditarily separable subset of the same cube of size, weight, and hereditary Lindelöf number all κ. For uncountable κ, the result is not hereditarily Lindelöf.",
+      "properties": [
+        "P000180",
+        "P000050",
+        "P000003",
+        "~P000131"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "κ is uncountable and 2^κ contains an HFD subset of size κ."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-cohen-ccc-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 80, Theorem 3.1",
+      "pdf_pages": [
+        80,
+        80
+      ],
+      "kind": "existence",
+      "title": "A non-ccc compact product after adding Cohen reals",
+      "statement": "Adding κ Cohen reals for uncountable κ gives a product of two compact Hausdorff extremally disconnected zero-dimensional ccc spaces whose cellularity is κ. This product is compact Hausdorff and not ccc.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000050",
+        "~P000029"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Generic extension obtained by adding κ Cohen reals."
+      ],
+      "conditions": [
+        "κ is an uncountable cardinal in the ground model."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ma-ccc-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 81, Remark 3.2",
+      "pdf_pages": [
+        81,
+        81
+      ],
+      "kind": "construction",
+      "title": "Products of ccc spaces under MA(ℵ₁)",
+      "statement": "Under MA(ℵ₁), an arbitrary product of ccc spaces is ccc.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA(ℵ₁)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-consistent-lindelof-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 81, Theorem 3.3",
+      "pdf_pages": [
+        81,
+        81
+      ],
+      "kind": "existence",
+      "title": "Consistently non-Lindelöf product of Lindelöf spaces",
+      "statement": "Relative to consistency of ZF, there is a model of ZFC and CH with two zero-dimensional Hausdorff Lindelöf spaces whose product has Lindelöf number ℵ₂. The product is a zero-dimensional Hausdorff non-Lindelöf space.",
+      "properties": [
+        "P000050",
+        "P000003",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Relative consistency over ZF of ZFC + CH + the product counterexample."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR misreads the separation subscript; verify it against the definition of the factor topologies.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-t1-pseudocharacter-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 82, Theorem 4.1",
+      "pdf_pages": [
+        82,
+        82
+      ],
+      "kind": "implication",
+      "title": "Cardinality bound for compact T₁ spaces",
+      "statement": "A compact T₁ space has cardinality at most two to its pseudocharacter. In particular, one with Gδ points has size at most 𝔠.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000002",
+        "P000191"
+      ],
+      "ensures": [
+        "P000059"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Chapter 2 §4 explicitly suspends the general Hausdorff convention for compactness. The sharper cardinal bound remains in the statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-t1-gdelta-dichotomy",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 84, Theorem 4.4",
+      "pdf_pages": [
+        84,
+        84
+      ],
+      "kind": "implication",
+      "title": "Size dichotomy for compact T₁ spaces with Gδ points",
+      "statement": "An uncountable compact T₁ space with Gδ points has cardinality 𝔠.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000002",
+        "P000191",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Chapter 2 §4 explicitly suspends the general Hausdorff convention for compactness.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-compact-cardinals-tree-transfer",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 84, Definition 4.5 and Theorem 4.6",
+      "pdf_pages": [
+        84,
+        84
+      ],
+      "kind": "construction",
+      "title": "Tree criteria for compact cardinality dichotomies under CH",
+      "statement": "In the section’s setting, the assertion that compact Hausdorff spaces of weight ℵ₁ have size ℵ₁ or 2^ℵ₁ is equivalent to every tree of size ℵ₁ having at most ℵ₁ or exactly 2^ℵ₁ maximal branches. The analogous assertion for character ℵ₁ is equivalent to the weight assertion together with every ℵ₂-Aronszajn tree having 2^ℵ₁ maximal branches.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH",
+        "2^ℵ₁ > ℵ₂ (standing assumption in §4)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The scan confirms maximal chains and the ℵ₂-Aronszajn criterion. The section also explicitly imposes 2^ℵ₁ > ℵ₂."
+    },
+    {
+      "id": "hb_01_02-compact-cardinal-dichotomies-model",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 88–89, Theorems 4.8 and 4.10",
+      "pdf_pages": [
+        88,
+        89
+      ],
+      "kind": "implication",
+      "title": "Consistency strength for compact cardinality dichotomies",
+      "statement": "A specified Lévy-collapse product over a GCH ground model yields the stated weight-ℵ₁ dichotomy from an inaccessible cardinal and the character-ℵ₁ dichotomy from a weakly compact cardinal. With CH and 2^ℵ₁ > ℵ₂, the respective dichotomies imply that ℵ₂ is inaccessible or weakly compact in L.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [],
+      "assumptions": [
+        "For the forward claims: the forcing extension Q(κ, λ) over a GCH ground model, with κ inaccessible or weakly compact respectively.",
+        "For the converse claims: CH and 2^ℵ₁ > ℵ₂."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check cardinal comparisons in the converse and the exact collapse assumptions before reuse.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-subbase-lindelof-consistency",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 93, Proposition 5.5 and the discussion on pp. 89–90",
+      "pdf_pages": [
+        93,
+        93
+      ],
+      "kind": "construction",
+      "title": "Relative consistency of a subbase Lindelöf principle",
+      "statement": "The chapter gives consistency of CH with the subbase Lindelöf principle D(ω₂), and consistency of CH with its failure relative to a weakly compact cardinal. This is used in discussing cardinalities of Lindelöf spaces with Gδ points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH, with the failure result relative to a weakly compact cardinal."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the book’s definition of D(ω₂) and the displayed topological consequence in Theorem 5.1 before application.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-gch-cardinal-omission",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 94–95, Proposition 6.3, Theorem 6.4 and Corollary 6.6",
+      "pdf_pages": [
+        94,
+        95
+      ],
+      "kind": "existence",
+      "title": "Zero-dimensional spaces omitting closed-subspace cardinalities",
+      "statement": "Under GCH, for every infinite κ a zero-dimensional Hausdorff space of larger size has no closed subset of size κ. Under V = L the chapter gives simultaneous omission of κ and κ⁺. The proof uses full κ-HFD sets, whose closed subsets are smaller than κ or of full size.",
+      "properties": [
+        "P000050",
+        "P000003"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "GCH for one omitted cardinal; V = L for the simultaneous omission claim."
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-forced-gdelta-omission",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 96, Theorem 6.8",
+      "pdf_pages": [
+        96,
+        96
+      ],
+      "kind": "existence",
+      "title": "A space with Gδ points omitting the continuum",
+      "statement": "In the specified forcing extension of a CH ground model there is a zero-dimensional T₁ space with Gδ points and size above the extension’s continuum, with no closed subset of size continuum.",
+      "properties": [
+        "P000050",
+        "P000002",
+        "P000191",
+        "~P000065",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH in the ground model; generic for the product H(λ) × H(κ × κ) of countable-function forcings, with ω₁ < λ < κ."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR separation subscript and extension cardinal exponent need visual confirmation.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-ordinal-subspace-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 98, Proposition 7.1",
+      "pdf_pages": [
+        98,
+        98
+      ],
+      "kind": "implication",
+      "title": "Character of a countable ordinal subspace",
+      "statement": "In a first countable space the neighborhood character of a subspace homeomorphic to a countably infinite ordinal is countable when the ordinal has a last element and exceeds ℵ₀ when the ordinal has no last element and the subspace is nowhere dense.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The subspace is homeomorphic to a countably infinite ordinal with its order topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-omega1-subspace-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 99–100, Theorems 7.2–7.3",
+      "pdf_pages": [
+        99,
+        100
+      ],
+      "kind": "construction",
+      "title": "Forcing bounds for the neighborhood character of ω₁",
+      "statement": "Diamond-plus gives a first countable space with a copy of ω₁ of neighborhood character greater than ℵ₁. In the stated Lévy collapse of an inaccessible over a GCH ground model, every such subspace of a first countable space has character at most ℵ₁.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Diamond-plus for the example.",
+        "GCH ground model with an inaccessible and its stated Lévy collapse for the bound."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-small-diagonal-metrizable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 102, Theorem 7.5",
+      "pdf_pages": [
+        102,
+        102
+      ],
+      "kind": "implication",
+      "title": "Compact small-diagonal metrizability in a forcing model",
+      "statement": "Under CH and the bound ℵ₁ on the neighborhood character of every copy of ω₁ in a first countable space, every compact Hausdorff space with a small diagonal is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "CH",
+        "The neighborhood-character bound for copies of ω₁ in first countable spaces, as in the extension of Theorem 7.3."
+      ],
+      "conditions": [
+        "The space has a small diagonal."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Extra qualifications remain in the statement and conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_01_02-spread-not-attained",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch2",
+      "locator": "p. 105, Theorem 8.1",
+      "pdf_pages": [
+        105,
+        105
+      ],
+      "kind": "existence",
+      "title": "Singular spread not attained",
+      "statement": "The existence of a first countable Luzin space, together with the displayed lower bound on the continuum, gives a zero-dimensional Hausdorff space of spread ℵ_{ω₁} without any discrete subspace of that size.",
+      "properties": [
+        "P000050",
+        "P000003",
+        "~P000197"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "2^ℵ₀ ≥ ℵ_{ω₁}",
+        "A first countable Luzin space exists."
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the size and inequality in the continuum hypothesis and the spread, since the OCR flattens both subscript and exponent.",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "All statements are historical source claims. Relative consistency and exact cardinal conditions remain attached to the individual results. Formulas needing image verification are marked individually."
+  ]
+}

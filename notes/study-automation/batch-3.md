@@ -35,8 +35,11 @@ Both mathematical parcels were independently reviewed and promoted together.
 Their exact recipes, proofs and reviewed fingerprints are retained in the scratch
 handbacks. Full inventory propagation found exactly nine additional patterns:
 436 ZFC witness candidates among the unchanged 1,077 projected candidates.
-The refreshed complete certificate is being checked; generated results are not
-credited as a successful integration gate.
+The refreshed complete certificate passed Lean: **436 checked ZFC patterns**.
+All three generated modules passed in 673.255 seconds. A fresh run with only
+tracked recipes reproduced the exact three sources and manifest in 6.992 seconds.
+Recording five newly preferred recipes then refreshing the richer run reused
+the checked compiled artifacts rather than recompiling them.
 
 ## Conditional acceptance and cost
 
@@ -67,10 +70,27 @@ full-state cache equivalence, shared budgets, interrupted resumptions and protec
 input paths. One clean Lean build passed in 229.891 seconds and lint in 19.147
 seconds, with frozen input hashes unchanged. The single full Python/site gate
 passed **1,143 tests in 281.24 seconds**, including content, generator freshness
-and both publication modes. The refreshed unconditional proof bundle is running.
-The conditional witness batch will then be checked separately, retaining the ZFC
-certificate; the cover is not rebuilt for each assumption context. Both CI workflows
-for the preceding checkpoint passed, checked asynchronously.
+and both publication modes. The conditional witness batch was checked separately
+in parallel with the larger unconditional certificate, using the identical
+portable projection. Both CI workflows for the preceding checkpoint passed,
+checked asynchronously.
+
+The 15-pattern conditional certificate failed for one selected witness: the sum
+of the Dieudonné plank and Nyikos's space. The plank's factors inhabit different
+Lean universes, but the existing paracompact-product theorem unnecessarily ties
+both carrier universes together. The generated template therefore cannot apply
+that theorem to this carrier. The checker correctly rejected the batch and
+retained zero new conditional credit. Generalize this shared theorem and check
+the whole conditional batch again; do not weaken its existential statement or
+add axioms. The five earlier checked diamond results are not retracted.
+
+The next integration also has a reviewed open-extension arc package with four
+worker-checked additional patterns. Publication of an explicitly incomplete
+sparse study can reuse the current certificate bodies, but needs a narrow schema
+opt-in, separate conditional outcomes and current exporter endpoints for carriers
+depending on axioms. Unclassified candidates must remain distinct from researched
+open questions. Keep these changes in a coherent next batch before another full
+validation gate.
 
 ## Bounded research checks
 

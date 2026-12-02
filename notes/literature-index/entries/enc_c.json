@@ -1,0 +1,3476 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "enc_c",
+  "source": "encyclopedia-general-topology",
+  "coverage": [
+    {
+      "unit": "c-1",
+      "title": "Continuous and topological mappings",
+      "locator": "pp. 83-85",
+      "pdf_pages": [
+        79,
+        81
+      ],
+      "status": "screened",
+      "notes": "Basic mapping and invariance criteria. The later descriptions concern coordinate systems and related basic constructions."
+    },
+    {
+      "unit": "c-2",
+      "title": "Open maps",
+      "locator": "pp. 86-88",
+      "pdf_pages": [
+        82,
+        84
+      ],
+      "status": "screened",
+      "notes": "Metric convention unless otherwise stated. Much of the article concerns light open maps, branch sets and manifolds rather than unary signatures."
+    },
+    {
+      "unit": "c-3",
+      "title": "Closed maps",
+      "locator": "pp. 89-91",
+      "pdf_pages": [
+        85,
+        87
+      ],
+      "status": "screened",
+      "notes": "Closed continuous surjections are distinguished from perfect, hereditarily quotient and tri-quotient maps. The introductory catalogue includes class-specific hypotheses."
+    },
+    {
+      "unit": "c-4",
+      "title": "Perfect maps",
+      "locator": "pp. 92-96",
+      "pdf_pages": [
+        88,
+        92
+      ],
+      "status": "screened",
+      "notes": "Hausdorff convention. Inverse preservation and preservation to the image have different conditions. Inconsistent-looking claims about realcompactness were not used as unconditional transfers."
+    },
+    {
+      "unit": "c-5",
+      "title": "Cell-like maps",
+      "locator": "pp. 97-99",
+      "pdf_pages": [
+        93,
+        95
+      ],
+      "status": "screened",
+      "notes": "Metrizable spaces throughout; cell-like and cellular refer to fibers and their embeddings. Remaining material on shape and simple homotopy is specialized."
+    },
+    {
+      "unit": "c-6",
+      "title": "Extensions of maps",
+      "locator": "pp. 100-102",
+      "pdf_pages": [
+        96,
+        98
+      ],
+      "status": "screened",
+      "notes": "Extenders and pseudometric extension are auxiliary predicates. Metrizable and other ambient categories are kept in the statements."
+    },
+    {
+      "unit": "c-7",
+      "title": "Topological embeddings (universal spaces)",
+      "locator": "pp. 103-106",
+      "pdf_pages": [
+        99,
+        102
+      ],
+      "status": "screened",
+      "notes": "Universal statements are restricted to the stated weight, dimension and ambient categories. No dimension-zero identification is inferred in arbitrary spaces."
+    },
+    {
+      "unit": "c-8",
+      "title": "Continuous selections",
+      "locator": "pp. 107-109",
+      "pdf_pages": [
+        103,
+        105
+      ],
+      "status": "screened",
+      "notes": "The article chiefly uses paracompact domains, closed values and completely metrizable ranges. Its zero dimension is covering dimension."
+    },
+    {
+      "unit": "c-9",
+      "title": "Multivalued functions",
+      "locator": "pp. 110-112",
+      "pdf_pages": [
+        106,
+        108
+      ],
+      "status": "screened",
+      "notes": "Selection theorems depend on the exact allowed families of values. Fixed-point results for multifunctions are not identified with the fixed point property for single-valued maps."
+    },
+    {
+      "unit": "c-10",
+      "title": "Applications of the Baire Category Theorem to real analysis",
+      "locator": "pp. 113-116",
+      "pdf_pages": [
+        109,
+        112
+      ],
+      "status": "screened",
+      "notes": "The article mainly applies category to differentiation, real functions and descriptive phenomena. The ordinary space-level Baire principle is indexed."
+    },
+    {
+      "unit": "c-11",
+      "title": "Absolute retracts",
+      "locator": "pp. 117-121",
+      "pdf_pages": [
+        113,
+        117
+      ],
+      "status": "screened",
+      "notes": "Absolute retract and extensor notions depend on the ambient class; metric and compact metric claims are distinct."
+    },
+    {
+      "unit": "c-12",
+      "title": "Extensors",
+      "locator": "pp. 122-125",
+      "pdf_pages": [
+        118,
+        121
+      ],
+      "status": "screened",
+      "notes": "ANE and AE are relative to classes of spaces. The later homological extension-dimension calculations have no direct signed property mapping."
+    },
+    {
+      "unit": "c-13",
+      "title": "Generalized continuities",
+      "locator": "pp. 126-130",
+      "pdf_pages": [
+        122,
+        126
+      ],
+      "status": "screened",
+      "notes": "Main subject is classes of real-valued maps rather than unary predicates on spaces. Baire class one does not mean the domain has the Baire property."
+    },
+    {
+      "unit": "c-14",
+      "title": "Spaces of functions in pointwise convergence",
+      "locator": "pp. 131-137",
+      "pdf_pages": [
+        127,
+        133
+      ],
+      "status": "screened",
+      "notes": "Tychonoff throughout. Pointwise, compact-open and uniform function-space topologies are distinguished."
+    },
+    {
+      "unit": "c-15",
+      "title": "RadonÐNikod˛m compacta",
+      "locator": "pp. 138-139",
+      "pdf_pages": [
+        134,
+        135
+      ],
+      "status": "screened",
+      "notes": "RN and quasi-RN are auxiliary classes, distinct from the pinned Corson and Eberlein properties."
+    },
+    {
+      "unit": "c-16",
+      "title": "Corson compacta",
+      "locator": "pp. 140-141",
+      "pdf_pages": [
+        136,
+        137
+      ],
+      "status": "screened",
+      "notes": "Hausdorff throughout. The defining Sigma product uses at most countable support. Iterated pointwise constructions and hereditary covering claims retain their scope."
+    },
+    {
+      "unit": "c-17",
+      "title": "Rosenthal compacta",
+      "locator": "pp. 142-144",
+      "pdf_pages": [
+        138,
+        140
+      ],
+      "status": "screened",
+      "notes": "Compact subspaces of pointwise Baire-one functions on Polish spaces. Premetric degree is a bound on fibers, not a pinned unary metric property."
+    },
+    {
+      "unit": "c-18",
+      "title": "Eberlein compacta",
+      "locator": "pp. 145-146",
+      "pdf_pages": [
+        141,
+        142
+      ],
+      "status": "screened",
+      "notes": "Weakly compact Banach subspaces and their topological characterizations. Compactness and Tychonoff assumptions for the pointwise examples retained."
+    },
+    {
+      "unit": "c-19",
+      "title": "Topological entropy",
+      "locator": "pp. 147-149",
+      "pdf_pages": [
+        143,
+        145
+      ],
+      "status": "screened",
+      "notes": "Entropy of continuous systems, entropy equivalences and calculations; no useful unary property consequence was identified in this screening."
+    },
+    {
+      "unit": "c-20",
+      "title": "Function spaces",
+      "locator": "pp. 150-151",
+      "pdf_pages": [
+        146,
+        147
+      ],
+      "status": "screened",
+      "notes": "Uses separate pointwise, uniform and compact-open topologies. Currying terminology describes conditions on topologies of function spaces."
+    }
+  ],
+  "entries": [
+    {
+      "id": "enc_c-continuity-bases",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-1",
+      "locator": "p. 83; Continuous mappings",
+      "pdf_pages": [
+        79,
+        79
+      ],
+      "kind": "construction",
+      "title": "Testing continuity using bases",
+      "statement": "Continuity is equivalent to openness of all inverse images of members of a basis, or of a subbasis, for the codomain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-embedding-image",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-1",
+      "locator": "p. 84; Topological mappings",
+      "pdf_pages": [
+        80,
+        80
+      ],
+      "kind": "construction",
+      "title": "Embedding criterion and topological invariance",
+      "statement": "An embedding is a homeomorphism onto the image with the subspace topology. Topological properties such as first countability, normality and paracompactness are invariant under homeomorphism.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-open-quotient",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-2",
+      "locator": "p. 86; §1, definitions and basic results",
+      "pdf_pages": [
+        82,
+        82
+      ],
+      "kind": "construction",
+      "title": "Open and closed quotient maps",
+      "statement": "A continuous open or closed surjection is a quotient map. For a quotient map, openness or closedness can be tested by openness or closedness of saturations of the corresponding subsets of the domain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-light-peano",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-2",
+      "locator": "p. 87; Theorem 9",
+      "pdf_pages": [
+        83,
+        83
+      ],
+      "kind": "construction",
+      "title": "Open light maps of Peano continua",
+      "statement": "A light surjection between Peano continua is open exactly when it has the covering homotopy property for points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Light here refers to the fibers, not to a unary property of the domain."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Floyd [7]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-circle-open-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-2",
+      "locator": "p. 87; Theorem 13",
+      "pdf_pages": [
+        83,
+        83
+      ],
+      "kind": "construction",
+      "title": "Open continuous images of a circle",
+      "statement": "A nonconstant open continuous image of a circle is either a circle or an arc, and the article describes the map up to topological equivalence in both cases.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Whyburn [19]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-closed-cover-preserve",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 89; Closed images",
+      "pdf_pages": [
+        85,
+        85
+      ],
+      "kind": "construction",
+      "title": "Covering properties preserved by closed surjections",
+      "statement": "Closed continuous surjections preserve paracompactness, subparacompactness and submetacompactness. Metacompactness is also preserved when the range is Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [E, 5.1.33]",
+        "Worrell [E, 5.3.7]",
+        "survey [4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-closed-metric-first",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 89; Hanai–Morita–Stone theorem",
+      "pdf_pages": [
+        85,
+        85
+      ],
+      "kind": "construction",
+      "title": "Metrizability of closed metric images",
+      "statement": "A closed continuous image of a metrizable space is metrizable exactly when it is first-countable, equivalently when every fiber has compact boundary.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E, Theorem 4.4.17]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-closed-complete-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 89; After Hanai–Morita–Stone",
+      "pdf_pages": [
+        85,
+        85
+      ],
+      "kind": "construction",
+      "title": "Complete metrizability under closed maps",
+      "statement": "A metrizable closed continuous image of a completely metrizable space is completely metrizable. A surjection that is both open and closed preserves metrizability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Vaĭnšteĭn [E, 4.5.13(e)]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-quotient-real-nat",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 90; Closed images need not preserve properties",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "existence",
+      "title": "Collapsing the naturals in the reals",
+      "statement": "The quotient formed by collapsing the naturals in the real line to one point is a closed image of the real line which fails first countability, local compactness and Čech completeness.",
+      "properties": [
+        "~P000028",
+        "~P000130",
+        "~P000063"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Witness is the indicated closed quotient of the real line"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-closed-nonhausdorff",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 90; Examples of closed images",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "existence",
+      "title": "Closed collapsing maps can lose separation",
+      "statement": "By collapsing closed sets in a nonnormal Tychonoff space one can obtain a closed continuous image which is not Hausdorff.",
+      "properties": [
+        "~P000003"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "A closed continuous image of a Tychonoff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[4], Zenor construction"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-closed-sequential-irreducible",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 90; Closed irreducible restrictions",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "construction",
+      "title": "Irreducible restrictions with sequential range",
+      "statement": "A closed continuous map from a paracompact space onto a sequential space has a closed subspace whose restriction remains onto and is irreducible.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Lašnev [E]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-biquotient-first",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "p. 90; Biquotient maps",
+      "pdf_pages": [
+        86,
+        86
+      ],
+      "kind": "construction",
+      "title": "Recognizing biquotient maps",
+      "statement": "A quotient map onto a first-countable space with Lindelöf fibers is biquotient. A hereditarily quotient map with compact fibers is also biquotient.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-triquotient-complete",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-3",
+      "locator": "pp. 90–91; Tri-quotient maps",
+      "pdf_pages": [
+        86,
+        87
+      ],
+      "kind": "construction",
+      "title": "Perfect restrictions of tri-quotient maps",
+      "statement": "Tri-quotient maps from a complete metric space onto a paracompact space admit perfect restrictions to closed subspaces. The article reports examples with compact fibers where no such restriction exists without completeness of the domain metric.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [11]",
+        "[6]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-projection",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 92; Definition and examples of perfect maps",
+      "pdf_pages": [
+        88,
+        88
+      ],
+      "kind": "construction",
+      "title": "Perfectness and product projections",
+      "statement": "If X is compact Hausdorff, projections from X times Y onto Y are perfect. Conversely, if they are all closed for Hausdorff test spaces Y, the Hausdorff space X is compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 92; Basic properties of perfect maps",
+      "pdf_pages": [
+        88,
+        88
+      ],
+      "kind": "construction",
+      "title": "Products of perfect maps",
+      "statement": "A perfect map stays perfect on taking its product with the identity of any Hausdorff space. Conversely, a continuous map with Hausdorff domain whose products with all such identities are closed is perfect.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-metric-preserve",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Preservation of base properties",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "construction",
+      "title": "Metrizability and base properties of perfect images",
+      "statement": "Perfect maps between Hausdorff spaces preserve metrizability, complete metrizability, second countability and developability. In general they do not preserve first countability, semimetrizability or symmetrizability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E, 4.4.17]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-cover-preserve",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Preservation of covering properties",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "construction",
+      "title": "Perfect images and generalized covering properties",
+      "statement": "Perfect maps between Hausdorff spaces preserve para-Lindelöfness. The article records the question whether they preserve meta-Lindelöfness and states that countable paracompactness can fail under a closed map.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Handbook [KV, Chapter 9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-meta-lindelof-perfect-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Preservation of covering properties",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "open-question",
+      "title": "Historical question about meta-Lindelöf perfect images",
+      "statement": "The article asks whether a perfect image of a meta-Lindelöf Hausdorff space is always meta-Lindelöf.",
+      "properties": [
+        "P000003",
+        "~P000083"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Perfect image of a meta-Lindelöf Hausdorff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-boundary",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Inductively perfect and compact-covering maps",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "construction",
+      "title": "Compact boundaries and compact-covering closed maps",
+      "statement": "A closed map with Hausdorff paracompact domain and first-countable or locally compact Hausdorff range has compact fiber boundaries and a perfect restriction to a closed subspace. A closed surjection from a Hausdorff paracompact space is compact-covering.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-open-complete-fibers",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Inductively perfect maps",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "construction",
+      "title": "Perfect restriction of an open map",
+      "statement": "An open continuous surjection from a metric space onto a Hausdorff paracompact space has a perfect restriction to a closed subspace if all fibers are complete in the domain metric.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-constructible-compact-covering",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 93; Compact-covering maps",
+      "pdf_pages": [
+        89,
+        89
+      ],
+      "kind": "construction",
+      "title": "Compact-covering map without perfect restriction in L",
+      "statement": "In the constructible universe the article reports a compact-covering map from an F-sigma subspace of Baire space onto Baire space which has no perfect restriction to a closed subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Debs and Saint Raymond [5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-classes",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; Perfect classes",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "Properties transferred both ways by perfect surjections",
+      "statement": "For Hausdorff spaces, compactness, regularity, Lindelöfness, paracompactness, sigma-compactness, countable compactness, local compactness and the k-space property are each preserved in both directions under perfect surjections. Čech completeness is also transferred both ways when both spaces are Tychonoff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-fail-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; Perfect classes",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "existence",
+      "title": "Nonnormal perfect preimage of a normal space",
+      "statement": "The product of omega-one plus one and omega-one is a countably compact nonnormal space with perfect projection onto the normal ordinal omega-one.",
+      "properties": [
+        "P000003",
+        "P000019",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Perfect preimage of a normal ordinal space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E, 3.12.20]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The article assumes Hausdorff spaces and gives this exact perfect projection and nonnormal countably compact domain."
+    },
+    {
+      "id": "enc_c-perfect-noninvariants",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; After the perfect class examples",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "Failures of preservation by perfect maps",
+      "statement": "Perfect images of Hausdorff spaces need not preserve existence of a G-delta diagonal, the Baire property, submetrizability, realcompactness, zero dimensionality or extremal disconnectedness. Tychonoffness can fail to transfer in either direction.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-forward",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; After the perfect class examples",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "Further image-preservation results",
+      "statement": "For Hausdorff spaces, perfect images preserve scatteredness, pseudocompactness and countable paracompactness. Closed continuous surjections also preserve monotone normality, collectionwise normality, the Fréchet–Urysohn property and the property that all closed sets are G-delta.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-baire-irreducible",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; Baire spaces and irreducibility",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "The Baire property and irreducible closed maps",
+      "statement": "Under an irreducible closed continuous surjection between Hausdorff spaces, the domain is Baire exactly when the range is Baire.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Aarts and Lutzer [1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-condensation",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 94; Condensations and perfect maps",
+      "pdf_pages": [
+        90,
+        90
+      ],
+      "kind": "construction",
+      "title": "Recovering properties by perfect maps and condensations",
+      "statement": "Let P be closed-hereditary and finitely productive. If a Hausdorff space maps perfectly onto one space with P and by a continuous bijection onto another with P, the domain has P.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E, 3.7.27]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-cech-preimage",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 95; Applications and further examples",
+      "pdf_pages": [
+        91,
+        91
+      ],
+      "kind": "construction",
+      "title": "Perfect preimages of complete metric spaces",
+      "statement": "The Hausdorff paracompact Čech-complete spaces are exactly the perfect preimages of completely metrizable spaces. Paracompact p-spaces are the perfect preimages of metrizable spaces, also describable as closed subspaces of products of a compact Hausdorff space and a metric space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E, 5.5.9]",
+        "Handbook [KV, Chapter 10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-perfect-lutzer",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-4",
+      "locator": "p. 95; Specific examples",
+      "pdf_pages": [
+        91,
+        91
+      ],
+      "kind": "existence",
+      "title": "Loss of semimetrizability under a single fiber collapse",
+      "statement": "Lutzer gives a Lindelöf semimetrizable Hausdorff space with a countable network and a perfect map whose range is neither first-countable nor symmetrizable. All fibers except one are singletons.",
+      "properties": [
+        "P000003",
+        "~P000028",
+        "~P000104"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Perfect image of a Lindelöf semimetrizable space with a countable network"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3], Lutzer example"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-celllike-plane",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-5",
+      "locator": "p. 97; §1, definition and examples",
+      "pdf_pages": [
+        93,
+        93
+      ],
+      "kind": "equivalence",
+      "title": "Cell-likeness and a connected planar complement",
+      "statement": "A planar continuum is cell-like exactly when its complement in the plane is connected. The article relates the fixed-point question for such continua to this criterion.",
+      "properties": [],
+      "requires": [
+        "P000188"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Planar continuum",
+        "two equivalent extra properties are cell-likeness and connectedness of its plane complement"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-moore-plane-quotient",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-5",
+      "locator": "p. 97; §2, cellular decompositions",
+      "pdf_pages": [
+        93,
+        93
+      ],
+      "kind": "construction",
+      "title": "Plane quotients by cell-like maps",
+      "statement": "Moore’s theorem gives approximation by homeomorphisms for the planar cell-like decompositions described in the article.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "R.L. Moore [11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-celllike-manifold",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-5",
+      "locator": "p. 98; Edwards’s Cell-like Approximation Theorem",
+      "pdf_pages": [
+        94,
+        94
+      ],
+      "kind": "construction",
+      "title": "Cell-like approximation in high dimensions",
+      "statement": "For the cell-like surjections from manifolds of dimension at least five considered in the article, approximation by homeomorphisms is characterized by an ANR and the disjoint-discs property in the range.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-tietze-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-6",
+      "locator": "p. 100; Tietze–Urysohn theorem",
+      "pdf_pages": [
+        96,
+        96
+      ],
+      "kind": "equivalence",
+      "title": "Normality and extension of real-valued functions",
+      "statement": "A space is normal exactly when every real-valued continuous function on a closed subspace extends continuously to the entire space. An equivalent version uses bounded real-valued functions and bounded extensions.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Other side is the indicated extension property for all closed subspaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cwn-pembedded",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-6",
+      "locator": "p. 101; P-embedding",
+      "pdf_pages": [
+        97,
+        97
+      ],
+      "kind": "equivalence",
+      "title": "Collectionwise normality and pseudometric extension",
+      "statement": "Collectionwise normality is equivalent to continuous pseudometric extension from closed subspaces.",
+      "properties": [],
+      "requires": [
+        "P000088"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Other side is that every closed subspace is P-embedded, in the pseudometric extension sense."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-michael-dugundji",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-6",
+      "locator": "p. 101; Dugundji extension property, Michael line",
+      "pdf_pages": [
+        97,
+        97
+      ],
+      "kind": "existence",
+      "title": "Failure of linear function extension on the Michael line",
+      "statement": "The paracompact generalized ordered Michael line admits no continuous linear extender from its closed subspace of rational points for the function-space topologies used in the article.",
+      "properties": [
+        "P000030",
+        "P000154"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Failure of the continuous linear extender from the rational points",
+        "cf. local function-space convention."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-scattered-no-dugundji",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-6",
+      "locator": "p. 101; Dugundji extension property, counterexamples",
+      "pdf_pages": [
+        97,
+        97
+      ],
+      "kind": "existence",
+      "title": "A countable scattered space without linear extension operators",
+      "statement": "Van Douwen and Pol give a countable regular scattered space which fails the Dugundji extension property and is first-countable everywhere except one point.",
+      "properties": [
+        "P000057",
+        "P000051",
+        "P000011",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Fails the Dugundji extension property"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen [15]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-metric-ar-ae",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-6",
+      "locator": "p. 102; Theorem 5",
+      "pdf_pages": [
+        98,
+        98
+      ],
+      "kind": "construction",
+      "title": "Absolute retracts and absolute extensors",
+      "statement": "In the metrizable category, being an absolute retract agrees with being an absolute extensor, and likewise for the neighbourhood variants.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[4, 13]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cube-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-7",
+      "locator": "p. 103; Examples of universal spaces",
+      "pdf_pages": [
+        99,
+        99
+      ],
+      "kind": "construction",
+      "title": "Cubes as universal spaces",
+      "statement": "Tychonoff spaces embed in cubes of closed intervals, with the number of coordinates bounded by weight. Zero-dimensional T1 spaces embed in binary cubes of the corresponding weight.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-baire-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-7",
+      "locator": "p. 103; Example 5",
+      "pdf_pages": [
+        99,
+        99
+      ],
+      "kind": "construction",
+      "title": "Universal zero-dimensional metric spaces",
+      "statement": "The generalized Baire space given by a countable power of a discrete space of infinite size k contains copies of zero-dimensional metrizable spaces of weight at most k in the dimension convention of the article.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-nobeling-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-7",
+      "locator": "p. 104; Finite-dimensional universal spaces",
+      "pdf_pages": [
+        100,
+        100
+      ],
+      "kind": "implication",
+      "title": "Finite-dimensional Euclidean embeddings",
+      "statement": "A separable metrizable space of covering dimension at most k embeds into the Nöbeling subspace of Euclidean (2k+1)-space consisting of points with at most k rational coordinates.",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000053"
+      ],
+      "ensures": [
+        "P000184"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Finite covering dimension at most k, for an integer k ≥ 0"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Nöbeling [8, 1.11.5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-menger-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-7",
+      "locator": "p. 104; Finite-dimensional compact universal spaces",
+      "pdf_pages": [
+        100,
+        100
+      ],
+      "kind": "construction",
+      "title": "Universal finite-dimensional compacta",
+      "statement": "The Menger compactum of dimension k in Euclidean (2k+1)-space contains copies of every metrizable compactum of covering dimension at most k.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Lefschetz [9]",
+        "Bothe [4]",
+        "Bestvina [3]",
+        "Štanko [8, Chapter 1, §11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-dimension-compactification",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-7",
+      "locator": "p. 104; Compactification theorem",
+      "pdf_pages": [
+        100,
+        100
+      ],
+      "kind": "construction",
+      "title": "Dimension-preserving compactification",
+      "statement": "The article applies Mardešić’s factorization theorem to construct compactifications preserving covering dimension and weight under the stated separation hypotheses.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[8, 3.3.2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-michael-selection-para",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-8",
+      "locator": "p. 107; Theorem 1 and following paragraph",
+      "pdf_pages": [
+        103,
+        103
+      ],
+      "kind": "equivalence",
+      "title": "Continuous convex-valued selections characterize paracompactness",
+      "statement": "For a T1 space, paracompactness is equivalent to existence of a continuous selection for every lower semicontinuous map into the nonempty closed convex subsets of any Banach space. Under paracompactness such selections on closed subspaces can be extended.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1",
+        "the other side is the Banach-valued selection property"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [5, Theorem 1 and 6, Theorem 3.2 double prime]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-selection-zero-dim",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-8",
+      "locator": "p. 107; Theorem 2",
+      "pdf_pages": [
+        103,
+        103
+      ],
+      "kind": "construction",
+      "title": "Selections on covering-dimension-zero spaces",
+      "statement": "A lower semicontinuous map from a paracompact space of covering dimension zero into nonempty closed subsets of a completely metrizable space admits continuous selections, with extension from closed subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [5, Theorem 2]",
+        "[7, Theorem 1.2, n = −1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-selection-complete",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-8",
+      "locator": "p. 107; After Theorem 2",
+      "pdf_pages": [
+        103,
+        103
+      ],
+      "kind": "equivalence",
+      "title": "Completeness characterized by selection",
+      "statement": "For a metrizable target, validity of Theorem 2(a) for all paracompact domains of covering dimension zero characterizes complete metrizability.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Metrizable target",
+        "opposite side is the universal selection property of Theorem 2(a)"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-multimap-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-9",
+      "locator": "p. 110; Selection theorems, (i)",
+      "pdf_pages": [
+        106,
+        106
+      ],
+      "kind": "equivalence",
+      "title": "Selection characterization of normality",
+      "statement": "A T1 space is normal exactly when lower semicontinuous maps into nonempty compact convex subsets of any separable Banach space, with the whole Banach space also allowed as a value, always admit continuous selections.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1",
+        "The opposite side uses the specified selections in separable Banach spaces."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Item (i) gives the selection characterization for T1 spaces, with the full Banach space allowed among the values."
+    },
+    {
+      "id": "enc_c-multimap-perfect-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-9",
+      "locator": "p. 110; Selection theorems, (iv)",
+      "pdf_pages": [
+        106,
+        106
+      ],
+      "kind": "equivalence",
+      "title": "Selection characterization of perfect normality",
+      "statement": "A T1 space is perfectly normal exactly when it admits the specified lower semicontinuous selection principle for the class D(Y) of convex sets in each separable Banach space Y. The article does not spell out the definition of D(Y).",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1",
+        "The opposite side is the selection condition for D(Y), with its definition to be obtained from Michael [10]."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-multimap-cwn",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-9",
+      "locator": "p. 110; Selection theorems, (ii)",
+      "pdf_pages": [
+        106,
+        106
+      ],
+      "kind": "equivalence",
+      "title": "Selection characterization of collectionwise normality",
+      "statement": "A T1 space is collectionwise normal exactly when every lower semicontinuous map into the nonempty compact convex subsets of any Banach space, with the whole Banach space also allowed as a value, admits a continuous selection.",
+      "properties": [],
+      "requires": [
+        "P000088"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T1",
+        "other side is the specified selection principle"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Michael [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-baire-local-to-global",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-10",
+      "locator": "p. 113; Introduction, Baire Category Theorem",
+      "pdf_pages": [
+        109,
+        109
+      ],
+      "kind": "equivalence",
+      "title": "Baire category criterion",
+      "statement": "In a Baire space the intersection of countably many dense open sets is dense. Equivalently, a nonempty open set cannot be a countable union of nowhere dense sets.",
+      "properties": [],
+      "requires": [
+        "P000064"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Opposite formulation is stated in the claim."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-ar-bs-embedding",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-11",
+      "locator": "p. 117; §1, metric case",
+      "pdf_pages": [
+        113,
+        113
+      ],
+      "kind": "construction",
+      "title": "Metric spaces in normed linear spaces",
+      "statement": "Every metrizable space is homeomorphic to a subset of a normed linear space via the Kuratowski–Wojdysławski embedding.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-hanner-local-anr",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-11",
+      "locator": "p. 118; Hanner’s local theorem",
+      "pdf_pages": [
+        114,
+        114
+      ],
+      "kind": "construction",
+      "title": "A local criterion for absolute neighbourhood retracts",
+      "statement": "A metrizable space which has an open cover by absolute neighbourhood extensors for metrizable spaces is an absolute neighbourhood extensor for metrizable spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-compact-ar-fpp",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-11",
+      "locator": "p. 119; Fixed point property",
+      "pdf_pages": [
+        115,
+        115
+      ],
+      "kind": "implication",
+      "title": "Fixed points in compact metric absolute retracts",
+      "statement": "A compact metrizable absolute retract in the compact metrizable category has the fixed-point property, since it is a retract of a power of the unit interval.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000053"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Absolute retract among compact metrizable spaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-anr-polyhedra",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-11",
+      "locator": "p. 119; Homotopy types of ANRs",
+      "pdf_pages": [
+        115,
+        115
+      ],
+      "kind": "construction",
+      "title": "Polyhedral homotopy types of metrizable ANRs",
+      "statement": "A metrizable absolute neighbourhood retract has the homotopy type of a simplicial complex, which can be chosen locally finite in the locally compact case and finite in the compact case.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "West [17]",
+        "[vMR, Chapter 30]",
+        "[8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-extensor-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-12",
+      "locator": "p. 122; §1, Tietze extension theorem",
+      "pdf_pages": [
+        118,
+        118
+      ],
+      "kind": "equivalence",
+      "title": "An extension characterization of normality",
+      "statement": "Normality is equivalent to extendability of continuous maps from all closed subspaces into the unit interval.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The other side is the unit interval extension property."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-extensor-pasting",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-12",
+      "locator": "p. 122; §1, Borsuk pasting theorem",
+      "pdf_pages": [
+        118,
+        118
+      ],
+      "kind": "construction",
+      "title": "Pasting compact neighbourhood extensors",
+      "statement": "The adjunction of compact metrizable spaces X and Y along a subspace A of X is a metric absolute neighbourhood extensor if X, Y and A are all metric absolute neighbourhood extensors.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cauty-complete",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-12",
+      "locator": "p. 122; §1",
+      "pdf_pages": [
+        118,
+        118
+      ],
+      "kind": "existence",
+      "title": "A completely metrizable topological vector space failing absolute extensibility",
+      "statement": "Cauty constructs a completely metrizable topological linear space that is not an absolute extensor for metrizable spaces.",
+      "properties": [
+        "P000055"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topological linear structure",
+        "failure of absolute extensibility in the metric category"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Cauty [2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-extensor-fd-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-12",
+      "locator": "p. 124; Ščepin’s theorem",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "implication",
+      "title": "Metrizability of finite-dimensional absolute extensors",
+      "statement": "A finite-dimensional compact Hausdorff absolute extensor is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Finite covering dimension",
+        "Absolute extensor in the compact Hausdorff category; this is the unqualified AE class of the paragraph."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-extensor-dimension-threshold",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-12",
+      "locator": "p. 124; §3, AE(n)",
+      "pdf_pages": [
+        120,
+        120
+      ],
+      "kind": "implication",
+      "title": "A dimension threshold for metrizable absolute extensors",
+      "statement": "An n-dimensional compact Hausdorff AE(n) space is metrizable if n > 0. For the same test-space bound n there are nonmetrizable AE(n) spaces of dimension n + 1. There are also zero-dimensional nonmetrizable AE(0) spaces.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Covering dimension n > 0",
+        "absolute extensor for compact Hausdorff spaces of dimension at most n"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the distinction between the dimension of the target AE space and the test-space dimension bound, which remains n in the (n+1)-dimensional examples."
+    },
+    {
+      "id": "enc_c-darboux-baire-one",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-13",
+      "locator": "p. 126; Darboux and Young properties",
+      "pdf_pages": [
+        122,
+        122
+      ],
+      "kind": "construction",
+      "title": "Baire-one Darboux functions",
+      "statement": "For Baire class one real functions, the Darboux property is equivalent to the Young property. The article treats this as a comparison of classes of maps from the usual real line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-dense-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 131; Opening convention and definition",
+      "pdf_pages": [
+        127,
+        127
+      ],
+      "kind": "construction",
+      "title": "Pointwise function spaces are dense in real powers",
+      "statement": "For Tychonoff X, the real continuous functions are dense in the product of real lines indexed by X. With the subspace topology they form Cp(X).",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-nagata-ring",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 132; Comparison of equivalence relations",
+      "pdf_pages": [
+        128,
+        128
+      ],
+      "kind": "construction",
+      "title": "Reconstruction from a topological ring of functions",
+      "statement": "If the pointwise real function rings on two Tychonoff spaces are isomorphic as topological rings, the two spaces are homeomorphic.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Nagata, [1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-countable-t-equivalence",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 132; Equivalences of function spaces",
+      "pdf_pages": [
+        128,
+        128
+      ],
+      "kind": "construction",
+      "title": "Countable nondiscrete metrizable spaces have homeomorphic pointwise function spaces",
+      "statement": "For any two countable nondiscrete metrizable spaces, their pointwise function spaces are homeomorphic. The corresponding uniform equivalence can fail.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Dobrowolski, Gul’ko and Mogilski [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-extra-point",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 133; Further consequences of the sum formulas",
+      "pdf_pages": [
+        129,
+        129
+      ],
+      "kind": "construction",
+      "title": "Absorbing an isolated summand at the level of Cp",
+      "statement": "If a Tychonoff space contains a nontrivial convergent sequence, adjoining an isolated point leaves the linear homeomorphism type of its pointwise function space unchanged.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-tight-lindelof-powers",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 134; Duality theorems",
+      "pdf_pages": [
+        130,
+        130
+      ],
+      "kind": "construction",
+      "title": "Tightness of Cp and the Lindelöf degree of finite powers",
+      "statement": "For a Tychonoff space X and infinite cardinal k, the tightness of Cp(X) is at most k exactly when every nonempty finite power of X has Lindelöf degree at most k.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Arhangel’skiĭ and Pytkeev [1]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the inequality in each direction, and the article defines all spaces to mean Tychonoff spaces."
+    },
+    {
+      "id": "enc_c-cp-compact-tight-monolithic",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; The topological structure of Cp over compacta",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "existence",
+      "title": "Countable tightness and monolithicity of Cp over compact spaces",
+      "statement": "For compact Hausdorff X, Cp(X) is countably tight. Its separable subspaces have countable networks and its compact separable subspaces are metrizable.",
+      "properties": [
+        "P000006",
+        "P000081"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Witness family consists of pointwise function spaces over compact Hausdorff spaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-compact-sequential",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; Sequentiality and fan-tightness",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "construction",
+      "title": "Sequentiality of pointwise function spaces over compacta",
+      "statement": "For a compact Hausdorff space X, Cp(X) is sequential exactly when X is scattered.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-nonsequential",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; Sequentiality and fan-tightness",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "existence",
+      "title": "A countably tight nonsequential pointwise function space",
+      "statement": "For a non-scattered compact Hausdorff space, Cp(X) is countably tight but not sequential.",
+      "properties": [
+        "P000006",
+        "P000081",
+        "~P000079"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Real pointwise function space of a non-scattered compact Hausdorff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-fu-k",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; Subspaces of Cp",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "equivalence",
+      "title": "Fréchet–Urysohn and k-space properties coincide in Cp over compacta",
+      "statement": "For compact Hausdorff X, a subspace of Cp(X) is Fréchet–Urysohn exactly when it is a k-space.",
+      "properties": [],
+      "requires": [
+        "P000080"
+      ],
+      "ensures": [
+        "P000140"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Subspace of the pointwise real function space on a compact Hausdorff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pytkeev [24]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-extent-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; The Baturov and Buzyakova results",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "implication",
+      "title": "Countable extent implies Lindelöfness for subspaces of Cp over compacta",
+      "statement": "Countable extent implies Lindelöfness for subspaces of Cp over compacta.",
+      "properties": [],
+      "requires": [
+        "P000198"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Subspace of Cp(X) for compact Hausdorff X"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Baturov, [1]",
+        "Buzyakova [6]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-cpt-normal-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; After the D-property discussion",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "equivalence",
+      "title": "Normality and Lindelöfness of Cp over compacta",
+      "statement": "For compact Hausdorff X, Cp(X) is normal exactly when it is Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Real pointwise function space on a compact Hausdorff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Baturov and Reznichenko, [1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-para-lindelof",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; After the D-property discussion",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "equivalence",
+      "title": "Paracompactness and Lindelöfness of Cp",
+      "statement": "For Tychonoff X, Cp(X) is ccc and is paracompact exactly when it is Lindelöf. Its normality also implies countable paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Real pointwise function space on a Tychonoff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-cp-eb-subspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-14",
+      "locator": "p. 136; Compact subspaces of Cp",
+      "pdf_pages": [
+        132,
+        132
+      ],
+      "kind": "equivalence",
+      "title": "Pointwise representations of Eberlein compacta",
+      "statement": "A compact space is Eberlein exactly when it is a subspace of some real pointwise function space on a compact Hausdorff space.",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Other side is compact representability in Cp over a compact Hausdorff domain"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rn-seq-compact",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-15",
+      "locator": "pp. 138–139; Properties (c) and (d) and the fragmentability discussion",
+      "pdf_pages": [
+        134,
+        135
+      ],
+      "kind": "implication",
+      "title": "Sequential compactness of RN compacta",
+      "statement": "A Radon–Nikodým compact Hausdorff space is sequentially compact and has a dense metrizable G-delta subspace. The article also gives these conclusions for fragmentable compact spaces.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Radon–Nikodým compactness, or the more general fragmentation condition in the article"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Namioka [8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rn-corson-eb",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-15",
+      "locator": "p. 139; Property (g) and its generalization",
+      "pdf_pages": [
+        135,
+        135
+      ],
+      "kind": "implication",
+      "title": "Fragmentation criterion for Eberlein compactness among Corson compacta",
+      "statement": "A Corson compactum which is quasi Radon–Nikodým is Eberlein compact. In particular this holds for a Corson compactum which is Radon–Nikodým.",
+      "properties": [],
+      "requires": [
+        "P000077"
+      ],
+      "ensures": [
+        "P000091"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Quasi Radon–Nikodým, in particular Radon–Nikodým, compactness"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Arvanitakis [2]",
+        "Orihuela, Schachermayer and Valdivia [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rn-quotient",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-15",
+      "locator": "p. 139; Quasi RN-compacta",
+      "pdf_pages": [
+        135,
+        135
+      ],
+      "kind": "construction",
+      "title": "Quotients of RN compacta are quasi-RN",
+      "statement": "Hausdorff quotients of quasi Radon–Nikodým compacta are quasi Radon–Nikodým, so in particular Hausdorff quotients of Radon–Nikodým compacta are quasi Radon–Nikodým.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[8]",
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The quasi-RN paragraph states both preservation under Hausdorff quotients and the RN special case."
+    },
+    {
+      "id": "enc_c-corson-fu",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 140; Sequential properties",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "implication",
+      "title": "Corson compacta are Fréchet–Urysohn",
+      "statement": "Corson compacta are Fréchet–Urysohn.",
+      "properties": [],
+      "requires": [
+        "P000077"
+      ],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-corson-transfer",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 140; Basic operations",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "construction",
+      "title": "Basic operations preserving Corson compactness",
+      "statement": "Closed subspaces, Hausdorff continuous images and countable products of Corson compacta are Corson compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-corson-meta",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 140; Hereditary covering properties",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "implication",
+      "title": "Corson compacta are hereditarily meta-Lindelöf",
+      "statement": "Every subspace of a Corson compactum is meta-Lindelöf. Furthermore a compact Hausdorff space is Corson exactly when the complement of its diagonal in its square is meta-Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000077"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Yakovlev [16]",
+        "Gruenhage [5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-corson-cp",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 140; Corson compacta and function spaces",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "construction",
+      "title": "Pointwise function spaces over Corson compacta",
+      "statement": "All finite iterates of the real pointwise function space of a Corson compactum are Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gul’ko [6]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-pol-not-corson",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 140; A counterexample to the converse from Lindelöf Cp",
+      "pdf_pages": [
+        136,
+        136
+      ],
+      "kind": "existence",
+      "title": "A countably tight non-Corson compactum with Lindelöf Cp",
+      "statement": "Pol constructs a monolithic, countably tight compact Hausdorff space that is not Corson but has a Lindelöf real pointwise function space.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "P000081",
+        "~P000077"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Monolithic",
+        "has Lindelöf real pointwise function space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pol [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-corson-lots",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 141; Consequences of function space results",
+      "pdf_pages": [
+        137,
+        137
+      ],
+      "kind": "implication",
+      "title": "Linearly ordered Corson compacta are metrizable",
+      "statement": "Linearly ordered Corson compacta are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000077",
+        "P000133"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2], via Nachmanson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-corson-quotient-tight",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 141; Corson compacta and continuous maps",
+      "pdf_pages": [
+        137,
+        137
+      ],
+      "kind": "construction",
+      "title": "Irreducible Corson images of countably tight compacta",
+      "statement": "Every countably tight compact Hausdorff space maps irreducibly onto a Corson compactum. When the domain is separable the range is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Shapirovskiĭ [KV, Chapter 23]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-reznichenko-corson",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-16",
+      "locator": "p. 141; Reznichenko’s example and subsequent comparison theorem",
+      "pdf_pages": [
+        137,
+        137
+      ],
+      "kind": "existence",
+      "title": "A Talagrand compactum with a pseudocompact proper dense subspace",
+      "statement": "Reznichenko gives a Corson compactum which is not Radon–Nikodým, and is the Stone–Čech compactification of its pseudocompact subspace obtained by deleting a distinguished point.",
+      "properties": [
+        "P000077",
+        "~P000091"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Talagrand compactum with a pseudocompact one-point deletion"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Reznichenko [13]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-fu",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Sequential properties",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "implication",
+      "title": "Rosenthal compacta are Fréchet–Urysohn",
+      "statement": "Rosenthal compacta are Fréchet–Urysohn, and separable ones are bisequential.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bourgain, Fremlin and Talagrand [2]",
+        "Pol [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-card",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Cardinal properties",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "implication",
+      "title": "Cardinality of Rosenthal compacta",
+      "statement": "Rosenthal compacta have cardinality and weight at most continuum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000163"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms that both cardinality and weight are bounded by the continuum. Only the cardinality bound is represented by P000163."
+    },
+    {
+      "id": "enc_c-rosenthal-sep-nonmetric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Standard examples",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "existence",
+      "title": "Separable nonmetrizable Rosenthal compacta",
+      "statement": "The Helly space of monotone functions and the split interval give separable, nonmetrizable Rosenthal compacta.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compact"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-no-model",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Examples",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "existence",
+      "title": "A Rosenthal compactum requiring a noncompact parameter space",
+      "statement": "Pol gives a separable Rosenthal compactum which does not embed in Baire-one real functions with pointwise convergence on any compact metrizable domain.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum",
+        "no representation on a compact metrizable parameter space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pol [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-duplicate",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Examples and cardinal properties",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "construction",
+      "title": "Alexandroff duplicates of compact metrizable spaces",
+      "statement": "The Alexandroff duplicate of a compact metrizable space is Rosenthal compact, and if the original space is uncountable the duplicate is not separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-open-images",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 142; Continuous images",
+      "pdf_pages": [
+        138,
+        138
+      ],
+      "kind": "construction",
+      "title": "Open continuous images of separable Rosenthal compacta",
+      "statement": "A Hausdorff continuous image of a Rosenthal compactum need not be Rosenthal compact, even for a first-countable range. Hausdorff open continuous images of separable Rosenthal compacta are Rosenthal compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Godefroy [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-ccc-separable",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 143; Consequences of Todorčević’s theorem",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "implication",
+      "title": "A ccc Rosenthal compactum is separable",
+      "statement": "A ccc Rosenthal compactum is separable.",
+      "properties": [],
+      "requires": [
+        "P000029"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-split-dense",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 143; Consequences of Todorčević’s theorem",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "existence",
+      "title": "A Rosenthal compactum without a dense metrizable G-delta",
+      "statement": "In the split interval every metrizable subspace is countable, and the article gives it as a Rosenthal compactum without a metrizable dense G-delta subspace.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum",
+        "has no dense metrizable G-delta subspace"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-dichotomy",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 143; Structure of nonmetrizable Rosenthal compacta",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "construction",
+      "title": "Dichotomy for nonmetrizable Rosenthal compacta",
+      "statement": "A nonmetrizable Rosenthal compactum has either an uncountable discrete subspace or a copy of the split interval. Without an uncountable discrete subspace it is at most two-to-one over some metrizable compactum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Todorčević [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-premetric-perfection",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 143; Equivalent conditions for premetric Rosenthal compacta",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "equivalence",
+      "title": "Hereditary separability and perfect normality in premetric Rosenthal compacta",
+      "statement": "For a separable Rosenthal compactum admitting an at most two-to-one continuous map onto a compact metrizable space, hereditary separability is equivalent to every closed set being G-delta, or equivalently to perfect normality.",
+      "properties": [],
+      "requires": [
+        "P000180"
+      ],
+      "ensures": [
+        "P000015"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Separable Rosenthal compactum of premetric degree at most two"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Todorčević [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-rosenthal-noncorson",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-17",
+      "locator": "p. 143; Comparisons with other compacta",
+      "pdf_pages": [
+        139,
+        139
+      ],
+      "kind": "nonexistence",
+      "title": "A separable nonmetrizable Rosenthal compactum cannot be Corson",
+      "statement": "The article observes that a separable nonmetrizable Rosenthal compactum is not Corson compact. The split interval is an example.",
+      "properties": [
+        "P000026",
+        "~P000053",
+        "P000077"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compactum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-fu",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Sequential properties",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "implication",
+      "title": "Eberlein compacta are Fréchet–Urysohn",
+      "statement": "Eberlein compacta are Fréchet–Urysohn.",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-ccc-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Monolithicity and metrizability",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "implication",
+      "title": "A ccc Eberlein compactum is metrizable",
+      "statement": "A ccc Eberlein compactum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000091",
+        "P000029"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rosenthal [2, 3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-sep-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Monolithicity and metrizability",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "implication",
+      "title": "A separable Eberlein compactum is metrizable",
+      "statement": "A separable Eberlein compactum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000091",
+        "P000026"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The article gives the exact implication as a consequence of monolithicity. The glossary uses the standard Σ*-product definition of Eberlein compactness."
+    },
+    {
+      "id": "enc_c-metric-compact-eb",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Examples",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "implication",
+      "title": "Every compact metrizable space is Eberlein compact",
+      "statement": "Every compact metrizable space is Eberlein compact.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000053"
+      ],
+      "ensures": [
+        "P000091"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-onepoint",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Examples",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "existence",
+      "title": "A nonmetrizable Eberlein compactum by one-point compactification",
+      "statement": "The one-point compactification of an uncountable discrete space is Eberlein compact but not metrizable.",
+      "properties": [
+        "P000091",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-double-circle",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Examples",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "existence",
+      "title": "A first-countable nonmetrizable Eberlein compactum",
+      "statement": "Alexandroff’s double circle is a first-countable Eberlein compactum which is not metrizable.",
+      "properties": [
+        "P000091",
+        "P000028",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-homogeneous",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Examples",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "existence",
+      "title": "A homogeneous nonmetrizable Eberlein compactum",
+      "statement": "Van Mill constructs an Eberlein compactum which is homogeneous and nonmetrizable.",
+      "properties": [
+        "P000091",
+        "P000086",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Mill [8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-two-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Examples, Rudin’s result",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "construction",
+      "title": "Compacta that are unions of metrizable subspaces",
+      "statement": "A compact Hausdorff union of two metrizable subspaces is Eberlein compact. This fails for unions of three, as illustrated by the one-point compactification of a suitable Psi space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-pseudo-subspace",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 145; Grothendieck’s theorem and pseudocompact subspaces",
+      "pdf_pages": [
+        141,
+        141
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact subspaces of pointwise function spaces",
+      "statement": "If X is countably compact Tychonoff, every pseudocompact subspace of Cp(X) is compact and therefore closed.",
+      "properties": [],
+      "requires": [
+        "P000022"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Subspace of Cp(X) with X countably compact Tychonoff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-cozero",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 146; Cozero-set characterization",
+      "pdf_pages": [
+        142,
+        142
+      ],
+      "kind": "equivalence",
+      "title": "A cozero criterion for Eberlein compactness",
+      "statement": "A compact Hausdorff space is Eberlein precisely when it has a point-separating family of cozero sets which is a countable union of point-finite families.",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff",
+        "other side is the specified cozero family"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-diagonal",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 146; Diagonal characterizations",
+      "pdf_pages": [
+        142,
+        142
+      ],
+      "kind": "equivalence",
+      "title": "Metrizability of compact Hausdorff spaces via the diagonal",
+      "statement": "A compact Hausdorff space is metrizable exactly when its diagonal in its square is G-delta, equivalently when the complement of the diagonal is sigma-compact.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-lots",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 146; Pointwise function-space characterizations",
+      "pdf_pages": [
+        142,
+        142
+      ],
+      "kind": "implication",
+      "title": "Linearly ordered Eberlein compacta are metrizable",
+      "statement": "Linearly ordered Eberlein compacta are metrizable.",
+      "properties": [],
+      "requires": [
+        "P000091",
+        "P000133"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2], via Nachmanson"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-eb-compactification",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-18",
+      "locator": "p. 146; Compactifications",
+      "pdf_pages": [
+        142,
+        142
+      ],
+      "kind": "construction",
+      "title": "Eberlein compactifications",
+      "statement": "Every metrizable space has an Eberlein compactification, but separable nonmetrizable Moore spaces cannot have one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-compact-open-exponential",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-20",
+      "locator": "p. 150; §§1 and 4",
+      "pdf_pages": [
+        146,
+        146
+      ],
+      "kind": "construction",
+      "title": "Exponential-law topology and local compactness",
+      "statement": "The compact-open topology is proper for currying, and is also admissible when the domain is locally compact Hausdorff. For a Tychonoff domain, existence of an acceptable topology on the real function space forces local compactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-function-space-separation",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-20",
+      "locator": "p. 150; §5",
+      "pdf_pages": [
+        146,
+        146
+      ],
+      "kind": "construction",
+      "title": "Separation in pointwise and compact-open function spaces",
+      "statement": "Separation axioms through complete regularity transfer from the range to the pointwise and compact-open function spaces. Normality can fail, since a discrete domain recovers arbitrary powers of the range.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-hemicompact-function-space",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-20",
+      "locator": "p. 151; §5–6",
+      "pdf_pages": [
+        147,
+        147
+      ],
+      "kind": "construction",
+      "title": "Metrizability of function spaces over hemicompact domains",
+      "statement": "A hemicompact domain and a metrizable range give a metrizable compact-open function space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_c-stone-weierstrass-compactness",
+      "source": "encyclopedia-general-topology",
+      "unit": "c-20",
+      "locator": "p. 151; §7, Stone–Weierstrass",
+      "pdf_pages": [
+        147,
+        147
+      ],
+      "kind": "equivalence",
+      "title": "Uniform density characterizes compactness",
+      "statement": "For Tychonoff X, compactness is equivalent to the property that every subring of real continuous functions containing constants and separating points is dense for uniform convergence.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Tychonoff",
+        "the other side is the stated universal density condition"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "All records are unreviewed literature claims. Historical questions reflect the publication date. Cardinal-threshold claims with compressed mathematical extraction are marked for visual checking.",
+    "Use article-specific separation conventions. Map-properties and auxiliary classes remain in the prose and conditions."
+  ]
+}

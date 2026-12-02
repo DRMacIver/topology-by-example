@@ -1,0 +1,2893 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "eng_03b",
+  "source": "engelking",
+  "coverage": [
+    {
+      "unit": "3.8",
+      "title": "Lindelöf spaces",
+      "locator": "pp. 192–196",
+      "pdf_pages": [
+        198,
+        202
+      ],
+      "status": "screened",
+      "notes": "Lindelöf includes regularity (itself T1 here). Screened inheritance, countable unions, maps, products, examples and exercises. The opening of p. 192 finishes 3.7. Final exercises continue on p. 196."
+    },
+    {
+      "unit": "3.9",
+      "title": "Čech-complete spaces",
+      "locator": "pp. 196–202",
+      "pdf_pages": [
+        202,
+        208
+      ],
+      "status": "screened",
+      "notes": "Čech completeness is a Tychonoff property in this section. Screened complete sequences of covers, Baire category, subspaces, products, limits, maps and exercises. The Baire-product exercise continues at the top of p. 202."
+    },
+    {
+      "unit": "3.10",
+      "title": "Countably compact, pseudocompact and sequentially compact spaces",
+      "locator": "pp. 202–213",
+      "pdf_pages": [
+        208,
+        219
+      ],
+      "status": "screened",
+      "notes": "Countably compact and sequentially compact both include Hausdorff; pseudocompact includes Tychonoff. Limits in the sequence assertions are topological limits."
+    },
+    {
+      "unit": "3.11",
+      "title": "Realcompact spaces",
+      "locator": "pp. 214–220",
+      "pdf_pages": [
+        220,
+        226
+      ],
+      "status": "screened",
+      "notes": "Realcompact includes Tychonoff. Screened real-power embeddings, characterizations by zero-set ultrafilters, discrete measurability, perfect-map transfers, the Hewitt extension and exercises. Exercises continue at the top of p. 220."
+    },
+    {
+      "unit": "3.12",
+      "title": "Problems",
+      "locator": "pp. 220–246",
+      "pdf_pages": [
+        226,
+        252
+      ],
+      "status": "screened",
+      "notes": "Screened compactness criteria, cardinal-function problems, dyadic spaces, compactifications and remainders, pseudocompact products, rings, countable compactness and hyperspaces. Diagram inequalities and several formula-heavy problems are left as leads or omitted where OCR did not reliably support a signature. The problems end on p. 246; p. 247 starts Chapter 4."
+    }
+  ],
+  "entries": [
+    {
+      "id": "eng_03b-3-8-1",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.1, p. 192",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "implication",
+      "title": "Second countability implies Lindelöf",
+      "statement": "A regular Hausdorff second-countable space is Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000027"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-2",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.2, p. 192",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "implication",
+      "title": "Normality of regular Lindelöf spaces",
+      "statement": "A regular Hausdorff Lindelöf space is normal Hausdorff.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000007"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-3–3-8-5",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.3–3.8.5, p. 192",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "construction",
+      "title": "Lindelöf intersection and closure rules",
+      "statement": "For a regular Hausdorff space, Lindelöf is characterized by nonempty intersection of any family of closed sets with the countable intersection property. Closed subsets inherit Lindelöf, and countable unions of Lindelöf subspaces in a regular Hausdorff ambient space are Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-5-sigmacompact",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.5-sigmacompact, p. 192",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "implication",
+      "title": "Regular sigma-compact spaces are Lindelöf",
+      "statement": "The covering property follows by representing the space as a countable union of compact subspaces.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000017"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-6–3-8-10",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.6–3.8.10, p. 193",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "construction",
+      "title": "Lindelöf sums, maps and compact factors",
+      "statement": "A sum of nonempty summands is Lindelöf exactly when the index set is countable and each summand is Lindelöf. Continuous surjections preserve the covering property, with a regular Hausdorff target needed for the bundled convention. Perfect surjections preserve regular Lindelöf in both directions, and a compact Hausdorff factor preserves it in a product.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-11",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.11, p. 193",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf spaces are paracompact",
+      "statement": "Every open cover has a locally finite open refinement.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-12",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.12, p. 193",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "implication",
+      "title": "Countable networks imply Lindelöf",
+      "statement": "The covering Lindelöf number is at most the network weight.",
+      "properties": [],
+      "requires": [
+        "P000182"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-13",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.13, p. 193",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "existence",
+      "title": "One-point compactification without separability",
+      "statement": "The one-point compactification of an uncountable discrete space is Lindelöf but nonseparable.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000018",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The aleph inequality is degraded in OCR; check the printed cardinal threshold.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-13-moore",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.13-moore, p. 193",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "existence",
+      "title": "Separable non-Lindelöf Niemytzki plane",
+      "statement": "The Niemytzki plane is a separable non-Lindelöf space.",
+      "properties": [
+        "P000006",
+        "P000026",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-14",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.14, p. 194",
+      "pdf_pages": [
+        200,
+        200
+      ],
+      "kind": "existence",
+      "title": "Lindelöf lower-limit line",
+      "statement": "The Sorgenfrey line is Lindelöf, by using the usual interiors of a cover and then covering the countable remainder.",
+      "properties": [
+        "P000005",
+        "P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-15",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.15, p. 194",
+      "pdf_pages": [
+        200,
+        200
+      ],
+      "kind": "existence",
+      "title": "Failure of finite Lindelöf productivity",
+      "statement": "The square of the Sorgenfrey line fails normality and hence is not Lindelöf.",
+      "properties": [
+        "P000006",
+        "~P000007",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-a",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.A, p. 194",
+      "pdf_pages": [
+        200,
+        200
+      ],
+      "kind": "construction",
+      "title": "Lindelöf F-sigma subspaces",
+      "statement": "Subspaces that are countable unions of closed subsets of a regular Lindelöf space are Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-ca",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.Ca, p. 194",
+      "pdf_pages": [
+        200,
+        200
+      ],
+      "kind": "implication",
+      "title": "Hemicompact entails sigma-compact",
+      "statement": "The countable cofinal family of compact sets covers the space. The converse can fail.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000111"
+      ],
+      "ensures": [
+        "P000017"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-e",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.E, p. 195",
+      "pdf_pages": [
+        201,
+        201
+      ],
+      "kind": "existence",
+      "title": "Separable normal space that fails Lindelöf",
+      "statement": "Use a copy of the countable ordinals and a countable dense set in the Alexandroff duplicate of a cube.",
+      "properties": [
+        "P000007",
+        "P000026",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Engelking [1968]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the exact cube exponent and which layer is used for each part.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-f",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.F, p. 195",
+      "pdf_pages": [
+        201,
+        201
+      ],
+      "kind": "construction",
+      "title": "Countable closed separators and Lindelöfness",
+      "statement": "A subspace of a compact Hausdorff space is Lindelöf if a countable family of ambient closed sets separates each inside point from each outside point in the indicated direction. The family generated by closed subsets using countable unions and intersections consists of Lindelöf subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Henriksen, Isbell and Johnson [1961]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-g",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.G, p. 195",
+      "pdf_pages": [
+        201,
+        201
+      ],
+      "kind": "construction",
+      "title": "Products of sigma-compact spaces",
+      "statement": "A countable product of regular Hausdorff sigma-compact spaces is Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hager [1969]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-8-hb",
+      "source": "engelking",
+      "unit": "3.8",
+      "locator": "§3.8, 3.8.Hb, p. 196",
+      "pdf_pages": [
+        202,
+        202
+      ],
+      "kind": "existence",
+      "title": "Normal open pieces with Lindelöf boundaries",
+      "statement": "A nonnormal Tychonoff space can be covered by countably many open normal subspaces whose boundaries are Lindelöf.",
+      "properties": [
+        "P000006",
+        "~P000007"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The covering by specified open subspaces is part of the claim."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-1",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.1, p. 196",
+      "pdf_pages": [
+        202,
+        202
+      ],
+      "kind": "construction",
+      "title": "Compactification characterization of Čech completeness",
+      "statement": "A Tychonoff space is Čech complete exactly when it is a G-delta subset in one, equivalently every, Hausdorff compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-2",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.2, pp. 196-197",
+      "pdf_pages": [
+        202,
+        203
+      ],
+      "kind": "construction",
+      "title": "Complete sequences of covers",
+      "statement": "A Tychonoff space is Čech complete exactly when there is a countable sequence of open covers such that every centered family of closed sets having a member contained in an element of each cover has nonempty intersection.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-3",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.3, pp. 197-198",
+      "pdf_pages": [
+        203,
+        204
+      ],
+      "kind": "implication",
+      "title": "Čech-complete spaces are Baire",
+      "statement": "The complement of a countable union of nowhere dense sets is dense.",
+      "properties": [],
+      "requires": [
+        "P000063"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-5",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.5, p. 198",
+      "pdf_pages": [
+        204,
+        204
+      ],
+      "kind": "implication",
+      "title": "Compact generation of Čech-complete spaces",
+      "statement": "Every Čech-complete space is Hausdorff and compactly generated by its compact Hausdorff subspaces.",
+      "properties": [],
+      "requires": [
+        "P000063"
+      ],
+      "ensures": [
+        "P000003",
+        "P000142"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-6",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.6, p. 198",
+      "pdf_pages": [
+        204,
+        204
+      ],
+      "kind": "construction",
+      "title": "Čech-complete subspaces",
+      "statement": "Closed and G-delta subspaces of Čech-complete spaces are Čech complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-7–3-9-9",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.7–3.9.9, pp. 198-199",
+      "pdf_pages": [
+        204,
+        205
+      ],
+      "kind": "construction",
+      "title": "Čech completeness in sums, products and inverse sequences",
+      "statement": "Čech completeness is preserved by sums, countable products and limits of inverse sequences.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-10",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.10, p. 199",
+      "pdf_pages": [
+        205,
+        205
+      ],
+      "kind": "construction",
+      "title": "Čech completeness and perfect surjections",
+      "statement": "With both spaces Tychonoff, Čech completeness is preserved in both directions by a perfect surjection.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-a",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.A, p. 200",
+      "pdf_pages": [
+        206,
+        206
+      ],
+      "kind": "construction",
+      "title": "Čech-complete subspace test",
+      "statement": "A Čech-complete subspace of a Hausdorff space is relatively G-delta in its closure. Consequently the Čech-complete subspaces of a Čech-complete space are precisely intersections of a closed set and a G-delta set.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-ba",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.Ba, p. 200",
+      "pdf_pages": [
+        206,
+        206
+      ],
+      "kind": "existence",
+      "title": "Rationals fail Čech completeness",
+      "statement": "The rationals with their Euclidean subspace topology are not Čech complete.",
+      "properties": [
+        "P000053",
+        "P000057",
+        "~P000063",
+        "~P000064"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-bb",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.Bb, p. 200",
+      "pdf_pages": [
+        206,
+        206
+      ],
+      "kind": "existence",
+      "title": "Čech completeness of the Niemytzki plane",
+      "statement": "Use the complete-cover criterion to show the Niemytzki plane is Čech complete; the earlier example notes that it is not Lindelöf.",
+      "properties": [
+        "P000063",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-da",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.Da, p. 200",
+      "pdf_pages": [
+        206,
+        206
+      ],
+      "kind": "existence",
+      "title": "Uncountable product failure",
+      "statement": "The ℵ₁-fold product of the countably infinite discrete space is not Čech complete.",
+      "properties": [
+        "P000006",
+        "~P000063"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The scan states the specific exponent ℵ₁. An arbitrary uncountable exponent is a further deduction."
+    },
+    {
+      "id": "eng_03b-3-9-f",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.F, p. 201",
+      "pdf_pages": [
+        207,
+        207
+      ],
+      "kind": "construction",
+      "title": "Countable products of Čech-complete Lindelöf spaces",
+      "statement": "Countable products preserve the conjunction of Čech completeness and regular Lindelöf. The lower-limit line itself fails Čech completeness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Frolík [1960]; Engelking [1966]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-g",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.G, p. 201",
+      "pdf_pages": [
+        207,
+        207
+      ],
+      "kind": "construction",
+      "title": "Locally compact inverse sequences",
+      "statement": "Čech-complete spaces are exactly the inverse limits of sequences of locally compact Hausdorff spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Zenor [1970]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-jd",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.Jd, pp. 201-202",
+      "pdf_pages": [
+        207,
+        208
+      ],
+      "kind": "construction",
+      "title": "Limits on Baire productivity",
+      "statement": "The product of two Baire spaces can fail to be Baire, even with metrizable factors. A Baire factor multiplied by a regular countably compact factor or a pseudocompact Tychonoff factor remains Baire.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Oxtoby [1961]; Krom [1974]; Cohen [1976]; Fleissner and Kunen [1978]; R. Pol [1979]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-9-je",
+      "source": "engelking",
+      "unit": "3.9",
+      "locator": "§3.9, 3.9.Je, p. 202",
+      "pdf_pages": [
+        208,
+        208
+      ],
+      "kind": "construction",
+      "title": "Baire products of Čech-complete spaces",
+      "statement": "Arbitrary products of Čech-complete spaces are Baire.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Oxtoby [1961]; Bourbaki [1948] for completely metrizable spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-1",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.1, p. 202",
+      "pdf_pages": [
+        208,
+        208
+      ],
+      "kind": "equivalence",
+      "title": "Countably compact Lindelöf spaces are compact",
+      "statement": "Hausdorff compactness is equivalent to Hausdorff countable compactness together with Lindelöfness.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000003",
+        "P000019",
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-3",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.3, pp. 202-203",
+      "pdf_pages": [
+        208,
+        209
+      ],
+      "kind": "equivalence",
+      "title": "Limit points characterize Hausdorff countable compactness",
+      "statement": "Each infinite subset has an accumulation point exactly when the Hausdorff space is countably compact; equivalently, every locally finite family of nonempty subsets is finite.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019"
+      ],
+      "ensures": [
+        "P000003",
+        "P000021"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-4–3-10-5",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.4–3.10.5, p. 203",
+      "pdf_pages": [
+        209,
+        209
+      ],
+      "kind": "construction",
+      "title": "Countable compactness of closed subsets and continuous images",
+      "statement": "Closed subsets of countably compact Hausdorff spaces are countably compact. Continuous images are countably compact, with Hausdorff target needed for the source's bundled terminology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-7",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.7, p. 203",
+      "pdf_pages": [
+        209,
+        209
+      ],
+      "kind": "construction",
+      "title": "Closed projections to sequential spaces",
+      "statement": "Projecting away a Hausdorff countably compact factor onto a sequential factor is a closed map.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-8–3-10-10",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.8–3.10.10, p. 204",
+      "pdf_pages": [
+        210,
+        210
+      ],
+      "kind": "construction",
+      "title": "Countable compactness of sums and perfect transfers",
+      "statement": "A sum of nonempty Hausdorff countably compact spaces is countably compact exactly when the sum is finite. Perfect surjections preserve Hausdorff countable compactness both ways.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-13–3-10-15",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.13–3.10.15, pp. 204-205",
+      "pdf_pages": [
+        210,
+        211
+      ],
+      "kind": "construction",
+      "title": "Product with countably compact k-space",
+      "statement": "Product of two countably compact Hausdorff spaces is countably compact if one factor is a k-space, including the compact and the sequential cases specified by the source.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-16",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.16, p. 205",
+      "pdf_pages": [
+        211,
+        211
+      ],
+      "kind": "existence",
+      "title": "The space of all countable ordinals",
+      "statement": "The countable-ordinal space is Hausdorff, locally compact and first countable, and is countably compact without being compact.",
+      "properties": [
+        "P000130",
+        "P000003",
+        "P000028",
+        "P000019",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-17",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.17, p. 205",
+      "pdf_pages": [
+        211,
+        211
+      ],
+      "kind": "existence",
+      "title": "Countably-supported points in an uncountable cube",
+      "statement": "The subspace of the interval cube on continuum many coordinates consisting of points with countable support is countably compact and is a proper dense, noncompact subspace.",
+      "properties": [
+        "P000006",
+        "P000019",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check the exact coordinate cardinal and support notation.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-18",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.18, p. 205",
+      "pdf_pages": [
+        211,
+        211
+      ],
+      "kind": "existence",
+      "title": "Punctured Čech–Stone space",
+      "statement": "Delete one remainder point from the Čech–Stone compactification of the natural numbers; the resulting space is countably compact and noncompact. It has no nontrivial convergent sequence.",
+      "properties": [
+        "P000006",
+        "P000019",
+        "P000167",
+        "~P000020",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-19",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.19, pp. 205-206",
+      "pdf_pages": [
+        211,
+        212
+      ],
+      "kind": "construction",
+      "title": "Failure of finite productivity of countable compactness",
+      "statement": "Two countably compact Tychonoff subspaces of the Čech–Stone compactification of the natural numbers are constructed whose intersection is the natural numbers and whose product is not countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-20",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.20, p. 206",
+      "pdf_pages": [
+        212,
+        212
+      ],
+      "kind": "implication",
+      "title": "Countable compactness gives pseudocompactness",
+      "statement": "A countably compact Tychonoff space is pseudocompact.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000019"
+      ],
+      "ensures": [
+        "P000022"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-21",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.21, p. 206",
+      "pdf_pages": [
+        212,
+        212
+      ],
+      "kind": "implication",
+      "title": "Normal pseudocompact spaces are countably compact",
+      "statement": "Pseudocompactness implies countable compactness in normal Hausdorff spaces.",
+      "properties": [],
+      "requires": [
+        "P000007",
+        "P000022"
+      ],
+      "ensures": [
+        "P000019"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-22",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.22, p. 207",
+      "pdf_pages": [
+        213,
+        213
+      ],
+      "kind": "construction",
+      "title": "Local finiteness characterization of pseudocompactness",
+      "statement": "A Tychonoff space is pseudocompact exactly when every locally finite family of nonempty open sets is finite.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-24–3-10-25",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.24–3.10.25, p. 207",
+      "pdf_pages": [
+        213,
+        213
+      ],
+      "kind": "construction",
+      "title": "Pseudocompact images and sums",
+      "statement": "Continuous Tychonoff images of pseudocompact spaces are pseudocompact. A sum of nonempty Tychonoff spaces is pseudocompact exactly when it has finitely many summands and each summand is pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-26–3-10-28",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.26–3.10.28, p. 208",
+      "pdf_pages": [
+        214,
+        214
+      ],
+      "kind": "construction",
+      "title": "Pseudocompact products with compact generation",
+      "statement": "The product of two pseudocompact Tychonoff spaces is pseudocompact if one factor is a k-space, including the compact and the sequential cases.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-29",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.29, p. 208",
+      "pdf_pages": [
+        214,
+        214
+      ],
+      "kind": "existence",
+      "title": "Closed discrete subspace in a pseudocompact space",
+      "statement": "In the Čech–Stone compactification of the real line, remove the remainder of the embedded compactification of the natural numbers. The resulting space is pseudocompact and has the natural numbers as an infinite closed discrete subspace.",
+      "properties": [
+        "P000006",
+        "P000022",
+        "~P000019",
+        "~P000007"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-30",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.30, p. 208",
+      "pdf_pages": [
+        214,
+        214
+      ],
+      "kind": "implication",
+      "title": "Sequential compactness implies countable compactness",
+      "statement": "A sequentially compact Hausdorff space is countably compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000020"
+      ],
+      "ensures": [
+        "P000019"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-31",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.31, p. 209",
+      "pdf_pages": [
+        215,
+        215
+      ],
+      "kind": "equivalence",
+      "title": "Countable compactness in sequential spaces",
+      "statement": "Within Hausdorff sequential spaces, countable compactness and sequential compactness are equivalent; this includes Hausdorff first-countable spaces.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000079",
+        "P000019"
+      ],
+      "ensures": [
+        "P000003",
+        "P000079",
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-32–3-10-35",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.32–3.10.35, p. 209",
+      "pdf_pages": [
+        215,
+        215
+      ],
+      "kind": "construction",
+      "title": "Sequential compactness under standard operations",
+      "statement": "Sequential compactness passes to continuous Hausdorff images, closed subspaces, finite sums and countable products. A sequentially compact sum of nonempty spaces has finitely many summands.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-36",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.36, p. 210",
+      "pdf_pages": [
+        216,
+        216
+      ],
+      "kind": "construction",
+      "title": "Countably compact times sequentially compact",
+      "statement": "The product of a countably compact Hausdorff space and a sequentially compact Hausdorff space is countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-37",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.37, p. 210",
+      "pdf_pages": [
+        216,
+        216
+      ],
+      "kind": "construction",
+      "title": "Pseudocompact times sequentially compact",
+      "statement": "A pseudocompact Tychonoff space times a sequentially compact Tychonoff space is pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-38",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.38, p. 210",
+      "pdf_pages": [
+        216,
+        216
+      ],
+      "kind": "existence",
+      "title": "Compact space without sequential compactness",
+      "statement": "The Čech–Stone compactification of the natural numbers is compact Hausdorff but not sequentially compact.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "~P000020"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-b",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.B, p. 212",
+      "pdf_pages": [
+        218,
+        218
+      ],
+      "kind": "existence",
+      "title": "Nonregular sequentially compact ordinal modification",
+      "statement": "Make the set of countable limit ordinals closed in the compact first uncountable ordinal interval; the resulting space is nonregular but sequentially compact.",
+      "properties": [
+        "P000003",
+        "P000019",
+        "P000020",
+        "~P000005"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Bourbaki [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-c",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.C, p. 212",
+      "pdf_pages": [
+        218,
+        218
+      ],
+      "kind": "existence",
+      "title": "Two-arrows compactum",
+      "statement": "Split the interval into two adjacent ordered copies. The double-arrow compactum is hereditarily separable, hereditarily Lindelöf and perfectly normal.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000180",
+        "P000131",
+        "P000067"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Alexandroff and Urysohn [1929]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-cc",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.Cc, p. 212",
+      "pdf_pages": [
+        218,
+        218
+      ],
+      "kind": "construction",
+      "title": "Perfect inverse image can fail hereditary normality",
+      "statement": "The square of the two-arrows compactum is not hereditarily normal, so an open perfect projection with perfectly normal fibers can fail to pull back perfect and hereditary normality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the superscript identifying the square.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-d",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.D, p. 212",
+      "pdf_pages": [
+        218,
+        218
+      ],
+      "kind": "construction",
+      "title": "Countable support over first-countable factors",
+      "statement": "The sigma-product based at a point of a product of first-countable spaces is Fréchet–Urysohn. The cited countably supported cube example is Fréchet–Urysohn but not Čech complete.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Noble [1970]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-10-g",
+      "source": "engelking",
+      "unit": "3.10",
+      "locator": "§3.10, 3.10.G, p. 213",
+      "pdf_pages": [
+        219,
+        219
+      ],
+      "kind": "existence",
+      "title": "Pseudocompact almost-disjoint-family space",
+      "statement": "The space constructed from a maximal infinite almost-disjoint family in Exercise 3.6.I is pseudocompact; the closed infinite discrete set of added points prevents countable compactness.",
+      "properties": [
+        "P000003",
+        "P000006",
+        "P000130",
+        "P000022",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mrówka [1954]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-1",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.1, p. 214",
+      "pdf_pages": [
+        220,
+        220
+      ],
+      "kind": "equivalence",
+      "title": "Compactness from realcompactness and pseudocompactness",
+      "statement": "Hausdorff compact spaces are exactly realcompact pseudocompact spaces.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000006",
+        "P000022",
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-2",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.2, p. 214",
+      "pdf_pages": [
+        220,
+        220
+      ],
+      "kind": "existence",
+      "title": "Locally compact space that fails realcompactness",
+      "statement": "The space of all countable ordinals is locally compact and not realcompact.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "~P000162"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-3",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.3, pp. 214-215",
+      "pdf_pages": [
+        220,
+        221
+      ],
+      "kind": "construction",
+      "title": "Real-power characterization",
+      "statement": "A space is realcompact exactly when it embeds as a closed subspace of a power of the real line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-4–3-11-8",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.4–3.11.8, p. 215",
+      "pdf_pages": [
+        221,
+        221
+      ],
+      "kind": "construction",
+      "title": "Operations on realcompact spaces",
+      "statement": "Realcompactness is preserved by closed subspaces, arbitrary products, inverse limits and nonempty intersections in the stated setting. Under a continuous map from a realcompact space to a Hausdorff space, the preimage of a realcompact subspace is realcompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-10–3-11-11",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.10–3.11.11, pp. 215-216",
+      "pdf_pages": [
+        221,
+        222
+      ],
+      "kind": "construction",
+      "title": "Zero-set characterizations of realcompactness",
+      "statement": "A Tychonoff space is realcompact exactly when each remainder point in its Čech–Stone compactification belongs to a zero set disjoint from the space. Equivalently, every zero-set ultrafilter having the countable intersection property has a point in common.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-12",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.12, p. 216",
+      "pdf_pages": [
+        222,
+        222
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf spaces are realcompact",
+      "statement": "A regular Hausdorff Lindelöf space is realcompact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-13",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.13, p. 217",
+      "pdf_pages": [
+        223,
+        223
+      ],
+      "kind": "existence",
+      "title": "Nonnormal realcompact Sorgenfrey plane",
+      "statement": "The Sorgenfrey line is realcompact, hence its square is realcompact as well; the square is not normal.",
+      "properties": [
+        "P000162",
+        "P000006",
+        "~P000007"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-14",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.14, p. 217",
+      "pdf_pages": [
+        223,
+        223
+      ],
+      "kind": "construction",
+      "title": "Realcompact perfect preimages",
+      "statement": "A Tychonoff domain of a perfect map into a realcompact space is realcompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-16",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.16, p. 218",
+      "pdf_pages": [
+        224,
+        224
+      ],
+      "kind": "construction",
+      "title": "Hewitt realcompactification",
+      "statement": "A Tychonoff space has a unique realcompact extension in which it is dense and all real-valued continuous functions on it extend.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-b",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.B, p. 219",
+      "pdf_pages": [
+        225,
+        225
+      ],
+      "kind": "construction",
+      "title": "Hereditary realcompactness tests",
+      "statement": "For a Tychonoff space, hereditary realcompactness is equivalent to realcompactness of every one-point deletion, and also to realcompactness of Tychonoff spaces mapping onto it with compact fibers or mapping onto it bijectively and continuously.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Shirota [1952]; Gillman and Jerison [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-c",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.C, p. 219",
+      "pdf_pages": [
+        225,
+        225
+      ],
+      "kind": "construction",
+      "title": "Pseudocompactness by comparison of extensions",
+      "statement": "For a Tychonoff space, the Hewitt and Čech–Stone extensions coincide exactly when the space is pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-da",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.Da, p. 219",
+      "pdf_pages": [
+        225,
+        225
+      ],
+      "kind": "equivalence",
+      "title": "Realcompact discrete spaces",
+      "statement": "A discrete space is realcompact precisely when its cardinal is nonmeasurable in the stated sense of countably additive two-valued measures vanishing on singletons.",
+      "properties": [],
+      "requires": [
+        "P000052",
+        "P000164"
+      ],
+      "ensures": [
+        "P000052",
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The input space is discrete. The cardinal condition uses the source's two-valued measure convention."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mackey [1944]; Hewitt [1950]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-db",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.Db, p. 219",
+      "pdf_pages": [
+        225,
+        225
+      ],
+      "kind": "construction",
+      "title": "Realcompact sums and index cardinal",
+      "statement": "A sum of nonempty spaces is realcompact exactly when the summands are realcompact and the index set with the discrete topology is realcompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Gillman and Jerison [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-g",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.G, p. 220",
+      "pdf_pages": [
+        226,
+        226
+      ],
+      "kind": "construction",
+      "title": "Open perfect images preserve realcompactness",
+      "statement": "A perfect open surjection from a realcompact space onto a Tychonoff space has realcompact target.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Ponomarev [1959]; Frolík [1961]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-11-h",
+      "source": "engelking",
+      "unit": "3.11",
+      "locator": "§3.11, 3.11.H, p. 220",
+      "pdf_pages": [
+        226,
+        226
+      ],
+      "kind": "construction",
+      "title": "Realcompactness by Lindelöf inverse systems",
+      "statement": "Realcompact spaces are exactly limits of inverse systems of Lindelöf spaces under the stated source conventions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Pasynkov [1965]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-2",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.2, p. 221",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "construction",
+      "title": "Alexander subbase criterion",
+      "statement": "A Hausdorff space is compact if every cover by subbase elements has a finite subcover.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Alexander [1939]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-3a",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.3a, p. 221",
+      "pdf_pages": [
+        227,
+        227
+      ],
+      "kind": "construction",
+      "title": "Order completeness and compactness",
+      "statement": "A space with its order topology is compact exactly when every subset, including the empty subset, has a supremum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Haar and König [1910]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-5",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.5, pp. 222-223",
+      "pdf_pages": [
+        228,
+        229
+      ],
+      "kind": "construction",
+      "title": "H-closedness, minimal Hausdorffness and compactness",
+      "statement": "A regular H-closed space is compact, whereas Hausdorff H-closed spaces and minimal Hausdorff spaces can be noncompact. The problem asks for multiple characterizations and examples.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-7ch",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.7ch, p. 224",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "existence",
+      "title": "Hajnal–Juhász S-space",
+      "statement": "The notes describe a hereditarily normal, hereditarily separable, countably compact space that is not Lindelöf.",
+      "properties": [
+        "P000008",
+        "P000180",
+        "P000019",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hajnal and Juhász [1974]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-7cchr",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.7cchr, p. 224",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "existence",
+      "title": "First-countable locally compact S-space under CH",
+      "statement": "The notes describe a hereditarily separable first-countable locally compact space that is not Lindelöf.",
+      "properties": [
+        "P000180",
+        "P000028",
+        "P000003",
+        "P000130",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Juhász, Kunen and M. E. Rudin [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-7cl",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.7cl, p. 224",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "existence",
+      "title": "Compact L-space under CH",
+      "statement": "The notes credit Kunen with a compact hereditarily Lindelöf nonseparable space under CH.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kunen [1981]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-7cd",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.7cd, p. 224",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "construction",
+      "title": "Historical S- and L-space consistency results",
+      "statement": "The text reports independence for S-spaces, compact S-spaces and compact L-spaces; its historical status comment about L-spaces concerns the literature at publication. This is a citation lead for checking the exact consistency assumptions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Ostaszewski [1976]; Szentmiklóssy [1978]; Todorčević [1983]; Juhász [1970]; Roitman [1984]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-7d",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.7d, p. 224",
+      "pdf_pages": [
+        230,
+        230
+      ],
+      "kind": "construction",
+      "title": "Hereditary Lindelöf condensation criterion",
+      "statement": "A regular Hausdorff space is hereditarily Lindelöf exactly when each uncountable subset contains one of its condensation points.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kuratowski and Sierpiński [1921]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-11d",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.11d, p. 230",
+      "pdf_pages": [
+        236,
+        236
+      ],
+      "kind": "implication",
+      "title": "Cardinality of uncountable first-countable compact Hausdorff spaces",
+      "statement": "An uncountable first-countable compact Hausdorff space has cardinality continuum.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000028",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Arhangel’skii [1969]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The scan says that a first-countable compact space is countable or has size continuum. Engelking's compactness includes Hausdorffness."
+    },
+    {
+      "id": "eng_03b-3-12-11e",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.11e, p. 230",
+      "pdf_pages": [
+        236,
+        236
+      ],
+      "kind": "implication",
+      "title": "Compactness, small cardinality and sequential compactness",
+      "statement": "A compact Hausdorff space of cardinality strictly below two to the aleph-one is sequentially compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The underlying cardinality is strictly below 2^aleph_1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Franklin [1969]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-12k",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.12k, p. 232",
+      "pdf_pages": [
+        238,
+        238
+      ],
+      "kind": "implication",
+      "title": "Hereditarily normal dyadic spaces",
+      "statement": "Hereditarily normal dyadic spaces have a countable base.",
+      "properties": [],
+      "requires": [
+        "P000008"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is a compact Hausdorff continuous image of a Cantor cube."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Efimov [1963a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-14",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.14, p. 233",
+      "pdf_pages": [
+        239,
+        239
+      ],
+      "kind": "construction",
+      "title": "Characterizing compactness and local compactness by products",
+      "statement": "The problems give converses to closed projection, preservation of quotient maps under product, and multiplicative preservation of Hausdorff k-spaces, with the quantified tests and other hypotheses specified in each part.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-16",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.16, p. 234",
+      "pdf_pages": [
+        240,
+        240
+      ],
+      "kind": "construction",
+      "title": "Unique compactifications",
+      "statement": "A Tychonoff space has a unique Hausdorff compactification exactly when it is compact or has a singleton Čech–Stone remainder.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Hewitt [1947]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-17c",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.17c, p. 235",
+      "pdf_pages": [
+        241,
+        241
+      ],
+      "kind": "existence",
+      "title": "A separable normal first-countable non-Lindelöf space",
+      "statement": "Use a compactification of the natural numbers whose remainder is the compact first-uncountable-ordinal interval and delete the last remainder point.",
+      "properties": [
+        "P000007",
+        "P000026",
+        "P000130",
+        "P000028",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Check endpoint notation; OCR confuses the ordinal subscript.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-17d",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.17d, p. 235",
+      "pdf_pages": [
+        241,
+        241
+      ],
+      "kind": "existence",
+      "title": "A separable normal sequentially compact noncompact space",
+      "statement": "A compactification of the discrete natural numbers has remainder the ordinals at most δ in their order topology, with no sequence from the natural numbers converging to δ. Removing δ gives a separable, locally compact, sequentially compact normal T₁ space that is not compact. Under CH the deleted space can also be first countable.",
+      "properties": [
+        "P000007",
+        "P000026",
+        "P000130",
+        "P000020",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The scan confirms the ordinal remainder W(δ+1) and the distinct CH qualification for first countability in part (e)."
+    },
+    {
+      "id": "eng_03b-3-12-18a",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.18a, p. 235",
+      "pdf_pages": [
+        241,
+        241
+      ],
+      "kind": "construction",
+      "title": "Parovičenko compactification remainders",
+      "statement": "The Čech–Stone remainder of a locally compact realcompact sigma-compact space with a clopen base is a Parovičenko space, as is the remainder of the natural numbers.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-19c",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.19c, p. 237",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "existence",
+      "title": "Locally Čech-complete subspace of the long line",
+      "statement": "Remove points with second coordinate zero and a non-limit ordinal first coordinate from the long line. The resulting space is locally Čech complete but not Čech complete.",
+      "properties": [
+        "P000006",
+        "~P000063"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Each point has a Čech-complete neighborhood."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Arhangel’skii [1961]; Frolík [1961]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Check removal condition against the image.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-20a",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.20a, p. 237",
+      "pdf_pages": [
+        243,
+        243
+      ],
+      "kind": "existence",
+      "title": "Deleted Tychonoff plank",
+      "statement": "Delete the top corner of the product of the compact first-uncountable-ordinal interval and the compact convergent sequence. The resulting space has a unique Hausdorff compactification and is neither normal nor countably compact.",
+      "properties": [
+        "P000006",
+        "P000130",
+        "~P000007",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Tychonoff [1930]; Hewitt [1948]; Tong [1949]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-20d",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.20d, p. 238",
+      "pdf_pages": [
+        244,
+        244
+      ],
+      "kind": "existence",
+      "title": "Nonnormal countably compact ordinal product",
+      "statement": "The product [0,ω₁) × [0,ω₁] of ordinal intervals is not normal, and each power of this product is countably compact.",
+      "properties": [
+        "P000006",
+        "P000130",
+        "P000019",
+        "~P000007"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Unmapped hypotheses or qualification retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The named factors are W₀=[0,ω₁) and W=[0,ω₁]; see also Example 5.1.40."
+    },
+    {
+      "id": "eng_03b-3-12-21c",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.21c, pp. 238-239",
+      "pdf_pages": [
+        244,
+        245
+      ],
+      "kind": "construction",
+      "title": "Čech–Stone compactification of a product",
+      "statement": "When the product of two Tychonoff spaces is pseudocompact the product of the two Čech–Stone compactifications is its Čech–Stone compactification. The converse requires both factors infinite in the source.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-21e",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.21e, p. 239",
+      "pdf_pages": [
+        245,
+        245
+      ],
+      "kind": "construction",
+      "title": "Products of locally compact pseudocompact spaces",
+      "statement": "A Tychonoff pseudocompact space times a product of locally compact pseudocompact spaces is pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Glicksberg [1959]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-23e",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.23e, p. 242",
+      "pdf_pages": [
+        248,
+        248
+      ],
+      "kind": "implication",
+      "title": "Countably compact spaces with a G-delta diagonal",
+      "statement": "A countably compact Hausdorff space with a G-delta diagonal is compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000106"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "Separation axioms bundled by the source are explicit in the property signature.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Chaber [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-24",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.24, p. 243",
+      "pdf_pages": [
+        249,
+        249
+      ],
+      "kind": "construction",
+      "title": "Finite-support and countable-support subproducts",
+      "statement": "The problems give Lindelöf conditions for support-restricted subproducts, identify the Čech–Stone compactification of sigma-products of compact Hausdorff spaces and give a Hewitt realcompactification result under a finite-subproduct Lindelöf hypothesis.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-25",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.25, pp. 243-244",
+      "pdf_pages": [
+        249,
+        250
+      ],
+      "kind": "construction",
+      "title": "Lindelöfness by placement in compactifications",
+      "statement": "A Tychonoff space is Lindelöf exactly when it is normally placed, in the sense of this problem, in some or every Hausdorff compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-26",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.26, p. 244",
+      "pdf_pages": [
+        250,
+        250
+      ],
+      "kind": "construction",
+      "title": "Realcompactness by placement",
+      "statement": "A Tychonoff space is realcompact exactly when regularly placed in its Čech–Stone compactification, where placement is the separation condition defined in the problem.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Mrówka [1957]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_03b-3-12-27h",
+      "source": "engelking",
+      "unit": "3.12",
+      "locator": "§3.12, 3.12.27h, p. 245",
+      "pdf_pages": [
+        251,
+        251
+      ],
+      "kind": "construction",
+      "title": "Hyperspace realcompactness",
+      "statement": "The realcompactness problem states that a space is realcompact exactly when the associated hyperspace is realcompact; the hyperspace convention is defined earlier in the problem.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Operator and hypotheses described in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Zenor [1970]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Engelking compactness includes Hausdorff and quasi-compactness is the unbundled covering property. Compact subspace means compact with this source convention.",
+    "Regular and normal are T1 separation conditions in this source. Engelking k-spaces are Hausdorff and are generated by their compact Hausdorff subspaces."
+  ]
+}

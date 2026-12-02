@@ -8,7 +8,12 @@ The construction-tooling goal is complete. The owner activated the study executi
 goal on 2 December 2026; [batch 1](../notes/study-automation/batch-1.md) delivered
 the resumable update workflow and checked the complete 424-witness bundle.
 The owner resumed execution after clarifying the conditional-resolution priority
-below. Finish the saved integration and develop assumption-aware coverage next.
+below. Execution is now paused for the owner's requested
+[textbook result index](../notes/literature-index/README.md). Its first pass is
+complete: 2,828 entries from all 120 Encyclopedia articles, plus Engelking,
+the Handbook and Willard. It spans the whole π-Base vocabulary, not only this
+study's properties. The goal remains paused; on resumption, use the index before
+returning to the saved integration and assumption-aware coverage.
 
 ## Scope and completion contract
 
@@ -90,9 +95,22 @@ uniform cone over the Bernstein space. Together they raise checked ZFC witnesses
 to 427 and leave two metric targets. The complete refreshed certificate, clean
 library build and lint have passed. Five additional diamond witnesses have now
 passed Lean, closing the zero-dimensional stratum under the revised priority:
-432 checked resolutions and 645 candidates with none.
+432 checked resolutions and 645 candidates with none at that checkpoint.
+[Batch 3](../notes/study-automation/batch-3.md) now checks 436 ZFC patterns.
+Its faster conditional search discovers ten further conditional patterns beyond
+the previous five, but the combined conditional certificate exposed a carrier
+universe restriction in an existing product theorem. Correct that theorem before
+crediting the new conditional discoveries. Four more independently reviewed
+open-extension patterns are ready for the next mathematical integration.
 
 ## The automated study loop
+
+Before commissioning new mathematics from this loop, query the textbook index
+for the unresolved combination and relevant constructions. Check the source
+passage, its conventions and additional hypotheses; carry the entry ID and
+precise citation into the work brief. A source lead becomes a study result only
+through the normal formal proof and verification path. A missing lead is not
+evidence that a combination is open or impossible.
 
 1. **Load once.** Read the spec, canonical facts/rules, saved recipes and checked
    artifacts. Record relevant input digests. Separate conditional contexts and
@@ -134,6 +152,17 @@ of seeds, and most unconditional recipe/context pairs have unchanged facts and
 rules. Prioritize measured scheduling and safe dependency reuse over extra blind
 expansion or repeated full replays. Keep proof reconstruction and consistency
 evidence specific to each context even when computation can be shared.
+
+Both optimizations are implemented and independently reviewed. On the frozen
+427-pattern benchmark, context replay fell from 699.8 to 223.7 seconds; a bounded
+1,000-evaluation search found the three missed targets and seven more in 2.38
+seconds. Complete the mathematical universe correction and conditional certificate
+acceptance, then use the conditional-aware opportunity report to select new work.
+The next publication parcel should extend the existing sparse page with an explicit
+incomplete-publication opt-in, distinct conditional resolutions and individual
+proof links. Reuse generated certificate bodies and current required-axiom binding;
+unclassified candidates remain unclassified, not open problems. This preview is a
+publication milestone, not completion of the study goal.
 
 The current automation priority is **conditional coverage**. The new
 [conditional workflow](../docs/study-conditional.md) reuses assumption-aware search,

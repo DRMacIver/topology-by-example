@@ -1,0 +1,3601 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "eng_04_05",
+  "source": "engelking",
+  "coverage": [
+    {
+      "unit": "4.1",
+      "title": "Metric and metrizable spaces",
+      "locator": "pp. 247–258",
+      "pdf_pages": [
+        253,
+        264
+      ],
+      "status": "screened",
+      "notes": "Includes chapter introduction pp. 247–248. Metric has separation. Screened examples, general metric implications and exercises. Countability and compactness equivalences are within metrizable spaces."
+    },
+    {
+      "unit": "4.2",
+      "title": "Operations on metrizable spaces",
+      "locator": "pp. 258–266",
+      "pdf_pages": [
+        264,
+        272
+      ],
+      "status": "screened",
+      "notes": "Compact is Hausdorff and regular is T1. Function space assertions distinguish uniform and compact-open topologies."
+    },
+    {
+      "unit": "4.3",
+      "title": "Total boundedness, completeness and compactness",
+      "locator": "pp. 266–280",
+      "pdf_pages": [
+        272,
+        286
+      ],
+      "status": "screened",
+      "notes": "Compact means Hausdorff. Distinguish complete metrics and complete metrizability. Screened extension, Baire and Banach exercises."
+    },
+    {
+      "unit": "4.4",
+      "title": "Metrization theorems I",
+      "locator": "pp. 280–288",
+      "pdf_pages": [
+        286,
+        294
+      ],
+      "status": "screened",
+      "notes": "Regular means T1 regular. Covers and perfect-map claims use the source conventions on separation."
+    },
+    {
+      "unit": "4.5",
+      "title": "Metric-space problems",
+      "locator": "pp. 288–298",
+      "pdf_pages": [
+        294,
+        304
+      ],
+      "status": "screened",
+      "notes": "Screened exercises on metric models, descriptive classes, image theorems and the Hausdorff metric. Problems may carry conditions outside the pinned vocabulary."
+    },
+    {
+      "unit": "5.1",
+      "title": "Paracompact spaces",
+      "locator": "pp. 299–316",
+      "pdf_pages": [
+        305,
+        322
+      ],
+      "status": "screened",
+      "notes": "Paracompact includes Hausdorff, normal is T1 normal, Lindelöf includes regular T1. Full normality characterizations come with separation."
+    },
+    {
+      "unit": "5.2",
+      "title": "Countably paracompact spaces",
+      "locator": "pp. 316–322",
+      "pdf_pages": [
+        322,
+        328
+      ],
+      "status": "screened",
+      "notes": "Countably paracompact and countably compact include Hausdorff; normal is T1. Flagged apparent error in the introductory example pointer."
+    },
+    {
+      "unit": "5.3",
+      "title": "Weakly and strongly paracompact spaces",
+      "locator": "pp. 322–329",
+      "pdf_pages": [
+        328,
+        335
+      ],
+      "status": "screened",
+      "notes": "Weakly paracompact means Hausdorff metacompact, and strongly paracompact means existence of star-finite open refinements in the source separation convention."
+    },
+    {
+      "unit": "5.4",
+      "title": "Metrization theorems II",
+      "locator": "pp. 329–337",
+      "pdf_pages": [
+        335,
+        343
+      ],
+      "status": "screened",
+      "notes": "Development, strong development and regular bases are distinct conditions. Exercises retain the separation assumptions."
+    },
+    {
+      "unit": "5.5",
+      "title": "Paracompact-space problems",
+      "locator": "pp. 337–350",
+      "pdf_pages": [
+        343,
+        356
+      ],
+      "status": "screened",
+      "notes": "Screened cover refinements, image and product theorems, normality, and ordered-space criteria. Homotopy extension omitted from mapping. Final exercise ends on printed p. 350."
+    }
+  ],
+  "entries": [
+    {
+      "id": "eng_04_05-4-1-1",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.1, p. 250",
+      "pdf_pages": [
+        256,
+        256
+      ],
+      "kind": "implication",
+      "title": "Metrizability gives the Fréchet–Urysohn property",
+      "statement": "In a metrizable space every point in a closure is a limit of a sequence from the set.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-5",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.5, p. 251",
+      "pdf_pages": [
+        257,
+        257
+      ],
+      "kind": "existence",
+      "title": "Metric hedgehog of arbitrary infinite spininess",
+      "statement": "Glue one copy of the unit interval per index at the zero endpoints and give points on different spines distance equal to the sum of their distances from the vertex.",
+      "properties": [
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Infinite index set."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-12-13",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.12–13, p. 254",
+      "pdf_pages": [
+        260,
+        260
+      ],
+      "kind": "implication",
+      "title": "Metric perfect normality",
+      "statement": "Every metric closed set is a zero set, and disjoint closed sets can be separated by a continuous function having those sets as its exact endpoint fibers.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000132",
+        "P000067"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-15-16",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.15–16, pp. 255–256",
+      "pdf_pages": [
+        261,
+        262
+      ],
+      "kind": "implication",
+      "title": "Separable metric spaces",
+      "statement": "For metrizable spaces the least infinite base size, dense-set size, and uniform bound on sizes of disjoint open families agree. In the countable case second countability, separability, Lindelöfness and ccc are equivalent.",
+      "properties": [],
+      "requires": [
+        "P000053",
+        "P000026"
+      ],
+      "ensures": [
+        "P000027",
+        "P000018",
+        "P000029"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-16",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.16, p. 256",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "implication",
+      "title": "Metric ccc implies separability and second countability",
+      "statement": "The countable chain condition is sufficient for a metrizable space to be separable, second countable and Lindelöf.",
+      "properties": [],
+      "requires": [
+        "P000053",
+        "P000029"
+      ],
+      "ensures": [
+        "P000026",
+        "P000027",
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-16-5",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.16, p. 256",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "implication",
+      "title": "Metrizable Lindelöf spaces are second countable",
+      "statement": "A Lindelöf metrizable space is separable and second countable and has the countable chain condition.",
+      "properties": [],
+      "requires": [
+        "P000053",
+        "P000018"
+      ],
+      "ensures": [
+        "P000026",
+        "P000027",
+        "P000029"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-17",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.17, p. 256",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "equivalence",
+      "title": "Metric compactness and countable compactness",
+      "statement": "Compactness, countable compactness, the limit-point property for infinite subsets, and sequential compactness coincide for metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [
+        "P000019"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Metrizable space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-17-7",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.17, p. 256",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "equivalence",
+      "title": "Metric compactness and sequential compactness",
+      "statement": "For metrizable spaces compactness is equivalent to sequential compactness.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Metrizable space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-18",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.18, p. 256",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "implication",
+      "title": "Compact metric spaces are separable",
+      "statement": "Compact metrizable spaces have a countable dense subset.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000053"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-1-d",
+      "source": "engelking",
+      "unit": "4.1",
+      "locator": "4.1.D, p. 257",
+      "pdf_pages": [
+        263,
+        263
+      ],
+      "kind": "existence",
+      "title": "A metric space with no locally compact metric extension",
+      "statement": "The exercise asks for a metric space admitting no embedding into any locally compact metrizable space.",
+      "properties": [
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "No locally compact metrizable superspace."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-1",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.1, p. 258",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "construction",
+      "title": "Metrizability of sums",
+      "statement": "An arbitrary topological sum is metrizable exactly when each summand is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-2-5",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.2–5, pp. 259–260",
+      "pdf_pages": [
+        265,
+        266
+      ],
+      "kind": "construction",
+      "title": "Metric products and inverse sequences",
+      "statement": "A product of nonempty factors is metrizable exactly when all factors are metrizable and at most countably many have more than one point. Inverse limits of sequences of metrizable spaces are metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty factors in product assertion."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-8",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.8, p. 260",
+      "pdf_pages": [
+        266,
+        266
+      ],
+      "kind": "equivalence",
+      "title": "Compact Hausdorff metrization",
+      "statement": "A compact Hausdorff space is metrizable exactly when it has a countable base.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-9",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.9, p. 260",
+      "pdf_pages": [
+        266,
+        266
+      ],
+      "kind": "equivalence",
+      "title": "Second-countable metrization",
+      "statement": "A second-countable space is metrizable exactly when it is regular and T1.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000005"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Second countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-10",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.10, p. 260",
+      "pdf_pages": [
+        266,
+        266
+      ],
+      "kind": "construction",
+      "title": "Hilbert cube universality",
+      "statement": "Every separable metrizable space embeds in the countable cube of unit intervals.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-13",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.13, pp. 261–262",
+      "pdf_pages": [
+        267,
+        268
+      ],
+      "kind": "construction",
+      "title": "Closed equivalence relations and open quotients",
+      "statement": "An open quotient of a separable metrizable space by a closed equivalence relation is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-17-18",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.17–18, p. 263",
+      "pdf_pages": [
+        269,
+        269
+      ],
+      "kind": "construction",
+      "title": "Metric compact-open function spaces",
+      "statement": "For compact Hausdorff X and metrizable Y the compact-open topology on continuous maps agrees with the topology of uniform convergence. If X is also metrizable and Y separable, this function space is separable and metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-20",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.20, p. 264",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "construction",
+      "title": "Metric bounded-function space",
+      "statement": "The uniform-convergence topology on bounded continuous real functions is metrizable by the supremum metric.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-b",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.B, p. 264",
+      "pdf_pages": [
+        270,
+        270
+      ],
+      "kind": "equivalence",
+      "title": "Compact Hausdorff diagonal criterion",
+      "statement": "A compact Hausdorff space is metrizable exactly when its diagonal is a G-delta in the square.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Snelder [1945]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-d-a",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.D(a), p. 265",
+      "pdf_pages": [
+        271,
+        271
+      ],
+      "kind": "construction",
+      "title": "Open images of metric spaces",
+      "statement": "First countability of a T0 space is equivalent to being an open continuous image of a metrizable space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "T0 target."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Ponomarev [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-f",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.F, p. 265",
+      "pdf_pages": [
+        271,
+        271
+      ],
+      "kind": "construction",
+      "title": "Continuous Hausdorff images of compact metric spaces",
+      "statement": "A Hausdorff continuous image of a compact metrizable space is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Hausdorff target."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kuratowski [1931]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-2-h",
+      "source": "engelking",
+      "unit": "4.2",
+      "locator": "4.2.H, p. 266",
+      "pdf_pages": [
+        272,
+        272
+      ],
+      "kind": "construction",
+      "title": "Hemicompact domains give metric function spaces",
+      "statement": "For a hemicompact domain and metrizable range, the compact-open function space is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Arens [1946]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-5-6",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.5–6, p. 268",
+      "pdf_pages": [
+        274,
+        274
+      ],
+      "kind": "construction",
+      "title": "Totally bounded compatible metrics",
+      "statement": "A metrizable space admits a totally bounded compatible metric exactly when it is second countable. A space embeds in a compact metric space exactly when it admits such a metric.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Equivalence applies to metrizable spaces."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-11-12",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.11–12, p. 270",
+      "pdf_pages": [
+        276,
+        276
+      ],
+      "kind": "construction",
+      "title": "Closed subspaces and countable products of complete metric spaces",
+      "statement": "Closed subspaces of completely metrizable spaces and countable products of completely metrizable spaces are completely metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-14-19",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.14–19, pp. 271–272",
+      "pdf_pages": [
+        277,
+        278
+      ],
+      "kind": "construction",
+      "title": "Metric completion",
+      "statement": "Every metric space embeds isometrically and densely in a complete metric space, uniquely up to an isometry extending the given embedding.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-21",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.21, pp. 273–274",
+      "pdf_pages": [
+        279,
+        280
+      ],
+      "kind": "construction",
+      "title": "Extending homeomorphisms to G-delta subspaces",
+      "statement": "A homeomorphism between subspaces of two completely metrizable spaces extends to a homeomorphism between G-delta superspaces in the respective ambient spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-23-24",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.23–24, p. 274",
+      "pdf_pages": [
+        280,
+        280
+      ],
+      "kind": "construction",
+      "title": "Completely metrizable subspaces",
+      "statement": "A subspace of a completely metrizable space is completely metrizable precisely when it is G-delta. A completely metrizable subspace of merely metrizable space is still G-delta.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-25",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.25, p. 274",
+      "pdf_pages": [
+        280,
+        280
+      ],
+      "kind": "construction",
+      "title": "Closed realization of separable complete metric spaces",
+      "statement": "A separable metrizable space is completely metrizable precisely when it embeds as a closed subspace of a countable power of the real line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-26",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.26, pp. 274–275",
+      "pdf_pages": [
+        280,
+        281
+      ],
+      "kind": "equivalence",
+      "title": "Čech completeness and metric completion",
+      "statement": "Complete metrizability is equivalent to being both Čech-complete and metrizable.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [
+        "P000063",
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-27-30",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.27–30, pp. 275–276",
+      "pdf_pages": [
+        281,
+        282
+      ],
+      "kind": "construction",
+      "title": "Compact metrics and totally bounded completion",
+      "statement": "Every compatible metric on a compact metrizable space is complete and totally bounded. Completeness and total boundedness together imply compactness. A metric completion is compact exactly when the original metric is totally bounded.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-c-a",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.C(a), p. 277",
+      "pdf_pages": [
+        283,
+        283
+      ],
+      "kind": "implication",
+      "title": "Completely metrizable spaces are Baire",
+      "statement": "The exercise asks for a direct proof of Baire category for completely metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-3-g",
+      "source": "engelking",
+      "unit": "4.3",
+      "locator": "4.3.G, p. 279",
+      "pdf_pages": [
+        285,
+        285
+      ],
+      "kind": "construction",
+      "title": "Baire space of countable weight",
+      "statement": "The irrational subspace of the real line is homeomorphic to the countable power of the countable discrete space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Baire [1909]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-1-4",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.1–4, pp. 280–281",
+      "pdf_pages": [
+        286,
+        287
+      ],
+      "kind": "implication",
+      "title": "Metric covering refinements and bases",
+      "statement": "Each open cover of a metrizable space has a locally finite open refinement, and the space admits a sigma-discrete, hence sigma-locally finite, base.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000030",
+        "P000054"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-7",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.7, p. 282",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "equivalence",
+      "title": "Nagata–Smirnov metrization",
+      "statement": "Metrizability is equivalent to T1 regularity and existence of a sigma-locally finite base.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000005",
+        "P000054"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-8",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.8, p. 282",
+      "pdf_pages": [
+        288,
+        288
+      ],
+      "kind": "implication",
+      "title": "Bing sigma-discrete base criterion",
+      "statement": "A regular T1 space with a sigma-discrete base is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000005"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Sigma-discrete base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-9",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.9, pp. 282–283",
+      "pdf_pages": [
+        288,
+        289
+      ],
+      "kind": "construction",
+      "title": "Universal metric hedgehog products",
+      "statement": "The countable power of a metric hedgehog with infinite spine number m contains a copy of every metrizable space of weight at most m.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Infinite cardinal m."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-15",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.15, p. 284",
+      "pdf_pages": [
+        290,
+        290
+      ],
+      "kind": "construction",
+      "title": "Perfect images of metrizable spaces",
+      "statement": "A perfect image of a metrizable space is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-17",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.17, p. 285",
+      "pdf_pages": [
+        291,
+        291
+      ],
+      "kind": "construction",
+      "title": "First-countable closed metric images",
+      "statement": "A closed continuous image of a metrizable space is metrizable precisely when it is first countable, equivalently when all fiber boundaries in the domain are compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-18",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.18, p. 285",
+      "pdf_pages": [
+        291,
+        291
+      ],
+      "kind": "construction",
+      "title": "Open and closed metric images",
+      "statement": "A continuous surjection that is both open and closed preserves metrizability.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-19",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.19, p. 286",
+      "pdf_pages": [
+        292,
+        292
+      ],
+      "kind": "construction",
+      "title": "Metrizability by a locally finite closed cover",
+      "statement": "A space with a locally finite closed cover by metrizable subspaces is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-h-a",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.H(a), p. 288",
+      "pdf_pages": [
+        294,
+        294
+      ],
+      "kind": "implication",
+      "title": "Čech completeness and countably many metric pieces",
+      "statement": "A Čech-complete space covered by countably many separable metrizable subspaces is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000063"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Countable cover by separable metrizable subspaces."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Arhangel’skiĭ [1960]",
+        "Smirnov [1956a] for locally compact spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-4-j",
+      "source": "engelking",
+      "unit": "4.4",
+      "locator": "4.4.J, p. 288",
+      "pdf_pages": [
+        294,
+        294
+      ],
+      "kind": "construction",
+      "title": "Perfect preimage in a generalized Baire space",
+      "statement": "A metrizable space of infinite weight m is a perfect image of a subspace of the countable power of a discrete space of size m.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Infinite weight m."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Morita [1955]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-2",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.2, p. 289",
+      "pdf_pages": [
+        295,
+        295
+      ],
+      "kind": "construction",
+      "title": "Ambient homeomorphism of countable dense subsets",
+      "statement": "Any two countable dense subsets of Euclidean n-space can be carried to each other by an ambient homeomorphism.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Brouwer [1913a]",
+        "Fréchet [1910]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-5-a",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.5(a), p. 290",
+      "pdf_pages": [
+        296,
+        296
+      ],
+      "kind": "implication",
+      "title": "Crowded completely metrizable spaces contain Cantor copies",
+      "statement": "Every nonempty completely metrizable space with no isolated points contains a copy of the Cantor set.",
+      "properties": [],
+      "requires": [
+        "P000055",
+        "~P000139",
+        "~P000137"
+      ],
+      "ensures": [
+        "~P000058"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hausdorff [1914]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-6",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.6, p. 290",
+      "pdf_pages": [
+        296,
+        296
+      ],
+      "kind": "construction",
+      "title": "Completing by Cauchy sequences",
+      "statement": "Quotient Cauchy sequences by asymptotic distance zero and use the limit distance to construct an isometric completion.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hausdorff [1914]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-9-a",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.9(a), p. 291",
+      "pdf_pages": [
+        297,
+        297
+      ],
+      "kind": "construction",
+      "title": "Cantor-set retractions",
+      "statement": "Every nonempty closed subspace of the Cantor set is a retract.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Sierpiński [1928]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-10",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.10, p. 291",
+      "pdf_pages": [
+        297,
+        297
+      ],
+      "kind": "construction",
+      "title": "Closed G-delta retracts of Cantor cubes",
+      "statement": "Every nonempty closed G-delta subspace of a Cantor cube is a retract, and dyadic compacta inherit dyadicity on nonempty closed G-delta subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Efimov [1963]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-11",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.11, p. 291",
+      "pdf_pages": [
+        297,
+        297
+      ],
+      "kind": "construction",
+      "title": "Dyadic compactifications of metric spaces",
+      "statement": "A dyadic compactification of a metrizable space is metrizable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Efimov [1963a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-15-a",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.15(a), p. 294",
+      "pdf_pages": [
+        300,
+        300
+      ],
+      "kind": "construction",
+      "title": "Hereditary normality of the compact cube",
+      "statement": "A compact Hausdorff space is metrizable exactly when its third power is hereditarily normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Katětov [1948]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-16-a",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.16(a), p. 294",
+      "pdf_pages": [
+        300,
+        300
+      ],
+      "kind": "construction",
+      "title": "Products with a G-delta space",
+      "statement": "The product of a space whose closed sets are G-delta with a metrizable space again has all closed sets G-delta.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Michael [1953]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-17",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.17, p. 295",
+      "pdf_pages": [
+        301,
+        301
+      ],
+      "kind": "construction",
+      "title": "Open images with separable fibers",
+      "statement": "An open image of a locally separable metrizable space is metrizable if the target is regular T1 and all fibers are separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "A. H. Stone [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-4-5-18",
+      "source": "engelking",
+      "unit": "4.5",
+      "locator": "4.5.18, p. 295",
+      "pdf_pages": [
+        301,
+        301
+      ],
+      "kind": "construction",
+      "title": "Quotient images with separable fibers",
+      "statement": "A quotient image of a metrizable space with separable fibers is metrizable when the target is first countable, separable, and regular T1.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Čoban [1966]",
+        "A. H. Stone [1956] for separable domains"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-1",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.1, p. 300",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "implication",
+      "title": "Compact Hausdorff spaces are paracompact",
+      "statement": "Compact Hausdorff spaces are paracompact.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-2",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.2, p. 300",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf spaces are paracompact",
+      "statement": "A regular T1 space with the Lindelöf covering property is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000018",
+        "P000005"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The definition at p. 192 of the source explicitly bundles regular T₁ into Lindelöf."
+    },
+    {
+      "id": "eng_04_05-5-1-3",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.3, p. 300",
+      "pdf_pages": [
+        306,
+        306
+      ],
+      "kind": "implication",
+      "title": "Metrizable spaces are paracompact",
+      "statement": "Every metrizable space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-5-5-1-12-5-1-18",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.5, 5.1.12, 5.1.18, pp. 300–305",
+      "pdf_pages": [
+        306,
+        311
+      ],
+      "kind": "implication",
+      "title": "Hausdorff paracompact covering consequences",
+      "statement": "Hausdorff paracompact spaces are normal, fully normal and collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000003"
+      ],
+      "ensures": [
+        "P000007",
+        "P000035",
+        "P000088"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-9-5-1-12",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.9, 5.1.12, pp. 301–303",
+      "pdf_pages": [
+        307,
+        309
+      ],
+      "kind": "equivalence",
+      "title": "Full normality with separation",
+      "statement": "For T1 spaces, having star refinements for all open covers characterizes Hausdorff paracompactness; subordinate partitions of unity also characterize it.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000035"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "T1 space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-20",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.20, p. 306",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "implication",
+      "title": "Countably compact paracompact spaces",
+      "statement": "A Hausdorff, countably compact paracompact space is compact.",
+      "properties": [],
+      "requires": [
+        "P000019",
+        "P000030",
+        "P000003"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-21",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.21, p. 306",
+      "pdf_pages": [
+        312,
+        312
+      ],
+      "kind": "existence",
+      "title": "The countable-ordinal space",
+      "statement": "The space of countable ordinals is countably compact and collectionwise normal but fails paracompactness.",
+      "properties": [
+        "P000190",
+        "P000019",
+        "P000088",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-22-5-5-2",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.22, 5.5.2, pp. 306–307",
+      "pdf_pages": [
+        312,
+        313
+      ],
+      "kind": "construction",
+      "title": "Isolating the complement of a subspace",
+      "statement": "Refine a topology by making every point outside a distinguished subspace isolated. Hereditary paracompactness is preserved.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-23",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.23, p. 307",
+      "pdf_pages": [
+        313,
+        313
+      ],
+      "kind": "existence",
+      "title": "Bing’s noncollectionwise normal space",
+      "statement": "Embed a continuum-sized discrete set in the Cantor cube indexed by all its two-valued functions, then isolate all points outside its image. The resulting space is normal Hausdorff and fails collectionwise normality.",
+      "properties": [
+        "P000007",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-25-26",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.25–26, pp. 307–308",
+      "pdf_pages": [
+        313,
+        314
+      ],
+      "kind": "implication",
+      "title": "Separable paracompact Hausdorff spaces are Lindelöf",
+      "statement": "A Hausdorff paracompact space with a dense subspace having the Lindelöf covering property is Lindelöf. In particular, separability suffices.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000003",
+        "P000026"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-27",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.27, p. 308",
+      "pdf_pages": [
+        314,
+        314
+      ],
+      "kind": "construction",
+      "title": "Locally compact paracompact decomposition",
+      "statement": "Each locally compact Hausdorff paracompact space is a topological sum of Lindelöf subspaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-28-30",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.28–30, p. 308",
+      "pdf_pages": [
+        314,
+        314
+      ],
+      "kind": "construction",
+      "title": "Paracompact subspaces and sums",
+      "statement": "F-sigma subspaces of a Hausdorff paracompact space and arbitrary sums of Hausdorff paracompact spaces are paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-31",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.31, p. 309",
+      "pdf_pages": [
+        315,
+        315
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey square obstruction",
+      "statement": "The Sorgenfrey line is paracompact, whereas its square is neither normal nor paracompact.",
+      "properties": [
+        "P000006",
+        "~P000013",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-32",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.32, pp. 309–310",
+      "pdf_pages": [
+        315,
+        316
+      ],
+      "kind": "construction",
+      "title": "Michael line product obstruction",
+      "statement": "Isolate the irrationals in the real line. The resulting space is hereditarily paracompact, but its product with the usual irrational space is not normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-33-37",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.33–37, pp. 310–311",
+      "pdf_pages": [
+        316,
+        317
+      ],
+      "kind": "construction",
+      "title": "Paracompactness under closed and perfect maps",
+      "statement": "Closed continuous images of Hausdorff paracompact spaces are Hausdorff paracompact. Perfect preimages and products with compact Hausdorff spaces preserve Hausdorff paracompactness. A locally finite closed cover by paracompact subspaces also gives a paracompact space under the book conventions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-38-40",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.38–40, pp. 311–312",
+      "pdf_pages": [
+        317,
+        318
+      ],
+      "kind": "construction",
+      "title": "Normal products characterize paracompactness",
+      "statement": "A space is Hausdorff paracompact exactly when every product with a compact Hausdorff space is normal in the book sense. For Tychonoff spaces it suffices to check a compactification. The countable-ordinal space times its one-point compactification fails normality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-f-a",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.F(a), p. 314",
+      "pdf_pages": [
+        320,
+        320
+      ],
+      "kind": "construction",
+      "title": "Open-subspace test for hereditary paracompactness",
+      "statement": "A space is hereditarily paracompact exactly when all its open subspaces are Hausdorff paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Dieudonné [1944]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-i",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.I, p. 315",
+      "pdf_pages": [
+        321,
+        321
+      ],
+      "kind": "implication",
+      "title": "Paracompact Čech-complete diagonal criterion",
+      "statement": "For paracompact Čech-complete spaces the G-delta diagonal condition characterizes metrizability.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000003",
+        "P000063",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Nagata [1950]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-1-j-f",
+      "source": "engelking",
+      "unit": "5.1",
+      "locator": "5.1.J(f), p. 316",
+      "pdf_pages": [
+        322,
+        322
+      ],
+      "kind": "construction",
+      "title": "Closed embedding of paracompact spaces",
+      "statement": "Every Hausdorff paracompact space embeds as a closed subspace of a product of metrizable spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-opening",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "§5.2 opening, p. 316",
+      "pdf_pages": [
+        322,
+        322
+      ],
+      "kind": "implication",
+      "title": "Countably compact spaces satisfy countable paracompactness",
+      "statement": "Every Hausdorff countably compact space is countably paracompact.",
+      "properties": [],
+      "requires": [
+        "P000019",
+        "P000003"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-opening-3-10-22",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "§5.2 opening, 3.10.22, p. 316",
+      "pdf_pages": [
+        322,
+        322
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact countably paracompact spaces",
+      "statement": "Under the source pseudocompactness convention, countably paracompact pseudocompact Hausdorff spaces are countably compact.",
+      "properties": [],
+      "requires": [
+        "P000022",
+        "P000032",
+        "P000003"
+      ],
+      "ensures": [
+        "P000019"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Source pseudocompactness discussion is in §3.10."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-opening-73",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "§5.2 opening, p. 316",
+      "pdf_pages": [
+        322,
+        322
+      ],
+      "kind": "existence",
+      "title": "Dowker spaces exist",
+      "statement": "The author reports existence of normal spaces failing countable paracompactness, and §5.2.8 identifies the obstruction as failure of normality in the product with the unit interval.",
+      "properties": [
+        "P000007",
+        "~P000032",
+        "P000127"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "No construction is given in this section."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-opening-5-1-40",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "§5.2 opening, 5.1.40, p. 316",
+      "pdf_pages": [
+        322,
+        322
+      ],
+      "kind": "existence",
+      "title": "Countably paracompact nonregular example pointer",
+      "statement": "The opening cites Example 5.1.40 for nonregular countably paracompact spaces. The cited example instead presents the nonnormal product of two ordinal spaces, so the pointer should be checked before use.",
+      "properties": [
+        "P000003",
+        "P000032",
+        "~P000011"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Source cross-reference error: the cited space is regular; inspect another passage for a construction.",
+      "review": "needs-review",
+      "review_notes": "The printed cross-reference is wrong. Example 5.1.40 gives [0,ω₁) × [0,ω₁], which is regular as a product of regular ordinal spaces. The opening does state the nonregular example claim."
+    },
+    {
+      "id": "eng_04_05-5-2-1",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.1, pp. 316–317",
+      "pdf_pages": [
+        322,
+        323
+      ],
+      "kind": "implication",
+      "title": "Decreasing closed-set criterion",
+      "statement": "For a Hausdorff space, countable paracompactness is equivalent to enlarging each decreasing sequence of closed sets with empty intersection to a sequence of open supersets with empty intersection.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Closed decreasing sequence enlargement condition."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-5",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.5, p. 318",
+      "pdf_pages": [
+        324,
+        324
+      ],
+      "kind": "implication",
+      "title": "Perfectly normal Hausdorff spaces are countably paracompact",
+      "statement": "Perfect normality with Hausdorff separation implies countable paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000067"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-6",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.6, p. 318",
+      "pdf_pages": [
+        324,
+        324
+      ],
+      "kind": "implication",
+      "title": "Normal countable metacompactness suffices",
+      "statement": "For normal Hausdorff spaces, locally finite, point-finite and star-finite open refinements give equivalent countable covering properties.",
+      "properties": [],
+      "requires": [
+        "P000007",
+        "P000033"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-7-9",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.7–9, pp. 318–319",
+      "pdf_pages": [
+        324,
+        325
+      ],
+      "kind": "construction",
+      "title": "Normality of the interval product",
+      "statement": "A space is normal and countably paracompact in the source sense exactly when its product with the unit interval is normal. The interval can be replaced by any nonempty compact metrizable space containing a nontrivial convergent sequence.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-b",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.B, p. 320",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "construction",
+      "title": "Closed subspaces and sums",
+      "statement": "Countable paracompactness in the Hausdorff setting is inherited by closed subspaces and preserved by topological sums.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-c-a",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.C(a), p. 320",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "existence",
+      "title": "Deleted product of two one-point compactifications",
+      "statement": "Remove the pair of accumulation points from the product of one-point compactifications of countable and continuum-sized discrete spaces. The resulting Tychonoff space fails countable paracompactness.",
+      "properties": [
+        "P000006",
+        "~P000032"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-d",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.D, p. 320",
+      "pdf_pages": [
+        326,
+        326
+      ],
+      "kind": "implication",
+      "title": "First-countable countably paracompact spaces",
+      "statement": "A Hausdorff first-countable countably paracompact space is regular.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000032",
+        "P000028"
+      ],
+      "ensures": [
+        "P000005"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Aull [1965]",
+        "Alexandroff and Urysohn [1929] for countably compact spaces"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-g-a",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.G(a), p. 321",
+      "pdf_pages": [
+        327,
+        327
+      ],
+      "kind": "construction",
+      "title": "Countable paracompactness and maps with countably compact fibers",
+      "statement": "Closed continuous surjections with countably compact fibers between Hausdorff spaces preserve and reflect countable paracompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hanai [1956]",
+        "Henriksen and Isbell [1958]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-2-h",
+      "source": "engelking",
+      "unit": "5.2",
+      "locator": "5.2.H, pp. 321–322",
+      "pdf_pages": [
+        327,
+        328
+      ],
+      "kind": "construction",
+      "title": "Nondiscrete compact factors detect countable paracompactness",
+      "statement": "Normality of a product with a nondiscrete compact Hausdorff factor implies countable paracompactness of the other factor.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Morita [1961] implicitly"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-opening",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "§5.3 opening, p. 322",
+      "pdf_pages": [
+        328,
+        328
+      ],
+      "kind": "implication",
+      "title": "Paracompact Hausdorff spaces are metacompact",
+      "statement": "A locally finite open refinement is point-finite.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000003"
+      ],
+      "ensures": [
+        "P000031"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-2",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.2, p. 322",
+      "pdf_pages": [
+        328,
+        328
+      ],
+      "kind": "implication",
+      "title": "Countably compact metacompact spaces",
+      "statement": "Hausdorff countably compact metacompact spaces are compact.",
+      "properties": [],
+      "requires": [
+        "P000019",
+        "P000003",
+        "P000031"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-3",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.3, pp. 322–324",
+      "pdf_pages": [
+        328,
+        330
+      ],
+      "kind": "implication",
+      "title": "Michael–Nagami covering theorem",
+      "statement": "A Hausdorff metacompact collectionwise normal space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000031",
+        "P000088"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-4",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.4, p. 324",
+      "pdf_pages": [
+        330,
+        330
+      ],
+      "kind": "existence",
+      "title": "Metacompact nonregular Hausdorff space",
+      "statement": "The nonregular Hausdorff example from §1.5.6 is metacompact, giving failure of paracompactness.",
+      "properties": [
+        "P000003",
+        "P000031",
+        "~P000011",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-7",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.7, pp. 325–326",
+      "pdf_pages": [
+        331,
+        332
+      ],
+      "kind": "construction",
+      "title": "Closed images preserve metacompactness with Hausdorff target",
+      "statement": "A closed continuous image of a Hausdorff metacompact space is metacompact if the image is Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-10-11",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.10–11, pp. 326–327",
+      "pdf_pages": [
+        332,
+        333
+      ],
+      "kind": "implication",
+      "title": "Regular Lindelöf spaces are strongly paracompact",
+      "statement": "A regular T1 Lindelöf space admits a star-finite open refinement of each open cover. For regular T1 spaces, existence of star-countable open refinements alone is equivalent to strong paracompactness.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-12",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.12, p. 327",
+      "pdf_pages": [
+        333,
+        333
+      ],
+      "kind": "construction",
+      "title": "Strong paracompactness can fail in products",
+      "statement": "The square of the Sorgenfrey line fails strong paracompactness although the line is strongly paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-b-a",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.B(a), p. 328",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "existence",
+      "title": "Countable ordinals are not metacompact",
+      "statement": "The ordinal space of countable ordinals is one of the stated examples failing metacompactness. The Niemytzki plane and Sorgenfrey square also fail it.",
+      "properties": [
+        "P000190",
+        "~P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-b-b",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.B(b), p. 328",
+      "pdf_pages": [
+        334,
+        334
+      ],
+      "kind": "construction",
+      "title": "Hereditary metacompactness of a compact product",
+      "statement": "The product of one-point compactifications of countable and continuum-sized discrete spaces is hereditarily metacompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-f-a-e",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.F(a–e), pp. 328–329",
+      "pdf_pages": [
+        334,
+        335
+      ],
+      "kind": "construction",
+      "title": "Limits on strong paracompactness inheritance",
+      "statement": "Strong paracompactness passes to sums and closed subspaces, but can fail in F-sigma subspaces, finite products, inverse sequences, and unions of two closed strongly paracompact subspaces, even for metric spaces. The product obstruction uses the open interval and an uncountable-weight generalized Baire space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Nagata [1957] for the product"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-3-h-a",
+      "source": "engelking",
+      "unit": "5.3",
+      "locator": "5.3.H(a), p. 329",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "construction",
+      "title": "Perfect preimages of refinable spaces",
+      "statement": "Metacompactness and strong paracompactness in the source sense pass to perfect preimages.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hanai [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-4-1",
+      "source": "engelking",
+      "unit": "5.4",
+      "locator": "5.4.1, p. 329",
+      "pdf_pages": [
+        335,
+        335
+      ],
+      "kind": "equivalence",
+      "title": "Bing development criterion",
+      "statement": "Metrizability is equivalent to collectionwise normality in the book sense and developability.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000002",
+        "P000088",
+        "P000110"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-4-2",
+      "source": "engelking",
+      "unit": "5.4",
+      "locator": "5.4.2, p. 330",
+      "pdf_pages": [
+        336,
+        336
+      ],
+      "kind": "implication",
+      "title": "Strong-development metrization",
+      "statement": "A T0 space with a strong development is metrizable, and every metrizable space has a strong development.",
+      "properties": [],
+      "requires": [
+        "P000001"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Strong development."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-4-6",
+      "source": "engelking",
+      "unit": "5.4",
+      "locator": "5.4.6, p. 332",
+      "pdf_pages": [
+        338,
+        338
+      ],
+      "kind": "implication",
+      "title": "Regular-base metrization",
+      "statement": "A T1 space with a regular base is metrizable, and every metrizable space has a regular base.",
+      "properties": [],
+      "requires": [
+        "P000002"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Regular base."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-4-7-8",
+      "source": "engelking",
+      "unit": "5.4",
+      "locator": "5.4.7–8, pp. 332–333",
+      "pdf_pages": [
+        338,
+        339
+      ],
+      "kind": "implication",
+      "title": "Point-regular bases and metacompact developments",
+      "statement": "In Hausdorff spaces, a point-regular base is equivalent to being metacompact and developable. A point-regular base gives metrizability in a collectionwise normal space.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000031",
+        "P000110",
+        "P000088"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-4-a",
+      "source": "engelking",
+      "unit": "5.4",
+      "locator": "5.4.A, p. 335",
+      "pdf_pages": [
+        341,
+        341
+      ],
+      "kind": "implication",
+      "title": "Paracompact locally metrizable spaces",
+      "statement": "A Hausdorff paracompact locally metrizable space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030",
+        "P000082"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Smirnov [1951a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-2",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.2, p. 338",
+      "pdf_pages": [
+        344,
+        344
+      ],
+      "kind": "construction",
+      "title": "Isolating points preserves hereditary separation properties",
+      "statement": "Refining the topology by isolating the complement of a subspace preserves hereditary normality and hereditary collectionwise normality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-3-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.3(a), p. 338",
+      "pdf_pages": [
+        344,
+        344
+      ],
+      "kind": "existence",
+      "title": "Hereditary normality of Bing’s example",
+      "statement": "Bing’s example in §5.1.23 is hereditarily normal, fails perfect normality, and fails collectionwise normality.",
+      "properties": [
+        "P000008",
+        "~P000067",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-4-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.4(a), p. 339",
+      "pdf_pages": [
+        345,
+        345
+      ],
+      "kind": "construction",
+      "title": "Michael–Lindelöf product construction",
+      "statement": "A modification of the Michael line gives a hereditarily paracompact Lindelöf space whose product with a separable metrizable space fails normality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Use the refinement and subset selection in the exercise",
+        "check the displayed cardinal argument before adopting a witness."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Michael [1963]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR obscures the cardinal hypotheses in the hint.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-5-a-b",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.5(a–b), pp. 339–340",
+      "pdf_pages": [
+        345,
+        346
+      ],
+      "kind": "construction",
+      "title": "Two paracompact product criteria",
+      "statement": "A perfectly normal Hausdorff paracompact space times a metrizable space is paracompact. A Hausdorff paracompact space times a regular T1 sigma-compact space is also paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Michael [1953]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-7-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.7(a), p. 340",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "implication",
+      "title": "Paracompact G-delta-diagonal spaces are submetrizable",
+      "statement": "A Hausdorff paracompact space with a G-delta diagonal has a weaker metrizable topology.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030",
+        "P000106"
+      ],
+      "ensures": [
+        "P000112"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Okuyama [1964]",
+        "Borges [1966]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-8-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.8(a), pp. 340–341",
+      "pdf_pages": [
+        346,
+        347
+      ],
+      "kind": "construction",
+      "title": "Perfect restriction of an open surjection",
+      "statement": "An open continuous surjection from a Čech-complete space onto a Hausdorff paracompact space restricts to a perfect surjection on some closed G-delta subspace of the domain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Pasynkov [1967]",
+        "Michael [1959] for metrizable domains"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-9-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.9(a), p. 341",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "construction",
+      "title": "Metric perfect images and Čech completeness",
+      "statement": "A space is paracompact and Čech-complete exactly when it admits a perfect surjection onto a completely metrizable space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Frolík [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-10-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.10(a), p. 341",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "implication",
+      "title": "Realcompactness from closed discrete subspaces",
+      "statement": "A Hausdorff paracompact space is realcompact precisely when each closed discrete subspace is realcompact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every closed discrete subspace is realcompact for the forward implication as encoded."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Katětov [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-13-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.13(a), p. 343",
+      "pdf_pages": [
+        349,
+        349
+      ],
+      "kind": "construction",
+      "title": "Compact-open spaces on separable metric domains",
+      "statement": "Continuous maps from a separable metrizable domain to a metrizable range form a perfectly normal hereditarily paracompact space in the compact-open topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "O’Meara [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-14-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.14(a), p. 343",
+      "pdf_pages": [
+        349,
+        349
+      ],
+      "kind": "construction",
+      "title": "F-sigma inheritance of countable paracompactness with normality",
+      "statement": "An F-sigma subspace of a normal countably paracompact space is normal and countably paracompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Zenor [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-16-17",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.16–17, p. 344",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "construction",
+      "title": "Expanding locally finite closed families",
+      "statement": "In Hausdorff spaces, countable paracompactness is equivalent to open locally finite expansions for countable locally finite closed families. For normal spaces, expansions for all such families characterize collectionwise normality together with countable paracompactness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mansfield [1957]",
+        "Dowker [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-18-a-d",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.18(a–d), pp. 344–346",
+      "pdf_pages": [
+        350,
+        352
+      ],
+      "kind": "construction",
+      "title": "Normality and countable paracompactness of metric products",
+      "statement": "For normal X and metrizable Y, countable paracompactness of the product implies normality. Normality implies countable paracompactness if Y is nondiscrete. For paracompact X and metrizable Y, normality, collectionwise normality, countable paracompactness, and paracompactness of the product coincide.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Morita, cited in Ishii [1966]",
+        "M. E. Rudin and Starbird [1975]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-18-e-h",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.18(e–h), p. 346",
+      "pdf_pages": [
+        352,
+        352
+      ],
+      "kind": "construction",
+      "title": "Collectionwise normality of products",
+      "statement": "Collectionwise normality and countable paracompactness suffice for a normal product with the one-point compactification of an infinite discrete space. A normal product of a collectionwise normal space with a metrizable or compact Hausdorff space is collectionwise normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Alas [1971]",
+        "Starbird [1974]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-19-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.19(a), pp. 346–347",
+      "pdf_pages": [
+        352,
+        353
+      ],
+      "kind": "construction",
+      "title": "Normality of countable products",
+      "statement": "For countably many factors each with more than one point, normality of the product is equivalent to normality of all finite initial products and countable paracompactness of the full product.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Zenor [1971]",
+        "Nagami [1972]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-20-a",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.20(a), p. 347",
+      "pdf_pages": [
+        353,
+        353
+      ],
+      "kind": "implication",
+      "title": "Insertion criterion for normal countable paracompactness",
+      "statement": "For normal Hausdorff spaces, countable paracompactness is equivalent to strict continuous interpolation between strictly ordered upper and lower semicontinuous real functions.",
+      "properties": [],
+      "requires": [
+        "P000007"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Strict continuous interpolation between upper and lower semicontinuous functions."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Dowker [1951]",
+        "Katětov [1951a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-c-h-j",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "Ordered spaces problem (c),(h)–(j), pp. 348–350",
+      "pdf_pages": [
+        354,
+        356
+      ],
+      "kind": "implication",
+      "title": "Ordered spaces inherit covering and separation properties",
+      "statement": "Linearly ordered topological spaces are hereditarily countably paracompact and hereditarily collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000133"
+      ],
+      "ensures": [
+        "P000032",
+        "P000108"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Ball [1954]",
+        "Gillman and Henriksen [1954]",
+        "Mansfield [1957a]",
+        "Steen [1970]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The OCR shows this problem number as 5.2.22, within §5.5; locator uses the heading and subparts.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-d",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "Ordered spaces problem (d), pp. 348–349",
+      "pdf_pages": [
+        354,
+        355
+      ],
+      "kind": "equivalence",
+      "title": "Ordered-space covering equivalences",
+      "statement": "For linearly ordered topological spaces, strong paracompactness, paracompactness, metacompactness, and point-countable open refinability coincide.",
+      "properties": [],
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000031",
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Linearly ordered topological space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Gillman and Henriksen [1954]",
+        "Fedorčuk [1966]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-f",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "Ordered spaces problem (f), p. 349",
+      "pdf_pages": [
+        355,
+        355
+      ],
+      "kind": "construction",
+      "title": "Stationary ordinal obstructions",
+      "statement": "A linearly ordered topological space is nonparacompact exactly when a closed subspace is homeomorphic to a stationary subset of an ordinal of uncountable cofinality.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Engelking and Lutzer [1977]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-g",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "Ordered spaces problem (g), p. 349",
+      "pdf_pages": [
+        355,
+        355
+      ],
+      "kind": "existence",
+      "title": "The lexicographic square",
+      "statement": "The lexicographically ordered square is hereditarily paracompact but fails perfect normality.",
+      "properties": [
+        "P000133",
+        "P000216",
+        "~P000067"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Lutzer [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Problem (g) expressly gives hereditary paracompactness and failure of perfect normality for the lexicographic square."
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-k-l",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "Ordered spaces problem (k)–(l), p. 350",
+      "pdf_pages": [
+        356,
+        356
+      ],
+      "kind": "equivalence",
+      "title": "G-delta diagonal in ordered spaces",
+      "statement": "A linearly ordered topological space is metrizable precisely when its diagonal is G-delta. This obstructs any compatible linear order for the Sorgenfrey line.",
+      "properties": [],
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Linearly ordered topological space for the equivalence."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Lutzer [1969]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_04_05-5-5-23",
+      "source": "engelking",
+      "unit": "5.5",
+      "locator": "5.5.23, p. 350",
+      "pdf_pages": [
+        356,
+        356
+      ],
+      "kind": "implication",
+      "title": "Metacompact pseudocompact spaces",
+      "statement": "A Tychonoff metacompact pseudocompact space is compact under the book's pseudocompactness convention.",
+      "properties": [],
+      "requires": [
+        "P000022",
+        "P000031",
+        "P000006"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Scott [1979]",
+        "Watson [1981]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Engelking uses Hausdorff compactness and T1 regularity. Required separation is retained where the pinned property omits it.",
+    "These are unreviewed source claims. Numbering and displays with uncertain OCR are flagged."
+  ]
+}

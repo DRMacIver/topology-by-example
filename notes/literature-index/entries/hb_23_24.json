@@ -1,0 +1,2850 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_23_24",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch23",
+      "title": "Banach Spaces and Topology",
+      "locator": "pp. 1045–1142, introduction, §§0–8 and references",
+      "pdf_pages": [
+        1016,
+        1112
+      ],
+      "status": "screened",
+      "notes": "Opened and screened each section. Topological consequences concentrate in §§0–2 and §§5–8. Sections 3–4 are mainly Banach-space embeddings and measure-algebra estimates. Compact Hausdorffness and the topology on function or dual spaces are retained where relevant."
+    },
+    {
+      "unit": "ch24",
+      "title": "Topological Groups",
+      "locator": "pp. 1143–1263, §§1–11 and references",
+      "pdf_pages": [
+        1113,
+        1232
+      ],
+      "status": "screened",
+      "notes": "Opened and screened each section. The author takes spaces, including groups, to be Tychonoff, except when explicitly discussing weaker starting separation. §§4 and 9 and much of §11 concern algebra, measurability, character groups or alternative group topologies; selected useful topological consequences are indexed."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_23_24-gleason-cover",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1050, Theorem 0.7",
+      "pdf_pages": [
+        1020,
+        1020
+      ],
+      "kind": "construction",
+      "title": "Extremally disconnected cover of a compactum",
+      "statement": "Every compact Hausdorff space is an irreducible continuous image of a compact Hausdorff extremally disconnected space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Gleason"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-alaoglu-ball",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1051, Theorem 0.9",
+      "pdf_pages": [
+        1021,
+        1021
+      ],
+      "kind": "construction",
+      "title": "Compact weak-star dual ball",
+      "statement": "The closed unit ball of the dual of a Banach space is weak-star compact Hausdorff. (Metrizability in the separable case is used explicitly at p. 1065 in the proof of Theorem 1.17.)",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Alaoglu"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-rosenthal-frechet",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1063, Theorem 1.13",
+      "pdf_pages": [
+        1033,
+        1033
+      ],
+      "kind": "implication",
+      "title": "Rosenthal compacta are Fréchet–Urysohn",
+      "statement": "Every Rosenthal compactum is sequentially compact and every point in the closure of a subset is the limit of a sequence in that subset.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000020",
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Rosenthal compact, i.e. embeds as a compact subspace of real Baire-one functions on a Polish space in the pointwise topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR dropped the closure bar over the subset in (b); confirm on the image.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rosenthal [105]",
+        "Bourgain, Fremlin and Talagrand [30]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-split-rosenthal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1063, Example 1.14(b)",
+      "pdf_pages": [
+        1033,
+        1033
+      ],
+      "kind": "existence",
+      "title": "Split interval as a nonmetrizable Rosenthal compactum",
+      "statement": "The lexicographic order topology on the split interval [0,1] × {0,1} is compact Hausdorff, separable and nonmetrizable, and is Rosenthal compact.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026",
+        "~P000053",
+        "P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-helly-rosenthal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1063, Example 1.14(c)",
+      "pdf_pages": [
+        1033,
+        1033
+      ],
+      "kind": "existence",
+      "title": "Helly space of monotone functions",
+      "statement": "The pointwise space of nondecreasing maps from the unit interval into itself is compact Hausdorff, separable, nonmetrizable and Rosenthal compact.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-variation-rosenthal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1063, Example 1.14(d)",
+      "pdf_pages": [
+        1033,
+        1033
+      ],
+      "kind": "existence",
+      "title": "Compactum of functions of bounded variation",
+      "statement": "The pointwise space of real functions on [0,1] vanishing at zero with total variation at most one is a separable nonmetrizable Rosenthal compactum.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-bidual-rosenthal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1065, Theorem 1.17 and Remark 1.18",
+      "pdf_pages": [
+        1035,
+        1035
+      ],
+      "kind": "construction",
+      "title": "Weak-star bidual ball of a separable Banach space",
+      "statement": "If a separable Banach space has no isomorphic copy of ℓ¹, its bidual unit ball with the weak-star topology is separable Rosenthal compact. The ball is nonmetrizable if its dual is nonseparable in norm, where the dual here is that of the original Banach space. A James space supplies the hypotheses.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Odell and Rosenthal [93]",
+        "James [66]"
+      ],
+      "review": "checked",
+      "review_notes": "Page 1065 explicitly requires absence of an isomorphic copy of ℓ¹ and applies nonseparability to the original space’s norm dual. Remark 1.18 cites James for an example. The weak-star topology is that of the bidual ball."
+    },
+    {
+      "id": "hb_23_24-rosenthal-ccc-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1066, Problem 1.21",
+      "pdf_pages": [
+        1036,
+        1036
+      ],
+      "kind": "open-question",
+      "title": "Nonseparable ccc Rosenthal compactum under CH",
+      "statement": "The chapter asks whether CH allows a nonseparable ccc Rosenthal compactum. The accompanying paragraph reports that MA plus ¬CH forces ccc Rosenthal compacta to be separable.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped; this records the historical question only.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "Godefroy [52], Proposition 8"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-rosenthal-ccc-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1066, paragraph after Problem 1.21",
+      "pdf_pages": [
+        1036,
+        1036
+      ],
+      "kind": "implication",
+      "title": "ccc Rosenthal compacta under MA and ¬CH",
+      "statement": "Under MA and ¬CH, a Rosenthal compactum satisfying ccc is separable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000029"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Rosenthal compact."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Rosenthal compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Godefroy [52], Proposition 8"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-cube-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1071, Theorem 2.12",
+      "pdf_pages": [
+        1041,
+        1041
+      ],
+      "kind": "construction",
+      "title": "Cube images of extremally disconnected compacta",
+      "statement": "An infinite extremally disconnected compact Hausdorff space maps continuously onto the interval cube indexed by its weight.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the cube index and the precise scope in the theorem image.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Balcar and Franěk [23]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-kht-corson",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1092–1093, Theorem 5.9; see also Theorem 6.44",
+      "pdf_pages": [
+        1062,
+        1063
+      ],
+      "kind": "existence",
+      "title": "Kunen–Haydon–Talagrand Corson compactum",
+      "statement": "Under CH there is a totally disconnected Corson compactum of size and weight ℵ₁ which is hereditarily Lindelöf but not separable. It carries a strictly positive measure and has a nonseparable weak-star dual measure ball.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000047",
+        "P000077",
+        "P000114",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Weight and the measure properties of the compactum and its dual are unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR split the cardinal symbols in clauses (1)–(2).",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-eb-angelic",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1100, Theorem 6.5",
+      "pdf_pages": [
+        1070,
+        1070
+      ],
+      "kind": "implication",
+      "title": "Eberlein compacta are Fréchet–Urysohn",
+      "statement": "Every weakly compact subset of a Banach space is sequentially compact and Fréchet–Urysohn for its weak topology.",
+      "properties": [],
+      "requires": [
+        "P000091"
+      ],
+      "ensures": [
+        "P000020",
+        "P000080"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Eberlein [44]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-gulko-corson",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1107, Theorem 6.23",
+      "pdf_pages": [
+        1077,
+        1077
+      ],
+      "kind": "implication",
+      "title": "Gul’ko compacta are Corson compact",
+      "statement": "Every Gul’ko compactum is Corson compact.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000077"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Gul’ko compact in the sense of §6.2(d)."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Gul’ko compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1109, Theorem 6.26",
+      "pdf_pages": [
+        1079,
+        1079
+      ],
+      "kind": "construction",
+      "title": "Corson compactness survives Hausdorff images",
+      "statement": "Every Hausdorff continuous image of a Corson compactum is Corson compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Gul’ko [54]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-eberlein-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1110, Theorem 6.34",
+      "pdf_pages": [
+        1080,
+        1080
+      ],
+      "kind": "construction",
+      "title": "Eberlein compactness survives Hausdorff images",
+      "statement": "Every Hausdorff continuous image of an Eberlein compactum is Eberlein compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Benyamini, Rudin and Wage [28]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-retractions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1108–1109, Lemmas 6.24–6.25",
+      "pdf_pages": [
+        1078,
+        1079
+      ],
+      "kind": "construction",
+      "title": "Coordinate retractions of Corson compacta",
+      "statement": "In a compact subspace of a real sigma-product an infinite coordinate set can be enlarged without increasing its cardinality so that zeroing out the other coordinates gives a retraction. The chapter assembles these into a transfinite family of commuting retractions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Check the cardinal and indexed conditions in the printed lemmas.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Benyamini [27]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-eberlein-characterization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1111, Corollary 6.37",
+      "pdf_pages": [
+        1081,
+        1081
+      ],
+      "kind": "construction",
+      "title": "Point-finite characterization of Eberlein compacta",
+      "statement": "A compact Hausdorff space is Eberlein compact exactly when it admits a point-separating family of open Fσ sets that is a countable union of point-finite families. Uniform finite bounds per family give the uniform Eberlein version.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rosenthal [103]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-eberlein-metric-dense",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1111, §6.38(a)",
+      "pdf_pages": [
+        1081,
+        1081
+      ],
+      "kind": "construction",
+      "title": "Dense metrizable part of an Eberlein compactum",
+      "statement": "Every Eberlein compactum contains a dense metrizable Gδ subset.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Benyamini, Rudin and Wage [28]",
+        "Namioka [89]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1112, §6.38(c)",
+      "pdf_pages": [
+        1082,
+        1082
+      ],
+      "kind": "construction",
+      "title": "Dense point-countable base in Corson compacta",
+      "statement": "A Corson compactum has a dense subspace with a point-countable base.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-gulko-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1113–1115, Theorem 6.40",
+      "pdf_pages": [
+        1083,
+        1085
+      ],
+      "kind": "implication",
+      "title": "ccc Gul’ko compacta are metrizable",
+      "statement": "Every ccc Gul’ko compactum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000029"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Gul’ko compact."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Gul’ko compactness is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Argyros and Negrepontis [15]"
+      ],
+      "review": "checked",
+      "review_notes": "Theorem 6.40 gives metrizability as its explicit ccc consequence. The proof printed through p. 1115 handles this case. The CH assumption at the next item applies to a different result on Corson compacta."
+    },
+    {
+      "id": "hb_23_24-corson-ccc-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1115, §6.41(a)",
+      "pdf_pages": [
+        1085,
+        1085
+      ],
+      "kind": "construction",
+      "title": "ccc Corson compactum with non-ccc square",
+      "statement": "Under CH a Corson compactum can be ccc while its square is not ccc.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Argyros, Mercourakis and Negrepontis [12], [13], [35]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-scattered-corson",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1115, Theorem 6.42",
+      "pdf_pages": [
+        1085,
+        1085
+      ],
+      "kind": "implication",
+      "title": "Scattered Corson compacta are Eberlein compact",
+      "statement": "Every scattered Corson compactum is Eberlein compact.",
+      "properties": [],
+      "requires": [
+        "P000051",
+        "P000077"
+      ],
+      "ensures": [
+        "P000091"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Alster [2]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-cp",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1115, Theorem 6.43",
+      "pdf_pages": [
+        1085,
+        1085
+      ],
+      "kind": "construction",
+      "title": "Pointwise continuous-function space on a Corson compactum",
+      "statement": "For each Corson compactum K, C(K) with the pointwise topology is Lindelöf. Under CH the Kunen–Haydon–Talagrand compactum shows that the weak topology on C(K) need not be Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Alster and Pol [3]",
+        "Gul’ko [55]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-measure-ball",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1116, Theorem 6.44",
+      "pdf_pages": [
+        1086,
+        1086
+      ],
+      "kind": "construction",
+      "title": "Corson compactness of the dual measure ball",
+      "statement": "The weak-star dual unit ball of C(K), for K compact Hausdorff, is Corson compact exactly when K is Corson compact and every finite regular measure on K has metrizable support.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mercourakis [13]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-ccc-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1116, comment after Problem 6.45",
+      "pdf_pages": [
+        1086,
+        1086
+      ],
+      "kind": "implication",
+      "title": "ccc Corson compacta under MA and ¬CH",
+      "statement": "Under MA and ¬CH, a ccc Corson compactum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000077",
+        "P000029"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-uniform-eb-homogeneous",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1116, Theorem 6.47",
+      "pdf_pages": [
+        1086,
+        1086
+      ],
+      "kind": "existence",
+      "title": "Nonmetrizable homogeneous uniform Eberlein compactum",
+      "statement": "There is a homogeneous nonmetrizable uniform Eberlein compactum.",
+      "properties": [
+        "P000091",
+        "P000086",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Uniform Eberlein is stronger than the mapped property.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Mill [87]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-adequate-cube",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1116–1117, Definition 6.48 and Proposition 6.49",
+      "pdf_pages": [
+        1086,
+        1087
+      ],
+      "kind": "construction",
+      "title": "Adequate families and compact subspaces of cubes",
+      "statement": "For an adequate family of subsets, the compactum of characteristic functions is Eberlein compact exactly when the associated space T* of §6.48 is σ-compact, and Talagrand compact exactly when T* is K-analytic.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Eberlein compactness has a π-Base term, but the criterion relates two different spaces and the construction has no single-space signature.",
+      "evidence": "image-checked",
+      "evidence_notes": "The image confirms σ-compactness and K-analyticity for T* in (a) and (b), respectively.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Talagrand [116], Théorème 4.2"
+      ],
+      "review": "corrected",
+      "review_notes": "The image confirms the two equivalences and that the result is stated without proof. Section 6.48 defines the adequate family and its associated topology on T*. Talagrand [116] is credited explicitly."
+    },
+    {
+      "id": "hb_23_24-starbird",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1118, Theorem 6.53",
+      "pdf_pages": [
+        1088,
+        1088
+      ],
+      "kind": "existence",
+      "title": "Scattered Eberlein compactum failing the uniform variant",
+      "statement": "The Benyamini–Starbird compactum is scattered and Eberlein compact but is not uniform Eberlein compact.",
+      "properties": [
+        "P000091",
+        "P000051"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The failed uniform variant is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Benyamini and Starbird [29]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-talagrand-not-eb",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1120–1122, Theorem 6.55",
+      "pdf_pages": [
+        1090,
+        1092
+      ],
+      "kind": "existence",
+      "title": "Talagrand compactum outside the Eberlein class",
+      "statement": "There is a totally disconnected compact Hausdorff Talagrand compactum which is Corson and Rosenthal compact but not Eberlein compact.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000047",
+        "P000077",
+        "~P000091"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Talagrand and Rosenthal compactness are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Talagrand [115], [116]",
+        "Argyros, Mercourakis and Negrepontis [12], [13]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-not-gulko",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1122–1123, Theorem 6.58",
+      "pdf_pages": [
+        1092,
+        1093
+      ],
+      "kind": "existence",
+      "title": "Corson compactum outside the Gul’ko class",
+      "statement": "A compact subspace of the Cantor cube indexed by ω₁, with all supports of order type at most ω, is Corson compact but not Gul’ko compact.",
+      "properties": [
+        "P000077",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Gul’ko and the support bound are unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "Check whether the printed index bound specifies the weight of the containing cube or of the compactum; only the former is asserted here.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Argyros [9]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-strong-kunen-s",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1123, Theorem 7.1",
+      "pdf_pages": [
+        1093,
+        1093
+      ],
+      "kind": "existence",
+      "title": "Locally countable strong S-space",
+      "statement": "Under CH there is a locally compact locally countable first-countable Hausdorff non-Lindelöf space whose every nonzero finite power is hereditarily separable.",
+      "properties": [
+        "P000003",
+        "P000130",
+        "P000093",
+        "P000028",
+        "~P000018",
+        "P000180"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Finite-power assertion is retained in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kunen [74]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-countable-power-hs",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1127, Lemma 7.2",
+      "pdf_pages": [
+        1097,
+        1097
+      ],
+      "kind": "construction",
+      "title": "Hereditary separability in countable products",
+      "statement": "A countable product is hereditarily separable if each of its finite subproducts is hereditarily separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-zenor-cp",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1127–1128, Theorem 7.3",
+      "pdf_pages": [
+        1097,
+        1098
+      ],
+      "kind": "construction",
+      "title": "Hereditary Lindelöfness of a pointwise function space",
+      "statement": "If the countable power of X is hereditarily separable, then the space of continuous real functions on X in the pointwise topology is hereditarily Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Zenor [128]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-right-separated",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1128, Proposition 7.6",
+      "pdf_pages": [
+        1098,
+        1098
+      ],
+      "kind": "implication",
+      "title": "Right-separated criterion for hereditary Lindelöfness",
+      "statement": "A space is hereditarily Lindelöf exactly when it has no right-separated family indexed by ω₁.",
+      "properties": [],
+      "requires": [
+        "P000131"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The right-separated criterion has no pinned property ID.",
+      "evidence": "needs-check",
+      "evidence_notes": "The closure bar in §7.5 and the order of indices in the forward proof should be checked in the printed text.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-kunen-scattered",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "pp. 1128–1129, Theorem 7.7 and Remark 7.8(c)",
+      "pdf_pages": [
+        1098,
+        1099
+      ],
+      "kind": "existence",
+      "title": "Scattered nonmetrizable compactum with hereditarily Lindelöf C(K)",
+      "statement": "Under CH the one-point compactification of Kunen’s strong S-space is a scattered, nonmetrizable, hereditarily separable compact Hausdorff space, which is not Corson compact. Its continuous-function space in the pointwise topology is hereditarily Lindelöf.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "P000051",
+        "~P000053",
+        "P000180",
+        "~P000077"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Function-space conclusion is retained in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kunen [75]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-t0-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1147, theorem in §1.6",
+      "pdf_pages": [
+        1116,
+        1116
+      ],
+      "kind": "construction",
+      "title": "T₀ groups are Tychonoff",
+      "statement": "A topological group satisfying T₀ is completely regular Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kakutani (1936)",
+        "Weil (1973), p. 13"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-metric-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1148, theorem in §1.8(i)",
+      "pdf_pages": [
+        1117,
+        1117
+      ],
+      "kind": "equivalence",
+      "title": "First countability and metrizability of topological groups",
+      "statement": "For a Hausdorff topological group, first countability is equivalent to metrizability. In the forward direction a compatible left-invariant metric exists.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The space is a Hausdorff topological group."
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kakutani (1936)",
+        "Birkhoff (1936)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-countable-gdelta-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1148, §1.10",
+      "pdf_pages": [
+        1117,
+        1117
+      ],
+      "kind": "existence",
+      "title": "Countable group with Gδ points that is not first countable",
+      "statement": "A countable dense subgroup of the Boolean cube on ω₁ is a countable Hausdorff topological group with Gδ points but is not first countable.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000057",
+        "P000191",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Confirm the exact index range in the source; ω₁ is its lower endpoint as extracted.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-locally-bounded-completion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1150, theorem in §1.13",
+      "pdf_pages": [
+        1119,
+        1119
+      ],
+      "kind": "construction",
+      "title": "Locally compact completion of locally bounded groups",
+      "statement": "A locally bounded group has a locally compact completion unique up to isomorphism fixing the dense subgroup. A totally bounded group has compact completion.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-group-structure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1154–1155, Theorems 1.32–1.33",
+      "pdf_pages": [
+        1123,
+        1124
+      ],
+      "kind": "construction",
+      "title": "Structure of locally compact abelian groups",
+      "statement": "A compactly generated locally compact abelian group is a product of a finite-dimensional real vector group, a finitely generated free discrete abelian group and a compact abelian group. In general the group splits as a finite-dimensional real vector group times a locally compact group having a compact open subgroup.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-dyadic-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1157–1158, Theorem 1.43 and Theorem 1.45",
+      "pdf_pages": [
+        1126,
+        1127
+      ],
+      "kind": "construction",
+      "title": "Compact groups lie between the Cantor and interval cubes",
+      "statement": "An infinite compact group of weight κ is a continuous image of the Cantor cube on κ and maps continuously onto the interval cube on κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Confirm the exponents and precise hypothesis at the cited theorems.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kuz’minov (1959)",
+        "Sapirovskiĭ (1975)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-free-abelian",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1158–1161, §§2.2–2.6",
+      "pdf_pages": [
+        1127,
+        1130
+      ],
+      "kind": "construction",
+      "title": "Closed embedding in a free abelian topological group",
+      "statement": "Every Tychonoff space embeds as a closed subspace of its free abelian topological group. In particular applying this construction to a nonnormal Tychonoff space gives a nonnormal group.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-dense-first-countable-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1161, Theorem 2.7(ii)",
+      "pdf_pages": [
+        1130,
+        1130
+      ],
+      "kind": "implication",
+      "title": "Dense first-countable subspaces of groups",
+      "statement": "A Hausdorff topological group with a dense first-countable subspace is first countable.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "There is a dense first-countable subspace."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The dense-subspace hypothesis is retained.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-small-lc-discrete",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1161, Theorem 2.8",
+      "pdf_pages": [
+        1130,
+        1130
+      ],
+      "kind": "implication",
+      "title": "Small locally compact groups are discrete",
+      "statement": "A locally compact Hausdorff topological group of cardinality less than the continuum is discrete.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000130"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Cardinality strictly below the continuum."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The cardinal bound is unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify the comparison with the continuum in the printed statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-lc-group-paracompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1161–1162, Theorem 2.9",
+      "pdf_pages": [
+        1130,
+        1131
+      ],
+      "kind": "implication",
+      "title": "Locally compact groups are paracompact",
+      "statement": "Every locally compact Hausdorff topological group is paracompact, using a compactly generated open σ-compact subgroup and its cosets.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000130"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-homogeneous-anticompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1162–1163, Theorem 2.10 and following corollary",
+      "pdf_pages": [
+        1131,
+        1132
+      ],
+      "kind": "implication",
+      "title": "Homogeneity and countable discrete extensions",
+      "statement": "A homogeneous Tychonoff space in which every countable discrete subspace is C*-embedded has only finite compact subspaces. If it is also a k-space it is discrete.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000086"
+      ],
+      "ensures": [
+        "P000136"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every countable discrete subspace is C*-embedded."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The extension property is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-basically",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1163, §2.11",
+      "pdf_pages": [
+        1132,
+        1132
+      ],
+      "kind": "implication",
+      "title": "Extremal disconnectedness implies basic disconnectedness",
+      "statement": "In a Tychonoff space, extremal disconnectedness implies basic disconnectedness, which in turn implies the F-space property.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000049"
+      ],
+      "ensures": [
+        "P000085"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The F-space conclusion is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-k-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1163, discussion following §2.11",
+      "pdf_pages": [
+        1132,
+        1132
+      ],
+      "kind": "implication",
+      "title": "Extremally disconnected k-space groups are discrete",
+      "statement": "A Hausdorff extremally disconnected topological group which is a k-space is discrete.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000049",
+        "P000140"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rajagopalan and Soundararajan (1971)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-compact-group-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1164, Theorem 3.1(iv)",
+      "pdf_pages": [
+        1133,
+        1133
+      ],
+      "kind": "implication",
+      "title": "Compact groups are ccc",
+      "statement": "Every compact Hausdorff topological group satisfies ccc. The infinite case follows from its cube representation or from Haar measure.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000016"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-small-pi-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1165, Theorem 3.6",
+      "pdf_pages": [
+        1134,
+        1134
+      ],
+      "kind": "implication",
+      "title": "Group character equals π-character",
+      "statement": "In a Hausdorff topological group, character equals π-character, and weight equals π-weight. Thus countable π-character implies first countability and countable π-weight implies second countability.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000244"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The additional π-weight consequence is described in prose.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-kakutani-kodaira",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1166, Theorem 3.7 and following extension",
+      "pdf_pages": [
+        1135,
+        1135
+      ],
+      "kind": "construction",
+      "title": "Metrizable quotient of a locally compact σ-compact group",
+      "statement": "A locally compact σ-compact group has a compact normal subgroup whose quotient is metrizable. The compact subgroup can be chosen inside the intersection of any specified countable family of identity neighborhoods.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kakutani and Kodaira (1944)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-translation-rigid",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1190, §5.1",
+      "pdf_pages": [
+        1159,
+        1159
+      ],
+      "kind": "existence",
+      "title": "Connected metrizable group whose homeomorphisms are translations",
+      "statement": "The chapter reports van Mill’s construction of a connected, locally connected, separable metrizable group whose surjective homeomorphisms are all translations.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000036",
+        "P000041",
+        "P000026",
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The restriction on homeomorphisms is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Mill (1982b)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-p-space-refinement",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1193, §5.6",
+      "pdf_pages": [
+        1162,
+        1162
+      ],
+      "kind": "construction",
+      "title": "Nondiscrete P-space modification of a group",
+      "statement": "If the identity of a Hausdorff group is not Gδ, the topology generated by all its Gδ sets is a nondiscrete P-space group topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-group-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1194–1195, §5.8(i)–(ii)",
+      "pdf_pages": [
+        1163,
+        1164
+      ],
+      "kind": "existence",
+      "title": "Countable nondiscrete extremally disconnected group",
+      "statement": "Under CH there is a countable nondiscrete extremally disconnected Hausdorff Boolean group, using an ultrafilter on ω. The chapter also reports that MA suffices for Louveau’s variant.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000057",
+        "~P000052",
+        "P000049"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Sirota (1969)",
+        "Louveau (1972)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-group-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1194–1195, §5.8(ii)",
+      "pdf_pages": [
+        1163,
+        1164
+      ],
+      "kind": "existence",
+      "title": "Extremally disconnected Boolean group under MA",
+      "statement": "Under MA a selective ultrafilter supplies a nondiscrete countable extremally disconnected Hausdorff group.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000057",
+        "~P000052",
+        "P000049"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Louveau (1972)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-ed-group-zfc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1193, §5.5",
+      "pdf_pages": [
+        1162,
+        1162
+      ],
+      "kind": "open-question",
+      "title": "Nondiscrete extremally disconnected group in ZFC",
+      "statement": "The chapter asks whether a nondiscrete Hausdorff extremally disconnected group exists in ZFC.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000049",
+        "~P000052"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "Arhangel’skiĭ (1967)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-uniform-completion-fails",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1196–1199, §§5.11–5.15",
+      "pdf_pages": [
+        1165,
+        1168
+      ],
+      "kind": "construction",
+      "title": "One-sided group completions need not respect the group law",
+      "statement": "The uniform metric on homeomorphisms of the interval and the left uniformity of permutations of ω give completions which fail to extend the group operations. The pointwise permutation group itself nonetheless admits a compatible complete metric.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Dieudonné (1944)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-polish-sym",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1199, Theorem 5.15",
+      "pdf_pages": [
+        1168,
+        1168
+      ],
+      "kind": "existence",
+      "title": "Completely metrizable permutation group",
+      "statement": "The group of permutations of the natural numbers with pointwise convergence on the discrete natural numbers is completely metrizable.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000055"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-strong-s-l-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1200–1202, Theorem 5.20 and Corollary 5.21",
+      "pdf_pages": [
+        1169,
+        1171
+      ],
+      "kind": "construction",
+      "title": "From strong S- and L-spaces to groups",
+      "statement": "Embed a Tychonoff strong S-space or strong L-space in an ambient group and generate a subgroup. Its finite powers retain hereditary separability or hereditary Lindelöfness respectively, while the powers of the original subspace supply the failure of the other hereditary property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Roitman (1980)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-hfd-s-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1202, theorem in §5.22",
+      "pdf_pages": [
+        1171,
+        1171
+      ],
+      "kind": "existence",
+      "title": "Hereditarily normal S-group under CH",
+      "statement": "Under CH the Boolean cube on ω₁ has a dense subgroup which is hereditarily separable and hereditarily normal but is not Lindelöf.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000180",
+        "P000014",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "OCR garbles the cube exponent.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Hajnal and Juhász (1976)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-gdelta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1203–1204, Lemma 6.1 and §6.2",
+      "pdf_pages": [
+        1172,
+        1173
+      ],
+      "kind": "construction",
+      "title": "Pseudocompactness and Gδ density",
+      "statement": "A Tychonoff space is pseudocompact iff it meets each nonempty Gδ of every compactification, or equivalently of its Stone–Čech compactification. An uncountable discrete space is Gδ-dense in its one-point compactification, showing one arbitrary compactification does not suffice.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-weil",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1204–1206, Lemma 6.3 and Theorems 6.4–6.5",
+      "pdf_pages": [
+        1173,
+        1175
+      ],
+      "kind": "construction",
+      "title": "Compact completions of pseudocompact groups",
+      "statement": "Pseudocompact Hausdorff groups are totally bounded. For a dense subgroup of a compact group, pseudocompactness is equivalent to Gδ density, to pseudocompactness of its square and to the ambient compact group being its Stone–Čech compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort and Ross (1966)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-no-homog-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1207, §6.6",
+      "pdf_pages": [
+        1176,
+        1176
+      ],
+      "kind": "existence",
+      "title": "Homogeneous pseudocompact space with no homogeneous compactification",
+      "statement": "There is a homogeneous pseudocompact Tychonoff space admitting no homogeneous compactification.",
+      "properties": [
+        "P000006",
+        "P000022",
+        "P000086"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The restriction on compactifications is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen (1979a)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-sigma-omega-bounded",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1208–1209, Theorem 6.10 and Corollary 6.11",
+      "pdf_pages": [
+        1177,
+        1178
+      ],
+      "kind": "construction",
+      "title": "Countable-support subspace of a compact product",
+      "statement": "The sigma-product of compact Hausdorff spaces at any base point is ω-bounded, so countably compact and pseudocompact. For compact groups and the identity base point, this subspace is a subgroup and the whole product is its Stone–Čech compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1210, Theorem 6.13(i) and following remarks",
+      "pdf_pages": [
+        1179,
+        1179
+      ],
+      "kind": "implication",
+      "title": "Crowded pseudocompact spaces have size at least continuum",
+      "statement": "A nondiscrete pseudocompact Hausdorff group has cardinality at least continuum. The subsequent remark extends the bound to any pseudocompact Tychonoff space without isolated points.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000022",
+        "~P000139"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The cardinal lower bound is unmapped.",
+      "evidence": "needs-check",
+      "evidence_notes": "Check the inequality glyph on the source image.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort and Robertson (1984)",
+        "van Douwen (1980b)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-nonmeasurable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1210–1211, Theorem 6.14",
+      "pdf_pages": [
+        1179,
+        1180
+      ],
+      "kind": "construction",
+      "title": "Proper dense pseudocompact subgroups are Haar nonmeasurable",
+      "statement": "A proper dense pseudocompact subgroup of a compact group is not measurable for completed Haar measure.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-kister-pseudo",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1212, §6.16",
+      "pdf_pages": [
+        1181,
+        1181
+      ],
+      "kind": "existence",
+      "title": "Pseudocompact group failing countable compactness",
+      "statement": "Let D be a proper dense subgroup of the circle. In an uncountable power of the circle, take points with all but countably many coordinates in D. This subgroup is pseudocompact but is not countably compact.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000022",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kister (1962)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-refine",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1212–1213, theorem in §6.17",
+      "pdf_pages": [
+        1181,
+        1182
+      ],
+      "kind": "construction",
+      "title": "Strict pseudocompact refinements of compact group topologies",
+      "statement": "Every compact abelian group of uncountable weight admits a strictly finer pseudocompact group topology on the same algebraic group.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort and Soundararajan (1982)",
+        "Comfort and Robertson (1982)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-lc-no-dense-subgroup",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1213–1214, theorem in §7.1",
+      "pdf_pages": [
+        1182,
+        1183
+      ],
+      "kind": "existence",
+      "title": "Nondiscrete locally compact group without a proper dense subgroup",
+      "statement": "There is a locally compact nondiscrete Hausdorff divisible abelian group with no proper dense subgroup.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000130",
+        "~P000052"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Divisibility and absence of proper dense subgroups are unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Rajagopalan and Subrahmanian (1976)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-dense-p-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1215–1216, Theorem 7.6 and Corollary 7.7",
+      "pdf_pages": [
+        1184,
+        1185
+      ],
+      "kind": "construction",
+      "title": "Small dense countably compact subgroups",
+      "statement": "For infinite α, a compact group of weight at most 2 raised to α contains a dense subgroup of cardinality at most α raised to ℵ₀ which is p-compact for a specified free ultrafilter p on ω, and hence countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Verify all cardinal exponent bounds in the printed statement.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort and Saks (1973)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-nonseparable-beta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1219, §7.10",
+      "pdf_pages": [
+        1188,
+        1188
+      ],
+      "kind": "construction",
+      "title": "Nonseparable pseudocompact subgroup with separable compactification",
+      "statement": "The chapter gives a nonseparable pseudocompact group whose Stone–Čech compactification is separable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort (1963)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-countable-lc-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1220, Theorem 8.1",
+      "pdf_pages": [
+        1189,
+        1189
+      ],
+      "kind": "construction",
+      "title": "Paracompact and Lindelöf products of groups",
+      "statement": "A countable product of locally compact groups is paracompact. A countable product of σ-compact spaces is Lindelöf, in the chapter’s Tychonoff convention.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Frolík (1960b)",
+        "Hager (1969)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-uncountable-z-power",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1221–1222, §§8.2–8.3",
+      "pdf_pages": [
+        1190,
+        1191
+      ],
+      "kind": "construction",
+      "title": "An uncountable discrete-integer power is not normal",
+      "statement": "The power of the discrete integers indexed by any uncountable set is not normal. Consequently normality of a product of nonempty Tychonoff spaces forces all but countably many factors to be countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-lindelof-group-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1222–1223, theorem in §8.4",
+      "pdf_pages": [
+        1191,
+        1192
+      ],
+      "kind": "construction",
+      "title": "Two Lindelöf groups with non-Lindelöf product",
+      "statement": "There are Lindelöf Hausdorff abelian topological groups whose product is not Lindelöf. Apply the free abelian group construction to two spaces with Lindelöf finite powers but non-Lindelöf mixed product.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Douwen (1983)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudo-group-products",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1224, theorem in §8.6",
+      "pdf_pages": [
+        1193,
+        1193
+      ],
+      "kind": "construction",
+      "title": "Arbitrary products of pseudocompact groups",
+      "statement": "Every product of pseudocompact Hausdorff groups is pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Comfort and Ross (1966)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-cc-group-products-ma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1224–1225, theorem in §8.7",
+      "pdf_pages": [
+        1193,
+        1194
+      ],
+      "kind": "construction",
+      "title": "Two countably compact groups with non-countably compact product",
+      "statement": "Under MA there are countably compact subgroups of a compact Boolean group whose product is not countably compact. Their intersection produces a countably infinite closed subgroup on the diagonal. Their product is pseudocompact by §8.6.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Douwen (1980a)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-abelian-topologization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1227–1228, Theorems 9.2–9.3",
+      "pdf_pages": [
+        1196,
+        1197
+      ],
+      "kind": "construction",
+      "title": "Nondiscrete topologies on infinite abelian groups",
+      "statement": "Every infinite abelian group admits a nondiscrete totally bounded Hausdorff group topology and a nondiscrete metrizable Hausdorff group topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-weak-first-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1243, §10.1(i)",
+      "pdf_pages": [
+        1212,
+        1212
+      ],
+      "kind": "implication",
+      "title": "Weakly first-countable groups are metrizable",
+      "statement": "A Hausdorff topological group that is weakly first countable is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000228"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Nyikos (1981)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-seq-sw-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1243, §10.1(i)",
+      "pdf_pages": [
+        1212,
+        1212
+      ],
+      "kind": "existence",
+      "title": "Sequential homogeneous space without a group structure",
+      "statement": "The Arhangel’skiĭ–Franklin sequential space is homogeneous, sequential and weakly first countable, but not first countable. It has no compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000086",
+        "P000079",
+        "P000228",
+        "~P000028",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Arhangel’skiĭ and Franklin (1968)",
+        "Nyikos (1981)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-long-ray-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1243, §10.1(ii)",
+      "pdf_pages": [
+        1212,
+        1212
+      ],
+      "kind": "existence",
+      "title": "Open long ray has no compatible group structure",
+      "statement": "The homogeneous open long half-line is first countable and nonmetrizable, so it cannot carry a compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000086",
+        "P000028",
+        "~P000053",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-sorgenfrey-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1243, §10.1(iii)",
+      "pdf_pages": [
+        1212,
+        1212
+      ],
+      "kind": "existence",
+      "title": "Sorgenfrey line has no compatible group structure",
+      "statement": "The Sorgenfrey line is homogeneous and first countable but is not metrizable, so no compatible group structure exists.",
+      "properties": [
+        "P000006",
+        "P000086",
+        "P000028",
+        "~P000053",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sorgenfrey (1947)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-hilbert-cube-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1244, §10.2(ii)",
+      "pdf_pages": [
+        1213,
+        1213
+      ],
+      "kind": "existence",
+      "title": "Homogeneous compact Hilbert cube with fixed-point property",
+      "statement": "The Hilbert cube is homogeneous and compact metrizable. Every continuous self-map has a fixed point, so the cube admits no compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000086",
+        "P000016",
+        "P000053",
+        "P000089",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-split-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1244, §10.2(iii)",
+      "pdf_pages": [
+        1213,
+        1213
+      ],
+      "kind": "existence",
+      "title": "Homogeneous split circle has no compatible group structure",
+      "statement": "The specified endpoint-adjusted split subspace of the lexicographic square is compact homogeneous, first countable and separable, without a countable base. It admits no compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "P000086",
+        "P000028",
+        "P000026",
+        "~P000027",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-boolean-lex-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "pp. 1244–1245, §10.2(iv)",
+      "pdf_pages": [
+        1213,
+        1214
+      ],
+      "kind": "existence",
+      "title": "Homogeneous compact ordered space failing ccc",
+      "statement": "For any infinite countable limit ordinal ξ, the lexicographic order topology on the Boolean power indexed by the ordinal ω^ξ is compact and homogeneous. It has a cellular family of continuum size and admits no compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "P000086",
+        "P000133",
+        "~P000029",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "image-checked",
+      "evidence_notes": "The exponent is ordinal exponentiation with ξ an infinite countable limit ordinal.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Maurice [1964], Theorem 11.2.5 (homogeneity)"
+      ],
+      "review": "corrected",
+      "review_notes": "The images confirm η = ω^ξ for any infinite countable limit ordinal ξ, the lexicographic order, and the continuum-sized cellular family. The chapter convention supplies Tychonoffness and Comfort applies Theorem 3.1(iv) to rule out a compatible group."
+    },
+    {
+      "id": "hb_23_24-eb-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1245, §10.2(v)",
+      "pdf_pages": [
+        1214,
+        1214
+      ],
+      "kind": "existence",
+      "title": "Homogeneous Eberlein compactum without group structure",
+      "statement": "Van Mill’s homogeneous nonmetrizable Eberlein compactum fails ccc and admits no compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "P000086",
+        "P000091",
+        "~P000053",
+        "~P000029",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Mill (1982c)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-vanmill-real-no-group",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1246, §10.5",
+      "pdf_pages": [
+        1215,
+        1215
+      ],
+      "kind": "existence",
+      "title": "Homogeneous subspace of the line without group structure",
+      "statement": "A union of rational cosets is homogeneous and homeomorphic to its complement in the real line, but its homeomorphisms must send a specified countable dense set to one meeting it. This prevents a compatible group structure.",
+      "properties": [
+        "P000006",
+        "P000086",
+        "P000027",
+        "P000053",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "van Mill (1982a)"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-closed-irreducible",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1050, preliminary paragraph before Theorem 0.7",
+      "pdf_pages": [
+        1020,
+        1020
+      ],
+      "kind": "construction",
+      "title": "Closed restriction of a compact surjection",
+      "statement": "Every continuous surjection between compact Hausdorff spaces restricts on some closed subspace of the domain to an irreducible surjection.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-corson-tightness-via-cp",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1106, Remark 6.21",
+      "pdf_pages": [
+        1076,
+        1076
+      ],
+      "kind": "construction",
+      "title": "The Lindelöf pointwise function space forces countable tightness",
+      "statement": "A compact Hausdorff space has countable tightness if its pointwise continuous real-function space is Lindelöf.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Check closure bars in the equivalent countable tightness condition.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Corson [37]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pol-scattered-cp",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch23",
+      "locator": "p. 1129, Remark 7.8(c)",
+      "pdf_pages": [
+        1099,
+        1099
+      ],
+      "kind": "construction",
+      "title": "Scattered non-Corson compactum with Lindelöf function space",
+      "statement": "In ZFC there is a scattered non-Corson compactum whose continuous real-function space is Lindelöf for the pointwise topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pol [99]",
+        "Wage [123]"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-p-basically",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1193, §5.5",
+      "pdf_pages": [
+        1162,
+        1162
+      ],
+      "kind": "implication",
+      "title": "Tychonoff P-spaces are basically disconnected",
+      "statement": "Every Tychonoff P-space is basically disconnected, and hence an F-space.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000147"
+      ],
+      "ensures": [
+        "P000085"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "F-space property is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-eb-ccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1245, §10.2(v)",
+      "pdf_pages": [
+        1214,
+        1214
+      ],
+      "kind": "implication",
+      "title": "ccc Eberlein compacta are metrizable",
+      "statement": "An Eberlein compactum with ccc is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000091",
+        "P000029"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-pseudocompact-metric",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1216, discussion following Corollary 7.7",
+      "pdf_pages": [
+        1185,
+        1185
+      ],
+      "kind": "implication",
+      "title": "Metric pseudocompact spaces are compact",
+      "statement": "Every pseudocompact metrizable space is compact.",
+      "properties": [],
+      "requires": [
+        "P000022",
+        "P000053"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Gillman and Jerison (1960), 30.2"
+      ],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-sigma-product-not-initial",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1225, §8.8",
+      "pdf_pages": [
+        1194,
+        1194
+      ],
+      "kind": "construction",
+      "title": "Countably compact group failing initial ℵ₁ compactness",
+      "statement": "The countable-support sigma-product of ω₁ copies of the discrete two-element group is countably compact but is not initially ℵ₁ compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "evidence": "needs-check",
+      "evidence_notes": "Check the cardinal superscripts in the example.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_23_24-lindelof-group-square-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch24",
+      "locator": "p. 1223, §8.5",
+      "pdf_pages": [
+        1192,
+        1192
+      ],
+      "kind": "open-question",
+      "title": "Lindelöf group with non-Lindelöf square",
+      "statement": "The chapter asks whether a Lindelöf topological group can have a non-Lindelöf square.",
+      "properties": [
+        "P000006",
+        "P000087",
+        "P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The condition on the square is unmapped.",
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "van Douwen, attributing the question to Arhangel’skiĭ"
+      ],
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Conditional results retain the hypothesis named at the result or in its surrounding discussion. Historical questions are not assessed against later literature.",
+    "Formal OCR caveats attach to exact statements. Group admissibility concerns existence of a compatible group structure on the displayed topology."
+  ]
+}

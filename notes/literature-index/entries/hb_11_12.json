@@ -1,0 +1,1379 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_11_12",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch11",
+      "title": "An Introduction to βω",
+      "locator": "Printed pp. 503-568",
+      "pdf_pages": [
+        490,
+        553
+      ],
+      "status": "screened",
+      "notes": "Screened §§0–5, the CH and non-CH comparisons, ordering applications, and historical questions. All spaces are Tychonoff. Boolean-algebra and ultrafilter-order arguments are indexed where they produce a useful topological consequence."
+    },
+    {
+      "unit": "ch12",
+      "title": "Countably Compact and Sequentially Compact Spaces",
+      "locator": "Printed pp. 569-602",
+      "pdf_pages": [
+        554,
+        586
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–7, including terminology, product counterexamples, ultrafilter convergence, sequential compactness criteria, and compactness criteria. General separation convention is T3; explicit exceptions are retained. Several intermediate compactness notions have no matching property."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_11_12-infinite-integers-closure",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 507, Lemma 0.1(a)",
+      "pdf_pages": [
+        493,
+        493
+      ],
+      "kind": "construction",
+      "title": "Closure of an infinite set of integers",
+      "statement": "The closure in βω of each infinite subset of ω is homeomorphic to βω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-f-beta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 511–512, Lemma 1.2.2(a)",
+      "pdf_pages": [
+        497,
+        498
+      ],
+      "kind": "construction",
+      "title": "F-spaces and Stone–Čech compactification",
+      "statement": "A Tychonoff space is an F-space exactly when its Stone–Čech compactification is one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-f-disjoint",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 511–512, Lemma 1.2.2(b)",
+      "pdf_pages": [
+        497,
+        498
+      ],
+      "kind": "equivalence",
+      "title": "A criterion for normal F-spaces",
+      "statement": "For a normal Tychonoff space, being an F-space is equivalent to disjoint open Fσ sets having disjoint closures.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "F-space and the closure criterion have no exact indexed properties.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-basically-f",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 511–512, Lemma 1.2.2(c)",
+      "pdf_pages": [
+        497,
+        498
+      ],
+      "kind": "implication",
+      "title": "Basically disconnected spaces are F-spaces",
+      "statement": "Every basically disconnected Tychonoff space is an F-space.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000085"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "F-space is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-closed-normal-f",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 511–512, Lemma 1.2.2(d)",
+      "pdf_pages": [
+        497,
+        498
+      ],
+      "kind": "construction",
+      "title": "Closed subspaces of normal F-spaces",
+      "statement": "Closed subspaces of a normal Tychonoff F-space are F-spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-ccc-f-ed",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 511–512, Lemma 1.2.2(e)",
+      "pdf_pages": [
+        497,
+        498
+      ],
+      "kind": "implication",
+      "title": "CCC F-spaces are extremally disconnected",
+      "statement": "A Tychonoff F-space with CCC is extremally disconnected.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000029"
+      ],
+      "ensures": [
+        "P000049"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "F-space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "F-space is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-parovicenko",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 512, Corollary 1.2.4",
+      "pdf_pages": [
+        498,
+        498
+      ],
+      "kind": "equivalence",
+      "title": "Characterization of the Stone–Čech remainder of ω",
+      "statement": "Under CH, ω* is characterized by compactness, zero-dimensionality, the F-space property, weight continuum, and infinite interior of each nonempty Gδ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Tychonoff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Other descriptors are outside the vocabulary or express a homeomorphism type.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-f-remainder",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 512, Theorem 1.2.5",
+      "pdf_pages": [
+        498,
+        498
+      ],
+      "kind": "construction",
+      "title": "Remainders of locally compact σ-compact spaces",
+      "statement": "For a locally compact, σ-compact, noncompact Tychonoff space, the Stone–Čech remainder is an F-space and every nonempty Gδ therein has infinite interior.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-remainder-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 513, Theorem 1.2.6",
+      "pdf_pages": [
+        499,
+        499
+      ],
+      "kind": "construction",
+      "title": "Homeomorphic Stone–Čech remainders under CH",
+      "statement": "For a zero-dimensional, locally compact, σ-compact, noncompact Tychonoff space of weight at most continuum, its Stone–Čech remainder is homeomorphic to ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-zero-dimensional-cover",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 513, Lemma 1.3.2",
+      "pdf_pages": [
+        499,
+        499
+      ],
+      "kind": "construction",
+      "title": "Zero-dimensional compact surjective cover",
+      "statement": "An infinite compact Hausdorff space is a continuous image of a zero-dimensional compact Hausdorff space of the same weight.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-remainder-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 513–514, Theorem 1.3.3 and Corollary 1.3.4",
+      "pdf_pages": [
+        499,
+        500
+      ],
+      "kind": "construction",
+      "title": "Compact images of the Stone–Čech remainder of ω",
+      "statement": "Every compact Hausdorff space of weight at most ℵ₁ is a continuous image of ω*. Under CH the weight bound is continuum.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-f-adjunction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 514, Lemma 1.4.1",
+      "pdf_pages": [
+        500,
+        500
+      ],
+      "kind": "construction",
+      "title": "Adjunction along a closed P-set",
+      "statement": "Given two compact Hausdorff F-spaces, attaching the second to the first along a continuous surjection from a closed P-set in the first yields an F-space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-gdelta-adjunction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 514, Lemma 1.4.2",
+      "pdf_pages": [
+        500,
+        500
+      ],
+      "kind": "construction",
+      "title": "Preservation of Gδ interiors under adjunction",
+      "statement": "If every nonempty Gδ in a compact Hausdorff space has infinite interior, adjoining a continuous image of a closed nowhere dense subspace preserves this property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-self-p-set",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 515, Lemma 1.4.3",
+      "pdf_pages": [
+        501,
+        501
+      ],
+      "kind": "construction",
+      "title": "A nowhere dense copy of the remainder",
+      "statement": "Under CH, ω* contains a nowhere dense closed P-set homeomorphic to itself.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-closed-subspaces-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 515, Theorem 1.4.4",
+      "pdf_pages": [
+        501,
+        501
+      ],
+      "kind": "construction",
+      "title": "Which compact spaces embed in βω under CH",
+      "statement": "Under CH, a compact zero-dimensional Hausdorff F-space of weight at most continuum embeds as a nowhere dense closed P-set in ω*. These hypotheses are necessary for any closed embedding into βω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-weak-lindelof-embedding",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 516, Theorem 1.5.2",
+      "pdf_pages": [
+        502,
+        502
+      ],
+      "kind": "construction",
+      "title": "Extending functions from weakly Lindelöf subspaces of βω",
+      "statement": "Every weakly Lindelöf subspace of βω is C*-embedded.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-weak-lindelof-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 517, Theorem 1.5.3",
+      "pdf_pages": [
+        503,
+        503
+      ],
+      "kind": "construction",
+      "title": "C*-embedding criterion in βω under CH",
+      "statement": "Under CH the source equates weak Lindelöfness of a subspace of βω, C*-embeddedness in βω, and its ring of bounded continuous real-valued functions having size exactly 𝔠.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Subspace of βω."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "The third printed clause requires a nonempty subspace: for the empty subspace there is only one bounded continuous function.",
+      "review": "needs-review",
+      "review_notes": "The scan confirms equality, not just a bound. The third clause fails for the empty space, which the printed theorem does not expressly exclude."
+    },
+    {
+      "id": "hb_11_12-punctured-remainder-extension",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 518, Corollary 1.5.4",
+      "pdf_pages": [
+        504,
+        504
+      ],
+      "kind": "construction",
+      "title": "Failure of C*-embedding of punctured remainders",
+      "statement": "Deleting any point from ω* gives a subspace that is not C*-embedded in ω* under CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-p-set-retract-ch",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 523, Theorem 1.8.1",
+      "pdf_pages": [
+        509,
+        509
+      ],
+      "kind": "construction",
+      "title": "Closed P-sets are retracts under CH",
+      "statement": "Under CH every closed P-set of ω* is a retract of ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Nonempty retract target understood."
+      ],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-retracts-beta",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 524, Theorems 1.8.2–3",
+      "pdf_pages": [
+        510,
+        510
+      ],
+      "kind": "construction",
+      "title": "Retracts of βω",
+      "statement": "Every nonempty closed subspace of βω with countable π-weight is a retract. Every nonempty separable extremally disconnected compact Hausdorff space embeds in ω* as a retract of βω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-ma-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 530, Theorem 2.3.1",
+      "pdf_pages": [
+        516,
+        516
+      ],
+      "kind": "construction",
+      "title": "Compact images of the remainder under MA",
+      "statement": "Under MA, every compact Hausdorff space of weight strictly below continuum is a continuous image of ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-ma-nonretract",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 537, Theorem 2.8.1",
+      "pdf_pages": [
+        523,
+        523
+      ],
+      "kind": "construction",
+      "title": "A closed P-set that fails to retract",
+      "statement": "There is a nowhere dense closed P-set of ω* that is not a retract of ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-remainder-inhomogeneous",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 543, Theorem 3.2.5",
+      "pdf_pages": [
+        529,
+        529
+      ],
+      "kind": "existence",
+      "title": "The remainder of βω is not homogeneous",
+      "statement": "The compact zero-dimensional remainder ω* is not homogeneous.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "P000050",
+        "~P000086"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-compact-f-inhomogeneous",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 547–548, Theorem 3.4.1 and Corollary 3.4.2",
+      "pdf_pages": [
+        533,
+        534
+      ],
+      "kind": "implication",
+      "title": "Infinite compact F-spaces are not homogeneous",
+      "statement": "An infinite compact Hausdorff F-space cannot be homogeneous.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000016"
+      ],
+      "ensures": [
+        "~P000086"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Infinite",
+        "F-space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "F-space is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-nonseparable-remainder",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 552–553, §4.2, Lemmas 4.2.1–2",
+      "pdf_pages": [
+        538,
+        539
+      ],
+      "kind": "existence",
+      "title": "A nonseparable remainder with a σ-linked base",
+      "statement": "A compactification of ω has a nonseparable CCC remainder with a σ-linked base.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "P000029",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "σ-linked base"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "σ-linked base is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-weak-p-points",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "pp. 555–556, Theorem 4.3.3 and Corollary 4.3.4",
+      "pdf_pages": [
+        541,
+        542
+      ],
+      "kind": "construction",
+      "title": "Weak P-points in ω*",
+      "statement": "There are weak P-points in ω* in ZFC.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-p-space-embedding",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 558, Theorem 4.4.4",
+      "pdf_pages": [
+        544,
+        544
+      ],
+      "kind": "construction",
+      "title": "Embedding P-spaces into ω*",
+      "statement": "A Tychonoff P-space of weight at most continuum embeds into ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-punctured-normality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 563, §6, question 3",
+      "pdf_pages": [
+        549,
+        549
+      ],
+      "kind": "open-question",
+      "title": "Normality of punctured Stone–Čech spaces",
+      "statement": "The chapter asks whether deleting any point of ω* from ω* or from βω always produces a nonnormal space, and notes the affirmative answer under MA.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Distinct punctured spaces"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Do not combine the two spaces as one profile.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-ed-normal-lc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 563, §6, question 9",
+      "pdf_pages": [
+        549,
+        549
+      ],
+      "kind": "open-question",
+      "title": "Normal locally compact extremally disconnected space",
+      "statement": "The chapter asks if a normal, locally compact, extremally disconnected Tychonoff space can fail to be paracompact. The chapter reports affirmative answers given MA together with failure of CH, or given a weakly compact cardinal.",
+      "properties": [
+        "P000006",
+        "P000013",
+        "P000130",
+        "P000049",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-first-countable-images",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch11",
+      "locator": "p. 563, §6, question 10",
+      "pdf_pages": [
+        549,
+        549
+      ],
+      "kind": "open-question",
+      "title": "First-countable compact images of ω*",
+      "statement": "The chapter asks whether every first-countable compact Hausdorff space is a continuous image of ω*.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Image of a fixed space is outside the vocabulary.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-compact-not-sequentially-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 574, Example 2.10",
+      "pdf_pages": [
+        558,
+        558
+      ],
+      "kind": "existence",
+      "title": "Compactness without sequential compactness",
+      "statement": "βω is compact, ω-bounded, and totally countably compact, and is not sequentially compact.",
+      "properties": [
+        "P000006",
+        "P000016",
+        "~P000020"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "ω-boundedness and total countable compactness are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-seqcompact-not-omega-bounded",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 574–575, Example 2.11",
+      "pdf_pages": [
+        558,
+        559
+      ],
+      "kind": "existence",
+      "title": "Sequential compactness without ω-boundedness",
+      "statement": "A decreasing tower supplies a sequentially compact space that is not ω-bounded.",
+      "properties": [
+        "P000005",
+        "P000020",
+        "~P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Decreasing tower with no infinite pseudointersection used in the construction"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "ω-boundedness is outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-anticompact-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 575, Examples 2.12–13",
+      "pdf_pages": [
+        559,
+        559
+      ],
+      "kind": "existence",
+      "title": "A countably compact space with finite compact subspaces",
+      "statement": "Closing the integers iteratively under a choice of sequence cluster points in βω gives a countably compact space of size at most continuum whose compact subspaces are all finite. It is not totally countably compact.",
+      "properties": [
+        "P000006",
+        "P000019",
+        "P000136",
+        "~P000016",
+        "~P000020"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Total countable compactness and the size bound are outside the vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-novak-terasaka-product",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 576–577, §3.1",
+      "pdf_pages": [
+        560,
+        561
+      ],
+      "kind": "construction",
+      "title": "Two countably compact factors with a non-countably-compact product",
+      "statement": "Choose disjoint sets of added cluster points in βω for the two spaces extending ω. Both factors are countably compact, while their product has a countably infinite closed discrete diagonal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "J. Novák [1953]",
+        "H. Terasaka [1952]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-product-variants",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 577, §3.2(ii)",
+      "pdf_pages": [
+        561,
+        561
+      ],
+      "kind": "construction",
+      "title": "Additional properties in non-countably-compact products",
+      "statement": "Two countably compact spaces can have a product that fails countable compactness but is countably paracompact, pseudocompact, or an M-space in separate examples. A further example has a normal product under MA.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Parsons [1977]",
+        "van Douwen [1980]",
+        "Ginsburg and Saks [1975]",
+        "Steiner [1971]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-product-preservation",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 578–579, Theorem 3.3(A–B), Proposition 3.4",
+      "pdf_pages": [
+        562,
+        563
+      ],
+      "kind": "construction",
+      "title": "Countable compactness and sequential compactness in products",
+      "statement": "A totally countably compact factor times a countably compact factor is countably compact, including when the first factor is sequentially compact. Countable products preserve both total countable compactness and sequential compactness. A product of at most ℵ₁ sequentially compact spaces is countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-refine-total-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 580–581, Theorem 3.7",
+      "pdf_pages": [
+        564,
+        565
+      ],
+      "kind": "construction",
+      "title": "Finer countably compact topology",
+      "statement": "Total countable compactness is equivalent to countable compactness of the topology in which a subset is open if its trace on every originally compact subspace is open there. In particular every countably compact k-space is totally countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-product-rcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 585, Theorem 4.7",
+      "pdf_pages": [
+        569,
+        569
+      ],
+      "kind": "construction",
+      "title": "Products preserve r-compactness",
+      "statement": "For a fixed free ultrafilter r on ω, any product of r-compact spaces is r-compact and hence countably compact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-omega-bounded-rcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 586, Theorem 4.9",
+      "pdf_pages": [
+        570,
+        570
+      ],
+      "kind": "equivalence",
+      "title": "Characterization of ω-boundedness by ultrafilter limits",
+      "statement": "For regular Hausdorff spaces, ω-boundedness is equivalent to r-compactness for every free ultrafilter r on ω.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "These compactness refinements lack exact indexed properties.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-rcompact-obstructions",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 588, Examples 4.12–13",
+      "pdf_pages": [
+        572,
+        572
+      ],
+      "kind": "construction",
+      "title": "Two failures of product and ultrafilter compactness",
+      "statement": "For each free ultrafilter r, an r-compact space and a countably compact space can have non-countably-compact product. A separate totally countably compact example fails r-compactness for every free r.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-sequential-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 590, §5.3",
+      "pdf_pages": [
+        574,
+        574
+      ],
+      "kind": "implication",
+      "title": "Sequential countably compact spaces",
+      "statement": "Regular Hausdorff sequential countably compact spaces are sequentially compact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000079",
+        "P000019"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-go-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 590, §5.5",
+      "pdf_pages": [
+        574,
+        574
+      ],
+      "kind": "implication",
+      "title": "Countably compact suborderable spaces",
+      "statement": "A countably compact suborderable space is sequentially compact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000154",
+        "P000019"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-scattered-countably-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 590–591, Theorem 5.7",
+      "pdf_pages": [
+        574,
+        575
+      ],
+      "kind": "implication",
+      "title": "Scattered countably compact spaces",
+      "statement": "A countably compact scattered T1 space is sequentially compact.",
+      "properties": [],
+      "requires": [
+        "P000002",
+        "P000051",
+        "P000019"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-splitting-seqcompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 592, Theorem 5.12",
+      "pdf_pages": [
+        576,
+        576
+      ],
+      "kind": "construction",
+      "title": "Splitting families detect sequential compactness of cubes",
+      "statement": "A power of the discrete two-point space fails sequential compactness exactly when its index cardinal is at least the splitting number.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-cc-covering",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 593–594, §6.2",
+      "pdf_pages": [
+        577,
+        578
+      ],
+      "kind": "implication",
+      "title": "Covering conditions that turn countable compactness into compactness",
+      "statement": "Lindelöfness combined with countable compactness gives compactness. The same conclusion holds with paracompactness, subparacompactness, metacompactness, or submetacompactness substituted individually for Lindelöfness.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "X is Lindelöf, paracompact, subparacompact, metacompact, or submetacompact."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The displayed requires list omits the disjunction in conditions; countable compactness and regular T₁ alone do not suffice.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Section 6.2 gives several separate sufficient covering properties; make the represented disjunction explicit to avoid reading compactness off the two mapped premises alone."
+    },
+    {
+      "id": "hb_11_12-cc-further-compactness",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "pp. 593–594, §6.2",
+      "pdf_pages": [
+        577,
+        578
+      ],
+      "kind": "implication",
+      "title": "Diagonal and realcompactness criteria for compactness",
+      "statement": "A regular Hausdorff countably compact space is compact if it has a Gδ-diagonal, a quasi-Gδ-diagonal, is realcompact, or is closed-complete. The section also lists weaker refinement and purity conditions.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "One of the listed additional properties"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Disjunctive condition is retained in prose.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-perfect-cc-p",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 597, Theorem 6.8",
+      "pdf_pages": [
+        581,
+        581
+      ],
+      "kind": "implication",
+      "title": "Perfect countably compact spaces under p greater than ℵ₁",
+      "statement": "Under p greater than ℵ₁, every countably compact perfect regular Hausdorff space is compact.",
+      "properties": [],
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000132"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [
+        "p > ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Weiss [1978]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_11_12-ostaszewski-perfect-cc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch12",
+      "locator": "p. 598, Example 6.9",
+      "pdf_pages": [
+        582,
+        582
+      ],
+      "kind": "existence",
+      "title": "Perfect normal countably compact noncompact space",
+      "statement": "Under diamond, Ostaszewski’s example is a perfectly normal, first-countable, hereditarily separable, zero-dimensional countably compact noncompact space.",
+      "properties": [
+        "P000005",
+        "P000015",
+        "P000019",
+        "~P000016",
+        "P000028",
+        "P000180",
+        "P000132",
+        "P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Ostaszewski [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The advanced form of Example 6.9 lists precisely the recorded properties under diamond and refers to Roitman for construction."
+    }
+  ],
+  "notes": [
+    "Set-theoretic hypotheses are reported as in the chapter. Historical questions record the chapter’s state of knowledge."
+  ]
+}

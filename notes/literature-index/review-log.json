@@ -1,0 +1,1157 @@
+{
+  "format": "topology-literature-index-review-v1",
+  "status": "transcription-and-mapping-review-only",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "low",
+  "encyclopedia_selection": "All original 23 evidence uncertainties, all three mechanical disagreement flags, and one reproducibly selected entry of each of four kinds per reader parcel. Overlap removed; 54 distinct IDs.",
+  "entries": [
+    {
+      "id": "enc_ab-weak-frechet-first",
+      "verdict": "needs-review",
+      "notes": "The article gives the equivalence without explicit separation. P000228 matches the article weak base, and the article itself says that symmetrizable spaces are weakly first countable. The snapshot records the uncountable cofinite real line as symmetrizable (S000016, P000104, cited proof not independently checked), which would contradict the unrestricted claim: that space is Fréchet–Urysohn and has no countable local base.",
+      "replacement_fields": {
+        "mapping": "partial",
+        "mapping_notes": "Preserve the unrestricted assertion as stated. A non-Hausdorff candidate in the snapshot calls for checking the primary theorem’s separation convention."
+      }
+    },
+    {
+      "id": "enc_ab-cardinal-h-chi",
+      "verdict": "corrected",
+      "notes": "Image confirms the Hausdorff density-to-character power bound. The indexed implication is its special case.",
+      "replacement_fields": {
+        "statement": "The article states that a Hausdorff space has cardinality at most its density raised to its character. In particular, a separable first-countable Hausdorff space has cardinality at most the continuum.",
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-function-space-tightness",
+      "verdict": "corrected",
+      "notes": "Image confirms both inequalities and the completely regular T1 blanket convention.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-fan-product-tightness",
+      "verdict": "corrected",
+      "notes": "Image confirms S(ω) × S(2^ω) has uncountable tightness and both factors are Fréchet–Urysohn.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-fan-product-b",
+      "verdict": "corrected",
+      "notes": "Image confirms the product uses ω₁ spines and its tightness is ω₁ precisely when the bounding number is ω₁.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-box-bad-normal",
+      "verdict": "checked",
+      "notes": "Item V(2) identifies the irrationals and the convergent-sequence factors. The Hausdorff box product fails normality in the unbundled sense.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_ab-cleave-scattered",
+      "verdict": "checked",
+      "notes": "The article actually gives an equivalence on the class of Lindelöf scattered spaces. The indexed direction follows with cleavability interpreted as in the introduction.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_ab-peano",
+      "verdict": "checked",
+      "notes": "The printed formulation leaves nonemptiness implicit. It is required for a surjection from the interval and has been made explicit.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_ab-rimtype-all",
+      "verdict": "corrected",
+      "notes": "Image confirms that the reported hereditarily locally connected continuum result says every countable ordinal. The strict positivity condition on the same page belongs to a separate universality result.",
+      "replacement_fields": {
+        "statement": "The article reports a hereditarily locally connected metrizable continuum of each countable rim type, measured by the Cantor–Bendixson ranks of boundaries in a base.",
+        "conditions": [
+          "Hereditarily locally connected",
+          "Prescribed countable ordinal as rim type"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-michael-product",
+      "verdict": "checked",
+      "notes": "The first paragraph gives the bad product and the result on powers. The subsequent modification theorem yields hereditary paracompactness by restricting to arbitrary subspaces of the usual real line.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_ab-jones-cardinal",
+      "verdict": "corrected",
+      "notes": "Image confirms the inequality 2^κ ≤ c. Cantor’s theorem forbids κ = c. The record states the forbidden signed conjunction on a single space.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_ab-ordinal-profile",
+      "verdict": "corrected",
+      "notes": "Image confirms all four ordinal thresholds. Strict inequality occurs for metrizability and weak inequality for first countability.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_c-perfect-fail-normal",
+      "verdict": "checked",
+      "notes": "The article assumes Hausdorff spaces and gives this exact perfect projection and nonnormal countably compact domain.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_c-multimap-normal",
+      "verdict": "checked",
+      "notes": "Item (i) gives the selection characterization for T1 spaces, with the full Banach space allowed among the values.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_c-extensor-dimension-threshold",
+      "verdict": "corrected",
+      "notes": "Image confirms the distinction between the dimension of the target AE space and the test-space dimension bound, which remains n in the (n+1)-dimensional examples.",
+      "replacement_fields": {
+        "statement": "An n-dimensional compact Hausdorff AE(n) space is metrizable if n > 0. For the same test-space bound n there are nonmetrizable AE(n) spaces of dimension n + 1. There are also zero-dimensional nonmetrizable AE(0) spaces.",
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_c-cp-tight-lindelof-powers",
+      "verdict": "corrected",
+      "notes": "Image confirms the inequality in each direction, and the article defines all spaces to mean Tychonoff spaces.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_c-rn-quotient",
+      "verdict": "checked",
+      "notes": "The quasi-RN paragraph states both preservation under Hausdorff quotients and the RN special case.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_c-rosenthal-card",
+      "verdict": "corrected",
+      "notes": "Image confirms that both cardinality and weight are bounded by the continuum. Only the cardinality bound is represented by P000163.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_c-eb-sep-metric",
+      "verdict": "checked",
+      "notes": "The article gives the exact implication as a consequence of monolithicity. The glossary uses the standard Σ*-product definition of Eberlein compactness.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-2-katetov-counterexample",
+      "verdict": "corrected",
+      "notes": "Image confirms the disjunction MA + ¬CH, or ω₁ = c. This reports the alternative exactly as printed. The square constraint is essential and the primary paper was not independently checked.",
+      "replacement_fields": {
+        "statement": "The article reports a nonmetrizable compact Hausdorff space with hereditarily normal square under either MA together with ¬CH or the hypothesis ω₁ = c.",
+        "assumptions": [
+          "(MA and not CH) or CH, as stated in the article"
+        ],
+        "conditions": [
+          "The square is hereditarily normal"
+        ],
+        "mapping_notes": "The hereditary normality requirement applies to the square.",
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_d-3-mad",
+      "verdict": "checked",
+      "notes": "The article gives the Psi-space construction and the sequential but non-Fréchet conclusion. Infinitude of the MAD family is essential since finite MAD families can give compact Psi-spaces already.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-4-frechet-radial",
+      "verdict": "checked",
+      "notes": "The article explicitly gives the implication. Ordinary sequences are permitted by its radial definition.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-8-pseudometric",
+      "verdict": "checked",
+      "notes": "The source gives both directions in pseudometrizable spaces, using both definitions without separation.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-15-zero-dim-completion",
+      "verdict": "corrected",
+      "notes": "Image confirms the name S(ℵ₀). The article does not define this principle and attributes its relative consistency to work of Dougherty. The cited Mrówka papers were not independently checked.",
+      "replacement_fields": {
+        "conditions": [
+          "No compatible metric gives a completion with a clopen basis"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "The name S(ℵ₀) is legible. Its definition is not supplied by this article."
+      }
+    },
+    {
+      "id": "enc_d-16-q-p-s",
+      "verdict": "needs-review",
+      "notes": "The paragraph lists the three remainder profiles. Neighboring article d-17 uses topologically complete as a synonym for Čech-complete, but d-16 does not identify which completeness notion is meant by its two phrases. The profiles are relational and no completeness property is safely mapped.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-17-local-open",
+      "verdict": "checked",
+      "notes": "The compactification in this characterization is a Hausdorff compactification of a Tychonoff space.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-23-diamond-s-space",
+      "verdict": "corrected",
+      "notes": "Image confirms the cardinality 2^c. P000250 exactly represents it.",
+      "replacement_fields": {
+        "statement": "Under diamond, an inverse sequence of resolutions of length ω₁ yields a compact Hausdorff S-space of cardinality 2^𝔠.",
+        "properties": [
+          "P000003",
+          "P000016",
+          "P000180",
+          "~P000131",
+          "P000250"
+        ],
+        "mapping_notes": "S-space is read in the hereditary sense, so one subspace fails Lindelöfness.",
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_d-3-countably-compact-alpha",
+      "verdict": "needs-review",
+      "notes": "The article asserts the implication without an explicit separation axiom. The pinned counterexample candidate S000029 is the non-Hausdorff Alexandroff extension of the rationals. For the α₄ failure, choose disjoint rational sequences converging in ℝ to irrational limits in intervals shrinking toward rational 0. Each sequence converges to infinity in the extension, while a sequence meeting infinitely many of their ranges has a subsequence tending to 0 in a compact subset of ℚ. The primary theorem’s separation convention remains unverified.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_d-21-widely",
+      "verdict": "needs-review",
+      "notes": "The article itself states the general no-dispersion claim and subsequently gives a geometric setting. Its unqualified literal definition permits a two-point indiscrete example where deleting either point leaves a singleton. The editable wording should identify this as the source’s claim and avoid transferring it into an unrestricted implication.",
+      "replacement_fields": {
+        "statement": "The article asserts that widely connected spaces have no dispersion point and describes Swingle’s planar examples inside indecomposable continua. It contrasts them with the Knaster–Kuratowski fan, which has a dispersion point.",
+        "mapping_notes": "The unqualified source statement needs a size or separation convention before mapping: a two-point indiscrete space meets the literal density definition and has a dispersion point."
+      }
+    },
+    {
+      "id": "enc_e-semimetric-cwn",
+      "verdict": "checked",
+      "notes": "The stated implication is explicit. The source uses a positive definite symmetric and the neighborhood-ball formulation from P000102.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_e-semimetric-proximity",
+      "verdict": "corrected",
+      "notes": "Theorem 4(b) verifies the characterization. The proximity condition is presently outside the glossary.",
+      "replacement_fields": {
+        "kind": "construction",
+        "requires": [],
+        "mapping": "partial",
+        "mapping_notes": "The statement relates metrizability to a compatible semimetric inducing an Efremovič proximity."
+      }
+    },
+    {
+      "id": "enc_e-sigma-permanence",
+      "verdict": "checked",
+      "notes": "The preservation paragraph matches the three operations. The regular Hausdorff blanket convention is explicit. A σ-locally finite network is the relevant definition.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_e-moore-jones",
+      "verdict": "corrected",
+      "notes": "Image confirms the strict inequality and the extension from separable normal Moore spaces to the ccc case under that inequality. The article assumes Hausdorff throughout.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_e-lindelof-semimetric-not-sigma",
+      "verdict": "checked",
+      "notes": "The paragraph gives CH and the weaker bounding-number equality, and explicitly concludes failure of the σ-discrete network condition. In the regular setting this is equivalent to failure of the σ-locally finite network condition.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_fg-zd-relationships",
+      "verdict": "corrected",
+      "notes": "The note on the clopen basis and complete regularity is above Related notions. Total separation follows directly under the entry’s explicit T1 hypothesis, which is necessary for the pi-Base clopen-basis definition to imply separation.",
+      "replacement_fields": {
+        "locator": "p. 323, Definitions and basic facts and Related notions",
+        "statement": "A T₁ space with a clopen basis is completely regular and Hausdorff. Its clopen sets separate distinct points, and the space is totally disconnected."
+      }
+    },
+    {
+      "id": "enc_fg-sorgenfrey-go-not-lots",
+      "verdict": "checked",
+      "notes": "The opening lexicographically ordered product example explicitly rules out all possible reorderings of the subspace.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_fg-stonean-splits-embedding",
+      "verdict": "corrected",
+      "notes": "Image confirms the lower bound 2 ≤ τ and strict upper bound τ < cf(λ). The ambient convention concerns Tychonoff spaces.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_fg-parovicenko-ch",
+      "verdict": "checked",
+      "notes": "Section 4.9 states uniqueness under CH and surjectivity onto compact spaces of the specified weight. The g-1 Tychonoff convention gives Hausdorffness.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_fg-dowker-increasing-cover",
+      "verdict": "checked",
+      "notes": "The first paragraphs give the same Dowker definition and the indexed increasing-cover characterization.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_h-group-metrization",
+      "verdict": "checked",
+      "notes": "The theorem covers Hausdorff groups and the source gives left and right invariant metrics, understood as separately available compatible metrics.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_h-ring-t0-tychonoff",
+      "verdict": "checked",
+      "notes": "The consequence after (1) explicitly asserts Tychonoffness from T0.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_h-field-nonperfect-normal",
+      "verdict": "corrected",
+      "notes": "The article gives three differently signed examples. The indexed pair belongs to the hereditarily normal, non-perfectly-normal example.",
+      "replacement_fields": {
+        "statement": "There exists a Hausdorff topological field that is hereditarily normal and fails perfect normality."
+      }
+    },
+    {
+      "id": "enc_h-field-submetric-embedding",
+      "verdict": "checked",
+      "notes": "The article states the sufficiency, the converse for the indicated class and closed embedding given a weaker compact metrizable topology.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_h-field-lindelofication-ch",
+      "verdict": "corrected",
+      "notes": "Image confirms the thresholds and continuum exponent. The result for size ℵ₁ is unconditional and the CH assumption is needed here to identify it with the continuum-sized construction.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_h-field-lindelofication-not-ch",
+      "verdict": "corrected",
+      "notes": "Image confirms the obstruction for τ ≥ ω₂ and the continuum-sized instance under failure of CH.",
+      "replacement_fields": {
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_h-field-dimension-examples",
+      "verdict": "corrected",
+      "notes": "Image identifies the ambient product R × Cⁿ and all natural n ≥ 1. The article does not specify a dimension convention in that sentence.",
+      "replacement_fields": {
+        "statement": "For each positive integer n the article gives a totally disconnected subfield of ℝ × ℂⁿ of dimension n.",
+        "conditions": [
+          "Subspace topology from ℝ × ℂⁿ",
+          "Dimension n in the source, with its dimension convention unspecified here"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_jk-j-2-ma-compact-s",
+      "verdict": "corrected",
+      "notes": "The article uses a literal non-Lindelöf S-space definition on p. 419, then refers to compact S-spaces on pp. 420–421. Those uses are inconsistent if read literally. The mapped intended hereditary meaning is explicit in the paraphrase. The compact result is asserted under the joint hypothesis.",
+      "replacement_fields": {
+        "mapping_notes": "The article defines S-spaces on p. 419 using failure of Lindelöfness, then speaks of compact S-spaces. The mapped interpretation of the latter is compact hereditarily separable and not hereditarily Lindelöf.",
+        "evidence": "text-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_jk-j-2-fedorchuk",
+      "verdict": "corrected",
+      "notes": "Image confirms 2^c and diamond. “No convergent sequences” means no nontrivial ones, and in this Hausdorff space every convergent sequence is eventually constant.",
+      "replacement_fields": {
+        "statement": "Diamond yields Fedorchuk’s compact Hausdorff S-space of cardinality 2^𝔠, in which every convergent sequence is eventually constant.",
+        "properties": [
+          "P000003",
+          "P000016",
+          "P000180",
+          "~P000131",
+          "P000167",
+          "P000250"
+        ],
+        "mapping_notes": "S-space is interpreted in the hereditary sense because the example is compact.",
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "enc_jk-j-3-pmea",
+      "verdict": "checked",
+      "notes": "Section 2 gives the precise character bound and PMEA. The Hausdorff hypothesis is explicit in the mapped formulation and is safe for the article’s normality claim.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_jk-j-3-covering-dowker",
+      "verdict": "needs-review",
+      "notes": "The passage says the Covering Lemma yields Good’s example and separately mentions the equivalence for L with nonexistence of 0#. The Dowker article describes Good’s hypothesis as an E-set with diamond(E). The bridge from the covering statement to that combinatorial hypothesis remains unverified.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_jk-j-3-ma-baire-small",
+      "verdict": "corrected",
+      "notes": "The exact result occurs on PDF 410, printed p. 427, under the preservation discussion. It is a consistency result rather than a consequence in every MA + ¬CH model.",
+      "replacement_fields": {
+        "locator": "427 §3, Preservation under forcing",
+        "pdf_pages": [
+          410,
+          410
+        ]
+      }
+    },
+    {
+      "id": "enc_jk-j-7-strategic-rothberger",
+      "verdict": "needs-review",
+      "notes": "The source and P000151 refer to the same game, but the quoted unrestricted first-countable formulation is false: an uncountable indiscrete space is first-countable, and every open cover contains the whole space. A likely intended setting is T1, pending confirmation in Galvin [4]. Retain and flag the source’s statement or withhold it from implication queries. The snapshot’s deleted-integer topology and uncountable excluded-point topology provide further non-T1 candidates.",
+      "replacement_fields": {
+        "mapping": "partial",
+        "mapping_notes": "Literal source statement has a counterexample without separation. The Galvin paper was not independently checked."
+      }
+    },
+    {
+      "id": "enc_jk-k-1-weak-normal-para",
+      "verdict": "checked",
+      "notes": "The weak-topology paragraph gives both normal iff Lindelöf and paracompact iff Lindelöf. The weak topology of a Banach space is Hausdorff.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "enc_jk-k-2-weak-unit-ball",
+      "verdict": "checked",
+      "notes": "The opening point-of-continuity paragraph gives both criteria, keeping separability of the Banach space in the Polish characterization and norm separability of its dual.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_01_02-t3-t2",
+      "verdict": "corrected",
+      "notes": "Page 38 explicitly explains why regularity includes T₁ and implies Hausdorffness.",
+      "replacement_fields": {
+        "statement": "Every regular T₁ space is Hausdorff."
+      }
+    },
+    {
+      "id": "eng_01_02-arens-nonsequential",
+      "verdict": "checked",
+      "notes": "Example 1.6.20 explicitly gives a countable perfectly normal nonsequential subspace by deleting the reciprocals in the preceding example; Engelking bundles T₁ into perfect normality.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_03a-3-1-9",
+      "verdict": "checked",
+      "notes": "The source uses Hausdorff compactness and T₁ normality, as reflected by the hypothesis and conclusion.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_03a-3-3-29",
+      "verdict": "corrected",
+      "notes": "Example 3.3.29 explicitly concludes that the product of the two k-spaces is not a k-space.",
+      "replacement_fields": {
+        "statement": "The real line minus the reciprocals 1/n for n ≥ 2 and the quotient of the real line that collapses the positive integers are k-spaces. Their product is not a k-space because the product of the identity and quotient maps is not quotient.",
+        "evidence": "text-checked",
+        "evidence_notes": "",
+        "mapping_notes": "The k-space inputs and non-k-space output concern different spaces.",
+        "kind": "construction"
+      }
+    },
+    {
+      "id": "eng_03a-3-4-hb",
+      "verdict": "corrected",
+      "notes": "The scan confirms both inequalities are weak and m can equal ℵ₀.",
+      "replacement_fields": {
+        "statement": "For a Tychonoff space X and any cardinal m ≥ ℵ₀, the compact-open space of continuous real-valued maps on X has a dense subset of cardinality at most m exactly when X admits a continuous bijection onto a Tychonoff space of weight at most m.",
+        "conditions": [
+          "Tychonoff domain and target; m is an infinite cardinal."
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "eng_03a-3-6-17",
+      "verdict": "checked",
+      "notes": "The cited corollary concerns every remainder point. The countable dense discrete subspace supplies separability and the clopen base comes from βℕ.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_03b-3-9-da",
+      "verdict": "corrected",
+      "notes": "The scan states the specific exponent ℵ₁. An arbitrary uncountable exponent is a further deduction.",
+      "replacement_fields": {
+        "statement": "The ℵ₁-fold product of the countably infinite discrete space is not Čech complete.",
+        "kind": "existence",
+        "properties": [
+          "P000006",
+          "~P000063"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "eng_03b-3-12-11d",
+      "verdict": "checked",
+      "notes": "The scan says that a first-countable compact space is countable or has size continuum. Engelking's compactness includes Hausdorffness.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_03b-3-12-17d",
+      "verdict": "corrected",
+      "notes": "The scan confirms the ordinal remainder W(δ+1) and the distinct CH qualification for first countability in part (e).",
+      "replacement_fields": {
+        "statement": "A compactification of the discrete natural numbers has remainder the ordinals at most δ in their order topology, with no sequence from the natural numbers converging to δ. Removing δ gives a separable, locally compact, sequentially compact normal T₁ space that is not compact. Under CH the deleted space can also be first countable.",
+        "conditions": [],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "eng_03b-3-12-20d",
+      "verdict": "corrected",
+      "notes": "The named factors are W₀=[0,ω₁) and W=[0,ω₁]; see also Example 5.1.40.",
+      "replacement_fields": {
+        "statement": "The product [0,ω₁) × [0,ω₁] of ordinal intervals is not normal, and each power of this product is countably compact.",
+        "evidence": "text-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "eng_04_05-5-1-2",
+      "verdict": "checked",
+      "notes": "The definition at p. 192 of the source explicitly bundles regular T₁ into Lindelöf.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_04_05-5-2-opening-5-1-40",
+      "verdict": "needs-review",
+      "notes": "The printed cross-reference is wrong. Example 5.1.40 gives [0,ω₁) × [0,ω₁], which is regular as a product of regular ordinal spaces. The opening does state the nonregular example claim.",
+      "replacement_fields": {
+        "evidence_notes": "Source cross-reference error: the cited space is regular; inspect another passage for a construction."
+      }
+    },
+    {
+      "id": "eng_04_05-ordered-spaces-problem-g",
+      "verdict": "checked",
+      "notes": "Problem (g) expressly gives hereditary paracompactness and failure of perfect normality for the lexicographic square.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_06_07-6-2-20",
+      "verdict": "corrected",
+      "notes": "The displayed construction and the conclusion for Y are legible on both scanned pages.",
+      "replacement_fields": {
+        "statement": "Choose ℵ₁ distinct rational-translation classes Qγ in [0,1], excluding the rational class. At countable ordinal α take the fibre [0,1] minus the union of Qγ for γ ≥ α. The resulting subspace of [0,ω₁) × [0,1] is normal T₁ and zero-dimensional but fails strong zero-dimensionality.",
+        "conditions": [],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "eng_06_07-6-3-9-a",
+      "verdict": "checked",
+      "notes": "The exercise explicitly makes this implication after the ordinary path-connectedness definition.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_06_07-7-3-14",
+      "verdict": "checked",
+      "notes": "The example uses the Baire space B(m) and the disjoint-or-equal balls of its compatible first-difference metric. The separate completeness qualification is retained.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "eng_08-8-5-13-a-b-d",
+      "verdict": "checked",
+      "notes": "Parts (a), (b), and (d) explicitly give paracompactness implying Dieudonné completeness; the source bundles Hausdorffness into paracompactness.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_01_02-cantor-cube-profile",
+      "verdict": "checked",
+      "notes": "Example 11.8 gives the cardinal functions; the compact Hausdorff and clopen-base statements also follow from the named cube description. Nonseparability is restricted to κ > 𝔠 in the statement and is absent from the unconditional signature.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_01_02-regular-gdelta-countable-closed",
+      "verdict": "checked",
+      "notes": "The theorem expressly assumes infinitude and T₃ with countable pseudocharacter, i.e. Gδ points with the chapter conventions.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_01_02-compact-cardinals-tree-transfer",
+      "verdict": "corrected",
+      "notes": "The scan confirms maximal chains and the ℵ₂-Aronszajn criterion. The section also explicitly imposes 2^ℵ₁ > ℵ₂.",
+      "replacement_fields": {
+        "statement": "In the section’s setting, the assertion that compact Hausdorff spaces of weight ℵ₁ have size ℵ₁ or 2^ℵ₁ is equivalent to every tree of size ℵ₁ having at most ℵ₁ or exactly 2^ℵ₁ maximal branches. The analogous assertion for character ℵ₁ is equivalent to the weight assertion together with every ℵ₂-Aronszajn tree having 2^ℵ₁ maximal branches.",
+        "assumptions": [
+          "CH",
+          "2^ℵ₁ > ℵ₂ (standing assumption in §4)"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "hb_03_04-small-derived-set-pseudonormal",
+      "verdict": "corrected",
+      "notes": "The theorem gives separate minima. The locally compact, separable, locally countable example is linked to failure of wD, not necessarily failure of pseudonormality.",
+      "replacement_fields": {
+        "statement": "A first-countable regular T₁ space with fewer than 𝔟 nonisolated points is pseudonormal. This bound is sharp. The theorem gives parallel bounds for properties D and wD and a separate sharp bound on the total size of a separable locally compact locally countable first-countable space failing wD."
+      }
+    },
+    {
+      "id": "hb_03_04-bounding-continuum-seqcompact-product",
+      "verdict": "needs-review",
+      "notes": "Example 13.1 prints the conditional factor/product contrast. Retain the existing evidence flag because the product proof and OCR-sensitive parameters were not image-verified.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_05_06-ma-cantor-tree",
+      "verdict": "corrected",
+      "notes": "The scan confirms both the indexed axiom MAκ and the weak inequality, and immediately precedes the result with the interval-topology convention.",
+      "replacement_fields": {
+        "conditions": [
+          "Cantor tree of cardinality at most κ with its interval topology; the chapter assumes N(ii)."
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "hb_05_06-cardinal-bound-nonnormal-moore",
+      "verdict": "corrected",
+      "notes": "The scan confirms 2^ℵ₀ < 2^ℵ₁. The preceding paragraph and development argument justify the profile for a special Aronszajn tree.",
+      "replacement_fields": {
+        "statement": "If 2^ℵ₀ < 2^ℵ₁, a special Aronszajn tree in its interval topology is a nonnormal Moore space of size ℵ₁ and is not collectionwise Hausdorff.",
+        "conditions": [
+          "Use a special Aronszajn tree with its interval topology; the chapter assumes N(ii)."
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "hb_05_06-constructible-normal-tree",
+      "verdict": "corrected",
+      "notes": "Remark 6.23(v) and Theorem 6.21 give two equivalences under V=L in this tree-topology domain.",
+      "replacement_fields": {
+        "kind": "equivalence",
+        "locator": "pp. 272–273, Theorem 6.21 and Remark 6.23(v)",
+        "pdf_pages": [
+          265,
+          266
+        ],
+        "statement": "If V=L, normality, property γ, and collectionwise normality are equivalent for an ℵ₁-tree with its interval topology.",
+        "mapping": "partial",
+        "mapping_notes": "The equivalence concerns the specified class of tree spaces; the intermediate combinatorial property γ has no π-Base literal."
+      }
+    },
+    {
+      "id": "hb_07_08-hs-moore-metric",
+      "verdict": "checked",
+      "notes": "The chapter states the implication directly; Moore already includes regular T₁ in the glossary.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_07_08-rudin-suslin-s",
+      "verdict": "checked",
+      "notes": "The source attributes the construction from a Suslin line to Rudin and uses regular Hausdorff S-spaces.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_07_08-ginsburg-perfect-s",
+      "verdict": "needs-review",
+      "notes": "Roitman states the ambient result without the necessary exclusion of finite spaces. Preserve the printed assertion and the qualification. Axiom glyph and construction details are not independently checked visually.",
+      "replacement_fields": {
+        "evidence_notes": "Printed assertion needs an infinite ambient space. OCR does not reliably identify the club-principle glyph."
+      }
+    },
+    {
+      "id": "hb_09_10-9-bing-subspace-ii",
+      "verdict": "corrected",
+      "notes": "The four cases in the prose clearly identify (ii), including |P| > continuum.",
+      "replacement_fields": {
+        "statement": "When the parameter set P has cardinality greater than the continuum, a subspace of Bing’s F is Hausdorff, normal and metacompact but not subparacompact.",
+        "evidence": "text-checked",
+        "evidence_notes": ""
+      }
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-105",
+      "verdict": "corrected",
+      "notes": "Diagram 4.1 was visually checked: para-Lindelöf ⇒ σ-para-Lindelöf ⇒ meta-Lindelöf ⇒ submeta-Lindelöf ⇒ weakly δθ-refinable. Corollary 9.3 gives a finite subcover for such a refinement.",
+      "replacement_fields": {
+        "locator": "p. 414, Corollary 9.3; p. 370, Diagram 4.1",
+        "pdf_pages": [
+          359,
+          403
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "",
+        "mapping": "complete",
+        "mapping_notes": "Burke is working in Hausdorff spaces; this follows by composing the covering implications in Diagram 4.1 with Corollary 9.3."
+      }
+    },
+    {
+      "id": "hb_09_10-10-bco-operations",
+      "verdict": "corrected",
+      "notes": "Theorems 6.4–6.6 cover operations on BCO and the distinct conditional implication; keep the BCO condition attached to the implication.",
+      "replacement_fields": {
+        "statement": "For the chapter’s regular T₁ spaces, a base of countable order is inherited by subspaces and countable products and follows from having such a base locally. A submetacompact regular T₁ space with a base of countable order is developable.",
+        "conditions": [
+          "X has a base of countable order (unindexed)."
+        ]
+      }
+    },
+    {
+      "id": "hb_11_12-weak-lindelof-ch",
+      "verdict": "needs-review",
+      "notes": "The scan confirms equality, not just a bound. The third clause fails for the empty space, which the printed theorem does not expressly exclude.",
+      "replacement_fields": {
+        "statement": "Under CH the source equates weak Lindelöfness of a subspace of βω, C*-embeddedness in βω, and its ring of bounded continuous real-valued functions having size exactly 𝔠.",
+        "conditions": [
+          "Subspace of βω."
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "The third printed clause requires a nonempty subspace: for the empty subspace there is only one bounded continuous function."
+      }
+    },
+    {
+      "id": "hb_11_12-cc-covering",
+      "verdict": "corrected",
+      "notes": "Section 6.2 gives several separate sufficient covering properties; make the represented disjunction explicit to avoid reading compactness off the two mapped premises alone.",
+      "replacement_fields": {
+        "conditions": [
+          "X is Lindelöf, paracompact, subparacompact, metacompact, or submetacompact."
+        ],
+        "mapping_notes": "The displayed requires list omits the disjunction in conditions; countable compactness and regular T₁ alone do not suffice."
+      }
+    },
+    {
+      "id": "hb_11_12-ostaszewski-perfect-cc",
+      "verdict": "checked",
+      "notes": "The advanced form of Example 6.9 lists precisely the recorded properties under diamond and refers to Roitman for construction.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_13_14-diamond-omega-bounded-hcwn",
+      "verdict": "checked",
+      "notes": "The scanned heading confirms diamond. The immediately preceding paragraph supplies the no-copy, ω-boundedness, and hereditary collectionwise normality claims.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_13_14-manifold-subparacompact",
+      "verdict": "checked",
+      "notes": "Corollary 2.3 says exactly this. The chapter requires a Hausdorff connected manifold, and regularity holds by the chapter convention.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_15_16-random-perfect-lc-cwn",
+      "verdict": "checked",
+      "notes": "The theorem gives the joint forcing/model specification and the stated topological implication.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_15_16-q-set-ccc-metacompact",
+      "verdict": "checked",
+      "notes": "Example I states the Q-set hypothesis and the text then proves the strong Q-set auxiliary assumption from existence of a Q-set; the theorem does not require substituting a stronger hypothesis.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "willard_01_16-pseudo-complete-regular",
+      "verdict": "corrected",
+      "notes": "Willard explicitly leaves T₁ out of complete regularity; distance to the empty closed set is handled separately.",
+      "replacement_fields": {
+        "statement": "Every pseudometrizable space is completely regular: for a nonempty closed set, distance to it gives the separating function."
+      }
+    },
+    {
+      "id": "willard_01_16-urysohn-not-semiregular",
+      "verdict": "checked",
+      "notes": "Both conclusions are explicit in 14F.2 and Willard uses the ordinary disjoint-closed-neighbourhoods Urysohn axiom.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "willard_17_25-compact-not-sequential",
+      "verdict": "corrected",
+      "notes": "The hint suggests an uncountable product of intervals. Mere uncountability of the index alone is not the assertion, so keep the existential formulation.",
+      "replacement_fields": {
+        "statement": "There is a compact Hausdorff power of the unit interval that is not sequentially compact.",
+        "properties": [
+          "P000003",
+          "P000016",
+          "~P000020"
+        ],
+        "conditions": [],
+        "mapping": "complete"
+      }
+    },
+    {
+      "id": "willard_17_25-pseudocompact-beta-product",
+      "verdict": "needs-review",
+      "notes": "Willard prints a biconditional as a general product statement. The reverse direction needs restrictions: a singleton factor times an infinite discrete space is a counterexample to the unqualified converse.",
+      "replacement_fields": {
+        "statement": "The concluding paragraph asserts that a product’s Stone–Čech compactification is the product of the factors’ Stone–Čech compactifications exactly when the original product is pseudocompact.",
+        "evidence": "text-checked",
+        "evidence_notes": "The printed converse is overbroad: take a singleton factor and an infinite discrete factor."
+      }
+    },
+    {
+      "id": "willard_17_25-perfect-paracompact",
+      "verdict": "needs-review",
+      "notes": "The exercise explicitly allows a closed continuous surjection with compact fibres. By Willard’s Hausdorff convention the unrestricted reverse direction is false, as the indiscrete two-point space maps perfectly onto a singleton.",
+      "replacement_fields": {
+        "evidence": "text-checked",
+        "evidence_notes": "The exercise omits a separation assumption on the domain for the reverse direction under the source’s Hausdorff-bundled paracompactness definition."
+      }
+    },
+    {
+      "id": "willard_17_25-locally-compact-baire",
+      "verdict": "checked",
+      "notes": "Willard explicitly includes Hausdorff in this result and 18.1 matches the π-Base local-compactness definition.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "willard_26_44-connected-set-limits",
+      "verdict": "needs-review",
+      "notes": "The qualification cannot be silently supplied. Compact non-Hausdorff spaces can have a sequence of singleton sets whose common set limit is the two origins of the compact interval with one doubled endpoint, a disconnected subspace.",
+      "replacement_fields": {
+        "evidence": "text-checked",
+        "evidence_notes": "Exercise 28D.2 omits a separation assumption; compact need not mean Hausdorff in Willard."
+      }
+    },
+    {
+      "id": "willard_26_44-peano-arc-connected",
+      "verdict": "checked",
+      "notes": "Definitions 31.1 and theorem 31.2 give the stated mapped implication; the glossary definition of arc uses distinct endpoints.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "willard_26_44-arzela-compactness",
+      "verdict": "needs-review",
+      "notes": "The EPUB explicitly omits closedness. A family of constant functions with values in (0,1) disproves the stated sufficiency.",
+      "replacement_fields": {
+        "statement": "The exercise asserts that a family of continuous real-valued functions on a closed interval is compact in the compact-open topology exactly when it is uniformly bounded and equicontinuous.",
+        "evidence": "text-checked",
+        "evidence_notes": "The printed sufficiency omits closedness. The given conditions characterize relative compactness in this setting."
+      }
+    },
+    {
+      "id": "willard_26_44-uncountable-real-power-not-k",
+      "verdict": "needs-review",
+      "notes": "The EPUB indeed says n ≥ 0 and every exceptional coordinate is zero. The proposed set is closed: the all-zero point belongs, and any other closure point has a nonzero coordinate that locally forces a unique positive integer n, whose stratum is closed. The k-space conclusion has an issue in the supplied argument, not necessarily in the asserted conclusion.",
+      "replacement_fields": {
+        "statement": "The exercise asserts that an uncountable real power is not a k-space. It proposes as a witness the points that equal some nonnegative integer n at all but at most n coordinates and equal zero at each exceptional coordinate.",
+        "evidence": "text-checked",
+        "evidence_notes": "The proposed witness set is closed as printed (including the case n=0), so it does not establish the conclusion."
+      }
+    },
+    {
+      "id": "eng_08-8-5-13-h",
+      "verdict": "corrected",
+      "notes": "The §8.5.13 definition says complete uniformity, then explicitly characterizes the source property using Tychonoff plus completeness of the universal uniformity. Part (a) also uses closed subspaces of metrizable products. The π-Base P000221 property allows non-Hausdorff spaces, so preserve the source separation premise.",
+      "replacement_fields": {
+        "requires": [
+          "P000006",
+          "P000221",
+          "P000164"
+        ],
+        "statement": "A Tychonoff space admitting a compatible complete uniformity is realcompact exactly when its closed discrete subspaces are realcompact. It suffices that the cardinality of each closed discrete subspace, or each disjoint family of nonempty open sets, is nonmeasurable in the source sense. In particular, a Tychonoff space admitting a compatible complete uniformity and of size less than every measurable cardinal is realcompact.",
+        "mapping": "partial",
+        "mapping_notes": "The mapped sufficient condition bounds the cardinality of the whole space. The source's other criteria bound the cardinalities of subspaces or families, or require their realcompactness."
+      }
+    },
+    {
+      "id": "hb_17_18-rudin-zfc-dowker",
+      "verdict": "corrected",
+      "notes": "The introduction gives the Hausdorff convention, ZFC status, and two failures. Page 772 confirms the cofinality bound, normality claim and Hart attribution. The heading of §3.2(ii) supplies the P-space assertion. The P207 glossary cites the corresponding Hart result.",
+      "replacement_fields": {
+        "locator": "p. 763, Introduction; p. 772, §3.2(i) and opening of §3.2(ii)",
+        "properties": [
+          "P000003",
+          "P000013",
+          "~P000032",
+          "P000147",
+          "~P000026",
+          "~P000028",
+          "P000207"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "The bound is ω₁ ≤ cf(f(i)) < ωₖ uniformly over coordinates for some k < ω.",
+        "mapping_notes": "The box-product construction and its ordinal cofinality bounds are given in prose."
+      }
+    },
+    {
+      "id": "hb_17_18-screenable-paracompact",
+      "verdict": "corrected",
+      "notes": "The printed theorem and continuation of its proof match the implication. The chapter explicitly defines spaces as Hausdorff on p. 763, so its convention belongs in the antecedent.",
+      "replacement_fields": {
+        "statement": "A Hausdorff screenable normal countably paracompact space is paracompact.",
+        "requires": [
+          "P000003",
+          "P000013",
+          "P000032"
+        ],
+        "mapping_notes": "Screenability is retained in conditions."
+      }
+    },
+    {
+      "id": "hb_17_18-vaughan-anti-dowker",
+      "verdict": "corrected",
+      "notes": "Page 777 cites the example and its two compactness properties. Page 776 defines anti-Dowker, and p. 763 supplies Hausdorffness. Hausdorff regular local compactness supports the glossary’s compact-neighborhood basis.",
+      "replacement_fields": {
+        "locator": "pp. 776–777, §4.2(ii), cited examples before (ii.2)",
+        "pdf_pages": [
+          755,
+          756
+        ],
+        "statement": "Vaughan’s ZFC anti-Dowker example is Hausdorff, regular, locally compact, countably compact and countably paracompact, and fails normality.",
+        "properties": [
+          "P000003",
+          "P000011",
+          "P000032",
+          "~P000013",
+          "P000130",
+          "P000019"
+        ]
+      }
+    },
+    {
+      "id": "hb_17_18-compactification-perfect-test",
+      "verdict": "corrected",
+      "notes": "Theorem 5.6 states exactly the product criterion. Theorem 5.6 uses the complete regularity convention on p. 783.",
+      "replacement_fields": {
+        "conditions": [
+          "The chapter assumes all spaces are completely regular."
+        ],
+        "mapping_notes": "The product criterion involves both a space and its compactification."
+      }
+    },
+    {
+      "id": "hb_19_20-small-pi-base-separable",
+      "verdict": "corrected",
+      "notes": "Page images confirm strict inequality. The corollary follows Theorem 4.5 under MA at the π-base cardinal, so full MA suffices. The preceding paragraph credits Juhász for this topological translation.",
+      "replacement_fields": {
+        "primary_references": [
+          "Juhász [1977]"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "Page 847 explicitly says π-base cardinality less than 2^ℵ₀."
+      }
+    },
+    {
+      "id": "hb_19_20-bell-compact",
+      "verdict": "corrected",
+      "notes": "Page 850 distinguishes the MAC witness from the first-countable specialization at cf(c) = ℵ₁. Page 849 identifies MAC as MA for countable partial orders.",
+      "replacement_fields": {
+        "title": "Bell’s nonseparable compact ccc space under MAC",
+        "statement": "Under MAC there is a compact Hausdorff nonseparable ccc space of size continuum with each point of character strictly below cf(c). If cf(c) = ℵ₁, the example is first countable.",
+        "assumptions": [
+          "MAC (Martin’s Axiom restricted to countable partial orders)"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "Page 850 confirms both the strict character bound and cf(c) = ℵ₁ for first countability.",
+        "mapping_notes": "The point-character bound and the additional hypothesis for first countability are in prose."
+      }
+    },
+    {
+      "id": "hb_19_20-small-metric-q-spaces",
+      "verdict": "corrected",
+      "notes": "The images confirm Gδ, strict inequality, and σ-centered MA. Corollary 7.4 drops separability, which appears in 7.2 alone. P132 legitimately indexes the closed-set consequence only.",
+      "replacement_fields": {
+        "mapping_notes": "P000132 records the consequence for closed subsets. The conclusion for arbitrary subsets is stronger and remains in prose.",
+        "evidence": "image-checked",
+        "evidence_notes": "Corollary 7.4 states cardinality strictly below 2^ℵ₀ and gives Gδ for every subset."
+      }
+    },
+    {
+      "id": "hb_19_20-cohen-random-category-uniformity",
+      "verdict": "corrected",
+      "notes": "Theorem 3.19’s image confirms both signs for the forcing ideal, the reversed signs for the dual ideal, and the ground-model cardinal assumptions. Theorem 3.18 supplies the Luzin-set witness for the size bound in the Cohen case.",
+      "replacement_fields": {
+        "locator": "pp. 906–907, Theorems 3.18–3.19",
+        "pdf_pages": [
+          882,
+          883
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "Page 907 gives BAIRE(I), ¬UNIF(I), ¬BAIRE(J), UNIF(J) for dual ideals I and J and I-generic forcing."
+      }
+    },
+    {
+      "id": "hb_21_22-club-zero",
+      "verdict": "corrected",
+      "notes": "Page 926 gives failure in the ccc extension of a CH ground model. Theorem 3.5 actually appears on p. 928 and asks the reader to supply its PFA proof. Images verify both occurrences of the product notation.",
+      "replacement_fields": {
+        "locator": "pp. 926 and 928, §3 discussion and Theorem 3.5",
+        "pdf_pages": [
+          900,
+          902
+        ],
+        "statement": "Let X be the subspace of the product of ω₁ copies of the discrete two-point space consisting of functions whose zero set contains a club. Under PFA, X is ω₁-Baire. In a ccc extension of a CH ground model, X fails ω₁-Baireness, including the usual construction of an MA model from CH.",
+        "evidence": "image-checked",
+        "evidence_notes": "The superscript on the left in the source means functions from ω₁ to 2."
+      }
+    },
+    {
+      "id": "hb_21_22-bernstein-measure",
+      "verdict": "corrected",
+      "notes": "The construction uses a Bernstein subset of [0,1] and the restriction in Construction 3.5. The source does not introduce an additional normalization step. Its outer measure is already one since its complement has inner measure zero.",
+      "replacement_fields": {
+        "statement": "A Bernstein subset of [0,1] in its Euclidean topology is Hausdorff, second countable and metrizable, with only countable compact subspaces. The chapter’s restriction of Lebesgue measure gives a fully supported regular τ-additive Borel measure that fails to be Radon.",
+        "primary_references": [
+          "Hewitt and Stromberg [1965], (10.54), p. 146 (existence of Bernstein sets)"
+        ]
+      }
+    },
+    {
+      "id": "hb_21_22-cech-prerad",
+      "verdict": "corrected",
+      "notes": "The paragraph before Theorem 11.10 explicitly draws this consequence of Corollary 11.8. Chapter-wide Hausdorffness is included in Tychonoff, which is already implied by the P063 definition.",
+      "replacement_fields": {
+        "statement": "Every Čech-complete Tychonoff space is pre-Radon because it is a Borel subset of its Stone–Čech compactification."
+      }
+    },
+    {
+      "id": "hb_21_22-measure-product",
+      "verdict": "corrected",
+      "notes": "The images distinguish inner measure from outer measure. The quantified Radon measure can live on any Hausdorff space by the chapter convention. The first two assertions and the threshold at c are unconditional, while the ω₁ specializations have their own axioms.",
+      "replacement_fields": {
+        "locator": "pp. 1038–1039, Theorem 15.3 and results 15.4–15.8",
+        "statement": "For a cardinal κ, ℝ^κ and the κth power of the discrete positive integers are measure-compact exactly when, in every Hausdorff space with a Radon measure, every κ-indexed family of null Borel sets has union of inner measure zero. Both powers fail at κ = c. Under MA both are measure-compact for κ < c. In particular at κ = ω₁ both fail under CH and both hold under MA plus ¬CH.",
+        "evidence": "image-checked",
+        "evidence_notes": "Theorem 15.3 uses the subscript star for inner measure; Corollaries 15.5, 15.7 and 15.8 display the respective hypotheses."
+      }
+    },
+    {
+      "id": "hb_23_24-bidual-rosenthal",
+      "verdict": "checked",
+      "notes": "Page 1065 explicitly requires absence of an isomorphic copy of ℓ¹ and applies nonseparability to the original space’s norm dual. Remark 1.18 cites James for an example. The weak-star topology is that of the bidual ball.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_23_24-gulko-ccc",
+      "verdict": "checked",
+      "notes": "Theorem 6.40 gives metrizability as its explicit ccc consequence. The proof printed through p. 1115 handles this case. The CH assumption at the next item applies to a different result on Corson compacta.",
+      "replacement_fields": {}
+    },
+    {
+      "id": "hb_23_24-adequate-cube",
+      "verdict": "corrected",
+      "notes": "The image confirms the two equivalences and that the result is stated without proof. Section 6.48 defines the adequate family and its associated topology on T*. Talagrand [116] is credited explicitly.",
+      "replacement_fields": {
+        "locator": "pp. 1116–1117, Definition 6.48 and Proposition 6.49",
+        "pdf_pages": [
+          1086,
+          1087
+        ],
+        "mapping": "partial",
+        "mapping_notes": "Eberlein compactness has a π-Base term, but the criterion relates two different spaces and the construction has no single-space signature.",
+        "primary_references": [
+          "Talagrand [116], Théorème 4.2"
+        ],
+        "source_treatment": "cited",
+        "evidence": "image-checked",
+        "evidence_notes": "The image confirms σ-compactness and K-analyticity for T* in (a) and (b), respectively."
+      }
+    },
+    {
+      "id": "hb_23_24-boolean-lex-no-group",
+      "verdict": "corrected",
+      "notes": "The images confirm η = ω^ξ for any infinite countable limit ordinal ξ, the lexicographic order, and the continuum-sized cellular family. The chapter convention supplies Tychonoffness and Comfort applies Theorem 3.1(iv) to rule out a compatible group.",
+      "replacement_fields": {
+        "statement": "For any infinite countable limit ordinal ξ, the lexicographic order topology on the Boolean power indexed by the ordinal ω^ξ is compact and homogeneous. It has a cellular family of continuum size and admits no compatible group structure.",
+        "primary_references": [
+          "Maurice [1964], Theorem 11.2.5 (homogeneity)"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "The exponent is ordinal exponentiation with ξ an infinite countable limit ordinal."
+      }
+    },
+    {
+      "id": "hb_19_20-baire-size-independence",
+      "verdict": "corrected",
+      "notes": "The images support both directions of independence and the inaccessible-cardinal upper bound for the negative model. Theorem 8.9 says “with a π-base of cardinality ℵ₁”; the nearby consequence under MA + ¬CH excludes ccc for the crowded regular Baire spaces of this size, so the Hausdorff witness cannot have a countable π-base. No general separation convention appears in the opening. The affirmative construction uses the Hausdorff space in Theorem 1.5, and the proof of the negative direction uses the ability to find disjoint nonempty open subsets of every nonempty open set. Retaining Hausdorffness avoids interpreting the source as excluding non-T₀ spaces under the glossary’s unbundled regularity.",
+      "replacement_fields": {
+        "statement": "The existence of a Hausdorff regular Baire space of cardinality and π-weight ℵ₁ without isolated points is independent of MA + ¬CH, relative to the consistency of ZFC with an inaccessible cardinal. For existence the source uses a ccc extension of a CH model in which the ground-model countably closed tree remains ℵ₁-dense. For nonexistence it uses MA + ¬wKH, which implies ¬CH and is consistent relative to ZFC with an inaccessible cardinal.",
+        "properties": [
+          "P000003",
+          "P000011",
+          "P000064",
+          "~P000139",
+          "P000114",
+          "~P000243"
+        ],
+        "mapping_notes": "The exact π-weight is in conditions. P000003 records the Hausdorff scope supported by the construction and obstruction.",
+        "primary_references": [
+          "Davies [1979]",
+          "Todorcevic [1981]",
+          "Kunen [1980], pp. 240 and 265 (Easton preservation theorem)"
+        ],
+        "evidence": "image-checked",
+        "evidence_notes": "Images of pp. 865 and 867 confirm the cardinal values, the negation of weak Kurepa, the inaccessible-cardinal consistency hypothesis, and the forcing directions."
+      }
+    }
+  ],
+  "coordinator_checks": [
+    {
+      "id": "enc_fg-scattered-not-zero-dimensional",
+      "verdict": "checked",
+      "notes": "Coordinator checked g-2 p. 350: the article explicitly assumes Hausdorff throughout and names the three completely regular scattered non-zero-dimensional constructions. P000006 correctly bundles the separation assumption. This checks the index mapping, not the original proofs."
+    },
+    {
+      "id": "willard_01_16-lindelof-gdelta-closed",
+      "verdict": "needs-review",
+      "notes": "The source says regular, which Willard does not bundle with Hausdorffness. For a space with no Hausdorff embedding the quantified condition is vacuous. Adding Hausdorffness to the original space is a plausible repair, not part of the stated claim; check the intended convention before use."
+    },
+    {
+      "id": "willard_01_16-separable-first-cardinal",
+      "verdict": "needs-review",
+      "notes": "The stated exercise omits separation and fails for an indiscrete set larger than the continuum. Hausdorffness would justify the usual uniqueness-of-sequential-limits argument, but is not printed in the exercise; check the source convention before use."
+    }
+  ],
+  "other_selection": "One reproducibly selected existence and implication per completed non-Encyclopedia parcel, one OCR uncertainty when available, and missing-hypothesis cautions; plus a mechanically flagged Engelking mapping. 49 IDs across 17 parcels. Final four Handbook parcels have a separate sample.",
+  "final_handbook_selection": "One reproducibly selected existence, implication, construction and uncertainty from each of the final four Handbook parcels; 16 distinct IDs. The sole independence entry received a separate review of both directions and consistency strength.",
+  "mechanical_triage": {
+    "snapshot": "3e5220e8b1f35e3e48556b3ed31d2871dbfcec48",
+    "scope": "Existence signatures against snapshot implications; complete-mapped unconditional implications/equivalences/nonexistence against recorded snapshot spaces, excluding additional conditions. Source disagreements are not automatically corrected.",
+    "remaining_flags_in_this_scope": [
+      "enc_d-3-countably-compact-alpha"
+    ],
+    "note": "This flagged source claim remains needs-review. Partial mappings and conditional hypotheses limit this check; absence of a flag is not verification."
+  }
+}

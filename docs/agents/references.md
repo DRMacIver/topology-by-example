@@ -2,6 +2,13 @@
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before consulting or citing the books and papers in `references/`; the references policy itself is in `AGENTS.md`.
 
+For a property-combination question, first consult the
+[textbook result index](../../notes/literature-index/README.md), using
+`uv run tools/literature_index.py find --query 'property,~other property'` or
+`--text 'construction name'`. It covers the full π-Base vocabulary and records
+unformalised source claims, exact locators and qualifications. Inspect the
+original passage before using a lead; no match is not evidence of openness.
+
 Files in `references/` (never modify). Tracked files name each copy only by its source id; the local file name for
 each id is listed in `work/refs/FILES.md` (untracked; never copy those file names into tracked files). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
 `pdftotext -layout -f N -l N` if absent); where a cache has a `README.md`, it has the full page map, contents map and a
@@ -11,7 +18,7 @@ differently, per book/article/chapter** (summaries below and in the READMEs).
 | id | what | copy | text layer | page offset (printed = PDF + k) | cache / contents map |
 |---|---|---|---|---|---|
 | `steen-seebach-2e` | *Counterexamples in Topology*, 2nd ed. (Dover 1995 reprint of Springer 1978) | PDF scan, 600 ppi | yes, OCR (spot-checked at PDF 40; not otherwise evaluated) | k = -15 (main matter) | `work/refs/steen-seebach-2e-text/` (text per page); chart images in `work/steen-seebach-2e/` |
-| `engelking` | Engelking, *General Topology*, rev. ed. 1989 (Heldermann) | PDF scan | no (no text at PDF 50) | k = -6 | - |
+| `engelking` | Engelking, *General Topology*, rev. ed. 1989 (Heldermann) | PDF scan | no embedded text; local OCR available, formulas need image checks | k = -6 | `work/literature-index/engelking/` (`pages-ocr/`, `images/`, `README.md`) |
 | `encyclopedia-general-topology` | *Encyclopedia of General Topology*, eds. Hart, Nagata, Vaughan (articles a-1..k-11, 2 columns); copy lacks title/copyright/contents pages | PDF, 506 pp. | yes (prose good, math partial, ligature "fi" = "Ý"); use `pages-raw/` to read | **varies by section**: PDF 5-29: -2; 30-78: +1; 79-147: +4; 148-225: +7; 226-287: +9; 288-331: +11; 332-343: +13; 344-399: +15; 400-428: +17; 429-506: +20 (index = printed 503-526) | `work/refs/encyclopedia-general-topology/` (`pages/`, `pages-raw/`, `README.md` = article table with codes/authors/pages) |
 | `handbook-set-theoretic-topology` | Kunen & Vaughan (eds.), *Handbook of Set-Theoretic Topology*, North-Holland 1984, single volume, 24 chapters, printed pp. 1-1273 | PDF, 1241 pp., no contents page; also a DjVu copy of the same book, which has the contents page (DjVu page = printed + 6) | yes, OCR (prose good, math poor: "≤" appears as ",,;;;"); check images | **varies by chapter** (body offsets): ch1 -2, ch2 0, ch3 +2, ch4 +4, ch5 +5, ch6 +7, ch7 +9, ch8 +10, ch9 +11, ch10 +12, ch11 +14, ch12 +16, ch13 +17, ch14 +18, ch15 +19, ch16 +20, ch17 +21, ch18 +22, ch19 +23, ch20 +24, ch21 +26, ch22 +28, ch23 +30, ch24 +31, index +32; chapter title pages are one less; chapter first PDF pages: 4, 64, 110, 166, 197, 229, 287, 318, 337, 412, 490, 554, 587, 616, 667, 714, 741, 760, 805, 864, 888, 934, 1016, 1113, index 1233 | `work/refs/handbook-set-theoretic-topology/` (`pages/`, `README.md` = chapter table) |
 | `willard` | Willard, *General Topology*, Dover 2004 reprint of Addison-Wesley 1970 | EPUB (Dover edition) | yes (XHTML; maths mostly Unicode, complex formulas are inline images) | none: EPUB has no page numbers; cite by section/item (e.g. 14.8) | `work/refs/willard/` (`text/chNN-sNN-*.txt` one file per section, `README.md`) |

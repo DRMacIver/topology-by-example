@@ -1,0 +1,1372 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_05_06",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch5",
+      "title": "Special Subsets of the Real Line",
+      "locator": "pp. 201-234",
+      "pdf_pages": [
+        197,
+        228
+      ],
+      "status": "screened",
+      "notes": "Screened sections 1–10, including introductory real-space conventions. Measure, Borel hierarchy, and special-set results chiefly serve as auxiliary constructions rather than pinned properties. Rothberger is used with intrinsic open covers."
+    },
+    {
+      "unit": "ch6",
+      "title": "Trees and Linearly Ordered Sets",
+      "locator": "pp. 235-294",
+      "pdf_pages": [
+        229,
+        286
+      ],
+      "status": "screened",
+      "notes": "Screened sections 1–9, including the N(ii) tree convention for Hausdorff interval topologies. Order separability and topological separability agree for densely ordered sets but not in all orders. Pure tree combinatorics was retained only where it gives a topological application."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_05_06-concentrated-rothberger",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 226, §9 after Theorem 9.6",
+      "pdf_pages": [
+        221,
+        221
+      ],
+      "kind": "implication",
+      "title": "Countable concentration gives Rothberger covers",
+      "statement": "A set of reals concentrated on a countable subset of itself is Rothberger.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000068"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "For each relatively open neighborhood of the countable subset its complement is countable."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Countable concentration is outside the pinned vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-rothberger-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 226, §9 after Theorem 9.6",
+      "pdf_pages": [
+        221,
+        221
+      ],
+      "kind": "construction",
+      "title": "Transfer of Rothberger selection",
+      "statement": "A continuous image of a Rothberger set of reals is Rothberger.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-ch-luzin",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "pp. 205–206, §2, Theorem 2.1 (selection implication in §10.1, p. 227)",
+      "pdf_pages": [
+        200,
+        201
+      ],
+      "kind": "existence",
+      "title": "Continuum-sized Rothberger real subspace",
+      "statement": "Under CH a Luzin set of size continuum exists, and Luzin sets of reals are concentrated and hence Rothberger.",
+      "properties": [
+        "P000097",
+        "P000065",
+        "P000068",
+        "~P000057"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Luzin and concentrated are auxiliary. Use §10.1 for the selection implication and §9 for its description.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Mahlo (1913)",
+        "Luzin (1914)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-rothberger-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 222, §8, Theorem 8.5",
+      "pdf_pages": [
+        217,
+        217
+      ],
+      "kind": "construction",
+      "title": "Failure of Rothberger under squaring a Luzin set",
+      "statement": "Under CH there is a Luzin set of reals whose square maps continuously onto the real line by addition, so the square fails Rothberger although the set has that property.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The book states failure of strong measure zero; failure of Rothberger also follows from the addition map and the §9–10 implications.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Sierpiński (1935)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-meager-real-subspace",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 223, §9, Theorem 9.2",
+      "pdf_pages": [
+        218,
+        218
+      ],
+      "kind": "existence",
+      "title": "Intrinsic meagerness without perfect meagerness in the line",
+      "statement": "A real subspace can be meager in itself while its intersection with some perfect set is nonmeager in that perfect set.",
+      "properties": [
+        "P000097",
+        "P000056"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Perfect meagerness in the ambient real line is outside the pinned vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Morgan (1979)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-finite-covers-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 226, §9, Rothberger question",
+      "pdf_pages": [
+        221,
+        221
+      ],
+      "kind": "open-question",
+      "title": "Finite versus arbitrary covers in Rothberger selection",
+      "statement": "The chapter asks whether single choices from sequences of finite open covers suffice to obtain the Rothberger property for a set of reals.",
+      "properties": [
+        "P000097",
+        "~P000068"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "The space has the finite-open-cover selection property C′."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "C′ is outside the pinned vocabulary.",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "Rothberger (1938)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-ma-small-q",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 211, §4, Theorem 4.2",
+      "pdf_pages": [
+        206,
+        206
+      ],
+      "kind": "implication",
+      "title": "Small sets of reals are Q-sets under MA",
+      "statement": "Under Martin’s axiom, each set of reals of size less than the continuum has all of its subsets relatively G-delta.",
+      "properties": [],
+      "requires": [
+        "P000097",
+        "P000058"
+      ],
+      "ensures": [
+        "P000132"
+      ],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Q-set is stronger than every closed subset being G-delta. The source asserts the stronger all-subsets conclusion.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Silver, as cited in Martin–Solovay (1970) or Rudin (1977)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-cantor-tree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 245, §2, paragraph on Cantor trees",
+      "pdf_pages": [
+        238,
+        238
+      ],
+      "kind": "existence",
+      "title": "Cantor-tree Moore space",
+      "statement": "The interval topology of a Cantor tree gives a separable locally compact Moore space failing collectionwise Hausdorff separation.",
+      "properties": [
+        "P000003",
+        "P000026",
+        "P000113",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Use the chapter’s Hausdorff convention; the text leaves its definition of local compactness implicit.",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-cantor-tree-normal",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 245, §2, paragraph on Cantor trees",
+      "pdf_pages": [
+        238,
+        238
+      ],
+      "kind": "construction",
+      "title": "Normality test for Cantor trees",
+      "statement": "The Cantor tree indexed by a real set E is normal exactly when E is a Q-set, that is, every subset of E is relatively G-delta.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-ma-cantor-tree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 245, §2, paragraph on Cantor trees",
+      "pdf_pages": [
+        238,
+        238
+      ],
+      "kind": "implication",
+      "title": "MA makes small Cantor trees normal",
+      "statement": "Under MA indexed by κ, a Cantor tree of cardinality at most κ is normal in its interval topology.",
+      "properties": [],
+      "requires": [
+        "P000113",
+        "P000026",
+        "~P000246"
+      ],
+      "ensures": [
+        "P000013"
+      ],
+      "assumptions": [
+        "MA_κ"
+      ],
+      "conditions": [
+        "Cantor tree of cardinality at most κ with its interval topology; the chapter assumes N(ii)."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The scan confirms both the indexed axiom MAκ and the weak inequality, and immediately precedes the result with the interval-topology convention."
+    },
+    {
+      "id": "hb_05_06-countable-order-density",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 247, §3, Corollary 3.2 and preceding conventions",
+      "pdf_pages": [
+        240,
+        240
+      ],
+      "kind": "construction",
+      "title": "Embedding countably order-dense orders into the reals",
+      "statement": "An ordered set has countable order density exactly when it embeds into the reals as an ordered set. For dense orders the text identifies order density with topological density.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Order embedding into a real subset need not be a homeomorphism to the subspace of the usual real line.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-completion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 252, §3, Proposition 3.8",
+      "pdf_pages": [
+        245,
+        245
+      ],
+      "kind": "construction",
+      "title": "From Suslin lines to Suslin continua",
+      "statement": "A Suslin line exists exactly when a Suslin continuum exists. The proof collapses separable intervals and takes a Dedekind completion.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Existence equivalence between two classes, rather than an equivalence on each space.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-dense-aronszajn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 252, §3, Proposition 3.9",
+      "pdf_pages": [
+        245,
+        245
+      ],
+      "kind": "construction",
+      "title": "Dense Aronszajn subset of a Suslin line",
+      "statement": "Every Suslin line contains a topologically dense Aronszajn suborder.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-nonorderable-lindelof",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 255, §4, Theorem 4.4 and Corollary 4.5",
+      "pdf_pages": [
+        248,
+        248
+      ],
+      "kind": "existence",
+      "title": "Nonorderable Lindelöf generalized metric space",
+      "statement": "For a stationary A in ω₁, the constructed X(A) is Lindelöf and ω₁-metrizable but has no compatible linear order. For nonstationary A it is orderable.",
+      "properties": [
+        "P000018",
+        "~P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "ω₁-metrizability is a generalized metric property.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kurepa (1963)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-crowded-generalized-orderable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 256, §4, Remark 4.8(iii)",
+      "pdf_pages": [
+        249,
+        249
+      ],
+      "kind": "implication",
+      "title": "Orderability of crowded ω₁-metrizable spaces",
+      "statement": "An ω₁-metrizable space with no isolated points admits a compatible linear order.",
+      "properties": [],
+      "requires": [
+        "~P000139"
+      ],
+      "ensures": [
+        "P000133"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "ω₁-metrizability, as defined in §1."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "ω₁-metrizability is outside the pinned vocabulary.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kurepa (1963)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-point-open-undetermined",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 256, §4, Theorem 4.6 and Remarks 4.8(iv)",
+      "pdf_pages": [
+        249,
+        249
+      ],
+      "kind": "construction",
+      "title": "Branch spaces with an undetermined point-open game",
+      "statement": "The branch space L(A) and its variant X(A) have undetermined point-open games exactly when A is stationary in ω₁.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Telgársky (1980)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-special-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "pp. 263–264, §5, Theorem 5.12",
+      "pdf_pages": [
+        256,
+        257
+      ],
+      "kind": "implication",
+      "title": "Special Aronszajn trees give Moore spaces",
+      "statement": "Among ℵ₁-trees with the stipulated Hausdorff interval topology, the topology is Moore exactly when the tree is a special Aronszajn tree.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000113"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Interval topology of a special Aronszajn tree satisfying N(ii)."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The reverse implication is retained in the statement because being a special Aronszajn tree is combinatorial.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-moore-non-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 264, §5, paragraph after Theorem 5.12",
+      "pdf_pages": [
+        257,
+        257
+      ],
+      "kind": "existence",
+      "title": "Special Aronszajn tree separates Moore from collectionwise Hausdorff",
+      "statement": "Special Aronszajn trees with the chapter’s interval topology are nonmetrizable Moore spaces that fail collectionwise Hausdorff separation.",
+      "properties": [
+        "P000003",
+        "P000113",
+        "~P000053",
+        "~P000246",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Existence of a special tree follows from the construction in Theorem 5.2, p. 257."
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-ma-normal-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 264, §5, Theorem 5.13",
+      "pdf_pages": [
+        257,
+        257
+      ],
+      "kind": "existence",
+      "title": "Normal nonmetrizable Moore tree under MA",
+      "statement": "Under MA indexed by ℵ₁, every Aronszajn tree is normal in its interval topology. A special tree then gives a normal nonmetrizable Moore space failing collectionwise Hausdorff separation.",
+      "properties": [
+        "P000003",
+        "P000013",
+        "P000113",
+        "~P000053",
+        "~P000246",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA_{ℵ₁}"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The witness uses Theorem 5.12 and the paragraph preceding 5.13.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Fleissner"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-cardinal-bound-nonnormal-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 264, §5, Theorem 5.14",
+      "pdf_pages": [
+        257,
+        257
+      ],
+      "kind": "existence",
+      "title": "Nonnormal Moore tree under a power-set inequality",
+      "statement": "If 2^ℵ₀ < 2^ℵ₁, a special Aronszajn tree in its interval topology is a nonnormal Moore space of size ℵ₁ and is not collectionwise Hausdorff.",
+      "properties": [
+        "P000003",
+        "~P000013",
+        "P000113",
+        "~P000246",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "2^{ℵ₀} < 2^{ℵ₁}"
+      ],
+      "conditions": [
+        "Use a special Aronszajn tree with its interval topology; the chapter assumes N(ii)."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Devlin–Shelah"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The scan confirms 2^ℵ₀ < 2^ℵ₁. The preceding paragraph and development argument justify the profile for a special Aronszajn tree."
+    },
+    {
+      "id": "hb_05_06-suslin-topology",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 270, §6, paragraph before Theorem 6.14",
+      "pdf_pages": [
+        263,
+        263
+      ],
+      "kind": "existence",
+      "title": "Suslin order is hereditarily Lindelöf and nonseparable",
+      "statement": "If a Suslin line exists, its order topology is regular Hausdorff, hereditarily Lindelöf, and nonseparable.",
+      "properties": [
+        "P000005",
+        "P000131",
+        "~P000026",
+        "P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Failure of the Suslin Hypothesis"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-point-countable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 270, §6, Theorem 6.14",
+      "pdf_pages": [
+        263,
+        263
+      ],
+      "kind": "existence",
+      "title": "Suslin line with a point-countable tree-like base",
+      "statement": "The existence of a Suslin line gives one with a point-countable ramified base. Such a space is meta-Lindelöf.",
+      "properties": [
+        "P000003",
+        "P000029",
+        "P000083",
+        "P000131",
+        "~P000026",
+        "P000133"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Failure of the Suslin Hypothesis"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "A ramified point-countable base is stronger than the mapped covering property.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Ponomarev (1968)",
+        "Bennett (1971)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-square-nonccc",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 271, §6, Theorem 6.15",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "existence",
+      "title": "Suslin continuum with non-ccc square",
+      "statement": "The square of every Suslin continuum fails the countable chain condition.",
+      "properties": [
+        "~P000029"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Failure of the Suslin Hypothesis"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The mapped property is on the square, while its factors are compact connected ccc nonseparable LOTS.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kurepa (1950)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-aronszajn-cantor-exhaustion",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 271, §6, Theorem 6.16 and following paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "construction",
+      "title": "Cantor-set exhaustion of Aronszajn continua",
+      "statement": "A nowhere separable Aronszajn continuum is the union of an increasing ω₁-sequence of nowhere dense Cantor subspaces. In the Suslin case each meager subset is nowhere dense and second countable.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Papić (1971), Suslin case"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-tree-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 271, §6, Corollary 6.19 and following paragraph",
+      "pdf_pages": [
+        264,
+        264
+      ],
+      "kind": "implication",
+      "title": "Separation in Suslin-tree interval topologies",
+      "statement": "Suslin trees with the stipulated interval topology are normal Hausdorff and collectionwise normal.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000007",
+        "P000088"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Suslin tree satisfying N(ii), with the interval topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The normality part is Corollary 6.19; collectionwise normality is stated after it.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-stationary-antichain-test",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 272, §6, Theorem 6.20",
+      "pdf_pages": [
+        265,
+        265
+      ],
+      "kind": "implication",
+      "title": "Criterion for collectionwise Hausdorff tree topology",
+      "statement": "An ℵ₁-tree in its Hausdorff interval topology is collectionwise Hausdorff exactly when it has no stationary antichain.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "An ℵ₁-tree satisfying N(ii) with no stationary antichain, with its interval topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Reverse implication concerns stationarity and is given in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Devlin–Shelah (1979a)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-property-gamma-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 272, §6, Theorem 6.21",
+      "pdf_pages": [
+        265,
+        265
+      ],
+      "kind": "implication",
+      "title": "Criterion for collectionwise normality of trees",
+      "statement": "An ℵ₁-tree with the stipulated interval topology is collectionwise normal exactly when it has property γ, the club-level avoidance condition on closed neighborhoods of antichains.",
+      "properties": [],
+      "requires": [],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "An ℵ₁-tree satisfying N(ii) and property γ as defined in §2, with its interval topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Reverse implication concerns property γ and is given in prose.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner (1980)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-constructible-normal-tree",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "pp. 272–273, Theorem 6.21 and Remark 6.23(v)",
+      "pdf_pages": [
+        265,
+        266
+      ],
+      "kind": "equivalence",
+      "title": "Under constructibility normal tree spaces are collectionwise normal",
+      "statement": "If V=L, normality, property γ, and collectionwise normality are equivalent for an ℵ₁-tree with its interval topology.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "V=L"
+      ],
+      "conditions": [
+        "ℵ₁-tree satisfying N(ii) with interval topology."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The equivalence concerns the specified class of tree spaces; the intermediate combinatorial property γ has no π-Base literal.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Devlin–Shelah (1979a)",
+        "Fleissner (1980)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Remark 6.23(v) and Theorem 6.21 give two equivalences under V=L in this tree-topology domain."
+    },
+    {
+      "id": "hb_05_06-aronszajn-all-fsigma",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 273, §6, Remark 6.23(v)",
+      "pdf_pages": [
+        266,
+        266
+      ],
+      "kind": "existence",
+      "title": "Collectionwise Hausdorff Aronszajn tree with all subsets F-sigma",
+      "statement": "The text gives a relative-consistency lead for an Aronszajn tree with no stationary antichains and all subsets F-sigma in the interval topology. This gives a collectionwise Hausdorff G-delta space.",
+      "properties": [
+        "P000003",
+        "P000132",
+        "P000246",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "A forcing model of ZFC cited in Remark 6.23(v)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Exact additional model axioms are not stated. The F-sigma property of all subsets is stronger than the mapped property.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-rigid-suslin",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 268, §6, Theorem 6.8",
+      "pdf_pages": [
+        261,
+        261
+      ],
+      "kind": "construction",
+      "title": "Rigid Suslin continuum with no dense metric part in its square",
+      "statement": "Diamond gives a topologically rigid Suslin continuum whose square has no dense metrizable subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Devlin–Johnsbråten (1974)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-suslin-dense-metric-square",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 269, §6, Theorem 6.11",
+      "pdf_pages": [
+        262,
+        262
+      ],
+      "kind": "construction",
+      "title": "Suslin continuum with a dense metrizable part in its square",
+      "statement": "Diamond gives a homogeneous non-reversible ordered Suslin continuum whose square has a dense metrizable subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Homogeneity is order homogeneity here and does not assert ordinary topological homogeneity.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Devlin–Johnsbråten (1974)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-kurepa-branch-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 281, §8, Theorem 8.9",
+      "pdf_pages": [
+        274,
+        274
+      ],
+      "kind": "construction",
+      "title": "Kurepa trees and generalized compact metric spaces",
+      "statement": "For regular κ, the existence of a κ-compact κ-metrizable space of size greater than κ is equivalent to the existence of a κ-Kurepa tree with no κ-Aronszajn subtree. The branch construction uses the κ-topology on the binary cube.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Juhász–Weiss"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "Several cardinal subscripts and binary cube exponents are flattened in OCR; generalized metrics and compactness use the definitions from §1.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-constructible-generalized-compact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 281, §8, Theorem 8.10",
+      "pdf_pages": [
+        274,
+        274
+      ],
+      "kind": "existence",
+      "title": "Large generalized compact metric branch spaces under constructibility",
+      "statement": "In V=L, every regular infinite κ admits a κ-compact κ-metrizable space of size 2 to the power κ.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "V=L"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "The generalized cardinal exponent is flattened in OCR; §1 defines κ-compactness with subcovers of size strictly below κ.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-compact-second-countable-cardinality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 284, §8, Remark 8.16(viii)",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "implication",
+      "title": "Uncountable compact second-countable Hausdorff spaces have size continuum",
+      "statement": "An uncountable compact Hausdorff space with a countable base has cardinality continuum.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000027",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-compact-intermediate-cardinality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 284, §8, Remark 8.16(viii)",
+      "pdf_pages": [
+        277,
+        277
+      ],
+      "kind": "existence",
+      "title": "Compact weight-ℵ₁ space of intermediate cardinality under CH",
+      "statement": "There is a model of ZFC with CH and a compact Hausdorff space of weight ℵ₁ whose size lies strictly between ℵ₁ and its power-set size.",
+      "properties": [
+        "P000003",
+        "P000016",
+        "~P000027",
+        "~P000163",
+        "P000251"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH in the model of Kunen (1975)"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Kunen (1975)"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "OCR flattens the ℵ₁ exponent; under CH the stated bounds are between continuum and its power-set size.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-stationary-order-continuum",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 288, §9, Theorem 9.13",
+      "pdf_pages": [
+        281,
+        281
+      ],
+      "kind": "existence",
+      "title": "First-countable ordered continuum with thin meager sets",
+      "statement": "A stationary co-stationary subset of ω₁ yields a first-countable ordered continuum which is covered by ℵ₁ nowhere dense sets and in which every meager subset is nowhere dense. There is a real-valued function discontinuous on every dense subspace when restricted to that subspace.",
+      "properties": [
+        "P000028",
+        "P000133",
+        "P000188"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The meagerness statement is about subsets relative to the continuum. It is not a claim that the continuum itself is meager.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Todorcevic (1981c)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-corson-no-dense-metrizable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 289, §9, Theorem 9.14",
+      "pdf_pages": [
+        282,
+        282
+      ],
+      "kind": "existence",
+      "title": "Corson compactum with no dense metrizable subspace",
+      "statement": "For any stationary co-stationary A in ω₁, the path space Y(A) is first countable and Corson compact, with no dense metrizable subspace. In particular it is nonmetrizable.",
+      "properties": [
+        "P000016",
+        "P000028",
+        "P000077",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Absence of a dense metrizable subspace is stronger than failure of metrizability.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Todorcevic (1981c)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-stone-space-poset",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch6",
+      "locator": "p. 287, §9, Remark 9.11",
+      "pdf_pages": [
+        280,
+        280
+      ],
+      "kind": "construction",
+      "title": "Extremally disconnected compacta from the finite-antichain posets",
+      "statement": "Taking the Stone space of the regular-open algebra of the poset in Theorem 9.10 gives a compact Hausdorff extremally disconnected space. The text also constructs a compact cube subspace of all tree antichains with the same listed cardinal/chain and caliber behavior.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "needs-check",
+      "evidence_notes": "Cardinal exponent and comparison glyphs in (i) are OCR-degraded. The qualitative Stone construction is explicit in prose.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-perfectly-meager-aleph-one",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 213, §5, Theorem 5.3",
+      "pdf_pages": [
+        208,
+        208
+      ],
+      "kind": "existence",
+      "title": "Meager special real subspace of size ℵ₁",
+      "statement": "Miller constructs a set of reals of size ℵ₁ that is universally null and perfectly meager. Perfect meagerness applied to its closure gives intrinsic meagerness if the closure has no isolated points.",
+      "properties": [
+        "P000097",
+        "P000114"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Universal nullity and perfect meagerness are not pinned. Intrinsic meagerness is not mapped without checking the closure condition.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-irrational-baire-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 204, §1, paragraph on the irrationals",
+      "pdf_pages": [
+        199,
+        199
+      ],
+      "kind": "construction",
+      "title": "Baire space models the irrationals",
+      "statement": "The product of countably many copies of the countable discrete integers is homeomorphic to the irrational numbers. The construction can also respect the lexicographic order.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Multiple spaces or an operation are involved.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Alexandroff–Urysohn (1927)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-bernstein-real-subspace",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 203, §1, opening paragraph",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "existence",
+      "title": "Continuum-sized real subspace without uncountable compact subsets",
+      "statement": "Bernstein constructs a real set of size continuum which meets every uncountable closed real set and contains none. Thus its compact subspaces are all countable.",
+      "properties": [
+        "P000097",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Having only countable compact subsets does not assert anticompactness, which requires them to be finite.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bernstein (1908)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-complete-metric-nonmeager",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 203, §1, category preliminaries",
+      "pdf_pages": [
+        198,
+        198
+      ],
+      "kind": "implication",
+      "title": "Nonempty completely metrizable spaces are nonmeager in themselves",
+      "statement": "Miller invokes the Baire category theorem to rule out intrinsic meagerness of nonempty completely metrizable spaces.",
+      "properties": [],
+      "requires": [
+        "P000055",
+        "~P000137"
+      ],
+      "ensures": [
+        "~P000056"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The usual nonempty convention is made explicit because the empty space is meager.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-ma-small-reals-ambient-category",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 205, §2, final paragraphs",
+      "pdf_pages": [
+        200,
+        200
+      ],
+      "kind": "implication",
+      "title": "Small sets of reals are meager in the real line under MA",
+      "statement": "Under MA every set of reals of size less than continuum is meager in the ambient real line and has Lebesgue measure zero.",
+      "properties": [],
+      "requires": [
+        "P000097",
+        "P000058"
+      ],
+      "ensures": [],
+      "assumptions": [
+        "MA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Meagerness in the ambient line does not imply the mapped intrinsic meagerness property, so no signed conclusion is assigned.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Martin–Solovay (1970)",
+        "Shoenfield (1975)",
+        "Rudin (1977)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_05_06-small-continuous-image",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch5",
+      "locator": "p. 224, §9, Theorem 9.3",
+      "pdf_pages": [
+        219,
+        219
+      ],
+      "kind": "construction",
+      "title": "One-to-one image of a perfectly meager universally null set",
+      "statement": "Every set of reals of size ℵ₁ is the injective continuous image of a universally null perfectly meager real subspace which is a λ′-set. Under CH this provides such a map onto the line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "CH is needed for the special case of the entire line only.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Kuratowski (1933)",
+        "Szpilrajn (Marczewski) (1937)"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "The chapter-6 tree interval topology is distinct from the topology encoded by dense final parts of a forcing tree. Generalized cardinal metrics are not ordinary metrics. Historical questions carry no claim about present status."
+  ]
+}

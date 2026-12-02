@@ -1,0 +1,1796 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "hb_15_16",
+  "source": "handbook-set-theoretic-topology",
+  "coverage": [
+    {
+      "unit": "ch15",
+      "title": "Normality versus Collectionwise Normality",
+      "locator": "Printed pp. 685-732",
+      "pdf_pages": [
+        667,
+        713
+      ],
+      "status": "screened",
+      "notes": "Screened introduction and §§I–V, including the examples, historical problems, notes and postscript. Normality and collectionwise normality are introduced through separation of closed sets, without a blanket Hausdorff convention. Cardinal restrictions on separated families are kept in prose."
+    },
+    {
+      "unit": "ch16",
+      "title": "The Normal Moore Space Conjecture and Large Cardinals",
+      "locator": "Printed pp. 733-760",
+      "pdf_pages": [
+        714,
+        740
+      ],
+      "status": "screened",
+      "notes": "Screened §§1–8, including normalized families, PMEA and relative consistency, and the constructions of Bing, George, Navy and the CH example. Forcing and core-model arguments are indexed through their topological consequences."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hb_15_16-paracompact-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 689, Corollary 1.2",
+      "pdf_pages": [
+        670,
+        670
+      ],
+      "kind": "implication",
+      "title": "Paracompact Hausdorff spaces are collectionwise normal",
+      "statement": "Every paracompact Hausdorff space is collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-normal-countable-separation",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 689, Theorem 1.4",
+      "pdf_pages": [
+        670,
+        670
+      ],
+      "kind": "construction",
+      "title": "Separating countable discrete families",
+      "statement": "In a normal space, every countable discrete family of closed sets has a pairwise disjoint open expansion.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-paralindelof-separation",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 690, Corollary 1.5",
+      "pdf_pages": [
+        671,
+        671
+      ],
+      "kind": "construction",
+      "title": "Paralindelöf spaces separate discrete families of Lindelöf sets",
+      "statement": "A regular paralindelöf space separates discrete families of closed Lindelöf sets by pairwise disjoint open neighborhoods.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-screenable-separation",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 690, Theorem 1.6",
+      "pdf_pages": [
+        671,
+        671
+      ],
+      "kind": "construction",
+      "title": "Screenable normal spaces separate countably metacompact sets",
+      "statement": "A screenable normal space separates discrete families of closed countably metacompact sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cwn-compact-submetacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 690, Theorem 1.7",
+      "pdf_pages": [
+        671,
+        671
+      ],
+      "kind": "implication",
+      "title": "Separation of compact sets and paracompactness",
+      "statement": "A locally compact normal submetacompact space is paracompact if every discrete family of compact sets can be separated by disjoint open sets.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000130",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Collectionwise normal with respect to compact sets"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The family restriction is outside the vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-perfect-local-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 691, Theorem 1.8",
+      "pdf_pages": [
+        672,
+        672
+      ],
+      "kind": "implication",
+      "title": "A paracompactness criterion for perfectly normal spaces",
+      "statement": "Every perfectly normal locally compact metacompact space is paracompact.",
+      "properties": [],
+      "requires": [
+        "P000015",
+        "P000130",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Burke, Theorem 3.12 of this Handbook"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-hl-families",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 692, Theorem 1.10",
+      "pdf_pages": [
+        673,
+        673
+      ],
+      "kind": "construction",
+      "title": "Separation of hereditarily Lindelöf sets",
+      "statement": "A collectionwise Hausdorff space that is collectionwise normal for families of at most ℵ₁ closed sets separates arbitrary discrete families of hereditarily Lindelöf closed sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-jones-separable",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 692, Theorem 2.1",
+      "pdf_pages": [
+        673,
+        673
+      ],
+      "kind": "implication",
+      "title": "Separable normal spaces under strict cardinal exponentiation",
+      "statement": "When 2^ℵ₀ is smaller than 2^ℵ₁, separable normal spaces have no uncountable closed discrete subspace and are collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000026",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "2^ℵ₀ < 2^ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The extent conclusion is retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-normal-weak-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 692, Theorem 2.2 and Corollary 2.3",
+      "pdf_pages": [
+        673,
+        673
+      ],
+      "kind": "construction",
+      "title": "Cardinal arithmetic gives large separated subsets",
+      "statement": "With 2^κ < 2^(κ⁺) at every infinite cardinal, normal spaces of character at most continuum are weakly collectionwise Hausdorff. With just the inequality at ℵ₀, normal CCC spaces of that character bound have no uncountable closed discrete subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Cardinal arithmetic hypothesis varies between the two claims"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-constructible-normal-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 693, Theorem 2.6",
+      "pdf_pages": [
+        674,
+        674
+      ],
+      "kind": "implication",
+      "title": "Small-character normal spaces in L",
+      "statement": "Under V = L, every normal space of character at most continuum is collectionwise Hausdorff.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [
+        "Character at most continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The character bound is outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-constructible-lc-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 699, Theorem 2.18",
+      "pdf_pages": [
+        680,
+        680
+      ],
+      "kind": "implication",
+      "title": "Locally compact normal spaces in L",
+      "statement": "Under V = L, every locally compact normal space is collectionwise Hausdorff.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000130"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-constructible-lc-submetacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 700, Theorem 2.19",
+      "pdf_pages": [
+        681,
+        681
+      ],
+      "kind": "implication",
+      "title": "Paracompactness in L",
+      "statement": "Under V = L, locally compact normal submetacompact spaces are paracompact.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000130",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-constructible-submetacompact-families",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 700, Theorem 2.20(a)",
+      "pdf_pages": [
+        681,
+        681
+      ],
+      "kind": "construction",
+      "title": "Separating closed submetacompact sets in L",
+      "statement": "Under V = L, locally compact normal spaces separate discrete families of closed submetacompact sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-pmea-small-character",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 702, Theorem 3.2",
+      "pdf_pages": [
+        683,
+        683
+      ],
+      "kind": "implication",
+      "title": "PMEA gives collectionwise normality at small character",
+      "statement": "The Product Measure Extension Axiom makes normal spaces of character below continuum collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "conditions": [
+        "Character below continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The character bound is outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cmea-local-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 703, Theorem 3.3",
+      "pdf_pages": [
+        684,
+        684
+      ],
+      "kind": "implication",
+      "title": "Collectionwise normality of normal manifolds under cMEA",
+      "statement": "Under the continuum Measure Extension Axiom, normal locally compact locally connected first-countable spaces are collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000028"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "cMEA"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-wmea-small-weight",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 703, Theorem 3.4",
+      "pdf_pages": [
+        684,
+        684
+      ],
+      "kind": "implication",
+      "title": "WMEA gives collectionwise normality at small weight",
+      "statement": "Under WMEA, normal spaces of weight below continuum are collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "WMEA"
+      ],
+      "conditions": [
+        "Weight below continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The weight bound is outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-random-perfect-lc-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 703–704, Theorem 3.5",
+      "pdf_pages": [
+        684,
+        685
+      ],
+      "kind": "implication",
+      "title": "Collectionwise normality of locally compact perfectly normal spaces",
+      "statement": "Adding ℵ₂ random reals over a model of V = L makes every locally compact perfectly normal space collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000015"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "Extension by ℵ₂ random reals of a model of V = L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The theorem gives the joint forcing/model specification and the stated topological implication."
+    },
+    {
+      "id": "hb_15_16-perfect-lc-compact-union",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 703, Lemma 3.6",
+      "pdf_pages": [
+        684,
+        684
+      ],
+      "kind": "construction",
+      "title": "Decomposing locally compact perfectly normal spaces",
+      "statement": "If a locally compact perfectly normal space can separate discrete families of compact sets, it is a topological sum of pieces that are each unions of at most ℵ₁ compact sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-weakly-compact-consistency",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 705, Theorem 3.9",
+      "pdf_pages": [
+        686,
+        686
+      ],
+      "kind": "implication",
+      "title": "Relative consistency of collectionwise normality for locally compact spaces",
+      "statement": "Relative to a weakly compact cardinal, it is consistent that every locally compact normal space of weight at most continuum is collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "Relative consistency from a weakly compact cardinal"
+      ],
+      "conditions": [
+        "Weight at most continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The weight bound is outside the mapped vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cwn-moore-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, §I.4 introductory paragraph",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of collectionwise normal Moore spaces",
+      "statement": "Every collectionwise normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000113",
+        "P000088"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bing [1951]",
+        "Gruenhage, this Handbook"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-moore-facts",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, §I.4 introductory paragraph",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Basic properties of Moore spaces",
+      "statement": "Moore spaces are first countable, perfect, and subparacompact.",
+      "properties": [],
+      "requires": [
+        "P000113"
+      ],
+      "ensures": [
+        "P000028",
+        "P000132",
+        "P000115"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-normal-moore-local-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, Theorem 4.1(a)",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of locally compact locally connected normal Moore spaces",
+      "statement": "Every locally compact, locally connected, normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-normal-moore-ccc-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, Theorem 4.1(b)",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of CCC normal Moore spaces under a cardinal inequality",
+      "statement": "When 2^ℵ₀ < 2^ℵ₁, every CCC normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000029",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "2^ℵ₀ < 2^ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-normal-moore-constructible",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, Theorem 4.1(c)",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of locally compact normal Moore spaces in L",
+      "statement": "Under V = L, every locally compact normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-bing-normal-examples",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 707, §II, Examples A–B",
+      "pdf_pages": [
+        688,
+        688
+      ],
+      "kind": "existence",
+      "title": "Bing’s perfectly normal space without collectionwise Hausdorffness",
+      "statement": "Bing’s example H is perfectly normal and fails even ℵ₁-collectionwise Hausdorffness. Example G is normal with the same failure.",
+      "properties": [
+        "P000015",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The additional claim about G is a different space.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-michael-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 707, §II, Example C",
+      "pdf_pages": [
+        688,
+        688
+      ],
+      "kind": "existence",
+      "title": "A metacompact normal space without collectionwise Hausdorffness",
+      "statement": "A subspace of Bing’s example G, retaining the nonisolated points and only finitely supported isolated points, is normal and metacompact, but fails even ℵ₁-collectionwise Hausdorffness.",
+      "properties": [
+        "P000013",
+        "P000031",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Cardinality ℵ₁"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-ed-normal-not-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 708, §II, Example D",
+      "pdf_pages": [
+        689,
+        689
+      ],
+      "kind": "existence",
+      "title": "An extremally disconnected normal space without collectionwise Hausdorffness",
+      "statement": "The chapter uses an independent family of subsets of ω₁ to construct an extremally disconnected normal space that fails even ℵ₁-collectionwise Hausdorffness.",
+      "properties": [
+        "P000049",
+        "P000013",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-separable-normal-not-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 708–709, §II, Example E",
+      "pdf_pages": [
+        689,
+        690
+      ],
+      "kind": "existence",
+      "title": "A separable normal space without collectionwise Hausdorffness",
+      "statement": "Assuming equal powers of ℵ₀ and ℵ₁, a separable normal T1 space can have an uncountable closed discrete subspace, which cannot be separated.",
+      "properties": [
+        "P000002",
+        "P000013",
+        "P000026",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "2^ℵ₀ = 2^ℵ₁"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The extent assertion is retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-q-set-tangent-disks",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 709, §II, Example F",
+      "pdf_pages": [
+        690,
+        690
+      ],
+      "kind": "existence",
+      "title": "A separable normal nonmetrizable Moore space from a Q-set",
+      "statement": "Use a Q-set as the included boundary points of an upper half-plane with tangent-disk neighborhoods. The resulting separable Moore space is nonmetrizable and is normal exactly when the boundary set is a Q-set.",
+      "properties": [
+        "P000026",
+        "P000013",
+        "P000113",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "An uncountable Q-set exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-heath-v-space",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 710, §II, Example H",
+      "pdf_pages": [
+        691,
+        691
+      ],
+      "kind": "existence",
+      "title": "Heath’s V-space",
+      "statement": "An uncountable Q-set gives a metacompact normal nonmetrizable Moore space.",
+      "properties": [
+        "P000031",
+        "P000013",
+        "P000113",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "An uncountable Q-set exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-q-set-ccc-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 711–713, §II, Example I",
+      "pdf_pages": [
+        692,
+        694
+      ],
+      "kind": "existence",
+      "title": "A nonseparable CCC normal metacompact Moore space",
+      "statement": "Existence of an uncountable Q-set yields a normal metacompact Moore space that is CCC, nonseparable and nonmetrizable.",
+      "properties": [
+        "P000029",
+        "P000013",
+        "P000031",
+        "P000113",
+        "~P000026",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "An uncountable Q-set exists"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "Example I states the Q-set hypothesis and the text then proves the strong Q-set auxiliary assumption from existence of a Q-set; the theorem does not require substituting a stronger hypothesis."
+    },
+    {
+      "id": "hb_15_16-perfect-ccc-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 713, §II, Example J",
+      "pdf_pages": [
+        694,
+        694
+      ],
+      "kind": "existence",
+      "title": "Perfect normal CCC metacompact space without collectionwise Hausdorffness",
+      "statement": "The chapter constructs a perfectly normal CCC metacompact space which fails even ℵ₁-collectionwise Hausdorffness.",
+      "properties": [
+        "P000015",
+        "P000029",
+        "P000031",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-ma-homogeneous-normal-not-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 714–715, §II, Example K",
+      "pdf_pages": [
+        695,
+        696
+      ],
+      "kind": "existence",
+      "title": "A homogeneous normal space without collectionwise Hausdorffness",
+      "statement": "Under MA plus failure of CH, there is a homogeneous normal space of character less than continuum that fails even ℵ₁-collectionwise Hausdorffness.",
+      "properties": [
+        "P000086",
+        "P000013",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Character below continuum"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-locally-compact-moore-normality",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 715–717, §II, Example L, pp. 715–717",
+      "pdf_pages": [
+        696,
+        698
+      ],
+      "kind": "existence",
+      "title": "A locally compact Moore space with conditional normality",
+      "statement": "A locally compact weakly collectionwise Hausdorff Moore space that fails ℵ₁-collectionwise Hausdorffness is normal under MA together with failure of CH. The same construction is nonnormal under diamond, and under 2^ℵ₀ < 2^ℵ₁.",
+      "properties": [
+        "P000130",
+        "P000113",
+        "P000013",
+        "~P000246"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "conditions": [
+        "Weakly collectionwise Hausdorff"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "A different hypothesis applies to the negative normality statement.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-gch-normal-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 717–718, §II, second Example L",
+      "pdf_pages": [
+        698,
+        699
+      ],
+      "kind": "existence",
+      "title": "A normal Moore space without collectionwise Hausdorffness consistent with GCH",
+      "statement": "The chapter obtains a model of GCH with a normal Moore space failing ℵ₁-collectionwise Hausdorffness.",
+      "properties": [
+        "P000013",
+        "P000113",
+        "~P000246",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Relative consistency with GCH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-split-isolated-metacompact",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "pp. 718–720, §II, Theorem 6 and Corollary 7",
+      "pdf_pages": [
+        699,
+        701
+      ],
+      "kind": "construction",
+      "title": "Splitting isolated points to obtain a metacompact Moore space",
+      "statement": "If a normal Moore space fails collectionwise normality for a discrete collection of metacompact Moore subspaces, splitting isolated points gives a normal metacompact nonmetrizable Moore space. The source may instead be a normal first-countable T1 space failing collectionwise Hausdorffness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-george",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 720, §II, Example N",
+      "pdf_pages": [
+        701,
+        701
+      ],
+      "kind": "existence",
+      "title": "George’s space",
+      "statement": "George is normal and collectionwise Hausdorff but fails collectionwise normality, local compactness, and metacompactness.",
+      "properties": [
+        "P000013",
+        "P000246",
+        "~P000088",
+        "~P000130",
+        "~P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner [1976]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-ch-metacompact-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 721, §II, Example Q",
+      "pdf_pages": [
+        702,
+        702
+      ],
+      "kind": "existence",
+      "title": "A CH normal metacompact nonmetrizable Moore space",
+      "statement": "Under CH, the chapter reports a paralindelöf metacompact normal nonmetrizable Moore space of cardinality continuum.",
+      "properties": [
+        "P000105",
+        "P000031",
+        "P000013",
+        "P000113",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Cardinality continuum"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Fleissner, this Handbook"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-diamond-plus-plus-son-of-george",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 721, §II, Example S",
+      "pdf_pages": [
+        702,
+        702
+      ],
+      "kind": "existence",
+      "title": "A first-countable normal space without collectionwise normality",
+      "statement": "Under diamond++, a first-countable normal space fails collectionwise normality for a discrete family of spaces carrying a refinement of the usual topology of ω₁.",
+      "properties": [
+        "P000028",
+        "P000013",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "◇++"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Fleissner [1983a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-screenable-normal-not-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 721, §II, Example T",
+      "pdf_pages": [
+        702,
+        702
+      ],
+      "kind": "construction",
+      "title": "Screenable normal spaces that fail collectionwise normality",
+      "statement": "A screenable normal non-countably-paracompact space can be used to construct a screenable normal space that fails collectionwise normality. The chapter cites diamond++ for existence of an input.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Rudin [1983b]",
+        "Rudin, this Handbook"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-lc-normal-metacompact-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 722, §III.1(d)",
+      "pdf_pages": [
+        703,
+        703
+      ],
+      "kind": "open-question",
+      "title": "Locally compact normal metacompact spaces and paracompactness",
+      "statement": "The chapter asks whether a locally compact, normal, metacompact nonparacompact space can consistently exist.",
+      "properties": [
+        "P000130",
+        "P000013",
+        "P000031",
+        "~P000030"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-metacompact-moore-question",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 722, §III.2(c)",
+      "pdf_pages": [
+        703,
+        703
+      ],
+      "kind": "open-question",
+      "title": "Can a normal Moore counterexample be made metacompact?",
+      "statement": "Given existence of a normal nonmetrizable Moore space, the chapter asks whether there must be a metacompact one.",
+      "properties": [
+        "P000013",
+        "P000113",
+        "~P000053",
+        "P000031"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Assuming existence of a normal nonmetrizable Moore space"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cwh-scattered-lindelof-families",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 725, Theorems 5.1–2",
+      "pdf_pages": [
+        706,
+        706
+      ],
+      "kind": "construction",
+      "title": "Normal collectionwise Hausdorff spaces separate certain closed families",
+      "statement": "A normal collectionwise Hausdorff space separates discrete families of scattered paracompact sets. If the space is locally Lindelöf it also separates discrete families of closed Lindelöf sets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cohen-small-character-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 725, Theorem 5.5",
+      "pdf_pages": [
+        706,
+        706
+      ],
+      "kind": "implication",
+      "title": "Collectionwise normality after adding Cohen reals",
+      "statement": "After adding a supercompact number of Cohen reals, every normal space of character below continuum is collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "Extension by κ Cohen reals with κ supercompact in the ground model"
+      ],
+      "conditions": [
+        "Character below continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The character bound is outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-nyikos-pmea-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 737–738, Theorem 2.1",
+      "pdf_pages": [
+        717,
+        718
+      ],
+      "kind": "implication",
+      "title": "PMEA yields metrizability of normal Moore spaces",
+      "statement": "Under the Product Measure Extension Axiom, every normalized collection in a space of character less than continuum can be separated. In particular every normal Moore space is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The normalized-collection argument is retained in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Nyikos [1978]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-strongly-compact-pmea",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 742–743, Theorem 3.4",
+      "pdf_pages": [
+        722,
+        723
+      ],
+      "kind": "construction",
+      "title": "Relative consistency of PMEA",
+      "statement": "Adding κ random reals to a model with a strongly compact κ yields a model satisfying the Product Measure Extension Axiom.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "Ground model with a strongly compact cardinal"
+      ],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-reduce-family-size",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "p. 745, Lemma 4.3",
+      "pdf_pages": [
+        725,
+        725
+      ],
+      "kind": "construction",
+      "title": "Reducing the size of the ambient space in separation problems",
+      "statement": "A discrete family and a base for its union in the ambient space can be replaced by a family and base on a space of size the maximum of the original union and base sizes, preserving whether the family is separated or normalized.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-bing-examples",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "p. 748, §5.1",
+      "pdf_pages": [
+        728,
+        728
+      ],
+      "kind": "existence",
+      "title": "Bing’s examples G and H",
+      "statement": "Give the evaluation points their product neighborhoods in the cube on the power set of ω₁ and isolate all other points. This yields a normal space that is not collectionwise normal. Bing’s example H modifies a product of it with a convergent sequence to achieve perfect normality while preserving failure of collectionwise normality.",
+      "properties": [
+        "P000015",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The signature describes H. The construction of G is recorded in prose.",
+      "source_treatment": "proved",
+      "primary_references": [
+        "Bing [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-george-construction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 749–750, §§5.2–5.5",
+      "pdf_pages": [
+        729,
+        730
+      ],
+      "kind": "existence",
+      "title": "A construction of George’s space",
+      "statement": "By replacing the unseparated points in Bing’s construction with copies of ω₁ and adjusting neighborhoods, George is normal and collectionwise Hausdorff but not collectionwise normal.",
+      "properties": [
+        "P000013",
+        "P000246",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-navy-construction",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 750–753, §§6.1–6.5",
+      "pdf_pages": [
+        730,
+        733
+      ],
+      "kind": "existence",
+      "title": "Navy’s paralindelöf counterexample",
+      "statement": "Navy’s space is normal and paralindelöf, and is collectionwise Hausdorff without being collectionwise normal.",
+      "properties": [
+        "P000105",
+        "P000013",
+        "P000246",
+        "~P000088"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-ch-normal-moore-counterexample",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 753–757, §7",
+      "pdf_pages": [
+        733,
+        737
+      ],
+      "kind": "existence",
+      "title": "Fleissner’s CH normal Moore space",
+      "statement": "Under CH, a modification of Navy’s construction produces a normal Moore space that is not collectionwise normal and hence not metrizable.",
+      "properties": [
+        "P000013",
+        "P000113",
+        "~P000088",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-large-cardinal-lower-bound",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch16",
+      "locator": "pp. 757–760, Theorem 8.2",
+      "pdf_pages": [
+        737,
+        740
+      ],
+      "kind": "existence",
+      "title": "An inner-model lower bound for the normal Moore space conjecture",
+      "statement": "If there is no inner model with a measurable cardinal, there is a normal nonmetrizable Moore space. The upper bound discussed earlier in the chapter obtains consistency of universal metrizability from a strongly compact cardinal via PMEA.",
+      "properties": [
+        "P000013",
+        "P000113",
+        "~P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "No inner model has a measurable cardinal"
+      ],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "The upper bound is a separate relative-consistency result.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-cmea-moore-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, Theorem 4.1(d)",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of normal Moore spaces of weight at most continuum",
+      "statement": "Under cMEA, every normal Moore space of weight at most continuum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "cMEA"
+      ],
+      "conditions": [
+        "Weight at most continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The weight bound is outside the mapped vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-wmea-moore-metrization",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 706, Theorem 4.1(d)",
+      "pdf_pages": [
+        687,
+        687
+      ],
+      "kind": "implication",
+      "title": "Metrization of normal Moore spaces of weight below continuum",
+      "statement": "Under WMEA, every normal Moore space of weight below continuum is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "WMEA"
+      ],
+      "conditions": [
+        "Weight below continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The weight bound is outside the mapped vocabulary.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-special-tree-moore",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 715, §II, Lemma 3",
+      "pdf_pages": [
+        696,
+        696
+      ],
+      "kind": "construction",
+      "title": "Moore spaces from special trees",
+      "statement": "In the stated tree-topology setting, a tree is a Moore space exactly when it is a countable union of antichains.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "unmapped",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-constructible-point-countable-cwh",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 725, Theorem 5.3",
+      "pdf_pages": [
+        706,
+        706
+      ],
+      "kind": "implication",
+      "title": "Collectionwise Hausdorffness from locally countable refinements in L",
+      "statement": "Under V = L, a Hausdorff space of character at most ℵ₂ is collectionwise Hausdorff if every open cover of cardinality ℵ₁ has a locally countable open refinement.",
+      "properties": [],
+      "requires": [
+        "P000003"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "conditions": [
+        "Character at most ℵ₂",
+        "locally countable open refinements for open covers of cardinality ℵ₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The character and cover bounds are outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "hb_15_16-supercompact-p-space-cwn",
+      "source": "handbook-set-theoretic-topology",
+      "unit": "ch15",
+      "locator": "p. 726, Theorem 5.6",
+      "pdf_pages": [
+        707,
+        707
+      ],
+      "kind": "implication",
+      "title": "Collectionwise normality of certain normal P-spaces under CH",
+      "statement": "Relative to a supercompact cardinal, it is consistent with CH that every normal P-space of character strictly below 2^ℵ₁ is collectionwise normal.",
+      "properties": [],
+      "requires": [
+        "P000013",
+        "P000147"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "CH in the relative-consistency model",
+        "relative consistency from a supercompact cardinal"
+      ],
+      "conditions": [
+        "Character strictly below 2^ℵ₁"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "The character bound is outside the mapped vocabulary.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Set-theoretic hypotheses are reported as in the chapter. Historical questions record the chapter’s state of knowledge."
+  ]
+}

@@ -1,0 +1,2522 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "eng_06_07",
+  "source": "engelking",
+  "coverage": [
+    {
+      "unit": "6.1",
+      "title": "Connected spaces",
+      "locator": "pp. 351–360",
+      "pdf_pages": [
+        357,
+        366
+      ],
+      "status": "screened",
+      "notes": "Includes chapter introduction on p. 351. Compactness includes Hausdorff separation; continua are nonempty. No separation convention on general connectedness."
+    },
+    {
+      "unit": "6.2",
+      "title": "Various kinds of disconnectedness",
+      "locator": "pp. 360–372",
+      "pdf_pages": [
+        366,
+        378
+      ],
+      "status": "screened",
+      "notes": "The source zero-dimensional property includes T1 and nonemptiness, and extremal disconnectedness includes Hausdorff separation. Hereditary disconnectedness means singleton components, while source total disconnectedness means clopen point separation."
+    },
+    {
+      "unit": "6.3",
+      "title": "Connectedness problems",
+      "locator": "pp. 372–381",
+      "pdf_pages": [
+        378,
+        387
+      ],
+      "status": "screened",
+      "notes": "Source arc means homeomorphic embedding, not just injective path. Source extremal disconnectedness means Hausdorff. Problem 6.3.25 ends on p. 381."
+    },
+    {
+      "unit": "7.1",
+      "title": "Three dimension functions and basic properties",
+      "locator": "pp. 382–394",
+      "pdf_pages": [
+        388,
+        400
+      ],
+      "status": "screened",
+      "notes": "Includes chapter opening pp. 382–383. ind is treated for regular T1, Ind for normal T1, dim for Tychonoff. Only dimension zero has direct pinned mappings."
+    },
+    {
+      "unit": "7.2",
+      "title": "Covering dimension",
+      "locator": "pp. 394–402",
+      "pdf_pages": [
+        400,
+        408
+      ],
+      "status": "screened",
+      "notes": "Normality and paracompactness carry separation. Screened sum and cover criteria and zero-dimensional specializations; higher numerical bounds retained only where useful for constructions."
+    },
+    {
+      "unit": "7.3",
+      "title": "Dimension of metrizable spaces",
+      "locator": "pp. 402–418",
+      "pdf_pages": [
+        408,
+        424
+      ],
+      "status": "screened",
+      "notes": "Includes the appendix proving Brouwer. Higher numerical dimension claims screened for construction and obstruction consequences. The printed statement of 7.3.17 has a possible empty-factor issue."
+    },
+    {
+      "unit": "7.4",
+      "title": "Dimension problems",
+      "locator": "pp. 418–424",
+      "pdf_pages": [
+        424,
+        430
+      ],
+      "status": "screened",
+      "notes": "Normality includes T1 and compactness includes Hausdorff separation. Most exercises concern higher dimension invariants. Problem 7.4.22 ends on p. 424, before the Chapter 8 introduction."
+    }
+  ],
+  "entries": [
+    {
+      "id": "eng_06_07-6-1-1-3",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.1–3, p. 352",
+      "pdf_pages": [
+        358,
+        358
+      ],
+      "kind": "construction",
+      "title": "Connected spaces and continuous images",
+      "statement": "Connectedness is equivalent to the absence of a nontrivial clopen subset, or to constancy of every continuous map into the discrete two-point space. Connectedness passes to continuous surjective images.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-4",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.4, p. 352",
+      "pdf_pages": [
+        358,
+        358
+      ],
+      "kind": "nonexistence",
+      "title": "Cardinality obstruction for connected Tychonoff spaces",
+      "statement": "A connected Tychonoff space with two distinct points has cardinality at least continuum because a continuous function distinguishing the points must attain the entire interval.",
+      "properties": [
+        "P000036",
+        "P000006",
+        "P000125",
+        "P000058"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-6",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.6, p. 353",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "existence",
+      "title": "Countable connected Hausdorff space",
+      "statement": "Equip the rational upper half-plane with basic neighborhoods attaching pairs of rational-axis intervals at the base vertices of equilateral triangles. The resulting countably infinite first-countable space is Hausdorff and connected. Countability excludes Tychonoff separation and regular Hausdorff separation.",
+      "properties": [
+        "P000181",
+        "P000036",
+        "P000003",
+        "P000028",
+        "~P000005",
+        "~P000006"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-9-13",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.9–13, pp. 353–354",
+      "pdf_pages": [
+        359,
+        360
+      ],
+      "kind": "construction",
+      "title": "Connected unions, closures and dense extensions",
+      "statement": "A union of connected sets is connected if every member is nonseparated from one fixed connected member. A subspace between a connected subset and its closure is connected, and a dense connected subspace makes its ambient space connected.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-14",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.14, p. 354",
+      "pdf_pages": [
+        360,
+        360
+      ],
+      "kind": "construction",
+      "title": "Connectedness of Stone–Čech compactification",
+      "statement": "A Tychonoff space is connected exactly when its Stone–Čech compactification is connected.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-15",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.15, pp. 354–355",
+      "pdf_pages": [
+        360,
+        361
+      ],
+      "kind": "construction",
+      "title": "Connected products",
+      "statement": "An arbitrary product of nonempty spaces is connected exactly when all factors are connected.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-18-20",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.18–20, pp. 355–356",
+      "pdf_pages": [
+        361,
+        362
+      ],
+      "kind": "construction",
+      "title": "Continuity of connectedness for compact systems",
+      "statement": "A directed decreasing family of subcontinua of a Hausdorff space has a continuum intersection. An inverse system of continua has a continuum as its limit.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-21",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.21, p. 356",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "construction",
+      "title": "Components of products",
+      "statement": "The component of a point in a product is the product of the components of its coordinates.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-23",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.23, p. 357",
+      "pdf_pages": [
+        363,
+        363
+      ],
+      "kind": "implication",
+      "title": "Compact Hausdorff quasicomponents",
+      "statement": "In a compact Hausdorff space every quasicomponent equals the corresponding connected component.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000247"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-24",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.24, p. 357",
+      "pdf_pages": [
+        363,
+        363
+      ],
+      "kind": "existence",
+      "title": "Unequal components and quasicomponents in the plane",
+      "statement": "Take the horizontal unit intervals at heights 1/n together with only the two endpoint limits at height zero. The endpoints are separate components and lie in one quasicomponent.",
+      "properties": [
+        "P000184",
+        "P000053",
+        "~P000247"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-27",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.27, p. 358",
+      "pdf_pages": [
+        364,
+        364
+      ],
+      "kind": "implication",
+      "title": "Sierpiński’s closed partition obstruction",
+      "statement": "Every countable partition of a continuum into closed sets has exactly one nonempty member.",
+      "properties": [],
+      "requires": [
+        "P000188"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Closed countable partition."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-28-29",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.28–29, pp. 358–359",
+      "pdf_pages": [
+        364,
+        365
+      ],
+      "kind": "construction",
+      "title": "Connected preimages under monotone maps",
+      "statement": "A quotient map with connected fibers has connected preimages of connected subsets that are closed or open. For closed or open surjections with connected fibers, this holds for all connected subsets.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-e",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.E, p. 359",
+      "pdf_pages": [
+        365,
+        365
+      ],
+      "kind": "equivalence",
+      "title": "Connected strongly paracompact spaces",
+      "statement": "For connected spaces in the source separation convention, strong paracompactness and Lindelöfness coincide.",
+      "properties": [],
+      "requires": [
+        "P000145"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Connected regular T1 space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-1-f",
+      "source": "engelking",
+      "unit": "6.1",
+      "locator": "6.1.F, pp. 359–360",
+      "pdf_pages": [
+        365,
+        366
+      ],
+      "kind": "construction",
+      "title": "Connected metric domains and compact targets",
+      "statement": "Every Tychonoff cube is a continuous image of a connected metrizable space. The Stone–Čech compactification of the real line gives a continuum which is not such an image.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-1",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.1, p. 360",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "implication",
+      "title": "T1 clopen bases separate points",
+      "statement": "In a T1 space with a clopen base, distinct points are separated by a clopen set and every component is a singleton.",
+      "properties": [],
+      "requires": [
+        "P000050",
+        "P000002"
+      ],
+      "ensures": [
+        "P000048",
+        "P000047"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-4",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.4, p. 361",
+      "pdf_pages": [
+        367,
+        367
+      ],
+      "kind": "implication",
+      "title": "Zero-set separation criterion",
+      "statement": "A nonempty Tychonoff space is strongly zero-dimensional exactly when every completely separated pair can be placed in disjoint clopen sets.",
+      "properties": [],
+      "requires": [
+        "P000006"
+      ],
+      "ensures": [
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every completely separated pair can be placed in disjoint clopen sets."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-5",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.5, p. 361",
+      "pdf_pages": [
+        367,
+        367
+      ],
+      "kind": "equivalence",
+      "title": "Strong zero-dimensionality of normal spaces",
+      "statement": "For nonempty normal T1 spaces strong zero-dimensionality is equivalent to disjoint clopen separation of closed pairs, and to admitting finite pairwise disjoint open refinements of finite open covers.",
+      "properties": [],
+      "requires": [
+        "P000217"
+      ],
+      "ensures": [
+        "P000218"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty normal T1 space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-6",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.6, p. 361",
+      "pdf_pages": [
+        367,
+        367
+      ],
+      "kind": "implication",
+      "title": "Strong zero-dimensionality yields a clopen base",
+      "statement": "A strongly zero-dimensional Tychonoff space has a clopen base.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000217"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-7",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.7, pp. 361–362",
+      "pdf_pages": [
+        367,
+        368
+      ],
+      "kind": "implication",
+      "title": "Lindelöf clopen bases yield clopen separation",
+      "statement": "A regular T1 Lindelöf space with a clopen base has disjoint clopen separators for disjoint closed sets.",
+      "properties": [],
+      "requires": [
+        "P000050",
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000217",
+        "P000218"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-8",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.8, p. 362",
+      "pdf_pages": [
+        368,
+        368
+      ],
+      "kind": "implication",
+      "title": "Countable regular spaces are strongly zero-dimensional",
+      "statement": "A countable nonempty regular T1 space is strongly zero-dimensional and zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000057",
+        "P000005"
+      ],
+      "ensures": [
+        "P000217",
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-9",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.9, p. 362",
+      "pdf_pages": [
+        368,
+        368
+      ],
+      "kind": "implication",
+      "title": "Locally compact totally disconnected spaces",
+      "statement": "Every nonempty locally compact Hausdorff space with singleton components has a clopen base.",
+      "properties": [],
+      "requires": [
+        "P000047",
+        "P000130",
+        "P000003"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-10",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.10, p. 362",
+      "pdf_pages": [
+        368,
+        368
+      ],
+      "kind": "equivalence",
+      "title": "Coincidence on compact Hausdorff spaces",
+      "statement": "For nonempty compact Hausdorff spaces, singleton components, a clopen base and strong zero-dimensionality coincide.",
+      "properties": [],
+      "requires": [
+        "P000047"
+      ],
+      "ensures": [
+        "P000050",
+        "P000217",
+        "P000218"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty compact Hausdorff space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-11-12",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.11–12, pp. 362–363",
+      "pdf_pages": [
+        368,
+        369
+      ],
+      "kind": "construction",
+      "title": "Inheritance and Stone–Čech preservation of disconnectedness",
+      "statement": "Singleton components and clopen bases pass to subspaces. Strong zero-dimensionality passes to C*-embedded subspaces and is preserved and reflected by Stone–Čech compactification of Tychonoff spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-13-15",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.13–15, p. 363",
+      "pdf_pages": [
+        369,
+        369
+      ],
+      "kind": "construction",
+      "title": "Disconnected sums, products and inverse limits",
+      "statement": "Sums preserve hereditary disconnectedness, zero-dimensionality and strong zero-dimensionality. Products and inverse limits preserve the first two, with nonempty-factor conventions for the converse statements.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-16-17",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.16–17, pp. 363–364",
+      "pdf_pages": [
+        369,
+        370
+      ],
+      "kind": "construction",
+      "title": "Cantor cube universality and compactification",
+      "statement": "A T1 space with a clopen base of weight at most m embeds in the Cantor cube of that weight, giving a zero-dimensional Hausdorff compactification of the same weight.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-24",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.24, p. 368",
+      "pdf_pages": [
+        374,
+        374
+      ],
+      "kind": "construction",
+      "title": "Component quotient of compact Hausdorff spaces",
+      "statement": "In a compact Hausdorff space the component equivalence relation is closed and its quotient is compact Hausdorff and zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-19",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.19, pp. 364–365",
+      "pdf_pages": [
+        370,
+        371
+      ],
+      "kind": "existence",
+      "title": "Rational Erdős space",
+      "statement": "The rational-coordinate subspace of separable Hilbert space is totally separated and hence has singleton components, but has no clopen base.",
+      "properties": [
+        "P000053",
+        "P000026",
+        "P000048",
+        "P000047",
+        "~P000050"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-20",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.20, pp. 365–366",
+      "pdf_pages": [
+        371,
+        372
+      ],
+      "kind": "existence",
+      "title": "Dowker’s zero-dimensional normal space",
+      "statement": "Choose ℵ₁ distinct rational-translation classes Qγ in [0,1], excluding the rational class. At countable ordinal α take the fibre [0,1] minus the union of Qγ for γ ≥ α. The resulting subspace of [0,ω₁) × [0,1] is normal T₁ and zero-dimensional but fails strong zero-dimensionality.",
+      "properties": [
+        "P000007",
+        "P000050",
+        "~P000217"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The displayed construction and the conclusion for Y are legible on both scanned pages."
+    },
+    {
+      "id": "eng_06_07-6-2-22-23",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.22–23, pp. 367–368",
+      "pdf_pages": [
+        373,
+        374
+      ],
+      "kind": "construction",
+      "title": "Monotone–light factorization of perfect maps",
+      "statement": "A perfect surjection factors essentially uniquely into a perfect map with connected fibers followed by a perfect map with zero-dimensional fibers.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-25",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.25, p. 368",
+      "pdf_pages": [
+        374,
+        374
+      ],
+      "kind": "implication",
+      "title": "Extremally disconnected regular spaces",
+      "statement": "A nonempty regular T1 space in which all open closures are open is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000049",
+        "P000005"
+      ],
+      "ensures": [
+        "P000217"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-26-30",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.26–30, pp. 368–369",
+      "pdf_pages": [
+        374,
+        375
+      ],
+      "kind": "construction",
+      "title": "Extremal disconnectedness, Stone–Čech and sums",
+      "statement": "In Hausdorff spaces extremal disconnectedness is equivalent to disjointness of closures of disjoint open sets. Stone–Čech compactification of a Tychonoff space preserves and reflects it, and topological sums preserve it.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-31",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.31, p. 369",
+      "pdf_pages": [
+        375,
+        375
+      ],
+      "kind": "existence",
+      "title": "N-star is not extremally disconnected",
+      "statement": "The Stone–Čech remainder of the discrete natural numbers is compact Hausdorff and fails extremal disconnectedness.",
+      "properties": [
+        "P000016",
+        "P000003",
+        "~P000049"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-a-a",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.A(a), p. 370",
+      "pdf_pages": [
+        376,
+        376
+      ],
+      "kind": "construction",
+      "title": "Dense codense G-delta subsets of zero-dimensional Polish spaces",
+      "statement": "In a nonempty zero-dimensional Polish space any dense codense G-delta subspace is homeomorphic to the irrationals.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Mazurkiewicz [1917]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-b",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.B, p. 371",
+      "pdf_pages": [
+        377,
+        377
+      ],
+      "kind": "construction",
+      "title": "Retracts with zero-dimensional complement",
+      "statement": "A nonempty closed subset of a separable metrizable space is a retract when its complement is zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Sierpiński [1928] implicitly"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-c-a",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.C(a), p. 371",
+      "pdf_pages": [
+        377,
+        377
+      ],
+      "kind": "construction",
+      "title": "Inverse limit models of compact zero-dimensional spaces",
+      "statement": "Nonempty compact Hausdorff spaces with clopen bases are exactly the nonempty inverse limits of finite discrete spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-d-a",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.D(a), p. 371",
+      "pdf_pages": [
+        377,
+        377
+      ],
+      "kind": "construction",
+      "title": "One-point extensions change zero-dimensionality",
+      "statement": "Dowker’s zero-dimensional normal space admits one normal one-point extension lacking a clopen base and another normal one-point extension that is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Dowker [1955]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-e-a",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.E(a), p. 371",
+      "pdf_pages": [
+        377,
+        377
+      ],
+      "kind": "construction",
+      "title": "Monotone–light factorization through a non-Hausdorff quotient",
+      "statement": "A continuous map of separable metrizable spaces with compact fibers can have a component quotient which fails to be Hausdorff.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-g-a",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.G(a), p. 372",
+      "pdf_pages": [
+        378,
+        378
+      ],
+      "kind": "implication",
+      "title": "Extremally disconnected Hausdorff spaces are sequentially discrete",
+      "statement": "Such spaces have no convergent sequence that is not eventually constant, and sequential spaces with this property are discrete.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000049"
+      ],
+      "ensures": [
+        "P000167"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-g-a-38",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.G(a), p. 372",
+      "pdf_pages": [
+        378,
+        378
+      ],
+      "kind": "implication",
+      "title": "Sequential extremally disconnected spaces are discrete",
+      "statement": "A sequential Hausdorff extremally disconnected space is discrete.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000049",
+        "P000079"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-2-h-a-b",
+      "source": "engelking",
+      "unit": "6.2",
+      "locator": "6.2.H(a–b), p. 372",
+      "pdf_pages": [
+        378,
+        378
+      ],
+      "kind": "construction",
+      "title": "Images and disconnectedness",
+      "statement": "Perfect or open images can fail to preserve zero-dimensionality or strong zero-dimensionality. Maps both open and closed preserve both. Perfect maps need not preserve extremal disconnectedness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-2-b",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.2(b), p. 373",
+      "pdf_pages": [
+        379,
+        379
+      ],
+      "kind": "construction",
+      "title": "Separable ordered continuum classification",
+      "statement": "Every separable linearly ordered continuum with at least two points is homeomorphic to the unit interval.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Nontrivial ordered continuum for the interval conclusion."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-3-a",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.3(a), pp. 373–374",
+      "pdf_pages": [
+        379,
+        380
+      ],
+      "kind": "construction",
+      "title": "Local connectedness and open components",
+      "statement": "Local connectedness is equivalent to having open components in every open subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-4",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.4, p. 374",
+      "pdf_pages": [
+        380,
+        380
+      ],
+      "kind": "construction",
+      "title": "Local connectedness and topological operations",
+      "statement": "Local connectedness passes to open subspaces and sums; a product of nonempty spaces is locally connected exactly when all factors are locally connected and all but finitely many are connected.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-8",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.8, p. 375",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "construction",
+      "title": "Cut-point characterization of intervals",
+      "statement": "A continuum with exactly two noncut points is linearly orderable. If it is also separable, it is an arc.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-9-b-c",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.9(b–c), p. 375",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "construction",
+      "title": "Path connectedness under images and products",
+      "statement": "Path connectedness is preserved by continuous surjections and by products, and is reflected by factors of nonempty products.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-9-a",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.9(a), p. 375",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "implication",
+      "title": "Path connectedness implies connectedness",
+      "statement": "Every path connected space is connected.",
+      "properties": [],
+      "requires": [
+        "P000037"
+      ],
+      "ensures": [
+        "P000036"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The exercise explicitly makes this implication after the ordinary path-connectedness definition."
+    },
+    {
+      "id": "eng_06_07-6-3-9-a-46",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.9(a), p. 375",
+      "pdf_pages": [
+        381,
+        381
+      ],
+      "kind": "existence",
+      "title": "Plane continuum without path connectedness",
+      "statement": "The exercise requests a connected compact subspace of the plane failing path connectedness.",
+      "properties": [
+        "P000184",
+        "P000188",
+        "~P000037"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-10-a",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.10(a), p. 376",
+      "pdf_pages": [
+        382,
+        382
+      ],
+      "kind": "implication",
+      "title": "Local path connectedness implies local connectedness",
+      "statement": "A locally path connected space is locally connected, and its path components are open.",
+      "properties": [],
+      "requires": [
+        "P000042"
+      ],
+      "ensures": [
+        "P000041",
+        "P000233"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-10-a-48",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.10(a), p. 376",
+      "pdf_pages": [
+        382,
+        382
+      ],
+      "kind": "implication",
+      "title": "Connected locally path connected spaces",
+      "statement": "Connectedness and local path connectedness together imply path connectedness.",
+      "properties": [],
+      "requires": [
+        "P000036",
+        "P000042"
+      ],
+      "ensures": [
+        "P000037"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-10-a-49",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.10(a), p. 376",
+      "pdf_pages": [
+        382,
+        382
+      ],
+      "kind": "existence",
+      "title": "Plane subspace separating local connectedness properties",
+      "statement": "The exercise requests a locally connected subspace of the plane failing local path connectedness.",
+      "properties": [
+        "P000184",
+        "P000041",
+        "~P000042"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-12-a",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.12(a), p. 376",
+      "pdf_pages": [
+        382,
+        382
+      ],
+      "kind": "equivalence",
+      "title": "Hausdorff paths can be replaced by arcs",
+      "statement": "In a Hausdorff space path connectedness and connectivity by embedded arcs coincide.",
+      "properties": [],
+      "requires": [
+        "P000037"
+      ],
+      "ensures": [
+        "P000095"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Hausdorff space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-12-b",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.12(b), pp. 376–377",
+      "pdf_pages": [
+        382,
+        383
+      ],
+      "kind": "equivalence",
+      "title": "Hausdorff local arc connectedness",
+      "statement": "For Hausdorff spaces local path connectedness and local arc connectedness coincide.",
+      "properties": [],
+      "requires": [
+        "P000042"
+      ],
+      "ensures": [
+        "P000096"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Hausdorff space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-13",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.13, p. 377",
+      "pdf_pages": [
+        383,
+        383
+      ],
+      "kind": "implication",
+      "title": "Locally connected compact metrizable spaces",
+      "statement": "Near enough distinct points in a locally connected compact metric space can be joined by an embedded arc of any prescribed positive diameter bound.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000053",
+        "P000041"
+      ],
+      "ensures": [
+        "P000096",
+        "P000042"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-14",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.14, p. 377",
+      "pdf_pages": [
+        383,
+        383
+      ],
+      "kind": "construction",
+      "title": "Hahn–Mazurkiewicz theorem",
+      "statement": "A metrizable continuum is locally connected exactly when it is a continuous image of the unit interval.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hahn [1914]",
+        "Mazurkiewicz [1913], [1913a], [1920a]",
+        "Sierpiński [1920b]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-15",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.15, p. 377",
+      "pdf_pages": [
+        383,
+        383
+      ],
+      "kind": "construction",
+      "title": "Quasicomponents of products",
+      "statement": "A point’s quasicomponent in a product is the product of its coordinate quasicomponents.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Kuratowski [1961]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-17",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.17, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "existence",
+      "title": "Countable semiregular space without Urysohn separation",
+      "statement": "The cited construction modifies the countable triangle-space example to give a countable semiregular space in which no pair of points has neighborhoods with disjoint closures.",
+      "properties": [
+        "P000057",
+        "P000010",
+        "~P000004"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-18",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.18, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "implication",
+      "title": "Separation in extremally disconnected Hausdorff spaces",
+      "statement": "Hausdorff extremally disconnected spaces are Urysohn; adding semiregularity makes them Tychonoff.",
+      "properties": [],
+      "requires": [
+        "P000049",
+        "P000003"
+      ],
+      "ensures": [
+        "P000004"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-18-57",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.18, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "implication",
+      "title": "Extremal disconnectedness and semiregularity",
+      "statement": "A semiregular Hausdorff extremally disconnected space is Tychonoff.",
+      "properties": [],
+      "requires": [
+        "P000049",
+        "P000003",
+        "P000010"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-18-58",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.18, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "existence",
+      "title": "Connected T1 extremally disconnected space in the unbundled sense",
+      "statement": "The exercise asks for a connected T1 space with all open closures open, using the closure property alone.",
+      "properties": [
+        "P000036",
+        "P000002",
+        "P000049",
+        "P000125"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-18-59",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.18, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "existence",
+      "title": "A nonsemiregular extremally disconnected Hausdorff space",
+      "statement": "The exercise asks for a Hausdorff extremally disconnected space which is not semiregular.",
+      "properties": [
+        "P000049",
+        "P000003",
+        "~P000010"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-18-60",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.18, p. 378",
+      "pdf_pages": [
+        384,
+        384
+      ],
+      "kind": "existence",
+      "title": "An extremally disconnected nonnormal Tychonoff space",
+      "statement": "The exercise asks for a Tychonoff extremally disconnected space which is not normal.",
+      "properties": [
+        "P000049",
+        "P000006",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-19",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.19, pp. 378–379",
+      "pdf_pages": [
+        384,
+        385
+      ],
+      "kind": "construction",
+      "title": "Extremally disconnected compacta and projectivity",
+      "statement": "The compact Hausdorff projective spaces are the extremally disconnected compact Hausdorff spaces and are precisely retracts of Stone–Čech compactifications of discrete spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Gleason [1958]",
+        "Rainwater [1959]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-20",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.20, pp. 378–379",
+      "pdf_pages": [
+        384,
+        385
+      ],
+      "kind": "construction",
+      "title": "Extremally disconnected covers",
+      "statement": "Every regular T1 space has an irreducible perfect map from a regular extremally disconnected space; the source is projective with respect to the relevant perfect maps.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Flachsmeyer [1963]",
+        "Iliadis [1963]",
+        "Ponomarev [1963]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-21-a-b",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.21(a–b), p. 379",
+      "pdf_pages": [
+        385,
+        385
+      ],
+      "kind": "construction",
+      "title": "Products failing extremal disconnectedness",
+      "statement": "The square of the Stone–Čech compactification of the naturals is not extremally disconnected; indeed the product of two infinite pseudocompact spaces under the book's convention fails extremal disconnectedness.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Henriksen and P. C. Curtis, cited in Gillman and Jerison [1960]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-22-a-c-e",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.22(a,c–e), pp. 379–380",
+      "pdf_pages": [
+        385,
+        386
+      ],
+      "kind": "construction",
+      "title": "Connectedness and dimension of Vietoris hyperspaces",
+      "statement": "For T1 spaces, connectedness passes to and is reflected by the nonempty compact closed-set Vietoris hyperspace, as are local connectedness and zero-dimensionality. The nonempty closed-set hyperspace likewise characterizes connectedness, and characterizes zero-dimensionality with normal T1 base space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Vietoris [1923]",
+        "Michael [1951]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-23-a-b",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.23(a–b), p. 380",
+      "pdf_pages": [
+        386,
+        386
+      ],
+      "kind": "existence",
+      "title": "Knaster–Kuratowski fan",
+      "statement": "On segments from Cantor-set points to a common apex, select rational or irrational heights according to the basepoint. The resulting space is connected and punctiform, and deleting the apex leaves a space with singleton components that is not totally separated. Punctiformity forbids nonconstant paths.",
+      "properties": [
+        "P000184",
+        "P000036",
+        "P000045",
+        "P000046"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Knaster and Kuratowski [1921]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-24-a-c",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.24(a–c), pp. 380–381",
+      "pdf_pages": [
+        386,
+        387
+      ],
+      "kind": "existence",
+      "title": "Punctiform modifications of Erdős spaces",
+      "statement": "The exercise gives separable completely metrizable plane-subspace examples: a totally separated space without a clopen base, a space with singleton components failing total separation, and a connected punctiform space. The construction uses rational or irrational coordinate Hilbert subspaces through a planar encoding.",
+      "properties": [
+        "P000055",
+        "P000184",
+        "P000047",
+        "~P000048"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Refer to the printed embedding formula before using the construction."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Roberts [1956]"
+      ],
+      "evidence": "needs-check",
+      "evidence_notes": "The displayed planar encoding is garbled in OCR.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-6-3-25",
+      "source": "engelking",
+      "unit": "6.3",
+      "locator": "6.3.25, p. 381",
+      "pdf_pages": [
+        387,
+        387
+      ],
+      "kind": "construction",
+      "title": "Strong zero-dimensionality can fail in inverse limits",
+      "statement": "A nonempty inverse limit of strongly zero-dimensional spaces may fail to be strongly zero-dimensional, using Dowker’s example as the limit.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-1-6-7",
+      "source": "engelking",
+      "unit": "7.1",
+      "locator": "7.1.6–7, pp. 386–387",
+      "pdf_pages": [
+        392,
+        393
+      ],
+      "kind": "implication",
+      "title": "Dimension zero and finite covers",
+      "statement": "For nonempty Tychonoff spaces, covering dimension zero is strong zero-dimensionality, and for normal T1 spaces this amounts to disjoint open refinability of all finite open covers.",
+      "properties": [],
+      "requires": [
+        "P000006",
+        "P000217"
+      ],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty",
+        "conclusion involves dimension theory outside pinned vocabulary."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-1-10-12",
+      "source": "engelking",
+      "unit": "7.1",
+      "locator": "7.1.10–12, pp. 387–388",
+      "pdf_pages": [
+        393,
+        394
+      ],
+      "kind": "equivalence",
+      "title": "Equivalent zero dimensions in covering classes",
+      "statement": "The book’s Lindelöf spaces have equivalent small inductive, large inductive, and covering dimension zero. For nonempty locally compact Hausdorff paracompact spaces these conditions also coincide with singleton components.",
+      "properties": [],
+      "requires": [
+        "P000050"
+      ],
+      "ensures": [
+        "P000217",
+        "P000218"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty regular T1 Lindelöf or locally compact Hausdorff paracompact space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-1-15-18",
+      "source": "engelking",
+      "unit": "7.1",
+      "locator": "7.1.15–18, pp. 389–390",
+      "pdf_pages": [
+        395,
+        396
+      ],
+      "kind": "construction",
+      "title": "Dimension and Stone–Čech compactification",
+      "statement": "Stone–Čech compactification preserves large inductive dimension for normal spaces and covering dimension for Tychonoff spaces.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-1-20",
+      "source": "engelking",
+      "unit": "7.1",
+      "locator": "7.1.20, p. 391",
+      "pdf_pages": [
+        397,
+        397
+      ],
+      "kind": "construction",
+      "title": "Dimension of Dowker’s zero-dimensional example",
+      "statement": "The normal zero-dimensional space from 6.2.20 has positive large inductive and covering dimensions despite small inductive dimension zero.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-1-a",
+      "source": "engelking",
+      "unit": "7.1",
+      "locator": "7.1.A, p. 392",
+      "pdf_pages": [
+        398,
+        398
+      ],
+      "kind": "construction",
+      "title": "Positive small inductive dimension of rational Erdős space",
+      "statement": "The book asks to show that its rational-coordinate Hilbert subspace has small inductive dimension one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Erdős [1940]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-2-1-3",
+      "source": "engelking",
+      "unit": "7.2",
+      "locator": "7.2.1–3, pp. 394–395",
+      "pdf_pages": [
+        400,
+        401
+      ],
+      "kind": "construction",
+      "title": "Closed sum theorems for covering dimension",
+      "statement": "In normal T1 spaces, a countable or locally finite closed cover whose subspaces all have covering dimension bounded by n gives the same bound for the ambient space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-2-e",
+      "source": "engelking",
+      "unit": "7.2",
+      "locator": "7.2.E, p. 401",
+      "pdf_pages": [
+        407,
+        407
+      ],
+      "kind": "implication",
+      "title": "Strongly zero-dimensional paracompact spaces",
+      "statement": "A strongly zero-dimensional Hausdorff paracompact space is strongly paracompact.",
+      "properties": [],
+      "requires": [
+        "P000030",
+        "P000003",
+        "P000217"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-2-g",
+      "source": "engelking",
+      "unit": "7.2",
+      "locator": "7.2.G, pp. 401–402",
+      "pdf_pages": [
+        407,
+        408
+      ],
+      "kind": "construction",
+      "title": "Characterizing generalized Baire spaces",
+      "statement": "A strongly zero-dimensional completely metrizable space of infinite weight m whose nonempty open sets all have weight m is homeomorphic to the countable power of a discrete space of cardinality m.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "A. H. Stone [1962a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-2-4",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.2–4, pp. 403–404",
+      "pdf_pages": [
+        409,
+        410
+      ],
+      "kind": "construction",
+      "title": "Dimension functions on metric spaces",
+      "statement": "Large inductive dimension agrees with covering dimension on metrizable spaces and does not increase when passing to subspaces. In separable metrizable spaces these also agree with small inductive dimension.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-8-10",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.8–10, pp. 405–406",
+      "pdf_pages": [
+        411,
+        412
+      ],
+      "kind": "construction",
+      "title": "Finite decompositions into zero-dimensional subspaces",
+      "statement": "A metrizable space has large inductive dimension at most n exactly when it is a union of n+1 subspaces of large inductive dimension at most zero.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-14",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.14, pp. 406–407",
+      "pdf_pages": [
+        412,
+        413
+      ],
+      "kind": "existence",
+      "title": "Generalized Baire space",
+      "statement": "The countable power of a discrete space of infinite cardinality m admits a complete compatible ultrametric and has large inductive dimension zero.",
+      "properties": [
+        "P000055",
+        "P000217",
+        "P000220"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Infinite cardinal m",
+        "completeness is from the product metric construction in Chapter 4."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The example uses the Baire space B(m) and the disjoint-or-equal balls of its compatible first-difference metric. The separate completeness qualification is retained."
+    },
+    {
+      "id": "eng_06_07-7-3-15-16",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.15–16, pp. 406–407",
+      "pdf_pages": [
+        412,
+        413
+      ],
+      "kind": "construction",
+      "title": "Universal zero-dimensional metric models",
+      "statement": "Metrizable spaces of large inductive dimension zero and infinite weight m embed in the generalized Baire space of weight m. Countable products of nonempty metric spaces preserve and reflect large inductive dimension zero factorwise.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-18",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.18, p. 408",
+      "pdf_pages": [
+        414,
+        414
+      ],
+      "kind": "existence",
+      "title": "Fixed-point property of finite cubes",
+      "statement": "Every continuous self-map of a finite-dimensional unit cube has a fixed point.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "proved",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-f",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.F, p. 411",
+      "pdf_pages": [
+        417,
+        417
+      ],
+      "kind": "equivalence",
+      "title": "Ultrametrizability and strong zero-dimensionality",
+      "statement": "A nonempty metrizable space admits a compatible ultrametric exactly when its large inductive dimension is zero, equivalently when it is strongly zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000217"
+      ],
+      "ensures": [
+        "P000220"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Nonempty metrizable space."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Hausdorff [1934]",
+        "de Groot [1956]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-3-h",
+      "source": "engelking",
+      "unit": "7.3",
+      "locator": "7.3.H, p. 411",
+      "pdf_pages": [
+        417,
+        417
+      ],
+      "kind": "construction",
+      "title": "Closed embeddings into generalized Baire spaces",
+      "statement": "A completely metrizable space of infinite weight m and large inductive dimension zero embeds as a closed subspace of the corresponding generalized Baire space. Every G-delta subspace of that Baire space also embeds as a closed subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "A. H. Stone [1962a]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-4-5",
+      "source": "engelking",
+      "unit": "7.4",
+      "locator": "7.4.5, pp. 418–419",
+      "pdf_pages": [
+        424,
+        425
+      ],
+      "kind": "construction",
+      "title": "Compact spaces separating inductive and covering dimensions",
+      "statement": "Construct a quotient of a long segment times a Cantor set, and then glue two such quotients along the distinguished terminal interval. The first compact Hausdorff quotient has all three dimensions one. The final compactum has both inductive dimensions two and covering dimension one.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Lokucievskiĭ [1949]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-4-6",
+      "source": "engelking",
+      "unit": "7.4",
+      "locator": "7.4.6, p. 419",
+      "pdf_pages": [
+        425,
+        425
+      ],
+      "kind": "construction",
+      "title": "Closed subspace loses covering dimension zero",
+      "statement": "Construct a Tychonoff space of covering dimension zero with a closed subspace of positive covering dimension from Dowker’s zero-dimensional example and its zero-dimensional compactification.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "See statement and listed conditions.",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Smirnov [1956b]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "eng_06_07-7-4-7",
+      "source": "engelking",
+      "unit": "7.4",
+      "locator": "7.4.7, p. 419",
+      "pdf_pages": [
+        425,
+        425
+      ],
+      "kind": "existence",
+      "title": "Normal zero-dimensional space with infinite covering dimension",
+      "statement": "Modify Dowker’s zero-dimensional construction by replacing interval fibers with Hilbert cubes. The result is normal, has small inductive dimension zero, and has infinite covering dimension.",
+      "properties": [
+        "P000007",
+        "P000050",
+        "~P000217"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "exercise",
+      "primary_references": [
+        "Smirnov [1958]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "Engelking uses Hausdorff compactness and T1 regularity. Required separation is retained where the pinned property omits it.",
+    "These are unreviewed source claims. Numbering and displays with uncertain OCR are flagged."
+  ]
+}

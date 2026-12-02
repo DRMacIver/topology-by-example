@@ -1,0 +1,2583 @@
+{
+  "format": "topology-literature-index-parcel-v1",
+  "task": "enc_h",
+  "source": "encyclopedia-general-topology",
+  "coverage": [
+    {
+      "unit": "h-1",
+      "title": "Topological groups",
+      "locator": "pp. 359-364",
+      "pdf_pages": [
+        344,
+        349
+      ],
+      "status": "screened",
+      "notes": "Group operations are jointly continuous without a separation assumption in the opening definition. The article explicitly adopts T0, equivalent here to Tychonoff, after the basic metrization and separation discussion. The article distinguishes singleton components from singleton quasicomponents."
+    },
+    {
+      "unit": "h-2",
+      "title": "Topological rings, division rings, fields and lattices",
+      "locator": "pp. 365-371",
+      "pdf_pages": [
+        350,
+        356
+      ],
+      "status": "screened",
+      "notes": "Ring topology initially allows indiscrete topology. Division-ring, field and additive-group structures are distinguished. Absolute values, valuations and lattice conventions were screened; most claims concern algebraic operations rather than unary properties."
+    },
+    {
+      "unit": "h-3",
+      "title": "Free topological groups",
+      "locator": "pp. 372-375",
+      "pdf_pages": [
+        357,
+        360
+      ],
+      "status": "screened",
+      "notes": "Tychonoff throughout. Free, free abelian and bounded-word constructions are distinguished. Inductive limit conditions refer to the topology built from spaces of words of bounded length."
+    },
+    {
+      "unit": "h-4",
+      "title": "Homogeneous spaces",
+      "locator": "pp. 376-378",
+      "pdf_pages": [
+        361,
+        363
+      ],
+      "status": "screened",
+      "notes": "Ordinary homogeneity differs from the existence of a specified transitive topological group action. Clopen homogeneity and countable dense homogeneity are retained as extra conditions."
+    },
+    {
+      "unit": "h-5",
+      "title": "Transformation groups and semigroups",
+      "locator": "pp. 379-384",
+      "pdf_pages": [
+        364,
+        369
+      ],
+      "status": "screened",
+      "notes": "Actions are continuous. Smooth manifolds in the article are Hausdorff and second-countable; smooth and equivariant hypotheses are retained. Vector-bundle and K-theory material is mainly structural."
+    },
+    {
+      "unit": "h-6",
+      "title": "Topological discrete dynamical systems",
+      "locator": "pp. 385-401",
+      "pdf_pages": [
+        370,
+        386
+      ],
+      "status": "screened",
+      "notes": "Screened dynamics from iteration and symbolic systems through hyperbolic, ergodic and entropy material. Most claims concern a specified transformation or measure, and do not concern the existence of spaces with pinned unary properties."
+    },
+    {
+      "unit": "h-7",
+      "title": "Fixed point theorems",
+      "locator": "pp. 402-408",
+      "pdf_pages": [
+        387,
+        393
+      ],
+      "status": "screened",
+      "notes": "The planar section uses compact connected metrizable continua. Map-specific fixed-point tests are distinguished from the fixed-point property for all self-maps. Open problems describe the publication-date treatment."
+    },
+    {
+      "unit": "h-8",
+      "title": "Topological representations of algebraic systems",
+      "locator": "pp. 409-414",
+      "pdf_pages": [
+        394,
+        399
+      ],
+      "status": "screened",
+      "notes": "Screened function rings, duality, faithful category and clone representations, and product representations of semigroups. Rigid-family cardinal thresholds and claims about proper classes require a separate foundational reading before using them as independence statements."
+    }
+  ],
+  "entries": [
+    {
+      "id": "enc_h-group-quotients",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 359; Opening definitions and quotient topology",
+      "pdf_pages": [
+        344,
+        344
+      ],
+      "kind": "construction",
+      "title": "Separation and discreteness of group quotients",
+      "statement": "For a normal subgroup N, the quotient group with the quotient topology is Hausdorff exactly when N is closed, discrete exactly when N is open, and indiscrete exactly when N is dense. The projection is open.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-local-separate",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 359; Opening definitions",
+      "pdf_pages": [
+        344,
+        344
+      ],
+      "kind": "implication",
+      "title": "Joint continuity from separate multiplication in locally compact groups",
+      "statement": "On a group with a locally compact Hausdorff topology, continuity of multiplication in each variable separately is sufficient to make it a topological group.",
+      "properties": [],
+      "requires": [
+        "P000130",
+        "P000003"
+      ],
+      "ensures": [
+        "P000087"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Algebraic group with separately continuous multiplication"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Ellis [10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-metrization",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "pp. 359–360; Kakutani–Birkhoff theorem",
+      "pdf_pages": [
+        344,
+        345
+      ],
+      "kind": "equivalence",
+      "title": "First countability metrizes Hausdorff topological groups",
+      "statement": "A Hausdorff topological group is metrizable exactly when its identity has a countable neighbourhood base, equivalently when it is first-countable. Compatible left- and right-invariant metrics can be obtained.",
+      "properties": [],
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Hausdorff topological group"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The theorem covers Hausdorff groups and the source gives left and right invariant metrics, understood as separately available compatible metrics."
+    },
+    {
+      "id": "enc_h-group-t0-tychonoff",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 360; Separation axioms",
+      "pdf_pages": [
+        345,
+        345
+      ],
+      "kind": "implication",
+      "title": "A T0 topological group is Tychonoff",
+      "statement": "A T0 topological group is Tychonoff.",
+      "properties": [],
+      "requires": [
+        "P000087",
+        "P000001"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-nonnormal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 360; Separation axioms",
+      "pdf_pages": [
+        345,
+        345
+      ],
+      "kind": "existence",
+      "title": "Non-normal Hausdorff topological groups",
+      "statement": "The article gives uncountable powers of the discrete integers and the Bohr topology on an uncountable abelian group as nonnormal examples.",
+      "properties": [
+        "P000087",
+        "P000006",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-pseudocompact-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 361; Pseudocompact groups",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "construction",
+      "title": "Productivity of pseudocompactness among Hausdorff groups",
+      "statement": "A Hausdorff topological group is pseudocompact exactly when it occurs as a subgroup of a compact group meeting every nonempty G-delta subset there. Products of pseudocompact Hausdorff topological groups remain pseudocompact.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Comfort and Ross [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-dyadic",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 361; Compact group spaces",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "construction",
+      "title": "Compact Hausdorff groups are dyadic",
+      "statement": "The underlying space of every compact Hausdorff group is a continuous image of a Cantor cube. In the infinite case it contains nontrivial convergent sequences.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Compact Hausdorff groups; the assertion that there are nontrivial convergent sequences requires infinitude."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-seq-discrete-ma",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 361; Compact and countably compact groups",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "existence",
+      "title": "Countably compact groups without nontrivial convergent sequences",
+      "statement": "Van Douwen gives infinite countably compact Hausdorff groups in which every convergent sequence is eventually constant.",
+      "properties": [
+        "P000087",
+        "P000003",
+        "P000019",
+        "P000167"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA as stated by the article",
+        "verify precise formulation in original source"
+      ],
+      "conditions": [
+        "Infinite group"
+      ],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-countably-compact-product-ma",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 361; Compact and countably compact groups",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "existence",
+      "title": "Countable compactness can fail in a product of two groups",
+      "statement": "Under Martin’s Axiom van Douwen constructs two countably compact Hausdorff topological groups whose product is not countably compact.",
+      "properties": [
+        "P000087",
+        "P000003",
+        "~P000019"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "MA as stated by the article",
+        "verify precise formulation in original source"
+      ],
+      "conditions": [
+        "Product of two countably compact Hausdorff topological groups"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Douwen [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-minimal-embed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 361; Minimal topologies",
+      "pdf_pages": [
+        346,
+        346
+      ],
+      "kind": "construction",
+      "title": "Embedding in complete minimal groups",
+      "statement": "Every Hausdorff topological group embeds into a complete minimal Hausdorff topological group with no proper nontrivial closed normal subgroup.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-components",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Connectedness and components",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "construction",
+      "title": "Components and quasicomponents of quotient groups",
+      "statement": "In a Hausdorff topological group the identity component and identity quasicomponent are closed normal subgroups, and those at other points are their translates. The quotient by the identity component is totally disconnected in the connected-component sense, while the quotient by the quasicomponent is totally separated.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-quasicomp",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Connectedness and components",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "implication",
+      "title": "Locally compact and countably compact groups have connected quasicomponents",
+      "statement": "For locally compact Hausdorff groups and for countably compact Hausdorff groups, components and quasicomponents agree. The article gives failure even among pseudocompact totally minimal groups.",
+      "properties": [],
+      "requires": [
+        "P000087",
+        "P000003"
+      ],
+      "ensures": [
+        "P000247"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Either locally compact or countably compact"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-zero-130",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Connectedness and components",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "implication",
+      "title": "Locally compact totally disconnected Hausdorff groups",
+      "statement": "A Hausdorff topological group with singleton connected components and the indicated compactness property has a neighbourhood base at the identity consisting of open subgroups, and is zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000047",
+        "P000130"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-zero-19",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Connectedness and components",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "implication",
+      "title": "Countably compact totally disconnected Hausdorff groups",
+      "statement": "A Hausdorff topological group with singleton connected components and the indicated compactness property has a neighbourhood base at the identity consisting of open subgroups, and is zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000047",
+        "P000019"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-profinite",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Profinite groups",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "construction",
+      "title": "Inverse limit representation of compact totally disconnected groups",
+      "statement": "Every compact Hausdorff topological group with singleton connected components is an inverse limit of finite groups.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Universal groups",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "construction",
+      "title": "Universal second-countable topological groups",
+      "statement": "Every second-countable Hausdorff topological group embeds as a subgroup of the homeomorphism group of the Hilbert cube with the compact-open topology, and also of the isometry group of the Urysohn space with the pointwise topology.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Uspenskij, [HvM, Chapter 2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-group-circle-power-status",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-1",
+      "locator": "p. 362; Arc components and arcwise connected groups",
+      "pdf_pages": [
+        347,
+        347
+      ],
+      "kind": "open-question",
+      "title": "Set-theoretic dependence of an arcwise connected group classification",
+      "statement": "The article describes as undecidable in ZFC whether every compact arcwise connected abelian Hausdorff topological group is isomorphic to a power of the circle group. It does not specify the two models or their consistency strength here.",
+      "properties": [
+        "P000087",
+        "P000003",
+        "P000016",
+        "P000095"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Abelian",
+        "whether a counterexample to being a power of the circle exists"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "[12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "The article asserts undecidability, but gives neither model here. This record is a lead to the cited literature, not an independence certificate.",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-ring-t0-tychonoff",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 365; (1) and consequences",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "implication",
+      "title": "A T0 topological ring is Tychonoff",
+      "statement": "A T0 topological ring is Tychonoff.",
+      "properties": [],
+      "requires": [
+        "P000001"
+      ],
+      "ensures": [
+        "P000006"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Ring operations are continuous"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The consequence after (1) explicitly asserts Tychonoffness from T0."
+    },
+    {
+      "id": "enc_h-field-nonnormal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 365; Separation examples after (1)",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "existence",
+      "title": "Separation counterexamples among topological fields",
+      "statement": "The article gives a topological field with the indicated signed separation properties.",
+      "properties": [
+        "P000006",
+        "~P000013"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topology is a field topology"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-nonhered-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 365; Separation examples after (1)",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "existence",
+      "title": "Separation counterexamples among topological fields",
+      "statement": "The article gives a topological field with the indicated signed separation properties.",
+      "properties": [
+        "P000007",
+        "~P000014"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topology is a field topology"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-nonperfect-normal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 365; Separation examples after (1)",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "existence",
+      "title": "Separation counterexamples among topological fields",
+      "statement": "There exists a Hausdorff topological field that is hereditarily normal and fails perfect normality.",
+      "properties": [
+        "P000003",
+        "P000014",
+        "~P000015"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topology is a field topology"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "The article gives three differently signed examples. The indexed pair belongs to the hereditarily normal, non-perfectly-normal example."
+    },
+    {
+      "id": "enc_h-division-ring-dichotomy",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 365; Separation examples after (1)",
+      "pdf_pages": [
+        350,
+        350
+      ],
+      "kind": "implication",
+      "title": "Connectedness dichotomy for division rings",
+      "statement": "Every non-indiscrete ring topology on a division ring is Hausdorff and is either connected or totally disconnected in the component sense.",
+      "properties": [],
+      "requires": [
+        "~P000129"
+      ],
+      "ensures": [
+        "P000003"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A ring topology on a division ring",
+        "connectedness conclusion is a disjunction."
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[16, Corollary 4.7]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-connected-loccompact-division-rings",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 366; Absolute values and locally compact division rings",
+      "pdf_pages": [
+        351,
+        351
+      ],
+      "kind": "implication",
+      "title": "Classification of connected locally compact Hausdorff division rings",
+      "statement": "A nondiscrete connected locally compact Hausdorff topological division ring is one of the real, complex or quaternion division rings in the usual topology.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000036",
+        "P000130",
+        "~P000052"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Topological division ring"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[17, Theorem 27.2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-compact-division-ring",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 367; Locally compact division rings",
+      "pdf_pages": [
+        352,
+        352
+      ],
+      "kind": "implication",
+      "title": "Compact Hausdorff division rings are finite",
+      "statement": "A compact Hausdorff topological division ring is finite.",
+      "properties": [],
+      "requires": [
+        "P000003",
+        "P000016"
+      ],
+      "ensures": [
+        "P000078"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Topological division ring"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[16, Corollary 12.21]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-compact-unital-ring-zero",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 367; Boundedness and compact rings",
+      "pdf_pages": [
+        352,
+        352
+      ],
+      "kind": "implication",
+      "title": "Compact unital Hausdorff topological rings are zero-dimensional",
+      "statement": "A compact Hausdorff topological ring with identity is totally disconnected, and admits a basis at zero consisting of compact open ideals.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000003"
+      ],
+      "ensures": [
+        "P000047",
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Topological ring with a multiplicative identity"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-ring-universal",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Free topological rings",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "construction",
+      "title": "Every Tychonoff space has a closed embedding in a topological ring",
+      "statement": "The free topological ring on a Tychonoff space is Hausdorff, has no zero divisors, and contains the generating space as a closed subspace.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[2, Theorem 6.2.5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-pseudocompact-met",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding in topological fields",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "implication",
+      "title": "Pseudocompact field subspaces are metrizable",
+      "statement": "Every pseudocompact subspace of a Hausdorff topological field is metrizable.",
+      "properties": [],
+      "requires": [
+        "P000022"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Subspace of a Hausdorff topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-submetric-embedding",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding in topological fields",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "construction",
+      "title": "Submetrizability and topological field embeddings",
+      "statement": "Every submetrizable Tychonoff space embeds in some Hausdorff topological field. The article gives a converse for spaces containing an infinite nondiscrete subspace. A coarser compact metrizable topology suffices for a closed embedding.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "checked",
+      "review_notes": "The article states the sufficiency, the converse for the indicated class and closed embedding given a weaker compact metrizable topology."
+    },
+    {
+      "id": "enc_h-field-ch-s",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding examples",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Topological fields that are strong S-spaces under CH",
+      "statement": "Under CH there is a topological field whose finite powers are hereditarily separable and which is not Lindelöf.",
+      "properties": [
+        "P000006",
+        "P000180",
+        "~P000018"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Topological field",
+        "all finite powers are hereditarily separable"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-ch-l",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding examples",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Topological fields that are strong L-spaces under CH",
+      "statement": "Under CH there is a topological field whose finite powers are hereditarily Lindelöf and which is not separable.",
+      "properties": [
+        "P000006",
+        "P000131",
+        "~P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "Topological field",
+        "all finite powers are hereditarily Lindelöf"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-dowker-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding examples",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "open-question",
+      "title": "Historical Dowker field question",
+      "statement": "The article asks whether there exists a topological field that is normal but not countably paracompact.",
+      "properties": [
+        "P000007",
+        "~P000032",
+        "P000127"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-dieudonne-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Embedding examples",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "open-question",
+      "title": "Historical Dieudonné completeness question for fields",
+      "statement": "The article asks whether every Hausdorff topological field is Dieudonné complete.",
+      "properties": [
+        "P000003",
+        "~P000221"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-lindelofication-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; One-point Lindelöfications",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Continuum-sized one-point Lindelöfication embeds under CH",
+      "statement": "The one-point Lindelöfication of a discrete set of size aleph-one embeds in a topological field. Under CH this applies to the continuum-sized construction.",
+      "properties": [
+        "P000006",
+        "P000018",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "CH"
+      ],
+      "conditions": [
+        "One-point Lindelöfication of a discrete space of size continuum",
+        "embeddable into a topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the thresholds and continuum exponent. The result for size ℵ₁ is unconditional and the CH assumption is needed here to identify it with the continuum-sized construction."
+    },
+    {
+      "id": "enc_h-field-lindelofication-not-ch",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; One-point Lindelöfications",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Continuum-sized one-point Lindelöfication fails to embed under not CH",
+      "statement": "For cardinalities at least aleph-two the one-point Lindelöfication does not embed in any topological field; in particular it fails to embed at size continuum if CH fails.",
+      "properties": [
+        "P000006",
+        "P000018",
+        "P000065"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [
+        "not CH"
+      ],
+      "conditions": [
+        "One-point Lindelöfication of a discrete space of size continuum",
+        "fails to embed into any topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image confirms the obstruction for τ ≥ ω₂ and the continuum-sized instance under failure of CH."
+    },
+    {
+      "id": "enc_h-field-no-sequences",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Last paragraph on topological fields",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Nondiscrete countable fields without nontrivial convergent sequences",
+      "statement": "Every countably infinite field has a nondiscrete field topology in which every convergent sequence is eventually constant.",
+      "properties": [
+        "P000181",
+        "~P000052",
+        "P000167"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Topological field"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[14]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-field-dimension-examples",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-2",
+      "locator": "p. 369; Last paragraph on topological fields",
+      "pdf_pages": [
+        354,
+        354
+      ],
+      "kind": "existence",
+      "title": "Totally disconnected fields of arbitrarily large finite dimension",
+      "statement": "For each positive integer n the article gives a totally disconnected subfield of ℝ × ℂⁿ of dimension n.",
+      "properties": [
+        "P000047",
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Subspace topology from ℝ × ℂⁿ",
+        "Dimension n in the source, with its dimension convention unspecified here"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[15]"
+      ],
+      "evidence": "image-checked",
+      "evidence_notes": "",
+      "review": "corrected",
+      "review_notes": "Image identifies the ambient product R × Cⁿ and all natural n ≥ 1. The article does not specify a dimension convention in that sentence."
+    },
+    {
+      "id": "enc_h-free-group-embed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-3",
+      "locator": "p. 372; §1",
+      "pdf_pages": [
+        357,
+        357
+      ],
+      "kind": "construction",
+      "title": "Free topological groups on Tychonoff spaces",
+      "statement": "A Tychonoff space embeds into the free topological group on it, and into its free abelian topological group. Both have the universal extension property for continuous maps into groups of the corresponding kind.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Markov [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-free-group-not-first",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-3",
+      "locator": "p. 372; §1, after the finite-word maps",
+      "pdf_pages": [
+        357,
+        357
+      ],
+      "kind": "existence",
+      "title": "Free groups generated by nondiscrete spaces fail first countability",
+      "statement": "The free and free abelian topological groups generated by a nondiscrete Tychonoff space fail first countability. A convergent sequence with its limit gives a compact metrizable generating space with this feature.",
+      "properties": [
+        "P000087",
+        "P000006",
+        "~P000028"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "A free or free abelian topological group on a nondiscrete Tychonoff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-free-group-equivalence-fail",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-3",
+      "locator": "p. 373; M-equivalence and the Alexandroff duplicate construction",
+      "pdf_pages": [
+        358,
+        358
+      ],
+      "kind": "construction",
+      "title": "Limits on topological properties detected by free groups",
+      "statement": "Two Tychonoff spaces with isomorphic free topological groups need not agree on normality, tightness, the k-space property, local connectedness or first countability. For the last property there are compact examples.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-free-inductive-metric",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-3",
+      "locator": "pp. 373–374; Inductive limit topology",
+      "pdf_pages": [
+        358,
+        359
+      ],
+      "kind": "construction",
+      "title": "Inductive limit topologies for free groups on metric spaces",
+      "statement": "For metrizable X, the free abelian topological group has the inductive limit topology of the spaces of words of bounded length exactly when X is locally compact and its nonisolated points form a separable subspace. For the free nonabelian group the article lists local compactness, separability and discreteness as the relevant cases.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Pestov and Yamada [17]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-free-group-pseudo-ccc",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-3",
+      "locator": "p. 374; Neighbourhood bases and the Souslin number",
+      "pdf_pages": [
+        359,
+        359
+      ],
+      "kind": "existence",
+      "title": "The free group of a pseudocompact space is ccc",
+      "statement": "For pseudocompact Tychonoff X the free topological group of X satisfies the countable chain condition.",
+      "properties": [
+        "P000087",
+        "P000006",
+        "P000029"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Free topological group on a pseudocompact Tychonoff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-isolated",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Basic properties",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "implication",
+      "title": "A homogeneous space with an isolated point is discrete",
+      "statement": "A homogeneous space with an isolated point is discrete.",
+      "properties": [],
+      "requires": [
+        "P000086",
+        "P000139"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-product",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Basic properties",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "construction",
+      "title": "Productivity and embeddings into homogeneous spaces",
+      "statement": "Any product of homogeneous spaces is homogeneous. Every Tychonoff space embeds into a homogeneous Tychonoff space, for instance a power of the real line.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-hilbert-cube",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Examples (1) and (2)",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "existence",
+      "title": "The Hilbert cube is homogeneous",
+      "statement": "The unit interval is not homogeneous, whereas its countable power is.",
+      "properties": [
+        "P000086",
+        "P000016",
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Hilbert cube"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Keller [7]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-remainders",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Example (2)",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "construction",
+      "title": "Nonhomogeneity of Stone–Čech remainders",
+      "statement": "Frolík’s ZFC result gives nonhomogeneity of the Stone–Čech remainder of a nonpseudocompact Tychonoff space. Earlier, Rudin proved nonhomogeneity for the remainder of the natural numbers under CH.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Frolík [6]",
+        "Rudin [11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-cc-high-souslin",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Cardinal properties",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "existence",
+      "title": "Countably compact homogeneous spaces of arbitrarily large cellularity",
+      "statement": "For every cardinal k there is a countably compact homogeneous space whose Souslin number exceeds k. The analogous conclusion holds with sigma-compactness in place of countable compactness.",
+      "properties": [
+        "P000019",
+        "P000086",
+        "~P000029"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Uncountable Souslin number",
+        "the article’s family permits arbitrarily large cardinal bounds"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Comfort and van Mill [3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-product-factor",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Products with a prescribed factor",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "construction",
+      "title": "Homogeneous products with an assigned factor",
+      "statement": "For any space X, some subspace Y of a power of X makes X times Y homogeneous. Thus hereditary productive properties of X can be kept in this construction.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Uspenskii [12]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-compact-product-obstruction",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Products with a prescribed factor",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "existence",
+      "title": "A compact metrizable space outside homogeneous compact retractions",
+      "statement": "Motorov gives a compact metrizable space that is not a retract of any homogeneous compact Hausdorff space, and whose product with any nonempty compact Hausdorff space is nonhomogeneous.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "~P000086"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Never a retract of a homogeneous compact Hausdorff space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-compact-image-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 376; Products with a prescribed factor",
+      "pdf_pages": [
+        361,
+        361
+      ],
+      "kind": "open-question",
+      "title": "Historical question about homogeneous compact domains",
+      "statement": "The article asks whether every compact Hausdorff space is the continuous image of a homogeneous compact Hausdorff space.",
+      "properties": [
+        "P000003",
+        "P000016"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Existence of a compact Hausdorff space lacking the stated representation"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-closed-retractions",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 377; Free homogeneous spaces",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "construction",
+      "title": "Homogeneous spaces with assigned covering or separation properties",
+      "statement": "For Tychonoff spaces the free homogeneous space results give representations by closed retractions preserving each of normality, hereditary normality, paracompactness, hereditary paracompactness and Lindelöfness individually.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Okromeshko, [1]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-not-group",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 377; Uniquely homogeneous spaces",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "existence",
+      "title": "A uniquely homogeneous space not admitting a group topology",
+      "statement": "Van Mill constructs a space with exactly one self-homeomorphism carrying any given point to any other, but whose topology does not admit topological group operations.",
+      "properties": [
+        "P000086",
+        "~P000087"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Uniquely homogeneous"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "van Mill [9]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-countable-power",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 377; Powers of zero-dimensional spaces",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "construction",
+      "title": "Homogeneity of countable powers of zero-dimensional first-countable spaces",
+      "statement": "A zero-dimensional first-countable space has homogeneous countable power.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Dow and Pearl [4]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-first-clopen",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 377; h-homogeneity",
+      "pdf_pages": [
+        362,
+        362
+      ],
+      "kind": "implication",
+      "title": "Homogeneity from clopen homogeneity and first countability",
+      "statement": "A first-countable zero-dimensional T1 space in which every nonempty clopen subspace is homeomorphic to the whole is homogeneous.",
+      "properties": [],
+      "requires": [
+        "P000028",
+        "P000050",
+        "P000002"
+      ],
+      "ensures": [
+        "P000086"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Every nonempty clopen subspace is homeomorphic to the whole"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-cdh",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-4",
+      "locator": "p. 378; Countable dense homogeneity",
+      "pdf_pages": [
+        363,
+        363
+      ],
+      "kind": "implication",
+      "title": "From countable dense homogeneity to ordinary homogeneity",
+      "statement": "A connected first-countable countable dense homogeneous space is homogeneous.",
+      "properties": [],
+      "requires": [
+        "P000036",
+        "P000028",
+        "P000026"
+      ],
+      "ensures": [
+        "P000086"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Countable dense subsets lie in a single orbit under self-homeomorphisms"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bennett [2]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-equivariant-tietze",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-5",
+      "locator": "p. 381; Extension of G-maps",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "construction",
+      "title": "Equivariant extension of maps into a representation",
+      "statement": "If a compact group acts on a normal space, an equivariant continuous map from an invariant closed subspace to a finite-dimensional real representation extends equivariantly over the space.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3]",
+        "Engelking [E, 2.1.8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-equivariant-slices",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-5",
+      "locator": "p. 381; Slices",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "construction",
+      "title": "Local slices for compact Lie group actions",
+      "statement": "At each point of a completely regular space with a continuous compact Lie group action there is a slice, giving an invariant open orbit neighbourhood described by a twisted product with the stabilizer.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mostow [13]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-hom-orbit-quotient",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-5",
+      "locator": "p. 381; Orbit types",
+      "pdf_pages": [
+        366,
+        366
+      ],
+      "kind": "construction",
+      "title": "Transitive compact group actions as coset spaces",
+      "statement": "A transitive Hausdorff space for a continuous compact group action is equivariantly homeomorphic to the quotient by a closed stabilizer subgroup.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[10]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-compact-g-manifold-embed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-5",
+      "locator": "p. 383; Equivariant embedding theorem",
+      "pdf_pages": [
+        368,
+        368
+      ],
+      "kind": "implication",
+      "title": "Euclidean equivariant embeddings of compact smooth manifolds",
+      "statement": "Every compact smooth manifold with a smooth compact Lie group action embeds smoothly and equivariantly into a finite-dimensional real representation.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [
+        "P000184"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Compact smooth manifold with a smooth compact Lie group action"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-expansive-obstructions",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-6",
+      "locator": "p. 391; Expansive homeomorphisms",
+      "pdf_pages": [
+        376,
+        376
+      ],
+      "kind": "existence",
+      "title": "Compact metrizable spaces without expansive homeomorphisms",
+      "statement": "A closed arc, a circle, a two-sphere, a projective plane and a Klein bottle admit no expansive homeomorphism. The article contrasts this with compact orientable surfaces other than the sphere.",
+      "properties": [
+        "P000016",
+        "P000053"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Does not admit any expansive homeomorphism"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Jacobsen and Utz [23]",
+        "Hiraide [20]",
+        "Lewowicz [27]",
+        "O’Brien and Reddy [39]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-expansive-minimal-zero",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-6",
+      "locator": "p. 391; Expansive homeomorphisms and dimension",
+      "pdf_pages": [
+        376,
+        376
+      ],
+      "kind": "implication",
+      "title": "A minimal expansive system has zero-dimensional phase space",
+      "statement": "A compact metrizable space admitting an expansive homeomorphism has finite covering dimension. If the homeomorphism is minimal, its phase space is zero-dimensional.",
+      "properties": [],
+      "requires": [
+        "P000016",
+        "P000053"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Admits a minimal expansive homeomorphism"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Mañé [31]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-brouwer-cell",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 402; Theorem 1",
+      "pdf_pages": [
+        387,
+        387
+      ],
+      "kind": "existence",
+      "title": "Fixed point property of cells",
+      "statement": "Every n-cell for n at least one has the fixed-point property.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "An n-cell, n ≥ 1"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Engelking [E]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-lefschetz",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 402; Theorem 3",
+      "pdf_pages": [
+        387,
+        387
+      ],
+      "kind": "construction",
+      "title": "A fixed point for nonzero Lefschetz number",
+      "statement": "A continuous self-map of a compact absolute neighbourhood retract has a fixed point if its Lefschetz number over a field is nonzero.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-compact-ar-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 402; Corollary 4",
+      "pdf_pages": [
+        387,
+        387
+      ],
+      "kind": "implication",
+      "title": "Compact absolute retracts have the fixed-point property",
+      "statement": "The Lefschetz result gives the fixed-point property for compact absolute retracts, including compact contractible polyhedra.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "A compact absolute retract in the article’s metrizable setting, or a compact contractible polyhedron"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-contractible-no-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 402; Following Corollary 4",
+      "pdf_pages": [
+        387,
+        387
+      ],
+      "kind": "existence",
+      "title": "Contractible compact metrizable space without the fixed-point property",
+      "statement": "Kinoshita gives a two-dimensional compact contractible metric space with a fixed-point-free continuous self-map.",
+      "properties": [
+        "P000016",
+        "P000053",
+        "P000199",
+        "~P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Two-dimensional"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[6]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-schauder-tychonoff",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 403; Corollary 7",
+      "pdf_pages": [
+        388,
+        388
+      ],
+      "kind": "implication",
+      "title": "Fixed point property of compact convex subsets",
+      "statement": "A compact convex subset of a locally convex topological vector space has the fixed-point property.",
+      "properties": [],
+      "requires": [
+        "P000016"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Convex subspace of a locally convex topological vector space in the article’s convention"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-schauder-general-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 403; After Corollary 7",
+      "pdf_pages": [
+        388,
+        388
+      ],
+      "kind": "open-question",
+      "title": "Historical fixed-point question for compact convex sets",
+      "statement": "The article asks whether the fixed-point result for compact convex subsets continues to hold in general topological vector spaces without a local convexity condition.",
+      "properties": [
+        "P000016",
+        "~P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Compact convex subspace of a topological vector space"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "[vMR, Problem 986]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-nonseparating-plane-question",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 404; Open Problem 1",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "open-question",
+      "title": "Historical fixed-point question for nonseparating planar continua",
+      "statement": "The article asks whether every compact connected metric subspace of the plane with connected complement has the fixed-point property.",
+      "properties": [
+        "P000188",
+        "P000053",
+        "P000184",
+        "~P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Planar continuum with connected plane complement"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "historical-open",
+      "primary_references": [
+        "[6, Question 3]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-nonseparating-arcwise-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 404; Theorem 12(1), Hagopian",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "implication",
+      "title": "Arcwise connected nonseparating planar continua have the fixed-point property",
+      "statement": "A compact connected arcwise connected subspace of the plane with connected complement has the fixed-point property.",
+      "properties": [],
+      "requires": [
+        "P000188",
+        "P000095",
+        "P000053"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Planar continuum with connected plane complement"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-arclike-image-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 404; Theorem 12(2), Minc",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "implication",
+      "title": "Nonseparating planar continuous images of arc-like continua have the fixed-point property",
+      "statement": "A nonseparating plane continuum which is a continuous image of an arc-like continuum has the fixed-point property.",
+      "properties": [],
+      "requires": [
+        "P000188",
+        "P000053"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Planar continuum with connected plane complement",
+        "continuous image of an arc-like continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-arclike-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 404; Theorem 14",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "implication",
+      "title": "Arc-like continua have the fixed-point property",
+      "statement": "A compact connected metrizable space that is an inverse limit of arcs has the fixed-point property.",
+      "properties": [],
+      "requires": [
+        "P000188",
+        "P000053"
+      ],
+      "ensures": [
+        "P000089"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "Arc-like continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[49]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-treelike-no-fixed",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 404; After Theorem 14",
+      "pdf_pages": [
+        389,
+        389
+      ],
+      "kind": "existence",
+      "title": "A tree-like continuum without the fixed-point property",
+      "statement": "Bellamy constructed a compact connected metrizable inverse limit of trees with a fixed-point-free map.",
+      "properties": [
+        "P000188",
+        "P000053",
+        "~P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Tree-like continuum"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Bellamy [5]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-fpp-not-products",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 405; Cones, products, unions and hyperspaces",
+      "pdf_pages": [
+        390,
+        390
+      ],
+      "kind": "construction",
+      "title": "The fixed-point property fails under basic constructions",
+      "statement": "A cone over a continuum with the fixed-point property can fail it, as can a product of two manifolds with the fixed-point property. The article also cites counterexamples for unions.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[62]",
+        "[53]",
+        "[6, 64]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-fpp-not-locally-connected",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 405; The essential components of fixed point sets",
+      "pdf_pages": [
+        390,
+        390
+      ],
+      "kind": "existence",
+      "title": "Fixed-point property without local connectedness",
+      "statement": "The article cites a non-locally connected compact connected metric space with the fixed-point property and with a self-map lacking an essential component of its fixed-point set.",
+      "properties": [
+        "P000188",
+        "P000053",
+        "P000089",
+        "~P000041"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Some self-map has no essential component of its fixed-point set"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[106]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-fpp-stone-cech-colors",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-7",
+      "locator": "p. 405; Colorings of maps",
+      "pdf_pages": [
+        390,
+        390
+      ],
+      "kind": "construction",
+      "title": "Extending fixed-point-free maps to the Stone–Čech compactification",
+      "statement": "A fixed-point-free continuous self-map of a Tychonoff space retains that property in its Stone–Čech extension exactly when the space has a finite cover by functionally closed sets each disjoint from its image.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-rigid-continua",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 411; §2, Representations of categories",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "existence",
+      "title": "Nondegenerate continua with only constant maps and identity",
+      "statement": "The article gives arbitrarily large families of nondegenerate continua with only constant maps between different members and only constant maps and identity as self-maps.",
+      "properties": [
+        "P000188",
+        "P000125"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All self-maps are constant or the identity",
+        "in the cited rigid families only constants map between distinct members"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-monoid-continuum",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 411; §2, Representations of categories",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "construction",
+      "title": "Realizing monoids by continuous self-maps",
+      "statement": "Any monoid is realized as the monoid of nonconstant continuous self-maps of a suitable nondegenerate continuum. The general representation theorem also allows connected metrizable spaces as the target category.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "[11]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-cook-continuum",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 411; §2, Rigid collections",
+      "pdf_pages": [
+        396,
+        396
+      ],
+      "kind": "existence",
+      "title": "The Cook continuum",
+      "statement": "Cook constructs a nondegenerate continuum for which any continuous map from a subcontinuum into the whole space is either constant or the inclusion. In particular, all self-maps have a fixed point.",
+      "properties": [
+        "P000188",
+        "P000125",
+        "P000089"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "All continuous maps from a subcontinuum into the space are constant or the inclusion"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-cube-not-square",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 412; §4, Products and coproducts",
+      "pdf_pages": [
+        397,
+        397
+      ],
+      "kind": "existence",
+      "title": "A locally compact metrizable space homeomorphic to its cube but not its square",
+      "statement": "Trnková gives a separable locally compact metrizable space homeomorphic to its third power but not to its second power.",
+      "properties": [
+        "P000130",
+        "P000053",
+        "P000026"
+      ],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [
+        "Homeomorphic to its cube and not to its square"
+      ],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "stated",
+      "primary_references": [],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-cantor-closed-cube",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 413; §4, Products and coproducts",
+      "pdf_pages": [
+        398,
+        398
+      ],
+      "kind": "construction",
+      "title": "A closed subspace of Cantor space homeomorphic to its cube is homeomorphic to its square",
+      "statement": "If a closed subspace of the Cantor set is homeomorphic to its cube then it is homeomorphic to its square.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Trnková [8]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    },
+    {
+      "id": "enc_h-semigroup-compact-products",
+      "source": "encyclopedia-general-topology",
+      "unit": "h-8",
+      "locator": "p. 413; §4, Products and coproducts",
+      "pdf_pages": [
+        398,
+        398
+      ],
+      "kind": "construction",
+      "title": "Representing commutative semigroups geometrically",
+      "statement": "Every commutative semigroup has a product representation by sums of compact Hausdorff spaces. The article also reports representations by zero-dimensional metrizable spaces, and special compact metric representations for finite abelian groups.",
+      "properties": [],
+      "requires": [],
+      "ensures": [],
+      "assumptions": [],
+      "conditions": [],
+      "mapping": "partial",
+      "mapping_notes": "Some content is in the statement or conditions.",
+      "source_treatment": "cited",
+      "primary_references": [
+        "Vinárek [17]",
+        "[14] in [13]"
+      ],
+      "evidence": "text-checked",
+      "evidence_notes": "",
+      "review": "unreviewed"
+    }
+  ],
+  "notes": [
+    "All records are unreviewed literature claims. Historical questions reflect the publication date. Cardinal-threshold claims with compressed mathematical extraction are marked for visual checking.",
+    "Use article-specific separation conventions. Map-properties and auxiliary classes remain in the prose and conditions."
+  ]
+}
