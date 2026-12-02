@@ -8,7 +8,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 
 - **New spaces are prepared outside `content/`**, in `staging/spaces/<id>/` (tracked; never read by the loader,
   the check or the site), starting from `python -m topology_by_example.remaining` and `tools/new_space.py`, and
-  promoted with `git mv` when complete (`content/README.md`, "Adding a space"); so are new families
+  promoted with `git mv` when ready for integration (`content/README.md`, "Adding a space"); so are new families
   (`staging/families/<id>/`) and members of families. `property-groups.yaml` groups the
   main properties that no study lists, for the grid and the properties index. `space-groups.yaml` names
   groups of spaces (`{id, name, spaces}`, in reading order, basics first; an entry is a space or a family, which
@@ -75,22 +75,25 @@ argument of a construction, and it heads the member's column on the family page)
   arguments are theorems, never inlined in a value proof. **Secondary properties**
   (`role: secondary`: e.g. R₀, hereditarily Lindelöf, countable chain condition, being the order topology
   of a complete linear order) carry these intermediate facts: they are not columns of the grid or
-  of any slice, the grid rule does not apply to them, theorems may mention them anywhere, and a
+  of any slice, unknown values need no fact entry, theorems may mention them anywhere, and a
   space's values of them are its *facts* (`content.facts`). A secondary property that a later
   slice needs is promoted to main. The slice check fails if the content's theorems, projected onto
   a slice's properties, imply anything the slice's implications do not.
-- **Grid rule:** adding a space means settling it on every main property in `content/`; adding a
-  main property means settling it on every space. A cell that cannot be settled yet is an explicit
-  `value: unknown` file saying what is known and what would settle it. `content check` (and the
-  data-integrity tests) enforce it. An unknown cell contributes nothing to derivations. It becomes a
-  **recorded open question** when its file names the open problem that asks it (`problem: <id>`, and the
-  problem lists the cell under `cells: [{space, property}]`; both sides are checked): such an *explained*
-  cell is published (its space is listed, the cell shown as open and linked to the problem) and accepted by
-  `--strict`; an unknown cell with no problem keeps its space out of a publishing build. The grid and status
-  roll-ups count explained and unexplained open cells separately. **Open-cell rule:** every grid cell is
-  filled where we can (Lean-verified, or independent with every case Lean-verified); every other cell, and
-  every open combination of a study, is asked by an open problem on the list. Nothing is `unknown` without a
-  problem, nothing is settled only by unformalised material, and no space is left out of a publishing build.
+- **Partial profiles are allowed** (owner decision, 2 December 2026). Adding a space or
+  property does not require settling every other main-property cell. Prioritize the 28
+  properties of the active study and record the useful facts that are actually proved.
+  Missing cells are currently unknown and need neither a placeholder file nor an open
+  problem. An optional `value: unknown` record may hold notes; it contributes nothing to
+  derivations and cannot carry a verification status or Lean proof. A researched open
+  question is distinct: add `problem: <id>` and a reciprocal entry in the problem's `cells`.
+  Those records keep their literature-search and mathematical-content requirements.
+  Publishing includes spaces with formal carriers and partial profiles, shows only
+  Lean-backed known values, and labels other cells currently unknown. `--strict` checks
+  each published study's actual properties and classifications, not unrelated columns.
+  Existing `open_explained` and `open_unexplained` roll-up keys distinguish researched
+  questions from other unknown cells; the latter are not claims of mathematical openness.
+  A missing value is not a disagreement with a source's claim; actual contradictory
+  known values still require pinned source differences.
 - **Derivation preference:** where several derivations give a value, the one shown (and its short reason
   on the site) is chosen by status (a Lean-verified derivation if any), then one using no clause a characterisation
   induces wherever there is one, then depth (fewest steps back to

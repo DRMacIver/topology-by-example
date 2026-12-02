@@ -132,5 +132,10 @@ coverage and property checks, source-disagreement triage, a smaller independent
 source review and focused lookup tests. A citation index does not require
 rebuilding unchanged formal mathematics.
 
+The first study integration of these leads is recorded in
+[automation batch 4](../study-automation/batch-4.md). Plausible spaces are also
+registered in [the candidate database](../../staging/candidates.json), with
+partial source claims and expected completions kept separate from verified facts.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

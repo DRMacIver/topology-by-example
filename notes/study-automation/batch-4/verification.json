@@ -1,0 +1,38 @@
+{
+  "status": "lean-verified",
+  "candidate_count": 1077,
+  "zfc_witness_count": 445,
+  "additional_checked_conditional_count": 5,
+  "remaining_without_checked_resolution": 627,
+  "bundle_identity": {
+    "manifest_sha256": "a777e255762d445bf2e558bc7eddbfb129fe3cdbe30c958d2518ec8111e23450",
+    "environment_sha256": "d6df3163ff934831dd1085d15167355d022c564aa49a56551139efe5e81dd159",
+    "verifier_sha256": "e8dc21006dfc07ce50292b42c2b10ab9e17a76a6d42d6acce2d3b6d6f91e5e00"
+  },
+  "source_sha256": {
+    "CandidateCoverage.lean": "89287d819a5744db7b5f70c0f063cb7887148663a0b7d458ea08f0536a22bb5e",
+    "AllWitnessRows.lean": "4e5e3b4b2ae1cfc1e1a4b00bd179a9711058ff6c9cd7766780a96dfc1c7fb782",
+    "StudyClassification.lean": "3918c64050d093842b902ed7e93c39cb54336c1b90dad20f4fdf219cb0b935df"
+  },
+  "checks": [
+    {
+      "module": "CandidateCoverage",
+      "returncode": 0
+    },
+    {
+      "module": "AllWitnessRows",
+      "returncode": 0
+    },
+    {
+      "module": "StudyClassification",
+      "returncode": 0
+    }
+  ],
+  "verification_seconds": 705.3817319159862,
+  "portable_regeneration_seconds": 7.115245040971786,
+  "portable_source_and_manifest_equality": true,
+  "reproduction": "PYTHONPATH=src:tools python tools/study_update.py --spec notes/connectedness-separation-study/study.yaml --output-dir work/study-automation/batch4-reproduce --module-prefix TopologyByExample.Slices.ConnectednessSeparationCovering --verify",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "checked_replay_seconds": 10.87702270806767,
+  "checked_replay_reused_compiled_proofs": true
+}

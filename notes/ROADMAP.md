@@ -4,22 +4,29 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
-**Current interruption:** study goal execution remains paused. The owner's
-requested [textbook result index](literature-index/README.md) now has 2,828
-unformalised entries from a complete first screening of the Encyclopedia,
-Engelking, the Handbook and Willard. Its query vocabulary contains all 251
-π-Base properties; 184 currently have signed mappings. The initial separate
-source/mapping review covered 123 entries, not the whole index. A subsequent
-[theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
-screened all 316 untranslated records and 149 adjacent records, source-checking
-247. It found no new universal exclusions, but five concrete construction/rule
-packages with sixteen prospective patterns (nine ZFC, seven conditional).
-The first package exposes the existing Katětov theorem to the search and targets
-three patterns using existing spaces. The [ranked handoff](literature-index/theorem-hunt/summary.json)
-retains exact profiles, dependencies and proof obligations; none is counted as
-verified. The saved mathematical integration below remains pending.
-Before commissioning later mathematics, consult this index and verify the
-cited passage; its claims never count as proved study outcomes.
+**Latest checkpoint:** integrated the useful results of the owner's requested
+[textbook result index](literature-index/README.md), while the broader goal
+remains paused in the app. The [theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
+screened 465 records, source-checking 247. It found no new universal exclusions,
+but concrete construction packages targeting nine ZFC and seven conditional
+patterns. All three ZFC packages are now integrated and
+verified, adding nine patterns. The complete certificate covers 445 ZFC
+patterns; with five existing conditional resolutions, 627 remain unresolved.
+See the [batch record](study-automation/batch-4.md).
+
+The owner's partial-profile policy now permits new spaces with unresolved
+properties. Focus on the 28 study coordinates; missing individual facts need
+neither a value file nor a researched open-problem record. Verified partial
+profiles can be published, with other facts shown as currently unknown. This
+does not turn missing study witnesses into open problems or source claims into
+proved facts. The [candidate registry](../staging/candidates.json) and staged
+space records preserve plausible literature examples, assumptions, source
+claims and proof obligations without admitting them to the verified study.
+
+Consult the 2,828-entry textbook index before commissioning later mathematics;
+its 251-property vocabulary and signed mappings are research aids. Verify the
+cited passage before using any entry. The older conditional universe repair and
+open-extension integration recorded below remain pending.
 
 ## Current verified state
 
@@ -45,12 +52,12 @@ including both publishing modes. See [batch verification](unified-execution/batc
 
 | Item | Count |
 | --- | --- |
-| Spaces | 278 |
+| Spaces | 280 |
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
-| Main cells | 15,846: 15,830 Lean-backed, 16 researched questions |
+| Main cells | 15,960: 15,927 Lean-backed, 16 researched questions, 17 currently unknown |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,059 |
-| Operators / axioms / published studies | 7 / 10 / 6 |
+| Theorem records | 1,072 |
+| Operators / axioms / published studies | 8 / 10 / 6 |
 | Pinned source differences | 78 |
 
 The tools remain authoritative. Earlier notes retain counts at their own
@@ -82,6 +89,14 @@ accepted mathematics; the refreshed conditional batch is not yet accepted.
 It discovered ten additional patterns, but compilation exposed an unnecessary
 same-universe restriction in the paracompact-product theorem used by one chosen
 witness. Repair that shared theorem before crediting the new conditional batch.
+
+[Batch 4](study-automation/batch-4.md) integrates the textbook-derived
+Katětov rule, long lexicographic product and lexicographic Dowker cone. Its
+**445-witness** certificate passed Lean and regenerates identically using only
+tracked recipes. The library build/lint, full Python run with corrected affected
+regressions, and strict/draft site checks pass. Partial space profiles are now
+supported throughout validation, publication and browser decisions; the two
+new spaces leave 17 properties outside the study currently unknown.
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -158,7 +173,7 @@ external non-topological theorems may be cited trusted inputs under the recorded
 policy, with explicit deferred-proof disclosure and dependency tracking.
 
 The 28-property study is not yet the published seventh study. Its current merged
-Lean certificate proves **436–1,077**. The older fifth-batch certificate covered
+Lean certificate proves **445–1,077**. The older fifth-batch certificate covered
 418 witnesses, with 95 canonical minimal unresolved triples and 94 source-assisted
 triples; these frontier counts have not yet been refreshed. The
 [frozen review](unified-execution/batch-5/review.md) records that evidence.

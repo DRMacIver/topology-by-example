@@ -16,8 +16,8 @@ half-written, and a parcel can commit its progress at any point. Three steps:
     uv run tools/new_space.py <id> --promote
         refuses while a space it is built from is still staged (promote that first); otherwise
         moves the space into content/spaces/<id>/ (``git mv``) once the check passes apart from the
-        source differences still to pin, every main cell is settled (or open with a problem) and the
-        description is written; then prints the integrator's remaining steps
+        source differences still to pin and the description is written; missing property values
+        are reported but do not block promotion; then prints the integrator's remaining steps
 
 Families. ``--family F --hypothesis a,b --witness "X=ℕ"`` scaffolds a *member* of the family ``F``
 (in content/ or staged); ``--new-family`` scaffolds a new family in ``staging/families/<id>/``
@@ -221,12 +221,13 @@ def staged_arguments(sid: str, staging: Path = STAGING_DIR, content: Path = CONT
 
 
 #: The kinds of record a theory parcel stages (``staging/theory/<parcel>/<kind>/<id>.md``).
-THEORY_KINDS = ("properties", "theorems", "operators")
+THEORY_KINDS = ("properties", "theorems", "operators", "axioms")
 
 
 def staging_theory_dir(staging: Path = STAGING_DIR) -> Path:
     """Where general theory is prepared: ``staging/theory/<parcel>/``, beside the staged spaces, with
-    ``properties/<id>.md``, ``theorems/<id>.md`` and ``operators/<id>.md`` laid out as in ``content/``,
+    ``properties/<id>.md``, ``theorems/<id>.md``, ``operators/<id>.md`` and ``axioms/<id>.md``
+    laid out as in ``content/``,
     and optionally a
     ``conditions.yaml`` holding only the entries to add to ``content/conditions.yaml``."""
     return Path(staging).parent / "theory"
@@ -458,7 +459,7 @@ class CheckResult:
     blocking: list[str] = field(default_factory=list)  # problems with the staged space
     to_pin: list[str] = field(default_factory=list)  # its source differences, pinned at integration
     elsewhere: list[str] = field(default_factory=list)  # problems not about it (already in content/)
-    open_cells: list[str] = field(default_factory=list)  # main cells neither settled nor recorded open
+    open_cells: list[str] = field(default_factory=list)  # currently unknown main cells, informational
     placeholders: list[str] = field(default_factory=list)
     info: list[str] = field(default_factory=list)
     #: staged theorems (staging/theory/) the space's derived row uses: it needs them in content/
@@ -468,12 +469,12 @@ class CheckResult:
 
     @property
     def promotable(self) -> bool:
-        return not (self.blocking or self.open_cells or self.placeholders)
+        return not (self.blocking or self.placeholders)
 
 
 def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR, with_sources: bool = True) -> CheckResult:
     """The full content check on a copy of the content with the staged space added."""
-    from .content import WIP_MODULE_PROBLEM, grid, grid_problems, load_references
+    from .content import WIP_MODULE_PROBLEM, grid, load_references
     from .slices import run_check
 
     src = Path(staging) / sid
@@ -543,10 +544,7 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
             except ValueError as exc:  # e.g. a construction cycle: reported by the check already
                 cells = []
                 res.blocking.append(str(exc))
-            unsettled = grid_problems(cells)
-            res.open_cells = [p.split(": ", 1)[1] for p in unsettled]
-            # run_check reports them too (once the rest validates); keep them in open_cells only
-            res.blocking = [x for x in res.blocking if x not in unsettled]
+            res.open_cells = [x.property for x in cells if x.value == "unknown"]
             if theory.records:
                 res.staged_theorems = staged_theorems_used(c, sid, theory.theorems)
                 res.staged_operators = staged_operators_used(c, sid, theory.operators)
@@ -657,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             ap.error(str(exc))
         print("\n".join(res.info))
-        for label, xs in (("PROBLEM", res.blocking), ("UNSETTLED", res.open_cells),
+        for label, xs in (("PROBLEM", res.blocking), ("CURRENTLY UNKNOWN (does not block promotion)", res.open_cells),
                           ("PLACEHOLDER left in", res.placeholders), ("not about this space", res.elsewhere)):
             for x in xs:
                 print(f"{label}: {x}")
@@ -665,7 +663,7 @@ def main(argv: list[str] | None = None) -> int:
             print("source differences to pin at integration (data/crosswalks/content--sources/differences.yaml):")
             print("\n".join(f"  {x}" for x in res.to_pin))
         elif res.to_pin:
-            print(f"{len(res.to_pin)} source difference(s) not yet pinned (listed once the space is complete)")
+            print(f"{len(res.to_pin)} source difference(s) not yet pinned (listed once the space is ready)")
         if res.staged_theorems:
             print(f"WARNING: the row of {args.id} uses staged theorem(s) {', '.join(res.staged_theorems)} "
                   "(staging/theory/): in content/ its cells need them promoted too (the integrator's job)")

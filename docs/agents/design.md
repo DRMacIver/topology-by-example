@@ -27,9 +27,10 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
 
   The space × property table is an index derived from these, not the end
   product.
-- **Table values** are true / false / independent of ZFC, a bare third value
-  whose details live in the space study. Properties are binary within a given
-  model of set theory.
+- **Table values** are true / false / independent of ZFC, with unknown marking
+  a gap in the recorded profile rather than a fourth mathematical truth value.
+  Independence details live in the space study. Properties are binary within a
+  given model of set theory.
 - **Subclass properties:** a property that only makes sense for a subclass of
   spaces is false outside that class.
 - **Parameter-dependent families** are families (`content/families/<id>/`): one page per family,
@@ -112,8 +113,11 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **The empty space counts as connected.**
-- **Grid rule:** a core set of validated properties and spaces, with the grid completed whenever
-  one is added (see `content.md`, "Grid rule").
+- **Partial profiles** (owner decision, 2 December 2026): spaces and properties may be
+  added without completing every grid cell. Focus formalisation on the 28 properties
+  relevant to the active study. Missing cells need no placeholder or researched open
+  problem and are published as currently unknown. Proved values retain the Lean boundary;
+  a study witness still requires proofs of all coordinates it claims.
 - **Inspiration:** Tao's Equational Theories Project: exhaustive resolution,
   Lean as ground truth, and a dashboard of open questions.
 
@@ -145,9 +149,9 @@ agent has them.
   tie or for a choice that changes which spaces are examples. Distinguish pure renamings (the book's "Urysohn" is
   our functionally Hausdorff) from genuinely different concepts, since only the latter can change examples. Never
   bundle Hausdorff into compactness-type properties.
-- **Open cells and known results.** A cell that genuinely cannot be settled becomes an open question (with what is
-  known and what would settle it), and a small research programme of interesting open questions is a welcome
-  product in its own right. A result that is known in the literature but not yet formalised is different: it gets
+- **Unknown cells and researched open questions.** Missing knowledge may remain simply unknown.
+  A researched open question records what is known, the literature search and what would settle it;
+  it is distinct from an unfinished or unattempted profile entry. A result that is known in the literature but not yet formalised is different: it gets
   a serious Lean attempt, since the Lean library is itself a contribution, and before accepting that it is hard it
   is worth looking for a more direct proof than the literature's.
 - **Human edits to prose are authoritative.** Once the owner has edited a page by hand, his wording stands: check

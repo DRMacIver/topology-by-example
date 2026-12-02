@@ -1,0 +1,88 @@
+{
+  "space": "long-lexicographic-product",
+  "lean_type": "TopologyByExample.StudyLongLexProduct",
+  "module": "TopologyByExample.Wip.StudyLongLexProduct",
+  "direct_facts": [
+    "completely-regular",
+    "connected",
+    "locally-connected",
+    "totally-path-disconnected",
+    "countably-compact",
+    "~normal",
+    "~biconnected"
+  ],
+  "recipes": [
+    {
+      "recipe": "long-lexicographic-product",
+      "pattern": "1111111000100100000100000001",
+      "all_lean_status": true,
+      "contradictions": []
+    },
+    {
+      "recipe": "product(long-lexicographic-product, indiscrete-pair)",
+      "pattern": "0000011000100100000000000001",
+      "all_lean_status": true,
+      "contradictions": []
+    },
+    {
+      "recipe": "sum(long-lexicographic-product, discrete-reals)",
+      "pattern": "1111111000000100000100000001",
+      "all_lean_status": true,
+      "contradictions": []
+    },
+    {
+      "recipe": "product(long-lexicographic-product, pseudo-arc)",
+      "pattern": "1111111000100000000100000001",
+      "all_lean_status": true,
+      "contradictions": []
+    }
+  ],
+  "validation": {
+    "endpoint_build": "lake build TopologyByExample.Wip.StudyLongLexProduct: passed without warnings",
+    "endpoint_lint": "lake lint -- --no-build TopologyByExample.Wip.StudyLongLexOrder TopologyByExample.Wip.StudyLongLexPaths TopologyByExample.Wip.StudyLongLexOrdinals TopologyByExample.Wip.StudyLongLexProduct: all passed",
+    "staging_check": "new_space.py long-lexicographic-product --check: ready to promote; eight non-study main properties currently unknown",
+    "real_generator": "Generated on scratch canonical content plus staged space; scratch module metadata used existing canonical LongRay module to pass the Wip location check, and actual Wip product import added to generated file. All generated assertions compiled without warnings in StudyLongLexScratch (23 seconds). Scratch file removed afterward.",
+    "study_certificates": "Exact direct and three constructed rows derived by canonical content rules, all Lean status; coordinator owns final study witness certificate and gain accounting."
+  },
+  "integration": [
+    "Promote the four Wip modules and rewrite their imports/module record to final locations.",
+    "Promote the eight staged space files; canonical source layers and crosswalks require no new entries.",
+    "Regenerate canonical checks and add four recipes to study workflow; only count new patterns after final exported witness verification.",
+    "Independent mathematics/prose review remains with coordinator."
+  ],
+  "files_sha256": {
+    "lean/TopologyByExample/Wip/StudyLongLexProduct.lean": "156496137bd261ceaacb0de4800d77fcd00e03bc220176a1ba02271ce5e7a538",
+    "lean/TopologyByExample/Wip/StudyLongLexOrdinals.lean": "24466a5c4ac756c105a1cd3f01bee96c8220b7d57469158d797b5d1c608a679f",
+    "lean/TopologyByExample/Wip/StudyLongLexOrder.lean": "12de3c83ea2c5ee84bd1dfe88859c9280ca4a9259ac6200b95fc4dd87d091dda",
+    "lean/TopologyByExample/Wip/StudyLongLexPaths.lean": "daa747f167b64422f107d3b74b75f44292aabce6d3021e5e4a2ef5e1ebf13310",
+    "staging/spaces/long-lexicographic-product/completely-regular.md": "e2b8584f65b341fc5357e67de240a8147c5a5cba265625783bee7f3cd0b81d8a",
+    "staging/spaces/long-lexicographic-product/countably-compact.md": "20f7699de0a04bf23f5da24ad5a4edcad07dc1a894010742c257b5b3a5a143c4",
+    "staging/spaces/long-lexicographic-product/biconnected.md": "e65179b270b0de336bedc475186e56833dfa66330dd7d367972f718acc79b774",
+    "staging/spaces/long-lexicographic-product/connected.md": "ebf3a92d5430b2b79f892fb713833d9d4cc0088d7efa14444f597b5682c8214f",
+    "staging/spaces/long-lexicographic-product/totally-path-disconnected.md": "37f9cf4679f849711939efa44ccba37fb8c1707001f48a0ed3ce88864f98b635",
+    "staging/spaces/long-lexicographic-product/index.md": "6ef68aa7de1a73bc097837f94570371bf1fdc6173f46d970130e379700ae4dea",
+    "staging/spaces/long-lexicographic-product/locally-connected.md": "658c9d621620120247375859062db81c0bea1a0d2880180c801cfc5ae94cd7c3",
+    "staging/spaces/long-lexicographic-product/normal.md": "d2ac98827abf8d2f2592ed8f3d111086dec91112632192ed7f4421a6a8173704"
+  },
+  "proof_interfaces": [
+    "StudyLongLexRay.exists_isLUB",
+    "StudyLongLexRay.omegaBounded",
+    "StudyLongLexRay.continuous_blockClamp",
+    "StudyLongLexClosedRay.continuous_blockClamp",
+    "StudyLongLexRay.isClosedEmbedding_ofOmegaOne",
+    "StudyLongLexClosedRay.isClosedEmbedding_ofOrdinal",
+    "StudyLongLexProduct.omegaBounded",
+    "StudyLongLexProduct.isClosedEmbedding_ordinalProduct",
+    "StudyLongLexProduct.not_normalSpace",
+    "StudyLongLexProduct.not_biconnectedSpace"
+  ],
+  "canonical_integration": {
+    "status": "accepted in batch 4; whole-study certificate, build/lint and Python/site checks passed",
+    "module_renames": {
+      "StudyLongLexOrder": "LongLexicographicOrder",
+      "StudyLongLexPaths": "LongLexicographicPaths",
+      "StudyLongLexOrdinals": "LongLexicographicOrdinals",
+      "StudyLongLexProduct": "LongLexicographicProduct"
+    }
+  }
+}

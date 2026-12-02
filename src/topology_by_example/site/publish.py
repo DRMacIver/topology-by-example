@@ -3,10 +3,9 @@
 The owner's rule: results are proved in Lean before they are listed. :func:`lean_only` restricts
 the content to Lean-verified material (theorems and directly proved values with status ``lean``);
 rows are then re-derived from that material alone, so a derived value is listed only if
-everything it depends on is Lean-verified. A space is listed only if its whole row over the
-properties is determined that way, apart from *explained open cells* (a ``value: unknown`` file that
-names the open problem asking it, shown as an open question), and the spaces it is built from are
-listed; otherwise it is left out entirely rather than shown with gaps.
+everything it depends on is Lean-verified. A space with a formal carrier is listed when the
+spaces it is built from are listed. Missing values are shown as currently unknown; only a
+``value: unknown`` file naming a researched open problem is labelled an open question.
 
 A row of a slice is classified by :func:`classify_row` from the slice algorithm's answer on the
 full content:
@@ -24,15 +23,15 @@ import dataclasses
 from dataclasses import dataclass, field
 
 from ..content import space_requirements
-from ..content import Content, Expr, derived_cases, evaluate, space_row
+from ..content import Content, Expr, evaluate
 from ..slices import Independent, Open, Refuted, Unresolved, Witness
 
 
 def publishable(c: Content) -> Content:
     """The content a publishing build starts from: without the slices that are in progress, and
     with the main properties that only in-progress slices list demoted to secondary (so that they
-    are not columns of the published grid, and a published space need not be settled on them; its
-    Lean-verified values of them are shown as facts). Spaces, theorems and values are unchanged:
+    are not columns of the published grid; its Lean-verified values of them are shown as facts).
+    Spaces, theorems and values are unchanged:
     the Lean-only rule then decides what of them is listed."""
     in_progress = {sid for sid, s in c.slices.items() if s.in_progress}
     if not in_progress:
@@ -57,11 +56,11 @@ def explained_open(v) -> bool:
 
 def lean_only(c: Content) -> Content:
     """A copy of ``c`` with only Lean-verified theorems, directly proved values and results about
-    spaces (and the explained open cells, which assert nothing), and Lean-verified values and results
+    spaces (and unknown cells, which assert nothing), and Lean-verified values and results
     of families (so a member takes from its family only what is Lean-verified)."""
     spaces = {
         sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items()
-                                             if v.status == "lean" or explained_open(v)},
+                                             if v.status == "lean" or v.value == "unknown"},
                                  results={r: x for r, x in sp.results.items() if x.status == "lean"},
                                  conditions={k: sc for k, sc in sp.conditions.items() if sc.status == "lean"})
         for sid, sp in c.spaces.items()
@@ -91,6 +90,8 @@ class Exclusions:
     unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
     #: the open cells that a recorded open problem asks: (space, property, problem)
     cells_explained: list[tuple[str, str, str]] = field(default_factory=list)
+    #: published gaps without a researched open problem; informational, not strict failures
+    cells_unknown: list[tuple[str, str]] = field(default_factory=list)
     links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
     in_progress: list[str] = field(default_factory=list)  # slices in progress, left out of the build
     #: the front page's featured items (content/home.md links) whose pages this build leaves out
@@ -125,6 +126,8 @@ class Exclusions:
         if self.cells_explained:
             out.append(f"{len(self.cells_explained)} grid cell(s) open because an open problem asks them:")
             out += [f"  open: {s}/{p} (problem {pid})" for s, p, pid in self.cells_explained]
+        if self.cells_unknown:
+            out.append(f"{len(self.cells_unknown)} grid cell(s) currently unknown (partial profiles allowed)")
         for label, items in (("theorem(s)", self.theorems), ("directly proved value(s)", self.values),
                              ("result(s) about spaces", self.results), ("space(s)", self.spaces)):
             if items:
@@ -141,26 +144,22 @@ class Exclusions:
 
 
 def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple[str, str]]]:
-    """Spaces whose whole row over the main properties is determined by Lean-verified material,
-    apart from explained open cells (and whose arguments are listed), in ``order``; and (id, reason)
-    for the others. Facts (secondary properties) are not required: a page shows those that are
-    Lean-verified."""
+    """Spaces with a formal carrier and listed arguments, allowing partial property profiles.
+
+    Every displayed value is separately derived from ``pub``'s verified inputs.
+    """
     listed: list[str] = []
     excluded: list[tuple[str, str]] = []
     for sid in order:
         sp = pub.spaces[sid]
+        # A named construction may inherit its formal carrier from its operator
+        # and arguments without repeating a Lean type in its own index.
+        if sp.lean is None and not (sp.operator and pub.operators[sp.operator].lean):
+            excluded.append((sid, "space has no Lean type"))
+            continue
         missing_args = [a for a in sp.args if a not in listed]
         if missing_args:
             excluded.append((sid, "built from unlisted space(s) " + ", ".join(missing_args)))
-            continue
-        row = space_row(pub, sid)
-        missing = [p for p in pub.main_properties
-                   if p not in row.derivations
-                   and not ((cases := derived_cases(pub, sid, p))
-                            and all(cs.status == "lean" for cs in cases))
-                   and not (p in sp.values and (sp.values[p].value == "independent" or explained_open(sp.values[p])))]
-        if missing:
-            excluded.append((sid, "not Lean-verified on " + ", ".join(missing)))
             continue
         listed.append(sid)
     return listed, excluded
@@ -190,15 +189,25 @@ def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, a
 
 
 def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:
-    """What a witness waits on: its unlisted spaces, and unformalised transfer theorems it uses."""
+    """Unlisted spaces and unformalised values or theorems used by a prospective witness."""
     out: list[tuple[str, str]] = [("space", x) for x in dict.fromkeys(expr_leaves(e)) if x not in listed]
+    seen: set[Expr] = set()
 
     def walk(node: Expr) -> None:
-        if isinstance(node, str):
+        if node in seen:
             return
-        for d in evaluate(full, node, sorted(axioms)).derivations.values():
+        seen.add(node)
+        for prop, d in evaluate(full, node, sorted(axioms)).derivations.items():
+            if isinstance(node, str) and d.asserted and d.status != "lean":
+                item = ("value", f"{node}/{prop}")
+                if item not in out:
+                    out.append(item)
             if d.theorem and full.theorems[d.theorem].status != "lean" and ("theorem", d.theorem) not in out:
                 out.append(("theorem", d.theorem))
+        if isinstance(node, str):
+            for arg in full.spaces[node].args:
+                walk(arg)
+            return
         for a in node[1]:
             walk(a)
 

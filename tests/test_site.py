@@ -389,19 +389,65 @@ def test_strict_fails_on_unverified(tmp_path, lean_content):
     build_site(tmp_path / "b", lean_content, SiteConfig(strict=True), with_sources=False)
 
 
-def test_partly_formalised_space_is_left_out(tmp_path):
+@needs_node
+def test_partial_profile_keeps_space_and_filters_unproved_values(tmp_path):
     content = leanify(_copy_fixture(tmp_path), keep=("spaces/s001/beta.md",))
     res = build_site(tmp_path / "site", content, with_sources=False)
     ex = res.exclusions
-    assert dict(ex.spaces) == {"s001": "not Lean-verified on alpha, beta",
-                               "pair": "built from unlisted space(s) s001"}
+    assert ex.spaces == []
     assert ex.values == [("s001/beta", "status proved")]
     m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
     assert any(d["kind"] == "expected" for d in m["answers"].values())
     for s, r, d, awaiting in ex.rows_expected:
-        assert "space s001" in awaiting
-    assert not (res.out / "spaces" / "s001.html").exists()
+        assert "value s001/beta" in awaiting
+    page = (res.out / "spaces" / "s001.html").read_text()
+    assert "Currently unknown here" in page
+    assert res.site.cell[("s001", "alpha")].value == "unknown"
+    assert res.site.cell[("s001", "beta")].value == "unknown"
+    assert res.site.cell[("s001", "gamma")].value == "true"
+    assert res.site.cell[("pair", "beta")].value == "unknown"
+    assert (res.out / "spaces" / "pair.html").is_file()
+    assert "same value of every property" not in page
+    _assert_decide_parity(res.site)
+    model = res.site.decide_model("toy", "", "computed")
+    base = next(b for b in model["bases"] if b["id"] == "s001")
+    assert not base["verified"] and base["awaiting"] == ["value:s001/beta"]
+    answers = decide_in_node({"toy": model})["toy"]
+    assert answers["001"]["awaiting"] == ["value:s001/beta"]
+    assert answers["000"]["awaiting"] == ["value:s001/beta"]
+    with pytest.raises(SiteError, match="strict"):
+        build_site(tmp_path / "strict", content, SiteConfig(strict=True), with_sources=False)
     assert check_site(res.out) == []
+
+
+@needs_node
+def test_computed_witness_uses_verified_sum_profile_when_a_summand_is_partial(tmp_path):
+    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s011/beta.md",))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    _assert_decide_parity(res.site)
+    model = res.site.decide_model("toy", "", "computed")
+    assert not next(b for b in model["bases"] if b["id"] == "s011")["verified"]
+    assert "spaces/s011/beta.md" in res.exclusions.featured
+    answers = decide_in_node({"toy": model})["toy"]
+    assert answers["011"]["kind"] == "expected"
+    # s001 proves not-beta for the sum, independently of s011's missing beta.
+    assert answers["001"]["kind"] == "witness" and answers["001"]["awaiting"] == []
+    assert answers["000"]["kind"] == "witness" and answers["000"]["awaiting"] == []
+
+
+@needs_node
+def test_computed_named_construction_reports_unproved_argument_values(tmp_path):
+    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s001/beta.md",))
+    path = content / "slices" / "toy.md"
+    path.write_text(path.read_text().replace("base_spaces: [top, s011, s110, s001]",
+                                             "base_spaces: [top, s011, s110, pair]"))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    _assert_decide_parity(res.site)
+    model = res.site.decide_model("toy", "", "computed")
+    pair = next(b for b in model["bases"] if b["id"] == "pair")
+    assert not pair["verified"] and pair["awaiting"] == ["value:s001/beta"]
+    answer = decide_in_node({"toy": model})["toy"]["000"]
+    assert answer["kind"] == "expected" and answer["awaiting"] == ["value:s001/beta"]
 
 
 def _with_open_problem(tmp_path) -> Path:
@@ -1253,17 +1299,64 @@ def test_independent_value_on_the_space_page(tmp_path):
     m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
     assert m["conditionalWitnesses"]["001"] == {"bases": [3], "axioms": ["toy-axiom"]}
     assert check_site(res.out) == []
-    # one case not in Lean: the value (and so the space) is not verified
+    # One case not in Lean: omit the independent claim, retaining the partial space.
     p = content / "spaces" / "s001" / "beta.md"
     p.write_text(p.read_text().replace("value: true, status: lean, lean: Toy.decl", "value: true, status: proved"))
     res = build_site(tmp_path / "site2", content, SiteConfig(), with_sources=False)
     assert ("s001/beta", "status proved") in res.exclusions.values
-    assert any(s == "s001" for s, _ in res.exclusions.spaces)
+    assert not any(s == "s001" for s, _ in res.exclusions.spaces)
+    assert res.site.cell[("s001", "beta")].value == "unknown"
     drafts = build_site(tmp_path / "site3", content, SiteConfig(drafts=True), with_sources=False)
     sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>',
                     (drafts.out / "spaces" / "s001.html").read_text(encoding="utf-8"), re.S).group(0)
     items = re.findall(r"<li>(.*?)</li>", re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1), re.S)
     assert "not yet formalised" not in items[0] and "not yet formalised" in items[1]
+
+
+@needs_node
+@pytest.mark.parametrize("verified", [True, False])
+def test_conditional_decision_html_checks_values_under_its_axioms(tmp_path, verified):
+    content = leanify(sf.independent_study(_copy_fixture(tmp_path)))
+    if not verified:
+        p = content / "spaces" / "s001" / "beta.md"
+        p.write_text(p.read_text().replace("value: true, status: lean, lean: Toy.decl",
+                                         "value: true, status: proved"))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    _assert_decide_parity(res.site)
+    for mode in ("lookup", "computed"):
+        model = res.site.decide_model("toy", "", mode)
+        base = next(b for b in model["bases"] if b["id"] == "s001")
+        # An empty list of blockers says nothing about a missing unconditional
+        # profile. The conditional example must be checked under its own axiom.
+        assert base["row"] is None and not base["verified"] and base["awaiting"] == []
+        html = decide_in_node({"toy": model}, html=True)["toy"]
+        for code in ("001", "000"):
+            assert model["conditionalWitnessVerified"][code] is verified
+            assert (res.site.studies["toy"].conditionals[code].witness_kind == "witness") is verified
+            assert 'axioms/toy-axiom.html' in html[code] and "TA" in html[code]
+            if verified:
+                assert "It occurs assuming" in html[code] and "for example" in html[code]
+            else:
+                assert "It is expected to occur assuming" in html[code]
+                assert "It occurs assuming" not in html[code] and "for example" not in html[code]
+
+
+@needs_node
+def test_conditional_decision_html_keeps_verified_sum_with_partial_summand(tmp_path):
+    content = _with_open_problem(tmp_path)
+    shutil.copyfile(FIXTURE / "spaces/s011/beta.md", content / "spaces/s011/beta.md")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    _assert_decide_parity(res.site)
+    for mode in ("lookup", "computed"):
+        model = res.site.decide_model("toy", "", mode)
+        assert not next(b for b in model["bases"] if b["id"] == "s011")["verified"]
+        html = decide_in_node({"toy": model}, html=True)["toy"]
+        for code in ("001", "000"):
+            # The conditional summand proves not-beta for the whole sum despite
+            # the other summand's unverified beta; the example remains verified.
+            assert model["conditionalWitnessVerified"][code]
+            assert "It occurs assuming" in html[code] and "for example" in html[code]
+            assert 'axioms/ch.html' in html[code] and "CH" in html[code]
 
 
 # ---------------------------------------------------------------------------
@@ -1288,9 +1381,9 @@ def test_explained_open_cell_is_published(tmp_path):
     assert "val-unknown" in row and "Open question" in row and f'href="#p-{pid}"' in row
     # the grid: the cell is open, with a legend and the count, linked to the list of problems
     grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
-    assert "1 open (each on the list of" in grid_html and 'href="problems/index.html"' in grid_html
-    assert f'<td class="u"><a href="spaces/{sid}.html#p-{pid}"><i>open</i></a></td>' in grid_html
-    assert "an open question; its page says what is known" in grid_html
+    assert "1 currently unknown (each on the list of" in grid_html and 'href="problems/index.html"' in grid_html
+    assert f'<td class="u"><a href="spaces/{sid}.html#p-{pid}"><i>currently unknown</i></a></td>' in grid_html
+    assert "Researched questions link to" in grid_html
     # the problem: a question of our own, saying honestly what we know of the literature
     ppage = (res.out / "problems" / f"{prob}.html").read_text(encoding="utf-8")
     assert "A question of our own" in ppage and "we have not searched thoroughly" in ppage
@@ -1301,15 +1394,22 @@ def test_explained_open_cell_is_published(tmp_path):
     assert check_site(res.out) == []
 
 
-def test_unexplained_open_cell_is_not_published(tmp_path):
+@pytest.mark.parametrize("recorded", [False, True])
+def test_unknown_outside_study_is_published_without_open_problem(tmp_path, recorded):
     content = leanify(sf.open_cell(_copy_fixture(tmp_path, "cell"), explained=False))
-    res = build_site(tmp_path / "site", content, with_sources=False)
     sid, pid, _ = sf.OPEN_CELL
+    if not recorded:
+        (content / "spaces" / sid / f"{pid}.md").unlink()
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     ex = res.exclusions
-    assert ex.unverified and (sid, pid, "open") in ex.unverified_cells and ex.cells_explained == []
-    assert sid in dict(ex.spaces) and "pair" in dict(ex.spaces)  # pair is built from s110
-    with pytest.raises(SiteError, match="strict"):
-        build_site(tmp_path / "strict", content, SiteConfig(strict=True), with_sources=False)
+    assert not ex.unverified and ex.unverified_cells == [] and ex.cells_explained == []
+    assert (sid, pid) in ex.cells_unknown and ex.spaces == []
+    assert (res.out / "spaces" / "pair.html").exists()
+    page = (res.out / "spaces" / f"{sid}.html").read_text()
+    sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', page, re.S).group(0)
+    assert "Currently unknown here" in sec and "An open question" not in sec
+    assert "problems/delta-question" not in sec
+    assert check_site(res.out) == []
 
 
 def test_problem_list_groups_by_origin(tmp_path):

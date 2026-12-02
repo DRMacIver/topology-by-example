@@ -60,7 +60,8 @@ from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
-from .publish import Exclusions, classify_row, explained_open, expr_leaves, lean_only, listed_spaces, publishable
+from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
+                      witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
@@ -177,7 +178,7 @@ class RowGroup:
 #: The cell classes of the grid page (one letter each, to keep a 10,000-cell page small) and the
 #: words screen readers get for them.
 GRID_CLASS = {"true": "t", "false": "f", "independent": "i", "unknown": "u"}
-GRID_WORD = {"true": "true", "false": "false", "independent": "independent of ZFC", "unknown": "open"}
+GRID_WORD = {"true": "true", "false": "false", "independent": "independent of ZFC", "unknown": "currently unknown"}
 
 #: how many "spaces most like this one" a space page lists, and the most properties they may differ in
 SIMILAR_MAX, SIMILAR_MAX_DIFF = 6, 3
@@ -465,7 +466,7 @@ class Site:
         full = self.full
         ex = self.exclusions
         order = self._space_order(full)
-        # the Lean-verified part, and the spaces whose whole row it determines
+        # Verified values and formal carriers, including partial space profiles.
         pub = lean_only(full)
         listed, excluded = listed_spaces(pub, order)
         self.lean_listed = set(listed)
@@ -473,7 +474,7 @@ class Site:
         ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
         ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
                      for sp in full.spaces.values() for v in sp.values.values()
-                     if v.status != "lean" and not explained_open(v)]
+                     if v.status != "lean" and v.value != "unknown"]
         ex.values += [(v.key, f"status {v.status}") for f in full.families.values() for v in f.values.values()
                       if v.status != "lean"]
         ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
@@ -497,16 +498,17 @@ class Site:
         self.fact_cells = all_facts(c)
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
         self._compute_facts()
-        # --strict: every published slice is fully verified (its rows, and its spaces' cells);
-        # spaces in no slice are listed or left out by the Lean-only rule alone
-        in_slices = {x for sl in full.slices.values() for x in self._slice_closure(full, sl)}
+        # --strict checks each published study's coordinates, not unrelated profile gaps.
+        required_cells = {(sid, p) for sl in full.slices.values()
+                          for sid in self._slice_closure(full, sl) for p in sl.properties}
+        ex.cells_unknown = [(x.space, x.property) for x in self.cells
+                            if x.value == "unknown" and not x.explained]
         for x in grid(full):
-            if full.slices and x.space not in in_slices:
-                continue
             if x.explained:
                 ex.cells_explained.append((x.space, x.property, x.problem))
-            elif x.status != "lean":
-                state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
+            elif (x.space, x.property) in required_cells and x.status != "lean":
+                state = ("currently unknown" if x.value == "unknown" else
+                         f"expected {x.value}, not yet formalised (status {x.status})")
                 ex.unverified_cells.append((x.space, x.property, state))
         self.property_groups = self._property_groups()
         self.property_order = self._property_order()
@@ -1307,6 +1309,10 @@ class Site:
                 return self.href("space", sid)
             if stem in self.c.spaces[sid].values:
                 return self.href("space", sid, f"p-{stem}")
+            if stem in self.all.spaces[sid].values:
+                if (self._current_body, rel) not in self.exclusions.links:
+                    self.exclusions.links.append((self._current_body, rel))
+                return EXCLUDED
         if len(parts) == 4 and parts[0] == "spaces" and parts[2] == RESULTS_DIR and parts[3].endswith(".md"):
             # a result about a space: its section on the space's page
             sid, rid = parts[1], parts[3][:-3]
@@ -1937,7 +1943,7 @@ class Site:
 
     def value_html(self, value: str, compact: bool = False) -> Markup:
         glyph = {"true": "✓", "false": "✗", "independent": "⊥", "unknown": "?"}[value]
-        word = {"true": "true", "false": "false", "independent": "independent of ZFC", "unknown": "open"}[value]
+        word = GRID_WORD[value]
         if compact:
             return Markup('<span class="val val-{}"><span aria-hidden="true">{}</span><span class="sr-only">{}</span></span>'
                           ).format(value, glyph, word)
@@ -1979,7 +1985,7 @@ class Site:
         if d is not None and d.asserted:
             return "Proved for the family" if d.family else "Proved directly"
         if d is None:
-            return "Open question" if cell.recorded_unknown else "Not determined"
+            return "Open question" if cell.explained else "Currently unknown"
         return "Follows from theorems"
 
     # ----- Lean: the library's reading pages, and "See it in Lean" links
@@ -2708,10 +2714,14 @@ class Site:
         the other space's value)."""
         props = self.property_order
         mine = [self.cell[(sid, p)].value for p in props]
+        if "unknown" in mine:
+            return []
         out = []
         siblings = set(self.siblings(sid))  # compared on the family's page already
         for i, o in enumerate(self.space_order):
             if o == sid or o in siblings:
+                continue
+            if any(self.cell[(o, p)].value == "unknown" for p in props):
                 continue
             diff = [(p, self.cell[(o, p)].value) for p, m in zip(props, mine) if self.cell[(o, p)].value != m]
             if len(diff) <= SIMILAR_MAX_DIFF:
@@ -3126,6 +3136,11 @@ class Site:
 
     def full_name(self, kind: str, rid: str) -> Markup:
         """The name of any item of the full content, as text (for items this build may not list)."""
+        if kind == "value":
+            sid, pid = rid.split("/", 1)
+            return Markup("{} for {}").format(
+                self.renderer.inline(self.full.properties[pid].name, f"property {pid}"),
+                self.full_name("space", sid))
         table = {"space": self.full.spaces, "theorem": self.full.theorems, "problem": self.full.open_problems}[kind]
         return self.renderer.inline(table[rid].name, f"{kind} {rid}")
 
@@ -3310,11 +3325,15 @@ class Site:
         bases = []
         for b in list(s.base_spaces) + list(s.conditional_spaces):
             vals = [rows[b].get(p) for p in s.properties]
+            code = None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals)
+            requires = space_requirements(self.full, b)
+            verified = code is not None and witness_verified(
+                self.pub, self.lean_listed, s.properties, code, b, requires)
+            awaiting = [] if verified else witness_awaiting(self.full, self.lean_listed, b, requires)
             name_key("space", b)
             entry_b = {"id": b, "top": b == s.top_space,
-                       "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
-                       "requires": list(space_requirements(self.full, b)),
-                       "verified": b in self.lean_listed,
+                       "row": code, "requires": list(requires), "verified": verified,
+                       "awaiting": [name_key(k, i) for k, i in _normal_awaiting(awaiting)],
                        "html": str(self.expr_html(b, root)),
                        "subject": str(self.space_subject_link(b, root))}
             if self._example_name(b) is not None:
@@ -3328,6 +3347,27 @@ class Site:
         # same for every sum; the browser adds them to any sum it computes)
         sum_unverified = sorted({i for v in self.rows[sid] if v.direction == "witness" and not isinstance(v.expression, str)
                                  for k, i in v.awaiting if k == "theorem"})
+        # A verified negative value in one summand can absorb a missing value in
+        # another. Keep only exceptions to composing the bases' verification
+        # metadata; the browser still computes the structural witness itself.
+        witness_verification = {}
+        for rv in self.rows[sid]:
+            result = self._results[sid][int(rv.row[::-1], 2)]
+            witness = result.witness if isinstance(result, Independent) else result
+            if not isinstance(witness, Witness):
+                continue
+            indices = [base_index[x] for x in _expr_leaves_list(witness.expression)]
+            verified = witness_verified(self.pub, self.lean_listed, s.properties, rv.row,
+                                        witness.expression, witness.requires)
+            awaiting = ([] if verified else
+                        witness_awaiting(self.full, self.lean_listed, witness.expression, witness.requires))
+            actual = [name_key(k, i) for k, i in _normal_awaiting(awaiting)]
+            composed = [tuple(key.split(":", 1)) for i in indices for key in bases[i]["awaiting"]]
+            if len(indices) > 1:
+                composed += [("theorem", tid) for tid in sum_unverified]
+            expected = [f"{k}:{i}" for k, i in _normal_awaiting(composed)]
+            if actual != expected or verified != (not expected):
+                witness_verification[",".join(map(str, indices))] = {"verified": verified, "awaiting": actual}
         problems = []
         for g in st.open:
             if g.problem and all(p in idx for p, _ in g.literals) and g.key not in {x["key"] for x in problems}:
@@ -3337,7 +3377,12 @@ class Site:
         # conditional witnesses from the conditional spaces under an open problem's axioms: the
         # browser cannot derive their rows, so they are embedded for the open combinations
         cond_witnesses = {}
+        cond_verified = {}
         for code, cd in st.conditionals.items():
+            if cd.witness is not None:
+                # Verification uses this combination and its stated axioms; a
+                # base may have no complete unconditional profile at all.
+                cond_verified[code] = cd.witness_kind == "witness"
             if cd.witness is not None and cd.extended:
                 cond_witnesses[code] = {"bases": [base_index[x] for x in _expr_leaves_list(cd.witness)],
                                         "axioms": list(cd.witness_requires)}
@@ -3355,6 +3400,10 @@ class Site:
         }
         if cond_witnesses:
             model["conditionalWitnesses"] = cond_witnesses
+        if cond_verified:
+            model["conditionalWitnessVerified"] = cond_verified
+        if witness_verification:
+            model["witnessVerification"] = witness_verification
         if s.combine != "sum":
             # how the browser writes a witness combining several basic examples (default: the
             # disjoint sum, ⊔; the model of a sum study is left as it was)
@@ -3599,11 +3648,12 @@ def _variables(n: int) -> list[str]:
 
 
 def _normal_awaiting(awaiting) -> list[tuple[str, str]]:
-    """What an answer waits on, in a canonical order (spaces as they occur, then theorems by id),
+    """Canonical order: spaces as they occur, then values and theorems by id,
     so that the browser's decision procedure can reproduce it exactly."""
     spaces = list(dict.fromkeys(i for k, i in awaiting if k == "space"))
+    values = sorted({i for k, i in awaiting if k == "value"})
     theorems = sorted({i for k, i in awaiting if k == "theorem"})
-    return [("space", i) for i in spaces] + [("theorem", i) for i in theorems]
+    return [("space", i) for i in spaces] + [("value", i) for i in values] + [("theorem", i) for i in theorems]
 
 
 def _expr_leaves_list(e: Expr) -> list[str]:

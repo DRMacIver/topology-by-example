@@ -192,7 +192,7 @@ as terminology, with the citations in `references`.
 ### Main and secondary properties
 
 A **main** property is one of the properties the project is building a complete theory of: a
-column of the grid and of slices, to be settled on every space (the grid rule). A **secondary**
+column of the grid and of slices. A space may have unknown values in these columns. A **secondary**
 property (`role: secondary`) carries intermediate facts: it is used by the proofs of values and
 theorems about main properties, but it is not (yet) a subject of the theory itself. Typical
 examples are properties whose negation is uninteresting (being the order topology of a complete
@@ -205,8 +205,8 @@ references), with these differences:
 
 - it is never a column of the grid (`grid`) or of a slice's table; a slice's `properties` may list
   only main properties (`content check` fails otherwise);
-- the grid rule does not apply: a space need not settle it, and no `value: unknown` file is needed
-  where its value is not known;
+- a property with no known value has no fact entry unless an optional `value: unknown`
+  record supplies notes;
 - theorems (implications and transfer theorems) may mention it anywhere, and derivations of main
   values may pass through it.
 
@@ -316,24 +316,20 @@ preferring established properties with π-Base or Mathlib names), state "$Q \Rig
 theorem, and do not store $P$: it is derived. A general argument is a theorem, never inlined in
 a value proof. A value whose proof is genuinely about the particular space stays direct.
 
-`value: unknown` records an **open question** deliberately: the body must say what is known and
-what would settle it. It is an error if the theorems already derive the value. An unknown value
-asserts nothing: derivations never use it, so a study whose spaces have open cells outside its own
-properties is unaffected.
+Missing property values are **currently unknown**. They need no value file or researched
+open problem. An optional `value: unknown` record may hold notes, with no `status`, `lean`
+or `lean_proof`. It is an error if the theorems already derive its value. Unknown values
+assert nothing and never enter derivations, so missing properties outside a study's
+coordinates do not affect that study.
 
-**Open cells and the problems that ask them.** A cell we cannot settle becomes a recorded open
-question: its value file is `value: unknown` with `problem: <id>`, and the open problem
-`problems/<id>.md` lists it under `cells` (the check fails unless both sides agree, the problem is
-`open`, and each listed cell's file is such an unknown value). Such a cell is *explained*: a
-publishing build lists the space, shows the cell as an open question linking to the problem, and
-`site build --strict` accepts it; the grid and status roll-ups count explained and unexplained open
-cells separately (`open_explained`, `open_unexplained`; the status roll-up also lists the study's
-`open_cells`). An unknown value with no `problem` is valid content but blocks publishing: its space
-is left out of a publishing build and `--strict` fails. When the problem is solved, the cells get
-their values (a solved problem's cells must not be unknown). Several cells may share one problem,
-for instance when one value is equivalent to another: e.g. two problems asking, one the cell
-(`franklin-rajagopalan-space`, `completely-normal`), the other both (`franklin-rajagopalan-power`,
-`normal`) and (`franklin-rajagopalan-power-plus-compactification`, `normal`).
+**Researched open questions.** To link an unknown cell to an actual research question,
+add `problem: <id>` and list the cell under that problem's `cells`. The check requires the
+links to agree and the problem to be open. Such a cell is *explained*: publication links
+it to the problem and calls it an open question. Other missing cells are labelled
+currently unknown, without suggesting that the literature leaves them open. Both kinds
+are compatible with a published partial profile. The existing `open_explained` and
+`open_unexplained` roll-up keys retain these separate counts. A solved problem's cells
+must record their proved values; several cells may share one problem.
 
 ### Independent values
 
@@ -487,8 +483,8 @@ site marks them ("shown for this example only"). A member's own value file for a
 already gives is an error, and so is a member to which two family values for the same property (or
 condition) apply: make their conditions exclusive.
 
-**The grid rule** applies to each member and to nothing else in the parameter space: a member's row
-must be settled like any space's, by inherited values, values of its own, or `value: unknown`.
+**Partial profiles** are allowed for each member. A member's row
+may be partial, using inherited values and values of its own; missing values need no file.
 
 **The Lean check.** For each family: the space is a topological space in the parameters; each
 implication between conditions; each Lean-verified value under its conditions; each result's
@@ -503,7 +499,7 @@ values are checked at its Lean type, as any space's.
 book–π-Base crosswalk treat it as any space. Since its row holds for every parameter satisfying its
 hypothesis, it lists **every** π-Base space that satisfies the hypothesis (the uncountable discrete space
 covers π-Base's discrete topologies on sets of size continuum and $2^{\mathfrak{c}}$), each compared with the
-row; add an id only after the comparison agrees on every main property (`remaining --pibase S…` shows it),
+row; add an id only after checking the space identification and every known comparable property (`remaining --pibase S…` shows it),
 or pin and explain the difference. The same holds for a space **built from** a member: its row rests
 only on the member's row, so it stands for the construction over every space the member stands for, and its
 cross-ids may name any of them (the odd–even row, ℕ times the two-point indiscrete space, also carries the
@@ -562,17 +558,18 @@ it) and compared with the row. The steps:
    instance search cannot prove a condition at the witness), cross-ids and a description. Only what
    is genuinely about the witness goes in the member's own value files (marked on the site as shown
    for the example only).
-4. Settle the grid rule for each member (`content check`), regenerate the Lean check
+4. Check each member's recorded profile (`content check`), regenerate the Lean check
    (`tools/gen_content_check.py`) and `lake build`.
 
-## The grid rule
+## Partial space profiles
 
-We maintain a core set of validated properties and spaces, and the space × property grid over
-them must be complete: **adding a space means settling it on every main property in `content/`;
-adding a main property means settling it on every space** (secondary properties are exempt; see
-"Main and secondary properties"). `content check` enforces it: every cell
-must be determined (asserted or derived) or recorded as an explicit `unknown`. Every source value
-is only a claim, so this applies to every cell, not just those the sources leave open.
+Adding a space or a main property does not require completing the whole space × property
+grid. Missing cells need no placeholder file or open-problem entry. Prioritize the 28
+properties of the active study; its witness certificates still prove every coordinate
+claimed by each witness. `content check` verifies recorded claims and their consistency,
+without requiring full profiles. Publishing shows only Lean-backed known values and marks
+other cells currently unknown. Strict study publication checks the study's properties,
+not unrelated columns.
 
 `content grid` shows every cell: value, derivation, status, and what the sources say (π-Base's
 asserted or deduced value for each π-Base space the row covers, under the key `pi-base#S000003`, negated
@@ -582,14 +579,14 @@ the source space that disagrees ("pi-base#S000219 says false, we say true"). **A
 is read as false, by the rule that a property that only makes sense for a subclass of spaces is false
 outside it: it is flagged only where we say true. This is a rule of comparison only: the book layer
 keeps its dashes as printed. Those source values are derived from `data/` at check
-time, never copied here. A cell where a source disagrees with us, or has a value where we have
-`unknown`, is flagged; flagged cells, and the slice differences from π-Base, must equal the
+time, never copied here. A cell where a source contradicts a known value is flagged; a source claim where our
+value is unknown remains visible as provenance but is not a disagreement; flagged cells, and the slice differences from π-Base, must equal the
 pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a note).
 
 ## Adding a space
 
 Many agents prepare spaces in parallel, so a space is written **outside `content/`** until it is
-complete, in `staging/spaces/<id>/` (at the repository root, tracked by git, laid out exactly like
+ready for integration, in `staging/spaces/<id>/` (at the repository root, tracked by git, laid out exactly like
 `content/spaces/<id>/`). The loader, `content check`, the site and the generated Lean check never
 read `staging/`, so the shared check passes while spaces are half-written, and a parcel can commit
 its progress at any time. From start to finish:
@@ -617,18 +614,17 @@ its progress at any time. From start to finish:
    results, and the Lean under `Wip/`. `uv run python -m topology_by_example.remaining <id>` reports on
    the staged space (it loads `staging/` on top of `content/`) as it fills in.
 4. **Check.** `uv run tools/new_space.py <id> --check` runs the full `content check` on a copy of
-   `content/` with the space added and lists the space's problems, its unsettled cells (each needs a
-   value, or a `value: unknown` file naming an open problem), any placeholder left, and (once the row
-   is complete) the source differences to pin. A space built from staged spaces is checked with them
+   `content/` with the space added and lists the space's problems, its currently unknown cells
+   (informational, not blockers), any placeholder left, and its source differences to pin. A space built from staged spaces is checked with them
    (recursively) added too, their own problems listed as not about this space; promote them first.
    General theory written for the same batch is staged in `staging/theory/<parcel>/` (`properties/<id>.md`,
-   `theorems/<id>.md` and `operators/<id>.md` laid out as here, and optionally a `conditions.yaml` holding
+   `theorems/<id>.md`, `operators/<id>.md` and `axioms/<id>.md` laid out as here, and optionally a `conditions.yaml` holding
    only the entries to add to `conditions.yaml`): `--check` and `remaining` add every parcel to the copy too
    (problems in those records are listed as not about this space), and `--promote` warns when the space's
    main cells use a staged theorem, or its construction a staged operator, which the integrator must then
    promote with it (an operator first).
 5. **Promote.** `uv run tools/new_space.py <id> --promote` repeats the check and, if the space is
-   complete apart from the differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
+   valid and its prose placeholders are resolved, apart from differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
    Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`
    and names its module in the space's `lean.module` (`content check` reports a `lean.module` of ours that is
    under `Wip/` or names no file; `--check` lists it as a step for the integrator), `lean/TopologyByExample.lean` and

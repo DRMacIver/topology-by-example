@@ -1,0 +1,42 @@
+{
+  "status": "Accepted: independent review, library build/lint, affected Python/site checks and whole-study certificate passed.",
+  "mathematical_review": {
+    "katetov": "Coordinator independently checked the Lean declarations and all three theorem-page bodies and guarded clauses. The nondiscrete Frechet-Urysohn lemma supplies the exact convergent sequence needed by the existing Katetov theorem; swapped factors use product commutation.",
+    "long_lexicographic": "Coordinator independently compared the definition and seven fact pages with the ordered carrier, block clamps and closed ordinal embeddings. All 28 coordinates derive; T2 follows from total path disconnection giving T1 together with regularity.",
+    "pathless_cone": "A different proof worker read all five modules, the operator, eight transfers, two supporting results and the source passages. Approved uniform apex topology, empty-base cases, closed slabs, convergent-sequence normality reflection and nonempty/T2 guards."
+  },
+  "candidate_review": "A separate agent compared Solomon with the primary text and checked Good/Suslin metadata against the source audit. All proposed completions remain unformalised; Good retains constructibility and an obligation to expand its construction sketch.",
+  "policy_review": {
+    "issues_found": [
+      "Computed browser classification treated a listed partial base as a fully verified witness.",
+      "Value blockers were dropped from JSON diagnostics; named constructions did not recurse into argument dependencies.",
+      "Filtered unproved value links from retained spaces could break publication.",
+      "Conditional browser HTML inferred verification from an empty blocker list rather than the actual axiom-specific witness check."
+    ],
+    "resolution": "Per-study witness verification, compact composition overrides for absorbing verified facts, preserved blocker reasons, recursive construction dependencies, excluded-link handling, and explicit axiom-specific conditional witness verification. Independent review confirmed all 8 conditional rendering cases and lookup/computed parity."
+  },
+  "profile_counts": {
+    "spaces": 280,
+    "theorems": 1072,
+    "operators": 8,
+    "axioms": 10,
+    "main_cells": 15960,
+    "lean_backed_cells": 15927,
+    "researched_questions": 16,
+    "ordinary_unknown_cells": 17
+  },
+  "bounded_search": {
+    "evaluations": 3000,
+    "search_seconds": 3.676,
+    "additional_patterns": 0,
+    "scope": "Existing registered constructions; no impossibility claim."
+  },
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "validation": {
+    "library": "Removed lean/.lake/build and rebuilt the full library. Promotion lengthened four lines past the style limit; corrected those and rebuilt the affected modules warning-free with lake build --wfail. Full environment lint passed.",
+    "full_python": "1172 passed, 4 failed in 416.56 seconds. Three failures encoded the superseded complete-profile policy; the fourth was a duplicate bibliography year. All were corrected.",
+    "focused_followup": "24 affected derived/family/site regressions passed in 8.26 seconds, including the three outdated tests; an earlier 204-case affected suite and 15 initial JS regressions also passed.",
+    "real_site_followup": "40 passed in 160.02 seconds: complete real-site integration tests plus the staged-axiom guard regression, including strict/draft builds and the corrected bibliography.",
+    "study_certificate": "All three generated modules passed with no warnings; 445 witnesses and 1077 candidates. Verification took 705.382 seconds. Fresh tracked-only generation in 7.115 seconds exactly matched all three sources and manifest."
+  }
+}

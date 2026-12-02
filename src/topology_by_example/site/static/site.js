@@ -54,26 +54,34 @@
     return above;
   }
 
-  /* What a witness waits on: its basic examples not yet formalised, then (for a sum) the theorems
-     about sums not yet formalised; in the canonical order the build uses. */
+  /* What a witness waits on: the checked study-profile metadata, including
+     exceptions where one summand settles another's missing negative value. */
   function witnessAwaiting(m, bases) {
+    var checked = m.witnessVerification && m.witnessVerification[bases.join(",")];
+    if (checked) return checked.awaiting.slice();
     var out = [];
     bases.forEach(function (i) {
-      var key = "space:" + m.bases[i].id;
-      if (!m.bases[i].verified && out.indexOf(key) < 0) out.push(key);
+      if (!m.bases[i].verified) out = out.concat(m.bases[i].awaiting || ["space:" + m.bases[i].id]);
     });
     if (bases.length > 1) out = out.concat(m.sumUnverified);
     return out;
   }
 
   function normalAwaiting(keys) {
-    var spaces = [], theorems = [];
+    var spaces = [], values = [], theorems = [];
     keys.forEach(function (k) {
       if (k.indexOf("space:") === 0) { if (spaces.indexOf(k) < 0) spaces.push(k); }
+      else if (k.indexOf("value:") === 0) { if (values.indexOf(k) < 0) values.push(k); }
       else if (theorems.indexOf(k) < 0) theorems.push(k);
     });
-    theorems.sort();
-    return spaces.concat(theorems);
+    values.sort(); theorems.sort();
+    return spaces.concat(values, theorems);
+  }
+
+  function witnessVerified(m, bases, awaiting) {
+    var checked = m.witnessVerification && m.witnessVerification[bases.join(",")];
+    if (checked) return checked.verified;
+    return !awaiting.length && bases.every(function (i) { return m.bases[i].verified; });
   }
 
   function entryAwaiting(e) { return e.awaiting.slice(); }
@@ -103,7 +111,7 @@
     if (witness !== null) {
       d.bases = witness;
       var aw = normalAwaiting(witnessAwaiting(m, witness));
-      if (!aw.length) d.kind = "witness";
+      if (witnessVerified(m, witness, aw)) d.kind = "witness";
       else { d.kind = "expected"; d.direction = "witness"; d.awaiting = aw; }
       return d;
     }
@@ -115,7 +123,7 @@
       d.bases = cw;
       var awi = witnessAwaiting(m, cw).concat(m.conditional[cimp].verified ? [] : entryAwaiting(m.conditional[cimp]));
       awi = normalAwaiting(awi);
-      if (!awi.length) d.kind = "independent";
+      if (witnessVerified(m, cw, awi) && m.conditional[cimp].verified) d.kind = "independent";
       else { d.kind = "expected"; d.direction = "independent"; d.awaiting = awi; }
       return d;
     }
@@ -197,7 +205,7 @@
       out += " Whether a space has this combination is " + m.problems[i].html + ".";
     });
     if (d.cbases) {
-      var ok = !witnessAwaiting(m, d.cbases).length;
+      var ok = m.conditionalWitnessVerified && m.conditionalWitnessVerified[code] === true;
       var ax = d.caxioms ? d.caxioms.map(function (a) { return m.axioms[a]; }).join(" and ") : axiomsHtml(m, d.cbases);
       if (ok || m.drafts) out += " It occurs assuming " + ax + ", for example " + sumHtml(m, d.cbases) + ".";
       else out += " It is expected to occur assuming " + ax + ".";

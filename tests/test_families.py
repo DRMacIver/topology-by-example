@@ -241,10 +241,16 @@ def test_publishing_build_leaves_out_unverified_family_values(fam, tmp_path):
     root = leanify(fam, keep=("families/toy-family/values/alpha.md",))
     built = build_site(tmp_path / "site", root, with_sources=False)
     assert ("toy-family/alpha", "status proved") in built.exclusions.values
-    # mem-a's alpha is then not Lean-verified, so mem-a is not listed; mem-b still is
-    assert "mem-a" not in built.site.c.spaces and "mem-b" in built.site.c.spaces
+    # Both carriers remain listed, but the missing family value and its derived
+    # consequences must not become known facts about mem-a.
+    assert "mem-a" in built.site.c.spaces and "mem-b" in built.site.c.spaces
+    assert built.site.cell[("mem-a", "alpha")].value == "unknown"
+    assert built.site.cell[("mem-a", "beta")].value == "unknown"
+    assert built.site.cell[("mem-a", "gamma")].value == "false"
+    assert "alpha" not in inherited_values(built.site.c, "mem-a")
     page = (built.out / "families" / "toy-family.html").read_text(encoding="utf-8")
-    assert 'id="m-mem-b"' in page and 'id="m-mem-a"' not in page and 'id="v-alpha"' not in page
+    assert 'id="m-mem-b"' in page and 'id="m-mem-a"' in page and 'id="v-alpha"' not in page
+    assert "Toy proof for big sets" not in page and "Currently unknown" in page
 
 
 def test_member_order(fam, tmp_path):

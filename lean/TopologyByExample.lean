@@ -197,6 +197,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -999,3 +1000,5 @@ import TopologyByExample.Theorems.SplittingNumber
 import TopologyByExample.Theorems.StrictCardinalExample
 import TopologyByExample.Theorems.SupportEnumeration
 import TopologyByExample.Theorems.TaggedCantor
+public import TopologyByExample.Spaces.LongLexicographicProduct
+public import TopologyByExample.Spaces.LexicographicDowkerCone

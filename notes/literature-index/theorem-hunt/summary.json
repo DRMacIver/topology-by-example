@@ -282,5 +282,6 @@
     },
     "independent_handoff_review": "Count arithmetic, all exact recipes/profiles, assumption contexts and disjointness from accepted and prospective patterns were independently checked. Corrected the staged Suslin line versus compact interval distinction and identified the existing general Dowker product interface."
   },
-  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "integration_record": "notes/study-automation/batch-4.md"
 }

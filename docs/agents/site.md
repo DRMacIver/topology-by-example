@@ -19,14 +19,13 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing
 build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
 published slice lists are demoted to secondary there, so they are not grid columns), and `--strict` means
-"every *published* slice, with its spaces, is fully verified" (open rows that a recorded open problem
+"every *published* slice is verified on its own properties" (open rows that a recorded open problem
 explains are allowed and shown as open). Open problems (`problems/`) are not Lean
 results and appear in every build, on an "Open problems" list (grouped: from the literature, then questions of
 our own) and a page each, which lists the grid cells it asks; axioms have their own list and
 pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
-what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
-whole row is not determined by Lean-verified material, apart from explained open cells (left out entirely); body links to excluded items
+what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces without a formal carrier or built from unlisted spaces; body links to excluded items
 (shown as plain text). A study is never shown as a table of all 2^n rows: its page (under `studies/`) lists its **minimal impossible combinations** (one per basis clause, as
 the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
 supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
@@ -35,9 +34,13 @@ open problem whose `combinations` contain them, with what is known under extra a
 combination" control embeds the package's answer for every combination up to `DECIDE_LOOKUP_MAX` (8) properties and
 otherwise computes it in the browser (`site.js` `decideCombination`, tested with Node against `decide` on every
 combination of every real study; `build --decide-lookup-max -1` forces that mode). A combination counts as occurring or
-impossible only if its example/theorems are Lean-verified; otherwise it is *expected* (the content records an answer
-not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
-or cell is expected or open, except a row that is open because a recorded open problem asks about it. `--drafts` (local review only, never published) includes unformalised material,
+impossible only if its relevant property values/theorems are Lean-verified; otherwise it is *expected* (the content records an answer
+not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any classification or required
+study coordinate is unverified, except researched open questions. Unrelated missing
+properties never block publication. Spaces with formal carriers may have partial profiles;
+missing values display as currently unknown and need no placeholder or problem. Only cells
+linked to a researched problem are called open questions. Unverified claims are removed
+before deriving published values; prose must describe only the verified facts it links. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition and
 description, the family's results `r-<id>`, the members' rows side by side with the differing properties marked,

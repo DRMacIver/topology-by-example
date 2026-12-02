@@ -475,15 +475,20 @@ def test_claimed_needs_sources(copy):
     assert any("must cite its sources" in p for p in validate_content(load_content(copy)))
 
 
-def test_grid_completeness(copy):
+def test_grid_allows_partial_profiles_without_placeholder_records(copy):
     c = load_content(copy)
     cells = grid(c)
     assert grid_problems(cells) == []
     assert grid_totals(cells)["by_value"]["unknown"] == 0
     write(copy / "properties" / "delta.md", "---\nname: Delta\n" + forms("delta") + "---\nA new property.\n")
     c = load_content(copy)
-    probs = grid_problems(grid(c))
-    assert len(probs) == 5 and all("delta" in p for p in probs)
+    cells = grid(c)
+    assert validate_content(c) == [] and grid_problems(cells) == []
+    missing = [x for x in cells if x.property == "delta"]
+    assert len(missing) == 5
+    assert all(x.value == "unknown" and not x.recorded_unknown and not x.explained
+               and x.status is None and x.derivation is None and not x.flags for x in missing)
+    assert check_slice(c, c.slices["toy"]).ok
     for s in ("top", "s011", "s110", "s001", "pair"):
         write(copy / "spaces" / s / "delta.md",
               "---\nvalue: unknown\n---\nOpen: nothing is known yet; a proof either way would settle it.\n")
@@ -492,6 +497,35 @@ def test_grid_completeness(copy):
     cells = grid(c)
     assert grid_problems(cells) == []
     assert grid_totals(cells)["by_value"]["unknown"] == 5
+
+
+def test_unknown_value_is_optional_metadata_not_a_researched_problem(copy):
+    sf.open_cell(copy, explained=False)
+    path = copy / "spaces" / "s110" / "delta.md"
+    write(path, "---\nvalue: unknown\n---\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert "delta" not in space_row(c, "s110").derivations
+    write(path, "---\nvalue: unknown\nlean_proof: by trivial\n---\n")
+    assert any("unknown value has no status, lean or lean_proof" in p
+               for p in validate_content(load_content(copy)))
+
+
+def test_source_claim_does_not_make_a_partial_profile_a_disagreement(copy):
+    from topology_by_example.content import References
+    from topology_by_example.pibase import load_pibase
+    from topology_by_example.slices import source_differences
+
+    prop = copy / "properties" / "delta.md"
+    write(prop, "---\nname: Delta\ncross_ids: {pi-base: P000001}\n" + forms("delta") + "---\nDelta.\n")
+    index = copy / "spaces" / "top" / "index.md"
+    index.write_text(index.read_text().replace("---\n", "---\ncross_ids: {pi-base: S000001}\n", 1))
+    refs = References(pibase=load_pibase(FIXTURE.parent / "pibase"))
+    c = load_content(copy)
+    cells = grid(c, refs)
+    cell = next(x for x in cells if (x.space, x.property) == ("top", "delta"))
+    assert cell.value == "unknown" and cell.sources["pi-base#S000001"]["value"] == "true"
+    assert cell.flags == [] and source_differences(c, [cell]) == []
 
 
 def test_unknown_record_must_be_open(copy):
@@ -1393,6 +1427,8 @@ def test_open_cell_explained(copy):
 
 
 def test_open_cell_unexplained_is_still_valid(copy):
+    from topology_by_example.slices import run_check
+
     sf.open_cell(copy, explained=False)
     c = load_content(copy)
     assert validate_content(c) == []
@@ -1400,6 +1436,10 @@ def test_open_cell_unexplained_is_still_valid(copy):
     assert grid_problems(cells) == []
     totals = grid_totals(cells)
     assert totals["open_explained"] == 0 and totals["open_unexplained"] == 1
+    c.slices["toy"] = dataclasses.replace(c.slices["toy"], body="A toy study.")
+    problems, info = run_check(c, None, with_sources=False)
+    assert problems == []
+    assert any("0 researched open questions, 1 currently unknown" in line for line in info)
 
 
 def test_open_cell_in_study_listed_in_rollup(copy):

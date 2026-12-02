@@ -210,6 +210,22 @@ def test_scaffold_check_promote(content, tmp_path):
                for x in validate_content(c))
 
 
+def test_partial_space_is_promotable_without_unknown_files(content, tmp_path):
+    staging = tmp_path / "staging"
+    S.scaffold("partial", "Partial", content=content, staging=staging, wip=None)
+    index = staging / "partial" / "index.md"
+    index.write_text(index.read_text().split("## Definition")[0] + "## Definition\n\nA toy space.\n")
+    write(staging / "partial" / "alpha.md", "---\nvalue: true\nstatus: proved\n---\nToy proof.\n")
+    res = S.check("partial", content=content, staging=staging, with_sources=False)
+    assert res.promotable and res.blocking == [] and res.open_cells == ["gamma"]
+    dest = S.promote("partial", content=content, staging=staging, use_git=False)
+    assert not (dest / "gamma.md").exists()
+    c = load_content(content)
+    assert space_row(c, "partial").get("alpha") is True
+    assert space_row(c, "partial").get("beta") is True
+    assert space_row(c, "partial").get("gamma") is None
+
+
 def test_new_space_cli_refuses_bad_ids(content, tmp_path):
     with pytest.raises(ValueError):
         S.scaffold("Not An Id", "x", content=content, staging=tmp_path / "s", wip=None)

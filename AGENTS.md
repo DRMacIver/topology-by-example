@@ -37,6 +37,10 @@ derived from them (`docs/agents/design.md`).
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (check from a clean build of our library: `rm -rf lean/.lake/build`), and
   `lake lint` must pass. Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+- **Partial space profiles are welcome.** Adding a space does not require settling every property.
+  Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
+  Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
+  Publish only verified claims, and distinguish missing knowledge from researched open questions.
 - **Prose.** Reader-facing prose (the bodies of `content/`) is mathematical exposition for a mathematician, written
   to [`content/STYLE.md`](content/STYLE.md): no project-internal framing (slices, base spaces, rows,
   "asserted"/"derived"), no inline citations (they go in each record's `references`, shown at the bottom of the

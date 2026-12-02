@@ -25,7 +25,7 @@
   <h2 id="diff-h">What is different here</h2>
   <ul class="pillar-list">
     <li><p class="pillar-title">Checked by computer</p>
-      <p>{% if site.drafts %}In a published build every result shown is proved in the Lean proof assistant; this draft build also shows results not yet proved there, labelled “not yet formalised”.{% else %}Every result shown here, each theorem and each property of each space, is proved in the Lean proof assistant and checked against its library of mathematics, Mathlib.{% endif %}
+      <p>{% if site.drafts %}In a published build every result shown is proved in the Lean proof assistant; this draft build also shows results not yet proved there, labelled “not yet formalised”.{% else %}Every theorem and every known property value shown here is proved in the Lean proof assistant and checked against its library of mathematics, Mathlib. A space may have a partial profile: other values are marked “currently unknown”.{% endif %}
       <a href="{{ root }}about.html#lean">What “proved in Lean” means</a></p></li>
     <li><p class="pillar-title">Every combination</p>
       <p>A study takes a few properties and settles every way of choosing which of them a space has: by a space with exactly that combination, or by a theorem showing that there is none.</p></li>

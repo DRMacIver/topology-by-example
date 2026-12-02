@@ -53,8 +53,9 @@ characterization and Bell's characterization of p. Import one when a study clien
 needs it. Its first use includes the public Deferred formalisation index and
 explicit dependency tracking through search and proof export. Such an input is
 not an independent axiom such as CH. We implement no forcing machinery.
-New named spaces still require their full canonical profiles and independent
-mathematical exposition review; composite study recipes can reuse existing spaces
+New named spaces may have partial verified profiles; prioritize the 28 study
+properties and leave other facts currently unknown. Independent mathematical
+exposition review remains required; composite study recipes can reuse existing spaces
 and operators without inventing a named-space page for every expression.
 
 ## Starting point

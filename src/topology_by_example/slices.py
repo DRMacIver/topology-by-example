@@ -1039,8 +1039,8 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
     }
     if cells is not None:
         sl_cells = [x for x in cells if x.property in props and x.space in set(out["spaces"])]
-        # the slice's open cells (a space's value of one of the slice's properties left open), each
-        # with the problem that asks it (None: not yet explained by a recorded problem)
+        # Keep the established API key for unknown study cells. A problem ID denotes
+        # a researched question; None is simply an incomplete profile.
         out["open_cells"] = [{"space": x.space, "property": x.property, "problem": x.problem}
                              for x in sl_cells if x.value == "unknown"]
         out["grid"] = grid_totals(sl_cells)
@@ -1113,8 +1113,8 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
     problems += grid_problems(cells)
     totals = grid_totals(cells)
     info.append(f"grid: {totals['cells']} cells; values {totals['by_value']}; statuses {totals['by_status']}; "
-                f"{totals['flagged']} flagged; open cells: {totals['open_explained']} asked by a problem, "
-                f"{totals['open_unexplained']} not")
+                f"{totals['flagged']} flagged; unknown cells: {totals['open_explained']} researched open questions, "
+                f"{totals['open_unexplained']} currently unknown")
     computed = []
     for s in c.slices.values():
         rep = check_slice(c, s)

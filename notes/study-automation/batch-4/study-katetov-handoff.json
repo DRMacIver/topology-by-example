@@ -1,0 +1,101 @@
+{
+  "parcel": "study-katetov",
+  "status": "worker-verified; independent mathematics/prose review and canonical integration pending",
+  "files": [
+    "lean/TopologyByExample/Wip/StudyKatetov.lean",
+    "staging/theory/study-katetov/nondiscrete-frechet-urysohn-nontrivial-sequence.md",
+    "staging/theory/study-katetov/product-first-countable-not-completely-normal.md",
+    "staging/theory/study-katetov/product-frechet-urysohn-not-completely-normal.md",
+    "staging/theory/study-katetov/recipes.txt",
+    "staging/theory/study-katetov/HANDOFF.json"
+  ],
+  "declarations": [
+    "TopologyByExample.exists_tendsto_ne_of_not_discreteTopology",
+    "TopologyByExample.not_completelyNormalSpace_prod_of_frechetUrysohn",
+    "TopologyByExample.not_completelyNormalSpace_prod_of_frechetUrysohn_left",
+    "TopologyByExample.not_completelyNormalSpace_prod_of_firstCountable",
+    "TopologyByExample.not_completelyNormalSpace_prod_of_firstCountable_left"
+  ],
+  "universes": "Factors use independent universes u and v, including the swapped corollaries. Both generated transfer pages were separately compiled with independent-universe binders.",
+  "checked_targets": [
+    {
+      "pattern": "1111111100000100000100000001",
+      "recipe": "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)"
+    },
+    {
+      "pattern": "1111111100100000000100000001",
+      "recipe": "product(lexicographic-hilbert-cube, pseudo-arc)"
+    },
+    {
+      "pattern": "1111111100100100000100000001",
+      "recipe": "product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)"
+    }
+  ],
+  "checked_target_count": 3,
+  "deviations": [
+    "The sequential-closure lemma already supports the existing Frechet-Urysohn secondary property, so the parcel also registers both stronger transfer orientations. No new spaces or facts about spaces were needed."
+  ],
+  "validation": [
+    {
+      "command": "lake build TopologyByExample.Wip.StudyKatetov",
+      "cwd": "lean",
+      "result": "passed, no warnings"
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.StudyKatetov",
+      "cwd": "lean",
+      "result": "passed"
+    },
+    {
+      "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python work/study-katetov/check.py",
+      "result": "passed; scratch-content full renderer exercised, exact parcel-generated assertions and three full 28-property witnesses emitted; prose lint passed"
+    },
+    {
+      "command": "lake env lean ../work/study-katetov/ContentCheck.lean",
+      "cwd": "lean",
+      "result": "passed, no output"
+    },
+    {
+      "command": "lake env lean ../work/study-katetov/UniverseCheck.lean",
+      "cwd": "lean",
+      "result": "passed, no output"
+    },
+    {
+      "command": "lake env lean ../work/study-katetov/Witnesses.lean",
+      "cwd": "lean",
+      "result": "passed, no output; all three witness conjunctions and existential theorems, with standard-axiom assertions"
+    }
+  ],
+  "artifacts": {
+    "scratch_generator_script": "work/study-katetov/check.py",
+    "witness_source": "work/study-katetov/Witnesses.lean",
+    "witness_manifest": "work/study-katetov/manifest.json",
+    "full_scratch_render": "work/study-katetov/FullContentCheck.lean"
+  },
+  "sha256": {
+    "lean/TopologyByExample/Wip/StudyKatetov.lean": "c2736b75102f2858a15de997f75cacbd6c0927a01771c28fbb7d2a3d972948fc",
+    "staging/theory/study-katetov/nondiscrete-frechet-urysohn-nontrivial-sequence.md": "5d964d7e13942bf61d6890caee7e109091c7d6e441723875f4eda8c0a797068b",
+    "staging/theory/study-katetov/product-first-countable-not-completely-normal.md": "86ced0ee1f56de3613701b6d20739e41950173f8828c93538d8f10f46a603a22",
+    "staging/theory/study-katetov/product-frechet-urysohn-not-completely-normal.md": "891305e1c9b7f8a22783c1ad5a9a9bca58aa58b6c892eb17e5fa648bcb01708c",
+    "lean/TopologyByExample/Theorems/Katetov.lean": "7a7d7c0d6601091fc844fba3a86a720464932427923ea512e683288d0bd4a866",
+    "lean/lake-manifest.json": "5bd59feefab48aded3952081020bcb38595a8096527a19cba8e3f626de84725e",
+    "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "notes/connectedness-separation-study/study.yaml": "1fd11144a1d21216b1a39e6cad8ca45dfdd864880ad87060a5b8430eaf8eb45e",
+    "work/study-katetov/Witnesses.lean": "5d9c18119913478640b3bd81126ac145892e59c892c12711e72c4def48dc5804",
+    "work/study-katetov/ContentCheck.lean": "4165225ea1af0128ce1729d4f6df35f5ca2ac1d4d3f6054fbfedda222e833803",
+    "work/study-katetov/UniverseCheck.lean": "bbcca9ca276ec2ce3d4c4f5fd975a65a33f4312dcc9efd047a86a95e5e031059"
+  },
+  "integration": [
+    "Promote StudyKatetov.lean to Theorems/StudyKatetov.lean (or combine with the existing Katetov file); add its canonical import and documentation.",
+    "Move the three staged Markdown pages into content/theorems/.",
+    "Add recipes.txt entries to the tracked study witness recipes, then refresh the shared study bundle.",
+    "Regenerate canonical content checks and perform the coordinator finishing gate after independent review. No source-layer or difference changes are needed."
+  ],
+  "authorship": "Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "canonical_integration": {
+    "status": "accepted in batch 4; whole-study certificate, build/lint and Python/site checks passed",
+    "module_renames": {
+      "StudyKatetov": "KatetovSequence"
+    }
+  }
+}

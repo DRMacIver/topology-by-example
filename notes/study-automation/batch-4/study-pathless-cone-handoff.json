@@ -1,0 +1,130 @@
+{
+  "status": "complete-worker-checked-awaiting-integration-review",
+  "axioms": "ZFC only; standard-axiom assertions checked for both complete witnesses and existence declarations",
+  "rows": [
+    {
+      "recipe": "lexicographic-dowker-cone",
+      "pattern": "1111111000100000000100000000",
+      "witness": "ConstructionWitnessCertificate.witness0",
+      "existence": "ConstructionWitnessCertificate.existsWitness0"
+    },
+    {
+      "recipe": "product(lexicographic-dowker-cone,hewitt-condensed-corkscrew)",
+      "pattern": "1111010000100000000100000000",
+      "witness": "ConstructionWitnessCertificate.witness1",
+      "existence": "ConstructionWitnessCertificate.existsWitness1"
+    }
+  ],
+  "space": "lexicographic-dowker-cone",
+  "operator": "pathless-cone",
+  "records": {
+    "operators": 1,
+    "transfers": 8,
+    "general_theorems": 2,
+    "spaces": 1
+  },
+  "source_audit": [
+    {
+      "source": "handbook-set-theoretic-topology",
+      "locator": "Chapter 17, pp. 763 and 772",
+      "checked": "Rudin normal non-countably-paracompact ZFC space and P-space assertion; formal construction and zero-dimensionality reused from canonical Rudin modules"
+    },
+    {
+      "source": "handbook-set-theoretic-topology",
+      "locator": "Chapter 18, Corollary 4.3, p. 802",
+      "checked": "Related metric-factor normal-product criterion; the required more general convergent-sequence implication is proved in canonical DowkerProduct and reused, not assumed from the source"
+    }
+  ],
+  "declarations": {
+    "type": "TopologyByExample.LexicographicDowkerCone",
+    "instances": [
+      "T2Space",
+      "CompletelyRegularSpace",
+      "ConnectedSpace",
+      "TotallyPathDisconnectedSpace",
+      "Nontrivial"
+    ],
+    "negatives": [
+      "TopologyByExample.LexicographicDowkerCone.not_normalSpace",
+      "TopologyByExample.LexicographicDowkerCone.not_countablyMetacompactSpace",
+      "TopologyByExample.LexicographicDowkerCone.not_locallyConnectedSpace",
+      "TopologyByExample.LexicographicDowkerCone.not_biconnectedSpace"
+    ],
+    "generic": [
+      "TopologyByExample.PathlessCone.isOpenEmbedding_of",
+      "TopologyByExample.PathlessCone.continuous_height",
+      "TopologyByExample.PathlessCone.isClosedEmbedding_base",
+      "TopologyByExample.PathlessCone.continuous_radial",
+      "TopologyByExample.PathlessCone.locallyConnectedSpace_of",
+      "TopologyByExample.PathlessCone.isClosedEmbedding_slabMap",
+      "TopologyByExample.PathlessCone.countablyParacompactSpace_of_normalSpace",
+      "TopologyByExample.PathlessCone.countablyMetacompactSpace_of",
+      "TopologyByExample.PathlessCone.not_biconnectedSpace"
+    ]
+  },
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.StudyPathlessConeProfile",
+      "result": "passed without warnings",
+      "log": "work/study-pathless-cone/endpoint-build.log"
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.StudyPathlessCone TopologyByExample.Wip.StudyPathlessConeRegular TopologyByExample.Wip.StudyPathlessConeConnected TopologyByExample.Wip.StudyPathlessConeDowker TopologyByExample.Wip.StudyPathlessConeProfile",
+      "result": "all five modules passed",
+      "log": "work/study-pathless-cone/endpoint-lint.log"
+    },
+    {
+      "command": "tools/new_space.py lexicographic-dowker-cone --check --staging work/study-pathless-cone/staging/spaces",
+      "result": "ready to promote; only expected Wip notice and nine currently unknown properties outside study",
+      "log": "work/study-pathless-cone/isolated-staging-check.log"
+    },
+    {
+      "command": "real content_lean.render on scratch content, selected all 50 generated lines for new records; lake build TopologyByExample.Wip.StudyPathlessConeGenerated",
+      "result": "passed without warnings; temporary Wip file removed afterward",
+      "artifact": "work/study-pathless-cone/ContentCheck.parcel.lean"
+    },
+    {
+      "command": "lake env lean ../work/study-pathless-cone/Witnesses.lean",
+      "result": "passed with exit 0 and empty log",
+      "log": "work/study-pathless-cone/witness-build.log",
+      "artifact": "work/study-pathless-cone/Witnesses.lean",
+      "sha256": "ac806193cb69c34b429a72525684d5ab04ad54f933e6b262b2d2771cca430cbc"
+    }
+  ],
+  "input_sha256": {
+    "lean/TopologyByExample/Wip/StudyPathlessCone.lean": "0eae7a3853867a377e140a9aa00704a41c50802eebbc527c9fa4086898f19d07",
+    "lean/TopologyByExample/Wip/StudyPathlessConeConnected.lean": "0369a82073fba4cfd59d94e364b2bcdba516e440e8bb40af9aae77ad7dc87654",
+    "lean/TopologyByExample/Wip/StudyPathlessConeDowker.lean": "92b5f4da8e844a53a9ad53f64a97fdf36dcf8383aaac57ad45f69acf2568ec36",
+    "lean/TopologyByExample/Wip/StudyPathlessConeProfile.lean": "92487e79898cf3f733b54775b7c35e87a72c201162e6ecc86e10022b8ef71ee5",
+    "lean/TopologyByExample/Wip/StudyPathlessConeRegular.lean": "2ec725a100372b233abf533979d56459399423d92d3852aab2d5577ec18e8600",
+    "staging/spaces/lexicographic-dowker-cone/index.md": "c370ebd74163d750f52226e98a24441f888bf1f78f6af7ac7ed7e516ac1be425",
+    "staging/theory/study-pathless-cone/operators/pathless-cone.md": "28f614531861fad316ef70ba324f9a7f4417014cd30f6c5d0dde0fceb5dcced5",
+    "staging/theory/study-pathless-cone/theorems/countably-paracompact-closed-sequence-criterion.md": "d72d3f1e6e61ea7b36f811f795eb3424d275fa40b30bb0a45ef24f2c2a2be304",
+    "staging/theory/study-pathless-cone/theorems/normal-product-convergent-sequence.md": "941468bfa3fbce974f293dd8b4f819be5c1feec260d470ece4da59e0b3a5c5e8",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-completely-regular.md": "ac5fb7518caf33037e25013db9e27ed3202163b26e53753b3af9ea333e0f9c62",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-connected.md": "6b9926e3a7474a66e89bd247ae582c313a1061f7f6b235ae7451a49e3a8a2521",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-countably-metacompact-reflection.md": "8fb165ceaede6e38a3eab6a3d54971edb05bc1a736cabfe7dda3d63d74d02922",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-locally-connected-reflection.md": "c687d55e9a1844bcedf1b5a2589983a573ad29643f7c78bf99e30a7912803916",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-normal-reflection.md": "e4e7b0d6bdf03ae5982617d6b8c6d47caa961bc637124d1146a0a14b8b9c0d7f",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-not-biconnected.md": "d75a23abe04fd55028ded3b71cac6e174d2edcc79a67a23829c9cdfb6619112b",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-paths.md": "e16b7ed206043083a29335a557cf8e2ac43e10fbab3a65a14a22fc9b3bf6cc0b",
+    "staging/theory/study-pathless-cone/theorems/pathless-cone-t2.md": "8136a6fda7f7f011da18007f644aac7dff61469aef7644e84f3b6c15bcfff757"
+  },
+  "integration": [
+    "Promote five Wip files, updating their inter-module imports and the space lean.module; suggested PathlessCone*.lean under Theorems and LexicographicDowkerCone.lean under Spaces.",
+    "Promote operator, eight transfer pages and two existing-theorem exposition pages before space; add imports to library root and map README.",
+    "No direct value records are needed: all 28 study cells derive from the operator and current Rudin facts. Nine other main-property cells remain currently unknown under updated owner policy.",
+    "Add both recipes to the study witness integration; second product needs no separately published space unless desired.",
+    "Independent mathematics/prose review and global integration gates remain coordinator responsibilities."
+  ],
+  "canonical_integration": {
+    "status": "accepted in batch 4; whole-study certificate, build/lint and Python/site checks passed",
+    "module_renames": {
+      "TopologyByExample.Wip.StudyPathlessCone": "TopologyByExample.Theorems.PathlessCone",
+      "TopologyByExample.Wip.StudyPathlessConeRegular": "TopologyByExample.Theorems.PathlessConeRegular",
+      "TopologyByExample.Wip.StudyPathlessConeConnected": "TopologyByExample.Theorems.PathlessConeConnected",
+      "TopologyByExample.Wip.StudyPathlessConeDowker": "TopologyByExample.Theorems.PathlessConeDowker",
+      "TopologyByExample.Wip.StudyPathlessConeProfile": "TopologyByExample.Spaces.LexicographicDowkerCone"
+    }
+  }
+}

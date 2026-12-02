@@ -225,10 +225,15 @@ public import TopologyByExample.Spaces.LambdaRemainderDensity
 public import TopologyByExample.Spaces.LambdaRemainderDiagonal
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
+public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LongLexicographicOrder
+public import TopologyByExample.Spaces.LongLexicographicOrdinals
+public import TopologyByExample.Spaces.LongLexicographicPaths
+public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
@@ -729,6 +734,7 @@ public import TopologyByExample.Theorems.InverseLimitConjugacy
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
+public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
@@ -845,6 +851,10 @@ public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.PathlessCone
+public import TopologyByExample.Theorems.PathlessConeConnected
+public import TopologyByExample.Theorems.PathlessConeDowker
+public import TopologyByExample.Theorems.PathlessConeRegular
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
@@ -2221,6 +2231,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
+-- pathless-cone
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.PathlessCone X) :=
+    inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X × Y) :=
@@ -2508,6 +2522,8 @@ noncomputable example : TopologicalSpace TopologyByExample.KnasterKuratowskiFan 
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- left-ray-omega-plus-one
 noncomputable example : TopologicalSpace (Topology.WithUpper ((WithTop ℕ)ᵒᵈ)) := inferInstance
+-- lexicographic-dowker-cone
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicDowkerCone := inferInstance
 -- lexicographic-hilbert-cube
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicHilbertCube := inferInstance
 -- lexicographic-integer-omega-one
@@ -2524,6 +2540,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.LineWithOrigins Bool
 noncomputable example : TopologicalSpace (TopologyByExample.LineWithOrigins ℝ) := inferInstance
 -- long-circle
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay) := inferInstance
+-- long-lexicographic-product
+noncomputable example : TopologicalSpace TopologyByExample.LongLexicographicProduct := inferInstance
 -- long-line
 noncomputable example : TopologicalSpace TopologyByExample.LongLine := inferInstance
 -- long-ray
@@ -6278,6 +6296,9 @@ assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetac
 -- countably-metacompact-open-envelopes-converse: Countable metacompactness from open envelopes
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_envelopes
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_envelopes
+-- countably-paracompact-closed-sequence-criterion: Ishikawa's closed-sequence criterion for countable paracompactness
+noncomputable example := @TopologyByExample.countablyParacompactSpace_iff_exists_open_iInter_closure_eq_empty
+assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_exists_open_iInter_closure_eq_empty
 -- countably-paracompact-decreasing-closed-sets: Decreasing closed sets with empty intersection in a countably paracompact space
 noncomputable example := @TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
 assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
@@ -7118,6 +7139,9 @@ assert_standard_axioms TopologyByExample.exists_isClosedEmbedding_nat_of_not_cou
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- nondiscrete-frechet-urysohn-nontrivial-sequence: A nondiscrete Fréchet–Urysohn space has a nontrivial convergent sequence
+noncomputable example := @TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
+assert_standard_axioms TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
 -- nonempty-subsingleton-implies-dispersion-point: The unique point of a one-point space is a dispersion point
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.HasDispersionPoint X :=
@@ -7138,6 +7162,9 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [T2Space X] [SigmaComp
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
     TopologyByExample.fullyT4Space_of_normalSpace_of_paracompactSpace
+-- normal-product-convergent-sequence: A convergent sequence in a normal product forces countable paracompactness
+noncomputable example := @TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
+assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
 -- normal-products-countably-compact-factors: The countable compactness obstruction for normal products
 noncomputable example := @TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
 assert_standard_axioms TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
@@ -7709,6 +7736,38 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
+-- pathless-cone-completely-regular: Uniform cones with lexicographic height preserve complete regularity
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
+    CompletelyRegularSpace (TopologyByExample.PathlessCone X) :=
+    inferInstance
+-- pathless-cone-connected: Uniform cones with lexicographic height are connected
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace (TopologyByExample.PathlessCone X))) :=
+    inferInstance
+-- pathless-cone-countably-metacompact-reflection: Countable metacompactness of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.countablyMetacompactSpace_of
+-- pathless-cone-locally-connected-reflection: Local connectedness of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyConnectedSpace (TopologyByExample.PathlessCone X)) → (LocallyConnectedSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.locallyConnectedSpace_of
+-- pathless-cone-normal-reflection: Normality of a lexicographic cone forces countable paracompactness of its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((NormalSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.CountablyParacompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.countablyParacompactSpace_of_normalSpace
+-- pathless-cone-not-biconnected: Uniform lexicographic cones over nonempty Hausdorff spaces are not biconnected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T2Space X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.PathlessCone X)) → False) :=
+    fun h hb ↦ by let := h; exact TopologyByExample.PathlessCone.not_biconnectedSpace hb
+-- pathless-cone-paths: Uniform cones with lexicographic height preserve total path disconnectedness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone X) :=
+    inferInstance
+-- pathless-cone-t2: Uniform cones with lexicographic height preserve the Hausdorff property
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T2Space (TopologyByExample.PathlessCone X) :=
+    inferInstance
 -- peano-continua-arc-connected: Peano continua are arc connected
 noncomputable example := @TopologyByExample.Peano.arcConnectedSpace
 assert_standard_axioms TopologyByExample.Peano.arcConnectedSpace
@@ -7878,6 +7937,15 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((FirstCountableTopology (X × Y)) → (FirstCountableTopology X)) :=
     fun _ ↦ TopologyByExample.firstCountableTopology_of_prod_left (Y := Y)
+-- product-first-countable-not-completely-normal: A nondiscrete first-countable factor obstructs complete normality
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T1Space Y) → (FirstCountableTopology Y) → (CompletelyNormalSpace (X × Y)) → (PerfectlyNormalSpace X) ∨ (DiscreteTopology Y)) ∧ ((T1Space X) → (FirstCountableTopology X) → (CompletelyNormalSpace (X × Y)) → (PerfectlyNormalSpace Y) ∨ (DiscreteTopology X)) :=
+    ⟨fun _ _ h ↦ by
+  by_contra! hbad
+  exact TopologyByExample.not_completelyNormalSpace_prod_of_firstCountable hbad.1 hbad.2 h,
+ fun _ _ h ↦ by
+  by_contra! hbad
+  exact TopologyByExample.not_completelyNormalSpace_prod_of_firstCountable_left hbad.1 hbad.2 h⟩
 -- product-first-countable-second-factor: If a product is first countable and its first factor is nonempty, its second factor is first countable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((FirstCountableTopology (X × Y)) → (FirstCountableTopology Y)) :=
@@ -7886,6 +7954,15 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] :
     FirstCountableTopology (X × Y) :=
     inferInstance
+-- product-frechet-urysohn-not-completely-normal: A nondiscrete Fréchet–Urysohn factor obstructs complete normality
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T1Space Y) → (FrechetUrysohnSpace Y) → (CompletelyNormalSpace (X × Y)) → (PerfectlyNormalSpace X) ∨ (DiscreteTopology Y)) ∧ ((T1Space X) → (FrechetUrysohnSpace X) → (CompletelyNormalSpace (X × Y)) → (PerfectlyNormalSpace Y) ∨ (DiscreteTopology X)) :=
+    ⟨fun _ _ h ↦ by
+  by_contra! hbad
+  exact TopologyByExample.not_completelyNormalSpace_prod_of_frechetUrysohn hbad.1 hbad.2 h,
+ fun _ _ h ↦ by
+  by_contra! hbad
+  exact TopologyByExample.not_completelyNormalSpace_prod_of_frechetUrysohn_left hbad.1 hbad.2 h⟩
 -- product-fully-t4-first-factor: A fully T₄ product with nonempty second factor has fully T₄ first factor
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((TopologyByExample.FullyT4Space (X × Y)) → (TopologyByExample.FullyT4Space X)) :=
@@ -14556,6 +14633,27 @@ example : ¬(LocallyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay))
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
+-- long-lexicographic-product: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLexicographicProduct) :=
+    TopologyByExample.LongLexicographicProduct.not_biconnectedSpace
+-- long-lexicographic-product: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.LongLexicographicProduct :=
+    inferInstance
+-- long-lexicographic-product: connected = true
+example : PreconnectedSpace TopologyByExample.LongLexicographicProduct :=
+    inferInstance
+-- long-lexicographic-product: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.LongLexicographicProduct :=
+    inferInstance
+-- long-lexicographic-product: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.LongLexicographicProduct :=
+    inferInstance
+-- long-lexicographic-product: normal = false
+example : ¬(NormalSpace TopologyByExample.LongLexicographicProduct) :=
+    TopologyByExample.LongLexicographicProduct.not_normalSpace
+-- long-lexicographic-product: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongLexicographicProduct :=
+    inferInstance
 -- long-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LongLine = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.longLine
@@ -19505,6 +19603,12 @@ example : Nonempty TopologyByExample.KnasterKuratowskiFan :=
 -- Condition nonempty of left-ray-omega-one
 example : Nonempty TopologyByExample.LeftRay :=
     ⟨(⊥ : TopologyByExample.LeftRay)⟩
+-- Condition nonempty of lexicographic-dowker-cone
+example : Nonempty TopologyByExample.LexicographicDowkerCone :=
+    inferInstance
+-- Condition nontrivial of lexicographic-dowker-cone
+example : Nontrivial TopologyByExample.LexicographicDowkerCone :=
+    inferInstance
 -- Condition nonempty of lexicographic-hilbert-cube
 example : Nonempty TopologyByExample.LexicographicHilbertCube :=
     inferInstance
@@ -19525,6 +19629,12 @@ example : Nonempty (OnePoint TopologyByExample.OpenLongRay) :=
     inferInstance
 -- Condition nontrivial of long-circle
 example : Nontrivial (OnePoint TopologyByExample.OpenLongRay) :=
+    inferInstance
+-- Condition nonempty of long-lexicographic-product
+example : Nonempty TopologyByExample.LongLexicographicProduct :=
+    inferInstance
+-- Condition nontrivial of long-lexicographic-product
+example : Nontrivial TopologyByExample.LongLexicographicProduct :=
     inferInstance
 -- Condition nonempty of long-line
 example : Nonempty TopologyByExample.LongLine :=

@@ -700,6 +700,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   whenever its open extension is biconnected.
 - `TopologyByExample/Theorems/CountablyCompactRegular.lean`: a first countable, countably compact
   Hausdorff space is regular (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`).
+- `TopologyByExample/Theorems/KatetovSequence.lean`: the nondiscrete Fréchet–Urysohn
+  and first-countable specializations of Katětov’s obstruction, in both factor orientations.
 - `TopologyByExample/Theorems/Katetov.lean`: Katětov's theorem: if `X × Y` is completely normal
   and `Y` has a nontrivial convergent sequence, every closed set of `X` is a Gδ; so `X × Y` is not
   completely normal when `X` is not perfectly normal.
@@ -1680,3 +1682,16 @@ collects the general statements used by the exposition.
 real Luzin lemmas. `Spaces/GenericLuzinSpace.lean` constructs its CH example;
 `GenericLuzinSelection.lean` passes from enumerated ambient covers to arbitrary
 omega covers and proves Rothberger selection in every finite power.
+
+`Spaces/LongLexicographicOrder.lean`, `LongLexicographicPaths.lean`,
+`LongLexicographicOrdinals.lean` and `LongLexicographicProduct.lean` construct
+the long sum of lexicographic Hilbert-cube blocks and its compact endpoint
+extension. Their product is connected, locally connected, totally path
+disconnected, countably compact and nonnormal. Closed block-minimum embeddings
+reduce nonnormality to the ordinal product.
+
+`Theorems/PathlessCone.lean` and its `Regular`, `Connected` and `Dowker`
+companions construct the uniform cone with lexicographic Hilbert cube height,
+including the empty-base case. They prove separation, connectedness,
+pathlessness and reflection of local connectedness and covering properties.
+`Spaces/LexicographicDowkerCone.lean` specializes it to Rudin’s space.

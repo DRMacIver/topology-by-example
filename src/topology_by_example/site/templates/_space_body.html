@@ -52,7 +52,7 @@
   <{{ h2 }} id="{{ A('facts-h') }}">Facts</{{ h2 }}>
   <ul class="facts-list">
   {% for cell in facts %}
-    <li>{{ site.predicate(cell.property, cell.value != "false", root=root, initial=true) }}{% if cell.value == "independent" %} (independent of ZFC){% endif %} — <a href="#{{ A('p-' ~ cell.property) }}">{{ site.how_text(cell) }}</a>{{ site.draft_html(cell.status) }}{{ site.witness_only_html(cell) }}</li>
+    <li>{% if cell.value == "unknown" %}Whether {{ site.predicate(cell.property, true, subject="it", root=root) }}{% else %}{{ site.predicate(cell.property, cell.value != "false", root=root, initial=true) }}{% endif %}{% if cell.value == "independent" %} (independent of ZFC){% endif %} — <a href="#{{ A('p-' ~ cell.property) }}">{{ site.how_text(cell) }}</a>{{ site.draft_html(cell.status) }}{{ site.witness_only_html(cell) }}</li>
   {% endfor %}
   </ul>
 </section>
@@ -99,7 +99,7 @@
           <div class="conditional-proof">{{ site.conditional_proof_html(rid, p, cs.axioms, root) }}</div>
         </li>{% endfor %}</ul>
     {% elif d is none %}
-      <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% elif cell.recorded_unknown %}An open question.{% else %}Not yet settled.{% endif %}</p>
+      <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% else %}Currently unknown here. No verified value is recorded.{% endif %}</p>
     {% elif d.asserted and d.family %}{% set fv = site.family_of_value(d.family) %}
       <p class="how">Proved for every space of the family{% if fv.when %} when {{ site.when_html(fv.family, fv.when) }}{% endif %}: <a href="{{ root }}{{ site.href('family', fv.family, site.family_value_anchor(fv.id)) }}">the proof</a>.{% if site.lean_href("value", rid ~ "/" ~ p, root) %} {{ site.see_lean("value", rid ~ "/" ~ p, root) }}{% endif %}</p>
     {% elif d.asserted %}

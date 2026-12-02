@@ -1,5 +1,6 @@
 """Conditional transfer proofs stay derived, checked, and visible in publishing builds."""
 import dataclasses
+import re
 import shutil
 import subprocess
 import sys
@@ -101,7 +102,7 @@ assert 'Derived case of pair/beta' in render(load_content(Path(sys.argv[1])))
                     str(Path(__file__).resolve().parents[1] / 'src')], check=True)
 
 
-def test_unverified_branch_not_published(conditional_sum):
+def test_unverified_branch_not_published(conditional_sum, tmp_path):
     p = conditional_sum / 'spaces/s001/beta.md'
     p.write_text(p.read_text().replace('value: true, status: lean, lean: Toy.decl',
                                       'value: true, status: proved'))
@@ -110,7 +111,15 @@ def test_unverified_branch_not_published(conditional_sum):
     pub = lean_only(c)
     assert not derived_cases(pub, 'pair', 'beta')
     listed, _ = listed_spaces(pub, ['top','s011','s110','s001','pair'])
-    assert 'pair' not in listed
+    assert 'pair' in listed and 's001' in listed
+    for axiom in ('toy-axiom', '~toy-axiom'):
+        assert space_row(pub, 'pair', [axiom]).get('beta') is None
+    built = build_site(tmp_path / 'site', conditional_sum, with_sources=False)
+    assert built.site.cell[('pair', 'beta')].value == 'unknown'
+    page = (built.out / 'spaces/pair.html').read_text()
+    sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>', page, re.S).group(0)
+    assert 'Currently unknown here' in sec
+    assert 'Independent of ZFC' not in sec and 'conditional-proof' not in sec
 
 
 def test_branch_proofs_generated_and_rendered(conditional_sum, tmp_path):
@@ -160,7 +169,7 @@ def test_conditional_existence_does_not_establish_zfc_independence(conditional_s
     assert space_row(c, 'pair', ['~toy-axiom']).contradictions
 
 
-def test_unverified_side_condition_not_published(conditional_sum):
+def test_unverified_side_condition_not_published(conditional_sum, tmp_path):
     sf.write(conditional_sum / 'conditions.yaml', sf.NONEMPTY_CONDITION.replace('nonempty', 'pointed'))
     p = conditional_sum / 'spaces/s011/index.md'
     p.write_text(p.read_text().replace('construction: base',
@@ -174,7 +183,15 @@ def test_unverified_side_condition_not_published(conditional_sum):
     assert not pub.spaces['s011'].conditions
     assert not derived_cases(pub, 'pair', 'beta')
     listed, _ = listed_spaces(pub, ['top', 's011', 's110', 's001', 'pair'])
-    assert 'pair' not in listed
+    assert 'pair' in listed and 's011' in listed
+    for axiom in ('toy-axiom', '~toy-axiom'):
+        assert space_row(pub, 'pair', [axiom]).get('beta') is None
+    built = build_site(tmp_path / 'site', conditional_sum, with_sources=False)
+    assert built.site.cell[('pair', 'beta')].value == 'unknown'
+    page = (built.out / 'spaces/pair.html').read_text()
+    sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>', page, re.S).group(0)
+    assert 'Currently unknown here' in sec
+    assert 'Independent of ZFC' not in sec and 'conditional-proof' not in sec
 
 
 def test_contextual_backward_transfer_is_not_advertised(conditional_sum):

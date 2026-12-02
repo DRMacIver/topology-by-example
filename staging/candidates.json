@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "study": "connectedness-separation-covering",
+  "status": "Construction-lead registry. Integrated entries have checked targets; research candidates have only expected targets, which are not property facts or study resolutions.",
+  "policy": "Space profiles may remain partial. Source claims stay claimed; only Lean-checked facts enter verified search. Missing cells need no open-problem record.",
+  "candidates": [
+    {
+      "space": "long-lexicographic-product",
+      "stage": "integrated-verified",
+      "assumptions": [],
+      "package": "long-lexicographic-product",
+      "evidence": "notes/literature-index/theorem-hunt/summary.json",
+      "record": "content/spaces/long-lexicographic-product/index.md",
+      "checked_targets": [
+        {
+          "pattern": "0000011000100100000000000001",
+          "recipe": "product(long-lexicographic-product, indiscrete-pair)"
+        },
+        {
+          "pattern": "1111111000000100000100000001",
+          "recipe": "sum(long-lexicographic-product, discrete-reals)"
+        },
+        {
+          "pattern": "1111111000100000000100000001",
+          "recipe": "product(long-lexicographic-product, pseudo-arc)"
+        },
+        {
+          "pattern": "1111111000100100000100000001",
+          "recipe": "long-lexicographic-product"
+        }
+      ],
+      "acceptance": "notes/study-automation/batch-4/verification.json",
+      "completed_proof_obligations": [
+        "Generalize the long-ray ordered construction to the existing K block.",
+        "Prove closed block-minimum embeddings, compact initial intervals and path reflection.",
+        "Use existing product and operator rules for all four patterns."
+      ]
+    },
+    {
+      "space": "lexicographic-dowker-cone",
+      "stage": "integrated-verified",
+      "assumptions": [],
+      "package": "pathless-height-cone",
+      "evidence": "notes/literature-index/theorem-hunt/summary.json",
+      "record": "content/spaces/lexicographic-dowker-cone/index.md",
+      "checked_targets": [
+        {
+          "pattern": "1111010000100000000100000000",
+          "recipe": "product(lexicographic-dowker-cone, hewitt-condensed-corkscrew)"
+        },
+        {
+          "pattern": "1111111000100000000100000000",
+          "recipe": "lexicographic-dowker-cone"
+        }
+      ],
+      "acceptance": "notes/study-automation/batch-4/verification.json",
+      "completed_proof_obligations": [
+        "Generalize the uniform-cone carrier and topology to a pointed compact connected height.",
+        "Prove height projection and closed-slice/subproduct interfaces.",
+        "Reuse the existing Dowker base and countablyParacompactSpace_of_normalSpace_prod_of_tendsto on the closed positive-height product; no new general Dowker product theorem is required."
+      ]
+    },
+    {
+      "space": "suslin-cantor-cone",
+      "stage": "research-candidate",
+      "assumptions": [
+        "diamond"
+      ],
+      "package": "suslin-cantor-cone",
+      "evidence": "notes/literature-index/theorem-hunt/summary.json",
+      "expected_targets": [
+        {
+          "pattern": "1111111111100000000100000001",
+          "recipe": "suslin-cantor-cone"
+        }
+      ],
+      "proof_obligations": [
+        "Reuse and finish the staged nowhere-separable Suslin line; extract and prove compactness of a nondegenerate closed bounded interval. Do not assume the staged line itself is compact.",
+        "Specialize the shared pointed-height quotient/cone interface and perfectness transfer."
+      ],
+      "record": "staging/spaces/suslin-cantor-cone/index.md"
+    },
+    {
+      "space": "good-dowker-manifold",
+      "stage": "research-candidate",
+      "assumptions": [
+        "constructibility"
+      ],
+      "package": "good-dowker-manifold",
+      "evidence": "notes/literature-index/theorem-hunt/summary.json",
+      "expected_targets": [
+        {
+          "pattern": "0000011100000110000000000000",
+          "recipe": "sum(good-dowker-manifold, odd-even)"
+        },
+        {
+          "pattern": "0000011100000111000000000000",
+          "recipe": "sum(good-dowker-manifold, deleted-integer)"
+        },
+        {
+          "pattern": "0000011100111111000000000000",
+          "recipe": "product(good-dowker-manifold, indiscrete-reals)"
+        },
+        {
+          "pattern": "1111111100000100000000000000",
+          "recipe": "sum(good-dowker-manifold, long-circle)"
+        },
+        {
+          "pattern": "1111111100000111000000000000",
+          "recipe": "sum(good-dowker-manifold, plane)"
+        },
+        {
+          "pattern": "1111111100111111000000000000",
+          "recipe": "good-dowker-manifold"
+        }
+      ],
+      "proof_obligations": [
+        "Expand the construction sketch into a self-contained definition, including the ordinal topology and Prüfer attachment charts; formalize the set-theoretic assumption.",
+        "State the required combinatorial assumption and record a cited sufficient consistent context.",
+        "Formalize the ordinal base, Prüfer attachments, the closed embedding and ambient normality.",
+        "Check the source’s abbreviated chart and final separation arguments during formalisation."
+      ],
+      "record": "staging/spaces/good-dowker-manifold/index.md"
+    },
+    {
+      "space": "solomon-scattered",
+      "stage": "research-candidate",
+      "assumptions": [],
+      "package": "solomon-scattered",
+      "evidence": "notes/study-automation/solomon-candidate.md",
+      "expected_targets": [
+        {
+          "pattern": "1111111000000000000111010000",
+          "recipe": "solomon-scattered"
+        }
+      ],
+      "proof_obligations": [
+        "Formalize the maximal almost-disjoint reflected sequence families and the actual three-layer topology.",
+        "Prove the source properties: Hausdorff, completely regular, scattered, not zero-dimensional.",
+        "Check and formalize the additional total-separation, nonnormality and countable-metacompactness obstruction arguments."
+      ],
+      "record": "staging/spaces/solomon-scattered/index.md"
+    }
+  ],
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

@@ -384,7 +384,7 @@ class Value:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
-    #: for an unknown value: the open problem that asks it (``None``: an unexplained open question)
+    #: for an unknown value: an optional researched open problem (``None``: currently unknown)
     problem: str | None = None
 
     @property
@@ -2971,10 +2971,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             if pid not in c.properties:
                 problems.append(f"{vw}: unknown property {pid!r}")
             if v.value == "unknown":
-                if v.status is not None or v.lean is not None:
-                    problems.append(f"{vw}: an unknown (open) value has no status or lean")
-                if len(v.body.strip()) < 20:
-                    problems.append(f"{vw}: an unknown value needs a note saying what is known and what would settle it")
+                if v.status is not None or v.lean is not None or v.lean_proof is not None:
+                    problems.append(f"{vw}: an unknown value has no status, lean or lean_proof")
                 if v.problem is not None:
                     pr = c.open_problems.get(v.problem)
                     if pr is None:
@@ -3750,8 +3748,6 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                         bv = _BOOK_VALUE.get(str(m.status), str(m.status))
                         sources[f"{edition}#{n}"] = {"value": bv, "marks": dict(m.marks)}
                         _flag_book(f"{edition}#{n}", bv, book_notion(c, row, p, value), flags)
-            if value == "unknown" and not recorded_unknown:
-                flags.append("unrecorded unknown")
             cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags,
                               v.problem if recorded_unknown else None,
                               sp.family is not None and value != "unknown" and (pid in only or d is None), cases))
@@ -3762,8 +3758,8 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
     """The facts of a space: every secondary property whose value for it is known (asserted in a
     value file of the space, or derived through the theorems), as cells (``sources`` and ``flags``
     empty), positive values first, then negative and independent ones, each group in content
-    order. A secondary property with no known value is simply absent (the grid rule does not apply
-    to secondary properties); an explicit ``value: unknown`` file is listed as ``unknown``."""
+    order. A secondary property with no known value is simply absent; an explicit
+    ``value: unknown`` file is listed as ``unknown``."""
     axioms = tuple(axioms)
     sp = c.spaces[sid]
     row = space_row(c, sid, axioms)
@@ -3820,11 +3816,9 @@ def _flag_book(source: str, theirs: str, ours: str, flags: list[str]) -> None:
 
 
 def _flag(source: str, theirs: str, ours: str, flags: list[str]) -> None:
-    if theirs == "unknown":
+    if theirs == "unknown" or ours == "unknown":
         return
-    if ours == "unknown":
-        flags.append(f"{source} says {theirs}, we have unknown")
-    elif theirs in ("true", "false") and ours in ("true", "false"):
+    if theirs in ("true", "false") and ours in ("true", "false"):
         if theirs != ours:
             flags.append(f"{source} says {theirs}, we say {ours}")
     elif theirs != ours:
@@ -3866,16 +3860,19 @@ def grid_totals(cells: Iterable[Cell]) -> dict:
         "flagged": sum(1 for c in cells if c.flags),
         # cells of members of families shown for the witness only (not for every parameter of the hypothesis)
         "witness_only": sum(1 for c in cells if c.witness_only),
-        # open cells: those a recorded open problem asks, and the others
+        # Keep the established API keys: researched open problems and other unknown cells.
         "open_explained": sum(1 for c in cells if c.explained),
         "open_unexplained": sum(1 for c in cells if c.value == "unknown" and not c.explained),
     }
 
 
 def grid_problems(cells: Iterable[Cell]) -> list[str]:
-    """Completeness: an unknown cell must be recorded explicitly."""
-    return [f"spaces/{c.space}: {c.property} is unknown and not recorded as an open question"
-            for c in cells if c.value == "unknown" and not c.recorded_unknown]
+    """Partial profiles are valid: absent cells need no placeholder or open problem.
+
+    Retained for callers of the former completeness check. Record validation and
+    study checks enforce correctness and the coordinates their certificates need.
+    """
+    return []
 
 
 def main(argv: list[str] | None = None) -> int:

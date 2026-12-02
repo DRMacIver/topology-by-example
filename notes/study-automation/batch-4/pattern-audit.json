@@ -1,0 +1,21 @@
+{
+  "baseline_zfc": 436,
+  "replayed_zfc": 445,
+  "additional_conditional_preserved": 5,
+  "new_zfc_patterns": [
+    "0000011000100100000000000001",
+    "1111010000100000000100000000",
+    "1111111000000100000100000001",
+    "1111111000100000000100000000",
+    "1111111000100000000100000001",
+    "1111111000100100000100000001",
+    "1111111100000100000100000001",
+    "1111111100100000000100000001",
+    "1111111100100100000100000001"
+  ],
+  "lost_patterns": [],
+  "conditional_overlap": [],
+  "remaining_after_acceptance": 627,
+  "status": "Exact pattern comparison passed; kernel verification recorded separately.",
+  "authorship": "Written by Codex (OpenAI\u2019s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

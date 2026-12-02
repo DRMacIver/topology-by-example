@@ -474,3 +474,15 @@ product(deleted-radius, integer-broom)
 product(gao-space, radial-plane)
 product(integer-broom, radial-plane)
 product(nested-interval, uniform-corkscrew-cone)
+
+sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)
+product(lexicographic-hilbert-cube, pseudo-arc)
+product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)
+
+long-lexicographic-product
+product(long-lexicographic-product, indiscrete-pair)
+sum(long-lexicographic-product, discrete-reals)
+product(long-lexicographic-product, pseudo-arc)
+
+lexicographic-dowker-cone
+product(lexicographic-dowker-cone, hewitt-condensed-corkscrew)
