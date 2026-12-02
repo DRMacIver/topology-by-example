@@ -51,7 +51,7 @@ def study(tmp_path):
 def renderers(monkeypatch):
     calls = {'generate': 0, 'verify': 0}
 
-    def generate(content, properties, inventory, *, module_prefix):
+    def generate(content, properties, inventory, *, module_prefix, **kwargs):
         calls['generate'] += 1
         candidates = sorted(row['pattern'] for row in inventory['rows'])
         witnesses = [{'pattern': row['pattern'], 'recipe': row['verified_witnesses'][0],
@@ -72,15 +72,18 @@ def renderers(monkeypatch):
         calls['verify'] += 1
         # A fake compiler is deliberately a test boundary, never a real proof.
         p = Path(output_dir) / 'verification.json'
-        identity = {'manifest_sha256': json_digest(manifest)}
+        proof = json_digest({k: v for k, v in manifest.items() if k != 'input_sha256'})
+        identity = {'manifest_sha256': json_digest(manifest), 'proof_sha256': proof}
         old = json.loads(p.read_text()) if p.exists() else {}
         result = {'status': 'lean-verified', 'identity': identity,
-                  'reused': old.get('identity') == identity, 'checks': [{'returncode': 0}]}
+                  'reused': old.get('identity', {}).get('proof_sha256') == proof, 'checks': [{'returncode': 0}]}
         p.write_text(json.dumps(result))
+        (Path(output_dir) / 'CurrentInterface.lean').write_text(kwargs['interface_source'])
         return result
 
     monkeypatch.setattr(module, 'generate', generate)
     monkeypatch.setattr(module, 'verify_bundle', verify)
+    monkeypatch.setattr(module, 'render_interface', lambda c, m: '-- simulated interface\n')
     return calls
 
 
@@ -321,3 +324,21 @@ def test_output_lock_refuses_competing_writer(study, toy, tmp_path, renderers):
     assert not (out / 'run.json').exists()
     run(study, out, toy)
     assert witnessed(out) == {'101', '011', '110'}
+
+
+def test_unrelated_conditional_addition_replays_current_content_reuses_proof(
+        study, toy, tmp_path, renderers):
+    out = tmp_path / 'run'
+    first = run(study, out, toy, verify=True)
+    from topology_by_example.content import Axiom, Reference
+    toy.axioms['a'] = Axiom('a', 'A', 'A', 'Cited consistency.', '', Path('/tmp/a'),
+        lean='Toy.A', references=(Reference('toy', 'consistency'),))
+    toy.spaces['conditional'] = replace(toy.spaces['s001'], id='conditional', requires=('a',))
+    second = run(study, out, toy, verify=True)
+    assert first['input_sha256'] != second['input_sha256']
+    assert first['canonical_input_sha256'] != second['canonical_input_sha256']
+    assert first['generation']['manifest_sha256'] != second['generation']['manifest_sha256']
+    assert second['verification']['reused']
+    assert second['status'] == 'lean-verified'
+    assert second['counts']['checked_patterns'] == first['counts']['checked_patterns']
+    assert renderers == {'generate': 2, 'verify': 2}

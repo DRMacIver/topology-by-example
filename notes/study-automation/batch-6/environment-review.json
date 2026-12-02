@@ -1,0 +1,51 @@
+{
+  "status": "approved",
+  "reviewer": "formal_long_product",
+  "scope": "Independent read of helper implementations, closure projection, pinned Lean loader/parser correspondence, and mutation/corruption tests. No reviewer edits, builds or tests.",
+  "files": {
+    "tools/study_lean_environment.py": "a74fc93918a1db647dd871788388d719c38ba98db5b88dfa329dfbe52a68ca5a",
+    "tools/study_lean_imports.lean": "62712862302fd452eb7bdcf5e807fa2224d217127ac675aa043c5278afd0da6c",
+    "tests/test_study_lean_environment.py": "929976ed91667159aa2f16c0c93ae7b45b47ff7900dae2318311fc58df72d802"
+  },
+  "findings": [],
+  "resolved_findings": [
+    "Bind decisive failed public/meta/import lookahead beyond ParseImports atomic rollback point, plus exact source size for EOF; source prefix compared against the actual hashed bytes.",
+    "Resolve the Lake launcher with PATH relative to subprocess cwd, execute that absolute path, and hash both launcher and pinned Lake/compiler bytes."
+  ],
+  "checked_properties": [
+    "Lean-native fresh header parsing preserves module/meta/public/all flags and implicit imports, recursively resolves source/compiled paths, fails for missing first-namespace-root resolution, and does not scan import-like strings in bodies.",
+    "Duplicate real source/artifact candidates are rejected; aliases of the same resolved file are permitted and paths/targets remain bound.",
+    "Every reachable source and all present .olean/.olean.server/.olean.private/.ir/.ir.sig bytes are hashed. Module-system server/private companions and incomplete IR pairs fail closed.",
+    "Source/config/compiler/native content changes invalidate identities independently of restored mtime. Snapshot-local reads and final stamps guard concurrent mutations.",
+    "Root and package configuration, executable config caches, setup options/plugins, native directories/libraries/injections, helper imports, actual toolchain, and effective source/search environment are retained.",
+    "project_snapshot walks only fresh union headers for requested roots plus helper roots, retains every global input, rejects absent dependencies and invalid records/digests, and returns an independent value.",
+    "No snapshot or projected digest is described as freshness or proof authority. Lake readiness, effective proof command binding, current-interface checks and before/after comparison remain caller obligations."
+  ],
+  "test_review": {
+    "worker_report": "49 synthetic tests passed in 0.82s; real-parser regression running at handback.",
+    "meaningful_cases": [
+      "transitive source/body/import change",
+      "all companion-byte corruption with restored mtime",
+      "missing companions",
+      "source/artifact ambiguity",
+      "same bytes at a different resolved path",
+      "native/setup/config/compiler/launcher mutations",
+      "relative PATH resolution",
+      "source mutation after parsing including EOF/lookahead",
+      "fresh projection excludes unrelated modules but includes newly used imports and global native changes",
+      "real pinned parser flags/nested comments/import-like body text/fresh imports/unterminated comments/partial namespace shadow"
+    ],
+    "real_snapshot": {
+      "seconds": 33.96035037492402,
+      "roots": 1153,
+      "modules": 12366,
+      "native_libraries": 13,
+      "sha256": "98890e01b56a6d36463eed4c93ea9b94e73d41998724ddf420437819b0c254ac",
+      "hashed_module_bytes": 8599240302
+    }
+  },
+  "limits": [
+    "Supported invocation is lake env lean with explicit LEAN_PATH; new --setup/--plugin/--load-dynlib arguments require extending the fingerprint contract.",
+    "Approval is of helper correctness and reviewed tests, not an end-to-end cache-reuse claim; coordinator owns baseline and acceptance."
+  ]
+}

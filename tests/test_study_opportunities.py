@@ -239,15 +239,31 @@ def saved_run(tmp_path, monkeypatch):
     for name, values in rows.items():
         c.spaces[name].values = {p: replace(template, space=name, property=p, value=str(v).lower(), status='lean')
                                 for p, v in values.items()}
-    def generate(content, properties, inventory, *, module_prefix):
+    def generate(content, properties, inventory, *, module_prefix, **kwargs):
         witnesses = [dict(pattern=r['pattern'], recipe=r['verified_witnesses'][0], proof_index=i)
                      for i, r in enumerate(r for r in inventory['rows'] if r['verified_witnesses'])]
         sources = {name: '-- synthetic source\n' for name in SOURCE_NAMES}
-        return sources, dict(status='generated-unchecked', input_sha256=input_digest(content),
+        from topology_by_example.sparse_studies import FORMAT
+        prefix = module_prefix
+        return sources, dict(format=FORMAT, status='generated-unchecked', input_sha256=input_digest(content),
+            candidate_count=len(inventory['rows']), unresolved_candidate_count=len(inventory['rows'])-len(witnesses),
+            lean={'module': prefix+'.StudyClassification', 'coverage': prefix+'.Classification.topology_cover',
+                  'correctness': prefix+'.Classification.classify_correct', 'bounds': prefix+'.Classification.bounds'},
+            declarations={'row': prefix+'.Witnesses.studyRow', 'realised': prefix+'.Witnesses.realisedRows',
+                          'candidates': prefix+'.Candidates.candidates', 'witness_rows': prefix+'.Witnesses.witnessRows',
+                          'classify': prefix+'.Classification.classify'},
             properties=properties, module_prefix=module_prefix, witnesses=witnesses, witness_count=len(witnesses),
             candidate_patterns=[r['pattern'] for r in inventory['rows']],
             source_sha256={name: __import__('hashlib').sha256(source.encode()).hexdigest() for name, source in sources.items()})
     monkeypatch.setattr(study_update, 'generate', generate)
+    import study_certificate_bundle as bundle
+    import study_interface_check
+    monkeypatch.setattr(study_interface_check, 'render', lambda c, m: '-- synthetic interface\n')
+    monkeypatch.setattr(bundle, '_lean_path', lambda lean, runner: '/warm/library')
+    def snapshots(sources, manifest, interface, lean, lean_path, runner):
+        snapshot = {'sha256': bundle.environment_digest(lean)}
+        return snapshot, snapshot
+    monkeypatch.setattr(bundle, '_snapshots', snapshots)
     spec = tmp_path / 'spec.yaml'
     spec.write_text(yaml.safe_dump(dict(id='toy', properties=PROPS)))
     lean = tmp_path / 'lean'
@@ -376,33 +392,30 @@ def test_established_condition_is_included_in_sat_filter(saved_run):
     assert 'toy:110' not in result['potential_row_ids']
 
 
-def mark_synthetic_checked(out):
-    """Explicit compiler double: these test bytes are not mathematical evidence."""
+def mark_synthetic_checked(out, lean):
+    """Explicit compiler/dependency doubles; no fixture claims mathematical evidence."""
+    import study_certificate_bundle as bundle
     run = study_update._load_run(out)
     manifest = study_update._read(out / 'bundle/manifest.json')
-    prefix = run['context']['module_prefix'].replace('.', '/')
-    compiled = {}
-    for name in SOURCE_NAMES:
-        path = out / 'bundle' / 'compiled' / prefix / Path(name).with_suffix('.olean').name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text('synthetic compiler output, not a proof')
-        compiled[path.relative_to(out / 'bundle').as_posix()] = study_update._sha(path)
-    identity = {'manifest_sha256': module.json_digest(manifest),
-                'environment_sha256': run['inputs']['lean_environment_sha256'],
-                'verifier_sha256': study_update._sha(module.ROOT / 'tools/study_certificate_bundle.py')}
-    evidence = {'status': 'lean-verified', 'identity': identity, 'olean_sha256': compiled}
-    study_update._atomic(out / 'bundle/verification.json', evidence)
+    sources = {n: (out / 'bundle' / n).read_text() for n in SOURCE_NAMES}
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic compiler output, not a proof')
+        return subprocess.CompletedProcess(command, 0, '', '')
+    evidence = bundle.verify_bundle(sources, manifest, out / 'bundle', lean_dir=lean,
+                                    interface_source='-- synthetic interface\n', runner=compiler)
     run['status'] = 'lean-verified'
     run['verification'] = evidence
     run['counts']['checked_patterns'] = run['counts']['discovered_patterns']
     run['artifacts']['verification'] = study_update._artifact(out, 'bundle/verification.json')
+    run['artifacts']['interface'] = study_update._artifact(out, 'bundle/CurrentInterface.lean')
     study_update._save_run(out, run)
-    return compiled
+    return evidence['olean_sha256']
 
 
 def test_checked_run_requires_exact_compiled_artifacts_without_compiling(saved_run):
     out, c, lean, spec = saved_run
-    compiled = mark_synthetic_checked(out)
+    compiled = mark_synthetic_checked(out, lean)
     assert module.report(out, content=c, lean_dir=lean)['provenance']['recorded_checked_patterns'] == 2
     (out / 'bundle' / next(iter(compiled))).write_text('tampered')
     with pytest.raises(ValueError, match='artifacts.*tampered'):
@@ -423,7 +436,7 @@ def conditional_run(saved_run, tmp_path, monkeypatch):
     template = c.spaces['s011'].values['alpha']
     c.spaces['s011'].values['beta'] = replace(template, property='beta', value='true', lean='Toy.beta')
     study_update.update(spec, out, content=c, lean_dir=lean)
-    mark_synthetic_checked(out)
+    mark_synthetic_checked(out, lean)
     def compiler(command, **kwargs):
         if '-o' in command:
             Path(command[command.index('-o') + 1]).write_bytes(b'explicit synthetic compiler output')

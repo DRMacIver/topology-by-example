@@ -186,6 +186,15 @@ module, with their output directory on `LEAN_PATH`. The bundle currently require
 at least one witness. An unresolved classification means no listed witness
 matches, not that the combination is impossible or open in the literature.
 
+`study_update --verify` retains explicit import plans for unchanged proof bodies,
+checks resolved dependency bytes before and after verification, and checks a
+separate current-context interface before attaching reused proofs to a changed
+catalogue. Standalone generation accepts `--stable-imports` and `--import-plan`.
+See [the reuse contract](../study-update.md#resume-and-invalidate). The internal
+`study_lean_imports.lean` helper runs the pinned Lean parser; it never builds a
+library. New evidence needs one fresh baseline; old success records are not
+upgraded by editing their hashes.
+
 ## Property-assignment construction queries
 
 Use `python -m topology_by_example.construct --query 'connected,~path-connected'

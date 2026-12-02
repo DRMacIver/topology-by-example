@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from study_import_plan import ImportSpec, SourceParts, require_modules
 from topology_by_example.content import (
     Space,
     load_content,
@@ -77,7 +79,19 @@ def counting_declarations(witnesses, n):
     return lines
 
 
-def render(content, inventory, *, include_rows=False):
+_PREAMBLE = """/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+"""
+_REQUIRED_IMPORTS = (
+    "Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
+)
+
+
+def render_parts(content, inventory, *, include_rows=False):
+    """Reconstruct witnesses and return source with an explicit structural import block."""
     properties = inventory["properties"]
     if not properties or len(set(properties)) != len(properties):
         raise ValueError("study properties must be nonempty and distinct")
@@ -159,18 +173,8 @@ def render(content, inventory, *, include_rows=False):
                 f"assert_standard_axioms existsRow{index}",
             ]
         witnesses.append(dict(pattern=pattern, recipe=recipe))
-    header = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-import Mathlib
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Slices.SparseBounds
-"""
-    header += "\n".join("import " + m for m in hand_written_modules())
-    header += """
-/-!
+    modules = [*_REQUIRED_IMPORTS, *hand_written_modules()]
+    header = """/-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
 The generator was written by Codex (OpenAI's AI model) working under the direction
@@ -209,7 +213,22 @@ namespace StudyWitnessCertificate
     source = header + "\n".join(
         render_rules(content, prover.rules) + prover.declarations + bodies
     )
-    return source + "\nend StudyWitnessCertificate\n", witnesses
+    parts = SourceParts(
+        _PREAMBLE,
+        tuple(ImportSpec("import", module) for module in modules),
+        source + "\nend StudyWitnessCertificate\n",
+    )
+    return parts, witnesses
+
+
+def render(content, inventory, *, include_rows=False, imports=None):
+    """Render validated witnesses, optionally using an explicit import context.
+
+    The imports select elaboration context only; they carry no proof authority.
+    """
+    parts, witnesses = render_parts(content, inventory, include_rows=include_rows)
+    selected = parts.imports if imports is None else require_modules(imports, _REQUIRED_IMPORTS)
+    return parts.render(selected), witnesses
 
 
 def main():

@@ -8,6 +8,8 @@ Lean environment, retaining their .olean files in the output directory.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -16,28 +18,33 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from study_certificate import canonical_certificate, render_complete
-from study_witness_certificate import render as render_witnesses
+from study_certificate import canonical_certificate, render_complete_parts
+from study_witness_certificate import render_parts as render_witness_parts
+from study_import_plan import SourceParts, ImportSpec, select_import_plan, imports_from_plan, require_modules
 from topology_by_example.content import load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
-from topology_by_example.sparse_studies import FORMAT, SOURCE_NAMES, input_digest, json_digest
+from topology_by_example.sparse_studies import FORMAT, SOURCE_NAMES, input_digest, json_digest, validate_manifest
+
+VERIFICATION_FORMAT = "topology-by-example.study-proof-evidence.v2"
+INTERFACE_NAME = "CurrentInterface.lean"
+COMPILER_OPTIONS = ["--error=warning"]
 
 
-def render_classification(n, m, k):
-    return f"""/-
+def render_classification_parts(n, m, k):
+    preamble = """/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import AllWitnessRows
-import CandidateCoverage
-import TopologyByExample.Slices.SparseDecision
-
+"""
+    return SourceParts(preamble, tuple(ImportSpec("import", name) for name in
+        ("AllWitnessRows", "CandidateCoverage", "TopologyByExample.Slices.SparseDecision")), f"""
 /-!
 Generated classification and cardinality bounds for an ordered property study.
 Unresolved means absent from the listed witnesses, not open in the literature.
@@ -85,27 +92,32 @@ assert_standard_axioms bounds
 assert_standard_axioms classify_correct
 assert_standard_axioms topology_cover
 end StudyClassification
-"""
+""")
 
 
-def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy"):
+def render_classification(n, m, k):
+    return render_classification_parts(n, m, k).render()
+
+
+def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy",
+             stable_imports=False, import_plan=None):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", module_prefix):
         raise ValueError("module_prefix must be a dotted Lean module name")
     if inventory["properties"] != properties:
         raise ValueError("inventory property order differs from the study")
     data = canonical_certificate(content, properties)
-    candidate_source = render_complete(content, data, topology=True)
+    candidate_parts = render_complete_parts(content, data, topology=True)
     # The witness renderer adds recipe nodes only after canonical theory extraction.
-    witness_source, witnesses = render_witnesses(content, inventory, include_rows=True)
+    witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True)
     if not witnesses:
         raise ValueError("classification bundle requires at least one witnessed row")
     candidates = set(data["patterns"])
     if any(w["pattern"] not in candidates for w in witnesses):
         raise ValueError("a witness is absent from the canonical candidate cover")
-    sources = {
-        "CandidateCoverage.lean": candidate_source,
-        "AllWitnessRows.lean": witness_source,
-        "StudyClassification.lean": render_classification(
+    parts = {
+        "CandidateCoverage.lean": candidate_parts,
+        "AllWitnessRows.lean": witness_parts,
+        "StudyClassification.lean": render_classification_parts(
             len(properties), len(witnesses), len(data["patterns"])
         ),
     }
@@ -114,17 +126,36 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     names = {"SparseStudyCertificate": module_prefix + ".Candidates",
              "StudyWitnessCertificate": module_prefix + ".Witnesses",
              "StudyClassification": module_prefix + ".Classification"}
-    for filename, source in sources.items():
-        source = source.replace("import AllWitnessRows\n", f"import {module_prefix}.AllWitnessRows\n")
-        source = source.replace("import CandidateCoverage\n", f"import {module_prefix}.CandidateCoverage\n")
+    if import_plan is not None:
+        if (not isinstance(import_plan, dict) or set(import_plan) != {"format", "modules"}
+                or type(import_plan["format"]) is not int or import_plan["format"] != 1
+                or not isinstance(import_plan["modules"], dict)
+                or set(import_plan["modules"]) != set(SOURCE_NAMES)):
+            raise ValueError("unrecognized bundle import plan")
+        stable_imports = True
+    sources, plans = {}, {}
+    for filename, section in parts.items():
+        body = section.body
         for old, new in names.items():
-            source = re.sub(r"\b" + old + r"\b", new, source)
-        # SliceCheck uses Lean's module system. Expose definitions so its exact
-        # table equalities can reduce these generated, independently checked data.
-        source = source.replace("-/\n", "-/\nmodule\n", 1)
-        source = re.sub(r"^import ", "public import ", source, flags=re.M)
-        source = re.sub(r"^(\s*)namespace ", r"\1@[expose] public section\n\1namespace ", source, count=1, flags=re.M)
-        sources[filename] = source
+            body = re.sub(r"\b" + old + r"\b", new, body)
+        body = re.sub(r"^(\s*)namespace ", r"\1@[expose] public section\n\1namespace ", body, count=1, flags=re.M)
+        imports = tuple(ImportSpec("public " + imp.kind, module_prefix + "." + imp.module
+                                   if imp.module in {"AllWitnessRows", "CandidateCoverage"} else imp.module)
+                        for imp in section.imports)
+        relocated = SourceParts(section.preamble + "module\n", imports, body)
+        if stable_imports:
+            plan = select_import_plan(relocated.non_import_source, imports, module_prefix=module_prefix,
+                                      previous_plan=import_plan["modules"][filename] if import_plan else None)
+            plans[filename] = plan
+            imports = imports_from_plan(plan)
+        required = {
+            "CandidateCoverage.lean": ["Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"],
+            "AllWitnessRows.lean": ["Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds"],
+            "StudyClassification.lean": [module_prefix + ".AllWitnessRows", module_prefix + ".CandidateCoverage",
+                                         "TopologyByExample.Slices.SparseDecision"],
+        }
+        imports = require_modules(imports, required[filename])
+        sources[filename] = relocated.render(imports)
     # Witness index order must agree with the sorted word table used in Lean.
     ordered = sorted(
         [dict(w, proof_index=i) for i, w in enumerate(witnesses)],
@@ -155,6 +186,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             for name, source in sources.items()
         },
     }
+    if stable_imports:
+        manifest["import_plan"] = {"format": 1, "modules": plans}
     return sources, manifest
 
 
@@ -170,6 +203,9 @@ def write_bundle(sources, manifest, output_dir):
 
 def check_bundle(sources, manifest, output_dir):
     """Reject stale/tampered inputs before considering any compiled artifact."""
+    if manifest.get("source_sha256") != {name: hashlib.sha256(source.encode()).hexdigest()
+                                         for name, source in sources.items()}:
+        raise ValueError("manifest source digests are missing or stale")
     for name, source in sources.items():
         path = output_dir / name
         if not path.is_file() or path.read_bytes() != source.encode("utf-8"):
@@ -192,121 +228,333 @@ def environment_digest(lean_dir):
                         for p in sorted(paths)})
 
 
-def verify_bundle(sources, manifest, output_dir, *, lean_dir=LEAN_DIR, runner=None):
-    """Kernel-check a fresh dependency-ordered bundle, or reuse exact successful evidence.
+def proof_interface(manifest):
+    """The explicit mathematical schema; catalogue provenance has its own attestation."""
+    required = {"format", "status", "module_prefix", "input_sha256", "properties",
+                "candidate_patterns", "witnesses", "candidate_count", "witness_count",
+                "unresolved_candidate_count", "lean", "declarations", "source_sha256"}
+    if set(manifest) not in (required, required | {"import_plan"}):
+        raise ValueError("unrecognized certificate manifest fields")
+    validate_manifest(manifest, manifest["properties"])
+    if manifest["status"] != "generated-unchecked":
+        raise ValueError("a generated manifest cannot grant verification authority")
+    return {key: manifest[key] for key in sorted(required - {"input_sha256", "status"})}
 
-    One `lake --no-build --rehash build` checks dependency freshness without
-    rebuilding anything. Stale/cold dependencies fail explicitly: the coordinator
-    prepares the pinned cache/library once per batch. A status label proves nothing.
+
+def _sha(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _implementation_digest():
+    names = ["study_certificate_bundle.py", "study_import_plan.py", "study_interface_check.py",
+             "study_lean_environment.py", "study_lean_imports.lean"]
+    return json_digest({name: _sha(Path(__file__).with_name(name)) for name in names})
+
+
+def _generated_imports(sources, prefix):
+    """Read our renderer's fixed header grammar, never arbitrary dependency sources.
+
+    Transitive source headers are parsed by Lean itself in resolved_snapshot.
+    Unknown import forms in this generated header fail rather than being ignored.
     """
-    runner = runner or subprocess.run
-    output_dir, lean_dir = output_dir.resolve(), lean_dir.resolve()
-    if set(sources) != set(SOURCE_NAMES):
-        raise ValueError("verification needs the complete three-module certificate bundle")
-    try:
-        check_bundle(sources, manifest, output_dir)
-    except (ValueError, OSError):
-        (output_dir / "verification.json").unlink(missing_ok=True)
-        raise
-    imports = sorted({m for source in sources.values()
-                      for m in re.findall(r"^(?:public )?import ([A-Za-z0-9_.]+)$", source, re.M)
-                      if not m.startswith(manifest["module_prefix"] + ".")})
-    if imports:
-        command = ["lake", "--no-build", "--rehash", "--wfail", "build", *["+" + m + ":olean" for m in imports]]
-        prepared = runner(command, cwd=lean_dir, capture_output=True, text=True, check=False)
-        (output_dir / "dependencies.verify.log").write_text(prepared.stdout + prepared.stderr, encoding="utf-8")
-        if prepared.returncode:
-            (output_dir / "verification.json").unlink(missing_ok=True)
-            raise ValueError("canonical Lean dependencies are stale or unavailable; prepare the pinned cache and library once, then verify again (dependencies.verify.log)")
-    identity = {"manifest_sha256": json_digest(manifest), "environment_sha256": environment_digest(lean_dir),
-                "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    record = output_dir / "verification.json"
-    if record.is_file():
-        try:
-            old = json.loads(record.read_text(encoding="utf-8"))
-            artifacts = old.get("olean_sha256", {})
-            expected = {"compiled/" + manifest["module_prefix"].replace(".", "/") + "/" + Path(n).with_suffix(".olean").name
-                        for n in SOURCE_NAMES}
-            if (old.get("status") == "lean-verified" and old.get("identity") == identity
-                    and expected <= set(artifacts)
-                    and set(artifacts) <= {p + suffix for p in expected for suffix in ("", ".private", ".server")}
-                    and all((output_dir / p).is_file() and hashlib.sha256((output_dir / p).read_bytes()).hexdigest() == h
-                            for p, h in artifacts.items())):
-                return dict(old, reused=True)
-        except (ValueError, OSError, TypeError):
-            pass
-    # A failed new run must not leave an old success record appearing current.
-    record.unlink(missing_ok=True)
-    proc = runner(["lake", "env", "printenv", "LEAN_PATH"], cwd=lean_dir, capture_output=True, text=True, check=False)
+    result = set()
+    generated = {prefix + "." + Path(name).stem for name in SOURCE_NAMES}
+    for source in sources:
+        header = source.split("/-!", 1)[0]
+        for line in header.splitlines():
+            if "import" not in line.split():
+                continue
+            match = re.fullmatch(r"(?:public )?(?:meta )?import(?: all)? ([A-Za-z][A-Za-z0-9_.]*)", line)
+            if match is None:
+                raise ValueError("unsupported generated import header")
+            name = match[1]
+            if name not in generated:
+                result.add(name)
+    return sorted(result)
+
+
+def _lean_path(lean_dir, runner):
+    proc = runner(["lake", "env", "printenv", "LEAN_PATH"], cwd=lean_dir,
+                  capture_output=True, text=True, check=False)
     if proc.returncode:
         raise ValueError("cannot resolve the pinned Lean environment: " + proc.stderr)
-    lean_path = proc.stdout.strip()
-    commands = []
-    with tempfile.TemporaryDirectory(prefix=".sparse-check-", dir=output_dir) as fresh:
-        fresh = Path(fresh)
-        # Lean resolves the first matching top-level namespace, not each module
-        # independently. Overlay its warm dependencies in the same fresh tree so
-        # adding TopologyByExample here does not hide the rest of the library.
-        top = manifest["module_prefix"].split(".")[0]
-        for item in lean_path.split(os.pathsep):
-            library = Path(item)
-            if not library.is_absolute():
-                library = lean_dir / library
-            namespace = library / top
-            if namespace.is_dir():
-                for source in namespace.rglob("*"):
-                    if source.is_file():
-                        target = fresh / top / source.relative_to(namespace)
-                        if not target.exists():
-                            target.parent.mkdir(parents=True, exist_ok=True)
-                            target.symlink_to(source.resolve())
-        modules = fresh.joinpath(*manifest["module_prefix"].split("."))
-        modules.mkdir(parents=True, exist_ok=True)
-        # Never overwrite a link into the warm library. Old copies of our three
-        # modules and all their compiler companions must be absent from the overlay.
-        for name in SOURCE_NAMES:
-            for old in modules.glob(Path(name).stem + ".*"):
-                if old.is_file() or old.is_symlink():
-                    old.unlink()
-        for name in SOURCE_NAMES:
-            (modules / name).write_bytes(sources[name].encode("utf-8"))
-        for name in SOURCE_NAMES:
-            source = modules / name
-            target = source.with_suffix(".olean")
-            # env runs *after* Lake sets its paths: fresh generated imports take priority
-            # over any previously registered copy under .lake/build/lib/lean.
-            command = ["lake", "env", "env", f"LEAN_PATH={fresh}{os.pathsep}{lean_path}", "lean", "--error=warning",
-                       "-R", str(fresh), "-o", str(target), str(source)]
-            proc = runner(command, cwd=lean_dir, capture_output=True, text=True, check=False)
-            (output_dir / (Path(name).stem + ".verify.log")).write_text(proc.stdout + proc.stderr, encoding="utf-8")
-            commands.append({"module": Path(name).stem, "returncode": proc.returncode})
-            if proc.returncode or not target.is_file():
-                raise ValueError(f"Lean verification failed for {name}; see {Path(name).stem}.verify.log")
-        compiled = output_dir / "compiled"
-        if compiled.exists():
-            if not (compiled / ".sparse-certificate-cache").is_file():
-                raise ValueError("refusing to replace an unmanaged compiled directory")
-            shutil.rmtree(compiled)
-        compiled.mkdir()
-        (compiled / ".sparse-certificate-cache").write_text("Generated sparse certificate cache.\n")
-        destination = compiled.joinpath(*manifest["module_prefix"].split("."))
-        destination.mkdir(parents=True)
-        for artifact in modules.glob("*.olean*"):
-            shutil.copyfile(artifact, destination / artifact.name)
-        artifacts = {p.relative_to(output_dir).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                     for p in destination.glob("*.olean*")}
-        # Preserve the dependency overlay so these artifacts can be imported by a
-        # later generated check without shadowing other project modules.
-        for link in (fresh / top).rglob("*"):
-            if link.is_symlink():
-                target = compiled / link.relative_to(fresh)
-                if not target.exists():
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.symlink_to(link.resolve())
-    evidence = {"status": "lean-verified", "identity": identity, "olean_sha256": artifacts, "checks": commands}
-    record.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
-    return dict(evidence, reused=False)
+    return proc.stdout.strip()
 
+
+def _snapshots(sources, manifest, interface_source, lean_dir, lean_path, runner):
+    from study_lean_environment import resolved_snapshot, project_snapshot
+    roots = _generated_imports(sources.values(), manifest["module_prefix"])
+    current = _generated_imports([interface_source], manifest["module_prefix"])
+    # Resolve and hash the union afresh once, then select each dependency graph.
+    # This never projects a saved closure: a new transitive import is discovered
+    # by the pinned Lean parser before either identity is calculated.
+    union = resolved_snapshot(lean_dir, sorted(set(roots) | set(current)), lean_path, runner=runner)
+    proof, interface = project_snapshot(union, roots), project_snapshot(union, current)
+    return proof, interface
+
+
+def _proof_identity(manifest, snapshot):
+    return {"format": VERIFICATION_FORMAT, "mathematics_sha256": json_digest(proof_interface(manifest)),
+            "dependencies_sha256": snapshot["sha256"], "verifier_sha256": _implementation_digest(),
+            "compiler_options": COMPILER_OPTIONS}
+
+
+def _interface_identity(manifest, source, snapshot, proof, artifacts, lean_dir):
+    return {"manifest_sha256": json_digest(manifest), "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+            "dependencies_sha256": snapshot["sha256"], "proof_sha256": json_digest(proof),
+            "proof_artifacts_sha256": json_digest(artifacts),
+            "catalogue_environment_sha256": environment_digest(lean_dir)}
+
+
+def _artifact_hashes(output, prefix, names):
+    directory = output / "compiled" / Path(*prefix.split("."))
+    result = {}
+    for name in names:
+        for suffix in (".olean", ".olean.private", ".olean.server"):
+            path = directory / (Path(name).stem + suffix)
+            if path.is_file():
+                if path.is_symlink() or not path.resolve().is_relative_to(output):
+                    raise ValueError("generated compiled artifact is not an owned regular file")
+                result[path.relative_to(output).as_posix()] = _sha(path)
+    return result
+
+
+def _artifacts_valid(output, prefix, names, recorded):
+    if not isinstance(recorded, dict):
+        return False
+
+    expected = {"compiled/" + prefix.replace(".", "/") + "/" + Path(n).stem + ".olean" for n in names}
+    allowed = {p + suffix for p in expected for suffix in ("", ".private", ".server")}
+    try:
+        return (expected <= recorded.keys() <= allowed
+                and _artifact_hashes(output, prefix, names) == recorded)
+    except (OSError, ValueError):
+        return False
+
+
+def _record_consistent(evidence):
+    """A cache candidate must carry a coherent prior proof/interface association."""
+    try:
+        identity, proof, interface = (evidence[k] for k in ("identity", "proof_identity", "interface_identity"))
+        return (evidence["status"] == "lean-verified" and identity["format"] == VERIFICATION_FORMAT
+                and identity["proof_sha256"] == json_digest(proof)
+                and identity["interface_sha256"] == json_digest(interface)
+                and identity["manifest_sha256"] == interface["manifest_sha256"]
+                and interface["proof_sha256"] == json_digest(proof)
+                and interface["proof_artifacts_sha256"] == json_digest(evidence["olean_sha256"])
+                and identity["interface_artifacts_sha256"] == json_digest(evidence["interface_olean_sha256"]))
+    except (KeyError, TypeError):
+        return False
+
+
+def validate_evidence(sources, manifest, output_dir, interface_source, *, lean_dir=LEAN_DIR, runner=None):
+    """Validate a current attestation without compiling or repairing dependencies.
+
+    Used by every reader. The caller must also validate its inventory/provenance.
+    This re-resolves and hashes dependencies; it does not assert Lake readiness.
+    """
+    runner = runner or subprocess.run
+    output, lean_dir = Path(output_dir).resolve(), Path(lean_dir).resolve()
+    check_bundle(sources, manifest, output)
+    evidence = json.loads((output / "verification.json").read_text(encoding="utf-8"))
+    if (output / INTERFACE_NAME).read_text(encoding="utf-8") != interface_source:
+        raise ValueError("current interface source is stale")
+    proof_snapshot, current_snapshot = _snapshots(sources, manifest, interface_source,
+                                                 lean_dir, _lean_path(lean_dir, runner), runner)
+    proof = _proof_identity(manifest, proof_snapshot)
+    artifacts = evidence.get("olean_sha256", {})
+    interface = _interface_identity(manifest, interface_source, current_snapshot, proof, artifacts, lean_dir)
+    identity = {"format": VERIFICATION_FORMAT, "manifest_sha256": json_digest(manifest),
+                "proof_sha256": json_digest(proof), "interface_sha256": json_digest(interface),
+                "interface_artifacts_sha256": json_digest(evidence.get("interface_olean_sha256"))}
+    if (evidence.get("status") != "lean-verified" or evidence.get("identity") != identity
+            or evidence.get("proof_identity") != proof or evidence.get("interface_identity") != interface
+            or not _artifacts_valid(output, manifest["module_prefix"], SOURCE_NAMES, artifacts)
+            or not _artifacts_valid(output, manifest["module_prefix"], [INTERFACE_NAME], evidence.get("interface_olean_sha256"))):
+        raise ValueError("checked bundle artifacts or verification identity are stale or tampered")
+    return evidence
+
+
+@contextmanager
+def _verification_lock(output):
+    path = output / ".verification.lock"
+    if path.is_symlink():
+        raise ValueError("verification lock must not be a symlink")
+    with path.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError("certificate verification is already running") from None
+        yield
+
+
+def _atomic_json(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix="." + path.name, delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(data, handle, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def verify_bundle(sources, manifest, output_dir, *, interface_source, lean_dir=LEAN_DIR, runner=None):
+    """Check or reuse unchanged proofs, then attest their current mathematical meaning.
+
+    Readiness never builds dependencies. Retained imports preserve elaboration;
+    the fresh-context interface is kernel-checked separately when context changes.
+    A failed attempt removes current success, including interrupted attempts.
+    """
+    runner = runner or subprocess.run
+    output, lean_dir = Path(output_dir).resolve(), Path(lean_dir).resolve()
+    managed = ["verification.json", INTERFACE_NAME, "compiled", "dependencies.verify.log",
+               *(Path(name).stem + ".verify.log" for name in (*SOURCE_NAMES, INTERFACE_NAME))]
+    if any((output / name).is_symlink() for name in managed):
+        raise ValueError("managed verification paths must not be symlinks")
+    with _verification_lock(output):
+        record = output / "verification.json"
+        try:
+            old = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
+        except (ValueError, OSError):
+            old = {}
+        record.unlink(missing_ok=True)
+        started = time.monotonic()
+        timings = {}
+        if set(sources) != set(SOURCE_NAMES):
+            raise ValueError("verification needs the complete three-module certificate bundle")
+        check_bundle(sources, manifest, output)
+        proof_interface(manifest)
+        roots = sorted(set(_generated_imports(sources.values(), manifest["module_prefix"]))
+                       | set(_generated_imports([interface_source], manifest["module_prefix"])))
+        if roots:
+            command = ["lake", "--no-build", "--rehash", "--wfail", "build", *["+" + m + ":olean" for m in roots]]
+            proc = runner(command, cwd=lean_dir, capture_output=True, text=True, check=False)
+            (output / "dependencies.verify.log").write_text(proc.stdout + proc.stderr, encoding="utf-8")
+            if proc.returncode:
+                raise ValueError("canonical Lean dependencies are stale or unavailable; prepare the pinned cache and library once, then verify again (dependencies.verify.log)")
+        lean_path = _lean_path(lean_dir, runner)
+        timings["readiness"] = time.monotonic() - started
+        moment = time.monotonic()
+        proof_snapshot, current_snapshot = _snapshots(sources, manifest, interface_source, lean_dir, lean_path, runner)
+        proof = _proof_identity(manifest, proof_snapshot)
+        timings["dependencies"] = time.monotonic() - moment
+        prefix = manifest["module_prefix"]
+        reused = (_record_consistent(old) and old.get("proof_identity") == proof
+                  and _artifacts_valid(output, prefix, SOURCE_NAMES, old.get("olean_sha256")))
+        commands = []
+        moment = time.monotonic()
+        with tempfile.TemporaryDirectory(prefix=".sparse-check-", dir=output) as temporary:
+            fresh = Path(temporary)
+            top = prefix.split(".")[0]
+            for item in lean_path.split(os.pathsep):
+                library = Path(item)
+                if not library.is_absolute():
+                    library = lean_dir / library
+                namespace = library / top
+                if namespace.is_dir():
+                    for source in namespace.rglob("*"):
+                        if source.is_file():
+                            target = fresh / top / source.relative_to(namespace)
+                            if not target.exists():
+                                target.parent.mkdir(parents=True, exist_ok=True)
+                                target.symlink_to(source.resolve())
+            modules = fresh.joinpath(*prefix.split("."))
+            modules.mkdir(parents=True, exist_ok=True)
+            for name in (*SOURCE_NAMES, INTERFACE_NAME):
+                for link in modules.glob(Path(name).stem + ".*"):
+                    if link.is_file() or link.is_symlink():
+                        link.unlink()
+            for name, source in {**sources, INTERFACE_NAME: interface_source}.items():
+                (modules / name).write_text(source, encoding="utf-8")
+            def compile_module(name):
+                source = modules / name
+                target = source.with_suffix(".olean")
+                command = ["lake", "env", "env", f"LEAN_PATH={fresh}{os.pathsep}{lean_path}", "lean", *COMPILER_OPTIONS,
+                           "-R", str(fresh), "-o", str(target), str(source)]
+                proc = runner(command, cwd=lean_dir, capture_output=True, text=True, check=False)
+                (output / (Path(name).stem + ".verify.log")).write_text(proc.stdout + proc.stderr, encoding="utf-8")
+                commands.append({"module": Path(name).stem, "returncode": proc.returncode})
+                if proc.returncode or not target.is_file():
+                    raise ValueError(f"Lean verification failed for {name}; see {Path(name).stem}.verify.log")
+            if reused:
+                for path in old["olean_sha256"]:
+                    shutil.copyfile(output / path, modules / Path(path).name)
+            else:
+                for name in SOURCE_NAMES:
+                    compile_module(name)
+            timings["proof_compilation"] = time.monotonic() - moment
+            artifact_prefix = "compiled/" + prefix.replace(".", "/") + "/"
+            artifacts = {artifact_prefix + p.name: _sha(p) for name in SOURCE_NAMES
+                         for p in modules.glob(Path(name).stem + ".olean*")}
+            if reused and artifacts != old["olean_sha256"]:
+                raise ValueError("cached proof artifacts changed during verification")
+            interface = _interface_identity(manifest, interface_source, current_snapshot, proof, artifacts, lean_dir)
+            interface_reused = (reused and old.get("interface_identity") == interface
+                                and _artifacts_valid(output, prefix, [INTERFACE_NAME], old.get("interface_olean_sha256")))
+            moment = time.monotonic()
+            if interface_reused:
+                for path in old["interface_olean_sha256"]:
+                    shutil.copyfile(output / path, modules / Path(path).name)
+            else:
+                compile_module(INTERFACE_NAME)
+            interface_artifacts = {artifact_prefix + p.name: _sha(p)
+                                   for p in modules.glob(Path(INTERFACE_NAME).stem + ".olean*")}
+            if interface_reused and interface_artifacts != old["interface_olean_sha256"]:
+                raise ValueError("cached interface artifacts changed during verification")
+            timings["interface_compilation"] = time.monotonic() - moment
+            # Reject a moving input, even if every individual compiler invocation succeeded.
+            check_bundle(sources, manifest, output)
+            if _lean_path(lean_dir, runner) != lean_path:
+                raise ValueError("Lean search path changed during verification")
+            moment = time.monotonic()
+            after = _snapshots(sources, manifest, interface_source, lean_dir, lean_path, runner)
+            if (after != (proof_snapshot, current_snapshot)
+                    or _proof_identity(manifest, proof_snapshot) != proof or _interface_identity(
+                    manifest, interface_source, current_snapshot, proof, artifacts, lean_dir) != interface):
+                raise ValueError("Lean dependencies changed during verification")
+            timings["dependency_recheck"] = time.monotonic() - moment
+            if {artifact_prefix + p.name: _sha(p) for p in modules.glob("*.olean*")} != {**artifacts, **interface_artifacts}:
+                raise ValueError("generated proof artifacts changed during verification")
+            compiled = output / "compiled"
+            if compiled.exists():
+                if compiled.is_symlink() or not (compiled / ".sparse-certificate-cache").is_file():
+                    raise ValueError("refusing to replace an unmanaged compiled directory")
+                shutil.rmtree(compiled)
+            compiled.mkdir()
+            (compiled / ".sparse-certificate-cache").write_text("Generated sparse certificate cache.\n")
+            destination = compiled.joinpath(*prefix.split("."))
+            destination.mkdir(parents=True)
+            for artifact in modules.glob("*.olean*"):
+                shutil.copyfile(artifact, destination / artifact.name)
+            if (_artifact_hashes(output, prefix, SOURCE_NAMES) != artifacts
+                    or _artifact_hashes(output, prefix, [INTERFACE_NAME]) != interface_artifacts):
+                raise ValueError("compiled artifact installation changed proof bytes")
+            for link in (fresh / top).rglob("*"):
+                if link.is_symlink():
+                    target = compiled / link.relative_to(fresh)
+                    if not target.exists():
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.symlink_to(link.resolve())
+        (output / INTERFACE_NAME).write_text(interface_source, encoding="utf-8")
+        identity = {"format": VERIFICATION_FORMAT, "manifest_sha256": json_digest(manifest),
+                    "proof_sha256": json_digest(proof), "interface_sha256": json_digest(interface),
+                    "interface_artifacts_sha256": json_digest(interface_artifacts)}
+        timings["total"] = time.monotonic() - started
+        evidence = {"status": "lean-verified", "identity": identity, "proof_identity": proof,
+                    "interface_identity": interface, "olean_sha256": artifacts,
+                    "interface_olean_sha256": interface_artifacts,
+                    "checks": commands, "reused": reused, "interface_reused": interface_reused,
+                    "timings": timings}
+        _atomic_json(record, evidence)
+        return evidence
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -316,14 +564,20 @@ def main():
     parser.add_argument("--content", type=Path)
     parser.add_argument("--manifest-output", type=Path, help="Also write/check the generated content-layer manifest at this path")
     parser.add_argument("--module-prefix", default="TopologyByExample.Slices.SparseStudy")
+    parser.add_argument("--stable-imports", action="store_true", help="Record an explicit reusable import context")
+    parser.add_argument("--import-plan", type=Path, help="Reuse an explicit import plan (or the manifest containing it)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check generated source/manifest freshness without compiling")
     mode.add_argument("--verify", action="store_true", help="Check freshness and compile the bundle, reusing exact successful evidence")
     args = parser.parse_args()
     properties = yaml.safe_load(args.spec.read_text())["properties"]
+    content = load_content(args.content) if args.content else load_content()
+    plan = json.loads(args.import_plan.read_text()) if args.import_plan else None
+    if plan is not None and "import_plan" in plan:
+        plan = plan["import_plan"]
     sources, manifest = generate(
-        load_content(args.content) if args.content else load_content(), properties, json.loads(args.inventory.read_text()),
-        module_prefix=args.module_prefix,
+        content, properties, json.loads(args.inventory.read_text()),
+        module_prefix=args.module_prefix, stable_imports=args.stable_imports, import_plan=plan,
     )
     if args.manifest_output is not None:
         if args.check or args.verify:
@@ -333,7 +587,8 @@ def main():
             args.manifest_output.parent.mkdir(parents=True, exist_ok=True)
             args.manifest_output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     if args.verify:
-        result = verify_bundle(sources, manifest, args.output_dir)
+        from study_interface_check import render as render_interface
+        result = verify_bundle(sources, manifest, args.output_dir, interface_source=render_interface(content, manifest))
         print("Lean verification passed" + (" (reused exact checked artifacts)." if result["reused"] else "."))
         return
     if args.check:

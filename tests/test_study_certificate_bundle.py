@@ -67,8 +67,17 @@ def _fake_environment(tmp_path):
 
 def _fake_bundle(tmp_path):
     sources = {name: '-- synthetic compiler test\n' for name in module.SOURCE_NAMES}
-    manifest = {'module_prefix': 'Synthetic.Proof', 'status': 'generated-unchecked',
-                'source_sha256': {n: hashlib.sha256(s.encode()).hexdigest() for n, s in sources.items()}}
+    prefix = 'Synthetic.Proof'
+    manifest = {'format': module.FORMAT, 'module_prefix': prefix, 'status': 'generated-unchecked',
+        'input_sha256': 'a' * 64, 'properties': ['p'], 'candidate_patterns': ['0', '1'],
+        'witnesses': [{'pattern': '1', 'recipe': 'point', 'proof_index': 0}],
+        'candidate_count': 2, 'witness_count': 1, 'unresolved_candidate_count': 1,
+        'lean': {'module': prefix + '.StudyClassification', 'coverage': prefix + '.Classification.topology_cover',
+                 'correctness': prefix + '.Classification.classify_correct', 'bounds': prefix + '.Classification.bounds'},
+        'declarations': {'row': prefix + '.Witnesses.studyRow', 'realised': prefix + '.Witnesses.realisedRows',
+                         'candidates': prefix + '.Candidates.candidates', 'witness_rows': prefix + '.Witnesses.witnessRows',
+                         'classify': prefix + '.Classification.classify'},
+        'source_sha256': {n: hashlib.sha256(s.encode()).hexdigest() for n, s in sources.items()}}
     output = tmp_path / 'bundle'
     module.write_bundle(sources, manifest, output)
     return sources, manifest, output
@@ -86,18 +95,18 @@ def test_verification_requires_compilation_and_exact_cached_artifacts(tmp_path):
         return SimpleNamespace(returncode=0, stdout='/warm/library' if 'printenv' in command else '', stderr='')
     # Merely claiming success cannot avoid the compiler.
     (out / 'verification.json').write_text('{"status":"lean-verified"}')
-    first = module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)
-    assert not first['reused'] and len(calls) == 4
-    assert [x['module'] for x in first['checks']] == ['CandidateCoverage', 'AllWitnessRows', 'StudyClassification']
-    assert module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
-    assert len(calls) == 4
+    first = module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=compiler)
+    assert not first['reused'] and len([c for c in calls if '-o' in c]) == 4
+    assert [x['module'] for x in first['checks']] == ['CandidateCoverage', 'AllWitnessRows', 'StudyClassification', 'CurrentInterface']
+    assert module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=compiler)['reused']
+    assert len([c for c in calls if '-o' in c]) == 4
     artifact = out / next(iter(first['olean_sha256']))
     artifact.write_bytes(b'stale compiled object')
-    assert not module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
-    assert len(calls) == 8
+    assert not module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=compiler)['reused']
+    assert len([c for c in calls if '-o' in c]) == 8
     (lean / 'lean-toolchain').write_text('different-pin')
-    assert not module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
-    assert len(calls) == 12
+    assert not module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=compiler)['reused']
+    assert len([c for c in calls if '-o' in c]) == 12
     # Fresh imports are explicitly placed before the warm library, after Lake sets its env.
     assert all(any(x.startswith('LEAN_PATH=') and x.endswith(':/warm/library') for x in c) for c in calls if '-o' in c)
 
@@ -110,18 +119,19 @@ def test_verification_failure_and_stale_inputs_invalidate_success(tmp_path):
         return SimpleNamespace(returncode=1 if '-o' in command else 0, stdout='', stderr='compile error')
     (out / 'verification.json').write_text('{"status":"lean-verified"}')
     with pytest.raises(ValueError, match='CandidateCoverage'):
-        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=failed)
+        module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=failed)
     assert not (out / 'verification.json').exists()
     assert 'compile error' in (out / 'CandidateCoverage.verify.log').read_text()
     (out / 'CandidateCoverage.lean').write_text('-- stale')
     with pytest.raises(ValueError, match='missing or stale'):
-        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=failed)
+        module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=failed)
 
 
 def test_stale_imports_stop_before_compilation_even_with_cached_success(tmp_path):
     from types import SimpleNamespace
     sources, manifest, out = _fake_bundle(tmp_path)
     sources['CandidateCoverage.lean'] = 'module\npublic import TopologyByExample.Slices.Sparse\n'
+    manifest['source_sha256'] = {n: hashlib.sha256(s.encode()).hexdigest() for n, s in sources.items()}
     module.write_bundle(sources, manifest, out)
     lean = _fake_environment(tmp_path)
     (out / 'verification.json').write_text('{"status":"lean-verified"}')
@@ -131,6 +141,137 @@ def test_stale_imports_stop_before_compilation_even_with_cached_success(tmp_path
         assert '--no-build' in command and '--rehash' in command
         return SimpleNamespace(returncode=1, stdout='', stderr='dependency requires rebuilding')
     with pytest.raises(ValueError, match='dependencies are stale'):
-        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=stale)
+        module.verify_bundle(sources, manifest, out, interface_source="-- current interface\n", lean_dir=lean, runner=stale)
     assert len(calls) == 1 and not (out / 'verification.json').exists()
     assert '+TopologyByExample.Slices.Sparse:olean' in calls[0]
+
+
+@pytest.fixture(autouse=True)
+def isolated_dependency_snapshot(monkeypatch):
+    # The dependency resolver has separate source/artifact tests and real Lean
+    # acceptance. This module tests orchestration at that explicit boundary.
+    def snapshot(sources, manifest, interface, lean_dir, lean_path, runner):
+        result = {'sha256': module.environment_digest(lean_dir)}
+        return result, result
+    monkeypatch.setattr(module, '_snapshots', snapshot)
+
+
+def test_catalogue_change_reuses_proofs_but_checks_current_interface(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    calls = []
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            calls.append(Path(command[-1]).stem)
+            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic compiled proof')
+        return SimpleNamespace(returncode=0, stdout='/warm/library', stderr='')
+    first = module.verify_bundle(sources, manifest, out, interface_source='-- interface', lean_dir=lean, runner=compiler)
+    calls.clear()
+    manifest['input_sha256'] = 'b' * 64
+    module.write_bundle(sources, manifest, out)
+    with pytest.raises(ValueError, match='stale|tampered'):
+        module.validate_evidence(sources, manifest, out, '-- interface', lean_dir=lean, runner=compiler)
+    second = module.verify_bundle(sources, manifest, out, interface_source='-- interface', lean_dir=lean, runner=compiler)
+    assert second['reused'] and not second['interface_reused']
+    assert calls == ['CurrentInterface']
+    assert first['proof_identity'] == second['proof_identity']
+    assert first['identity'] != second['identity']
+    assert module.validate_evidence(sources, manifest, out, '-- interface', lean_dir=lean, runner=compiler) == second
+
+
+def test_changed_interface_failure_clears_success_without_recompiling_proofs(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    calls = []
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            calls.append(Path(command[-1]).stem)
+            if 'changed' in Path(command[-1]).read_text():
+                return SimpleNamespace(returncode=1, stdout='', stderr='type mismatch')
+            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic compiled proof')
+        return SimpleNamespace(returncode=0, stdout='/warm/library', stderr='')
+    module.verify_bundle(sources, manifest, out, interface_source='-- interface', lean_dir=lean, runner=compiler)
+    calls.clear()
+    with pytest.raises(ValueError, match='CurrentInterface'):
+        module.verify_bundle(sources, manifest, out, interface_source='-- changed', lean_dir=lean, runner=compiler)
+    assert calls == ['CurrentInterface']
+    assert not (out / 'verification.json').exists()
+
+
+def test_unknown_manifest_fields_cannot_silently_evade_proof_identity(tmp_path):
+    _, manifest, _ = _fake_bundle(tmp_path)
+    manifest['new_mathematical_requirement'] = True
+    with pytest.raises(ValueError, match='unrecognized'):
+        module.proof_interface(manifest)
+
+
+def test_concurrent_dependency_change_prevents_attestation(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    counter = 0
+    def snapshots(*args):
+        nonlocal counter
+        counter += 1
+        value = {'sha256': str(counter)}
+        return value, value
+    monkeypatch.setattr(module, '_snapshots', snapshots)
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic proof')
+        return SimpleNamespace(returncode=0, stdout='/warm/library', stderr='')
+    with pytest.raises(ValueError, match='changed during'):
+        module.verify_bundle(sources, manifest, out, interface_source='-- interface', lean_dir=lean, runner=compiler)
+    assert not (out / 'verification.json').exists()
+
+
+def test_interface_artifact_cannot_be_reassociated_by_replacing_only_its_hash(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    calls = []
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            calls.append(Path(command[-1]).stem)
+            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic checked artifact')
+        return SimpleNamespace(returncode=0, stdout='/warm/library', stderr='')
+    evidence = module.verify_bundle(sources, manifest, out, interface_source='-- interface', lean_dir=lean, runner=compiler)
+    path = next(iter(evidence['interface_olean_sha256']))
+    (out / path).write_bytes(b'unassociated interface')
+    evidence['interface_olean_sha256'][path] = module._sha(out / path)
+    (out / 'verification.json').write_text(json.dumps(evidence))
+    with pytest.raises(ValueError, match='stale or tampered'):
+        module.validate_evidence(sources, manifest, out, '-- interface', lean_dir=lean, runner=compiler)
+    assert not module._record_consistent(evidence)
+
+
+def test_only_exact_generated_modules_are_excluded_from_dependency_roots():
+    sources = ['module\npublic meta import all Synthetic.Proof.Other\npublic import Synthetic.Proof.CandidateCoverage\n/-! body -/']
+    assert module._generated_imports(sources, 'Synthetic.Proof') == ['Synthetic.Proof.Other']
+    with pytest.raises(ValueError, match='unsupported generated import'):
+        module._generated_imports(['import A B\n'], 'Synthetic.Proof')
+
+
+@pytest.mark.integration
+def test_bundle_explicit_import_plan_survives_catalogue_growth(monkeypatch):
+    import study_certificate
+    import study_witness_certificate
+    content = load_content()
+    inventory = {'properties': ['t0'], 'rows': [{'pattern': '1', 'verified_witnesses': ['one-point-space']}]}
+    first, manifest = module.generate(content, ['t0'], inventory, stable_imports=True)
+    old_candidate = study_certificate.hand_written_modules()
+    old_witness = study_witness_certificate.hand_written_modules()
+    monkeypatch.setattr(study_certificate, 'hand_written_modules', lambda: old_candidate + ['Unrelated.Conditional'])
+    monkeypatch.setattr(study_witness_certificate, 'hand_written_modules', lambda: old_witness + ['Unrelated.Conditional'])
+    second, current = module.generate(content, ['t0'], inventory, import_plan=manifest['import_plan'])
+    assert second == first
+    assert current == manifest
+    fresh, _ = module.generate(content, ['t0'], inventory)
+    assert fresh != first
+    changed, next_manifest = module.generate(content, ['t0'],
+        {'properties': ['t0'], 'rows': [{'pattern': '1', 'verified_witnesses': ['real-line']}]},
+        import_plan=manifest['import_plan'])
+    assert 'public import Unrelated.Conditional' in changed['AllWitnessRows.lean']
+    assert next_manifest['source_sha256'] != manifest['source_sha256']

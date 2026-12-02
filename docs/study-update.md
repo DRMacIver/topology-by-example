@@ -41,8 +41,26 @@ proofs, and, with `--verify`, compiles them. Repeat the same command to reuse
 matching artifacts. An unchanged verified run skips projection, seed replay and
 proof rendering, checks that Lean dependencies remain ready, and reuses matching
 compiled certificates. It does not rebuild Mathlib or the canonical library.
-Adding recipes can require replay and rendering; if the selected generated
-proofs and manifest are still identical, their checked evidence is retained too.
+Adding recipes or conditional spaces can require replay and rendering. When the
+three proof bodies are unchanged, the exporter retains their explicitly recorded
+import contexts. Their exact sources, mathematical tables, actual transitive
+dependencies and compiled artifacts determine proof reuse; the current catalogue
+digest is a separate attestation. An import plan is rendering input, never proof.
+
+Every verification also binds a freshly interpreted statement interface to the
+current catalogue. After a catalogue change, `CurrentInterface.lean` checks the
+cached property definitions, hidden conditions, witness conjunctions, inferred
+carrier topologies, rows, existence and classification interfaces by definitional
+equality and existing theorems. It does not reconstruct the large proofs. Added
+notation or instances which change their intended meaning fail this check.
+
+The dependency resolver uses the pinned Lean header parser and search paths.
+It reads the actual transitive sources, compiled companions, toolchain, build
+configuration and native libraries. One fresh union scan serves both import
+contexts; a second scan after checking rejects concurrent changes. This remains
+real work even on a cache hit, but avoids repeated kernel checking of the large
+certificate. Missing, ambiguous or stale dependencies stop verification rather
+than rebuilding them.
 
 To request more search, add, for example:
 
@@ -71,6 +89,7 @@ run record. For a compact result read `summary.txt` in the output directory.
 | `recipes.json` | Normalized recipes, input provenance and generated-proof references. |
 | `search.json` | The resumable full-state construction search. |
 | `bundle/` | Shared witness proofs, candidate coverage, classification, manifests, compiler logs and checked output. |
+| `bundle/CurrentInterface.lean` | Current statement assertions against the retained proof bundle. |
 
 Counts distinguish replayed witness patterns, generated proofs and checked
 patterns. The legacy inventory field `verified_patterns` means current replay
@@ -98,6 +117,20 @@ artifacts are regenerated; a corrupt run manifest fails explicitly. Changing the
 study identity, property order or module prefix requires a new output directory.
 Do not edit generated artifacts or share this managed search file with another
 running search command.
+
+The bundle manifest's `import_plan` records ordered import kinds and names plus
+the exact non-import source digest for each module. `study_update` manages it
+automatically. The standalone bundle generator supports `--stable-imports` for
+an initial plan and `--import-plan FILE` for explicit regeneration or `--check`;
+the file can be an import plan or its containing bundle manifest. A changed body
+selects the current conservative imports and requires fresh proof checking.
+
+Verification evidence version 2 separates `proof_identity`, `interface_identity`
+and the current manifest/artifact association. Older evidence needs one fresh
+baseline check. Do not convert its status or hashes by hand. Opportunity reports
+and conditional baseline readers use the same evidence validator and keep their
+current inventory/provenance checks. Conditional witness proof caches themselves
+retain their existing conservative invalidation policy.
 
 If verification reports stale dependencies, prepare the pinned cache and current
 library once before retrying. Follow the repository's Lean rules: never change

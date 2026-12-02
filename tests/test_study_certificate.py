@@ -101,3 +101,63 @@ def test_condition_polarity_is_not_lost_in_shared_origin():
 def test_large_unconstrained_projection_has_an_explicit_bound():
     with pytest.raises(ValueError, match='candidate limit exceeded'):
         module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)
+
+
+def test_structured_candidate_render_keeps_default_bytes(monkeypatch):
+    import hashlib
+
+    monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A", "Synthetic.B"])
+    monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
+    data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
+    # Digests recorded from the original renderer before the structural split.
+    expected = {False: "39de262e64a0fc78eb869736220095510c76ec4acd393bcfcd07edbc5bf05360",
+                True: "f5335aabf1c9322a2115a83658ef2f00b27aa8288ad684caa7dac879332a6ef3"}
+    for topology, digest in expected.items():
+        parts = module.render_complete_parts(None, data, topology=topology)
+        rendered = module.render_complete(None, data, topology=topology)
+        assert parts.render() == rendered
+        assert hashlib.sha256(rendered.encode()).hexdigest() == digest
+
+
+def test_candidate_import_plan_retains_context_and_invalidates_changed_body(monkeypatch):
+    from study_import_plan import imports_from_plan, select_import_plan
+
+    modules = ["Synthetic.A"]
+    monkeypatch.setattr(module, "hand_written_modules", lambda: list(modules))
+    monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
+    data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
+    parts = module.render_complete_parts(None, data, topology=True)
+    plan = select_import_plan(parts.non_import_source, parts.imports, module_prefix="Synthetic.Bundle")
+    modules.append("Synthetic.UnrelatedConditionalSpace")
+    current = module.render_complete_parts(None, data, topology=True)
+    retained = select_import_plan(current.non_import_source, current.imports,
+                                 module_prefix="Synthetic.Bundle", previous_plan=plan)
+    assert current.non_import_source == parts.non_import_source
+    assert current.render() != parts.render()
+    assert module.render_complete(None, data, topology=True, imports=imports_from_plan(retained)) == parts.render()
+    changed = module.build_certificate(["a", "hidden"], [1], [[1, 2]], ["rule"])
+    new_parts = module.render_complete_parts(None, changed, topology=True)
+    fresh = select_import_plan(new_parts.non_import_source, new_parts.imports,
+                              module_prefix="Synthetic.Bundle", previous_plan=plan)
+    assert fresh["body_sha256"] != plan["body_sha256"]
+    assert imports_from_plan(fresh) == new_parts.imports
+
+
+def test_candidate_explicit_import_flags_and_required_framework(monkeypatch):
+    from study_import_plan import ImportSpec
+
+    monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A"])
+    monkeypatch.setattr(module, "render_topology", lambda *_: "")
+    data = module.build_certificate(["a"], [0], [[1]], ["rule"])
+    imports = [ImportSpec("public meta import", "Synthetic.Provider"),
+               ImportSpec("public import", "Mathlib"),
+               ImportSpec("import", "TopologyByExample.Crosswalk.AssertDecl"),
+               ImportSpec("import all", "TopologyByExample.Slices.Sparse")]
+    source = module.render_complete(None, data, topology=True, imports=imports)
+    assert "public meta import Synthetic.Provider\npublic import Mathlib\n" in source
+    assert "import all TopologyByExample.Slices.Sparse\n" in source
+    assert "import Synthetic.A\n" not in source
+    with pytest.raises(ValueError, match="missing required imports"):
+        module.render_complete(None, data, topology=True, imports=imports[1:2])
+    with pytest.raises(ValueError, match="missing required imports"):
+        module.render(data, imports=[])

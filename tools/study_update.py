@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from study_inventory import canonical_patterns
 from study_certificate_bundle import generate, write_bundle, verify_bundle, environment_digest
+from study_interface_check import render as render_interface
 from topology_by_example.construct import ConstructionSearch
 from topology_by_example.construction_queries import _load_study_inventory, load_recipe_file, parse_recipe
 from topology_by_example.content import CONTENT_DIR, evaluate, expr_str, load_content
@@ -119,6 +120,7 @@ def _safe_paths(output, inputs, content_dir, lean_dir):
         raise ValueError("input files must be outside the managed output directory")
     for name in (*FILES, ".lock", "bundle", *("bundle/" + n for n in SOURCE_NAMES),
                  "bundle/manifest.json", "bundle/verification.json", "bundle/compiled",
+                 "bundle/CurrentInterface.lean", "bundle/CurrentInterface.verify.log", "bundle/.verification.lock",
                  "bundle/dependencies.verify.log",
                  *("bundle/" + Path(n).stem + ".verify.log" for n in SOURCE_NAMES)):
         path = output / name
@@ -147,6 +149,9 @@ def _inputs(paths, content_dir, content, lean_dir):
     source_paths += [ROOT / "tools" / name for name in
                      ("study_update.py", "study_inventory.py", "study_certificate.py",
                       "study_witness_certificate.py", "study_certificate_bundle.py")]
+    source_paths += [ROOT / "tools" / name for name in
+                     ("study_import_plan.py", "study_interface_check.py", "study_lean_environment.py",
+                      "study_lean_imports.lean")]
     sources = {p.relative_to(ROOT).as_posix(): _sha(p) for p in sorted(source_paths)}
     result = {"files": external, "content_root": str(content_dir), "content_files": canonical,
               "source_files": sources, "lean_environment_sha256": environment_digest(lean_dir)}
@@ -272,13 +277,20 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
 
         def check(sources, manifest):
             moment = phase("verifying")
-            evidence = verify_bundle(sources, manifest, output / "bundle", lean_dir=lean_dir)
+            current = content if content is not None else load_content(content_dir)
+            interface = render_interface(current, manifest)
+            evidence = verify_bundle(sources, manifest, output / "bundle", lean_dir=lean_dir,
+                                     interface_source=interface)
             if evidence.get("status") != "lean-verified":
                 raise ValueError("bundle verifier returned no successful Lean evidence")
+            if _inputs(input_paths, content_dir, content, lean_dir) != inputs:
+                (output / "bundle/verification.json").unlink(missing_ok=True)
+                raise ValueError("study inputs changed during verification")
             run["verification"] = evidence
             run["counts"]["checked_patterns"] = manifest["witness_count"]
             run["status"] = "lean-verified"
             artifacts["verification"] = _artifact(output, "bundle/verification.json")
+            artifacts["interface"] = _artifact(output, "bundle/CurrentInterface.lean")
             timings["verification"] = time.monotonic() - moment
 
         try:
@@ -468,7 +480,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 run["generation"] = {"status": "unsupported", "reason": "existing bundle exporter requires at least one complete witness"}
                 # Old files may remain for diagnosis, but cannot be represented
                 # as artifacts of this new input or reused by the fast path.
-                for key in ("bundle_manifest", "verification", *SOURCE_NAMES):
+                for key in ("bundle_manifest", "verification", "interface", *SOURCE_NAMES):
                     artifacts.pop(key, None)
                 stage_cache.pop("bundle", None)
                 run.pop("previous_verification", None)
@@ -489,7 +501,12 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 sources = _bundle_sources(output) if verify else None
                 bundle_reused = True
             else:
-                sources, manifest = generate(original, properties, inventory, module_prefix=prefix)
+                prior_plan = None
+                prior_manifest = output / "bundle/manifest.json"
+                if prior_manifest.is_file() and _matches(output, artifacts.get("bundle_manifest")):
+                    prior_plan = _read(prior_manifest).get("import_plan")
+                sources, manifest = generate(original, properties, inventory, module_prefix=prefix,
+                                             stable_imports=True, import_plan=prior_plan)
                 if manifest["candidate_patterns"] != patterns:
                     raise ValueError("bundle projection disagrees with current Lean-only candidate projection")
                 # Extra recipes can leave every selected witness unchanged.
@@ -501,7 +518,9 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                     and all((output / "bundle" / name).read_bytes() == sources[name].encode("utf-8")
                             for name in SOURCE_NAMES))
                 if not bundle_reused:
-                    (output / "bundle" / "verification.json").unlink(missing_ok=True)
+                    # Keep historical evidence only as a cache candidate. It is
+                    # never current until verify_bundle validates dependencies,
+                    # unchanged proof inputs and the fresh-context interface.
                     with tempfile.TemporaryDirectory(prefix=".bundle-", dir=output) as temporary:
                         temporary = Path(temporary)
                         write_bundle(sources, manifest, temporary)
@@ -514,6 +533,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 artifacts[name] = _artifact(output, "bundle/" + name)
             artifacts["bundle_manifest"] = _artifact(output, "bundle/manifest.json")
             artifacts.pop("verification", None)
+            artifacts.pop("interface", None)
             stage_cache["bundle"] = {"key": bundle_key, "reused": bundle_reused}
             run["generation"] = {"status": "generated-unchecked", "manifest_sha256": json_digest(manifest),
                                  "witness_export": "bundle/AllWitnessRows.lean"}
@@ -536,6 +556,9 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             # A partially written or failed check never carries current success.
             run["counts"]["checked_patterns"] = 0
             run["verification"] = {"status": "not-checked"}
+            artifacts.pop("verification", None)
+            artifacts.pop("interface", None)
+            (output / "bundle/verification.json").unlink(missing_ok=True)
             timings["total"] = time.monotonic() - started
             _save_run(output, run)
             raise

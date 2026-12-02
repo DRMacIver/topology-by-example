@@ -427,19 +427,13 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
                     or counts.get("checked_patterns") != len(witnessed)):
                 raise ValueError("checked run lacks matching verification evidence")
             evidence = study_update._read(run_dir / "bundle/verification.json")
-            identity = {"manifest_sha256": json_digest(manifest),
-                        "environment_sha256": inputs["lean_environment_sha256"],
-                        "verifier_sha256": study_update._sha(ROOT / "tools/study_certificate_bundle.py")}
-            expected = {"compiled/" + context["module_prefix"].replace(".", "/") + "/"
-                        + Path(name).with_suffix(".olean").name for name in SOURCE_NAMES}
-            compiled = evidence.get("olean_sha256", {})
-            allowed = {name + suffix for name in expected for suffix in ("", ".private", ".server")}
-            if (evidence.get("status") != "lean-verified" or evidence.get("identity") != identity
-                    or run.get("verification", {}).get("identity") != identity
-                    or not isinstance(compiled, dict) or not expected <= compiled.keys()
-                    or not compiled.keys() <= allowed
-                    or any(not study_update._matches(run_dir / "bundle", {"path": name, "sha256": digest})
-                           for name, digest in compiled.items())):
+            from study_certificate_bundle import validate_evidence
+            from study_interface_check import render as render_interface
+            current_content = content if content is not None else load_content(content_dir)
+            interface = render_interface(current_content, manifest)
+            sources = {name: (run_dir / "bundle" / name).read_text(encoding="utf-8") for name in SOURCE_NAMES}
+            checked = validate_evidence(sources, manifest, run_dir / "bundle", interface, lean_dir=lean_dir)
+            if checked != evidence or run.get("verification") != evidence:
                 raise ValueError("checked bundle artifacts or verification identity are stale or tampered")
     return run, inventory, recipes
 

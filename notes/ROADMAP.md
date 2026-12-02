@@ -21,15 +21,23 @@ The [combined verification](study-automation/batch-5/integration-3.json) records
 the complete refreshed 454-witness classification and all 25 conditional
 witnesses, linked without overlap. The clean warning-free library build, lint
 and all 1,181 Python tests pass, including generated-file checks and both site
-modes. The candidate packages are ready for the verified main checkpoint.
+modes. The candidate packages were pushed at `c791bcf8`; Checks and Pages passed.
 Earlier checkpoints are retained in their batch records.
 
-The next automation parcel is [dependency-bound proof reuse](study-automation/proof-reuse.md).
-The unconditional proof bodies were unchanged, but blanket imports and broad
-manifest invalidation forced a 737.5-second refresh. Preserve exact mathematical
-interfaces, dependency integrity and a fresh-context statement check while
-removing that repeated cost. Then refresh target prioritisation and the
-incomplete study's publication, retaining the two metrizable targets.
+[Automation batch 6](study-automation/batch-6.md) completes dependency-bound
+proof reuse. The real 454-witness baseline took 750.8 seconds; the conditional
+addition took 93.2 seconds with no large-proof compilation. An ordinary rerun
+made no compiler calls and took 75.9 seconds, principally hashing dependency
+bytes. All 1,282 Python tests pass; unchanged canonical Lean build/lint evidence
+is retained. The refreshed conditional link reused all 25 witnesses.
+
+Next is [publication of the checked incomplete study](study-automation/publication-plan.md),
+with explicit 454 ZFC / 25 additional conditional / 598 unresolved counts and
+individual proof links. Two bounded [Miller support parcels](study-automation/metric-next-parcel.md)
+are active in parallel for one remaining metric pattern: the separator/fresh-point
+bridge and the Baire-section/non-completeness argument. The completely metrizable
+twin remains a separate unresolved target. No new mathematical resolution is
+claimed by this automation checkpoint.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need

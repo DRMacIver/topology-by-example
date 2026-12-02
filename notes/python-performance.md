@@ -265,8 +265,8 @@ a used statement or recipe change, transitive dependency changes, stale compiled
 imports, corruption, interruption/resume, and unchanged reruns. Compare the
 emitted statements and kernel-checked results with a full fresh run. Preserve the
 candidate-cover proof, existence checks, all property signs and standard-axiom
-checks. This integration retains the conservative checks; it does not claim the
-optimization is already implemented.
+checks. The Good mathematical checkpoint retained those conservative checks. The
+following section records the subsequent implementation and measurements.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

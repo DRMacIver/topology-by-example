@@ -25,16 +25,24 @@ found one more pattern than forecast. The clean library build, lint and all
 and all 25 conditional witness proofs. See the
 [combined verification](../notes/study-automation/batch-5/integration-3.json).
 
-The next bounded automation parcel is
-[dependency-bound proof reuse](../notes/study-automation/proof-reuse.md): the
-unconditional proof bodies did not change, but new blanket imports forced a
-737.5-second baseline recheck. Preserve current interfaces and dependency
-integrity while avoiding that repeated work. The refreshed opportunity report
-has 598 unresolved candidates, ten partial recipes with no compatible
-completion within its configured bound, and 74 hypothetical obstruction tasks.
-This does not establish impossibility. After the reuse improvement, reprioritise
-the two metrizable candidates and incomplete-study publication; consult the
-textbook index for every new mathematical target.
+[Dependency-bound proof reuse](../notes/study-automation/batch-6.md) is complete:
+a fresh 454-witness check took 750.8 seconds, the conditional-only addition 93.2
+seconds with no large-proof compilation, and the ordinary rerun 75.9 seconds
+with no compiler calls. The full 1,282-test Python gate passed. Actual dependency
+byte hashing remains substantial: batch verification and read saved reports
+for repeated planning/status questions.
+
+Next integrate the [incomplete-study publication plan](../notes/study-automation/publication-plan.md):
+explicit opt-in, separate ZFC and conditional counts, individual proof links,
+actual composite-recipe validation, and bounded generated-source presentation.
+The opportunity report retains 598 unresolved candidates, ten partial recipes
+with no compatible completion within its configured bound, and 74 hypothetical
+obstruction tasks. These counts do not establish impossibility or forecast gains.
+Two [bounded Miller support parcels](../notes/study-automation/metric-next-parcel.md)
+address one remaining metric target in parallel; the completely metrizable
+counterpart remains unresolved in the inspected evidence. Consult the textbook
+index before selecting further mathematics. Publication is an intermediate
+milestone and does not complete the study goal.
 
 ## Scope and completion contract
 

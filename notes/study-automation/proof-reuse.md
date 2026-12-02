@@ -1,7 +1,11 @@
 # Reusing unchanged study proofs after conditional additions
 
-Read-only implementation brief, 2 December 2026. No implementation, builds, or
-tests were run. The Good integration's current checks remain authoritative.
+Design brief, 2 December 2026. The implementation and real acceptance results
+are recorded in [batch 6](batch-6.md): a fresh 454-witness baseline took 750.8
+seconds, the conditional-only addition took 93.2 seconds with no large-proof
+compiler calls, and an ordinary rerun took 75.9 seconds with no compiler calls.
+The requirements below are the original implementation brief; the batch record
+is authoritative for completed validation and remaining work.
 
 ## Recommended first increment
 
