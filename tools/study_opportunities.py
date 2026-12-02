@@ -77,7 +77,8 @@ def _validate_bounds(frontier_size, max_missing_facts, top):
 
 def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, study,
                        assumptions=(), consistent=None, frontier_size=3,
-                       max_missing_facts=3, top=50, query=(), task=None):
+                       max_missing_facts=3, top=50, query=(), task=None,
+                       conditional_patterns=()):
     """Pure reporting core; ``consistent`` tests a tuple of signed full-state facts.
 
     Each partial is {recipe, values: {property: bool}, conditions: [condition id]}.
@@ -97,7 +98,8 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
     query = parse_query(properties, ",".join(_literal(p, v) for p, v in query))
     assumptions = tuple(sorted(set(assumptions)))
     witnessed = set(witnessed_patterns)
-    if not witnessed <= set(patterns):
+    conditional = set(conditional_patterns) - witnessed
+    if not (witnessed | conditional) <= set(patterns):
         raise ValueError("witnessed pattern outside canonical candidates")
     row_ids = [study + ":" + pattern for pattern in patterns]
     coordinates = {p: i for i, p in enumerate(properties)}
@@ -107,7 +109,8 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
             supports[p, bit == "1"] |= 1 << index
     all_mask = (1 << len(patterns)) - 1
     witness_mask = sum(1 << i for i, p in enumerate(patterns) if p in witnessed)
-    remaining = all_mask ^ witness_mask
+    conditional_mask = sum(1 << i for i, p in enumerate(patterns) if p in conditional)
+    remaining = all_mask ^ (witness_mask | conditional_mask)
 
     def support(literals):
         mask = all_mask
@@ -139,6 +142,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
             mask = supports[p, v]
             strata.append({"literal": _literal(p, v), "candidate_count": mask.bit_count(),
                            "witnessed_count": (mask & witness_mask).bit_count(),
+                           "conditionally_resolved_count": (mask & conditional_mask).bit_count(),
                            "unresolved_count": (mask & remaining).bit_count(),
                            "selected_unresolved_count": (mask & selected).bit_count(),
                            "row_ids": ids(mask & remaining)})
@@ -146,7 +150,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
     # Frontier witnesses include partial rows of every size, even when a large
     # missing-fact bundle is outside the requested opportunity budget.
     witness_rows = {tuple((p, bit == "1") for p, bit in zip(properties, pattern))
-                    for pattern in witnessed}
+                    for pattern in witnessed | conditional}
     for partial in partials:
         witness_rows.add(tuple((p, partial["values"][p]) for p in properties if p in partial["values"]))
     combinations = minimal_frontier(
@@ -271,6 +275,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
         "query": [_literal(p, v) for p, v in query],
         "bounds": {"frontier_size": frontier_size, "max_missing_facts": max_missing_facts, "top": top},
         "counts": {"candidate_patterns": len(patterns), "witnessed_patterns": len(witnessed),
+            "conditionally_resolved_patterns": len(conditional), "priority_resolved_patterns": len(witnessed | conditional),
             "unresolved_patterns": remaining.bit_count(), "selected_unresolved_patterns": selected.bit_count(),
             "partial_recipes": len(partials), "projected_compatible_recipes": compatible_recipes,
             "projected_compatible_row_union": projected_union.bit_count(), "recipes_over_missing_fact_bound": capped_recipes,
@@ -281,7 +286,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
             "new_checked_patterns": 0},
         "evidence": {"opportunities": "hypothetical", "consistency_scope": CONSISTENCY_SCOPE,
                      "consistency_filter": "applied" if consistent is not None else "not-checked",
-                     "frontier_scope": "global canonical candidates and all supplied witnesses; query only filters displayed target coverage",
+                     "frontier_scope": "global canonical candidates and all supplied witnesses, including separately checked consistent contexts when supplied; query only filters displayed target coverage",
                      "strata_scope": "global study strata; query changes selected_unresolved_count only",
                      "union_scope": "distinct alternative candidate rows; not a simultaneously attainable gain",
                      "source_assisted_claims": "not used"},
@@ -299,6 +304,51 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
                     "recipe_alternatives": max(0, len(alternatives) - top)},
         "selected_task": all_tasks.get(task),
     }
+
+
+def _conditional_coverage(directory, run_dir, run, inventory, content, lean_dir):
+    """Validate separate conditional proofs read-only; never pool their theories."""
+    import study_conditional
+    directory = Path(directory).resolve()
+    with _read_lock(directory):
+        study_conditional._managed(directory)
+        saved = study_conditional._load(directory / 'run.json', study_conditional.FORMAT)
+        props = inventory['properties']
+        patterns = [r['pattern'] for r in inventory['rows']]
+        zfc = {r['pattern'] for r in inventory['rows'] if r['verified_witnesses']}
+        if run['status'] != 'lean-verified':
+            raise ValueError('conditional priority requires a checked ZFC study baseline')
+        if (saved is None or saved.get('status') != 'complete'
+                or saved.get('context') != {'study': inventory['study'], 'properties': props}
+                or saved.get('candidate_patterns') != patterns):
+            raise ValueError('conditional run must be complete with the same study and candidates')
+        evidence = saved.get('zfc_evidence') or {}
+        if (evidence.get('path') != str(run_dir) or evidence.get('sha256') != study_update._sha(run_dir / 'run.json')):
+            raise ValueError('conditional run has a different or stale ZFC baseline')
+        old_inputs = saved['inputs']
+        current = study_update._inputs([Path(p) for p in old_inputs['files']],
+            Path(old_inputs['content_root']), content if 'provided_content_sha256' in old_inputs else None,
+            Path(lean_dir).resolve())
+        current['conditional_runner_sha256'] = study_update._sha(Path(study_conditional.__file__))
+        current['canonical_input_sha256'] = input_digest(content)
+        if current != old_inputs:
+            raise ValueError('conditional run inputs are stale; refresh before priority reporting')
+        baseline = saved['zfc_replayed_patterns']
+        if (not isinstance(baseline, list) or baseline != sorted(set(baseline))
+                or not zfc <= set(baseline) <= set(patterns)):
+            raise ValueError('conditional replay baseline differs from the current study')
+        view = lean_only_content(content)
+        contexts = {cid: study_conditional._retained_context(directory, cid, entry,
+            view, props, patterns, set(baseline), current, Path(lean_dir).resolve())
+            for cid, entry in saved.get('contexts', {}).items()}
+        for cid, entry in contexts.items():
+            if entry['checked_patterns']:
+                entry['consistency'] = study_update._read(directory / cid / 'run.json')['context']['consistency']
+        checked = {p for entry in contexts.values() for p in entry['checked_patterns']}
+        return {'run_dir': str(directory), 'run_sha256': study_update._sha(directory / 'run.json'),
+            'input_files': sorted(current['files']),
+            'checked_patterns': sorted(checked - zfc), 'contexts': contexts,
+            'scope': 'Only current exact compiled witness evidence with cited relative consistency; no refutations or independence inferred.'}
 
 
 @contextmanager
@@ -395,7 +445,7 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
 
 
 def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
-           max_missing_facts=3, top=50, query=None, task=None):
+           max_missing_facts=3, top=50, query=None, task=None, conditional_run=None):
     """Read one locked current run, replay its partial recipes, and rank missing facts."""
     started = time.monotonic()
     _validate_bounds(frontier_size, max_missing_facts, top)
@@ -409,6 +459,8 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
             raise ValueError("canonical content differs from the saved mathematical input")
         view = lean_only_content(original)
         props = inventory["properties"]
+        conditional = (_conditional_coverage(conditional_run, run_dir, run, inventory, original, lean_dir)
+                       if conditional_run else None)
         query_literals = parse_query(props, query)
         accepted = {entry["recipe"] for entry in recipe_data["recipes"]}
         incomplete = inventory["incomplete_witnesses"]
@@ -436,7 +488,8 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
             result = rank_opportunities(props, [r["pattern"] for r in inventory["rows"]],
                 [r["pattern"] for r in inventory["rows"] if r["verified_witnesses"]], partials,
                 study=inventory["study"], consistent=theory.consistent, frontier_size=frontier_size,
-                max_missing_facts=max_missing_facts, top=top, query=query_literals, task=task)
+                max_missing_facts=max_missing_facts, top=top, query=query_literals, task=task,
+                conditional_patterns=conditional['checked_patterns'] if conditional else ())
         finally:
             theory.close()
         timings["ranking"] = time.monotonic() - moment
@@ -447,9 +500,14 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
             "artifacts": run["artifacts"], "input_run_status": run["status"],
             "recorded_checked_patterns": run["counts"].get("checked_patterns", 0),
             "verification_scope": "Input run evidence only; this report performs no dependency-readiness check or proof compilation."}
+        if conditional:
+            result['conditional_evidence'] = conditional
+            result['provenance']['checked_resolved_patterns'] = run['counts']['checked_patterns'] + len(conditional['checked_patterns'])
         command = [sys.executable, str(Path(__file__).resolve()), "--run-dir", str(run_dir),
                    "--frontier-size", str(frontier_size), "--max-missing-facts", str(max_missing_facts),
                    "--lean-dir", str(Path(lean_dir).resolve())]
+        if conditional:
+            command += ['--conditional-run', conditional['run_dir']]
         if query:
             command += ["--query", ",".join(result["query"])]
         for entry in [*result["facts"], *result["bundles"], *result["obstructions"],
@@ -468,9 +526,13 @@ def _write_report(path, result, lean_dir):
     run_dir = Path(result["provenance"]["run_dir"])
     run = study_update._load_run(run_dir)
     protected = [run_dir, Path(run["inputs"]["content_root"]), Path(lean_dir).resolve()]
+    input_files = set(run['inputs']['files'])
+    if result.get('conditional_evidence'):
+        protected.append(Path(result['conditional_evidence']['run_dir']))
+        input_files.update(result['conditional_evidence']['input_files'])
     if (any(path.is_relative_to(root) for root in protected)
             or (path.is_relative_to(ROOT) and not path.is_relative_to(ROOT / "work"))
-            or str(path) in run["inputs"]["files"]):
+            or str(path) in input_files):
         raise ValueError("report output overlaps input or tracked project files; use work/ or an external directory")
     study_update._atomic(path, result)
 
@@ -478,6 +540,7 @@ def _write_report(path, result, lean_dir):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--conditional-run", type=Path, help="current checked conditional contexts to remove from the completion queue")
     parser.add_argument("--output", type=Path, help="JSON output (default: stdout)")
     parser.add_argument("--frontier-size", type=int, default=3, help="global minimal combinations, 0–4")
     parser.add_argument("--max-missing-facts", type=int, default=3, help="maximum facts in a hypothetical bundle, 0–8")
@@ -488,7 +551,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = report(args.run_dir, lean_dir=args.lean_dir, frontier_size=args.frontier_size,
-                        max_missing_facts=args.max_missing_facts, top=args.top, query=args.query, task=args.task)
+                        max_missing_facts=args.max_missing_facts, top=args.top, query=args.query, task=args.task,
+                        conditional_run=args.conditional_run)
         if args.output:
             _write_report(args.output, result, args.lean_dir)
             print(json.dumps({"counts": result["counts"], "timings": result["timings"], "output": str(args.output)}))

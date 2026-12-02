@@ -234,6 +234,8 @@ public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcIndiscreteProduct
+public import TopologyByExample.Theorems.UltraconnectedArcProduct
+public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.ArcConnectedExamples

@@ -544,6 +544,7 @@ public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
 public import TopologyByExample.Theorems.ClosedDiscreteSubset
+public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.ClosedImageNormality
 public import TopologyByExample.Theorems.ClosedPPointCopies
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -1031,6 +1032,7 @@ public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPiecePunctures
+public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone

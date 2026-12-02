@@ -877,6 +877,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ArcIndiscreteProduct.lean`: injective paths in products
   of path-connected spaces with indiscrete spaces of cardinality at least continuum.
 
+- `TopologyByExample/Theorems/UltraconnectedArcProduct.lean`: arc connectedness of
+  products with a nontrivial arc-connected and an ultraconnected factor.
+
+- `TopologyByExample/Theorems/ClosedExtensionObstructions.lean`: arc and local arc
+  obstructions for closed extensions, and biconnectedness reflection.
+
 - `TopologyByExample/Theorems/DispersionPoint.lean`: biconnectedness, dispersion
   points, homeomorphism invariance and elementary implications.
 

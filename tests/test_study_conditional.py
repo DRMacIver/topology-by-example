@@ -640,3 +640,239 @@ def test_failed_selected_context_preserves_untouched_pending_context_and_union(
     assert recovered['checked_conditional_patterns'] == ['011', '110']
     assert recovered['retained_checked_conditional_patterns'] == ['110']
     assert (output / b_id / 'run.json').read_bytes() == b_bytes
+
+
+def baseline_table(toy, recipes):
+    view = module.lean_only_content(toy)
+    for recipe in recipes:
+        module.evaluate(view, module.parse_recipe(recipe), ())
+    return module._baseline_rows(view, recipes)
+
+
+def assert_cold_equal(toy, search, recipes):
+    cold = module.ConstructionSearch(toy, assume=search.assume)
+    try:
+        for recipe in recipes:
+            expression = module.parse_recipe(recipe)
+            primed = module.evaluate(search.content, expression, search.assume)
+            direct = module.evaluate(cold.content, expression, cold.assume)
+            assert primed.derivations == direct.derivations
+            assert primed.contradictions == direct.contradictions
+    finally:
+        cold.close()
+
+
+def test_priming_preserves_full_derivations_unknowns_and_private_row_containers(toy):
+    toy.spaces['s001'].values.pop('beta')
+    recipes = ['sum(s001, s001)']
+    baseline = baseline_table(toy, recipes)
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        report = module._prime_rows(search, baseline)
+        assert report['primed_rows'] == 1 and report['status'] == 'primed'
+        assert_cold_equal(toy, search, recipes)
+        expression = module.parse_recipe(recipes[0])
+        source = module.evaluate(baseline['content'], expression, ())
+        target = module.evaluate(search.content, expression, search.assume)
+        assert target is not source and target.derivations is not source.derivations
+        assert target.contradictions is not source.contradictions
+        assert 'beta' not in target.derivations
+        target.derivations.clear()
+        target.contradictions.append('test mutation')
+        assert source.derivations and source.contradictions == []
+    finally:
+        search.close()
+
+
+@pytest.mark.parametrize('assume, expected', [(('a',), True), (('~a',), False)])
+def test_priming_replays_guarded_facts_through_transitive_named_constructions(toy, assume, expected):
+    from topology_by_example.content import Case
+    original = toy.spaces['s001']
+    original.values['gamma'] = replace(original.values['gamma'], value='independent',
+        cases=(Case(('a',), True, 'lean', 'Toy.positive'), Case(('~a',), False, 'lean', 'Toy.negative')))
+    toy.spaces['wrapped'] = replace(original, id='wrapped', operator='sum', args=('s001', 's001'), values={}, requires=())
+    recipes = ['sum(wrapped, s001)']
+    baseline = baseline_table(toy, recipes)
+    search = module.ConstructionSearch(toy, assume=assume)
+    try:
+        report = module._prime_rows(search, baseline)
+        assert report['primed_rows'] == 0 and 's001' in report['changed_named_spaces']
+        assert_cold_equal(toy, search, recipes)
+        assert module.evaluate(search.content, module.parse_recipe(recipes[0]), search.assume).get('gamma') is expected
+    finally:
+        search.close()
+
+
+def test_same_boolean_with_different_case_provenance_is_not_primed(toy):
+    from topology_by_example.content import Case
+    original = toy.spaces['s001'].values['gamma']
+    toy.spaces['s001'].values['gamma'] = replace(original, value='independent',
+        cases=(Case(('a',), True, 'lean', 'Toy.under_a'),))
+    base = load_content(Path(__file__).parent / 'fixtures/content').theorems['alpha-implies-beta']
+    toy.theorems['alpha-gamma'] = replace(base, id='alpha-gamma', conclusion=('gamma', True))
+    baseline = baseline_table(toy, ['sum(s001, s001)'])
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        report = module._prime_rows(search, baseline)
+        assert report['primed_rows'] == 0
+        assert module.evaluate(baseline['content'], 's001').get('gamma') is True
+        row = module.evaluate(search.content, 's001', search.assume)
+        assert row.get('gamma') is True and row.derivations['gamma'].case == ('a',)
+        assert_cold_equal(toy, search, ['sum(s001, s001)'])
+    finally:
+        search.close()
+
+
+@pytest.mark.parametrize('kind', ['implication', 'transfer', 'characterisation'])
+def test_newly_enabled_guarded_rule_disables_priming(toy, kind):
+    if kind == 'transfer':
+        name = next(t.id for t in toy.theorems.values() if t.kind == 'transfer')
+        toy.theorems[name] = replace(toy.theorems[name], axioms=('a',))
+    else:
+        base = load_content(Path(__file__).parent / 'fixtures/content').theorems['alpha-implies-beta']
+        toy.theorems['guarded'] = replace(base, id='guarded', kind=kind, axioms=('a',),
+            hypotheses=(('alpha', True),), conclusion=('gamma', True), spaces=('s001',) if kind == 'characterisation' else ())
+    baseline = baseline_table(toy, ['sum(s001, s001)'])
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        report = module._prime_rows(search, baseline)
+        assert report['status'] == 'disabled' and report['reason'] == 'newly enabled guarded rules'
+        assert report['primed_rows'] == 0
+        assert_cold_equal(toy, search, ['sum(s001, s001)'])
+    finally:
+        search.close()
+
+
+def add_family(toy):
+    from topology_by_example.content import Family, FamilyCondition, FamilyValue
+    f = Family('family', 'Family', (), 'X', {'inhabited': FamilyCondition('inhabited', 'inhabited', 'True')},
+               None, '', Path('/tmp/family'))
+    f.values['alpha'] = FamilyValue('family', 'alpha', 'alpha', None, True, (), 'lean', 'Toy.alpha', None, (), '', Path('/tmp/alpha'))
+    f.values['inhabited'] = FamilyValue('family', 'inhabited', None, 'nonempty', True, ('inhabited',), 'lean',
+                                       'Toy.inhabited', None, (), '', Path('/tmp/inhabited'))
+    toy.families[f.id] = f
+    toy.spaces['s001'].family = f.id
+    toy.spaces['s001'].hypothesis = ('inhabited',)
+    toy.spaces['s001'].values.pop('alpha')
+    return f
+
+
+def test_family_facts_and_conditions_keep_their_full_derivations(toy):
+    add_family(toy)
+    recipes = ['sum(s001, s001)']
+    baseline = baseline_table(toy, recipes)
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        assert module.established_conditions(search.content, 's001')['nonempty'] == 'lean'
+        assert module.evaluate(search.content, 's001', search.assume).derivations['alpha'].family == 'family/alpha'
+        assert module._prime_rows(search, baseline)['primed_rows'] == 1
+        assert_cold_equal(toy, search, recipes)
+    finally:
+        search.close()
+
+
+@pytest.mark.parametrize('change', ['family-condition', 'family-provenance', 'condition-proof', 'source-mutation'])
+def test_changed_conditions_or_provenance_refuse_stale_baseline_priming(toy, change):
+    from topology_by_example.content import SpaceCondition
+    family = add_family(toy)
+    toy.spaces['s001'].conditions['nonempty'] = SpaceCondition('nonempty', 'lean', 'Toy.first')
+    baseline = baseline_table(toy, ['sum(s001, s001)'])
+    if change == 'family-condition':
+        family.values['inhabited'] = replace(family.values['inhabited'], status='claimed')
+        toy.spaces['s001'].conditions.clear()
+    elif change == 'family-provenance':
+        family.values['alpha'] = replace(family.values['alpha'], id='other-alpha')
+    elif change == 'condition-proof':
+        toy.spaces['s001'].conditions['nonempty'] = SpaceCondition('nonempty', 'lean', 'Toy.changed')
+    else:
+        baseline['content'].spaces['s001'].conditions.clear()
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        report = module._prime_rows(search, baseline)
+        assert report['status'] == 'disabled' and report['primed_rows'] == 0
+        assert 'fingerprint differ' in report['reason']
+    finally:
+        search.close()
+
+
+def test_priority_uses_explicit_shared_budget_and_both_binary_orientations(study, tmp_path, toy, lean):
+    output = tmp_path / 'run'
+    result = run(study, output, toy, lean, assumptions=[('a',)], search_steps=1, max_evaluations=8)
+    directory = context_path(output, result, ['a'])
+    saved = module._read(directory / 'run.json')
+    assert 0 < saved['search']['priority_evaluations'] <= 4
+    assert 0 < saved['search']['fair_evaluations']
+    assert saved['search']['new_evaluations'] <= 8
+    assert saved['search']['evaluations'] == saved['search']['priority_evaluations'] + saved['search']['fair_evaluations']
+    state = module._read(directory / 'priority.json')
+    assert state['cursor'] == state['evaluations'] + state['skipped_known']
+    assert state['ingredients'] == ['s011']
+    assert result['checked_conditional_patterns'] == []
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        jobs, _ = module._priority_jobs(search, PROPS, {'101'})
+        assert 'sum(s011, s001)' in jobs and 'sum(s001, s011)' in jobs
+    finally:
+        search.close()
+
+
+@pytest.mark.parametrize('options', [dict(max_evaluations=1), dict(seconds=0), dict(max_states=2)])
+def test_priority_respects_tiny_evaluation_time_and_state_caps(study, tmp_path, toy, lean, options):
+    result = run(study, tmp_path / 'run', toy, lean, assumptions=[('a',)], search_steps=1, **options)
+    saved = module._read(context_path(tmp_path / 'run', result, ['a']) / 'run.json')
+    assert saved['search']['priority_evaluations'] == 0
+    if options == {'max_evaluations': 1}:
+        assert saved['search']['fair_evaluations'] == 1
+    else:
+        assert saved['search']['new_evaluations'] == 0
+
+
+def test_default_zero_expansion_creates_no_priority_agenda(study, tmp_path, toy, lean):
+    result = run(study, tmp_path / 'run', toy, lean, assumptions=[('a',)])
+    directory = context_path(tmp_path / 'run', result, ['a'])
+    assert not (directory / 'priority.json').exists()
+    assert module._read(directory / 'run.json')['search']['new_evaluations'] == 0
+
+
+def test_interrupted_priority_resumes_recipes_and_cursor_without_skipping(study, tmp_path, toy, lean, monkeypatch):
+    original = module._advance_priority
+    output = tmp_path / 'run'
+    def interrupted(*a, **kw):
+        original(*a, **kw)
+        raise KeyboardInterrupt
+    monkeypatch.setattr(module, '_advance_priority', interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run(study, output, toy, lean, assumptions=[('a',)], search_steps=1, max_evaluations=4)
+    directory = next(output.glob('context-*'))
+    previous = module._read(directory / 'priority.json')
+    assert previous['evaluations'] == 2 and len(previous['recipes']) == 2
+    monkeypatch.setattr(module, '_advance_priority', original)
+    result = run(study, output, toy, lean, assumptions=[('a',)], search_steps=1, max_evaluations=4)
+    current = module._read(directory / 'priority.json')
+    assert current['cursor'] >= previous['cursor']
+    assert set(previous['recipes']) <= set(current['recipes'])
+    provenance = module._read(directory / 'recipes.json')['recipes']
+    assert all(any(r['recipe'] == recipe and any(o.startswith('conditional-priority:') for o in r['origins'])
+                   for r in provenance) for recipe in previous['recipes'])
+    assert result['checked_conditional_patterns'] == []
+
+
+def test_priority_cursor_is_bound_to_ordered_jobs_and_study_inputs(tmp_path, toy):
+    directory = tmp_path / 'priority'
+    directory.mkdir()
+    search = module.ConstructionSearch(toy, assume=('a',))
+    try:
+        jobs, state = module._priority_state(search, PROPS, {'101'}, directory)
+        requests = {s: set() for s in ('s001', 's011')}
+        module._advance_priority(search, requests, jobs, state, max_evaluations=1, max_states=20, seconds=10)
+        module._save(directory / 'priority.json', state)
+        _, resumed = module._priority_state(search, PROPS, {'101'}, directory)
+        assert resumed['cursor'] == state['cursor'] > 0
+        _, reordered = module._priority_state(search, PROPS[::-1], {'101'}, directory)
+        assert reordered['cursor'] == 0 and reordered['key'] != state['key']
+        state['cursor'] = len(jobs) + 1
+        module._save(directory / 'priority.json', state)
+        with pytest.raises(ValueError, match='invalid priority checkpoint'):
+            module._priority_state(search, PROPS, {'101'}, directory)
+    finally:
+        search.close()

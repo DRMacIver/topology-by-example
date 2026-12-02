@@ -74,3 +74,32 @@ Use the report to choose a coherent theorem or construction package, then run th
 study update to propagate accepted results. Prove new assertions in Lean before
 recording them canonically. Keep verified row gains separate from the potential
 coverage that motivated the work.
+
+## Prioritise patterns with no checked conditional resolution
+
+```sh
+uv run python tools/study_opportunities.py \
+  --run-dir work/study-update \
+  --conditional-run work/study-conditional \
+  --output work/study-opportunities.json
+```
+
+This option applies the study's conditional-resolution priority mechanically.
+It requires a current checked ZFC run and a completed conditional run bound to
+that same baseline. The reporter independently validates each context's exact
+compiled witness evidence without compiling or modifying either run. Stale,
+damaged or merely generated context results retain no checked credit. Changed
+parent inputs require refreshing the conditional run first.
+
+`witnessed_patterns` remains the unconditional count;
+`conditionally_resolved_patterns` counts additional distinct patterns with checked
+conditional witnesses. Their union is `priority_resolved_patterns`. Strata retain
+separate unconditional and conditional counts, and unresolved tasks exclude both.
+The report preserves the assumptions, consistency citations and proof provenance.
+It never combines the deduction rules of different contexts or labels one
+conditional direction as independence. SAT refutations are not accepted as proof.
+
+Conditional witnesses also suppress hypothetical ZFC obstructions for combinations
+they realise: such an obstruction would contradict the cited relative consistency.
+This affects research prioritisation, not the unconditional witness count. Exact
+task reproduction commands retain `--conditional-run`.

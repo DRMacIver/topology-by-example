@@ -28,13 +28,14 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from study_certificate_bundle import environment_digest
 from study_inventory import canonical_patterns
 from study_update import _atomic, _artifact, _inputs, _locked, _matches, _read, _safe_paths, _sha, _validate_spec
-from topology_by_example.construct import ConstructionSearch
+from topology_by_example.construct import ConstructionSearch, _defer_sigint, fingerprint
 from topology_by_example.construction_knowledge import lean_only_content
 from topology_by_example.construction_lean import render_witnesses
 from topology_by_example.construction_queries import _load_study_inventory, load_recipe_file, parse_recipe
 from topology_by_example.content import (
-    CONTENT_DIR, axiom_closure, consistency_covered, evaluate, expr_str,
-    literal_consistency_cited, load_content,
+    CONTENT_DIR, Row, _asserted_facts, axiom_closure, consistency_covered,
+    established_conditions, evaluate, expr_str, literal_consistency_cited,
+    load_content, space_requirements,
 )
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_recipe
@@ -258,6 +259,168 @@ def _patterns(content, properties, requests, assumptions, candidates):
     return witnesses, partial
 
 
+def _baseline_rows(content, recipes):
+    """Index already replayed ZFC rows; the table is private to this invocation."""
+    named = {}
+
+    def dependencies(expression, visiting=frozenset()):
+        if isinstance(expression, str):
+            if expression in named:
+                return named[expression]
+            if expression in visiting:
+                raise ValueError('cyclic baseline recipe dependency')
+            space = content.spaces[expression]
+            result = {expression}
+            for arg in space.args:
+                result.update(dependencies(arg, visiting | {expression}))
+            named[expression] = frozenset(result)
+            return named[expression]
+        return frozenset().union(*(dependencies(a, visiting) for a in expression[1]))
+
+    entries = []
+    for recipe in sorted(recipes):
+        expression = parse_recipe(recipe)
+        validate_recipe(content, expression, ())
+        name = expr_str(expression)
+        kind = True if isinstance(expression, str) else 'expression'
+        row = content._rows.get((name, (), kind))
+        # No cold evaluation is hidden in preparing this optimization.
+        if row is not None and not row.contradictions:
+            entries.append((name, kind, dependencies(expression), row))
+    return {'content': content, 'fingerprint': fingerprint(content), 'entries': entries}
+
+
+def _prime_rows(search, baseline):
+    """Reuse full ZFC derivations only when every relevant deduction input agrees.
+
+    New guarded rules conservatively disable this optimization. Existing family
+    facts, conditions, case identities and transitive named dependencies all
+    participate; unknown coordinates are preserved. Proof export still cold
+    reconstructs in its own content view with explicit axiom binders.
+    """
+    started = time.monotonic()
+    result = {'eligible_rows': 0, 'primed_rows': 0, 'changed_named_spaces': [], 'status': 'disabled'}
+    if baseline is None:
+        return dict(result, reason='no replayed ZFC baseline', seconds=time.monotonic() - started)
+    source, target = baseline['content'], search.content
+    expected = baseline['fingerprint']
+    if fingerprint(source) != expected or fingerprint(target) != expected:
+        return dict(result, reason='recorded inputs or evaluator fingerprint differ', seconds=time.monotonic() - started)
+    enabled = [t.id for t in target.theorems.values()
+               if t.kind in {'implication', 'transfer', 'characterisation'} and t.axioms
+               and set(t.axioms) <= set(search.assume)]
+    if enabled:
+        return dict(result, reason='newly enabled guarded rules', rules=enabled, seconds=time.monotonic() - started)
+    names = set().union(*(dependencies for _, _, dependencies, _ in baseline['entries']))
+    changed = {sid for sid in names
+        if space_requirements(source, sid)
+        or _asserted_facts(source.spaces[sid], (), source) != _asserted_facts(target.spaces[sid], search.assume, target)
+        or established_conditions(source, sid) != established_conditions(target, sid)}
+    for name, kind, dependencies, row in baseline['entries']:
+        if dependencies & changed:
+            continue
+        result['eligible_rows'] += 1
+        key = (name, search.assume, kind)
+        if key not in target._rows:
+            # Derivation values are frozen dataclasses; mutable row containers
+            # remain private to the destination, including contradiction lists.
+            target._rows[key] = Row(row.subject, dict(row.derivations), list(row.contradictions))
+            result['primed_rows'] += 1
+    return dict(result, status='primed', changed_named_spaces=sorted(changed), seconds=time.monotonic() - started)
+
+
+def _priority_jobs(search, properties, baseline_patterns):
+    """A finite prefix using newly available required-axiom named spaces.
+
+    This does not claim exhaustive coverage of spaces with changed guarded facts.
+    Sums are tried first; both binary orientations remain separate evaluations.
+    Complete ingredients with a new study pattern precede known-pattern ones.
+    """
+    available = []
+    for sid in sorted(search.content.spaces):
+        try:
+            validate_recipe(search.content, sid, search.assume)
+        except ConditionalRecipe:
+            continue
+        available.append(sid)
+    ingredients = [sid for sid in available if space_requirements(search.content, sid)]
+
+    def rank(sid):
+        row = evaluate(search.content, sid, search.assume)
+        values = {p: d.value for p, d in row.derivations.items() if d.status == 'lean'}
+        if all(p in values for p in properties):
+            pattern = ''.join('1' if values[p] else '0' for p in properties)
+            return (0 if pattern not in baseline_patterns else 2, sid)
+        return (1, sid)
+
+    ingredients.sort(key=rank)
+    jobs = {}
+    for op in sorted(search.operators, key=lambda op: (op != 'sum', op)):
+        arity = search.content.operators[op].arity
+        for ingredient in ingredients:
+            if arity == 1:
+                jobs.setdefault(expr_str((op, (ingredient,))), None)
+            else:
+                for reverse in (False, True):
+                    for partner in available:
+                        args = (partner, ingredient) if reverse else (ingredient, partner)
+                        jobs.setdefault(expr_str((op, args)), None)
+    return list(jobs), ingredients
+
+
+def _priority_state(search, properties, baseline, directory):
+    jobs, ingredients = _priority_jobs(search, properties, baseline)
+    key = json_digest({'search_fingerprint': search.digest, 'assumptions': search.assume,
+                       'properties': properties, 'baseline': sorted(baseline), 'jobs': jobs,
+                       'algorithm_sha256': _sha(Path(__file__))})
+    previous = _load(directory / 'priority.json', FORMAT + '.priority')
+    state = {'format': FORMAT + '.priority', 'key': key, 'cursor': 0, 'evaluations': 0,
+             'skipped_known': 0, 'recipes': [], 'ingredients': ingredients, 'job_count': len(jobs)}
+    if previous and previous.get('key') == key:
+        if (type(previous.get('cursor')) is not int or not 0 <= previous['cursor'] <= len(jobs)
+                or type(previous.get('evaluations')) is not int or previous['evaluations'] < 0
+                or type(previous.get('skipped_known')) is not int or previous['skipped_known'] < 0
+                or previous['evaluations'] + previous['skipped_known'] != previous['cursor']
+                or previous.get('ingredients') != ingredients or previous.get('job_count') != len(jobs)
+                or not isinstance(previous.get('recipes'), list)
+                or len(previous['recipes']) != previous['evaluations']
+                or len(set(previous['recipes'])) != len(previous['recipes'])
+                or not set(previous['recipes']) <= set(jobs[:previous['cursor']])):
+            raise ValueError('invalid priority checkpoint')
+        state = previous
+    return jobs, state
+
+
+def _advance_priority(search, requests, jobs, state, *, max_evaluations, max_states, seconds):
+    started, used = time.monotonic(), 0
+    stopped = 'priority_exhausted'
+    while state['cursor'] < len(jobs):
+        if used >= max_evaluations:
+            stopped = 'evaluation_limit'
+            break
+        if time.monotonic() - started >= seconds:
+            stopped = 'time_limit'
+            break
+        if len(search.antichain.active) >= max_states:
+            stopped = 'state_limit'
+            break
+        recipe = jobs[state['cursor']]
+        # Keep admission, recipe provenance and cursor in one interrupt boundary.
+        # Checkpoints save search state before this cursor, so recovery may repeat
+        # a last attempt but cannot skip an unrecorded construction.
+        with _defer_sigint():
+            if recipe in requests:
+                state['skipped_known'] += 1
+            else:
+                search.add_seed(recipe)
+                requests.setdefault(recipe, set()).add('conditional-priority:' + state['key'])
+                state['recipes'].append(recipe)
+                state['evaluations'] += 1
+                used += 1
+            state['cursor'] += 1
+    return {'stopped': stopped, 'evaluations': used, 'seconds': time.monotonic() - started}
+
+
 def _cached_context(directory, run, context, properties, candidates, baseline):
     """Bind reusable counts to the exact generated queries, never a status label."""
     required = {'search': 'search.json', 'recipes': 'recipes.json', 'inventory': 'inventory.json'}
@@ -371,7 +534,7 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
 
 def _context_run(content, properties, candidates, baseline, context, directory, inputs,
                  recipe_paths, inventory_path, *, search_steps, max_evaluations, max_states,
-                 seconds, verify, lean_dir, progress):
+                 seconds, verify, lean_dir, progress, baseline_rows=None):
     directory.mkdir(parents=True, exist_ok=True)
     _managed(directory)
     previous = _load(directory / 'run.json', CONTEXT_FORMAT)
@@ -386,6 +549,8 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
            'status': 'running', 'phase': 'replaying', 'checked_patterns': [], 'artifacts': {}}
     assumptions = tuple(context['assumptions'])
     search = None
+    priority = None
+    jobs = []
     checkpointable = False
     started = time.monotonic()
 
@@ -393,6 +558,9 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         if search is not None and checkpointable:
             search.save(directory / 'search.json')
             run['artifacts']['search'] = _artifact(directory, 'search.json')
+            if priority is not None:
+                _save(directory / 'priority.json', priority)
+                run['artifacts']['priority'] = _artifact(directory, 'priority.json')
         _save(directory / 'run.json', run)
 
     try:
@@ -416,8 +584,13 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
             _save(directory / 'run.json', run)
             return run
         _save(directory / 'run.json', run)
+        phase_started = time.monotonic()
         search = ConstructionSearch(content, assume=assumptions)
+        run['timings'] = {'search_initialization': time.monotonic() - phase_started}
+        run['priming'] = _prime_rows(search, baseline_rows)
+        phase_started = time.monotonic()
         requests, skipped = _recipe_requests(search.content, properties, recipe_paths, inventory_path, assumptions)
+        run['timings']['recipe_requests'] = time.monotonic() - phase_started
         if previous and (directory / 'recipes.json').exists():
             saved = _read(directory / 'recipes.json')
             if saved.get('assumptions') != list(assumptions):
@@ -436,27 +609,53 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
             run['restoration'] = search.restore(directory / 'search.json',
                 refresh=cached.get('fingerprint') != search.digest or changed_operators,
                 **({'allow_operator_change': True} if changed_operators else {}))
+        if search_steps or (directory / 'priority.json').exists():
+            jobs, priority = _priority_state(search, properties, baseline, directory)
+            for recipe in priority['recipes']:
+                validate_recipe(search.content, parse_recipe(recipe), assumptions)
+                requests.setdefault(recipe, set()).add('conditional-priority:' + priority['key'])
         checkpointable = True
+        phase_started = time.monotonic()
         for recipe in requests:
             search.add_seed(recipe)
+        run['timings']['seed_admission'] = time.monotonic() - phase_started
         queries = [tuple(zip(properties, (b == '1' for b in row))) for row in candidates if row not in baseline]
-        before = search.evaluations
+        before = search.evaluations + (priority['evaluations'] if priority is not None else 0)
         stopped = 'not-requested'
         run['phase'] = 'searching'
         checkpoint()
+        phase_started = time.monotonic()
+        priority_seconds = 0.0
         for _ in range(search_steps):
             if not queries:
                 break
-            stopped = search.advance(max_evaluations=max_evaluations, max_states=max_states,
-                seconds=seconds, queries=queries, stop_when_found=True, progress=progress)
+            step_started = time.monotonic()
+            preferred = _advance_priority(search, requests, jobs, priority,
+                max_evaluations=max_evaluations // 2, max_states=max_states, seconds=seconds / 2)
+            priority_seconds += preferred['seconds']
+            # The finite priority prefix shares, rather than adds to, the step's
+            # existing caps. A one-evaluation budget goes entirely to fair search.
+            remaining = max(0.0, seconds - (time.monotonic() - step_started))
+            stopped = search.advance(max_evaluations=max_evaluations - preferred['evaluations'], max_states=max_states,
+                seconds=remaining, queries=queries, stop_when_found=True, progress=progress)
             checkpoint()
             if stopped in {'queries_answered', 'exhausted'}:
                 break
         for node in search.active_nodes():
             requests.setdefault(node.text, set()).add('construction-search:' + search.digest)
-        run['search'] = dict(search.statistics(), new_evaluations=search.evaluations - before, stopped=stopped)
+        priority_evaluations = priority['evaluations'] if priority is not None else 0
+        run['search'] = dict(search.statistics(), fair_evaluations=search.evaluations,
+            priority_evaluations=priority_evaluations, evaluations=search.evaluations + priority_evaluations,
+            new_evaluations=search.evaluations + priority_evaluations - before, stopped=stopped)
+        run['timings']['search'] = time.monotonic() - phase_started
+        run['timings']['priority_search'] = priority_seconds
+        run['priority'] = {'scope': 'finite newly available required-axiom named-space prefix; fair search gets remaining budget',
+            'ingredients': priority['ingredients'] if priority is not None else [],
+            'cursor': priority['cursor'] if priority is not None else 0,
+            'job_count': len(jobs), 'evaluations': priority_evaluations}
         run['phase'] = 'materializing'
         checkpoint()
+        phase_started = time.monotonic()
         witnesses, partial = _patterns(search.content, properties, requests, assumptions, candidates)
         extra = sorted(set(witnesses) - baseline)
         refuted = []
@@ -478,6 +677,7 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
             'refutations': refuted, 'evidence': 'canonical replay only; compilation evidence is in run.json'}
         _atomic(directory / 'recipes.json', provenance)
         _atomic(directory / 'inventory.json', inventory)
+        run['timings']['materialization'] = time.monotonic() - phase_started
         run['artifacts'].update({name: _artifact(directory, name + '.json') for name in ('recipes', 'inventory')})
         run.update(discovered_patterns=extra, generated_patterns=[], refuted_unverified_patterns=[r['pattern'] for r in refuted],
                    verification={'status': 'not-requested'}, reused=False)
@@ -485,6 +685,7 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         run['phase'] = 'generating'
         checkpoint()
         if extra:
+            phase_started = time.monotonic()
             entries = [{'query_index': candidates.index(pattern),
                         'recipe': min(witnesses[pattern], key=lambda r: (len(r), r)),
                         'assignment': list(zip(properties, (b == '1' for b in pattern)))} for pattern in extra]
@@ -496,6 +697,7 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
             _atomic(directory / 'manifest.json', manifest)
             run['artifacts'].update(source=_artifact(directory, SOURCE), manifest=_artifact(directory, 'manifest.json'))
             run['generated_patterns'] = extra
+            run['timings']['proof_generation'] = time.monotonic() - phase_started
             run['status'] = 'generated-unchecked'
             if verify:
                 run['phase'] = 'verifying'
@@ -613,6 +815,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
             seed_path = output / 'zfc-recipes.txt'
             _atomic(seed_path, '\n'.join(sorted(requests)) + '\n')
             recipe_paths.append(seed_path)
+        baseline_rows = _baseline_rows(view, requests)
         selected = {_context_id(context) for context in contexts}
         retained = {}
         if previous:
@@ -679,7 +882,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
                 result = _context_run(original, properties, candidates, set(baseline), context,
                     output / cid, inputs, recipe_paths, inventory_path, search_steps=search_steps,
                     max_evaluations=max_evaluations, max_states=max_states, seconds=seconds,
-                    verify=verify, lean_dir=lean_dir, progress=progress)
+                    verify=verify, lean_dir=lean_dir, progress=progress, baseline_rows=baseline_rows)
                 run['contexts'][cid] = {'path': cid + '/run.json', 'sha256': _sha(output / cid / 'run.json'),
                     'assumptions': context['assumptions'], 'closure': context['closure'],
                     'status': result['status'], 'selected': True, 'pending': False,

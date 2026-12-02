@@ -5,6 +5,7 @@ from itertools import combinations, product
 import json
 from pathlib import Path
 import random
+import subprocess
 import sys
 
 import pytest
@@ -13,7 +14,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parents[1] / 'tools'))
 import study_opportunities as module
 import study_update
-from topology_by_example.content import Condition, SpaceCondition, load_content
+from topology_by_example.content import Axiom, Condition, Reference, SpaceCondition, load_content
 from topology_by_example.sparse_studies import SOURCE_NAMES, input_digest
 
 PROPS = ['alpha', 'beta', 'gamma']
@@ -52,6 +53,23 @@ def test_union_coverage_deduplicates_overlapping_recipe_targets():
     assert result['by_missing_fact_count'][0]['recipe_count'] == 2
     assert result['by_missing_fact_count'][0]['distinct_row_count'] == 2
     assert result['counts']['fact_tasks'] == 4  # Different subjects are different statements.
+
+
+def test_conditional_resolution_changes_priority_without_claiming_zfc_witnesses():
+    result = rank([partial('one', {'alpha': True, 'beta': True})],
+                  conditional_patterns=['000', '110', '110'])
+    assert result['counts']['witnessed_patterns'] == 1
+    assert result['counts']['conditionally_resolved_patterns'] == 1
+    assert result['counts']['priority_resolved_patterns'] == 2
+    assert result['counts']['unresolved_patterns'] == 6
+    assert result['potential_row_ids'] == ['toy:111']
+    strata = {s['literal']: s for s in result['strata']}
+    assert strata['alpha']['witnessed_count'] == 0
+    assert strata['alpha']['conditionally_resolved_count'] == 1
+    assert all('toy:110' not in x['row_ids'] for x in result['obstructions'])
+    assert all(x['statement']['assumptions'] == [] for x in result['facts'])
+    with pytest.raises(ValueError, match='outside'):
+        rank([], conditional_patterns=['not-a-pattern'])
 
 
 def test_facts_are_deduplicated_by_exact_subject_sign_and_assumptions():
@@ -358,8 +376,8 @@ def test_established_condition_is_included_in_sat_filter(saved_run):
     assert 'toy:110' not in result['potential_row_ids']
 
 
-def test_checked_run_requires_exact_compiled_artifacts_without_compiling(saved_run):
-    out, c, lean, spec = saved_run
+def mark_synthetic_checked(out):
+    """Explicit compiler double: these test bytes are not mathematical evidence."""
     run = study_update._load_run(out)
     manifest = study_update._read(out / 'bundle/manifest.json')
     prefix = run['context']['module_prefix'].replace('.', '/')
@@ -379,10 +397,102 @@ def test_checked_run_requires_exact_compiled_artifacts_without_compiling(saved_r
     run['counts']['checked_patterns'] = run['counts']['discovered_patterns']
     run['artifacts']['verification'] = study_update._artifact(out, 'bundle/verification.json')
     study_update._save_run(out, run)
+    return compiled
+
+
+def test_checked_run_requires_exact_compiled_artifacts_without_compiling(saved_run):
+    out, c, lean, spec = saved_run
+    compiled = mark_synthetic_checked(out)
     assert module.report(out, content=c, lean_dir=lean)['provenance']['recorded_checked_patterns'] == 2
     (out / 'bundle' / next(iter(compiled))).write_text('tampered')
     with pytest.raises(ValueError, match='artifacts.*tampered'):
         module.report(out, content=c, lean_dir=lean)
+
+
+@pytest.fixture
+def conditional_run(saved_run, tmp_path, monkeypatch):
+    import study_conditional
+    out, c, lean, spec = saved_run
+    c.axioms['a'] = Axiom('a', 'A', 'A', 'Cited relative consistency.', '', Path('/tmp/a'),
+        lean='Toy.A', references=(Reference('toy', 'proof', note='consistency'),))
+    for sid, space in c.spaces.items():
+        space.lean = {'type': 'Toy.' + sid, 'module': 'Toy'}
+        space.values = {p: replace(v, lean='Toy.' + sid + '_' + p, lean_proof=None)
+                        for p, v in space.values.items()}
+    c.spaces['s011'].requires = ('a',)
+    template = c.spaces['s011'].values['alpha']
+    c.spaces['s011'].values['beta'] = replace(template, property='beta', value='true', lean='Toy.beta')
+    study_update.update(spec, out, content=c, lean_dir=lean)
+    mark_synthetic_checked(out)
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            Path(command[command.index('-o') + 1]).write_bytes(b'explicit synthetic compiler output')
+        return subprocess.CompletedProcess(command, 0, '', '')
+    verify = study_conditional.verify_witnesses
+    monkeypatch.setattr(study_conditional, 'verify_witnesses',
+                        lambda *a, **kw: verify(*a, **kw, runner=compiler))
+    dest = tmp_path / 'conditional'
+    extra_recipes = tmp_path / 'conditional-only-recipes.txt'
+    extra_recipes.write_text('s011\n')
+    study_conditional.update(spec, dest, content=c, lean_dir=lean, assumptions=[('a',)],
+                             zfc_run=out, recipes_file=extra_recipes, verify=True)
+    return out, c, lean, spec, dest
+
+
+def test_report_validates_conditional_evidence_read_only_and_keeps_provenance(conditional_run, monkeypatch):
+    import study_conditional
+    out, c, lean, spec, dest = conditional_run
+    def forbidden(*a, **kw):
+        pytest.fail('conditional reporting invoked mutation or compilation')
+    monkeypatch.setattr(study_conditional, 'update', forbidden)
+    monkeypatch.setattr(study_conditional, 'verify_witnesses', forbidden)
+    before = {p: p.read_bytes() for p in dest.rglob('*') if p.is_file()}
+    result = module.report(out, content=c, lean_dir=lean, conditional_run=dest)
+    assert result['counts']['witnessed_patterns'] == 2
+    assert result['counts']['conditionally_resolved_patterns'] == 1
+    assert result['counts']['priority_resolved_patterns'] == 3
+    assert result['conditional_evidence']['checked_patterns'] == ['110']
+    assert next(iter(result['conditional_evidence']['contexts'].values()))['assumptions'] == ['a']
+    assert before == {p: p.read_bytes() for p in dest.rglob('*') if p.is_file()}
+    for item in result['obstructions']:
+        assert '--conditional-run' in item['reproduce_argv']
+    with pytest.raises(ValueError, match='overlaps'):
+        module._write_report(dest / 'inventory.json', result, lean)
+    extra_recipes = dest.parent / 'conditional-only-recipes.txt'
+    with pytest.raises(ValueError, match='overlaps'):
+        module._write_report(extra_recipes, result, lean)
+    assert extra_recipes.read_text() == 's011\n'
+
+
+@pytest.mark.parametrize('damage', ['compiled', 'source', 'status'])
+def test_conditional_damage_never_removes_a_target_from_priority(conditional_run, damage):
+    import study_conditional
+    out, c, lean, spec, dest = conditional_run
+    directory = next(dest.glob('context-*'))
+    if damage == 'compiled':
+        (directory / 'ConditionalWitnesses.olean').write_bytes(b'tampered')
+    elif damage == 'source':
+        (directory / 'ConditionalWitnesses.lean').write_text('tampered')
+    else:
+        # A parent status/count alone never supplies the missing compiled proof.
+        (directory / 'verification.json').unlink()
+    result = module.report(out, content=c, lean_dir=lean, conditional_run=dest)
+    assert result['counts']['conditionally_resolved_patterns'] == 0
+    assert 'toy:110' in result['selected_row_ids']
+
+
+def test_conditional_baseline_staleness_and_writer_are_rejected(conditional_run):
+    import study_conditional
+    out, c, lean, spec, dest = conditional_run
+    with (dest / '.lock').open('r') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with pytest.raises(ValueError, match='in progress'):
+            module.report(out, content=c, lean_dir=lean, conditional_run=dest)
+    saved = study_conditional._load(dest / 'run.json', study_conditional.FORMAT)
+    saved['zfc_evidence']['sha256'] = 'wrong'
+    study_conditional._save(dest / 'run.json', saved)
+    with pytest.raises(ValueError, match='stale ZFC'):
+        module.report(out, content=c, lean_dir=lean, conditional_run=dest)
 
 
 def test_lower_status_hidden_facts_are_not_promoted(saved_run):

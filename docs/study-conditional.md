@@ -32,6 +32,21 @@ search. Reuse the same output directory to retain partial recipes and search
 progress. A budget stop is not exhaustion. Each context has its own checkpoint;
 contradictory contexts never share a deduction state.
 
+Explicit expansion spends at most half of each step's evaluation and time budget
+on a finite priority queue combining newly available conditional spaces with
+canonical ingredients. Sums come first, with both operand orders retained. The
+fair search receives the remaining budget; a one-evaluation step goes entirely
+to fair search. Priority attempts, including dominated results, count towards
+the shared limit. The exact queue and context bind its resumable cursor. This
+schedule can find useful witnesses sooner, but does not certify exhaustion.
+
+Replay can reuse unconditional recipe computations when their complete asserted
+facts, proof provenance, side conditions and transitive named dependencies agree.
+A newly enabled guarded rule disables that optimization for its context. Cached
+rows are copied, and proof generation reconstructs each conditional proof in its
+own context. The recorded priming count measures inserted cache entries, not
+cache hits or checked results.
+
 ## Evidence and counts
 
 The top-level `run.json` records the canonical candidate cover, replayed and
@@ -65,6 +80,9 @@ Count a pattern only once in overall coverage, while preserving every available
 context and proof. Under the study's prioritisation policy, a checked conditional
 resolution removes the pattern from the main completion queue. Expensive removal
 of its assumptions becomes a refinement question with honest research provenance.
+Pass the completed output to the [opportunity reporter](study-opportunities.md)
+with `--conditional-run` to apply this priority mechanically. That reader checks
+the current ZFC baseline and conditional proof artifacts before assigning credit.
 
 ## Failure and recovery
 

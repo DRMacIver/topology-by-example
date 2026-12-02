@@ -454,3 +454,23 @@ uniform-cone(bernstein-connected-set)
 open-extension(product(gao-space, indiscrete-naturals))
 open-extension(product(rationals, indiscrete-naturals))
 product(product(radial-plane, indiscrete-reals), alexandroff-square)
+
+# Accepted ultraconnected products and closed-extension obstructions.
+product(integer-broom, interlocking-interval)
+product(gao-space, interlocking-interval)
+product(integer-broom, nested-interval-continuum)
+product(cofinite-reals, integer-broom)
+product(compact-complement, integer-broom)
+product(cofinite-reals, gao-space)
+product(compact-complement, gao-space)
+product(integer-broom, right-order-reals)
+product(integer-broom, right-order-unit-interval)
+product(gao-space, right-order-reals)
+closed-extension(right-order-reals)
+
+# Simpler witnesses selected after the same transfer refresh.
+closed-extension(khalimsky-line)
+product(deleted-radius, integer-broom)
+product(gao-space, radial-plane)
+product(integer-broom, radial-plane)
+product(nested-interval, uniform-corkscrew-cone)

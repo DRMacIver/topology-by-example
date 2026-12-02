@@ -531,6 +531,7 @@ public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
 public import TopologyByExample.Theorems.ClosedDiscreteSubset
+public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.ClosedImageNormality
 public import TopologyByExample.Theorems.ClosedPPointCopies
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -1018,6 +1019,7 @@ public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPiecePunctures
+public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
@@ -5509,6 +5511,10 @@ assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_dis
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
     TopologyByExample.ClosedExtension.instAlexandrovDiscrete
+-- closed-extension-biconnected-reflection: Biconnectedness descends from the closed extension of a connected space
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.BiconnectedSpace X)) :=
+    fun _ _ ↦ TopologyByExample.ClosedExtension.biconnectedSpace_of_closedExtension
 -- closed-extension-cardinality-at-most-2-to-c: A closed extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     Cardinal.mk (TopologyByExample.ClosedExtension X) ≤ 2 ^ Cardinal.continuum :=
@@ -5560,6 +5566,26 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyPathConnectedSpace (TopologyByExample.ClosedExtension X))) :=
     inferInstance
+-- closed-extension-nonconstant-path-not-arc-connected: A nonconstant path in a space obstructs arc connectedness of its closed extension
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    fun h ↦ by
+  by_contra hX
+  exact TopologyByExample.ClosedExtension.not_arcConnectedSpace_of_not_totallyPathDisconnected hX h
+-- closed-extension-nonconstant-path-not-locally-arc-connected: A nonconstant path in a space obstructs local arc connectedness of its closed extension
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    fun h ↦ by
+  by_contra hX
+  exact TopologyByExample.ClosedExtension.not_locallyArcConnectedSpace_of_not_totallyPathDisconnected hX h
+-- closed-extension-not-arc-connected: The closed extension of a nonempty space is not arc connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_arcConnectedSpace
+-- closed-extension-not-locally-arc-connected: The closed extension of a nonempty space is not locally arc connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_locallyArcConnectedSpace
 -- closed-extension-not-normal: The closed extension of a T₁ space with at least two points is not normal
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
     ((T1Space X) → (NormalSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -7732,6 +7758,14 @@ assert_standard_axioms IsPreconnected.subset_isClopen
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
     ((TopologyByExample.ArcConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.ArcConnectedSpace (X × Y))) :=
     fun _ _ ↦ TopologyByExample.arcConnectedSpace_prod_indiscrete
+-- product-arc-connected-ultraconnected: Nontrivial arc connectedness is preserved by an ultraconnected second factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.UltraconnectedSpace Y) → (TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ by
+  by_cases h : TopologyByExample.TotallyPathDisconnectedSpace X
+  · exact Or.inl h
+  · exact Or.inr
+      (TopologyByExample.arcConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected h)
 -- product-arc-connected: The product of two arc connected spaces is arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ArcConnectedSpace Y] :
     TopologyByExample.ArcConnectedSpace (X × Y) :=
@@ -8176,6 +8210,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TotallySeparatedSpace X] [TotallySeparatedSpace Y] :
     TotallySeparatedSpace (X × Y) :=
     inferInstance
+-- product-ultraconnected-arc-connected: An ultraconnected factor preserves nontrivial arc connectedness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.TotallyPathDisconnectedSpace Y) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ by
+  by_cases h : TopologyByExample.TotallyPathDisconnectedSpace Y
+  · exact Or.inl h
+  · exact Or.inr
+      (TopologyByExample.arcConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected h)
 -- product-ultraconnected: A product of two nonempty spaces is ultraconnected iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.UltraconnectedSpace (X × Y)) ↔ (TopologyByExample.UltraconnectedSpace X) ∧ (TopologyByExample.UltraconnectedSpace Y) :=
