@@ -6,7 +6,7 @@
     "id": "club-guessing-star",
     "lean": "TopologyByExample.OrdinalCombinatorics.ClubGuessingStar",
     "status": "explicit hypothesis; no new Lean axioms",
-    "consistency": "Good \u00a71: V=L implies diamond-star implies this principle; G\u00f6del relative consistency"
+    "consistency": "Good §1: V=L implies diamond-star implies this principle; Gödel relative consistency"
   },
   "type": "TopologyByExample.GoodDowker.OrdinalDowker",
   "endpoint": "TopologyByExample.Wip.GoodDowkerOrdinal",
@@ -79,5 +79,7 @@
     "staging/theory/study-good-manifold/theorems/good-ordinal-dowker.md": "d78b872a953f7a87acd3871095661138a6bd7d9cc7bfc8094bc88c0ac294e58a",
     "staging/theory/study-good-manifold/theorems/good-ordinal-initial-stages.md": "195c9ba30272bf835e94a0257f3ab6819e17c057328bac5184a3b1d750621727"
   },
-  "scratch_notebook": "work/study-good-manifold/progress.md"
+  "scratch_notebook": "work/study-good-manifold/progress.md",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
 }

@@ -85,6 +85,8 @@ class Exclusions:
     spaces: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
     rows_expected: list[tuple[str, str, str, str]] = field(default_factory=list)  # (slice, row, direction, awaiting)
     rows_open: list[tuple[str, str]] = field(default_factory=list)  # (slice, row)
+    #: declared incomplete sparse studies; gaps are informational, not failed proofs
+    rows_unresolved: list[tuple[str, str]] = field(default_factory=list)
     #: the open rows that a recorded open problem asks about: (slice, row, problem)
     rows_explained: list[tuple[str, str, str]] = field(default_factory=list)
     unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
@@ -120,6 +122,8 @@ class Exclusions:
         if self.rows_explained:
             out.append(f"{len(self.rows_explained)} row(s) open because an open problem asks about them:")
             out += [f"  open: slice {s} row {r} (problem {pid})" for s, r, pid in self.rows_explained]
+        if self.rows_unresolved:
+            out.append(f"{len(self.rows_unresolved)} candidate(s) without an unconditional resolution in declared incomplete studies")
         if self.unverified_cells:
             out.append(f"NOT VERIFIED: {len(self.unverified_cells)} grid cell(s)")
             out += [f"  {s}/{p}: {st}" for s, p, st in self.unverified_cells]

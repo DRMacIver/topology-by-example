@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "status": "approved",
+  "reviewer": "Codex independent reviewer /root/formal_katetov",
+  "scope": "Independent mathematical read of both new modules, their exact topology/type interfaces, four staged theorem bodies, client and handoff. Selected existing prerequisites were checked; this does not claim a new full review of the older planar-carrier construction.",
+  "files_sha256": {
+    "lean/TopologyByExample/Wip/A3MillerBaireSections.lean": "4c58da7e05e5bcbfadc0ff2a3787b9312ea483a0175eb9b44aebe49079350f4d",
+    "lean/TopologyByExample/Wip/A3MillerNoncomplete.lean": "adb7c833929c8f97ad7c6e10d92f07ab1959a1c71562d1ae6f5a93c2ac9e5a51",
+    "work/miller-noncomplete/Clients.lean": "ef08e2070d065c87b96861715696d6f287a3bb081814fb79df3e9fd8e3121c96",
+    "staging/theory/a3-miller/noncomplete/HANDOFF.md": "9ddabe74f921bba7e1d95d5863ab4cad99b751caabd3483e23f10dc85b4aed51",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-product-sections.md": "c91b987fa736fdb6b4aeb23d137fdedb794ed01f2dbb0f44bacda435a02e3ae0",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-uncountable.md": "76a307ad2cbcee673f875e1a65481687d81695c8eab769700338e9680a657be4",
+    "staging/theory/a3-miller/noncomplete/miller-countable-composant-noncomplete.md": "80e68374528ff7fe1bc893017be658276fc8a7c48719c2c03a11c64bf741b185",
+    "staging/theory/a3-miller/noncomplete/uncountable-gdelta-product-section.md": "052ed0c54b929d42acfbf94b683b7be6512d34cdded02db1db5fc8b8cfd19fd8"
+  },
+  "dependencies_read_sha256": {
+    "lean/TopologyByExample/Wip/A3MillerVerticalFibres.lean": "83494e16a0d0b39b01d8a391aa799554d14149463a402c8212881bc99a9679f8",
+    "lean/TopologyByExample/Wip/A3MillerPlaneCarrier.lean": "5d7661da7a741759f5ef6da39c229d8b43cbe4e311589da2e367e42ffd7d6b04",
+    "lean/TopologyByExample/Wip/A3MillerPlaneContinuum.lean": "b03996be447ad6c86d14578a34baa1cce2dd9ee87b195a780a5ad6646cab7fc5",
+    "lean/TopologyByExample/Wip/A3MillerComposants.lean": "301144abbc923d0eb9cb0348b8bcbf896bd5fbd4ce3e292505ca4869fcee5bf8",
+    "lean/TopologyByExample/Theorems/Composants.lean": "1540d7c7cafa1d34e509a66c5ea0c90264e8cd3722d08d67643cea9d6ae74650",
+    "lean/TopologyByExample/Theorems/DenseCompleteGDelta.lean": "3639eb7fbdb81d4bede8e150fcfd16d19bc6f8d3dda24f2ff018f5a5ca760606",
+    "content/theorems/dense-completely-metrizable-gdelta.md": "6e29d6f650d6ef61d0e8c7076780d8009824cc310ef58ca461ab3ab1ecfa2cec"
+  },
+  "validation_record_sha256": "d6135846f1ed3f750172713310c9f7a695193e2a283b8d675e0c548bbd029377",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "severity": "minor prose typo",
+      "path": "staging/theory/a3-miller/noncomplete/dense-gdelta-uncountable.md",
+      "issue": "A joined +dense token interrupted the proof sentence.",
+      "resolution": "Author replaced it with a newline; final body re-read."
+    }
+  ],
+  "mathematical_checks": [
+    "Open product-window projections are open and dense using a nonempty vertical window; no separation hypothesis is silently used.",
+    "The countable intersection is indexed by natural numbers times a countable base of nonempty open subsets. Baire in X supplies densely many coordinates; Baire in Y supplies density of the complete section.",
+    "A hypothetical countable dense G-delta in nonempty Baire T1 perfect Y has a dense G-delta complement, contradicting the Baire intersection property. Nonemptiness and absence of isolated points are explicit.",
+    "The generic variables use independent universes. The author client instantiates Type u and Type v separately.",
+    "The concrete carrier is the existing subset of the real plane with induced topology. The exact open strip range is the carrier height band (-1,1); density pulls back through the proved open embedding, not an arbitrary continuous map.",
+    "The Cantor factor is nonempty compact Hausdorff and therefore Baire. The open real interval inherits second countability and T1, is Baire, and is nontrivial connected, hence perfect.",
+    "Each vertical-section map is injective and its image is contained in the actual composant of the height-zero point via the existing vertical-path theorem. Countability is transferred by injective preimage.",
+    "The final G-delta obstruction and non-complete-metrizability conclusion concern S as a subset/subtype of the actual carrier, with its induced topology. The canonical dense-complete-G-delta theorem applies because the carrier is Hausdorff.",
+    "No CH, cardinal-continuum identity, selected-subset existence, connectedness, biconnectedness or study gain is asserted by these two endpoints.",
+    "All four reader-facing statements and proof steps agree with the exact declaration hypotheses and conclusion. Handoff accurately separates this foundation from the remaining existence/recursion obligations."
+  ],
+  "validation": {
+    "author_report": "Warning-free targeted endpoint build, both endpoint lints, independent-universe and concrete clients, and seven standard-axiom assertions passed. All recorded file hashes matched on review.",
+    "reviewer_executions": "Only read/hash checks. No builds, lints or tests rerun."
+  },
+  "promotion_obligations": [
+    "Before publishing the concrete theorem, link its polygonal-arch continuum to the actual carrier definition and proved bucket-handle homeomorphism, as recorded in HANDOFF.md.",
+    "When moving theorem pages to content/theorems, update the current staging-relative canonical G-delta theorem link; sibling theorem links remain valid if moved together."
+  ],
+  "authorship": "This independent review was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

@@ -132,6 +132,7 @@
 <li id="c-{{ sid }}-{{ o.rv.row }}" data-combo="{{ o.rv.row }}">
   <p class="example">{% if o.kind == "witness" or site.drafts %}{{ site.expr_html(o.expression, root) }}{% if o.rv.requires and not o.basic %} <span class="req">(assuming {% for a in o.rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}{% endif %}{% if o.kind != "witness" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(o.awaiting) }}{% endif %}</p>
   <p class="combo-values">{{ site.values_html(sid, o.rv.values) }}</p>
+  {% if site.c.slices[sid].sparse and o.kind == "witness" %}<p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>{% endif %}
 </li>
 {% endmacro %}
 
@@ -339,7 +340,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% endmacro %}
 
 {# A study in one line: how many of its combinations occur, and how many are open or independent. #}
-{% macro study_line(sid) %}{% set ss = site.study_summary(sid) %}{% if ss.sparse %}{{ ss.n }} properties: {{ ss.occurring }} combinations witnessed among {{ ss.candidates }} candidates{% if ss.coverage_verified %}; every other combination is impossible{% else %}; coverage awaits verification{% endif %}.{% if ss.open %} {{ ss.researched_open }} researched open and {{ ss.unresolved }} unresolved combinations.{% endif %}{% else %}{{ ss.n }} properties: {{ ss.occurring }} of the {{ ss.total }} combinations occur{% if ss.occurring_expected %} (and {{ ss.occurring_expected }} expected, not yet formalised){% endif %}{% if ss.independent %}, {{ ss.independent }} {{ "is" if ss.independent == 1 else "are" }} independent of ZFC{% endif %}{% if ss.open %}, {{ ss.open }} {{ "is" if ss.open == 1 else "are" }} open{% endif %}, and the other {{ ss.total - ss.occurring_all - ss.open - ss.independent }} are impossible.{% endif %}{% endmacro %}
+{% macro study_line(sid) %}{% set ss = site.study_summary(sid) %}{% if ss.sparse %}{{ ss.n }} properties: {{ ss.occurring }} combinations have examples in ZFC; {{ ss.conditional_only }} further combinations have conditional examples; {% if ss.conditional_refuted_only %}{{ ss.conditional_refuted_only }} further combinations are conditionally impossible; {% endif %}{{ ss.without_checked_resolution }} candidates remain unresolved.{% if ss.incomplete %} Incomplete classification.{% endif %}{% else %}{{ ss.n }} properties: {{ ss.occurring }} of the {{ ss.total }} combinations occur{% if ss.occurring_expected %} (and {{ ss.occurring_expected }} expected, not yet formalised){% endif %}{% if ss.independent %}, {{ ss.independent }} {{ "is" if ss.independent == 1 else "are" }} independent of ZFC{% endif %}{% if ss.open %}, {{ ss.open }} {{ "is" if ss.open == 1 else "are" }} open{% endif %}, and the other {{ ss.total - ss.occurring_all - ss.open - ss.independent }} are impossible.{% endif %}{% endmacro %}
 
 {# Links to the previous and next pages of a listing in its order: ``pair`` is (previous id or
    none, next id or none). #}
@@ -429,22 +430,35 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 
 {% macro sparse_summary(sid) %}
 {% set ss = site.study_summary(sid) %}
+{% if ss.incomplete %}<p class="study-status"><strong>Incomplete classification</strong></p>{% endif %}
 <dl class="summary">
-  <div><dt>Combinations witnessed</dt><dd><strong>{{ ss.occurring }}</strong></dd></div>
+  <div><dt>Examples in ZFC</dt><dd><strong>{{ ss.occurring }}</strong></dd></div>
+  <div><dt>Additional combinations with conditional examples</dt><dd><strong>{{ ss.conditional_only }}</strong></dd></div>
+  {% if ss.conditional_refuted_only %}<div><dt>Additional combinations conditionally impossible</dt><dd><strong>{{ ss.conditional_refuted_only }}</strong></dd></div>{% endif %}
+  <div><dt>Without an example or refutation here</dt><dd><strong>{{ ss.without_checked_resolution }}</strong></dd></div>
   <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong> <span class="of">of {{ ss.total }}</span></dd></div>
   <div><dt>Outside the candidate cover</dt><dd><strong>{{ ss.outside }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
   {% if ss.researched_open %}<div><dt>Researched open combinations</dt><dd>{{ ss.researched_open }}</dd></div>{% endif %}
-  {% if ss.unresolved %}<div><dt>Unresolved combinations</dt><dd>{{ ss.unresolved }}</dd></div>{% endif %}
   {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd>{{ ss.independent }}</dd></div>{% endif %}
 </dl>
+<p>The number of combinations occurring in ZFC lies between {{ ss.realised.min }} and {{ ss.realised.max }}. Each conditional example below states its own additional assumptions.</p>
 {% endmacro %}
 
 {% macro sparse_study(sid, h=2) %}
 {% set s = site.c.slices[sid] %}{% set st = site.studies[sid] %}{% set ss = site.study_summary(sid) %}{% set hx = "h" ~ h %}
+{% set hy = site.hierarchy(sid, root) %}
 <div class="study sparse-study" data-study="{{ sid }}">
   <section aria-labelledby="imp-{{ sid }}">
     <{{ hx }} id="imp-{{ sid }}">The candidate cover</{{ hx }}>
     {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations. This rules out the other {{ ss.outside }} assignments of the {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
+    {% if hy.results %}
+    <p>Each of the following results rules out a combination of several properties.</p>
+    <ul class="imp-list results">
+    {% for x in hy.results %}
+      <li id="x-{{ sid }}-{{ x.key }}"><p class="result-statement">{{ result_statement(x) }}</p>{{ result_chain(x) }}<p class="result-so">So {{ site.consequence_html(x.literals) }}.</p></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
   </section>
   <section class="decide js-only" aria-labelledby="decide-{{ sid }}">
     <{{ hx }} id="decide-{{ sid }}">Decide a combination</{{ hx }}>
@@ -454,15 +468,26 @@ Each answer is checked individually; the decision procedure as a whole is not ye
     <script type="application/json" class="decide-data">{{ site.decide_model(sid, root)|json_script }}</script>
   </section>
   <section class="occurring" aria-labelledby="occ-{{ sid }}">
-    <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations with examples</{{ hx }}>
+    <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations with examples in ZFC</{{ hx }}>
     <p>Each example has exactly the indicated properties.</p>
     <form class="filters js-only" aria-label="Filter the combinations that occur"><fieldset class="f-props"><legend>Fix properties</legend>{% for p in s.properties %}<label><span>{{ site.name("property", p) }}</span><select data-index="{{ loop.index0 }}"><option value="">either</option><option value="1">has</option><option value="0">lacks</option></select></label>{% endfor %}</fieldset><p class="count" aria-live="polite"></p></form>
     <ul class="occ-list">{% for o in st.occurring %}{{ occurrence(sid, o) }}{% endfor %}</ul>
   </section>
   {% if st.independent %}<section aria-labelledby="ind-{{ sid }}"><{{ hx }} id="ind-{{ sid }}">Combinations independent of ZFC</{{ hx }}><ul>{% for rv in st.independent %}<li id="i-{{ sid }}-{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul></section>{% endif %}
-  {% if st.open %}<section class="open-combos" aria-labelledby="open-{{ sid }}"><{{ hx }} id="open-{{ sid }}">Open questions and unresolved combinations</{{ hx }}>
+  {% set conditional_rows = site.sparse_conditional_rows(sid) %}
+  {% if conditional_rows %}<section class="conditional-combos" aria-labelledby="conditional-{{ sid }}"><{{ hx }} id="conditional-{{ sid }}">Examples under additional assumptions</{{ hx }}>
+    <p>These {{ conditional_rows|length }} further combinations have examples under the assumptions stated for each one. These results do not establish existence in ZFC or independence from ZFC.</p>
+    <ul class="conditional-list">{% for rv in conditional_rows %}<li id="conditional-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% set conditional_refutations = site.sparse_conditionally_refuted_rows(sid) %}
+  {% if conditional_refutations %}<section class="conditional-refutations" aria-labelledby="conditional-refutations-{{ sid }}"><{{ hx }} id="conditional-refutations-{{ sid }}">Impossibility under additional assumptions</{{ hx }}>
+    <p>These {{ conditional_refutations|length }} combinations are impossible under the stated assumptions. Their status in ZFC is not settled here.</p>
+    <ul>{% for rv in conditional_refutations %}<li id="conditional-refutation-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% set unresolved_rows = site.sparse_unresolved_rows(sid) %}
+  {% if unresolved_rows %}<section class="open-combos" aria-labelledby="open-{{ sid }}"><{{ hx }} id="open-{{ sid }}">The {{ unresolved_rows|length }} remaining candidates</{{ hx }}>
     <p>Researched open questions link to their problem pages. An unresolved combination without such a link records a gap here; it makes no claim about what is known in the literature.</p>
-    <ul class="open-list">{% for g in st.open %}<li id="o-{{ sid }}-{{ g.key }}">{% for rv in g.rows %}<div class="open-row" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></div>{% endfor %}</li>{% endfor %}</ul>
+    <ul class="open-list">{% for rv in unresolved_rows %}<li id="o-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
   </section>{% endif %}
 </div>
 {% endmacro %}

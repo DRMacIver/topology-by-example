@@ -1,0 +1,73 @@
+{
+  "status": "approved; final canonical integration gate pending",
+  "reviewer": "Codex /root/formal_long_product",
+  "scope": [
+    "src/topology_by_example/site/build.py",
+    "src/topology_by_example/site/publish.py",
+    "src/topology_by_example/site/templates/_macros.html",
+    "src/topology_by_example/site/templates/index.html",
+    "src/topology_by_example/site/templates/about.html",
+    "src/topology_by_example/site/templates/slice.html",
+    "tests/test_site_sparse_publication.py",
+    "src/topology_by_example/sparse_studies.py",
+    "tests/test_sparse_studies.py",
+    "docs/agents/sparse-studies.md",
+    "tests/test_site_data.py",
+    "tests/test_sparse_study_data.py"
+  ],
+  "sha256": {
+    "src/topology_by_example/site/build.py": "778d13ab852ded90ab0c3fcd726e142de3a460ccadfc8996d006a45d68b96637",
+    "src/topology_by_example/site/publish.py": "118495cd4a9f8fc6ce9680760bc0f51057965a5d78b2295749bd46a2d0ba7198",
+    "src/topology_by_example/site/templates/_macros.html": "f74eb80a1c488667499d7a72748f30cff460df009d1de4eb9505fc9d992e287e",
+    "src/topology_by_example/site/templates/index.html": "6585301830125618cd7ce9e482d5a8585f4b83aec6903b4e5da1cbd3cbbe6a8b",
+    "src/topology_by_example/site/templates/about.html": "e365e1ed6a2e782c95a72f9ccf4f63813f5f09e6025ab26be446983caa5e4e25",
+    "src/topology_by_example/site/templates/slice.html": "3f9c61d50c432705daaab4941171540eede8ee1d54bafbbf2d550a46612d3470",
+    "tests/test_site_sparse_publication.py": "2027a242795897767c98885094812cea87a445ddfbc8632c7a7f0606ca05ce7a",
+    "src/topology_by_example/sparse_studies.py": "5c430c857ded086b124461ebc2f91503b9f15d701ea954943e4e1ab1696d8c6c",
+    "tests/test_sparse_studies.py": "fac8e3714892edc5966601d739ac430d7e6c6534c6d2f0ffeed46ef78fdbf923",
+    "docs/agents/sparse-studies.md": "b0bc75416d1928e480d8329684fb3277d35d69740715854316b87f2e197ec469",
+    "tests/test_site_data.py": "5e15bdc7081a7fcb0e58c6d4525a01c213ec718a690448369f90b4f9cca1bcb2",
+    "tests/test_sparse_study_data.py": "de4dd41cdc8a338e3d67882072ec7bd818031f0a56228dfada9df6294378ee09"
+  },
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "finding": "Conditional conjunction lookup omitted guillemets around the generated sparse study namespace.",
+      "resolution": "Root fixed the exact generated declaration spelling; per-recipe proof indices remain distinct from the encoded-word table order."
+    },
+    {
+      "finding": "Sparse decision rendering discarded one-sided conditional refutations, and independent rendering showed only the first recipe without its proof key.",
+      "resolution": "Coordinator authorized reviewer correction. Shared formal conditional-refutation collection preserves all clauses/contexts; every retained independent recipe and proof key is rendered. Refuter-only rows receive a separate conditional-refuted result and section."
+    },
+    {
+      "finding": "Parent independent review of the correction required explicit cited consistency for conditional refutation resolution credit.",
+      "resolution": "conditional_refutations now checks consistency_covered for the entire context as well as Lean declarations and formal axiom statements. Regressions cover uncited, contradictory and uncited-joint contexts."
+    }
+  ],
+  "assessment": {
+    "strict_publication": "allow_unresolved changes only unknown-candidate exclusion. Source/input/interface/sign/recipe/assumption checks still run; missing coverage remains a strict failure. Expected witnesses and invalid conditional recipes remain strict failures.",
+    "partial_ingredients": "Sparse strict validation checks the actual complete recipe profile rather than demanding each ingredient have every coordinate. Dense study required cells are unchanged. A focused real Site fixture accepts sum(s011,s110) with unknown ingredient gamma, then rejects the same missing cell after a dense study is added.",
+    "statuses": "Unconditional, conditional witness, conditional impossibility, independent and unresolved outcomes are distinct. Researched-open outcome/problem links remain separate from missing evidence. Independence requires both checked sides and the recorded consistency guards; one conditional side cannot assert independence.",
+    "counts": "conditional_only remains witness-only and excludes unconditional/independent patterns. conditional_refuted_only additionally excludes conditional witness patterns. checked_resolved unions all known pattern sets; overlaps/duplicates cannot inflate it. Bounds retain the unconditional lower bound and full candidate upper bound. Canonical 454/25/598 and [454,1077] are unchanged by this refutation correction.",
+    "assumptions": "All explicit conditional recipes retain their contexts and generated conjunction proof keys. Applicable formal conditional refutations retain every theorem/context instead of replacing them by a single unlabelled result. Context totals are not summed as disjoint coverage.",
+    "proof_links": "Unconditional links use manifest proof_index, not row order. Conditional links use exact record index and guillemet namespace. Missing declarations fail site construction when the Lean library is supplied.",
+    "source_presentation": "Exactly the manifest-selected three module paths are registered for bounded presentation. Source/header parsing and all declaration anchors were separately reviewed. Raw downloads use the exact parsed bytes and the existing guarded writer, called before final site link validation.",
+    "bounded_execution": "Sparse browser models contain the candidate table plus one symbolic outside result; no 28-dimensional cube enumeration is added. Integration tests query all 1077 candidates and three bounded complement probes. Shared refutation collection is computed once per sparse report rather than per candidate.",
+    "escaping": "New HTML uses existing escaped Markup.format, axiom/theorem/recipe link helpers and json_script. The sparse JavaScript branch returns the pre-rendered checked answer; new conditional-refuted labels do not fall through the dense renderer.",
+    "read_only_integration_test_review": "Read tests/test_site_data.py additions and tests/test_sparse_study_data.py. Their module-scoped regeneration checks exact source bytes and both manifests with the stored import plan, and restores proof-index order. Canonical tests check counts, disjoint groups, exact recipe/proof associations, all certificate anchors and raw hashes. Reviewer did not run these integration tests.",
+    "generator_whitespace_delta": "Reviewed root render_check rstrip change: it trims trailing whitespace per reconstructed conditional-proof line, removing generated clear-command trailing blanks. It changes no proof structure or cached bundle/ConditionalProof identity; canonical generated output remains generator-owned."
+  },
+  "validation": [
+    {
+      "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python -m pytest -q tests/test_site_sparse_publication.py tests/test_sparse_studies.py",
+      "result": "56 passed in 7.79s",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check -- src/topology_by_example/site/build.py src/topology_by_example/sparse_studies.py tests/test_site_sparse_publication.py tests/test_sparse_studies.py docs/agents/sparse-studies.md",
+      "exit_code": 0
+    }
+  ],
+  "review_independence": "Root original implementation independently reviewed by this worker. Reviewer-authored corrections were coordinated; root independently reviewed the helper guard, clause priority, counts, independent all-context display and tests, and approved without further findings.",
+  "remaining_integration_gate": "Parent owns canonical Lean/build/lint and the single full pytest/site gate. No full gate, Lean build, canonical edit or git mutation was performed by reviewer."
+}

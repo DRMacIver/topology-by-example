@@ -1,0 +1,38 @@
+{
+  "status": "frozen_independently_reviewed",
+  "modules": [
+    {
+      "module": "TopologyByExample.Wip.PrueferAttachment",
+      "path": "lean/TopologyByExample/Wip/PrueferAttachment.lean",
+      "sha256": "07be44dfd7838da09abbdf85f0be9c81d9a9f476738191242b81ae82edf85f46"
+    },
+    {
+      "module": "TopologyByExample.Wip.PrueferAttachmentCharts",
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentCharts.lean",
+      "sha256": "e41e30a10eb9594bb4cdbbadd764a3884e17bb6bb3d61fedf0150abfeb69dd24"
+    },
+    {
+      "module": "TopologyByExample.Wip.PrueferAttachmentEnvelope",
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+      "sha256": "e5c8a5669c123cef53bb8af9c661c58fd48b92cd7f07ccedd474c78baf0cac93"
+    },
+    {
+      "module": "TopologyByExample.Wip.PrueferAttachmentFamilies",
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+      "sha256": "e443e77ec12567bbabd4f02ec1717b0f968076bb7c9919507397b32a8ccace02"
+    },
+    {
+      "module": "TopologyByExample.Wip.PrueferAttachmentLadder",
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentLadder.lean",
+      "sha256": "63f207d8246d70cb19a87dc53c70437a54aa76415fadcbf3e32372d1951111a7"
+    }
+  ],
+  "validation": {
+    "targeted_build": "passed warning-free",
+    "builds_reused": true,
+    "endpoint_lint": "passed all five modules, --no-build"
+  },
+  "limits": "The global controlled placement theorem is not yet complete. Relative slit map and corridor/assembly remain separate active modules.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

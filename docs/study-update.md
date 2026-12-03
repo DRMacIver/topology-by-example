@@ -41,8 +41,26 @@ proofs, and, with `--verify`, compiles them. Repeat the same command to reuse
 matching artifacts. An unchanged verified run skips projection, seed replay and
 proof rendering, checks that Lean dependencies remain ready, and reuses matching
 compiled certificates. It does not rebuild Mathlib or the canonical library.
-Adding recipes can require replay and rendering; if the selected generated
-proofs and manifest are still identical, their checked evidence is retained too.
+Adding recipes or conditional spaces can require replay and rendering. When the
+three proof bodies are unchanged, the exporter retains their explicitly recorded
+import contexts. Their exact sources, mathematical tables, actual transitive
+dependencies and compiled artifacts determine proof reuse; the current catalogue
+digest is a separate attestation. An import plan is rendering input, never proof.
+
+Every verification also binds a freshly interpreted statement interface to the
+current catalogue. After a catalogue change, `CurrentInterface.lean` checks the
+cached property definitions, hidden conditions, witness conjunctions, inferred
+carrier topologies, rows, existence and classification interfaces by definitional
+equality and existing theorems. It does not reconstruct the large proofs. Added
+notation or instances which change their intended meaning fail this check.
+
+The dependency resolver uses the pinned Lean header parser and search paths.
+It reads the actual transitive sources, compiled companions, toolchain, build
+configuration and native libraries. One fresh union scan serves both import
+contexts; a second scan after checking rejects concurrent changes. This remains
+real work even on a cache hit, but avoids repeated kernel checking of the large
+certificate. Missing, ambiguous or stale dependencies stop verification rather
+than rebuilding them.
 
 To request more search, add, for example:
 
@@ -71,6 +89,7 @@ run record. For a compact result read `summary.txt` in the output directory.
 | `recipes.json` | Normalized recipes, input provenance and generated-proof references. |
 | `search.json` | The resumable full-state construction search. |
 | `bundle/` | Shared witness proofs, candidate coverage, classification, manifests, compiler logs and checked output. |
+| `bundle/CurrentInterface.lean` | Current statement assertions against the retained proof bundle. |
 
 Counts distinguish replayed witness patterns, generated proofs and checked
 patterns. The legacy inventory field `verified_patterns` means current replay
@@ -99,6 +118,20 @@ study identity, property order or module prefix requires a new output directory.
 Do not edit generated artifacts or share this managed search file with another
 running search command.
 
+The bundle manifest's `import_plan` records ordered import kinds and names plus
+the exact non-import source digest for each module. `study_update` manages it
+automatically. The standalone bundle generator supports `--stable-imports` for
+an initial plan and `--import-plan FILE` for explicit regeneration or `--check`;
+the file can be an import plan or its containing bundle manifest. A changed body
+selects the current conservative imports and requires fresh proof checking.
+
+Verification evidence version 2 separates `proof_identity`, `interface_identity`
+and the current manifest/artifact association. Older evidence needs one fresh
+baseline check. Do not convert its status or hashes by hand. Opportunity reports
+and conditional baseline readers use the same evidence validator and keep their
+current inventory/provenance checks. Conditional witness proof caches themselves
+retain their existing conservative invalidation policy.
+
 If verification reports stale dependencies, prepare the pinned cache and current
 library once before retrying. Follow the repository's Lean rules: never change
 the pin or compile Mathlib from source. A Python-only workflow change does not
@@ -113,3 +146,35 @@ complete witness is recorded as `discovered-unexported`, because the current
 sparse bundle format requires at least one witness. Remaining candidates are
 unclassified: search failure supplies neither nonexistence nor a literature-open
 claim.
+
+## Publishing a checked incomplete study
+
+The seventh study uses the same sparse certificate as the update workflow. Its
+canonical manifest under `content/certificates/` is also the selected recipe
+inventory: `sparse_studies.selected_inventory` restores proof-index order;
+`regenerate_bundle(..., generate=study_certificate_bundle.generate)` reproduces
+all sources using the recorded explicit import plan. The canonical freshness
+regression compares all three sources and both manifest copies. Do not maintain
+a second selected-recipe list or read ignored workflow outputs at publication.
+
+Publication with `sparse.allow_unresolved: true` keeps unresolved candidates
+visible and retains every proof/freshness guard. The generated SliceCheck proves
+the conditional recipes under their stated assumptions. The site counts the
+union of additional conditional patterns separately from ZFC examples, provides
+individual proof links, and retains the unconditional cardinality bound.
+The sparse browser model stores candidates only, with a proved complement answer.
+
+For a new canonical proof bundle, generate once and run the coordinated clean
+library build and lint. Do not first compile the same bundle separately through
+workflow verification. The full Python finishing gate already covers source
+freshness, content/source comparison, and strict/draft site builds; run it once
+at the stable checkpoint and investigate only failures or newly changed inputs.
+
+When changing generators, first compile and lint a small real preflight with
+all pinned package options. Include the publication SliceCheck path and a
+conditional space whose carrier itself depends on an axiom proof, in addition
+to the cover, witness, classification and fresh-interface modules. The
+publication renderer reuses the construction exporter's requirement binding and
+shared lemmas; do not rebuild long conditional derivations in a single tactic
+context. Keep completed unaffected Lean outputs when correcting integration
+issues. Retain exact source hashes and rerun only affected checks.

@@ -138,5 +138,92 @@ compression/expansion proof of Brown's theorem in Daverman–Venema,
 provides a route to countable exhaustion without an additional manifold
 classification project.
 
+The next [reviewed foundation checkpoint](batch-5/good-geometry-foundations.json)
+contains 27 further Lean modules. Retained insertion charts give compact fibre
+envelopes with compact clopen origin traces. Supported radial motions glue over
+disjoint locally finite supports and produce an actual joined plane. Distance
+to a closed barrier gives a continuous slit coefficient with arbitrary uniform
+bounds on the selected compact heads. The coordinate extension and exact sum
+completion retain the old topology and the new fibre topology; both have
+independent universe clients and passed a separate mathematical review.
+
+The surface carrier, initial stage and escaping ladder bands are constructed.
+For any actual stages satisfying the listed controls, the origin copy is closed,
+both ordinal obstructions transfer, and the surface is normal. The normality
+proof uses compact strip projections and countable intersections of clubs,
+then closed normal longitude cuts and lower bands. It supplies actual open
+separators in place of the source's defective formula. The general locally
+finite closed-cover and real-product normality lemmas have checked staged
+theorem records and independently reviewed prose.
+
+These are foundations and implications, not an existence theorem for the
+manifold. The remaining construction must extend the earlier plane stages
+across the right strip collar, connect the moved heads to the relative slit
+coordinates, and perform the simultaneous ordinal/stage recursion. No study
+pattern is credited yet. Targeted warning-free builds, environment lints,
+standard-axiom checks and independent reviews passed. The canonical content
+and classification inputs are unchanged, so the completed global gates are
+reused instead of repeated.
+
+The following [controlled attachment checkpoint](batch-5/good-controlled-attachment.json)
+constructs the old-stage topology from the earlier stages and original strip.
+Collar extensions give an increasing plane exhaustion, including at successor
+stages. Rank-selected supported motions preserve the missing strip end and
+avoid the closed set of forbidden origins. Native strip coordinates and a flat
+coefficient give uniform convergence of entire compact fibre envelopes under
+the explicit relative slit map. The exact sum completion supplies the new
+fibre, its retained insertion chart and continuous blowdown.
+
+The origin topology is induced by the literal origin inclusion. Lower-rank
+neighborhoods and compact-tail convergence then recover the ordinal profile
+and both obstructions from this same topology. Exact clients also combine
+these with surface normality. Independent reviews and targeted checks passed;
+the checkpoint records exact source hashes. The remaining task is to assemble
+all local controls in the extension step and instantiate the proved coherent
+recursion. There is still no claimed manifold witness or additional study gain.
+Unchanged canonical verification is reused.
+
+## Completed Good integration
+
+The positive attachment, preservation of all local controls and coherent
+transfinite recursion are complete. The selected `GoodManifold.Space h` requires
+only the stated club-guessing-star principle. Its actual induced origin topology
+supplies the closed obstruction copy; no identification with the separately
+constructed ordinal example is assumed. The definition now specifies the fixed
+origin trace and exact new-fibre parametrisation required by the proof.
+Independent mathematical and exposition review passed; see the
+[review](batch-5/good-integration-review.json) and
+[promotion map](batch-5/good-promotion-map.json).
+
+The space has six minimal direct facts, which the existing canonical deduction
+rules expand to all 28 study coordinates. Eight other main properties remain
+unknown. The integration also publishes the already reviewed ordinal, plane
+exhaustion and normality theorems, plus the existing closed-subspace countable
+metacompactness result. No new implication clause is needed.
+
+The initial 3,000-evaluation construction search finds the six forecast
+patterns. A further 100,000 evaluations, about 28 seconds of search, finds a
+seventh: the sum of the manifold times an indiscrete space with a Bernstein
+connected set. Two further bounded resumptions find no additional pattern, so
+search stops without an exhaustion claim. All seven exact witness/existence
+proofs pass under club guessing. Together with the 15 diamond and three
+Souslin-tree patterns they give **479 checked resolutions and 598 remaining**.
+All selected recipes are tracked.
+
+The clean own-library build passes without warnings in 272.7 seconds; full lint
+passes in 23.0 seconds. All 1,181 Python tests pass in 444.81 seconds while the
+build runs in parallel, including content, generated-file and both site modes.
+The complete refreshed 454-witness ZFC classification passes in 737.5 seconds.
+The linked 25-pattern conditional run reuses its checked proofs and records the
+distinct union. [Integration evidence](batch-5/integration-3.json) binds the
+counts, assumptions, exact generated sources and verification results.
+
+All three requested candidate packages are now integrated. The study itself
+remains incomplete and is not yet the published seventh study. The next
+[automation parcel](proof-reuse.md) addresses the broad import and manifest
+invalidation that required recompiling unchanged ZFC proof bodies for this
+conditional-only mathematical addition. It preserves kernel verification and
+adds a fresh-context interface check; it is planned, not yet implemented.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

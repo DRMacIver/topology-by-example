@@ -419,12 +419,19 @@ def zfc_baseline(monkeypatch):
     import study_certificate_bundle
     from topology_by_example.sparse_studies import input_digest
 
-    def generate(content, properties, inventory, *, module_prefix):
+    def generate(content, properties, inventory, *, module_prefix, **kwargs):
         candidates = [row['pattern'] for row in inventory['rows']]
         witnesses = [{'pattern': row['pattern'], 'recipe': row['verified_witnesses'][0], 'proof_index': i}
             for i, row in enumerate(r for r in inventory['rows'] if r['verified_witnesses'])]
         sources = {name: 'import Mathlib\n-- synthetic bundle source\n' for name in module.SOURCE_NAMES}
-        manifest = {'status': 'generated-unchecked', 'module_prefix': module_prefix,
+        from topology_by_example.sparse_studies import FORMAT
+        prefix = module_prefix
+        manifest = {'format': FORMAT, 'status': 'generated-unchecked', 'module_prefix': module_prefix,
+            'lean': {'module': prefix+'.StudyClassification', 'coverage': prefix+'.Classification.topology_cover',
+                     'correctness': prefix+'.Classification.classify_correct', 'bounds': prefix+'.Classification.bounds'},
+            'declarations': {'row': prefix+'.Witnesses.studyRow', 'realised': prefix+'.Witnesses.realisedRows',
+                             'candidates': prefix+'.Candidates.candidates', 'witness_rows': prefix+'.Witnesses.witnessRows',
+                             'classify': prefix+'.Classification.classify'},
             'properties': properties, 'input_sha256': input_digest(content), 'candidate_patterns': candidates,
             'witnesses': witnesses, 'candidate_count': len(candidates), 'witness_count': len(witnesses),
             'unresolved_candidate_count': len(candidates) - len(witnesses),
@@ -438,6 +445,14 @@ def zfc_baseline(monkeypatch):
 
     monkeypatch.setattr(module, 'SOURCE_NAMES', study_certificate_bundle.SOURCE_NAMES, raising=False)
     monkeypatch.setattr(study_update, 'generate', generate)
+    import study_interface_check
+    monkeypatch.setattr(study_update, 'render_interface', lambda c, m: '-- synthetic interface\n')
+    monkeypatch.setattr(study_interface_check, 'render', lambda c, m: '-- synthetic interface\n')
+    monkeypatch.setattr(study_certificate_bundle, '_lean_path', lambda lean, runner: '/warm/library')
+    def snapshots(sources, manifest, interface, lean, lean_path, runner):
+        snapshot = {'sha256': study_certificate_bundle.environment_digest(lean)}
+        return snapshot, snapshot
+    monkeypatch.setattr(study_certificate_bundle, '_snapshots', snapshots)
     real = study_certificate_bundle.verify_bundle
     monkeypatch.setattr(study_update, 'verify_bundle', lambda *a, **kw: real(*a, **kw, runner=runner))
     return study_update

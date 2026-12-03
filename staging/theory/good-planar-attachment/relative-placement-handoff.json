@@ -1,0 +1,61 @@
+{
+  "status": "reviewed_foundation_checkpoint",
+  "scope": "Explicit relative slit homeomorphism and exact completion, retained new fibre chart, blowdown continuity and compact tail transfer; the Good manifold recursion is still active.",
+  "files": [
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+      "sha256": "e3d5d63fb9bf58a3f4c5539a5914da32633622a52aa9bced254d064569edf330"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+      "sha256": "48a4b436da4593d43ba67f43d2095c4260edac939eef2a41d73c20d3be53a5b4"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentRelative.lean",
+      "sha256": "3196a884d8491a7bd35d0ef74cc211c94c9326b3922988aa6cbdd812663d2345"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentRelativeControl.lean",
+      "sha256": "b8452bb5ad32ab63eb0a9471237cdafebf6f940a7bb48c84b842fdbbf227ad64"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentRay.lean",
+      "sha256": "d311802ba6678340a4566b0286230e3a6c83b7ccfad3c825ce7ed00b3641c872"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentCompactTail.lean",
+      "sha256": "e0e2b410bec494a422c07d54a4ec6e3623bdc25b8286ce001d19478ee5c81046"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacement.lean",
+      "sha256": "db5b6b810d2dc85f599398d8e6611c4ba21883b3b42b93ea39f6f97ee734aa9b"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacementControl.lean",
+      "sha256": "6dbf115de8707ebb283867cca5605aeaad51d9956712f3e261db01828719c539"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentBlowdown.lean",
+      "sha256": "2e36d7110ba7a6fbd7e76aeb40985a89deb3b1e33bb6e8e5e8fc40a3429bee59"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacedTail.lean",
+      "sha256": "c4e5767cd212694e422659ec6dc52e3bcf3be023af1384ec7e9c81fd7b54fcc6"
+    }
+  ],
+  "review": "Root independently reviewed all mathematical proofs; no unresolved findings.",
+  "validation": {
+    "warm_endpoint_builds": "All listed modules compiled without warnings; universe refinements rebuilt with downstream endpoints.",
+    "endpoint_lint": "Ten listed modules passed lake lint -- --no-build, 2026-12-02.",
+    "independent_universe_clients": "Separate u/v/w clients for locallyFinite_of_missing_limit, exists_originEnvelope, continuous_placed_blowdown passed.",
+    "axioms": "Checked three client endpoints use only propext, Classical.choice, Quot.sound."
+  },
+  "excluded_active_modules": [
+    "PrueferAttachmentNative",
+    "PrueferAttachmentNativeControl",
+    "PrueferAttachmentOrigins"
+  ],
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

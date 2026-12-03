@@ -14,6 +14,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from study_import_plan import ImportSpec, SourceParts, require_modules
+from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 from topology_by_example.content import (
     Space,
     load_content,
@@ -36,6 +39,7 @@ def counting_declarations(witnesses, n):
     """Prove distinctness and a numerical lower bound without scanning all rows."""
     m = len(witnesses)
     lines = [
+        "/-- The study assignments realised by topological spaces with carriers in `Type`. -/",
         f"def realisedRows : Set (Fin {n} → Bool) :=",
         "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
     ]
@@ -57,7 +61,9 @@ def counting_declarations(witnesses, n):
 
     index_name = "_i" if m == 1 else "i"
     lines += [
+        "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
         f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
+        "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
         f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
         f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
         "theorem witnessWord_strictMono : StrictMono witnessWord :=",
@@ -77,7 +83,19 @@ def counting_declarations(witnesses, n):
     return lines
 
 
-def render(content, inventory, *, include_rows=False):
+_PREAMBLE = """/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+"""
+_REQUIRED_IMPORTS = (
+    "Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
+)
+
+
+def render_parts(content, inventory, *, include_rows=False):
+    """Reconstruct witnesses and return source with an explicit structural import block."""
     properties = inventory["properties"]
     if not properties or len(set(properties)) != len(properties):
         raise ValueError("study properties must be nonempty and distinct")
@@ -159,26 +177,15 @@ def render(content, inventory, *, include_rows=False):
                 f"assert_standard_axioms existsRow{index}",
             ]
         witnesses.append(dict(pattern=pattern, recipe=recipe))
-    header = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-import Mathlib
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Slices.SparseBounds
-"""
-    header += "\n".join("import " + m for m in hand_written_modules())
-    header += """
-/-!
+    modules = [*_REQUIRED_IMPORTS, *hand_written_modules()]
+    header = """/-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
 The generator was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
 -/
-open Set Filter Topology Cardinal
+""" + GENERATED_STYLE + """open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
-set_option maxHeartbeats 0
 -- The shared proof engine clears local hypotheses also in cases where none remain.
 set_option linter.unusedTactic false
 -- Direct instances can make the reconstructed fallback unnecessary.
@@ -198,10 +205,12 @@ namespace StudyWitnessCertificate
             )
 
         header += "universe u\n"
+        header += "/-- The topological proposition at each coordinate of the ordered study. -/\n"
         header += f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if len(properties) > 1 else '_i'} : Fin {len(properties)}) : Prop := "
         header += (
             balanced([f"({_expr(content, pid, 'X')})" for pid in properties]) + "\n"
         )
+        header += "/-- The truth values of the ordered study properties on a topological space. -/\n"
         header += f"noncomputable def studyRow (X : Type u) [TopologicalSpace X] : Fin {len(properties)} → Bool := "
         header += "fun i ↦ @decide (studyProperty X i) (Classical.propDecidable _)\n"
     if include_rows:
@@ -209,7 +218,22 @@ namespace StudyWitnessCertificate
     source = header + "\n".join(
         render_rules(content, prover.rules) + prover.declarations + bodies
     )
-    return source + "\nend StudyWitnessCertificate\n", witnesses
+    parts = SourceParts(
+        _PREAMBLE,
+        tuple(ImportSpec("import", module) for module in modules),
+        scoped_heartbeats(source + "\nend StudyWitnessCertificate\n"),
+    )
+    return parts, witnesses
+
+
+def render(content, inventory, *, include_rows=False, imports=None):
+    """Render validated witnesses, optionally using an explicit import context.
+
+    The imports select elaboration context only; they carry no proof authority.
+    """
+    parts, witnesses = render_parts(content, inventory, include_rows=include_rows)
+    selected = parts.imports if imports is None else require_modules(imports, _REQUIRED_IMPORTS)
+    return parts.render(selected), witnesses
 
 
 def main():

@@ -23,7 +23,8 @@ bundle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bundle)
 
 
-def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False):
+def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
+            allow_unresolved=None):
     root = tmp_path / "content"
     shutil.copytree(Path(__file__).parent / "fixtures/content", root)
     if conditional:
@@ -54,6 +55,8 @@ def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False):
                 "sparse": {"certificate": "certificates/toy.json"}, "lean": manifest["lean"]}
     if conditional:
         metadata["sparse"]["conditional_recipes"] = [{"recipe": "s001", "axioms": ["toy-axiom"]}]
+    if allow_unresolved is not None:
+        metadata["sparse"]["allow_unresolved"] = allow_unresolved
     (root / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy of three properties.\n")
     return root, load_content(root), sources, manifest
 
@@ -76,6 +79,7 @@ def test_bound_data_and_bit_order(tmp_path, monkeypatch):
     assert 'assert_standard_axioms TopologyByExample.Slices.SparseToy.Classification.topology_cover' in text
     assert 'Slices.Toy' not in text
     assert manifest['status'] == 'generated-unchecked'
+    assert s.sparse.allow_unresolved is False
 
 
 def test_stale_input_and_witness_carrier(tmp_path, monkeypatch):
@@ -125,6 +129,24 @@ def test_conditional_witness_does_not_assert_independence(tmp_path, monkeypatch)
     assert 'conditionalWitness0' in text and 'branchAxiom1' in text
 
 
+def test_conditional_carrier_requirements_are_bound_in_an_isolated_context(tmp_path, monkeypatch):
+    from topology_by_example.content_lean import required_axiom_name
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
+    name = required_axiom_name('toy-axiom')
+    carrier = f'ToyCarrier {name}'
+    c.spaces['s001'] = replace(c.spaces['s001'], requires=('toy-axiom',),
+                              lean={'type': carrier, 'module': 'Toy'})
+    s = c.slices['toy']
+    s.sparse.conditional_recipes *= 2
+    text = '\n'.join(sparse.render_check(c, s))
+    assert name not in text
+    assert 'ToyCarrier branchAxiom1' in text
+    assert 'theorem conditionalWitness0 (branchAxiom1' in text
+    assert 'theorem conditionalWitness1 (branchAxiom1' in text
+    assert c.spaces['s001'].lean['type'] == carrier
+
+
 def test_large_sparse_model_never_calls_dense_solver(tmp_path, monkeypatch):
     _, c, _, _ = fixture(tmp_path, monkeypatch)
     from topology_by_example import slices
@@ -149,7 +171,7 @@ def test_large_sparse_model_never_calls_dense_solver(tmp_path, monkeypatch):
     m['candidate_count'], m['unresolved_candidate_count'] = 2, 1
     m['witnesses'][0]['pattern'] = '110' + '0' * 25
     m['input_sha256'] = sparse.input_digest(c)
-    s.in_progress = True
+    s.sparse.allow_unresolved = True
     report = check_slice(c, s)
     assert report.ok, report.problems
     assert len(report.results) == 2
@@ -159,6 +181,316 @@ def test_large_sparse_model_never_calls_dense_solver(tmp_path, monkeypatch):
     text = render_slices(c)
     assert len(text) < 20000
     assert text.count('SparseToy.Candidates.candidates ⟨') == 2
+
+
+def test_explicit_incomplete_publication_keeps_unresolved_outcomes(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices['toy']
+    assert s.sparse.allow_unresolved is True
+    assert s.in_progress is False
+    assert not validate_content(c)
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    assert len(report.results) == 6
+    assert report.results[0].kind == 'unresolved'
+    assert decide(c, s, 0).kind == 'unresolved'
+    summary = status_rollup(c, s, report)
+    assert summary['resolution_counts_checked'] is True
+    assert summary['rows']['unresolved'] == 5
+    assert summary['rows']['checked_resolved'] == 1
+    assert summary['rows']['without_checked_resolution'] == 5
+    assert summary['realised'] == {'min': 1, 'max': 6}
+    s.sparse.allow_unresolved = False
+    assert not check_slice(c, s).ok
+
+
+@pytest.mark.parametrize('value', [None, 0, 1, '', 'true', 'false', [], {}])
+def test_allow_unresolved_requires_a_boolean(tmp_path, monkeypatch, value):
+    root, _, _, manifest = fixture(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match='allow_unresolved must be a boolean'):
+        sparse.load_sparse(root, {'certificate': 'certificates/toy.json',
+                                  'allow_unresolved': value}, manifest['properties'])
+
+
+def test_explicit_false_preserves_strict_default(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=False)
+    assert c.slices['toy'].sparse.allow_unresolved is False
+    assert not check_slice(c, c.slices['toy']).ok
+
+
+@pytest.mark.parametrize('mutation,diagnostic', [
+    ('coverage', 'coverage is not yet formalised'),
+    ('source', 'source missing or stale'),
+    ('carrier', 'stale canonical'),
+    ('sign', 'pattern does not match'),
+    ('recipe', 'unknown space'),
+    ('interface', 'interface differs'),
+])
+def test_incomplete_opt_in_preserves_proof_guards(tmp_path, monkeypatch, mutation, diagnostic):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices['toy']
+    if mutation == 'coverage':
+        s.lean = None
+        s.sparse.manifest['status'] = 'lean-verified'
+    elif mutation == 'source':
+        path = tmp_path / 'lean/TopologyByExample/Slices/SparseToy/AllWitnessRows.lean'
+        path.write_text(path.read_text() + '\n-- stale\n')
+    elif mutation == 'carrier':
+        c.spaces['s110'] = replace(c.spaces['s110'], lean={'type': 'Changed'})
+    elif mutation == 'sign':
+        s.sparse.manifest['witnesses'][0]['recipe'] = 'top'
+    elif mutation == 'recipe':
+        s.sparse.manifest['witnesses'][0]['recipe'] = 'missing-space'
+    else:
+        s.lean = dict(s.lean, coverage='Wrong.coverage')
+    report = check_slice(c, s)
+    assert not report.ok
+    assert any(diagnostic in p for p in report.problems), report.problems
+    summary = status_rollup(c, s, report)
+    assert summary['resolution_counts_checked'] is False
+    assert summary['rows']['checked_resolved'] == 0
+    assert summary['rows']['conditional_only'] == 0
+    assert summary['rows']['without_checked_resolution'] == 6
+
+
+def test_incomplete_opt_in_preserves_property_order_and_open_problem_checks(tmp_path, monkeypatch):
+    root, c, _, manifest = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    with pytest.raises(ValueError, match='property order'):
+        sparse.load_sparse(root, {'certificate': 'certificates/toy.json', 'allow_unresolved': True},
+                           tuple(reversed(manifest['properties'])))
+    from study_fixtures import problem
+    problem(root, '[[~alpha, beta, gamma]]')
+    c = load_content(root)
+    assert any('open, but the space s011 has it' in p
+               for p in check_slice(c, c.slices['toy']).problems)
+
+
+def test_conditional_counts_without_problem_do_not_assert_independence(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    # Duplicate recipes in one context and an example already unconditional add no patterns.
+    entry = sparse.ConditionalRecipe('s001', ('toy-axiom',))
+    s.sparse.conditional_recipes = (entry, entry,
+                                   sparse.ConditionalRecipe('s110', ('toy-axiom',)))
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    assert report.results[4].kind == 'unresolved'
+    summary = status_rollup(c, s, report)
+    assert summary['rows']['unresolved'] == 5
+    assert summary['rows']['conditional_only'] == 1
+    assert summary['rows']['checked_resolved'] == 2
+    assert summary['rows']['without_checked_resolution'] == 4
+    assert summary['rows']['independent'] == 0
+    assert summary['realised'] == {'min': 1, 'max': 6}
+    assert summary['conditional_contexts'] == [
+        {'axioms': ['toy-axiom'], 'witness_patterns': 2, 'conditional_only': 1}]
+
+
+def test_conditional_union_counts_overlapping_contexts_once(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    # The already unconditional s011 works under either individually cited context.
+    s.sparse.conditional_recipes = (
+        sparse.ConditionalRecipe('s011', ('toy-axiom',)),
+        sparse.ConditionalRecipe('s011', ('~toy-axiom',)),
+    )
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    summary = status_rollup(c, s, report)
+    assert summary['rows']['conditional_only'] == 1
+    assert summary['rows']['checked_resolved'] == 2
+    assert len(summary['conditional_contexts']) == 2
+    assert all(x['conditional_only'] == 1 for x in summary['conditional_contexts'])
+
+
+@pytest.mark.parametrize('axioms', [(), ('missing-axiom',), ('toy-axiom', '~toy-axiom')])
+def test_incomplete_opt_in_preserves_conditional_context_guards(tmp_path, monkeypatch, axioms):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    s.sparse.conditional_recipes = (sparse.ConditionalRecipe('s001', axioms),)
+    report = check_slice(c, s)
+    assert not report.ok
+    assert any('conditional sparse witness' in p for p in report.problems)
+    summary = status_rollup(c, s, report)
+    assert summary['resolution_counts_checked'] is False
+    assert summary['conditional_contexts'] == []
+
+
+def test_uncited_conditional_context_still_fails(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    c.axioms['toy-axiom'] = replace(c.axioms['toy-axiom'], references=())
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
+    report = check_slice(c, s)
+    assert not report.ok
+    assert any('joint consistency' in p for p in report.problems)
+
+
+def test_unformalised_conditional_assumption_has_no_checked_count(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    c.axioms['toy-axiom'] = replace(c.axioms['toy-axiom'], lean=None)
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
+    report = check_slice(c, s)
+    assert not report.ok
+    assert any('axiom has no Lean statement' in p for p in report.problems)
+    summary = status_rollup(c, s, report)
+    assert summary['resolution_counts_checked'] is False
+    assert summary['conditional_contexts'] == []
+
+
+def test_unformalised_draft_has_no_checked_counts(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices['toy']
+    s.lean = None
+    s.in_progress = True
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    summary = status_rollup(c, s, report)
+    assert summary['resolution_counts_checked'] is False
+    assert summary['rows']['checked_resolved'] == 0
+    assert summary['rows']['without_checked_resolution'] == 6
+
+
+def test_independent_patterns_are_not_also_counted_as_conditional_only(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    t = c.theorems['delta-implies-not-beta']
+    c.theorems['refute'] = replace(t, id='refute', axioms=('~toy-axiom',),
+                                   hypotheses=(), conclusion=('beta', True))
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    summary = status_rollup(c, s, report)
+    assert summary['rows']['independent'] == 1
+    assert summary['rows']['conditional_only'] == 0
+    assert summary['rows']['conditional_refuted_only'] == 1
+    assert summary['rows']['checked_resolved'] == 3
+    assert summary['rows']['without_checked_resolution'] == 3
+
+
+def test_conditional_refutation_counts_are_deduplicated_and_formal(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    c.open_problems.clear()
+    s.sparse.conditional_recipes = ()
+    t = c.theorems['delta-implies-not-beta']
+    refutation = replace(t, id='refute', axioms=('~toy-axiom',),
+                         hypotheses=(('alpha', False),), conclusion=('beta', True))
+    c.theorems['refute'] = refutation
+    c.theorems['refute-again'] = replace(refutation, id='refute-again')
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
+    report = check_slice(c, s)
+    assert report.ok, report.problems
+    summary = status_rollup(c, s, report)
+    assert summary['rows']['conditional_only'] == 0
+    assert summary['rows']['conditional_refuted_only'] == 2
+    assert summary['rows']['checked_resolved'] == 3
+    assert summary['rows']['independent'] == 0
+    assert summary['rows']['unresolved'] == 5
+    assert summary['realised'] == {'min': 1, 'max': 6}
+    assert summary['conditional_contexts'] == [{
+        'axioms': ['~toy-axiom'], 'witness_patterns': 0, 'conditional_only': 0,
+        'refuted_patterns': 2, 'conditional_refuted_only': 2}]
+    # A status tag alone cannot grant a checked conditional result.
+    c.theorems['refute'] = replace(refutation, lean=None)
+    c.theorems['refute-again'] = replace(refutation, id='refute-again', status='proved')
+    assert sparse.conditional_refutations(c, s) == {}
+    c.theorems['refute'] = refutation
+    c.axioms['toy-axiom'] = replace(c.axioms['toy-axiom'], lean=None)
+    assert sparse.conditional_refutations(c, s) == {}
+
+
+@pytest.mark.parametrize('context', ['uncited', 'contradictory', 'uncited-joint'])
+def test_conditional_refutation_needs_explicit_consistent_context(tmp_path, monkeypatch, context):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    s.sparse.conditional_recipes = ()
+    c.open_problems.clear()
+    axioms = ('~toy-axiom',)
+    if context == 'uncited':
+        c.axioms['toy-axiom'] = replace(c.axioms['toy-axiom'], references=())
+    elif context == 'contradictory':
+        axioms = ('toy-axiom', '~toy-axiom')
+    else:
+        c.axioms['second'] = replace(c.axioms['toy-axiom'], id='second')
+        axioms = ('toy-axiom', 'second')
+    c.theorems['refute'] = replace(c.theorems['delta-implies-not-beta'], id='refute',
+                                   hypotheses=(('alpha', False),), conclusion=('beta', True),
+                                   axioms=axioms)
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
+    assert sparse.conditional_refutations(c, s) == {}
+    summary = status_rollup(c, s, check_slice(c, s))
+    assert summary['rows']['conditional_refuted_only'] == 0
+    assert summary['rows']['checked_resolved'] == 1
+    assert summary['rows']['without_checked_resolution'] == 5
+    assert summary['conditional_contexts'] == []
+
+
+def test_complete_recipe_can_use_an_incomplete_ingredient(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    del c.spaces['s011'].values['gamma']
+    c._rows.clear()
+    from topology_by_example.content import evaluate
+    assert 'gamma' not in evaluate(c, 's011').derivations
+    # s110 fails gamma, so its sum with an ingredient of unknown gamma still fails gamma.
+    code, expression = sparse.recipe_pattern(c, c.slices['toy'].properties, 'sum(s011, s110)')
+    assert code == sparse.word('010')
+    assert expr_str(expression) == 'sum(s011, s110)'
+
+
+@pytest.mark.parametrize('stable_imports', [False, True])
+def test_selected_inventory_round_trip_preserves_sources_and_proof_order(
+        tmp_path, monkeypatch, stable_imports):
+    _, c, _, original = fixture(tmp_path, monkeypatch, all_witnesses=True)
+    inventory = sparse.selected_inventory(original)
+    inventory['rows'].reverse()
+    sources, manifest = bundle.generate(c, inventory['properties'], inventory,
+                                       module_prefix=original['module_prefix'],
+                                       stable_imports=stable_imports)
+    assert [w['proof_index'] for w in manifest['witnesses']] != list(range(6))
+    if stable_imports:
+        plan = deepcopy(manifest['import_plan'])
+        for module in plan['modules'].values():
+            module['imports'].reverse()
+        sources, manifest = bundle.generate(c, inventory['properties'], inventory,
+                                           module_prefix=original['module_prefix'], import_plan=plan)
+    snapshot = deepcopy(manifest)
+    regenerated_sources, regenerated_manifest = sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
+    assert regenerated_sources == sources
+    assert regenerated_manifest == manifest
+    assert manifest == snapshot
+    assert sparse.selected_inventory(manifest) == inventory
+    selected = sparse.selected_inventory(manifest)
+    selected['properties'].reverse()
+    selected['rows'][0]['verified_witnesses'].append('tampering')
+    assert manifest == snapshot
+
+
+def test_selected_inventory_adapter_rechecks_current_recipe_claims(tmp_path, monkeypatch):
+    _, c, _, manifest = fixture(tmp_path, monkeypatch)
+    manifest['witnesses'][0]['recipe'] = 'top'
+    with pytest.raises(ValueError, match='inventory value is not verified'):
+        sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
+
+
+@pytest.mark.parametrize('change', ['index', 'properties', 'plan'])
+def test_selected_inventory_adapter_rejects_malformed_inputs(tmp_path, monkeypatch, change):
+    _, c, _, manifest = fixture(tmp_path, monkeypatch)
+    if change == 'index':
+        manifest['witnesses'][0]['proof_index'] = 7
+    elif change == 'properties':
+        manifest['properties'] = None
+    else:
+        manifest['import_plan'] = None
+    with pytest.raises(ValueError):
+        sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
 
 
 @pytest.mark.skipif(node() is None, reason='Node is unavailable')

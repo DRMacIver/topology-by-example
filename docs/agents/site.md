@@ -15,6 +15,30 @@ No external-theorem interface or page is implemented merely by this approval.
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before changing the site generator, its templates or static assets.
 
+## Incomplete sparse studies
+
+An explicitly opted-in `sparse.allow_unresolved: true` study may be published with
+unresolved candidates. This permits gaps, never unverified affirmative results:
+source digests, exact carrier/property bindings, coverage and every witness must
+still pass their checks. Default sparse and dense strict policies are unchanged.
+Unknown candidates are informational exclusions; researched open questions remain
+distinct. Complete composite recipes are checked without requiring complete
+profiles on every ingredient. The ingredient matrix displays its unknown cells.
+
+Sparse pages and browser answers distinguish examples in ZFC, additional examples
+under explicit assumptions, and candidates without a resolution here. Counts use
+unions of patterns across contexts, retaining the unconditional lower bound.
+Each example has an individual proof link, including conditional conjunctions in
+the generated SliceCheck. A one-sided conditional example is not independence.
+The current seventh study has 454 / 30 / 593 in these categories and ZFC bounds
+[454, 1,077]. These are a publication checkpoint, not a completed classification.
+
+Registered sparse certificate modules use bounded Lean presentation: public
+endpoint statements, an anchor/line index for every declaration, and an exact raw
+source download. Internal certificate proofs are not syntax-highlighted into
+HTML. Ordinary modules keep the complete reading view. Browser tests query only
+the sparse candidates plus selected outside assignments, never their Boolean cube.
+
 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing
 build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no

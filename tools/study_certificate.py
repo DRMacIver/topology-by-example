@@ -16,6 +16,9 @@ import yaml
 from pysat.solvers import Solver
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from study_import_plan import ImportSpec, SourceParts, require_modules
+from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 from topology_by_example.content import (
     load_content,
     induced_implications,
@@ -30,8 +33,18 @@ from topology_by_example.content_lean import (
 from topology_by_example.frontier import Theory
 
 
-def render(d):
-    """Generate all tables and proof chunks from one certificate payload."""
+_PREAMBLE = """/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+"""
+_FRAMEWORK = "TopologyByExample.Slices.Sparse"
+_TOPOLOGY_IMPORTS = ("Mathlib", "TopologyByExample.Crosswalk.AssertDecl")
+
+
+def _render_body(d, *, topology_body=None):
+    """Generate the non-import source directly, without parsing generated Lean."""
     n = len(d["variables"])
     m = len(d["patterns"])
     k = len(d["clauses"])
@@ -52,51 +65,52 @@ def render(d):
         "[" + ", ".join(f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in cl) + "]"
         for cl in d["clauses"]
     ]
-    s = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-import TopologyByExample.Slices.Sparse
-
-/-!
-Generated candidate coverage for an encoded Boolean theory. Clause satisfaction
-is an assumption; this file does not assert topological realizability.
+    description = (
+        "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\n"
+        "is an assumption; this file does not assert topological realizability."
+        if topology_body is None else
+        "Generated candidate coverage for every topological space, using canonical\n"
+        "implication proofs. Candidate realizability is not asserted."
+    )
+    s = "\n/-!\n" + description + """
 
 The generator was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
 -/
-    open TopologyByExample.Slices TopologyByExample.Slices.Sparse
-    set_option maxRecDepth 20000
-    set_option maxHeartbeats 0
-    set_option Elab.async false
-    set_option maxErrors 1
-    namespace SparseStudyCertificate
-    """
+""" + GENERATED_STYLE + """open TopologyByExample.Slices TopologyByExample.Slices.Sparse
+set_option maxRecDepth 20000
+set_option Elab.async false
+set_option maxErrors 1
+namespace SparseStudyCertificate
+"""
     s += (
+        "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
         f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
         + balanced(list(map(str, rows)), "i.val")
         + "\n"
     )
+    s += "/-- The finite table of candidate assignments to the projected study coordinates. -/\n"
     s += f"def candidates (i : Fin {m}) (j : Fin {q}) : Bool := (rowValue i).testBit j.val\n"
     s += (
+        "/-- The inclusion of the ordered study coordinates into the full Boolean theory. -/\n"
         f"def projection ({'i' if q > 1 else '_i'} : Fin {q}) : Fin {n} := "
         + balanced(list(map(fin, d["coordinates"])), "i.val")
         + "\n"
     )
     s += (
+        "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
         f"def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
         + balanced(cls, "i.val")
         + "\n"
     )
     s += """theorem combine {n p m k : Nat} (projection : Fin p → Fin n) (rows : Fin m → Row p)
-        (clauses : Fin k → List (Literal n)) (cube : List (Literal n)) (i : Fin n)
-        (no yes : Certificate n m k)
-        (hn : Certificate.check projection rows clauses ((i,false)::cube) no = true)
-        (hy : Certificate.check projection rows clauses ((i,true)::cube) yes = true) :
-        Certificate.check projection rows clauses cube (.split i no yes) = true :=
-      Bool.and_eq_true_iff.mpr ⟨hn,hy⟩
-    """
+    (clauses : Fin k → List (Literal n)) (cube : List (Literal n)) (i : Fin n)
+    (no yes : Certificate n m k)
+    (hn : Certificate.check projection rows clauses ((i,false)::cube) no = true)
+    (hy : Certificate.check projection rows clauses ((i,true)::cube) yes = true) :
+    Certificate.check projection rows clauses cube (.split i no yes) = true :=
+  Bool.and_eq_true_iff.mpr ⟨hn,hy⟩
+"""
 
     def tree(t):
         if t[0] == "accept":
@@ -116,7 +130,8 @@ of David R. MacIver, who reviews it and is responsible for it.
         nonlocal serial, chunks
         serial += 1
         j = serial
-        commands.append(f"def cube{j} : List (Literal {n}) := {cube}\n")
+        commands.append(f"/-- The partial assignment at node {j} of the coverage certificate. -/\n"
+                        f"def cube{j} : List (Literal {n}) := {cube}\n")
         small = size(t) <= 64
         if not small:
             _, v, a, b = t
@@ -128,7 +143,8 @@ of David R. MacIver, who reviews it and is responsible for it.
             body = tree(t)
             proof = "decide +kernel"
             chunks += 1
-        commands.append(f"def cert{j} : Certificate {n} {m} {k} := {body}\n")
+        commands.append(f"/-- The coverage subtree checked under the partial assignment `cube{j}`. -/\n"
+                        f"def cert{j} : Certificate {n} {m} {k} := {body}\n")
         commands.append(
             f"theorem checked{j} : Certificate.check projection candidates clauses cube{j} cert{j} = true := by\n  {proof}\n"
         )
@@ -138,8 +154,17 @@ of David R. MacIver, who reviews it and is responsible for it.
     root = emit(d["certificate"], "[]")
     s += "".join(commands)
     s += f"theorem coverage (r : Row {n}) (h : ∀ i, Satisfies (clauses i) r) :\n    ∃ j, (fun i ↦ r (projection i)) = candidates j :=\n  Certificate.covers projection candidates clauses cert{root} checked{root} r h\n"
+    if topology_body is not None:
+        s += topology_body + "assert_standard_axioms topology_coverage\n"
     s += "end SparseStudyCertificate\n"
-    return s
+    return scoped_heartbeats(s)
+
+
+def render(d, *, imports=None):
+    """Generate the standalone conditional certificate, with optional explicit imports."""
+    parts = SourceParts(_PREAMBLE, (ImportSpec("import", _FRAMEWORK),), _render_body(d))
+    selected = parts.imports if imports is None else require_modules(imports, (_FRAMEWORK,))
+    return parts.render(selected)
 
 
 def build_certificate(variables, coordinates, clauses, origins, *, node_limit=300000, candidate_limit=100000):
@@ -268,10 +293,12 @@ def render_topology(c, d):
     s = "universe u\nopen Set Filter Topology Cardinal\n"
     s += "".join(f"-- Coordinate {i}: {v}\n" for i, v in enumerate(d["variables"]))
     s += (
+        "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
         f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
         + balanced([f"({prop(v)})" for v in d["variables"]])
         + "\n"
     )
+    s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
     s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
     fin = lambda i: f"⟨{i}, by decide⟩"
     for j, origin in enumerate(d["origins"]):
@@ -298,7 +325,8 @@ def render_topology(c, d):
                 else _induced(c, ics[(t.induced_by, *t.conclusion)])
             )
             lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
-        s += "\n".join(lines) + "\n"
+        s += ("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
+              "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n")
         terms = [
             f"({prop(d['variables'][abs(l) - 1])})"
             if l > 0
@@ -341,28 +369,26 @@ def render_topology(c, d):
     return s
 
 
-def render_complete(content, data, *, topology=False):
-    """Render conditional coverage, optionally with its topology proof bridge."""
-    lean = render(data)
-    if topology:
-        imports = (
-            "import Mathlib\nimport TopologyByExample.Crosswalk.AssertDecl\n"
-            + "\n".join("import " + m for m in hand_written_modules())
-        )
-        lean = lean.replace(
-            "import TopologyByExample.Slices.Sparse",
-            imports + "\nimport TopologyByExample.Slices.Sparse",
-        )
-        lean = lean.replace(
-            "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\nis an assumption; this file does not assert topological realizability.",
-            "Generated candidate coverage for every topological space, using canonical\nimplication proofs. Candidate realizability is not asserted.",
-        )
-        lean = lean.replace(
-            "end SparseStudyCertificate\n",
-            render_topology(content, data)
-            + "assert_standard_axioms topology_coverage\nend SparseStudyCertificate\n",
-        )
-    return lean
+def render_complete_parts(content, data, *, topology=False):
+    """Return structured source before imports are joined to generated declarations."""
+    modules = [*_TOPOLOGY_IMPORTS, *hand_written_modules(), _FRAMEWORK] if topology else [_FRAMEWORK]
+    return SourceParts(
+        _PREAMBLE,
+        tuple(ImportSpec("import", module) for module in modules),
+        _render_body(data, topology_body=render_topology(content, data) if topology else None),
+    )
+
+
+def render_complete(content, data, *, topology=False, imports=None):
+    """Render coverage with an optional explicitly retained import context.
+
+    Import selection is not verification: current statement and dependency checks
+    remain the caller's responsibility before any prior proof can be reused.
+    """
+    parts = render_complete_parts(content, data, topology=topology)
+    required = (*_TOPOLOGY_IMPORTS, _FRAMEWORK) if topology else (_FRAMEWORK,)
+    selected = parts.imports if imports is None else require_modules(imports, required)
+    return parts.render(selected)
 
 
 def main():

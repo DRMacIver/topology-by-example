@@ -27,3 +27,12 @@ sum(nyikos-diamond-dowker, thomas-corkscrew)
 suslin-line
 suslin-cantor-cone
 sum(suslin-line, suslin-line)
+
+# Good manifold under club guessing with cofinal intersections.
+sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)
+sum(good-dowker-manifold, odd-even)
+sum(deleted-integer, good-dowker-manifold)
+product(good-dowker-manifold, indiscrete-pair)
+sum(good-dowker-manifold, long-circle)
+sum(good-dowker-manifold, plane)
+good-dowker-manifold

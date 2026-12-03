@@ -918,3 +918,19 @@
   url: https://web.mat.bham.ac.uk/C.Good/research/pdfs/dowker.pdf
   notes: Locators use the manuscript's internal page numbering. Example 3.3 constructs a
     Dowker manifold using the club-guessing principle stated in Section 1; constructibility suffices.
+- id: daverman-venema-embeddings
+  kind: reference
+  authors:
+    - Robert J. Daverman
+    - Gerard A. Venema
+  title: Embeddings in Manifolds
+  edition: null
+  year: 2009
+  publisher: American Mathematical Society
+  isbn: 978-0-8218-3697-2
+  notes: >-
+    Graduate Studies in Mathematics, volume 106. Lemma 6.2.3 and Theorem 6.2.4,
+    pp. 285–286, supply the radial engulfing method and the relative monotone
+    union theorem for closed cells. The historical notes on p. 292 attribute
+    the open-cell theorem to Morton Brown (1961) and the relative version to
+    Stallings (1963).

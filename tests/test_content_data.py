@@ -354,7 +354,10 @@ def test_slice_check(content, slice_id):
     s = content.slices[slice_id]
     rep = check_slice(content, s)
     assert rep.problems == [], "\n".join(rep.problems)
-    assert len(rep.results) == 2 ** len(s.properties)
+    if s.sparse is not None:
+        assert set(rep.results) == set(s.sparse.candidates)
+    else:
+        assert len(rep.results) == 2 ** len(s.properties)
 
 
 def test_differences_pinned(content, refs, cells):

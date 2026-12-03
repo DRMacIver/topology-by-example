@@ -1,0 +1,48 @@
+{
+  "status": "targeted-validation-passed",
+  "scope": "explicit connected locally connected regular Hausdorff seed and failure of complete regularity; full profile and eight forecast clients unproved",
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.ConnectedLongPlankJones",
+      "result": "passed without warnings",
+      "session": 30857,
+      "seconds_reported": 0.852
+    },
+    {
+      "command": "lake build TopologyByExample.Wip.ConnectedLongPlank",
+      "result": "passed without warnings",
+      "session": 4702,
+      "seconds_reported": 0.969
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.ConnectedLongPlankJones TopologyByExample.Wip.ConnectedLongPlank",
+      "result": "both modules passed",
+      "session": 28858
+    },
+    {
+      "command": "lake env lean --error=warning ../work/connected-long-plank/Client.lean",
+      "result": "passed, no output",
+      "session": 95660,
+      "coverage": "nine standard-axiom assertions, actual six-property/Nontrivial clients, independent source-target universes for generic continuous_map, arbitrary universe metric target"
+    },
+    {
+      "command": "git diff --check -- [owned paths]",
+      "result": "passed"
+    }
+  ],
+  "canonical_dependencies_rebuilt": false,
+  "full_build_or_cache_deletion": false,
+  "files": {
+    "lean/TopologyByExample/Wip/ConnectedLongPlankJones.lean": "231bbf956f382a33d5d36c6811be338dbbc4e147f42f306f5bf120bef3b362e2",
+    "lean/TopologyByExample/Wip/ConnectedLongPlank.lean": "edc0102e87e5736e0a0df79bc72a1bd16ca4e3b03a5c2e98b581202e6c9f9575",
+    "staging/theory/connected-long-plank/PILOT.md": "b44c56dce6816ddd8e975b66575aaf240ae162e9d13237f78af4cbb95d016d21",
+    "staging/theory/connected-long-plank/connected.md": "58a89dbb09076a5430a0ff6b564d6c78cf8cb7d767c99cfdcd618a6e2d44e006",
+    "staging/theory/connected-long-plank/definition.md": "09ba97fcb093d417fbf023815624ea4b8653803b3c158537f1e329cdf9f8a27a",
+    "staging/theory/connected-long-plank/ideal-values.md": "66b1611086b4bebc56106c3b794fb8ff07077c4aefc807e270b3a2cb99c0e7a6",
+    "staging/theory/connected-long-plank/locally-connected.md": "138924129aaa7de7f7c61edec306a15be1acabdc3373c71eb28e461a62d46a72",
+    "staging/theory/connected-long-plank/not-completely-regular.md": "43d9d4af59018a9fcff0cc730727acb1ca9f721907ced33a8ab4138ead3f6e64",
+    "staging/theory/connected-long-plank/regular.md": "b34f931a9267904536e818b718deaf5cb83ae4e8692182c1d072f59742d663a9",
+    "staging/theory/connected-long-plank/t2.md": "e0499bb05ec3af1b32604babda23357b8cbf498b38176c9f5913039c6fd236a7",
+    "work/connected-long-plank/Client.lean": "d874af74ff9c994facab831457f2161a862106338435b4a84ce7f28bc7ef0486"
+  }
+}

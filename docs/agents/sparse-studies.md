@@ -39,6 +39,7 @@ name: The ordered property study
 properties: [property-one, property-two]
 sparse:
   certificate: certificates/study/manifest.json
+  allow_unresolved: true
   conditional_recipes:
     - recipe: "some-space"
       axioms: [some-axiom]
@@ -49,12 +50,22 @@ lean:
   bounds: TopologyByExample.Slices.Study.Classification.bounds
 ```
 
-`conditional_recipes` is optional. A study may stay `in_progress: true` while its
-research is unfinished. Strict publication rejects every unresolved candidate
-without a researched open-problem record; a manifest's `generated-unchecked` or
-forged `lean-verified` string never changes that rule. Existing open questions
-must also be updated when a canonical space or conditional independence settles
-them, even if that space was omitted from the explicit witness inventory.
+`conditional_recipes` is optional. `allow_unresolved` is also optional and defaults
+to `false`; only an actual YAML boolean is accepted, not a string or number.
+With the default, publication rejects every unresolved candidate without a
+researched open-problem record. Explicit `allow_unresolved: true` permits a
+published incomplete study whose remaining candidates retain the `unresolved`
+outcome. It does not declare these candidates open in the literature. A study may
+instead stay `in_progress: true` while it remains hidden draft material.
+
+The opt-in suppresses only the missing-resolution diagnostic. It does not waive
+formal candidate coverage, current mathematical-input or generated-source digests,
+the exact proof interface, complete signed recipe profiles, explicit consistent
+axiom contexts, or the rechecking of conditional witnesses. A manifest's
+`generated-unchecked` or forged `lean-verified` string grants no proof authority.
+Existing researched questions must still be updated when a canonical space or
+conditional independence settles them, even if that space was omitted from the
+explicit witness inventory. Dense studies retain their existing policy.
 
 Generate the three module files and both identical manifest copies in one command:
 
@@ -80,6 +91,45 @@ removes prior success evidence. Logs and compiled caches are derived artifacts,
 not canonical records; place standalone verification outputs under ignored `work/`
 where possible, or exclude them when committing generated sources.
 
+### Regenerating from a selected manifest
+
+The canonical manifest already contains the selected recipes. Do not maintain a
+second recipe inventory for publication. `sparse_studies.selected_inventory`
+validates its table schema and returns the ordinary generator inventory shape:
+`{properties, rows: [{pattern, verified_witnesses: [recipe]}]}`. It restores
+`proof_index` order, which can differ from the manifest's encoded-word order;
+this preserves declaration numbering and exact proof-source bytes.
+
+`sparse_studies.regenerate_bundle(content, manifest, generate=generate)` passes
+that inventory, the recorded module prefix and any explicit import plan to the
+existing `study_certificate_bundle.generate` function. The generator reconstructs
+all facts from current content. The adapter neither writes files nor compiles
+proofs. Compare the returned sources with all three canonical source files and
+compare the regenerated manifest with both saved copies. A changed input, proof
+body or invalid recipe cannot acquire verification from its old manifest.
+
+For example, a focused freshness check can use the current study record directly:
+
+```python
+from pathlib import Path
+from topology_by_example.content import load_content
+from topology_by_example.sparse_studies import regenerate_bundle
+from study_certificate_bundle import generate, check_bundle
+
+content = load_content()
+study = content.slices["study-id"]
+sources, manifest = regenerate_bundle(content, study.sparse.manifest, generate=generate)
+assert manifest == study.sparse.manifest
+destination = Path("lean").joinpath(*manifest["module_prefix"].split("."))
+check_bundle(sources, manifest, destination)
+```
+
+Run this repository-tool client with `PYTHONPATH=src:tools`. Explicit import plans
+retain their recorded import kinds and order only when the generated non-import
+body and module prefix match. They do not replace source freshness, current
+interface assertions, dependency validation or kernel checking. Manifests without
+an import plan retain the standalone generator's default output.
+
 After registration, run the normal generated content/slice check once. It binds
 exact table dimensions, every ordered property expression, every candidate,
 every witnessed bit pattern and carrier, the classifier, universal topological
@@ -93,6 +143,46 @@ The CLI `table` returns only candidate entries, plus `total_assignments`,
 complement among refutations only when the proof interface is present. `decide`
 queries any assignment directly. Site controls use the same candidate map and
 complement result; bounded Node verification accepts explicit query lists.
+
+### Resolution counts and assumptions
+
+The status report preserves `rows.unresolved`: it counts candidates without an
+unconditional witness or an existing researched-open/independent classification.
+A one-sided conditional example does not change that outcome. The ZFC bounds in
+`realised` continue to use only the unconditional witness lower bound and the
+candidate-cover upper bound.
+
+Additional status fields count distinct candidate patterns:
+
+- `rows.conditional_only`: conditional witness patterns after removing
+  unconditional and independent patterns;
+- `rows.conditional_refuted_only`: candidates with a formal conditional
+  refutation, after also removing the conditional witness patterns;
+- `rows.checked_resolved`: the union of unconditional, independent and
+  conditional witness/refutation patterns;
+- `rows.without_checked_resolution`: candidates outside that union;
+- `conditional_contexts`: each sorted explicit axiom list, its number of distinct
+  `witness_patterns`, and its additional `conditional_only` patterns. Contexts
+  with refutations also report `refuted_patterns` and `conditional_refuted_only`.
+
+Repeated recipes or overlapping contexts never increase the union count. Counts
+within different contexts may overlap and must not be added together. Researched
+open questions retain their separate outcome and problem links. A conditional
+example may answer existence under its assumptions while the ZFC question stays
+unresolved; one conditional side alone does not establish independence.
+Conditional refutations come only from applicable status-`lean` clauses with
+formal declarations and formal axiom statements; their assumptions remain
+explicit. Resolution credit also requires recorded consistency evidence for the
+whole context; it is never inferred from the conditional deduction itself.
+
+`resolution_counts_checked` is true only when the study has its formal Lean
+interface and the current sparse report passes every validation check. Otherwise
+the new checked counts are conservatively zero, every candidate is included in
+`without_checked_resolution`, and no checked context counts are returned. The
+existing outcome counts remain diagnostic data; callers must not present them as
+verified coverage for an invalid report. This flag describes the current content
+contract, not a new runtime kernel check; canonical publication still requires
+the generated interface assertions and the coordinator's Lean gate.
 
 The coordinator owns final canonical registration, regenerated checks, source
 crosswalk differences, the real 28-property certificate, and full batch checks.

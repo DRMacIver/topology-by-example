@@ -1,0 +1,51 @@
+{
+  "status": "approved",
+  "reviewer": "Codex independent read-only review",
+  "scope": [
+    "src/topology_by_example/site/lean_pages.py",
+    "src/topology_by_example/site/templates/lean_module.html",
+    "tests/test_site_lean_certificates.py"
+  ],
+  "sha256": {
+    "src/topology_by_example/site/lean_pages.py": "6fac265f24af605a6e842bcaad719c4f31855c042cff216b9b083c6cb5375c51",
+    "src/topology_by_example/site/templates/lean_module.html": "83222e10a3031558cdbf3d256152a7630a3113096b717c2a3384087e5a4596f6",
+    "tests/test_site_lean_certificates.py": "72033a6af4af29f05597462294d6280aabd3fca19944df17a19702b55fc29c3e"
+  },
+  "findings": [],
+  "assessment": {
+    "registration": "Only explicit canonical-path registrations enable certificate presentation; absent paths/endpoints and holding-directory registrations fail. Source size never selects the mode.",
+    "anchors": "All parsed declarations retain exact names, primary anchors and source line numbers. Endpoint anchors remain on sections; internal anchors move to index rows without duplicate ids. Literal LF counting preserves line numbers in strings with Unicode separators.",
+    "statements": "Registered endpoint statements remain complete and use the existing proof-boundary parser. Internal statements and all proof bodies are omitted from highlighting, with complete source bytes available separately.",
+    "security": "Jinja autoescaping and fragment encoding protect displayed identifiers/anchors. Managed raw-source paths reject escapes including existing output symlinks. Source downloads use the exact bytes parsed, avoiding a second source read that could drift.",
+    "performance": "The full-file mask is bytearray-backed and chunk line numbering is linear rather than repeated prefix counting. Only endpoint statements are highlighted. Remaining cost scales with source parsing, declaration index and endpoint statement size; no claim of constant output size.",
+    "tests": "Read all focused certificate tests plus parser/highlighter integration points. Worker reports 20 passed in 0.52s; reviewer did not rerun tests."
+  },
+  "measurement": {
+    "path": "work/study-publication-source-presentation/benchmark.json",
+    "source_bytes": 23638674,
+    "declarations": 16615,
+    "endpoints": 1367,
+    "highlighted_characters": 1280754,
+    "html_bytes": 10479131,
+    "parse_seconds": 1.8520277091301978,
+    "render_seconds": 0.9369297500234097,
+    "scope": "One real module parse/template render only; no site build. Template test adapter uses real Pygments, plain doc formatting and no declaration-link resolution."
+  },
+  "integration_obligations": [
+    "Parent supplies exact per-module endpoint registration from canonical sparse manifests, including per-recipe and aggregate declarations.",
+    "Parent calls write_certificate_sources after preparing output; full site link validation must include copied files.",
+    "The 10.48 MB real-module HTML remains material; full Site resolver/build cost and total artifact size belong to parent integration measurement."
+  ],
+  "reviewer_actions": "Read-only source, template, tests, dependencies and measurement review; only this review JSON written. No builds/tests/git mutations or source edits.",
+  "prior_sha256": {
+    "src/topology_by_example/site/lean_pages.py": "174c93892a7585c48d6e5bc127d1913d6f149e7c2cd1f281fc98ad710c0bfffa",
+    "src/topology_by_example/site/templates/lean_module.html": "83222e10a3031558cdbf3d256152a7630a3113096b717c2a3384087e5a4596f6",
+    "tests/test_site_lean_certificates.py": "96a5575819672caab0a5e7515689b57068ec4443b29db8bc2f8a7413c30cc83e"
+  },
+  "followup": {
+    "status": "approved",
+    "delta": "For explicitly registered certificates only, recognise indented command preamble through the first declaration. This recovers the actual checked CandidateCoverage namespace/first definition without treating indented proof commands as declarations.",
+    "tests": "Worker reports 21 focused tests pass including exact namespace/first anchor/line/raw bytes and nested-proof non-declaration regression. Reviewer read delta/test; no rerun.",
+    "measurement_scope": "Existing real AllWitnessRows timing applies to prior implementation hashes, retained above; this small parser follow-up has not been separately benchmarked by reviewer."
+  }
+}

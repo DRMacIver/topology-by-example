@@ -1,0 +1,386 @@
+{
+  "study": "connectedness-separation-covering",
+  "properties": [
+    "t0",
+    "t1",
+    "t2",
+    "urysohn",
+    "functionally-hausdorff",
+    "regular",
+    "completely-regular",
+    "normal",
+    "completely-normal",
+    "perfectly-normal",
+    "connected",
+    "path-connected",
+    "arc-connected",
+    "locally-connected",
+    "locally-path-connected",
+    "locally-arc-connected",
+    "biconnected",
+    "has-dispersion-point",
+    "strongly-connected",
+    "totally-path-disconnected",
+    "totally-disconnected",
+    "totally-separated",
+    "zero-dimensional",
+    "scattered",
+    "discrete",
+    "metrizable",
+    "completely-metrizable",
+    "countably-metacompact"
+  ],
+  "baseline": {
+    "candidate_patterns": 1077,
+    "witnessed_patterns": 454,
+    "conditionally_resolved_patterns": 25,
+    "priority_resolved_patterns": 479,
+    "unresolved_patterns": 598,
+    "selected_unresolved_patterns": 598,
+    "partial_recipes": 10,
+    "projected_compatible_recipes": 0,
+    "projected_compatible_row_union": 0,
+    "recipes_over_missing_fact_bound": 0,
+    "retained_recipes": 0,
+    "rejected_recipe_target_pairs": 0,
+    "consistency_calls": 0,
+    "consistency_cache_entries": 0,
+    "fact_tasks": 0,
+    "bundle_tasks": 0,
+    "obstruction_tasks": 74,
+    "potential_row_union": 0,
+    "one_fact_row_union": 0,
+    "new_checked_patterns": 0
+  },
+  "status": "All target lists are proposed future clients, not new resolutions or verified forecasts. Existing checked count remains 479.",
+  "parcels": [
+    {
+      "id": "suslin-compact-product-cone",
+      "priority": 1,
+      "kind": "bounded construction/transfer implementation",
+      "status": "unproved recipe forecasts; no search/export/Lean acceptance in this audit",
+      "assumptions": [
+        "binary-souslin-tree"
+      ],
+      "targets": [
+        {
+          "row_id": "connectedness-separation-covering:1111111111100100000000000001",
+          "recipe": "product(compact-suslin-interval, closed-unit-interval)",
+          "assumptions": [
+            "binary-souslin-tree"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111111111100000000000000001",
+          "recipe": "product(compact-suslin-interval, closed-topologists-sine-curve)",
+          "assumptions": [
+            "binary-souslin-tree"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111111111111100000000000001",
+          "recipe": "uniform-cone(compact-suslin-interval)",
+          "assumptions": [
+            "binary-souslin-tree"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111111111111000000000000001",
+          "recipe": "uniform-cone(suslin-cantor-cone)",
+          "assumptions": [
+            "binary-souslin-tree"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:0000011111111100000000000001",
+          "recipe": "product(uniform-cone(compact-suslin-interval), indiscrete-pair)",
+          "assumptions": [
+            "binary-souslin-tree"
+          ]
+        }
+      ],
+      "required_new_work": [
+        "Expose compact Suslin interval as a reusable witness with complete study profile.",
+        "Use the existing registered bounded uniform-cone operator and UniformConeProduct.continuous_collapse/surjective_collapse to add compactness and perfect-normality transfer endpoints; no new topology or surjection is required.",
+        "Reuse radial arcs/local connectedness/open cylinder/closed base lemmas for the two cone clients.",
+        "Prove the two compact-product profiles and run exact assumption-aware propagation only after integration."
+      ],
+      "source_entries": [
+        "hb_05_06-suslin-completion",
+        "hb_05_06-suslin-topology",
+        "enc_jk-j-2-suslin-line",
+        "willard_17_25-perfect-normal-compact"
+      ],
+      "target_union": [
+        "connectedness-separation-covering:0000011111111100000000000001",
+        "connectedness-separation-covering:1111111111100000000000000001",
+        "connectedness-separation-covering:1111111111100100000000000001",
+        "connectedness-separation-covering:1111111111111000000000000001",
+        "connectedness-separation-covering:1111111111111100000000000001"
+      ],
+      "target_count": 5
+    },
+    {
+      "id": "locally-connected-long-plank-corkscrew",
+      "priority": 2,
+      "kind": "bounded feasibility gate then construction/transfer implementation",
+      "status": "new construction adaptation proposed; source does not assert this exact variant or its profile",
+      "seed_target": "connectedness-separation-covering:1111010000100100000000000001",
+      "targets": [
+        {
+          "row_id": "connectedness-separation-covering:1111010000100100000000000001",
+          "recipe": "long-plank-double-jones",
+          "assumptions": []
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111010000100100000000000000",
+          "recipe": "product(long-plank-double-jones, good-dowker-manifold)",
+          "assumptions": [
+            "club-guessing-star"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:0000010000100100000000000001",
+          "recipe": "product(long-plank-double-jones, indiscrete-pair)",
+          "assumptions": []
+        },
+        {
+          "row_id": "connectedness-separation-covering:0000010000100100000000000000",
+          "recipe": "product(product(long-plank-double-jones, good-dowker-manifold), indiscrete-pair)",
+          "assumptions": [
+            "club-guessing-star"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111010000000100000000000001",
+          "recipe": "sum(long-plank-double-jones, singleton)",
+          "assumptions": []
+        },
+        {
+          "row_id": "connectedness-separation-covering:1111010000000100000000000000",
+          "recipe": "sum(product(long-plank-double-jones, good-dowker-manifold), singleton)",
+          "assumptions": [
+            "club-guessing-star"
+          ]
+        },
+        {
+          "row_id": "connectedness-separation-covering:0000010000000100000000000001",
+          "recipe": "sum(product(long-plank-double-jones, indiscrete-pair), singleton)",
+          "assumptions": []
+        },
+        {
+          "row_id": "connectedness-separation-covering:0000010000000100000000000000",
+          "recipe": "sum(product(product(long-plank-double-jones, good-dowker-manifold), indiscrete-pair), singleton)",
+          "assumptions": [
+            "club-guessing-star"
+          ]
+        }
+      ],
+      "focus_cluster": {
+        "literals": [
+          "regular",
+          "~completely-regular",
+          "locally-connected"
+        ],
+        "row_ids": [
+          "connectedness-separation-covering:0000010000000100000000000000",
+          "connectedness-separation-covering:0000010000000100000000000001",
+          "connectedness-separation-covering:0000010000000110000000000000",
+          "connectedness-separation-covering:0000010000000110000000000001",
+          "connectedness-separation-covering:0000010000000111000000000000",
+          "connectedness-separation-covering:0000010000000111000000000001",
+          "connectedness-separation-covering:0000010000100100000000000000",
+          "connectedness-separation-covering:0000010000100100000000000001",
+          "connectedness-separation-covering:0000010000100100001000000000",
+          "connectedness-separation-covering:0000010000100100001000000001",
+          "connectedness-separation-covering:0000010000110100000000000000",
+          "connectedness-separation-covering:0000010000110100000000000001",
+          "connectedness-separation-covering:0000010000110100001000000000",
+          "connectedness-separation-covering:0000010000110100001000000001",
+          "connectedness-separation-covering:0000010000110110000000000000",
+          "connectedness-separation-covering:0000010000110110000000000001",
+          "connectedness-separation-covering:0000010000110110001000000000",
+          "connectedness-separation-covering:0000010000110110001000000001",
+          "connectedness-separation-covering:0000010000110111000000000000",
+          "connectedness-separation-covering:0000010000110111000000000001",
+          "connectedness-separation-covering:0000010000110111001000000000",
+          "connectedness-separation-covering:0000010000110111001000000001",
+          "connectedness-separation-covering:0000010000111100000000000000",
+          "connectedness-separation-covering:0000010000111100000000000001",
+          "connectedness-separation-covering:0000010000111100001000000000",
+          "connectedness-separation-covering:0000010000111100001000000001",
+          "connectedness-separation-covering:0000010000111110000000000000",
+          "connectedness-separation-covering:0000010000111110000000000001",
+          "connectedness-separation-covering:0000010000111110001000000000",
+          "connectedness-separation-covering:0000010000111110001000000001",
+          "connectedness-separation-covering:0000010000111111000000000000",
+          "connectedness-separation-covering:0000010000111111000000000001",
+          "connectedness-separation-covering:0000010000111111001000000000",
+          "connectedness-separation-covering:0000010000111111001000000001",
+          "connectedness-separation-covering:1111010000000100000000000000",
+          "connectedness-separation-covering:1111010000000100000000000001",
+          "connectedness-separation-covering:1111010000000100000100000000",
+          "connectedness-separation-covering:1111010000000100000100000001",
+          "connectedness-separation-covering:1111010000000111000000000000",
+          "connectedness-separation-covering:1111010000000111000000000001",
+          "connectedness-separation-covering:1111010000100100000000000000",
+          "connectedness-separation-covering:1111010000100100000000000001",
+          "connectedness-separation-covering:1111010000100100000100000000",
+          "connectedness-separation-covering:1111010000100100000100000001",
+          "connectedness-separation-covering:1111010000100100001000000000",
+          "connectedness-separation-covering:1111010000100100001000000001",
+          "connectedness-separation-covering:1111010000100100001100000000",
+          "connectedness-separation-covering:1111010000100100001100000001",
+          "connectedness-separation-covering:1111010000111100000000000000",
+          "connectedness-separation-covering:1111010000111100000000000001",
+          "connectedness-separation-covering:1111010000111100001000000000",
+          "connectedness-separation-covering:1111010000111100001000000001",
+          "connectedness-separation-covering:1111010000111111000000000000",
+          "connectedness-separation-covering:1111010000111111000000000001",
+          "connectedness-separation-covering:1111010000111111001000000000",
+          "connectedness-separation-covering:1111010000111111001000000001",
+          "connectedness-separation-covering:1111110000000100000000000000",
+          "connectedness-separation-covering:1111110000000100000000000001",
+          "connectedness-separation-covering:1111110000000100000100000000",
+          "connectedness-separation-covering:1111110000000100000100000001",
+          "connectedness-separation-covering:1111110000000111000000000000",
+          "connectedness-separation-covering:1111110000000111000000000001",
+          "connectedness-separation-covering:1111110000100100000000000000",
+          "connectedness-separation-covering:1111110000100100000000000001",
+          "connectedness-separation-covering:1111110000100100000100000000",
+          "connectedness-separation-covering:1111110000100100000100000001",
+          "connectedness-separation-covering:1111110000111100000000000000",
+          "connectedness-separation-covering:1111110000111100000000000001",
+          "connectedness-separation-covering:1111110000111111000000000000",
+          "connectedness-separation-covering:1111110000111111000000000001"
+        ],
+        "count": 70
+      },
+      "required_new_work": [
+        "Use Y=((OnePoint LongRay) \u00d7 unitInterval) minus (infinity,1); glue top and right edges with DoubleJones.Data.",
+        "Prove connectedness and local connectedness of the quotient and its two ends.",
+        "Adapt eventual-constant/top-edge limit argument to force equality of continuous real functions at the two ends.",
+        "Prove non-path-connectedness using a finite-longitude adjacent-chart component that is open and sequentially closed; this is a required proof, not an assumption.",
+        "Reuse open sigma-compact levels with countably compact complement for countable metacompactness.",
+        "Complete the seed profile before crediting any of its eight intended recipes."
+      ],
+      "source_entries": [
+        "willard_17_25-regular-not-functional",
+        "enc_jk-k-10-long-ray"
+      ],
+      "source_check_gate": "Recheck Willard 18G gluing conventions; its ordinal plank is not the proposed connected long plank. Verify the proposed adaptation directly.",
+      "target_union": [
+        "connectedness-separation-covering:0000010000000100000000000000",
+        "connectedness-separation-covering:0000010000000100000000000001",
+        "connectedness-separation-covering:0000010000100100000000000000",
+        "connectedness-separation-covering:0000010000100100000000000001",
+        "connectedness-separation-covering:1111010000000100000000000000",
+        "connectedness-separation-covering:1111010000000100000000000001",
+        "connectedness-separation-covering:1111010000100100000000000000",
+        "connectedness-separation-covering:1111010000100100000000000001"
+      ],
+      "target_count": 8
+    },
+    {
+      "id": "miller-global-separator-recursion",
+      "priority": 3,
+      "kind": "resume preserved geometry only after comparing the two bounded alternatives",
+      "status": "source-backed final example; global construction remains unproved",
+      "assumptions": [
+        "continuum-hypothesis"
+      ],
+      "targets": [
+        {
+          "row_id": "connectedness-separation-covering:1111111111100000100100000101",
+          "recipe": "Miller CH subset of the actual bucket-handle carrier",
+          "assumptions": [
+            "continuum-hypothesis"
+          ]
+        }
+      ],
+      "excluded_twin": "connectedness-separation-covering:1111111111100000100100000111",
+      "required_new_work": [
+        "Global connected-separator criterion on the actual MillerPlane.carrier.",
+        "CH enumeration and stage recursion preserving countable histories.",
+        "Final density, composant intersection and property-B arguments; apply checked geometry and non-completeness bridges."
+      ],
+      "source_entries": [
+        "enc_d-21-miller"
+      ],
+      "retained_checkpoint": "notes/study-automation/miller-support/checkpoint.json",
+      "target_union": [
+        "connectedness-separation-covering:1111111111100000100100000101"
+      ],
+      "target_count": 1
+    }
+  ],
+  "distinct_prospective_target_union": [
+    "connectedness-separation-covering:0000010000000100000000000000",
+    "connectedness-separation-covering:0000010000000100000000000001",
+    "connectedness-separation-covering:0000010000100100000000000000",
+    "connectedness-separation-covering:0000010000100100000000000001",
+    "connectedness-separation-covering:0000011111111100000000000001",
+    "connectedness-separation-covering:1111010000000100000000000000",
+    "connectedness-separation-covering:1111010000000100000000000001",
+    "connectedness-separation-covering:1111010000100100000000000000",
+    "connectedness-separation-covering:1111010000100100000000000001",
+    "connectedness-separation-covering:1111111111100000000000000001",
+    "connectedness-separation-covering:1111111111100000100100000101",
+    "connectedness-separation-covering:1111111111100100000000000001",
+    "connectedness-separation-covering:1111111111111000000000000001",
+    "connectedness-separation-covering:1111111111111100000000000001"
+  ],
+  "distinct_prospective_count": 14,
+  "stratum_target_lists": {
+    "metrizable": [
+      "connectedness-separation-covering:1111111111100000100100000101",
+      "connectedness-separation-covering:1111111111100000100100000111"
+    ],
+    "completely-metrizable": [
+      "connectedness-separation-covering:1111111111100000100100000111"
+    ],
+    "perfectly-normal": [
+      "connectedness-separation-covering:0000011111110000000000000001",
+      "connectedness-separation-covering:0000011111110100000000000001",
+      "connectedness-separation-covering:0000011111110110000000000001",
+      "connectedness-separation-covering:0000011111110111000000000001",
+      "connectedness-separation-covering:0000011111111100000000000001",
+      "connectedness-separation-covering:0000011111111110000000000001",
+      "connectedness-separation-covering:1111111111000000000110010001",
+      "connectedness-separation-covering:1111111111000000000111010001",
+      "connectedness-separation-covering:1111111111100000000000000001",
+      "connectedness-separation-covering:1111111111100000100100000001",
+      "connectedness-separation-covering:1111111111100000100100000101",
+      "connectedness-separation-covering:1111111111100000100100000111",
+      "connectedness-separation-covering:1111111111100100000000000001",
+      "connectedness-separation-covering:1111111111111000000000000001",
+      "connectedness-separation-covering:1111111111111100000000000001"
+    ],
+    "totally-separated": [
+      "connectedness-separation-covering:1111111000000000000111010001",
+      "connectedness-separation-covering:1111111100000000000111010000",
+      "connectedness-separation-covering:1111111100000000000111010001",
+      "connectedness-separation-covering:1111111110000000000111010000",
+      "connectedness-separation-covering:1111111110000000000111010001",
+      "connectedness-separation-covering:1111111111000000000111010001"
+    ],
+    "totally-disconnected": [
+      "connectedness-separation-covering:1111000000000000000110010000",
+      "connectedness-separation-covering:1111110000000000000110010000",
+      "connectedness-separation-covering:1111110000000000000110010001",
+      "connectedness-separation-covering:1111111000000000000110010000",
+      "connectedness-separation-covering:1111111000000000000110010001",
+      "connectedness-separation-covering:1111111000000000000111010001",
+      "connectedness-separation-covering:1111111100000000000110010000",
+      "connectedness-separation-covering:1111111100000000000110010001",
+      "connectedness-separation-covering:1111111100000000000111010000",
+      "connectedness-separation-covering:1111111100000000000111010001",
+      "connectedness-separation-covering:1111111110000000000110010000",
+      "connectedness-separation-covering:1111111110000000000110010001",
+      "connectedness-separation-covering:1111111110000000000111010000",
+      "connectedness-separation-covering:1111111110000000000111010001",
+      "connectedness-separation-covering:1111111111000000000110010001",
+      "connectedness-separation-covering:1111111111000000000111010001"
+    ]
+  }
+}

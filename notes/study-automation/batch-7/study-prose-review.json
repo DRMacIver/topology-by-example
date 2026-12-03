@@ -1,0 +1,283 @@
+{
+  "status": "approved mathematical prose and metadata; final integration gate pending",
+  "sha256": {
+    "content/slices/connectedness-separation-covering.md": "19f09cb2837df86878ecaa7ef25752e99c9a532290cc46e65f63c6310ab08fdd",
+    "content/certificates/connectedness-separation-covering/manifest.json": "2a119964d4c0cde19818e8c7cc0d1965a43089563b33f57f1b918d4f03a0f192",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.lean": "52a1e2e0b2b28766591df86b0cdfe0db7c5ebfc08aa2e0f4215a5e7a574ee26b",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.lean": "743294e6880db2e4eff9bad120e616855ea7f4ed0fe8045a59b6c48d38d13944",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.lean": "78b384e7dd02bcdaeeaa40f18d90be8e8257b7843528866737a01aea1c82c472"
+  },
+  "properties_exact_order": [
+    "t0",
+    "t1",
+    "t2",
+    "urysohn",
+    "functionally-hausdorff",
+    "regular",
+    "completely-regular",
+    "normal",
+    "completely-normal",
+    "perfectly-normal",
+    "connected",
+    "path-connected",
+    "arc-connected",
+    "locally-connected",
+    "locally-path-connected",
+    "locally-arc-connected",
+    "biconnected",
+    "has-dispersion-point",
+    "strongly-connected",
+    "totally-path-disconnected",
+    "totally-disconnected",
+    "totally-separated",
+    "zero-dimensional",
+    "scattered",
+    "discrete",
+    "metrizable",
+    "completely-metrizable",
+    "countably-metacompact"
+  ],
+  "checks": {
+    "record_module_and_declarations_match": true,
+    "canonical_manifest_copies_identical": true,
+    "matches_current_verified_bundle_exactly": true,
+    "current_canonical_input_digest_matches": true,
+    "all_source_bytes_match_verified_bundle": true,
+    "conditional_recipes_match_verified_contexts": true,
+    "all_25_recipes_reconstructed_against_current_facts": true,
+    "all_conditional_leaf_records_exist": true
+  },
+  "counts": {
+    "zfc": 454,
+    "conditional_only": 25,
+    "without_checked_resolution": 598,
+    "candidates": 1077,
+    "outside_cover": 268434379,
+    "zfc_unresolved": 623,
+    "zfc_bounds": [
+      454,
+      1077
+    ]
+  },
+  "conditional_evidence": [
+    {
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "patterns": 3,
+      "manifest": "work/study-automation/batch5/good-conditional/context-aa037f30cfa019326cb0/manifest.json",
+      "manifest_sha256": "0c97ef8eda246574fb4ed2f3f2677ef553497fa317b61bb35565bf838f276e23",
+      "verification": "work/study-automation/batch5/good-conditional/context-aa037f30cfa019326cb0/verification.json"
+    },
+    {
+      "axioms": [
+        "diamond"
+      ],
+      "patterns": 15,
+      "manifest": "work/study-automation/batch5/good-conditional/context-af24ec06b3fd4c29557a/manifest.json",
+      "manifest_sha256": "8fed890171931d442db20c5651b4c522df99f9e99ca82b151a1a9dd0a117a229",
+      "verification": "work/study-automation/batch5/good-conditional/context-af24ec06b3fd4c29557a/verification.json"
+    },
+    {
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "patterns": 7,
+      "manifest": "work/study-automation/batch5/good-conditional/context-e8d33ff3a85b6d1eb465/manifest.json",
+      "manifest_sha256": "37cfa31156d7b9b8dead1954f27d0d583446f70b4869cc80d695eaff056c55b3",
+      "verification": "work/study-automation/batch5/good-conditional/context-e8d33ff3a85b6d1eb465/verification.json"
+    }
+  ],
+  "conditional_recipes": [
+    {
+      "recipe": "sum(double-pointed-reals, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "0000011110000000000000000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, odd-even)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "0000011110000000000000100000"
+    },
+    {
+      "recipe": "sum(misra-e0, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1110000000000000000110010000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, thomas-corkscrew)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111010000000000000110010000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, rational-extension-plane)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111100000000000000110010000"
+    },
+    {
+      "recipe": "sum(misra-subspace, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111100000000000000111010000"
+    },
+    {
+      "recipe": "sum(mysior-space, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111110000000000000111010000"
+    },
+    {
+      "recipe": "sum(mysior-plane, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111000000000000111110000"
+    },
+    {
+      "recipe": "sum(dieudonne-plank, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111100000000000111110000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, plane)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000000000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, pseudo-arc)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000100000000"
+    },
+    {
+      "recipe": "sum(erdos-norm-extension, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000110000000"
+    },
+    {
+      "recipe": "sum(erdos-space, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, rationals)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111100000"
+    },
+    {
+      "recipe": "nyikos-diamond-dowker",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111110000"
+    },
+    {
+      "recipe": "sum(suslin-line, suslin-line)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111000100000100000001"
+    },
+    {
+      "recipe": "suslin-cantor-cone",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100000000100000001"
+    },
+    {
+      "recipe": "suslin-line",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100100000100000001"
+    },
+    {
+      "recipe": "sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000100000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, odd-even)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000110000000000000"
+    },
+    {
+      "recipe": "sum(deleted-integer, good-dowker-manifold)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000111000000000000"
+    },
+    {
+      "recipe": "product(good-dowker-manifold, indiscrete-pair)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100111111000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, long-circle)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100000100000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, plane)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100000111000000000000"
+    },
+    {
+      "recipe": "good-dowker-manifold",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100111111000000000000"
+    }
+  ],
+  "prose_assessment": "The body describes the actual 28-property scope, proves no extra existence from candidate membership, states incompleteness explicitly, keeps assumptions attached to each conditional example, and treats unresolved as a gap in this collection rather than a literature-open claim. No mathematical finding.",
+  "remaining": "Final site wiring/status/proof links and canonical enlarged Lean/site gates belong to parent. One in-progress site conditional-declaration guillemet mismatch was separately reported; no source edits by reviewer.",
+  "reviewer_actions": "Read-only inspection and bounded source/metadata/hash/evaluator checks. No builds or pytest; only this review JSON written.",
+  "same_separation_different_connectedness_examples": [
+    {
+      "pattern": "0000000000000000000000000000",
+      "recipe": "product(cocountable-fibre-attachment, indiscrete-naturals)",
+      "proof_index": 0
+    },
+    {
+      "pattern": "0000000000100000000000000000",
+      "recipe": "product(pointed-irrational-extension, indiscrete-naturals)",
+      "proof_index": 8
+    }
+  ]
+}

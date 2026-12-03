@@ -1,0 +1,32 @@
+{
+  "canonical_modules": [
+    {
+      "from": "lean/TopologyByExample/Wip/SuslinProductConeTransfers.lean",
+      "suggested_to": "lean/TopologyByExample/Theorems/UniformConeCompact.lean",
+      "declaration_names_unchanged": true
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/SuslinProductConeInterval.lean",
+      "suggested_to": "lean/TopologyByExample/Spaces/CompactSuslinInterval.lean",
+      "declaration_names_unchanged": true
+    }
+  ],
+  "content": [
+    {
+      "from": "staging/theory/suslin-product-cone/spaces/compact-suslin-interval",
+      "to": "content/spaces/compact-suslin-interval",
+      "module_rewrite": {
+        "TopologyByExample.Wip.SuslinProductConeInterval": "TopologyByExample.Spaces.CompactSuslinInterval"
+      }
+    },
+    {
+      "from": "staging/theory/suslin-product-cone/theorems/*.md",
+      "to": "content/theorems/"
+    }
+  ],
+  "validation_only": [
+    "lean/TopologyByExample/Wip/SuslinProductConeSpaces.lean",
+    "lean/TopologyByExample/Wip/SuslinProductConeProfiles.lean"
+  ],
+  "note": "Only Transfers and Interval are needed by all proposed content and regenerated construction proofs. The direct five-profile validation modules can be archived outside canonical imports once the generated five-recipe certificate passes. No five redundant named-space pages are needed."
+}

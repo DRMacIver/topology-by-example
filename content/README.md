@@ -1115,6 +1115,35 @@ A study with many properties can use an explicit sparse candidate cover and
 verified witness recipes instead of a dense table or a meet-closed construction.
 The record schema, proof bindings, generated manifests and change-aware
 verification commands are documented in
-[`docs/agents/sparse-studies.md`](../docs/agents/sparse-studies.md). An unresolved
-candidate needs an explicitly researched question before strict publication;
-conditional witnesses and independence remain distinct.
+[`docs/agents/sparse-studies.md`](../docs/agents/sparse-studies.md).
+
+```yaml
+sparse:
+  certificate: certificates/study-id/manifest.json
+  allow_unresolved: true
+  conditional_recipes:
+    - recipe: some-space
+      axioms: [some-axiom]
+```
+
+`certificate` is required and relative to the content root. Both other keys are
+optional. `allow_unresolved` must be a YAML boolean and defaults to `false`.
+The default requires each unresolved candidate to have a researched question
+before strict publication. An explicit `true` permits an incomplete published
+study; remaining candidates stay unresolved and are not thereby classified as
+open problems in the literature. It does not relax candidate coverage, source
+freshness, signed witness profiles, proof-interface or axiom-consistency checks.
+Draft `in_progress` and researched-open outcomes remain separate.
+
+Conditional recipes record their assumptions explicitly and are re-evaluated;
+their signs are not stored. Conditional examples, ZFC examples and independence
+remain distinct. Additional coverage counts use unions of patterns, so overlapping
+contexts do not inflate progress or the ZFC lower bound. The status report marks
+whether its checked-resolution counts passed the current formal-interface and
+content checks.
+
+The generated manifest is the selected recipe inventory. Regenerate the bundle
+with `sparse_studies.regenerate_bundle`, supplying the existing bundle generator,
+to preserve proof-index order and any explicit import plan. Compare the three
+generated sources and both manifest copies; do not add a second maintained recipe
+table. Neither a manifest status nor an import plan establishes proof validity.

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "check": "test_properties_index_diagram",
+  "seconds": 24.41740829194896,
+  "method": "Executed corrected test function against the unchanged successful final strict-site output and a freshly loaded site model; no redundant render or link-check.",
+  "test_sha256": "65d1e80554a3f8780a1e0b3e2006ed1117fb14124fde66d12f9e363e0986755e",
+  "page_sha256": "bdcb90e5f5348f383e4629a0b49a12aa123e649f81ca7ab35dd12bbfc93fb221",
+  "groups_without_edges": [
+    {
+      "key": "metrizability-normality-compactness",
+      "properties": [
+        "regular",
+        "normal"
+      ]
+    }
+  ]
+}

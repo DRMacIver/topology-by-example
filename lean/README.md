@@ -1322,6 +1322,14 @@ These bounds do not enumerate the full Boolean cube.
 candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
 
+`Slices/ConnectednessSeparationCovering/{CandidateCoverage,AllWitnessRows,
+StudyClassification}.lean` contains the generated exact 28-property cover,
+454 unconditional examples and sound classification with bounds [454, 1,077].
+The companion manifest reproduces the sources and selected recipes with their
+explicit import plan. The generated SliceCheck binds them to current properties
+and carriers and proves 30 additional conditional conjunctions. The study is
+published as incomplete: 593 candidates have no resolution recorded here.
+
 `Theorems/PointAttachment.lean` attaches an open point specializing to a specified
 point, with a continuous retraction to the original space. It preserves
 connectedness and, for a T₁ base, the specified dispersion point.
@@ -1736,3 +1744,25 @@ products with a second-countable factor and for closed continuous images.
 `Spaces/SuslinCantorCone.lean` uses a bounded closed interval in the selected
 Suslin line as its height. The resulting compact perfectly normal space is
 connected and totally path disconnected, but not locally connected.
+
+`Axioms/ClubGuessingStar.lean` states Good's club-guessing principle using only
+ordinal ladders and cofinal intersections. `Spaces/GoodDowker*` constructs the
+ordinal Dowker example from it. `Spaces/GoodManifoldConstruction.lean` constructs
+the actual manifold by coherent transfinite attachment of intervals to a long
+strip. The topology on the origins is induced from the resulting surface;
+its closed embedding transfers the covering and complete-normality obstructions.
+The surface is normal, arc connected and locally arc connected. Six direct facts
+in `GoodManifoldProperties.lean` determine its full 28-property study profile.
+
+The shared `BrownMonotone*` theorems prove increasing open-plane exhaustion by
+radial engulfing and stabilization. The generic `PrueferAttachment*` and
+`PrueferCorridor*` modules construct compact fibre envelopes, supported motions
+and controlled slit maps. `RelativeOpenEmbedding.lean`, `SlitCompletion.lean` and
+`SlitCompletionContinuity.lean` give identity extension, the exact completed sum
+carrier and continuity across its new fibre. The real-product normality theorem
+uses the general locally finite closed-cover lemma in `NormalRealProduct.lean`.
+
+`Theorems/UniformConeCompact` proves compactness and perfect normality of the
+bounded uniform cone, and reflection of local connectedness and metrizability.
+`Spaces/CompactSuslinInterval` supplies the compact nonseparable interval used
+in five additional conditional study constructions.

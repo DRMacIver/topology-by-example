@@ -7,6 +7,7 @@ module
 
 public import Mathlib
 public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -86,6 +87,7 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.CompleteErdosBoundedClopen
@@ -175,6 +177,46 @@ public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.GenericLuzinSpace
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GolombSpace
+public import TopologyByExample.Spaces.GoodDowkerBasis
+public import TopologyByExample.Spaces.GoodDowkerClosure
+public import TopologyByExample.Spaces.GoodDowkerInitial
+public import TopologyByExample.Spaces.GoodDowkerNonhereditary
+public import TopologyByExample.Spaces.GoodDowkerNormal
+public import TopologyByExample.Spaces.GoodDowkerOrdinal
+public import TopologyByExample.Spaces.GoodDowkerTopology
+public import TopologyByExample.Spaces.GoodManifoldBands
+public import TopologyByExample.Spaces.GoodManifoldCarrier
+public import TopologyByExample.Spaces.GoodManifoldCollar
+public import TopologyByExample.Spaces.GoodManifoldCompletion
+public import TopologyByExample.Spaces.GoodManifoldConstruction
+public import TopologyByExample.Spaces.GoodManifoldExtensionControl
+public import TopologyByExample.Spaces.GoodManifoldFibreControl
+public import TopologyByExample.Spaces.GoodManifoldGlobalControl
+public import TopologyByExample.Spaces.GoodManifoldInducedOriginEmbedding
+public import TopologyByExample.Spaces.GoodManifoldInducedOriginProfile
+public import TopologyByExample.Spaces.GoodManifoldInducedOrigins
+public import TopologyByExample.Spaces.GoodManifoldInitial
+public import TopologyByExample.Spaces.GoodManifoldInitialControl
+public import TopologyByExample.Spaces.GoodManifoldLocal
+public import TopologyByExample.Spaces.GoodManifoldLocalOld
+public import TopologyByExample.Spaces.GoodManifoldNormal
+public import TopologyByExample.Spaces.GoodManifoldNormalSupport
+public import TopologyByExample.Spaces.GoodManifoldOld
+public import TopologyByExample.Spaces.GoodManifoldOldControl
+public import TopologyByExample.Spaces.GoodManifoldOldPlane
+public import TopologyByExample.Spaces.GoodManifoldOldRay
+public import TopologyByExample.Spaces.GoodManifoldOriginObstructions
+public import TopologyByExample.Spaces.GoodManifoldOriginProfile
+public import TopologyByExample.Spaces.GoodManifoldOrigins
+public import TopologyByExample.Spaces.GoodManifoldPositive
+public import TopologyByExample.Spaces.GoodManifoldPositiveAttachment
+public import TopologyByExample.Spaces.GoodManifoldProperties
+public import TopologyByExample.Spaces.GoodManifoldRecursion
+public import TopologyByExample.Spaces.GoodManifoldStages
+public import TopologyByExample.Spaces.GoodManifoldStripClub
+public import TopologyByExample.Spaces.GoodManifoldStripNormal
+public import TopologyByExample.Spaces.GoodManifoldStripTail
+public import TopologyByExample.Spaces.GoodManifoldStudy
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
@@ -349,6 +391,17 @@ public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
+public import TopologyByExample.Spaces.PrueferAttachmentFromStages
+public import TopologyByExample.Spaces.PrueferAttachmentNative
+public import TopologyByExample.Spaces.PrueferAttachmentNativeControl
+public import TopologyByExample.Spaces.PrueferAttachmentNativeTail
+public import TopologyByExample.Spaces.PrueferAttachmentSelectedStage
+public import TopologyByExample.Spaces.PrueferAttachmentStage
+public import TopologyByExample.Spaces.PrueferAttachmentUnselectedStage
+public import TopologyByExample.Spaces.PrueferCorridorNative
+public import TopologyByExample.Spaces.PrueferCorridorNativeLimits
+public import TopologyByExample.Spaces.PrueferCorridorPlacement
+public import TopologyByExample.Spaces.PrueferCorridorSelected
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcArcLike
 public import TopologyByExample.Spaces.PseudoArcEndpoints
@@ -519,6 +572,12 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
+public import TopologyByExample.Theorems.BrownMonotoneCoherentUnion
+public import TopologyByExample.Theorems.BrownMonotoneEngulfing
+public import TopologyByExample.Theorems.BrownMonotoneExtension
+public import TopologyByExample.Theorems.BrownMonotoneGluing
+public import TopologyByExample.Theorems.BrownMonotoneRadial
+public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
@@ -555,6 +614,7 @@ public import TopologyByExample.Theorems.ClosedSetCollapse
 public import TopologyByExample.Theorems.ClosureCardinality
 public import TopologyByExample.Theorems.ClosureComplementWords
 public import TopologyByExample.Theorems.ClosuresMeet
+public import TopologyByExample.Theorems.ClubGuessingStarLevels
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -810,6 +870,7 @@ public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NonPPointClopenSequence
 public import TopologyByExample.Theorems.NormInfinityEmbedding
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.NormalRealProduct
 public import TopologyByExample.Theorems.NovakDisjointSupports
 public import TopologyByExample.Theorems.NovakRecursion
 public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
@@ -899,6 +960,26 @@ public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductRealBaire
+public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferAttachmentBlowdown
+public import TopologyByExample.Theorems.PrueferAttachmentCharts
+public import TopologyByExample.Theorems.PrueferAttachmentCompactTail
+public import TopologyByExample.Theorems.PrueferAttachmentEnvelope
+public import TopologyByExample.Theorems.PrueferAttachmentFamilies
+public import TopologyByExample.Theorems.PrueferAttachmentLadder
+public import TopologyByExample.Theorems.PrueferAttachmentOrigins
+public import TopologyByExample.Theorems.PrueferAttachmentPlacedTail
+public import TopologyByExample.Theorems.PrueferAttachmentPlacement
+public import TopologyByExample.Theorems.PrueferAttachmentPlacementControl
+public import TopologyByExample.Theorems.PrueferAttachmentRay
+public import TopologyByExample.Theorems.PrueferAttachmentRelative
+public import TopologyByExample.Theorems.PrueferAttachmentRelativeControl
+public import TopologyByExample.Theorems.PrueferCorridorCoefficient
+public import TopologyByExample.Theorems.PrueferCorridorDisjoint
+public import TopologyByExample.Theorems.PrueferCorridorEndControl
+public import TopologyByExample.Theorems.PrueferCorridorGate
+public import TopologyByExample.Theorems.PrueferCorridorMotion
+public import TopologyByExample.Theorems.PrueferCorridorPlane
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.PunctureComponents
@@ -920,6 +1001,7 @@ public import TopologyByExample.Theorems.RectangleChains
 public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Theorems.RegularSigmaBasis
+public import TopologyByExample.Theorems.RelativeOpenEmbedding
 public import TopologyByExample.Theorems.RemainderParovicenko
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -977,6 +1059,8 @@ public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SineResolutionCovers
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
 public import TopologyByExample.Theorems.SinglePointBoundaries
+public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SmallSelection
@@ -1058,6 +1142,7 @@ public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
+public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
@@ -1832,6 +1917,9 @@ example : Prop :=
 -- ch
 example : Prop :=
     Cardinal.continuum.{0} = Cardinal.aleph 1
+-- club-guessing-star
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.ClubGuessingStar
 -- continuum-above-aleph-two
 example : Prop :=
     (Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum
@@ -2351,6 +2439,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinit
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
+-- compact-suslin-interval
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-space
@@ -2487,6 +2577,8 @@ noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph
 noncomputable example : TopologicalSpace TopologyByExample.GillmanJerisonLambda := inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
+-- good-dowker-manifold
+noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- half-disc
@@ -5488,6 +5580,9 @@ assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_bounding
 -- branching-dendrite-universality: A universality criterion for dendrites
 noncomputable example := @TopologyByExample.DendriteSpace.exists_embedding_into_branching
 assert_standard_axioms TopologyByExample.DendriteSpace.exists_embedding_into_branching
+-- brown-monotone-union: Brown's monotone union theorem
+noncomputable example := @TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
+assert_standard_axioms TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
 -- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
 noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
 assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
@@ -5744,6 +5839,9 @@ assert_standard_axioms TopologyByExample.OrderRefinement.zeroDimensionalSpace
 -- closed-ordinal-embeds-continuum-cube: The closed first uncountable ordinal embeds in the continuum cube
 noncomputable example := @TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
 assert_standard_axioms TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
+-- closed-subspace-countably-metacompact: Closed subspaces of countably metacompact spaces are countably metacompact
+noncomputable example := @Topology.IsClosedEmbedding.countablyMetacompactSpace
+assert_standard_axioms Topology.IsClosedEmbedding.countablyMetacompactSpace
 -- closed-subspace-countably-paracompact: Closed subspaces of countably paracompact spaces are countably paracompact
 noncomputable example := @Topology.IsClosedEmbedding.countablyParacompactSpace
 assert_standard_axioms Topology.IsClosedEmbedding.countablyParacompactSpace
@@ -6672,6 +6770,15 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.IsGammaCover.isOmeg
 -- generic-luzin-rothberger-powers: Rothberger finite powers of the generic Luzin set
 noncomputable example := @TopologyByExample.GenericLuzinSpace.rothberger_finite_power
 assert_standard_axioms TopologyByExample.GenericLuzinSpace.rothberger_finite_power
+-- good-ordinal-compact-bases: Compact clopen bases for Good’s ordinal space
+noncomputable example := @TopologyByExample.GoodDowker.ordinal_compact_bases
+assert_standard_axioms TopologyByExample.GoodDowker.ordinal_compact_bases
+-- good-ordinal-dowker: Good’s ordinal Dowker space
+noncomputable example := @TopologyByExample.GoodDowker.ordinal_properties
+assert_standard_axioms TopologyByExample.GoodDowker.ordinal_properties
+-- good-ordinal-initial-stages: Countable metrizable initial stages of Good’s space
+noncomputable example := @TopologyByExample.GoodDowker.ordinal_initial_segments
+assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
@@ -7202,10 +7309,16 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) 
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+-- normal-countably-paracompact-real-product: Normal products with the real line
+noncomputable example := @TopologyByExample.normalSpace_prod_real_of_countablyParacompactSpace
+assert_standard_axioms TopologyByExample.normalSpace_prod_real_of_countablyParacompactSpace
 -- normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional: Normal Hausdorff sigma-compact totally disconnected spaces are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [T2Space X] [SigmaCompactSpace X] [TotallyDisconnectedSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.SigmaCompactSeparation.zeroDimensionalSpace_of_sigmaCompactSpace
+-- normal-locally-finite-closed-cover: Normality from a locally finite closed cover
+noncomputable example := @TopologyByExample.normalSpace_of_locallyFinite_closed_cover
+assert_standard_axioms TopologyByExample.normalSpace_of_locallyFinite_closed_cover
 -- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
@@ -7396,6 +7509,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+-- open-cell-compact-engulfing: Compact engulfing in nested open cells
+noncomputable example := @TopologyByExample.BrownMonotone.exists_engulfing
+assert_standard_axioms TopologyByExample.BrownMonotone.exists_engulfing
 -- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
@@ -7937,6 +8053,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) :
     Cardinal.mk (X × Y) < Cardinal.continuum :=
     TopologyByExample.ExactCardinalityTransfers.prod_less h1 h2
+-- product-compact-perfectly-normal-second-countable-first: Compact perfectly normal products with a second-countable first factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology X) → (PerfectlyNormalSpace (X × Y))) :=
+    fun _ _ _ _ _ _ _ ↦ TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_prod
+-- product-compact-perfectly-normal-second-countable-second: Compact perfectly normal products with a second-countable second factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology Y) → (PerfectlyNormalSpace (X × Y))) :=
+    fun _ _ _ _ _ _ _ ↦ TopologyByExample.perfectlyNormalSpace_prod_of_secondCountable_right
 -- product-compact: A product of two nonempty spaces is compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (CompactSpace (X × Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y) :=
@@ -9282,10 +9406,18 @@ assert_standard_axioms TopologyByExample.NaturalsPowerMetacompact.not_countablyM
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.arcConnectedSpace
+-- uniform-cone-compact: Uniform-height cones over nonempty compact spaces are compact
+example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
+    CompactSpace (TopologyByExample.UniformCone X) :=
+    TopologyByExample.UniformCone.compactSpace
 -- uniform-cone-completely-metrizable-reflection: Complete metrizability of a uniform-height cone passes to its original space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.IsCompletelyMetrizableSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.isCompletelyMetrizableSpace_of
+-- uniform-cone-locally-connected-reflection: Local connectedness of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyConnectedSpace X)) :=
+    fun _ ↦ TopologyByExample.UniformCone.locallyConnectedSpace_of
 -- uniform-cone-locally-connected: Uniform-height cones preserve local connectedness
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
     LocallyConnectedSpace (TopologyByExample.UniformCone X) :=
@@ -9294,6 +9426,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyPathConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyPathConnectedSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.locallyPathConnectedSpace_of
+-- uniform-cone-metrizable-reflection: Metrizability of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.MetrizableSpace X)) :=
+    fun _ ↦ TopologyByExample.UniformCone.metrizableSpace_of
 -- uniform-cone-not-strongly-connected: Uniform-height cones over nonempty spaces are not strongly connected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone X)) → False) :=
@@ -9302,6 +9438,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone X))) :=
     inferInstance
+-- uniform-cone-perfectly-normal-compact: Compact perfectly normal Hausdorff spaces have perfectly normal uniform-height cones
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (PerfectlyNormalSpace (TopologyByExample.UniformCone X))) :=
+    fun _ _ _ ↦ TopologyByExample.UniformCone.perfectlyNormalSpace
 -- uniform-cone-regular: Uniform-height cones preserve regularity
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     RegularSpace (TopologyByExample.UniformCone X) :=
@@ -12726,6 +12866,27 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- compact-suslin-interval: compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: locally-connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree)) :=
+    by exact TopologyByExample.SuslinProductCone.interval_not_separable required_pos_binary_2d_souslin_2d_tree
+-- compact-suslin-interval: t2 = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: totally-path-disconnected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
 -- complete-erdos-dispersion-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
     TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
@@ -13926,6 +14087,24 @@ example : T2Space TopologyByExample.GolombSpace :=
 -- golomb-space: urysohn = false
 example : ¬(T25Space TopologyByExample.GolombSpace) :=
     TopologyByExample.GolombSpace.not_t25Space
+-- good-dowker-manifold: arc-connected = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.ArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    inferInstance
+-- good-dowker-manifold: completely-normal = false
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(CompletelyNormalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
+    by exact TopologyByExample.GoodManifold.not_completelyNormalSpace required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: countably-metacompact = false
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
+    by exact TopologyByExample.GoodManifold.not_countablyMetacompactSpace required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: locally-arc-connected = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    inferInstance
+-- good-dowker-manifold: normal = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : NormalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    by exact TopologyByExample.GoodManifold.normalSpace required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: t2 = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : T2Space (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    inferInstance
 -- gustin-sequence-space: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Gustin) :=
     TopologyByExample.Gustin.not_biconnected
@@ -19586,6 +19765,12 @@ example : Nonempty TopologyByExample.CombSpace :=
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
     inferInstance
+-- Condition nonempty of compact-suslin-interval
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- Condition nontrivial of compact-suslin-interval
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
 -- Condition nonempty of complete-erdos-dispersion-space
 example : Nonempty TopologyByExample.CompleteErdosInfinity :=
     inferInstance
@@ -19732,6 +19917,12 @@ example : Nonempty TopologyByExample.GillmanJerisonLambda :=
     inferInstance
 -- Condition nonempty of golomb-space
 example : Nonempty TopologyByExample.GolombSpace :=
+    inferInstance
+-- Condition nonempty of good-dowker-manifold
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : Nonempty (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    inferInstance
+-- Condition nontrivial of good-dowker-manifold
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : Nontrivial (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
 -- Condition nonempty of gustin-sequence-space
 example : Nonempty TopologyByExample.Gustin :=

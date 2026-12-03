@@ -1,0 +1,66 @@
+{
+  "status": "approved mathematical and prose review",
+  "scope": "Five new local-geometry modules, two legacy strip/projection dependencies, exact client, four theorem records, HANDOFF and research update",
+  "sha256": {
+    "lean/TopologyByExample/Wip/A3MillerLocalCurves.lean": "7fa000f2eeac0e753af235a6793c69485ba4d1913bfc3c94a482cc2a835c796d",
+    "lean/TopologyByExample/Wip/A3MillerLocalSubcontinua.lean": "46597e42885f36218b6085b149db1e8d46d1de5dbda7c80bb8e48fd51562587b",
+    "lean/TopologyByExample/Wip/A3MillerCantorWindows.lean": "678a67256ee0c980d91dc596879b477722f9d848fe7b0040a651da123175c0d4",
+    "lean/TopologyByExample/Wip/A3MillerFreshPoints.lean": "0c80efb38307870ba2746014d2489b4d9312d5ae711c4deef9311bb4dab6d53b",
+    "lean/TopologyByExample/Wip/A3MillerStageCurves.lean": "03f25f3d424b3c871caaa15c9df007b41d07428f72ea4a464291b2e6769e3fa8",
+    "staging/theory/a3-miller/local-geometry/HANDOFF.md": "470906260798c068c64abb22f85ae35ddd09b60dbae77a6445b8975f4a3211e2",
+    "staging/theory/a3-miller/local-geometry/cantor-open-window-cardinality.md": "cd4f8cbf27e86558f69f8f9707bc7449d1ad95f567064520f70eb6667d1117ba",
+    "staging/theory/a3-miller/local-geometry/local-subcontinua-closed-connected.md": "add257329471c3c11403c05cb48afe3f247d9158c5cb36a683220711686d8574",
+    "staging/theory/a3-miller/local-geometry/miller-fresh-separator-point.md": "b90280aaa9af565dd3439fea1bf9fe66ef2983737c55d2675219bad6e9d4a1c0",
+    "staging/theory/a3-miller/local-geometry/miller-local-curve.md": "54d6bcd1b5952b35b13790ece327356f6907431f54c70951c80b24f4c6586d1e",
+    "staging/theory/a3-miller/research.md": "bb9bd7be103e555c85558b82b3861e1aee3db11532cf0d2f988289789c3377f2",
+    "work/unified-execution/a3-miller/metric-parcel/Clients.lean": "8924ef4368a1f7f51d7682bbb999911e339c763bc90da4cd356fe37b50e3fa04",
+    "lean/TopologyByExample/Wip/A3MillerVerticalFibres.lean": "83494e16a0d0b39b01d8a391aa799554d14149463a402c8212881bc99a9679f8",
+    "lean/TopologyByExample/Wip/A3MillerComposantProjections.lean": "fcd2a08be818e1cdceaaa3ed9294cf081b60bf97efb89200c380f1a730a76420"
+  },
+  "worker_validation_hashes_match": true,
+  "worker_validation_stale_paths": [],
+  "findings": [],
+  "resolved_findings": [
+    {
+      "path": "staging/theory/a3-miller/local-geometry/miller-fresh-separator-point.md",
+      "finding": "The meagre projection must be the projection of the composant intersected with the central strip, not its unrestricted planar projection.",
+      "resolution": "Final prose explicitly restricts to the central band and Cantor coordinate space."
+    }
+  ],
+  "mathematical_assessment": [
+    "Actual graph-curve interiors/exteriors meet retained carrier fibres; separation is of the actual carrier, not merely the plane.",
+    "Boundary bumping assumes compactness of the complementary piece and yields local nondegenerate subcontinua for closed nondegenerate preconnected sets in proper metric spaces.",
+    "Window cardinality uses an explicit binary tail injection; endpoints avoid Cantor space and the countable forbidden projection.",
+    "Composant strip projections are compact nowhere dense for compact pieces, and meagre for the canonical countable compact exhaustion; vertical fibre saturation is proved on the actual carrier.",
+    "Fresh-point selection removes countably many exceptional-coordinate composants; vertical and cross-fibre cases avoid thin curve histories and occupied composants using the correct strip projections.",
+    "LocalCurve stores actual graph/cap data and dense traces. Actual constructors supply these data from literal local density, countable avoidance and a nonempty rectangle window.",
+    "The final stage theorem is valid for arbitrary countable history type, including empty, without CH or any final-space existence/connectedness premise."
+  ],
+  "prose_assessment": "The four stated results match the declared hypotheses, with the concrete carrier and earlier graph-construction links explicitly retained as promotion obligations. The corrected projection sentence matches the proof. The handoff/research note expressly retain the global connected-separator criterion and CH recursion/property-B/profile work.",
+  "validation_scope": {
+    "worker": [
+      {
+        "command": "lake build TopologyByExample.Wip.A3MillerStageCurves",
+        "result": "passed, no warnings; current five-module source hashes",
+        "evidence": "tool session26719 final completion, two changed endpoints built; earlier dependency endpoints passed"
+      },
+      {
+        "command": "lake lint -- --no-build TopologyByExample.Wip.A3MillerLocalCurves TopologyByExample.Wip.A3MillerLocalSubcontinua TopologyByExample.Wip.A3MillerCantorWindows TopologyByExample.Wip.A3MillerFreshPoints TopologyByExample.Wip.A3MillerStageCurves",
+        "result": "passed all five modules",
+        "evidence": "tool session3511 final completion"
+      },
+      {
+        "command": "lake env lean ../work/unified-execution/a3-miller/metric-parcel/Clients.lean",
+        "result": "passed; twelve standard-axiom checks, generic universe, arbitrary-universe history, empty-history client",
+        "evidence": "tool session50831 final completion"
+      }
+    ],
+    "legacy": "Worker subsequently reported both dedicated legacy endpoint lints passed (session75172 exit0); checkpoint manifest records evidence. Reviewer did not rerun them.",
+    "reviewer": "Read-only full proof/interface/prose/client review; no builds/tests/source edits/git mutations."
+  },
+  "remaining": [
+    "Global connected-separator criterion remains unproved.",
+    "No Miller selected-space existence or target-row witness is claimed.",
+    "Canonical source/prose registration and publication generator checks remain integration work."
+  ]
+}

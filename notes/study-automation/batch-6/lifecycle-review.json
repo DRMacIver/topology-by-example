@@ -1,0 +1,20 @@
+{
+  "status": "read-only-final-lifecycle-refresh-passed",
+  "changes_reviewed": [
+    "fresh union dependency resolution followed by independently copied graph projections",
+    "required framework imports retained after plan selection",
+    "proof/interface artifact installation bytes rechecked",
+    "bundle import-plan format rejects bool values"
+  ],
+  "findings": [],
+  "prior_findings": "Both prior race/association findings remain fixed.",
+  "validation": "No commands compiling Lean, building, or running tests; root reports 138 focused tests passing; real acceptance pending.",
+  "scope_limit": "Reviewed project_snapshot and lifecycle integration, not a fresh independent review of the entire resolved_snapshot implementation.",
+  "sha256": {
+    "tools/study_certificate_bundle.py": "f443bdf194282d24f8d1a1c29bccec212c2dbde4a5c449303b807946f155ecbb",
+    "tools/study_update.py": "74e82a38f7c8cac6925ba7d34ccd0222a4421395bec277fe658af14afc41b7e3",
+    "tools/study_opportunities.py": "75143ce8058bae2e04db518fecd681205f03198c083a708d656b38b6df421c5d",
+    "tools/study_import_plan.py": "4adee732baf7743baa9f4dfff4a66e1605b2fb1ca3e6927ce3c3d3fecc86ad8c",
+    "tools/study_lean_environment.py": "a74fc93918a1db647dd871788388d719c38ba98db5b88dfa329dfbe52a68ca5a"
+  }
+}

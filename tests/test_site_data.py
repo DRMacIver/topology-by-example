@@ -3,6 +3,7 @@ record has a page, the front page presents the studies and content/home.md, and 
 page agrees with the slice algorithm."""
 
 import html as html_lib
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -10,7 +11,7 @@ from urllib.parse import unquote
 
 import pytest
 
-from topology_by_example.content import CONTENT_DIR, facts, iter_records, load_content
+from topology_by_example.content import CONTENT_DIR, facts, iter_records, load_content, parse_expr
 from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
@@ -20,6 +21,8 @@ from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
                                         pretty, row_str)
+
+SPARSE_STUDY = "connectedness-separation-covering"
 
 
 @pytest.fixture(scope="module")
@@ -118,6 +121,7 @@ STUDY_DIAGRAMS = {
     "separation": (9, 7, 1, 0, 0),
     "metrizability-normality-compactness": (11, 10, 2, 0, 0),
     "connectedness": (10, 7, 0, 1, 0),
+    SPARSE_STUDY: (28, 28, 0, 1, 5),
 }
 
 
@@ -159,12 +163,19 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == ["countability-and-compactness", "separation", "connectedness", "cardinality"]
+    assert svgs == ["countability-and-compactness",
+                    SPARSE_STUDY, "further-separation", "extreme-connectedness", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
     for d in ov.diagrams:
-        svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
+        rendered = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S)
+        if not d.theorems:
+            assert rendered is None
+            assert d.isolated == d.properties
+            continue
+        assert rendered is not None
+        svg = rendered.group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
         assert sorted(nodes) == sorted(d.properties)
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
@@ -192,17 +203,28 @@ def test_front_page_lists(built, content):
     assert built.site.front_studies == built.site.study_order(published)
     assert re.findall(r'<li class="study-card" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
     assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness", "separation",
-                                        "metrizability-normality-compactness", "connectedness"]  # by their order field
+                                        "metrizability-normality-compactness", "connectedness",
+                                        SPARSE_STUDY]  # by their order field
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
         n = len(s.properties)
         block = re.search(rf'<li class="study-card" id="study-{sid}">.*?</li>', html, re.S).group(0)
         ss = built.site.study_summary(sid)
-        assert f'href="studies/{sid}.html"' in block and f"{ss['occurring']} of the {ss['total']} combinations occur" in block
-        report = check_slice(content, s)
+        assert f'href="studies/{sid}.html"' in block
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
+        if s.sparse is not None:
+            assert "454 combinations have examples in ZFC" in block
+            assert "30 further combinations have conditional examples" in block
+            assert "593 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+            assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
+            assert 'class="decide' in page and "decide-data" in page
+            assert built.site.decide_mode(sid) == "sparse"
+            continue  # sparse candidate coverage is not a dense implication/meet table
+        assert f"{ss['occurring']} of the {ss['total']} combinations occur" in block
+        report = check_slice(content, s)
         witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
         assert sorted(occ) == sorted(witnesses), sid
         # the implications between single properties are listed beneath the diagram, the other
@@ -239,12 +261,34 @@ def test_front_page_lists(built, content):
 @pytest.mark.integration
 def test_browser_decision_procedure_matches_decide_on_every_real_study(built, drafts_built):
     """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
-    answer on every combination of every real study, in the publishing build and (for studies in
-    progress) the drafts build; and the embedded answers are decide's."""
+    answer on every dense combination and sparse candidate, plus complement probes, in
+    both publishing and drafts builds; the embedded answers agree with the checked results."""
     for site in (built.site, drafts_built.site):
         for sid in site.studies:
             s = site.full.slices[sid]
             lookup = site.decide_model(sid, "", "lookup")
+            if s.sparse is not None:
+                # Every explicit candidate plus three complement probes. Reuse the
+                # site's checked result table instead of rehashing 25 MB of source
+                # and revalidating the complete manifest for each query.
+                candidates = s.sparse.candidates
+                outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
+                           if r not in candidates][:3]
+                codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
+                assert len(codes) == 1080 and outside
+                got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
+                assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
+                assert len(lookup['answers']) == 1077 and lookup['mode'] == 'sparse'
+                for r, outcome in site._results[sid].items():
+                    actual = got[candidates[r]]['kind']
+                    if outcome.kind == 'unresolved':
+                        conditional = any(cd.witness_kind == 'witness' for cd in
+                                          site.studies[sid].sparse_conditionals.get(candidates[r], []))
+                        assert actual == ('conditional' if conditional else 'unresolved')
+                    else:
+                        assert actual == outcome.kind
+                assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
+                continue
             got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
             assert got == lookup["answers"], sid
             for r in range(2 ** len(s.properties)):
@@ -256,6 +300,114 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built, dr
                     assert lookup["impossible"][d["imp"]]["key"] == res.theorem
                 else:
                     assert d["kind"] in ("open", "independent", "expected")
+
+
+@pytest.mark.integration
+def test_sparse_study_resolution_counts_and_assumptions(built):
+    site = built.site
+    summary = site.study_summary(SPARSE_STUDY)
+    assert {key: summary[key] for key in (
+        'n', 'total', 'candidates', 'outside', 'occurring', 'conditional_only',
+        'checked_resolved', 'without_checked_resolution', 'unresolved',
+        'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
+    )} == {
+        'n': 28, 'total': 2 ** 28, 'candidates': 1077, 'outside': 2 ** 28 - 1077,
+        'occurring': 454, 'conditional_only': 30, 'checked_resolved': 484,
+        'without_checked_resolution': 593, 'unresolved': 623,
+        'researched_open': 0, 'independent': 0, 'coverage_verified': True,
+        'incomplete': True, 'realised': {'min': 454, 'max': 1077},
+    }
+    assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
+            for x in summary['conditional_contexts']} == {
+        ('diamond',): (15, 15), ('binary-souslin-tree',): (8, 8), ('club-guessing-star',): (7, 7),
+    }
+    page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
+    conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
+    unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
+    unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
+    assert len(conditional) == 30 and len(unresolved) == 593
+    assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
+    assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
+    assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
+    assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
+    assert 'occurring in ZFC lies between 454 and 1077' in page
+    assert 'do not establish existence in ZFC or independence from ZFC' in page
+    assert 'Incomplete classification' in page
+
+
+@pytest.mark.integration
+def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
+    """Each selected recipe reaches its own proof, with all certificate anchors preserved.
+
+    Read each large output and raw source once, never once per linked witness.
+    """
+    site = built.site
+    sparse = site.c.slices[SPARSE_STUDY].sparse
+    manifest = sparse.manifest
+    prefix, declarations = manifest['module_prefix'], manifest['declarations']
+    expected = {
+        prefix + '.CandidateCoverage': {declarations['candidates']},
+        prefix + '.AllWitnessRows': {
+            declarations['row'], declarations['realised'], declarations['witness_rows'],
+            *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in manifest['witnesses']),
+        },
+        prefix + '.StudyClassification': {
+            declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
+        },
+    }
+    assert {m.name for m in site.lean_modules if m.certificate_mode} == set(expected)
+    sections = {}
+    for name, endpoints in expected.items():
+        mod = site.lean_module[name]
+        assert mod.endpoint_names == endpoints
+        page = (built.out / mod.page).read_text(encoding='utf-8')
+        sections[mod.page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', page, re.S))
+        assert set(sections[mod.page]) == endpoints
+        assert page.count('class="lean lean-statement"') == len(endpoints)
+        assert 'class="lean-proof"' not in page
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        assert {d.anchor for d in mod.decls} <= ids
+        index = re.search(r'<table class="lean lean-declaration-index">(.*?)</table>', page, re.S).group(1)
+        assert len(re.findall(r'<tr(?: |>)', index)) == len(mod.decls) + 1
+        for decl in mod.endpoints:
+            code = re.search(r'<pre class="lean lean-statement"><code>(.*?)</code></pre>',
+                             sections[mod.page][decl.anchor], re.S).group(1)
+            assert html_lib.unescape(re.sub(r'<[^>]+>', '', code)).strip() == decl.statement.strip()
+        raw = (built.out / mod.raw_page).read_bytes()
+        assert raw == mod.raw_source
+        assert hashlib.sha256(raw).hexdigest() == manifest['source_sha256'][Path(mod.raw_page).name]
+        assert raw == site.lean_dir.joinpath(*name.split('.')).with_suffix('.lean').read_bytes()
+        links = re.findall(r'<a href="([^"]+)" download>', page)
+        assert len(links) == 1
+        assert ((built.out / mod.page).parent / links[0]).resolve() == (built.out / mod.raw_page).resolve()
+
+    study_page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
+    occurrence_items = dict(re.findall(rf'<li id="c-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
+    for witness in manifest['witnesses']:
+        key = ('slice-witness', f"{SPARSE_STUDY}/{witness['pattern']}")
+        target, anchor = site.lean_links[key]
+        assert anchor == f"{prefix}.Witnesses.realises{witness['proof_index']}"
+        assert anchor in sections[target]
+        item = occurrence_items[witness['pattern']]
+        assert f'href="{site.lean_href(*key, "../")}"' in item
+    conditional_page = (built.out / 'lean/Generated/SliceCheck.html').read_text(encoding='utf-8')
+    conditional_anchors = set(re.findall(r'<section class="lean-decl" id="([^"]+)"', conditional_page))
+    conditional_items = dict(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
+    for i, recipe in enumerate(sparse.conditional_recipes):
+        key = ('slice-conditional-witness', f'{SPARSE_STUDY}/{i}')
+        target, anchor = site.lean_links[key]
+        assert target == 'lean/Generated/SliceCheck.html'
+        assert anchor == f'TopologyByExample.Generated.SliceCheck.«sparse.{SPARSE_STUDY}».conditionalWitness{i}'
+        assert anchor in conditional_anchors
+        # Check the actual recipe association, not just existence of an arbitrary proof link.
+        matching = [code for code, records in site.studies[SPARSE_STUDY].sparse_conditionals.items()
+                    if any(cd.proof_key == key[1] and cd.witness == parse_expr(recipe.recipe)
+                           and cd.witness_requires == recipe.axioms for cd in records)]
+        assert len(matching) == 1
+        item = conditional_items[matching[0]]
+        assert f'href="{site.lean_href(*key, "../")}"' in item
+        for axiom in recipe.axioms:
+            assert f'href="../axioms/{axiom}.html"' in item
 
 
 @pytest.mark.integration
@@ -325,7 +477,9 @@ def test_every_lean_field_resolves(built, content):
     keys += [("case", f"{s}/{p}/{k}") for s, sp in content.spaces.items() for p, v in sp.values.items()
              if v.value == "independent" for k, cs in enumerate(v.cases, start=1) if cs.status == "lean"]
     keys += [("space", s) for s, sp in content.spaces.items() if sp.lean]
-    keys += [(f"slice-{r}", s) for s, sl in content.slices.items() if sl.lean for r in ("correctness", "completeness")]
+    keys += [(f"slice-{r}", s) for s, sl in content.slices.items() if sl.lean
+             for r in (("correctness", "coverage", "bounds") if sl.sparse is not None
+                       else ("correctness", "completeness"))]
     assert len(keys) > 60
     for key in keys:
         page, anchor = site.lean_links[key]
@@ -349,13 +503,16 @@ def test_every_lean_field_resolves(built, content):
 @pytest.mark.integration
 def test_see_it_in_lean_links_resolve(built):
     n = 0
+    targets = {}
     for p in built.out.rglob("*.html"):
         for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
             path, _, frag = href.partition("#")
             target = (p.parent / path).resolve()
             assert target.is_file(), (p, href)
             if frag:
-                assert f'<section class="lean-decl" id="{unquote(frag)}"' in target.read_text(encoding="utf-8"), (p, href)
+                if target not in targets:
+                    targets[target] = target.read_text(encoding="utf-8")
+                assert f'<section class="lean-decl" id="{unquote(frag)}"' in targets[target], (p, href)
             n += 1
     assert n > 80
     for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
@@ -744,20 +901,22 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
 @pytest.mark.integration
 def test_grid_columns_are_grouped_by_study(built):
     """The grid's columns come in groups, each property in the first study (in the front page's
-    order) that lists it, among the studies not contained in another: the merged study's eleven
-    (not split between the two studies it merges), the separation axioms other than Hausdorff, then
-    the seven connectedness properties; the study of metrizability, normality and compactness adds
-    no property of its own. The main properties no study lists follow, in the named groups of
-    content/property-groups.yaml."""
+    order) that lists it, among the studies not contained in another. The 28-property study
+    contains the earlier separation and connectedness studies, leaving regularity and normality
+    to the earlier metrizability study. Properties no study lists follow in the named groups."""
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
-        "countability-and-compactness", "separation", "connectedness", "further-separation",
+        "countability-and-compactness", "metrizability-normality-compactness", SPARSE_STUDY, "further-separation",
         "further-countability", "further-compactness", "category-and-completeness",
-        "arc-connectedness", "extreme-connectedness", "cardinality"]
-    assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
+        "extreme-connectedness", "cardinality"]
+    assert groups[1][1] == ["regular", "normal"]
+    assert groups[2][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
+    expected = [p for p in built.site.c.slices[SPARSE_STUDY].properties
+                if p not in groups[0][1] + groups[1][1]]
+    assert groups[2][1] == expected
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "8", "7", "4", "3", "8", "2", "2", "9", "3"]
+        "11", "2", "24", "3", "3", "7", "1", "3", "3"]
 
 
 @pytest.mark.integration

@@ -1,0 +1,31 @@
+{
+  "status": "proved-and-independently-reviewed",
+  "new_study_patterns": 0,
+  "declarations": [
+    "TopologyByExample.normalSpace_of_locallyFinite_closed_cover",
+    "TopologyByExample.normalSpace_prod_real_of_countablyParacompactSpace",
+    "TopologyByExample.GoodManifold.normalSpace_strip",
+    "TopologyByExample.GoodManifold.normalSpace_strip_lower_band"
+  ],
+  "checks": [
+    "Warm endpoint build --wfail passed.",
+    "Targeted lints passed for both modules.",
+    "Real scratch content generator and both prose lints passed.",
+    "Exact generator assertions, arbitrary-universe real-product client, strip/band clients and standard-axiom assertions passed."
+  ],
+  "independent_review": {
+    "reviewer": "formal_pathless_cone, independent of root implementation",
+    "mathematics_and_prose": "No findings; checked sigma-domain closed image, locally finite integer interval cover, arbitrary universe lifting, strip homeomorphism and closed lower band.",
+    "correction": "Fixed a module-docstring heading typo after review; proof terms unchanged."
+  },
+  "sha256": {
+    "lean/TopologyByExample/Wip/NormalRealProduct.lean": "e1ea9fc51d8b6a14574194e465d32b53274feae2996df227846e75bdd10547e9",
+    "lean/TopologyByExample/Wip/GoodManifoldStripNormal.lean": "e7956d9639fd670d276e63e3217f2b9145b9549bdf6297ace673b96259054af6",
+    "staging/theory/good-strip-normal/theorems/normal-countably-paracompact-real-product.md": "b82c3e1f05945841cad8e36ad320b7d3fd5ec509ea935afea49fb0fe436df6a3",
+    "staging/theory/good-strip-normal/theorems/normal-locally-finite-closed-cover.md": "ee38f8aa56be20ab19a9fa97f06c27255fd741d5ac43bd9dfe802970d83a682c"
+  },
+  "integration": "Remain staged with the Good geometry package. Generic module can move to Theorems at promotion; strip client belongs to manifold support.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

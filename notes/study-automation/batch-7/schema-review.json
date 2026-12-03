@@ -1,0 +1,43 @@
+{
+  "status": "approved",
+  "reviewer": "Independent Codex reviewer /root/formal_katetov",
+  "scope": "Read all changed sparse schema/status/selected-inventory code, relevant surrounding validation and recipe/counting code, tests and both documentation edits. No source edits or test/build reruns.",
+  "sha256": {
+    "src/topology_by_example/sparse_studies.py": "6cd9b0bb21e84d95bee7e59f0e9a53e6ef9dbf5e2eebc7ea42efbebfd7b0436f",
+    "tests/test_sparse_studies.py": "4c4abd2034afff2ae13cfad22ba171c1d57b09a97cda3c78a78962df3962bc41",
+    "docs/agents/sparse-studies.md": "ecb2b14234bceb1950263754c87d3bdcf72bbbfb7851ac3022b443ab8e785c20",
+    "content/README.md": "ae9b63365cb4b6709a6e313dd24070ef01500465091d304333e1b8c9f361ce44"
+  },
+  "handoff_sha256": "4fd8f82ab6462b21b6c9fbcd5743f0ca7ee1c37e1f9a028b6ca1684c368f3c5d",
+  "findings": [],
+  "checks": [
+    "allow_unresolved is a strict bool with default false. The changed branch suppresses only the unresolved-candidate diagnostic; coverage, canonical-input/source digests, interface, signed recipe checks and researched-open consistency still execute.",
+    "The field belongs only to SparseStudy; no dense study policy is changed. In-progress hiding remains separate from incomplete publication permission.",
+    "Conditional recipes require known axioms with formal statements, validated existence requirements, recorded joint consistency, noncontradictory evaluation and a complete Lean-status final recipe profile. Ingredients need not individually have every coordinate.",
+    "New checked-resolution counts are gated by a formal study interface and report.ok. Invalid/unformalized reports yield zero checked union/context counts and retain all candidates as without_checked_resolution; older outcome counts are explicitly documented as diagnostics in that case.",
+    "Conditional pattern sets are unioned across recipes/contexts and subtract unconditional/independent patterns before conditional_only counts. Per-context counts may overlap and documentation warns not to sum them. ZFC realised bounds remain based on unconditional witnesses and candidate cover.",
+    "No conditional witness by itself is upgraded to independence; the existing independent outcome still needs a checked conditional refutation. A one-sided conditional recipe does not alter the unconditional unresolved outcome.",
+    "selected_inventory reuses manifest schema validation, requires contiguous distinct integer proof indices, restores proof-index order rather than encoded-word order, and returns new mutable containers.",
+    "regenerate_bundle invokes the existing generator on selected recipes and properties with exact module prefix and recorded import plan. The generator rechecks current claims; the caller must compare all source bytes and both manifests. The adapter writes/compiles nothing and confers no proof authority.",
+    "Focused tests cover strict option typing/defaults, existing proof guard failures, partial ingredients, overlap/duplicate/independent subtraction, invalid contexts, 28-coordinate bounded execution and exact regeneration with nontrivial proof-index and import ordering.",
+    "Documentation accurately describes opt-in scope, diagnostic versus checked counts, conditional versus ZFC status, proof-order restoration and retained final Lean/interface publication authority."
+  ],
+  "validation_evidence": {
+    "author_report": [
+      {
+        "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python -m pytest tests/test_sparse_studies.py -q",
+        "exit_code": 0,
+        "result": "45 passed in 7.41s"
+      },
+      {
+        "command": "git diff --check -- <four owned files>",
+        "exit_code": 0
+      }
+    ],
+    "reviewer": "No executable checks were needed; all four handback source hashes matched."
+  },
+  "integration_boundary": [
+    "Parent still owns site strict gating and per-recipe required-cell integration.",
+    "Parent still owns exact canonical source/manifest freshness checks, registration and the final validation gate."
+  ]
+}

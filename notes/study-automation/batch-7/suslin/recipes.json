@@ -1,0 +1,41 @@
+{
+  "study": "connectedness-separation-covering",
+  "status": "All five exact rows derived and generated conjunction/existential certificates kernel-checked; canonical study credit awaits integration",
+  "witnesses": [
+    {
+      "recipe": "product(compact-suslin-interval, unit-interval)",
+      "pattern": "1111111111100100000000000001",
+      "requires": [
+        "binary-souslin-tree"
+      ]
+    },
+    {
+      "recipe": "product(compact-suslin-interval, closed-topologists-sine-curve)",
+      "pattern": "1111111111100000000000000001",
+      "requires": [
+        "binary-souslin-tree"
+      ]
+    },
+    {
+      "recipe": "uniform-cone(compact-suslin-interval)",
+      "pattern": "1111111111111100000000000001",
+      "requires": [
+        "binary-souslin-tree"
+      ]
+    },
+    {
+      "recipe": "uniform-cone(suslin-cantor-cone)",
+      "pattern": "1111111111111000000000000001",
+      "requires": [
+        "binary-souslin-tree"
+      ]
+    },
+    {
+      "recipe": "product(uniform-cone(compact-suslin-interval), indiscrete-pair)",
+      "pattern": "0000011111111100000000000001",
+      "requires": [
+        "binary-souslin-tree"
+      ]
+    }
+  ]
+}

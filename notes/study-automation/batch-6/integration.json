@@ -1,0 +1,325 @@
+{
+  "status": "verified",
+  "study_resolutions": 479,
+  "study_unresolved": 598,
+  "new_resolutions": 0,
+  "zfc_patterns": 454,
+  "candidate_patterns": 1077,
+  "acceptance": {
+    "status": "passed",
+    "seconds": 940.0598417499568,
+    "output_dir": "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-automation/batch6/proof-reuse-run",
+    "baseline_compiler_calls": 4,
+    "addition_large_proof_compiler_calls": 0,
+    "addition_interface_compiler_calls": 1,
+    "ordinary_rerun_compiler_calls": 0,
+    "unchanged_non_import_sources_vs_checked_c791bcf8": {
+      "CandidateCoverage.lean": true,
+      "AllWitnessRows.lean": true,
+      "StudyClassification.lean": true
+    },
+    "baseline_verification_seconds": 750.8488707081415,
+    "addition_verification_seconds": 93.17020899988711,
+    "ordinary_verification_seconds": 75.85466179205105,
+    "script_sha256": "ef6dea953559c95b6b3225de51e4da26149957f227eebe313cb68a9eb35683df"
+  },
+  "verification": {
+    "baseline": {
+      "identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "manifest_sha256": "dbdcac8c818ff6a22acbd9a4cfcda98b7b50b1650b428149b6c1d57d4e7ac76e",
+        "proof_sha256": "3bd0d3e2e2b0c475ab99a6297542c21b4bd9f4530dcb8916cf9f1443bfbf5572",
+        "interface_sha256": "b7e787bf5fd1d8361dff5ea7ce7bdde5f11a78002601899412c5577cb61f6af9",
+        "interface_artifacts_sha256": "503366cd6f400ff05357c1aa840fa2ca71ff8bfbd5eb5670d67cda369b94e216"
+      },
+      "proof_identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "mathematics_sha256": "535192a8efc7f5372dbe85d3a1df9fdf46fd5f5d2e6d3c0ce00533d56b1fd4f9",
+        "dependencies_sha256": "9ea948c58cb3e83097c83f4a864071e245c5c7c49234890b62fda7a9423f5ab7",
+        "verifier_sha256": "8b1d57eb47ace0c4d278ee3b4d11b301c72985b48dcb0fe614154edec3aff4cf",
+        "compiler_options": [
+          "--error=warning"
+        ]
+      },
+      "checks": [
+        {
+          "module": "CandidateCoverage",
+          "returncode": 0
+        },
+        {
+          "module": "AllWitnessRows",
+          "returncode": 0
+        },
+        {
+          "module": "StudyClassification",
+          "returncode": 0
+        },
+        {
+          "module": "CurrentInterface",
+          "returncode": 0
+        }
+      ],
+      "timings": {
+        "readiness": 8.491307832999155,
+        "dependencies": 35.47932262485847,
+        "proof_compilation": 646.2521920420695,
+        "interface_compilation": 21.298420624807477,
+        "dependency_recheck": 34.24258020892739,
+        "total": 750.1943469161633
+      },
+      "reused": false,
+      "interface_reused": false
+    },
+    "conditional-addition": {
+      "identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "manifest_sha256": "d1ec138f8d5e72b0ffd3eec1227e932b4422131096d7c2b899621b4c4aac7b3d",
+        "proof_sha256": "3bd0d3e2e2b0c475ab99a6297542c21b4bd9f4530dcb8916cf9f1443bfbf5572",
+        "interface_sha256": "abf763dac3aeeafac9189f0a0787b8e60c5c1e543fb377392830d61ffaa2f91f",
+        "interface_artifacts_sha256": "503366cd6f400ff05357c1aa840fa2ca71ff8bfbd5eb5670d67cda369b94e216"
+      },
+      "proof_identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "mathematics_sha256": "535192a8efc7f5372dbe85d3a1df9fdf46fd5f5d2e6d3c0ce00533d56b1fd4f9",
+        "dependencies_sha256": "9ea948c58cb3e83097c83f4a864071e245c5c7c49234890b62fda7a9423f5ab7",
+        "verifier_sha256": "8b1d57eb47ace0c4d278ee3b4d11b301c72985b48dcb0fe614154edec3aff4cf",
+        "compiler_options": [
+          "--error=warning"
+        ]
+      },
+      "checks": [
+        {
+          "module": "CurrentInterface",
+          "returncode": 0
+        }
+      ],
+      "timings": {
+        "readiness": 7.5597754588816315,
+        "dependencies": 30.612130417022854,
+        "proof_compilation": 1.973052917048335,
+        "interface_compilation": 16.460782415932044,
+        "dependency_recheck": 30.89455270790495,
+        "total": 92.64685324998572
+      },
+      "reused": true,
+      "interface_reused": false
+    },
+    "current": {
+      "identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "manifest_sha256": "d1ec138f8d5e72b0ffd3eec1227e932b4422131096d7c2b899621b4c4aac7b3d",
+        "proof_sha256": "3bd0d3e2e2b0c475ab99a6297542c21b4bd9f4530dcb8916cf9f1443bfbf5572",
+        "interface_sha256": "abf763dac3aeeafac9189f0a0787b8e60c5c1e543fb377392830d61ffaa2f91f",
+        "interface_artifacts_sha256": "503366cd6f400ff05357c1aa840fa2ca71ff8bfbd5eb5670d67cda369b94e216"
+      },
+      "proof_identity": {
+        "format": "topology-by-example.study-proof-evidence.v2",
+        "mathematics_sha256": "535192a8efc7f5372dbe85d3a1df9fdf46fd5f5d2e6d3c0ce00533d56b1fd4f9",
+        "dependencies_sha256": "9ea948c58cb3e83097c83f4a864071e245c5c7c49234890b62fda7a9423f5ab7",
+        "verifier_sha256": "8b1d57eb47ace0c4d278ee3b4d11b301c72985b48dcb0fe614154edec3aff4cf",
+        "compiler_options": [
+          "--error=warning"
+        ]
+      },
+      "checks": [],
+      "timings": {
+        "readiness": 6.396331290947273,
+        "dependencies": 30.472450042143464,
+        "proof_compilation": 1.9263484170660377,
+        "interface_compilation": 0.0007424580398947,
+        "dependency_recheck": 30.750293999910355,
+        "total": 74.54739529103972
+      },
+      "reused": true,
+      "interface_reused": true
+    }
+  },
+  "python_gate": {
+    "command": [
+      "/Users/drmaciver/Projects/topology-by-example/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "returncode": 0,
+    "seconds": 334.40007766592316,
+    "inputs_unchanged": true,
+    "files_sha256": {
+      "src/topology_by_example/remaining.py": "32ca0f545f3abf60e92bb2baed767a2c5a14aa35bc669ebf115910ecea377492",
+      "src/topology_by_example/recipe_validation.py": "1a9d0ad5e51bc507de00fb549ead48fe0b7f5aecb5fde2dc85d8cc9a08087f97",
+      "src/topology_by_example/check.py": "02722d75784d5e0d7af7ba790a47d8b09db19bb47869c36736e7087803c16067",
+      "src/topology_by_example/construction_knowledge.py": "c9dd785767628601a75149d8381326e4a43b1ca768269d38e17ba5f46534c6d2",
+      "src/topology_by_example/construction_agenda.py": "c56cdb135ca70ddef29e04b62ba963a4dac60a0389cf7eb208476126369a826e",
+      "src/topology_by_example/pibase.py": "2eea178bf5659b78e063628223c49a2dc5f56d21f404fc1a22f961490b121f69",
+      "src/topology_by_example/construction_queries.py": "fabdb1a39619575107dce7946b5076ab87ae1bdd189e089a6989c4ab7c5719e2",
+      "src/topology_by_example/__init__.py": "423fb0c7a4fc982dc56fec2e1afc507cff9144acfb7a2603a1ae6ff26edc35c4",
+      "src/topology_by_example/export.py": "0dac98d8ecd9aa5bbd111751b1eff032294dc20bbde5d568fc10949de065d144",
+      "src/topology_by_example/modelcount.py": "3e561d31d0af4a87814ada2fa0fa67222eba49587a48e571499f4607f5f496f6",
+      "src/topology_by_example/content_lean.py": "98e6bce773b005bb2b4df06b0c9a47363351634e8ee9cbdcd69205cc74a2f9ed",
+      "src/topology_by_example/validate.py": "630577a5431cd459532c892f66f4ac5ab2aa811b34a906e48e44b181c4615306",
+      "src/topology_by_example/sources.py": "84b0eaaf91d0729a0cefba9e7752e9fd494e1f43361938ed1f6b6ee6f79189f3",
+      "src/topology_by_example/content.py": "09b009caecdd1dfa50fec323ff4f7a3f41a4cf613da9802217123e7a544867a5",
+      "src/topology_by_example/merged.py": "63ce4041d6066d5add677342bac62a3556bf14526b8ead2b962d0f1f390a2615",
+      "src/topology_by_example/content_lint.py": "505247404d678c9f27cabe8a472daf8311b0aef259c1553c90e9402cdcbf7231",
+      "src/topology_by_example/mathlib_crosswalk.py": "d06a6ebe0e5b2c8f4caae99fb2b7365a540cb45b1466669bb6519595faeb655f",
+      "src/topology_by_example/conditional_lean.py": "45bd3beeabdd7bef95baaf0a94e19869728365a175ca527bc07c95846ec01216",
+      "src/topology_by_example/construct.py": "e153788c34e317253f411b284ba4f1874289e232e31e2665a7a1ad24498acbfc",
+      "src/topology_by_example/crosswalk.py": "8b0ae1cbf91186c31479ec8b5544e4ad09b6a26457df27981656ed4cd9393d1e",
+      "src/topology_by_example/slices.py": "a1b8fed6131d3da36927ec1fe605c19bb50464095dc9c7e65767134b4d362c09",
+      "src/topology_by_example/sparse_studies.py": "51c9d498b8223b5476177d452ffc84ceea6539f1ab4d017fe29298a6ce928d5d",
+      "src/topology_by_example/enumerate.py": "7359d0ad4d7c0740c2fe68f9962d37c175a29d3d3ffeeb3e3ccab5cd72c404fa",
+      "src/topology_by_example/staging.py": "acf41a42ebc1e79f19f0a959a4aa81383cb8ed3cc0e435a7471c9eba3be09ade",
+      "src/topology_by_example/compare.py": "b2cd0ee401b131d674948713ea52282bae21eca4e0c0f72c42f8e085f9e751da",
+      "src/topology_by_example/compare_pibase.py": "9fd15da735d5464ed7651b59e8abed85d0034e3d8d673be8f9a4685430349e50",
+      "src/topology_by_example/construction_lean.py": "c9f5da068f1f5f71593672095e75cdc98c5e3219f55f96a02e5150420ea40266",
+      "src/topology_by_example/frontier.py": "ceeb76194595a922ce1d20977331e242a8bf9c625130c7aa9818e350cadae930",
+      "src/topology_by_example/content_references.py": "b19763a56b0d4d0361d0a1696ea59b73a3621a8d15890ae17922e03a6550a4ce",
+      "src/topology_by_example/site/build.py": "8c11e03abc6f3cdecaa7cf332e101891d8075d241dc0b3dce42afde82791d4db",
+      "src/topology_by_example/site/check.py": "21dc8bd77768b958b32414a19e511bf99a5d11d66b34af3110c299473dfbb508",
+      "src/topology_by_example/site/render.py": "e96b9ce9e75de1e12279a261acf57c152c515616e85eb489d27f4dbf9fcc533f",
+      "src/topology_by_example/site/dag.py": "a18691eefc3519955568f93dd3e7e4412c314f13a95c0c5c95a5aa8e7c0b2ce9",
+      "src/topology_by_example/site/__init__.py": "da52c0f32ee249806dd0a0673c82d3ef583d4332b87d72685ab3d115bd18ee15",
+      "src/topology_by_example/site/lean_pages.py": "b6ebf6488c342e57e3054768f93419756ca43789c9a3c3d7ef3aedaee8829852",
+      "src/topology_by_example/site/hierarchy.py": "8a49446691b1a6716c60dea018ce1e77f3b231d26bf8c176427aa5907002856a",
+      "src/topology_by_example/site/jscheck.py": "caed58e85707c4a8bfabda84ae82302da8a666342b24ce98ced8e941f03baa69",
+      "src/topology_by_example/site/__main__.py": "f0676e81822efc251050333a96c915c061a3cc375904890292b8b2a2f970ad7b",
+      "src/topology_by_example/site/publish.py": "dcafe976585847390abaadfe4dad4b7e9324f1f81cc10d1d07ec8c19cf8909e3",
+      "tools/study_update.py": "74e82a38f7c8cac6925ba7d34ccd0222a4421395bec277fe658af14afc41b7e3",
+      "tools/study_witness_certificate.py": "0844d57472aaf7c54aa37e6f42011469ee22148fa6f1bb02a13fd3d31f3e39ba",
+      "tools/study_conditional.py": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a",
+      "tools/study_import_plan.py": "4adee732baf7743baa9f4dfff4a66e1605b2fb1ca3e6927ce3c3d3fecc86ad8c",
+      "tools/assemble_charts.py": "fbf034559eefc84bd0f92a3887bc5640281f865e7557e99e549db54491258cc0",
+      "tools/import_pibase.py": "56cc788c20ef03b9e6b4f690087c5170b079a7600a8a231c610e77a20ab7ab42",
+      "tools/chart_images_2e.py": "cc943e957e870c8ebb8e33c2bcaa67828e589cdd569a8e1c9de770ccbe6cda2c",
+      "tools/study_inventory.py": "097c2977701898b192f4796abda28d1ef70d650eff514b7ce65cc98e08db5727",
+      "tools/study_interface_check.py": "091a39b7e1080f562116845e9dad279e176aab5f0a7aaeb7ee9a0083a2da5e45",
+      "tools/study_witness_search.py": "6fd2b55468a8adc1d0bd5a76c1dd838153eb597d780b031e62a272e930822fb2",
+      "tools/study_opportunities.py": "75143ce8058bae2e04db518fecd681205f03198c083a708d656b38b6df421c5d",
+      "tools/study_lean_environment.py": "a74fc93918a1db647dd871788388d719c38ba98db5b88dfa329dfbe52a68ca5a",
+      "tools/gen_content_check.py": "a8f8a017742aa7157bcc148c7c170ae9d6786d1c24ba03b4b21baccd468aaeff",
+      "tools/study_certificate.py": "fc18222526833771b9600ef1a2f45659e9746eda3819af3d8906756ba1314cd8",
+      "tools/study_certificate_bundle.py": "f443bdf194282d24f8d1a1c29bccec212c2dbde4a5c449303b807946f155ecbb",
+      "tools/gen_mathlib_crosswalk_check.py": "66872f1713c60530ff60f1442c73f00bfd3361f76886785e3eace434510f4a69",
+      "tools/literature_index.py": "25bb96bfdc1a44948bead73d894e3d1815f3f3c8f8730ab1895d3ff951cc32e0",
+      "tools/new_space.py": "9e0eeb6eb5f52bfae52655bfcb6490db93a30bbcec0b8104299e8385ff11dd4b",
+      "tools/study_lean_imports.lean": "62712862302fd452eb7bdcf5e807fa2224d217127ac675aa043c5278afd0da6c",
+      "tests/test_sparse_studies.py": "2d5888ad422af5ad874b3be9d75b36074f4bef91c5e639f4a3ecc8cb46ad2893",
+      "tests/test_construct.py": "7b7ec4a27d23ffc6ffc6cb8a80f2be94021ef45d24e35e38743b368006a94fec",
+      "tests/test_construction_agenda.py": "af492539e838710d954e87e277627109d23f2f6469e97325b39dbb62ad64ee3f",
+      "tests/test_book_comparison.py": "d301b0f300e903bdd22e4466bd5361b6efcccf820f89bef56ba70df1c309c430",
+      "tests/test_literature_index.py": "5cd0659a09981948367ef2bdfb312a9664aa07fd26ae0e56aec09fcae36cfcd3",
+      "tests/conftest.py": "9e5f852790137c628cfc2f105bdea8cfc63492fe2e2e5118db85793a0e38b8f6",
+      "tests/test_dag.py": "5f57fc83a3565f0785b63063aceb92155a64e521c4423d42698af97e84267927",
+      "tests/test_study_certificate_bundle.py": "f18275c156dc4e9040e6a18b1e8d3985fe49a4536d590b6b1c20608177963e84",
+      "tests/test_mathlib_crosswalk.py": "cb25452c2495b81c3b34337446211bab8665b79956a0a8611748d6d1517c0d7c",
+      "tests/test_merged.py": "809784f7b2630af908a02b261c544bebd09de8f4274dbc5c24dbf2ce515369c6",
+      "tests/test_study_lean_environment.py": "929976ed91667159aa2f16c0c93ae7b45b47ff7900dae2318311fc58df72d802",
+      "tests/test_families.py": "10b9b7a47b1fc3b3da9ac2d2df2f490495306cef346174f7b6ef447360e022ab",
+      "tests/test_big_fixture.py": "1ad42fb5f0e0361b08a6185fbdbd6cc579d2ec2d4bfdd0dc00856aa9a83ffdd1",
+      "tests/test_source_kinds.py": "03200e6dd49a488b686b4422e55ab858cdfa56d1d1cf011a88c8714aacae4824",
+      "tests/test_study_certificate.py": "3c5d1199c2220b69a3dc18b7873132bfb1c60ffe05e6abbe7bed82da5d8e5afe",
+      "tests/study_fixtures.py": "51ae970254c88e5a98dde18f28c043498e086c2efcf2192ba6079c515a3f6107",
+      "tests/test_enumerate.py": "6b9cf4d0596f1a2f37ea6e827b3846dbf7a3789a60cc139d77c490b63e46be15",
+      "tests/test_characterisations.py": "38628e51cda0d8ce20176599c6eafcbd9c65866a4fe108b251c77681b7f9b94c",
+      "tests/big_fixture.py": "6071bf3e4e52c866cddeae218d2d581b63a31cab65aa9bbd6cd86d30a96bc674",
+      "tests/test_import_pibase.py": "7e024bf0ea3dc3462c9f79f4f2cf60e0e7cd9c7eff40ccb023cafbbc99c88145",
+      "tests/test_crosswalk.py": "bcbca5dc2d1c5a5616664072e79f69e00169c14d457e7c283e30fb9573a5c609",
+      "tests/test_pibase_data.py": "e3cabfd864a62e5773db82f697441cef50c56f986b38b6f6fb90d59dae2f27c6",
+      "tests/test_content_lean_products.py": "5fbc27fc579985d7f2e8a82ce0e2b2e997a0e5dca925c67afdf12d212052e555",
+      "tests/test_content_data.py": "8119f10e131bf54058d4204b6aaeef438127e9128854633165befd63e85f401e",
+      "tests/test_data_integrity.py": "223047dbb8c7d35901fe6d32ac05f6c20c79159454ff5b6872c6daf7bb7da798",
+      "tests/test_construction_lean.py": "2ef4fd98bda4f7ce5d7d5736d442db93dcedbfcd508fef2591cd21adeb001e4e",
+      "tests/test_staged_axioms.py": "61da1e9650eaf9c253b47a3feb7f8b1712db2bb1976c780fb5b7b09c53121064",
+      "tests/test_known_inconsistencies.py": "520d0a3533ffdb3cda1e4a2d5fe0462d78e1ebdc53afc092e5fc19bd2b0f8c8c",
+      "tests/test_product_studies.py": "f927eb6c05f750228cdb907f795518863c6a57ad449da828ac8a26bb6a6ca10a",
+      "tests/test_site.py": "3beead60b76d470630f938fc4b04d70b2430665d5968a797fc229bbd222c645f",
+      "tests/test_study_witness_certificate.py": "e7765af231b9a79c7c3b994d0c6ade1e7e50cd9624a3a8f08c86f1bd56551db7",
+      "tests/test_content.py": "2e97e664c1cea46bbd437b5adc4dd1b9d7c89b9341fea661ba94c3477ac0e068",
+      "tests/test_study_import_plan.py": "a27ef439677e178ea85cdeb48e18f04d198e8d471c4e08fa13215e8585093a2f",
+      "tests/test_study_conditional.py": "e7d558a9122afb5066fdbd86697f195f3d4b52d9c818fb623fff2c8124d369b7",
+      "tests/test_sources.py": "b19521cc1427b9a91f4b7e13fe2f813dd88ef9be2f23aed4623456e34dd39b8a",
+      "tests/test_frontier.py": "3bad6208a4ff8797844f2831915053888d34f4d4134e99e274c4a93e3532bded",
+      "tests/test_study_interface_check.py": "90219d97c263a342075b0e28a2293eeff4a7e9e671cff920aed072c75b76327f",
+      "tests/test_remaining.py": "94149fcc55b998412e2cb4717e0d06ebc70a81c21ceb19595109143339f8b8ce",
+      "tests/test_validate.py": "c022692808529fcf0161ec1d1d0202cb7133781eb0d33248bfc9dbfb00aee59e",
+      "tests/test_compare.py": "a4ae6fc2a40b6b665cf16a148d4431d02595e42edddb8ea0ca4edb7c25290de7",
+      "tests/test_study_update.py": "6cddc4d753a51f65f4faaaa7dcdce9ee1f1bb3469201eb06a4d99e60f4dd6374",
+      "tests/test_study_witness_search.py": "2ce98021ccc285c066d816feaa1d57a9b3c7ad171ed5849bf88847fc378d37ed",
+      "tests/test_study_opportunities.py": "79e4bcd870ae9955e937236a225f4e284c43d80e517551474a76104ad933c273",
+      "tests/test_pibase.py": "526fe62a0f976b9adfb23d7deddfdd58d7224710a73c55ed46e6a1dce025695e",
+      "tests/test_derived_cases.py": "971ad79c3cff57ba628326d735cde83ef0e58d4366a36dc4c8f45e994d098c02",
+      "tests/test_mathlib_crosswalk_data.py": "55e9f7791158987ea1d82f2c636602b663212c60da81e4c3b1e43e1137dec7ec",
+      "tests/test_site_data.py": "8cc6c01fed3613d3cf7d11343ec2c64caa87249490b701ab4287f45cbb9d178d",
+      "tests/test_study_inventory.py": "b24668cd37f4a162450aa01ed5e89b050a5ca5467992c843f040ae5c5294d35f"
+    },
+    "log": "work/study-proof-reuse/full-pytest.log",
+    "result": "1282 passed"
+  },
+  "canonical_lean_gate": {
+    "reused_from": "c791bcf80216cb4f7fe85b2d96ca5ace1a3bdda1",
+    "reason": "No canonical Lean sources, content records, or pin changed.",
+    "record": "notes/study-automation/batch-5/integration-3.json"
+  },
+  "previous_checkpoint_ci": {
+    "Checks": "success",
+    "Pages": "success"
+  },
+  "source_sha256": {
+    "tools/study_certificate.py": "fc18222526833771b9600ef1a2f45659e9746eda3819af3d8906756ba1314cd8",
+    "tools/study_witness_certificate.py": "0844d57472aaf7c54aa37e6f42011469ee22148fa6f1bb02a13fd3d31f3e39ba",
+    "tools/study_certificate_bundle.py": "f443bdf194282d24f8d1a1c29bccec212c2dbde4a5c449303b807946f155ecbb",
+    "tools/study_import_plan.py": "4adee732baf7743baa9f4dfff4a66e1605b2fb1ca3e6927ce3c3d3fecc86ad8c",
+    "tools/study_interface_check.py": "091a39b7e1080f562116845e9dad279e176aab5f0a7aaeb7ee9a0083a2da5e45",
+    "tools/study_lean_environment.py": "a74fc93918a1db647dd871788388d719c38ba98db5b88dfa329dfbe52a68ca5a",
+    "tools/study_lean_imports.lean": "62712862302fd452eb7bdcf5e807fa2224d217127ac675aa043c5278afd0da6c",
+    "tools/study_update.py": "74e82a38f7c8cac6925ba7d34ccd0222a4421395bec277fe658af14afc41b7e3",
+    "tools/study_opportunities.py": "75143ce8058bae2e04db518fecd681205f03198c083a708d656b38b6df421c5d"
+  },
+  "evidence_policy": "Sources and artifacts were checked by the new verifier. No older successful record was relabelled.",
+  "conditional_link": {
+    "counts": {
+      "candidate_patterns": 1077,
+      "zfc_replayed_patterns": 454,
+      "zfc_checked_patterns": 454,
+      "additional_discovered_patterns": 25,
+      "additional_checked_patterns": 25,
+      "checked_resolved_patterns": 479,
+      "selected_additional_checked_patterns": 25,
+      "retained_additional_checked_patterns": 0,
+      "without_checked_resolution": 598,
+      "conditional_refutations_checked": 0,
+      "independence_checked": 0
+    },
+    "contexts": {
+      "context-e8d33ff3a85b6d1eb465": {
+        "patterns": 7,
+        "reused": true,
+        "identity": {
+          "manifest_sha256": "06c990ad4f8c56a9092794c330c9512ee69d6967e6f5a8ff4337916f2edfcff6",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        }
+      },
+      "context-aa037f30cfa019326cb0": {
+        "patterns": 3,
+        "reused": true,
+        "identity": {
+          "manifest_sha256": "a160a34091af4133a3d1b7f7df46f2349396d449226fd42946514b6e2ad66534",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        }
+      },
+      "context-af24ec06b3fd4c29557a": {
+        "patterns": 15,
+        "reused": true,
+        "identity": {
+          "manifest_sha256": "6c09989f5991aae7a2b929c858f5d70787c1dc2b255da1b6d8834b1eef3a9741",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        }
+      }
+    },
+    "run_sha256": "cd862a131cf42fb097b561ed87937d33c8517f400456f1069b5d47d208125e74",
+    "zfc_run_sha256": "0bde1bf491f2d88006ca50969a2d6b7abc876399f674c5c7a181f7ccec739ed7"
+  }
+}

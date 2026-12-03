@@ -1,0 +1,78 @@
+{
+  "status": "actual-manifold-construction-complete-awaiting-coordinator-integration",
+  "assumption": "TopologyByExample.OrdinalCombinatorics.ClubGuessingStar",
+  "type": "TopologyByExample.GoodManifold.Space",
+  "control": "TopologyByExample.GoodManifold.space_control",
+  "construction": [
+    "TopologyByExample.GoodManifold.localControl_hasStageExtension",
+    "TopologyByExample.GoodManifold.exists_controlled_topologies",
+    "TopologyByExample.GoodManifold.exists_controlled_surface"
+  ],
+  "profile": "1111111100111111000000000000",
+  "profile_client": "(TopologyByExample.GoodManifold.space_control h).study_profile",
+  "direct_facts": [
+    "t2",
+    "normal",
+    "not completely-normal",
+    "arc-connected",
+    "locally-arc-connected",
+    "not countably-metacompact"
+  ],
+  "topological_existence_hypotheses": [],
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.GoodManifoldConstruction",
+      "result": "passed without warnings",
+      "log": "work/study-good-manifold/construction-build.log"
+    },
+    {
+      "command": "lake lint -- --no-build Completion PositiveAttachment ExtensionControl Construction (fully qualified modules)",
+      "result": "passed",
+      "log": "work/study-good-manifold/construction-lint.log"
+    },
+    {
+      "command": "lake env lean ../work/study-good-manifold/ConstructionCheck.lean",
+      "result": "passed; exact selected six facts, all28 profile and Nonempty client; standard axioms for full construction/control/facts",
+      "log": "work/study-good-manifold/construction-check.log"
+    }
+  ],
+  "prior_checks": [
+    "work/study-good-manifold/geometry-foundation-handoff.json",
+    "work/study-good-manifold/old-stage-handoff.json",
+    "work/study-good-manifold/local-controls-handoff.json"
+  ],
+  "independent_review": "Approved with no mathematical/hypothesis/topology findings: root reviewed foundations/old/local/global modules; formal_long_product reviewed final ExtensionControl/Construction, exact Completion/PositiveAttachment transport, Recursion/InitialControl/GlobalControl dependencies, and the replacement construction prose. Reviewer records final hashes separately.",
+  "owned_sha256": {
+    "lean/TopologyByExample/Wip/GoodManifoldCarrier.lean": "d6ee0e4b7703a3a839f6506ee92e209c4a691168ae5dc95171f28f79d130fc9a",
+    "lean/TopologyByExample/Wip/GoodManifoldPositive.lean": "ec35bdde1eec1fa9bc55b893650004e593e7b5af023677b0f34d9cbe39502195",
+    "lean/TopologyByExample/Wip/GoodManifoldStages.lean": "4b47963d90f13da08fea9904687bef49fb655d52b3b8fc0449b79db4b2ba0b93",
+    "lean/TopologyByExample/Wip/GoodManifoldNormalSupport.lean": "bdd89298c07b9dc39eeaf07644cb30601ce09f0f5602479507b1b363dfef1639",
+    "lean/TopologyByExample/Wip/GoodManifoldOriginProfile.lean": "08bad8ac0f07edf961e49b0f562682cc357eae10de3bfa67bf6fb2d8a2828e58",
+    "lean/TopologyByExample/Wip/GoodManifoldOriginObstructions.lean": "7f22a248dbb9dc2c34493e1a2020694d8affa920b93586857c3a6ac4eb075b92",
+    "lean/TopologyByExample/Wip/GoodManifoldFibreControl.lean": "17d35b5b2922f2e816650adedbe73d69f48ec84c49cbd8f6c3b8fe9fd9c1c337",
+    "lean/TopologyByExample/Wip/GoodManifoldOrigins.lean": "2877f1bdb14462fefeea0d73c4c73014c804930a08d419d33797686f5d27742b",
+    "lean/TopologyByExample/Wip/GoodManifoldInitial.lean": "8be81ca69098cd533927811ba7c57adb02b072d720b4a21c2348e0ed5bb76157",
+    "lean/TopologyByExample/Wip/GoodManifoldStripClub.lean": "189ba812449adf01788a9d3779057792e64bf7bf84b4fecd6f92e39052018f8a",
+    "lean/TopologyByExample/Wip/GoodManifoldStripTail.lean": "397a146275860e36e6d54c5abcc077c4b09d0adf4e20c2f67180b7218cb7e841",
+    "lean/TopologyByExample/Wip/GoodManifoldBands.lean": "9ba95acc2f1db2ceac2aa585c8eb75ff31dbc230708e33075dcfabcda5608ab5",
+    "lean/TopologyByExample/Wip/GoodManifoldNormal.lean": "ba76352b7d79da67c392202176b94f1b5d452672e2bd14b03dea12c41bbda5b3",
+    "lean/TopologyByExample/Wip/GoodManifoldCollar.lean": "285bf951d949b761eb8ef87965f9f20725d5b80c6ffb21893db8edababde1dc2",
+    "lean/TopologyByExample/Wip/GoodManifoldOld.lean": "d4207f9d8f76fc1866f9e39a907d433d913f1d5bc5614173e097f65893c08bac",
+    "lean/TopologyByExample/Wip/GoodManifoldOldPlane.lean": "e7f4ac377bf28ba71360f47aa73a4633beac07dfa4d58e1999cc11edee9eea22",
+    "lean/TopologyByExample/Wip/GoodManifoldOldRay.lean": "222d311e1c0ca34b4df847f4f051c96625a7c6c08679e81f736790be47427852",
+    "lean/TopologyByExample/Wip/GoodManifoldOldControl.lean": "1ff5a483c06b053226203892fcc69baaf938ee72ea0e0e6cf5a87fc8e9465261",
+    "lean/TopologyByExample/Wip/GoodManifoldRecursion.lean": "ec143cee68b3b7772d41ff8337170b025e38a33b624a49713dbd7c1c0f714dba",
+    "lean/TopologyByExample/Wip/GoodManifoldLocal.lean": "317f68fba6607af7f2a62527629be54d444d4ab9533b1f2a3a1c44b1a72550fa",
+    "lean/TopologyByExample/Wip/GoodManifoldInitialControl.lean": "e5125e986adf680129798bc5281b3dd4fa0839439b343d0c8dfd78306a05fd58",
+    "lean/TopologyByExample/Wip/GoodManifoldLocalOld.lean": "264d9ecb120c357877001ca7088c8120c71d6127042d70bcd4fb973aaa1a1eef",
+    "lean/TopologyByExample/Wip/GoodManifoldGlobalControl.lean": "b031c4e3e81ed0d2178eeee47ec23e7c0757644787da8d55ef6768475a1d4263",
+    "lean/TopologyByExample/Wip/GoodManifoldCompletion.lean": "45741c5d0a3e45063caf5dc05267f7ec2ac523fadaa68b277f5d76358bf11fea",
+    "lean/TopologyByExample/Wip/GoodManifoldPositiveAttachment.lean": "f61d29449c7e1c4f43ac5f4d33f66085db5c6f956212522bc246d9998db1626f",
+    "lean/TopologyByExample/Wip/GoodManifoldExtensionControl.lean": "27a62716204fc380e88f7fd19d78e16b588a13b9ec0661a9214a5b795f3b2607",
+    "lean/TopologyByExample/Wip/GoodManifoldConstruction.lean": "4bce09a87dd90e0d239b11f501facc13248209f5d55105d1b55d25227c9a71db"
+  },
+  "notebook": "work/study-good-manifold/progress.md",
+  "integration_note": "Coordinator owns canonical promotion, actual source records, six direct value files, generated checks and study delta; stale staged space definition is superseded by the separately independently reviewed full construction definition.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

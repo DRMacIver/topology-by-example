@@ -4,23 +4,44 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
-**Active work:** the owner resumed the study goal on 2 December 2026.
-Solomon's scattered space, the Suslin line and its Cantor cone are promoted,
-independently reviewed and mechanically propagated. The plane-exhaustion theorem and ordinal foundation are proved and independently
-reviewed. Parallel work now completes Good's controlled planar attachment
-and final assembly/normality. Its ordinal Dowker foundation
-is proved; the manifold is not yet a study witness. See the
-[batch 5 record](study-automation/batch-5.md) and its geometry briefs.
+**Execution is paused at the owner's request.** All workers have finished.
+The publication batch consolidates the completed mathematics and tooling;
+resume from the [unified plan](../plans/unified-completion.md), without treating
+publication as completion of the study.
 
-**Latest checked study evidence:** 454 ZFC patterns, 15 additional diamond
-patterns and three additional patterns under a normal binary Souslin-tree
-hypothesis: **472 checked resolutions and 605 remaining**, out of 1,077.
-The [candidate delta](study-automation/batch-5/integration-2.json) checks exact
-Boolean rows and existence, following the earlier complete 449-witness bundle.
-The clean warning-free library build, lint and all 1,181 Python tests pass,
-including generated-file checks and both site modes. The complete refreshed 454-witness
-classification bundle passed. The canonical integration is pushed to main as
-`36c1ddba`; the further Good foundations remain staged. Earlier checkpoints are in the batch records.
+**Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
+eight additional patterns under a normal binary Souslin-tree hypothesis, and
+seven additional club-guessing-star patterns: **484 checked resolutions and
+593 remaining**, out of 1,077. The seventh study is published explicitly as
+incomplete, with separate conditional counts and individual proof links.
+[Batch 7](study-automation/batch-7.md) records the publication and its validation.
+The new compact Suslin interval, product and uniform-cone transfers account for
+five additional conditional patterns; the 454–1,077 ZFC bounds are unchanged.
+
+The three earlier candidate packages remain complete: Solomon's scattered
+space, the Suslin line and its Cantor cone, and Good's Dowker manifold, using
+its precise combinatorial club-guessing-star premise. See the
+[batch 5 record](study-automation/batch-5.md) for their source/proof boundary.
+No topological existence hypothesis or forcing framework has been added.
+
+[Automation batch 6](study-automation/batch-6.md) completes dependency-bound
+proof reuse. The real 454-witness baseline took 750.8 seconds; the conditional
+addition took 93.2 seconds with no large-proof compilation. An ordinary rerun
+made no compiler calls and took 75.9 seconds, principally hashing dependency
+bytes. Batch 7 aligns the standalone verifier with all library compiler options
+and adds a small real generation/lint preflight before expensive integration.
+
+The [connected long-plank pilot](study-automation/connected-long-plank-pilot.md)
+is proved, independently reviewed and checkpointed at `d2568796`. Its regular
+Hausdorff connected locally connected seed is not completely regular; its full
+profile and eight forecast clients remain unproved. It stays outside publication.
+
+The two bounded [Miller support parcels](study-automation/miller-support.md) are
+proved, reviewed and checkpointed at `82c2fd64`: an actual stage extension and a
+Baire-section/non-completeness theorem. The global connected-separator criterion
+and final CH recursion remain. The completely metrizable twin is separate.
+A next-parcel audit compares this one-pattern route with broader constructions;
+no forecast is credited as a new resolution.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need
@@ -60,13 +81,13 @@ including both publishing modes. See [batch verification](unified-execution/batc
 
 | Item | Count |
 | --- | --- |
-| Spaces | 283 |
+| Spaces | 285 |
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
-| Main cells | 16,131: 16,089 Lean-backed, 16 researched questions, 26 currently unknown |
+| Main cells | 16,245: 16,193 Lean-backed, 16 researched questions, 36 currently unknown |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,079 |
-| Operators / axioms / published studies | 8 / 11 / 6 |
-| Pinned source differences | 78 |
+| Theorem records | 1,093 |
+| Operators / axioms / published studies | 8 / 12 / 7 |
+| Pinned source differences | 79 |
 
 The tools remain authoritative. Earlier notes retain counts at their own
 checkpoints. The latest batch completes S19 and S24: Nyikos's diamond Dowker space and
@@ -180,8 +201,9 @@ completion contracts remain intact. No forcing framework is planned; approved
 external non-topological theorems may be cited trusted inputs under the recorded
 policy, with explicit deferred-proof disclosure and dependency tracking.
 
-The 28-property study is not yet the published seventh study. Its current merged
-Lean certificate proves **445–1,077**. The older fifth-batch certificate covered
+The 28-property study is now the published seventh study, explicitly incomplete.
+Its current merged Lean certificate proves **454–1,077** in ZFC, with 30 further
+conditional patterns recorded separately. The older fifth-batch certificate covered
 418 witnesses, with 95 canonical minimal unresolved triples and 94 source-assisted
 triples; these frontier counts have not yet been refreshed. The
 [frozen review](unified-execution/batch-5/review.md) records that evidence.

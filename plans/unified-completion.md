@@ -12,19 +12,51 @@ The owner resumed execution on 2 December 2026 after the requested
 integration. The index contains 2,828 entries from all 120 Encyclopedia
 articles, plus Engelking, the Handbook and Willard, spanning the whole π-Base
 vocabulary. [Batch 5](../notes/study-automation/batch-5.md) now checks
-454 ZFC patterns, 15 additional diamond patterns and three additional patterns
-under a normal binary Souslin-tree hypothesis: 472 checked resolutions and
-605 remaining. The shared product-universe repair and open-extension arc
-transfers are integrated. Solomon's scattered space, the Suslin line and its
-Cantor cone are promoted and mechanically propagated; the combined clean library build, lint and all 1,181 Python tests pass. The
-complete refreshed 454-witness classification bundle also passed; the canonical
-integration is pushed to main as `36c1ddba`.
+454 ZFC patterns, 15 additional diamond patterns, three additional patterns
+under a normal binary Souslin-tree hypothesis and seven additional
+club-guessing-star patterns: **479 checked resolutions and 598 remaining**.
+The shared product-universe repair and open-extension arc transfers are
+integrated. All three candidate packages are complete: Solomon's scattered
+space, the Suslin line and its Cantor cone, and Good's Dowker manifold.
+The manifold's actual coherent construction and induced origin topology are
+proved; no topological existence hypothesis remains. Mechanical propagation
+found one more pattern than forecast. The clean library build, lint and all
+1,181 Python tests pass, as do the complete refreshed 454-witness classification
+and all 25 conditional witness proofs. See the
+[combined verification](../notes/study-automation/batch-5/integration-3.json).
 
-Good's ordinal Dowker foundation is proved under club-guessing-star, but its
-manifold is not yet constructed. The general countable plane-exhaustion theorem is now proved and independently
-reviewed. The workers continue with controlled attachment and transfinite
-assembly/normality, choosing the ordinal neighbourhoods and geometry together. Do not count assumed chart interfaces as
-an actual space. Consult the textbook index for later targeted mathematics.
+[Dependency-bound proof reuse](../notes/study-automation/batch-6.md) is complete:
+a fresh 454-witness check took 750.8 seconds, the conditional-only addition 93.2
+seconds with no large-proof compilation, and the ordinary rerun 75.9 seconds
+with no compiler calls. The full 1,282-test Python gate passed. Actual dependency
+byte hashing remains substantial: batch verification and read saved reports
+for repeated planning/status questions.
+
+[Publication integration](../notes/study-automation/batch-7.md) publishes the
+seventh study with explicit incomplete status, separate ZFC/conditional/unresolved
+counts, individual proof links, composite-recipe validation and bounded source
+presentation. The compact Suslin product/uniform-cone package adds five checked
+conditional patterns: **454 ZFC + 30 additional conditional = 484 checked;
+593 candidates remain**. Publication is an intermediate milestone.
+
+**Execution is paused at the owner's request while tokens are unavailable.**
+All workers finished their current tasks. No research lane remains active.
+The [next-parcel audit](../notes/study-automation/next-parcels/report.md) is a
+historical forecast from the 598-pattern checkpoint: its five Suslin targets
+are now fulfilled. The [connected long-plank seed pilot](../notes/study-automation/connected-long-plank-pilot.md)
+is independently reviewed and committed, but its eight clients are still
+forecasts. Complete its path and covering profile before attempting those
+recipes. The [Miller support parcels](../notes/study-automation/miller-support.md)
+are also checkpointed; their global separator/CH assembly is the third option,
+with one direct CH client. The completely metrizable twin is separate.
+
+On resumption, first replay a bounded construction search with the new six
+transfer rules against the remaining 593 patterns. This batch checked the five
+completed explicit recipes; it did not exhaust the wider new construction
+closure. Then rank the refreshed obstacles before dispatching further parcels.
+Use the canonical study manifest and conditional recipe list as the latest
+selected inventory; old workflow verification hashes describe their own inputs.
+There are no standing broad literature or Miller lanes.
 
 ## Scope and completion contract
 
@@ -274,6 +306,15 @@ schedule/target or inspect the missing rules before extending the same run.
 This stopping policy limits effort; it establishes no mathematical exhaustion.
 At a parcel boundary, compare actual gains and costs with its forecast before
 extending it. Avoid open-ended prerequisite development with no study client.
+
+After the three candidate constructions in batch 5, the next automation parcel
+is [dependency-bound proof reuse](../notes/study-automation/proof-reuse.md).
+Adding the conditional Good manifold leaves all three unconditional proof bodies
+unchanged but adds 83 imports and invalidates the full 454-witness check. Preserve
+current mathematical statements and fresh-context validation while separating
+proof identity from catalogue provenance. The brief defines a bounded first
+increment, adversarial regressions and the real Lean acceptance comparison.
+Complete the frozen candidate integration before changing its verifiers.
 
 ## Study workflow and validation budget
 
