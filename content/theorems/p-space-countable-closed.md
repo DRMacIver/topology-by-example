@@ -12,8 +12,8 @@ concerns:
 ---
 ## Statement
 
-Every countable subset of a T₁ P-space is closed.
+Every countable subset of a [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is closed.
 
 ## Proof
 
-For a countable subset $A$, its complement is the intersection of the open sets $X \setminus \{a\}$ over $a \in A$. This intersection is open by the P-space property, so $A$ is closed. $\blacksquare$
+Let $A \subseteq X$ be a countable subset of a T₁ P-space $X$. For each $a \in A$, the complement $X \setminus \{a\}$ is open because $X$ is T₁. Hence $X \setminus A = \bigcap_{a \in A} (X \setminus \{a\})$ is a countable intersection of open sets, which is open by the P-space property. Therefore $A$ is closed. $\blacksquare$

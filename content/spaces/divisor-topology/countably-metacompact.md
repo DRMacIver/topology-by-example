@@ -3,12 +3,12 @@ value: false
 status: lean
 lean: TopologyByExample.DivisorTopology.not_countablyMetacompactSpace
 ---
-For each integer $n \geq 2$, let $U_n$ consist of its divisors that are at least
-$2$. These finite open sets form a countable cover. Suppose this cover had a
-point-finite open refinement. Each member of the refinement would be finite,
-since it would be contained in some $U_n$.
+For each integer $n \ge 2$, the basic open set $U_n = \{d \in X : d \mid n\}$ is finite, and
+the sets $U_n$ ($n \ge 2$) form a countable open cover of $X$. Suppose this cover had a
+point-finite open refinement $\mathcal{V}$. Each member of $\mathcal{V}$ would be contained in
+some $U_n$ and hence would be finite.
 
-Every open set containing an even integer contains $2$. Thus the refinement
-members containing $2$ would cover all the even integers. Point-finiteness makes
-this a finite collection of finite sets, which cannot cover infinitely many
-even integers. $\blacksquare$
+Every open set containing an even integer also contains its divisor $2$. Thus the members of
+$\mathcal{V}$ containing $2$ would cover all even integers in $X$. Because $\mathcal{V}$ is
+point-finite, only finitely many members of $\mathcal{V}$ contain $2$; a finite union of finite
+sets cannot cover the infinitely many even integers. $\blacksquare$

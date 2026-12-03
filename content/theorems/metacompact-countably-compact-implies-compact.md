@@ -10,19 +10,30 @@ references:
 ---
 ## Statement
 
-Every metacompact countably compact space is compact.
+Every [metacompact](../properties/metacompact.md)
+[countably compact](../properties/countably-compact.md) space is compact.
 
 ## Proof
 
-Let $\mathcal V$ be a point-finite open refinement of an open cover. Suppose
-$\mathcal V$ has no finite subcover. Choose points $x_n$ recursively, taking
-$x_n$ outside every member of $\mathcal V$ that contains one of the earlier
-points. Only finitely many members are excluded at each stage, so the choice
-is possible. Each member of $\mathcal V$ contains at most one term of the
-sequence.
+Let $\mathcal{U}$ be an open cover of $X$, and let $\mathcal{V}$ be a
+point-finite open refinement of $\mathcal{U}$ covering $X$. Suppose for
+contradiction that $\mathcal{V}$ has no finite subcover. We construct a
+sequence $(x_n)_{n \in \mathbb{N}}$ in $X$ recursively: given
+$x_0, \dots, x_{n-1}$, only finitely many members of $\mathcal{V}$ contain any
+of these points (by point-finiteness), so their union does not cover $X$;
+choose $x_n \in X$ outside every $V \in \mathcal{V}$ containing any $x_m$ with
+$m < n$. Then every $V \in \mathcal{V}$ contains $x_n$ for at most one index
+$n \in \mathbb{N}$.
 
-Countable compactness gives a cluster point of this sequence. A member of
-$\mathcal V$ containing that point is an open neighbourhood and must contain
-infinitely many terms, a contradiction. Thus $\mathcal V$ has a finite
-subcover; choosing a containing member of the original cover for each of
-these gives a finite subcover of the original cover. $\blacksquare$
+By the finite intersection property characterisation of
+[countable compactness](../properties/countably-compact.md), the decreasing
+sequence of nonempty closed sets $F_k = \overline{\{x_n : n \ge k\}}$ has a
+point $p \in \bigcap_{k \in \mathbb{N}} F_k$. Choose $V \in \mathcal{V}$ with
+$p \in V$. Because $V$ is an open neighbourhood of $p$, it meets
+$\{x_n : n \ge k\}$ for every $k \in \mathbb{N}$, so $V$ contains $x_n$ for
+infinitely many indices $n$, contradicting that $V$ contains $x_n$ for at most
+one index.
+
+Thus $\mathcal{V}$ has a finite subcover; replacing each member of that finite
+subcover by a member of $\mathcal{U}$ containing it yields a finite subcover of
+$\mathcal{U}$. $\blacksquare$

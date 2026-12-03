@@ -5,4 +5,4 @@ lean: instance
 ---
 ## Proof
 
-Apply the [connectedness criterion for Euclidean open sets](results/euclidean-open-intervals.md) to the whole real line. $\blacksquare$
+The whole real line $\mathbb{R}$ is a connected Euclidean open set, so it is connected in Tangora's topology because [every connected Euclidean open set remains connected](results/euclidean-open-intervals.md). $\blacksquare$

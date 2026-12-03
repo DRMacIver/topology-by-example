@@ -9,7 +9,7 @@ conclusion: p-space
 ---
 ## Statement
 
-Every discrete space is a P-space.
+Every discrete space is a [P-space](../properties/p-space.md).
 
 ## Proof
 

@@ -7,20 +7,36 @@ references:
 ---
 ## Statement
 
-Each $H_k$ is normal. Every countable relatively closed subset of $H_k$ is
-contained in a countable clopen subset of $H_k$.
+For every $k \in \mathbb{N}$, the finite-height subspace $H_k$ is normal, and
+every countable relatively closed subset of $H_k$ is contained in a countable
+clopen subset of $H_k$.
 
 ## Proof
 
-For a countable relatively closed $F\subseteq H_k$, choose a stage with
-$A_\lambda=F$. If $F$ is closed in the earlier stage, $Z_\lambda\cap H_k$
-is a countable clopen envelope in $H_k$. Otherwise $W_{\lambda,k}$ is such an
-envelope. The relevant clopen traces are preserved at all later stages.
+*Countable clopen envelopes in $H_k$.* Let $F \subseteq H_k$ be countable and
+relatively closed in $H_k$. By the delayed enumeration $(A_\lambda)$, there is a
+nonzero countable limit ordinal $\lambda$ such that $A_\lambda = F$ and
+$F \subseteq \beta_\lambda \times \{0, \dots, k - 1\} \subseteq X_\lambda \cap H_k$.
+If $F$ is closed in $X_\lambda$, then $Z_\lambda \cap H_k$ is a countable clopen
+subset of $H_k$ containing $F$; otherwise, since $F$ is relatively closed in
+$X_\lambda \cap H_k$, the set $W_{\lambda, k}$ is a countable clopen subset of
+$H_k$ containing $F$. By the avoidance condition at all later successor stages,
+the clopen trace in $H_k$ is preserved in $X$.
 
-If two relatively closed subsets of $H_k$ were both uncountable, each would
-have an uncountable intersection with some horizontal line of height below $k$.
-Their closures contain upper-right rectangles, whose intersections with $H_k$
-remain in the original relatively closed subsets. Those two intersections
-meet at a height below $k$. Hence disjoint relatively closed sets have a
-countable member. Separating inside its countable clopen envelope proves
-normality as in the [whole-space argument](countable-envelopes.md). $\blacksquare$
+*Normality of $H_k$.* Let $A$ and $B$ be disjoint relatively closed subsets of
+$H_k$. If both $A$ and $B$ were uncountable, each would meet some horizontal
+line of height below $k$ in an uncountable set, say $\omega_1 \times \{i\}$ and
+$\omega_1 \times \{j\}$ with $i, j < k$. By the
+[upper-right rectangle closure property](ladder-closure.md), the closures
+$\overline{A}$ and $\overline{B}$ in $X$ would contain upper-right rectangles
+$R(\lambda_1, i)$ and $R(\lambda_2, j)$ respectively. Since $A$ and $B$ are
+relatively closed in $H_k$, we have $\overline{A} \cap H_k = A$ and
+$\overline{B} \cap H_k = B$. Setting $\lambda = \max(\lambda_1, \lambda_2)$ and
+$m = \max(i, j) < k$, the point $(\lambda, m)$ lies in
+$R(\lambda_1, i) \cap R(\lambda_2, j) \cap H_k \subseteq A \cap B$,
+contradicting disjointness.
+
+Thus at least one of $A$ and $B$ is countable. Enclosing the countable member in
+a countable clopen subset of $H_k$ and separating the sets inside that locally
+compact, countable, Hausdorff (hence normal) clopen subspace proves normality of
+$H_k$, exactly as in the [whole-space argument](countable-envelopes.md). $\blacksquare$

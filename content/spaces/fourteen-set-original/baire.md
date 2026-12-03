@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.not_baire_original
 ---
 ## Proof
 
-The rational interval $(7,8)\cap\mathbb Q$ is a nonempty countable open subspace without isolated points. Its singletons are closed and nowhere dense, so it is meagre in itself and is not Baire. Since open subspaces of Baire spaces are Baire, the whole space is not Baire. $\blacksquare$
+The intersection $U = A \cap (7, 8) = \mathbb{Q} \cap (7, 8)$ is a nonempty countable open subset of $A$ with no isolated points. For each $q \in U$, the singleton $\{q\}$ is closed in $A$ and not open in $A$, so $A \setminus \{q\}$ is open and dense in $A$. The countable intersection $\bigcap_{q \in U} (A \setminus \{q\}) = A \setminus U$ is disjoint from the nonempty open set $U$ and is therefore not dense in $A$. Thus $A$ is not Baire. $\blacksquare$

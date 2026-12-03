@@ -18,4 +18,8 @@ forms:
 ---
 ## Definition
 
-A space $X$ **has a dispersion point** if it is [connected](connected.md) and contains a point $p$ such that $X \setminus \{p\}$, with its subspace topology, is [totally disconnected](totally-disconnected.md).
+A space $X$ **has a dispersion point** if it is [connected](connected.md) and
+contains a point $p$ such that $X \setminus \{p\}$, with its subspace topology,
+is [totally disconnected](totally-disconnected.md). Such a point $p$ is called a
+*dispersion point* of $X$. In particular, the empty space has no dispersion
+point, while every one-point space has one.

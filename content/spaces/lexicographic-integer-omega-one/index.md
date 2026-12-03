@@ -17,8 +17,13 @@ references:
 ---
 ## Definition
 
-The underlying set is $\mathbb Z^{\omega_1}$, the functions from the countable ordinals to the integers. For distinct functions $f,g$, write $f<g$ when $f(\alpha)<g(\alpha)$ at their first differing coordinate $\alpha$. Equip this set with the order topology.
+The underlying set is $\mathbb{Z}^{\omega_1}$, the set of functions from the countable ordinals to $\mathbb{Z}$. For distinct functions $f, g \in \mathbb{Z}^{\omega_1}$, write $f < g$ when $f(\alpha) < g(\alpha)$ at the least ordinal $\alpha < \omega_1$ with $f(\alpha) \ne g(\alpha)$. Equip $\mathbb{Z}^{\omega_1}$ with the order topology of this lexicographic linear order.
+
+For each $x \in \mathbb{Z}^{\omega_1}$ and each countable ordinal $\alpha < \omega_1$, the *cylinder* of length $\alpha$ around $x$ is
+$$
+C_\alpha(x) = \{y \in \mathbb{Z}^{\omega_1} : y(\beta) = x(\beta) \text{ for all } \beta < \alpha\}.
+$$
 
 ## Description
 
-For $x\in\mathbb Z^{\omega_1}$ and $\alpha<\omega_1$, let $C_\alpha(x)$ be the set of functions agreeing with $x$ at all coordinates below $\alpha$. These sets form a [clopen neighbourhood base](zero-dimensional.md). They give a [paracompact](paracompact.md) [Baire space](baire.md) in which [every compact subset is finite](anticompact.md), although [no point is isolated](scattered.md).
+The cylinders $C_\alpha(x)$ form a clopen neighbourhood base at every point, so the space is [zero-dimensional](zero-dimensional.md). It is a [linearly orderable](linearly-orderable.md), [paracompact](paracompact.md) [Baire space](baire.md) in which [every compact subset is finite](anticompact.md), even though [no point is isolated](scattered.md) and [no point has a compact neighbourhood](weakly-locally-compact.md). It has [cardinality $2^{\aleph_1}$](results/cardinality.md), which equals $\mathfrak{c}$ [if and only if $2^{\aleph_1} = \mathfrak{c}$](results/continuum-cardinality.md).

@@ -8,10 +8,10 @@ references:
 ---
 ## Statement
 
-Let $P=\{x\in H:\text{for every }i,\ x_i=1/(n_i+1)\text{ for some }n_i\in\mathbb N\}$. Then $\overline P^{\,H}=E_c$.
+Let $P = \{x \in H : \text{for every } i \in \mathbb{N},\ x_i = 1/(n_i + 1) \text{ for some } n_i \in \mathbb{N}\}$. Then $\overline{P}^{\,H} = E_c$.
 
 ## Proof
 
-The inclusion $P\subseteq E_c$ and closedness of $E_c$ give $\overline P\subseteq E_c$. For $x\in E_c$ and $k\in\mathbb N$, leave every nonzero coordinate of $x$ unchanged and replace each zero coordinate $x_i$ by $1/((k+1)2^i)$. The resulting sequence $y^{(k)}$ has strictly positive reciprocal coordinates. Its difference from $x$ is dominated coordinatewise in absolute value by $(2^{-i}/(k+1))_i$, a square-summable sequence. Thus $y^{(k)}\in P$ and
-$$\|y^{(k)}-x\|_2\leq\frac{\|(2^{-i})_i\|_2}{k+1}\longrightarrow0.$$
-Hence $x\in\overline P$. $\blacksquare$
+Since $P \subseteq E_c$ and $E_c$ is closed in $H$ (as shown in the [complete metrizability proof](../completely-metrizable.md)), we have $\overline{P}^{\,H} \subseteq E_c$. Conversely, let $x \in E_c$. For each $k \in \mathbb{N}$, define a sequence $y^{(k)}$ by leaving every nonzero coordinate of $x$ unchanged and replacing each zero coordinate $x_i = 0$ by $1/((k + 1)2^i)$. Every coordinate of $y^{(k)}$ is a positive reciprocal of a positive integer, and $|y^{(k)}_i - x_i| \le 2^{-i}/(k + 1)$ for all $i \in \mathbb{N}$. Since $(2^{-i})_{i \in \mathbb{N}} \in H$, we have $y^{(k)} - x \in H$ and hence $y^{(k)} \in P$, with
+$$\lVert y^{(k)} - x \rVert_2 \le \frac{\lVert (2^{-i})_{i \in \mathbb{N}} \rVert_2}{k + 1} \longrightarrow 0 \qquad (k \to \infty).$$
+Thus $x \in \overline{P}^{\,H}$. $\blacksquare$

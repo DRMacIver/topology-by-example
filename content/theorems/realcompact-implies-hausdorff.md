@@ -12,8 +12,12 @@ conclusion: t2
 ---
 ## Statement
 
-Every realcompact space is Hausdorff.
+Every [realcompact](../properties/realcompact.md) space is
+[Hausdorff](../properties/t2.md).
 
 ## Proof
 
-Products and subspaces of Hausdorff spaces are Hausdorff. Apply this to a closed embedding into a product of real lines. $\blacksquare$
+The real line $\mathbb{R}$ is Hausdorff, and the Hausdorff property is
+preserved by arbitrary products and subspaces. A realcompact space is
+homeomorphic to a closed subspace of a product $\mathbb{R}^J$ and is therefore
+Hausdorff. $\blacksquare$

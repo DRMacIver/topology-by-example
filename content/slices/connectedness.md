@@ -29,8 +29,8 @@ disconnectedness properties,
 [Hausdorff](../properties/t2.md). It determines which of the $2^{10} = 1024$
 combinations of these properties occur in a topological space.
 
-Here, unlike in the other studies, examples are combined by
-[products](../operators/product.md) rather than by disjoint sums. A disjoint sum
+Here, unlike in the studies that combine examples by disjoint sums, examples are
+combined by [products](../operators/product.md). A disjoint sum
 of two nonempty spaces is [never connected](../theorems/sum-not-connected.md),
 so sums cannot produce connected examples. A product of two nonempty spaces has
 each of the ten properties exactly when both factors do, so products serve in

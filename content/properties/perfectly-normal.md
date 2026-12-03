@@ -27,19 +27,22 @@ subset of $X$ is a $G_\delta$ set.
 Equivalently, every closed set $F \subseteq X$ is the zero set
 $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
 
-- Suppose that $X$ is perfectly normal, and write $F = \bigcap_n U_n$ with each
-  $U_n$ open. For each $n$ the sets $F$ and $X \setminus U_n$ are disjoint and
+- Suppose that $X$ is perfectly normal, and write
+  $F = \bigcap_{n=0}^{\infty} U_n$ with each $U_n$ open (taking $U_n = X$ for
+  all $n$ if the family is empty, and repeating a member if it is finite). For
+  each $n \in \mathbb{N}$ the sets $F$ and $X \setminus U_n$ are disjoint and
   closed, so by [Urysohn's lemma](../theorems/urysohns-lemma.md) there is a
   continuous $f_n : X \to [0, 1]$ that is $0$ on $F$ and $1$ on
-  $X \setminus U_n$. The series $f = \sum_n 2^{-n-1} f_n$ converges uniformly,
-  so $f$ is continuous, with values in $[0, 1]$. It vanishes on $F$, and if
-  $x \notin F$ then $x \notin U_n$ for some $n$, so
+  $X \setminus U_n$. The series $f = \sum_{n=0}^{\infty} 2^{-n-1} f_n$ converges
+  uniformly, so $f$ is continuous, with values in $[0, 1]$. It vanishes on $F$,
+  and if $x \notin F$ then $x \notin U_n$ for some $n$, so
   $f(x) \ge 2^{-n-1} f_n(x) > 0$.
 - Suppose that every closed set is a zero set. A zero set $f^{-1}(0)$ is the
-  intersection of the open sets $f^{-1}([0, 1/(n+1)))$, so it is a $G_\delta$ set. Let
-  $A$ and $B$ be disjoint closed sets, with $A = f^{-1}(0)$ and $B = g^{-1}(0)$.
-  The sets $U = \{x : f(x) < g(x)\}$ and $V = \{x : g(x) < f(x)\}$ are open and
-  disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so
+  intersection $\bigcap_{n=0}^{\infty} f^{-1}([0, 1/(n+1)))$ of countably many
+  open sets, so it is a $G_\delta$ set. Let $A$ and $B$ be disjoint closed sets,
+  with $A = f^{-1}(0)$ and $B = g^{-1}(0)$. The sets
+  $U = \{x \in X : f(x) < g(x)\}$ and $V = \{x \in X : g(x) < f(x)\}$ are open
+  and disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so
   $A \subseteq U$; likewise $B \subseteq V$. So $X$ is normal.
 
 ## Conventions

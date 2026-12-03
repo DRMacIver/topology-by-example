@@ -5,12 +5,8 @@ lean: TopologyByExample.SineInsertionConstruction.exists_decomposition
 ---
 ## Statement
 
-There are proper compact connected subsets $A,B\subsetneq M$ such
-that $M=A\cup B$.
+There are proper compact connected subsets $A, B \subsetneq M$ such that $M = A \cup B$.
 
 ## Proof
 
-The continuum $M$ is nondegenerate and
-[hereditarily decomposable](hereditarily-decomposable.md). Applying
-that property to $M$ itself gives the required two subsets.
-Neither is empty, since the other is proper. $\blacksquare$
+The space $M$ is a nondegenerate continuum (being [compact](../compact.md), [connected](../connected.md), [metrizable](../metrizable.md), and projecting onto $X_0 = I$) and is [hereditarily decomposable](hereditarily-decomposable.md). Applying hereditary decomposability to $M$ itself yields proper subcontinua $A, B \subsetneq M$ with $M = A \cup B$. $\blacksquare$

@@ -5,23 +5,39 @@ lean: TopologyByExample.PseudoArcConstruction.arc_like_diameter
 ---
 ## Statement
 
-For every $\varepsilon>0$ there is a continuous surjection
-$f:P\to[0,1]$ whose fibers all have diameter less
-than $\varepsilon$. Thus $P$ is arc-like.
+For every $\varepsilon > 0$ there is a continuous surjection $f : P \to I$ whose
+fibres all have diameter less than $\varepsilon$.
 
 ## Proof
 
-Choose a stage with metric crookedness bound $\varepsilon/2$, and let $h$
-be its plane chart. Define
-$$f(x)=\max\{0,\min\{1,\pi_1(h^{-1}(x))\}\}.$$
-This is continuous. The retained points $(0,0)$ and $(1,0)$ have images
-$0$ and $1$, respectively; connectedness of $P$ makes $f$ surjective.
+Choose a stage $n \ge 1$ whose metric crookedness bound $1/(n + 1)$ is at most
+$\varepsilon/2$, and let $h = h_n$ be its Lipschitz plane homeomorphism,
+transporting the straight rectangular chain $S_n = (R_0, \dots, R_N)$ to $C_n$.
+Writing $\pi_1 : \mathbb{R}^2 \to \mathbb{R}$ for the first coordinate
+projection, define $f : P \to I$ by
+$$
+f(x) = \max\bigl\{0,\ \min\bigl\{1,\ \pi_1(h^{-1}(x))\bigr\}\bigr\}.
+$$
+Then $f$ is continuous. Because $h$ fixes $(0, 0)$ and $(1, 0)$, we have
+$f(0, 0) = 0$ and $f(1, 0) = 1$; since $P$ is [connected](../connected.md), the
+image $f(P)$ is a connected subset of $I$ containing $0$ and $1$, so $f$ is
+surjective.
 
-Two points of the straight chain with the same first coordinate belong to
-a common link, because all links have the same vertical interval. Clamping
-introduces only two further possibilities. If both first coordinates are
-nonpositive, both points lie in the first link: every other link starts
-strictly to the right of zero. If both are at least one, both lie in the
-last link. Thus each pair in a fiber of $f$ belongs to a common transported
-link. Each pair in a fiber is at distance less than $\varepsilon/2$, so its
-diameter is at most $\varepsilon/2<\varepsilon$. $\blacksquare$
+Let $x, y \in P$ satisfy $f(x) = f(y)$, and set $(u_1, v_1) = h^{-1}(x)$ and
+$(u_2, v_2) = h^{-1}(y)$, both of which lie in $\bigcup S_n$. We show that
+$h^{-1}(x)$ and $h^{-1}(y)$ lie in a common straight link $R_i$:
+
+- If $u_1 = u_2$, choose $i$ such that $(u_1, v_1) \in R_i$. Since all links of
+  $S_n$ share the same vertical interval $(-\eta, \eta)$ and $v_2 \in (-\eta, \eta)$,
+  we also have $(u_2, v_2) \in R_i$.
+- If $u_1 \ne u_2$, then clamping forces either $u_1, u_2 \le 0$ or
+  $u_1, u_2 \ge 1$. For every $i \ge 1$, the link $R_i$ lies strictly to the
+  right of $i/N - 3/(4N) \ge 1/(4N) > 0$, so $u_1, u_2 \le 0$ forces both points
+  into $R_0$. Symmetrically, for every $i \le N - 1$, $R_i$ lies strictly to the
+  left of $i/N + 3/(4N) \le 1 - 1/(4N) < 1$, so $u_1, u_2 \ge 1$ forces both
+  points into $R_N$.
+
+Thus $x$ and $y$ lie in a common link $h(R_i)$ of $C_n$. Taking $i = j$ in the
+metric crookedness condition for $C_n$ gives $d(x, y) < 1/(n + 1) \le \varepsilon/2$.
+Since this holds for all $x, y$ in the same fibre of $f$, every fibre has
+diameter at most $\varepsilon/2 < \varepsilon$. $\blacksquare$

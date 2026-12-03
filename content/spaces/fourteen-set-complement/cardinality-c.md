@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.cardinality_complement
 ---
 ## Proof
 
-The space is a subset of the real line and contains a nondegenerate interval, so its cardinality is the continuum. $\blacksquare$
+The space is a subset of $\mathbb{R}$ and contains the nondegenerate interval $[-2, -1]$, so its cardinality is $\mathfrak{c}$. $\blacksquare$

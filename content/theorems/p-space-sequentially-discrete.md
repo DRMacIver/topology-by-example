@@ -13,8 +13,8 @@ conclusion: sequentially-discrete
 ---
 ## Statement
 
-Every T₁ P-space is sequentially discrete.
+Every [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is [sequentially discrete](../properties/sequentially-discrete.md).
 
 ## Proof
 
-Let $u_n$ converge to $x$. The countable set $A=\{u_n:n\in\mathbb N\}\setminus\{x\}$ is [closed](p-space-countable-closed.md). Its complement is a neighbourhood of $x$, so eventually $u_n\notin A$. Each such term equals $x$. $\blacksquare$
+Let $(u_n)_{n \in \mathbb{N}}$ be a sequence in a T₁ P-space $X$ converging to $x \in X$. The countable set $A = \{u_n : n \in \mathbb{N}\} \setminus \{x\}$ is [closed](p-space-countable-closed.md) in $X$. Its complement $X \setminus A$ is therefore an open neighbourhood of $x$, so $u_n \notin A$ for all sufficiently large $n$. By definition of $A$, every such term satisfies $u_n = x$, so $(u_n)$ is eventually constant. $\blacksquare$

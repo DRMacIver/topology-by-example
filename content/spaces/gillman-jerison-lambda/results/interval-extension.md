@@ -5,8 +5,8 @@ lean: TopologyByExample.GillmanJerisonLambda.exists_natural_interval_extension
 ---
 ## Statement
 
-Every function $f:\mathbb N\to[0,1]$ extends to a continuous function $\Lambda\to[0,1]$.
+Every function $f : \mathbb{N} \to I$ extends to a continuous function $\Lambda \to I$.
 
 ## Proof
 
-Extend $f$ to the real line by the interval-valued Tietze theorem. Extend that map to $\beta\mathbb R$, using compactness of $[0,1]$, and restrict to Λ. $\blacksquare$
+Since $\mathbb{N}$ is closed in the normal space $\mathbb{R}$, the Tietze extension theorem extends $f$ to a continuous function $\mathbb{R} \to I$. Because $I$ is compact and Hausdorff, this map extends continuously to $\beta\mathbb{R}$, and restricting the extension to $\Lambda$ gives the desired continuous function $\Lambda \to I$. $\blacksquare$

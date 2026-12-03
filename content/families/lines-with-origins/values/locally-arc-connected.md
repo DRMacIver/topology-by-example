@@ -4,6 +4,4 @@ value: true
 status: lean
 lean: TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
 ---
-The real line is locally arc connected, with open intervals as a basis.
-[Multiplying its origin preserves local arc connectedness](../../../theorems/multiplying-a-point-preserves-local-arc-connectedness.md).
-$\blacksquare$
+The real line is T₁ and locally arc connected, with open intervals as a base of arc-connected open sets. [Multiplying its origin preserves local arc connectedness](../../../theorems/multiplying-a-point-preserves-local-arc-connectedness.md). $\blacksquare$

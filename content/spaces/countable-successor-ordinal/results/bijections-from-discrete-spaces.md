@@ -7,12 +7,14 @@ references:
 ---
 ## Statement
 
-Let $H_0=\{0\}\cup\{1/n:n\geq1\}$ carry its real-subspace topology.
-If $X$ is an infinite discrete space and $f:X\to H_0$ is a bijection, then
-$f$ is continuous, but $X$ and $H_0$ are not homeomorphic.
+Let $H_0 = \{0\} \cup \{1/n : n \ge 1\}$ carry the subspace topology of $\mathbb{R}$. If $X$ is an
+infinite discrete space and $f : X \to H_0$ is a bijection, then $f$ is continuous, yet $X$ and
+$H_0$ are not homeomorphic.
 
 ## Proof
 
-Every map from a discrete space is continuous. The convergent sequence
-together with its limit is compact, while an infinite discrete space is
-not compact. A homeomorphism would preserve compactness. $\blacksquare$
+Every map from a discrete space is continuous, so $f$ is continuous. On the other hand, $H_0$ is
+compact (in any open cover of $H_0$, a member containing $0$ contains all but finitely many points
+$1/n$), whereas an infinite discrete space $X$ is not compact (its cover by singletons has no
+finite subcover). Since compactness is preserved by homeomorphisms, $X$ and $H_0$ are not
+homeomorphic. $\blacksquare$

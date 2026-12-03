@@ -8,8 +8,8 @@ lean: TopologyByExample.stronglyConnectedSpace_of_preconnectedSpace_of_cardinali
 ---
 ## Statement
 
-Every [connected](../properties/connected.md) space of [cardinality less than continuum](../properties/cardinality-less-than-c.md) is [strongly connected](../properties/strongly-connected.md): every continuous real-valued function on it is constant.
+Every [connected](../properties/connected.md) space of [cardinality less than the continuum](../properties/cardinality-less-than-c.md) is [strongly connected](../properties/strongly-connected.md): every continuous real-valued function on it is constant.
 
 ## Proof
 
-Suppose a continuous function $f:X\to\mathbb R$ takes distinct values $a<b$. Its image is connected, so it contains the interval $[a,b]$. That interval has cardinality $\mathfrak c$, whereas $|f(X)|\leq|X|<\mathfrak c$, a contradiction. Thus every such function is constant. $\blacksquare$
+Let $X$ be a connected space with $|X| < \mathfrak{c}$, and suppose a continuous function $f : X \to \mathbb{R}$ takes two distinct values $a < b$. Because $X$ is connected, its image $f(X)$ is a connected subset of $\mathbb{R}$ containing $a$ and $b$, so by the intermediate value theorem $[a, b] \subseteq f(X)$. That interval has cardinality $\mathfrak{c}$, whereas $|f(X)| \le |X| < \mathfrak{c}$, a contradiction. Hence every continuous function $f : X \to \mathbb{R}$ is constant. $\blacksquare$

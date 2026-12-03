@@ -9,11 +9,10 @@ references:
 ---
 ## Statement
 
-Every countable space is [Rothberger](selection-principles.md).
+Every [countable](../properties/countable.md) space is [Rothberger](selection-principles.md).
 
 ## Proof
 
-The empty space has no cover under the stated convention, so the property is vacuous there.
-Otherwise enumerate the space as $x_0,x_1,\ldots$, allowing repetitions.
-For a sequence of open covers $\mathcal U_n$, choose $U_n\in\mathcal U_n$ containing $x_n$.
-The selected family covers every point, consists of open proper sets, and is nonempty. $\blacksquare$
+Let $X$ be a countable space. In the setting of [selection principles](gamma-and-omega-covers.md), an open cover of $X$ is a nonempty family of proper open subsets whose union is $X$; in particular, the empty space has no covers, so the Rothberger property holds vacuously when $X$ is empty.
+
+Otherwise, enumerate $X$ as $(x_n)_{n \in \mathbb{N}}$ (allowing repetitions if $X$ is finite). Given any sequence $(\mathcal{U}_n)_{n \in \mathbb{N}}$ of open covers of $X$, choose for each $n \in \mathbb{N}$ a set $U_n \in \mathcal{U}_n$ with $x_n \in U_n$. The resulting family $\{U_n : n \in \mathbb{N}\}$ is nonempty, consists of proper open subsets of $X$, and covers $X$. $\blacksquare$

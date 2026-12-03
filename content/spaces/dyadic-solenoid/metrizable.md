@@ -3,6 +3,6 @@ value: true
 status: lean
 lean: instance
 ---
-A countable product of metrizable spaces is metrizable, and every
-subspace of a metrizable space is metrizable. Apply these facts to the
-defining inverse limit. $\blacksquare$
+The unit circle $\mathbb{T}$ is metrizable, so the countable product $\mathbb{T}^{\mathbb{N}}$
+is metrizable. Since [subspaces of metrizable spaces are metrizable](../../theorems/subspace-metrizable.md),
+the subspace $\Sigma_2 \subseteq \mathbb{T}^{\mathbb{N}}$ is metrizable. $\blacksquare$

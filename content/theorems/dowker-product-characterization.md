@@ -12,38 +12,66 @@ references:
 
 A [normal](../properties/normal.md) space $X$ is
 [countably paracompact](../properties/countably-paracompact.md) if and only if
-$X\times[0,1]$ is normal.
+$X \times I$ is normal.
 
 ## Proof
 
-Suppose first that $X\times[0,1]$ is normal. Let $(F_n)$ be a decreasing
-sequence of closed subsets of $X$ with empty intersection, and set
-$$A=\bigcup_{n\geq0}F_n\times\{1/(n+1)\},\qquad B=X\times\{0\}.$$
-The sets forming $A$ are locally finite: if $x\notin F_N$, then
-$(X\setminus F_N)\times[0,1]$ meets only terms with index less than $N$.
-Thus $A$ and $B$ are disjoint closed sets. Choose an open set $W$ containing
-$A$ whose closure misses $B$, and put
-$$G_n=\{x:(x,1/(n+1))\in W\}.$$
-Each $G_n$ is open and contains $F_n$. If $x$ belonged to every
-$\overline{G_n}$, then $(x,1/(n+1))$ would belong to $\overline W$ for every
-$n$, and hence so would its limit $(x,0)$, a contradiction. The decreasing
-closed-set criterion gives countable paracompactness of $X$.
+*If $X \times I$ is normal.* Let $(F_n)_{n \in \mathbb{N}}$ be a decreasing
+sequence of closed subsets of $X$ with $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$,
+and set
+$$
+A = \bigcup_{n \in \mathbb{N}} \bigl(F_n \times \{1/(n+1)\}\bigr), \qquad B = X \times \{0\}.
+$$
+Each set $F_n \times \{1/(n+1)\}$ is closed in $X \times I$, and the family is
+locally finite: given $(x, t) \in X \times I$, choose $N$ with $x \notin F_N$;
+because the sets $F_n$ decrease, the open neighbourhood
+$(X \setminus F_N) \times I$ of $(x, t)$ meets only terms with $n < N$. Thus
+$A$ and $B$ are disjoint closed subsets of $X \times I$.
 
-Conversely, suppose $X$ is normal and countably paracompact. Let $A$ and $B$
-be disjoint closed subsets of $X\times[0,1]$. List the finite unions $H_i$ of
-a fixed countable basis of $[0,1]$. For each $i$ let $U_i$ consist of the
-points $x$ such that the fibre $A_x$ lies in $H_i$ and the fibre $B_x$ misses
-$\overline{H_i}$. Compactness of the interval makes each $U_i$ open, because
-the projection onto $X$ takes closed subsets of the product to closed sets.
-Regularity and compactness of each fibre $A_x$ show that the sets $U_i$ cover
-$X$.
+By normality of $X \times I$, there is an open set $W \subseteq X \times I$
+containing $A$ whose closure misses $B$. Put
+$$
+G_n = \{x \in X : (x, 1/(n+1)) \in W\}.
+$$
+Each $G_n$ is open in $X$ and contains $F_n$. If $x \in \bigcap_n \overline{G_n}$,
+then $(x, 1/(n+1)) \in \overline{W}$ for every $n$, and hence the limit
+$(x, 0)$ lies in $\overline{W} \cap B$, a contradiction. Thus
+$\bigcap_n \overline{G_n} = \emptyset$, so $X$ is countably paracompact by the
+[closed-sequence criterion](countably-paracompact-closed-sequence-criterion.md).
 
-Take a locally finite open refinement $(V_j)$ of this cover, choosing for
-each $j$ one index $i(j)$ with $V_j\subseteq U_{i(j)}$. Normality gives an
-open shrinking $(W_j)$ that still covers $X$ and satisfies
-$\overline{W_j}\subseteq V_j$. Then
-$$W=\bigcup_j W_j\times H_{i(j)}$$
-is open and contains $A$. The family of products is locally finite, so
-$$\overline W=\bigcup_j\overline{W_j}\times\overline{H_{i(j)}}.$$
-This union misses $B$, by the choice of $U_{i(j)}$. Thus $W$ and the
-complement of its closure separate $A$ and $B$.
+*If $X$ is normal and countably paracompact.* Let $A$ and $B$ be disjoint
+closed subsets of $X \times I$. Fix a countable base for $I$ and list all
+finite unions of its members (including $\emptyset$) as
+$(H_i)_{i \in \mathbb{N}}$. For each $x \in X$, write
+$A_x = \{t \in I : (x, t) \in A\}$ and $B_x = \{t \in I : (x, t) \in B\}$. For
+each $i \in \mathbb{N}$, define
+$$
+U_i = \{x \in X : A_x \subseteq H_i \text{ and } B_x \cap \overline{H_i} = \emptyset\}.
+$$
+
+The complement $X \setminus U_i$ is the projection onto $X$ of the closed set
+$(A \cap (X \times (I \setminus H_i))) \cup (B \cap (X \times \overline{H_i}))$;
+because $I$ is compact, the projection $X \times I \to X$ is closed, so each
+$U_i$ is open. For every $x \in X$, the fibres $A_x$ and $B_x$ are disjoint
+closed subsets of the compact regular space $I$; covering $A_x$ by finitely
+many basic open sets whose closures miss $B_x$ produces an index $i$ with
+$x \in U_i$. Hence $(U_i)_{i \in \mathbb{N}}$ is a countable open cover of $X$.
+
+By countable paracompactness, $(U_i)_{i \in \mathbb{N}}$ has a locally finite
+open refinement $(V_j)_{j \in J}$; for each $j \in J$, pick $i(j) \in \mathbb{N}$
+with $V_j \subseteq U_{i(j)}$. Since $X$ is normal, the point-finite open cover
+$(V_j)_{j \in J}$ admits an open shrinking $(W_j)_{j \in J}$ covering $X$ with
+$\overline{W_j} \subseteq V_j$ for all $j$. Then
+$$
+W = \bigcup_{j \in J} (W_j \times H_{i(j)})
+$$
+is open in $X \times I$ and contains $A$. Because $(W_j)_{j \in J}$ is locally
+finite in $X$, the family $(W_j \times H_{i(j)})_{j \in J}$ is locally finite
+in $X \times I$, so
+$$
+\overline{W} = \bigcup_{j \in J} (\overline{W_j} \times \overline{H_{i(j)}}).
+$$
+For every $j \in J$, $\overline{W_j} \subseteq V_j \subseteq U_{i(j)}$, so
+$\overline{W_j} \times \overline{H_{i(j)}}$ is disjoint from $B$. Hence $W$ and
+$(X \times I) \setminus \overline{W}$ are disjoint open sets separating $A$
+and $B$. $\blacksquare$

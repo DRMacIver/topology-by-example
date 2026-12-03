@@ -12,7 +12,7 @@ property: realcompact
 ---
 ## Statement
 
-If $X$ is realcompact, then $X^{\mathbb N}$ is realcompact.
+If $X$ is [realcompact](../properties/realcompact.md), then $X^{\mathbb{N}}$ is realcompact.
 
 ## Proof
 

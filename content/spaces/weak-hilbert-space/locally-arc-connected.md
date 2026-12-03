@@ -3,7 +3,10 @@ value: true
 status: lean
 lean: TopologyByExample.WeakHilbert.locallyArcConnectedSpace
 ---
-A basic weak neighbourhood is an intersection of open strips defined
-by linear functionals. Each such intersection is convex, so the straight
-segment between any two of its distinct points stays inside it. These
-segments are continuous and injective. $\blacksquare$
+Every basic weak neighbourhood $U$ is a finite intersection of open strips
+$\{y \in H : |\langle y - x, u_j \rangle| < \varepsilon\}$ and is therefore
+convex. For any distinct $y, z \in U$, the straight segment
+$t \mapsto (1 - t)y + tz$ ($t \in I$) stays inside $U$ and is a continuous
+injection from the compact interval $I$ into the Hausdorff space $H$ (which
+is [submetrizable](submetrizable.md)), hence an arc in $U$. Thus the basic
+weak neighbourhoods form an arc-connected base. $\blacksquare$

@@ -13,14 +13,6 @@ is [metacompact](../properties/metacompact.md).
 
 ## Proof
 
-Let $\mathcal U$ be an open cover of $X$ and assign distinct natural numbers
-$f(x)$ to the points of $X$. For each $x$, choose a member $U_x$ containing
-$x$ and put
-$$
-V_x=U_x\setminus\{y\in X:f(y)<f(x)\}.
-$$
-The points removed from $U_x$ form a finite set, which is closed because $X$
-is T₁. Thus $V_x$ is open. Since $x\in V_x\subseteq U_x$, these sets form
-an open refinement covering $X$. If $y\in V_x$, then $f(x)\le f(y)$.
-Only finitely many $x$ satisfy this inequality, so the refinement is
-point finite. $\blacksquare$
+Let $X$ be a countable T₁ space, let $\mathcal{U}$ be an open cover of $X$, and choose an injection $f : X \to \mathbb{N}$. For each $x \in X$, pick $U_x \in \mathcal{U}$ with $x \in U_x$ and put
+$$V_x = U_x \setminus \{y \in X : f(y) < f(x)\}.$$
+Because $f$ is injective, the set $\{y \in X : f(y) < f(x)\}$ is finite; since $X$ is T₁, every finite set is closed, so $V_x$ is open. We have $x \in V_x \subseteq U_x$ for every $x \in X$, so $\{V_x : x \in X\}$ is an open refinement covering $X$. If $y \in V_x$, then $f(x) \le f(y)$; since $f$ is injective, only finitely many $x \in X$ satisfy $f(x) \le f(y)$. Thus the refinement is point-finite, and $X$ is metacompact. $\blacksquare$

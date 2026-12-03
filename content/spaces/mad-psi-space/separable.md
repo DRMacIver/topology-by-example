@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-Every nonempty open set contains a natural point: if it contains $p_A$, it contains all but finitely many points of the infinite set $A$. Thus $\mathbb N$ is dense. $\blacksquare$
+Every nonempty open set contains an element of $\mathbb{N}$: if it contains an added point $p_A$, then it contains $A \setminus F$ for some finite $F \subseteq \mathbb{N}$, which is nonempty because $A$ is infinite. Thus the countable set $\mathbb{N}$ is dense. $\blacksquare$

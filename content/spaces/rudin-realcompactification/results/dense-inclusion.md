@@ -8,8 +8,10 @@ references:
 ---
 ## Statement
 
-The coordinate-preserving inclusion $X\hookrightarrow Y$ is a dense embedding.
+The coordinate-preserving inclusion $X \hookrightarrow Y$ is a dense embedding.
 
 ## Proof
 
-Intersecting a defining box of $Y$ with $X$ gives exactly the corresponding box of $X$, so the inclusion is an embedding. To meet a nonempty box $(a,x]$ in $Y$, put $y(n)=a(n)+\omega_1$. Uncountable cofinality of $x(n)$ gives $a(n)+\omega_1\leq x(n)$. Every $y(n)$ has cofinality $\aleph_1$, so $y\in X\cap(a,x]$. $\blacksquare$
+Intersecting any basic box $(a, b]$ of $Y$ with $X$ gives precisely the corresponding basic box $(a, b]$ of $X$, so the inclusion is an embedding.
+
+To show density, let $x \in Y$ and consider any basic neighbourhood $(a, x]$ of $x$ in $Y$, where $a(n) < x(n)$ for every $n \ge 1$. Define $y$ by $y(n) = a(n) + \omega_1$ for every $n \ge 1$. Since $a(n) < x(n)$ and $\operatorname{cf}(x(n)) > \aleph_0$, we must have $a(n) + \omega_1 \le x(n)$ (otherwise $x(n) = a(n) + \alpha$ for some nonzero $\alpha < \omega_1$, which would force $x(n)$ to be a successor ordinal or have countable cofinality). Moreover, $\operatorname{cf}(y(n)) = \operatorname{cf}(\omega_1) = \aleph_1$ for every $n \ge 1$, so all coordinate cofinalities of $y$ are strictly below $\aleph_2$. Hence $y \in X \cap (a, x]$, proving that $X$ is dense in $Y$. $\blacksquare$

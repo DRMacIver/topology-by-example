@@ -10,10 +10,14 @@ lean_proof: fun _ _ _ _ _ _ _ ↦ TopologyByExample.perfectlyNormalSpace_prod_of
 ---
 ## Statement
 
-If $X$ and $Y$ are compact Hausdorff perfectly normal spaces and the second
-factor is second countable, then $X\times Y$ is perfectly normal.
+If $X$ and $Y$ are compact Hausdorff
+[perfectly normal](../properties/perfectly-normal.md) spaces and $Y$ is second
+countable, then $X \times Y$ is perfectly normal.
 
 ## Proof
 
-Apply the [compact perfectly normal product theorem](compact-perfectly-normal-product.md), interchanging the two factors.
+Apply the
+[compact perfectly normal product theorem](compact-perfectly-normal-product.md)
+to $Y \times X$; interchanging the two coordinates is a homeomorphism from
+$Y \times X$ to $X \times Y$, so $X \times Y$ is perfectly normal.
 $\blacksquare$

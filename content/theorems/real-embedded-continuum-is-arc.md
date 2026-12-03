@@ -6,13 +6,16 @@ lean: TopologyByExample.exists_homeomorph_unitInterval_of_injective_real
 ---
 ## Statement
 
-If a nondegenerate compact connected space admits a continuous injective
-map into $\mathbb R$, then it is homeomorphic to $[0,1]$.
+If a compact connected space $X$ with at least two points admits a continuous
+injection $f : X \to \mathbb{R}$, then $X$ is homeomorphic to $I = [0, 1]$.
 
 ## Proof
 
-The image is nonempty, compact and connected, so it is a closed bounded
-interval $[a,b]$. Injectivity and nondegeneracy give $a<b$. The map is a
-continuous bijection from a compact space onto a Hausdorff space, hence
-a homeomorphism onto $[a,b]$. Composing with $t\mapsto(t-a)/(b-a)$ gives
-the required homeomorphism. $\blacksquare$
+Because $X$ is nonempty, compact, and connected, its continuous image $f(X)$ is
+a nonempty compact connected subset of $\mathbb{R}$, hence a closed bounded
+interval $[a, b]$ with $a \le b$. Because $X$ has at least two points and $f$
+is injective, $f(X)$ has at least two points, so $a < b$. The corestriction
+$f : X \to [a, b]$ is a continuous bijection from a compact space onto a
+Hausdorff space, hence a homeomorphism. Composing with the affine homeomorphism
+$t \mapsto (t - a)/(b - a)$ from $[a, b]$ to $I$ gives a homeomorphism from $X$
+to $I$. $\blacksquare$

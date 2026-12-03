@@ -22,8 +22,18 @@ forms:
 ---
 ## Definition
 
-A space is **realcompact** if it is homeomorphic to a closed subspace of a product of copies of $\mathbb R$.
+A space $X$ is **realcompact** if it is homeomorphic to a closed subspace of a
+product $\mathbb{R}^J$ of copies of $\mathbb{R}$ with the product topology.
+
+A *closed embedding* is a continuous map that is a homeomorphism onto a closed
+subspace of its codomain. Equivalently, the evaluation map
+$e : X \to \mathbb{R}^{C(X, \mathbb{R})}$ defined by $e(x)(f) = f(x)$, where
+$C(X, \mathbb{R})$ is the set of continuous functions from $X$ to $\mathbb{R}$,
+is a closed embedding, by the theorem on
+[realcompactness and the evaluation embedding](../theorems/realcompact-evaluation-criterion.md).
 
 ## Conventions
 
-This definition includes complete regularity and Hausdorffness.
+- Every realcompact space is
+  [completely regular](../theorems/realcompact-implies-completely-regular.md)
+  and [Hausdorff](../theorems/realcompact-implies-hausdorff.md).

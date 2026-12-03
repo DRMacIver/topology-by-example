@@ -28,7 +28,6 @@ point of a one-point space is isolated, and no discrete space is almost discrete
 
 ## Conventions
 
-- Definitions in the literature differ slightly. Most authors exclude discrete
-  spaces, as here; some allow every point to be isolated, so that discrete
-  spaces are almost discrete too.
+- Some authors allow at most one non-isolated point, so that discrete spaces
+  are also almost discrete.
 - Some authors also require an almost discrete space to be Hausdorff.

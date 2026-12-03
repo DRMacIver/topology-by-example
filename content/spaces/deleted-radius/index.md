@@ -13,8 +13,8 @@ lean:
 ---
 ## Definition
 
-For $p \in \mathbb{R}^2$ and $r > 0$ let $D_r(p)$ be the open Euclidean disc of radius $r$ centred at
-$p$, and let
+For $p = (p_1, p_2) \in \mathbb{R}^2$ and $r > 0$ let $D_r(p)$ be the open Euclidean disc of radius
+$r$ centred at $p$, and let
 $$B_r(p) = D_r(p) \setminus \{(x, p_2) : x > p_1\},$$
 the disc with the horizontal radius to the right of the centre removed. The **deleted radius
 topology** is the topology on $\mathbb{R}^2$ in which a set $U$ is open if for each $p \in U$ there is
@@ -22,7 +22,7 @@ an $r > 0$ with $B_r(p) \subseteq U$.
 
 These sets form a topology, since $B_r(p)$ increases with $r$. Each $B_r(p)$ is open. A point
 $q \in B_r(p)$ off the horizontal line through $p$ has a small disc about it inside $D_r(p)$ missing
-that line. A point $q \neq p$ on that line lies to the left of $p$; a small disc about it lies in
+that line. A point $q \ne p$ on that line lies to the left of $p$; a small disc about it lies in
 $D_r(p)$, and the points of $B_s(q)$ on the line lie at or to the left of $q$, so not on the deleted
 radius of $p$. So the sets $B_r(p)$, $r > 0$, form a neighbourhood base at $p$.
 
@@ -32,7 +32,8 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 [submetrizable](submetrizable.md). It is [separable](separable.md),
 [first countable](first-countable.md) and a [Baire space](baire.md); lines that are not horizontal
 [are continuous](results/non-horizontal-lines.md), which makes the space
-[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md).
+[path connected](path-connected.md) and [locally arc connected](locally-arc-connected.md) (hence
+[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)).
 
 A basic neighbourhood of a point meets the horizontal line through it only in the point and points
 to its left. The space is [hereditarily Lindelöf](hereditarily-lindelof.md) but

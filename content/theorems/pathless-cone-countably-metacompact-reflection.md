@@ -10,10 +10,13 @@ status: lean
 ---
 ## Statement
 
-If the uniform cone with lexicographic height over $X$ is countably
-metacompact, then $X$ is countably metacompact.
+If the [uniform cone with lexicographic height](../operators/pathless-cone.md)
+over $X$ is [countably metacompact](../properties/countably-metacompact.md),
+then $X$ is countably metacompact.
 
 ## Proof
 
-The top-height copy of $X$ is a closed subspace of the cone.
-Countable metacompactness passes to closed subspaces. $\blacksquare$
+The copy $X \times \{1_K\}$ at top height is a closed subspace of $C_K(X)$
+homeomorphic to $X$. Since
+[countable metacompactness passes to closed subspaces](closed-subspace-countably-metacompact.md),
+$X$ is countably metacompact. $\blacksquare$

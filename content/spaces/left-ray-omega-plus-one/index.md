@@ -26,13 +26,8 @@ references:
 ---
 ## Definition
 
-Give the ordinal $\omega+1=\mathbb N\cup\{\omega\}$ the topology generated
-by the strict initial segments $[0,\alpha)$, for $\alpha\leq\omega$.
-These segments, together with the whole space, are its open sets. Equivalently,
-this is the [right order topology](../../families/right-order-topologies/index.md)
-on the reversed order of $\omega+1$.
+Give the ordinal $\omega + 1 = \mathbb{N} \cup \{\omega\}$ the topology whose open sets are the strict initial segments $\{s \in \omega + 1 : s < \alpha\}$ for $\alpha \le \omega$ (with $\{s : s < 0\} = \emptyset$) together with the whole space $\omega + 1$. These sets are linearly ordered by inclusion and closed under arbitrary unions (since $\bigcup_{n \in \mathbb{N}} \{s : s < n\} = \{s : s < \omega\}$) and finite intersections, so they form a topology. Equivalently, this is the [right order topology](../../families/right-order-topologies/index.md) on $\omega + 1$ with its order reversed.
 
 ## Description
 
-The space is [infinite](finite.md) and [hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md).
-It is therefore [not biconnected](../../theorems/hereditarily-connected-biconnected-implies-finite.md).
+The space is [infinite](finite.md) and [hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md). Since [a hereditarily connected biconnected space is finite](../../theorems/hereditarily-connected-biconnected-implies-finite.md), it is not biconnected.

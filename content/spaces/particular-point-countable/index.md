@@ -25,9 +25,10 @@ homeomorphic to the one with $\mathbb{N}$ as its set of ordinary points.
 
 ## Description
 
-The space is countable and second countable, but not compact, since $X$ is infinite.
+The space is [countable](../../families/particular-point-topologies/values/countable.md) and
+[second countable](../../theorems/countable-first-countable-implies-second-countable.md), but not compact, since $X$ is infinite.
 The infinite set $X$ has no accumulation point, so the space is
 [not limit point compact](../../families/particular-point-topologies/values/not-limit-point-compact.md),
 while the single point $p$ is dense. It is
 [hyperconnected](../../families/particular-point-topologies/values/hyperconnected.md),
-so every continuous real function on it is constant.
+so it is [strongly connected](../../theorems/hyperconnected-implies-strongly-connected.md): every continuous real function on it is constant.

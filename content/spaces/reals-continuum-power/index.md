@@ -13,14 +13,21 @@ forms:
 ---
 ## Definition
 
-Let $I=[0,1]$. The space $\mathbb R^I$ has the product topology. Its points are
-all real-valued functions on $I$, and a basic open set restricts only finitely
-many function values to open subsets of the real line.
+Let $I = [0, 1]$. The **continuum power of the real line** is the product
+$\mathbb{R}^I$ with the product topology. Its points are all functions
+$I \to \mathbb{R}$, and a basic open set restricts only finitely many
+coordinates to open subsets of $\mathbb{R}$.
 
 ## Description
 
-The space is [completely regular](completely-regular.md),
-[path connected](path-connected.md), [locally path connected](locally-path-connected.md)
-and [separable](separable.md). The coordinatewise natural-number inclusion
-identifies a closed subspace with $\mathbb N^I$, which obstructs
-[normality](normal.md) and [countable metacompactness](countably-metacompact.md).
+The space is [Hausdorff](t2.md), [completely regular](completely-regular.md),
+[separable](separable.md), [Baire](baire.md), [path connected](path-connected.md)
+and [locally path connected](locally-path-connected.md). The coordinatewise
+inclusion of $\mathbb{N}^I$ embeds the
+[continuum power of the discrete naturals](../naturals-continuum-power/index.md)
+as a closed subspace, which shows that $\mathbb{R}^I$ is
+[not normal](normal.md), [not countably metacompact](countably-metacompact.md),
+[not first countable](first-countable.md) and
+[not weakly locally compact](weakly-locally-compact.md). It is also
+[not pseudocompact](pseudocompact.md), and its cardinality is $2^{\mathfrak{c}}$,
+so it does [not have cardinality $\mathfrak{c}$](cardinality-c.md).

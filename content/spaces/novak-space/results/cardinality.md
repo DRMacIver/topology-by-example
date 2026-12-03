@@ -9,5 +9,4 @@ The cardinality of $X$ is $2^{\mathfrak c}$.
 
 ## Proof
 
-The selected points are distinct and indexed by $\kappa$, so $P$ already
-has this cardinality. The ambient space $\beta\mathbb N$ gives the upper bound. $\blacksquare$
+The points $p_\alpha$ ($\alpha < \kappa$) in $P \subseteq X$ are pairwise distinct, so $|X| \ge |P| = |\kappa| = 2^{\mathfrak{c}}$. Conversely, $X \subseteq \beta\mathbb{N}$ and $|\beta\mathbb{N}| = 2^{\mathfrak{c}}$, giving $|X| = 2^{\mathfrak{c}}$. $\blacksquare$

@@ -56,4 +56,4 @@ point.
 Its topology is [minimal Hausdorff](results/minimal-hausdorff.md): every coarser
 Hausdorff topology on the same set equals it. An
 [ordered-column presentation](results/ordered-presentation.md) describes the same
-space using the order $1,2,\ldots,\omega,\ldots,-2,-1$ in each column.
+space using the order $1,2,\dots,\omega,\dots,-2,-1$ in each column.

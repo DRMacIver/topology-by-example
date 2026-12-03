@@ -26,11 +26,15 @@ metric $d(s, t) = |s - t|$.
 The interval is [compact](compact.md) and [metrizable](metrizable.md). So it is
 perfectly normal, since
 [metrizable spaces are perfectly normal](../../theorems/metrizable-implies-perfectly-normal.md),
-and, being compact and hence Lindelöf, second countable, since
-[Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
+and second countable, since [compact spaces are $\sigma$-compact](../../theorems/compact-implies-sigma-compact.md),
+[$\sigma$-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md),
+[Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
-It is [path connected](arc-connected.md) and
-[locally path connected](locally-arc-connected.md), and so
+It is [arc connected](arc-connected.md) and
+[locally arc connected](locally-arc-connected.md), hence
+[path connected](../../theorems/arc-connected-implies-path-connected.md) and
+[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md),
+and therefore
 [connected](../../theorems/path-connected-implies-connected.md) and
 [locally connected](../../theorems/locally-path-connected-implies-locally-connected.md). Being [infinite](finite.md), it is not totally disconnected: a
 connected, totally disconnected space is

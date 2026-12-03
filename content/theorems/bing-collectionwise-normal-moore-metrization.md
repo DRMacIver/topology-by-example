@@ -8,15 +8,8 @@ references:
 ---
 ## Statement
 
-Every collectionwise-normal T₁ space admitting a
-[development](development-discrete-closed-refinements.md) is metrizable.
-In particular, every collectionwise-normal Moore space is metrizable,
-where a *Moore space* is a regular T₁ space with a development.
+Every [collectionwise-normal](fully-t4-implies-collectionwise-normal.md) [T₁](../properties/t1.md) space admitting a [development](development-discrete-closed-refinements.md) is [metrizable](../properties/metrizable.md). In particular, every collectionwise-normal Moore space is metrizable, where a *Moore space* is a [regular](../properties/regular.md) T₁ space with a development.
 
 ## Proof
 
-Collectionwise normality implies normality, so the T₁ hypothesis makes
-the space regular. The development gives a
-[sigma-discrete basis](collectionwise-normal-development-sigma-discrete-base.md).
-Apply [Bing's basis criterion](bing-sigma-discrete-metrization.md).
-$\blacksquare$
+Applying collectionwise normality to any pair of disjoint closed sets shows that the space is normal, and a normal T₁ space is regular. The development therefore yields a [$\sigma$-discrete base](collectionwise-normal-development-sigma-discrete-base.md). Since the space is regular and T₁ (hence T₀), [Bing's $\sigma$-discrete metrization theorem](bing-sigma-discrete-metrization.md) implies that it is metrizable. $\blacksquare$

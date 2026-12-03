@@ -8,24 +8,31 @@ concerns:
 ---
 ## Statement
 
-If $f:X\to Y$ is a proper map and $A\subseteq Y$ is countably compact, then
-$f^{-1}(A)$ is countably compact. Here a map is *proper* if it is continuous,
-closed and has compact fibres.
+If $f : X \to Y$ is a proper map and $A \subseteq Y$ is
+[countably compact](../properties/countably-compact.md), then $f^{-1}(A)$ is
+countably compact. Here a map is *proper* if it is continuous, closed, and has
+compact fibres.
 
 ## Proof
 
-Let $\mathcal F$ be a countably generated proper filter supported on
-$f^{-1}(A)$. Its image filter $f_*(\mathcal F)$ is countably generated, proper
-and supported on $A$, so it has a cluster point $y\in A$.
+Let $\mathcal{U}$ be a countable family of open subsets of $X$ covering
+$f^{-1}(A)$. If $\mathcal{U}$ is finite, it is already a finite subcover.
+Otherwise enumerate $\mathcal{U}$ as $U_0, U_1, \dots$ and set
+$W_n = \bigcup_{k=0}^n U_k$ for each $n \in \mathbb{N}$. For each $n$, define
+$$
+V_n = Y \setminus f(X \setminus W_n) = \{y \in Y : f^{-1}(\{y\}) \subseteq W_n\}.
+$$
+Because $X \setminus W_n$ is closed and $f$ is a closed map, each $V_n$ is open
+in $Y$. Moreover $V_0 \subseteq V_1 \subseteq \cdots$.
 
-Suppose no point of the compact fibre $f^{-1}(\{y\})$ is a cluster point of
-$\mathcal F$. Each point of that fibre has an open neighbourhood disjoint
-from some member of $\mathcal F$. Finitely many of these neighbourhoods
-cover the fibre; their union $U$ is disjoint from a member $B\in\mathcal F$.
-Since $f$ is closed, $V=Y\setminus f(X\setminus U)$ is an open neighbourhood
-of $y$ and $f^{-1}(V)\subseteq U$. But the cluster-point property of $y$
-requires $f(B)$ to meet $V$, contradicting $B\cap U=\varnothing$.
+The family $\{V_n : n \in \mathbb{N}\}$ covers $A$: for each $y \in A$, the
+fibre $f^{-1}(\{y\})$ is compact and contained in $f^{-1}(A) \subseteq \bigcup_{k \in \mathbb{N}} U_k$,
+so finitely many $U_k$ cover $f^{-1}(\{y\})$; choosing $n$ larger than their
+indices gives $f^{-1}(\{y\}) \subseteq W_n$, hence $y \in V_n$.
 
-Thus the fibre contains a cluster point $x$ of $\mathcal F$. Since $y\in A$,
-this point lies in $f^{-1}(A)$, proving countable compactness.
-$\blacksquare$
+Since $A$ is countably compact, finitely many of the open sets $V_n$ cover $A$.
+Because the sequence $(V_n)$ is increasing, there exists $N \in \mathbb{N}$
+such that $A \subseteq V_N$ (taking $N = 0$ if $A$ is empty). Then
+$f^{-1}(A) \subseteq f^{-1}(V_N) \subseteq W_N = \bigcup_{k=0}^N U_k$, so
+$\{U_0, \dots, U_N\}$ is a finite subcover of $f^{-1}(A)$. Thus $f^{-1}(A)$ is
+countably compact. $\blacksquare$

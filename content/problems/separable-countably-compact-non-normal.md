@@ -42,45 +42,50 @@ Is there, provably in ZFC, a [separable](../properties/separable.md),
 
 ## What is known
 
-*Proved.* The question was posed for Hausdorff spaces, and the question for regular spaces is
-the same. A first countable, countably compact Hausdorff space is always
+*Reformulations.* The question was originally posed for Hausdorff spaces, and the
+question for regular spaces is equivalent. A first countable, countably compact Hausdorff
+space is always
 [regular](../theorems/first-countable-t2-countably-compact-implies-regular.md), so a
-Hausdorff example is a regular one. If $X$ is a Hausdorff example, its disjoint sum with the
-[two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is not
-Hausdorff. If $X$ is a regular example, identifying the points of $X$ that have the same
-neighbourhoods gives a first countable, separable, countably compact Hausdorff space, and this
-quotient is still not normal, since
+Hausdorff example is a regular one. If $X$ is a Hausdorff example, its disjoint sum with
+the [two-point indiscrete space](../spaces/indiscrete-pair/index.md) is a regular example
+that is not Hausdorff. Conversely, if $X$ is a regular example, identifying the points of
+$X$ that have the same neighbourhoods (its Kolmogorov quotient) gives a first countable,
+separable, countably compact Hausdorff space, and this quotient is still not normal, since
 [a space is normal if and only if its Kolmogorov quotient is](../theorems/kolmogorov-quotient-normal.md).
-So a regular example gives a Hausdorff one. No example is compact, since a regular space that
-is not normal is not compact (see below).
+No example is compact, since a regular space that is not normal cannot be compact (see
+below).
 
-*Proved: without separability the answer is yes.* [Vaughan's space](../spaces/vaughan-space/index.md)
-is first countable, countably compact, regular and Hausdorff but
-[not normal](../spaces/vaughan-space/normal.md), in ZFC. It is not separable: it is
-[ω-bounded](../spaces/vaughan-space/omega-bounded.md), every countable set having compact
-closure, and not compact, and
+*Without separability.* Without separability the answer is yes in ZFC:
+[Vaughan's space](../spaces/vaughan-space/index.md) is first countable, countably compact,
+regular and Hausdorff, yet [not normal](../spaces/vaughan-space/normal.md). It is not
+separable: it is [ω-bounded](../spaces/vaughan-space/omega-bounded.md) (every countable
+set has compact closure) and not compact, whereas
 [separable ω-bounded spaces are compact](../theorems/separable-omega-bounded-implies-compact.md).
 
-*Reported in the literature, not checked here.* Under additional axioms there are separable
-examples: one under the [continuum hypothesis](../axioms/ch.md) (due to M. E. Rudin), others
-under the diamond principle (Ostaszewski's and Wage's, both hereditarily separable), under
-Martin's axiom with the negation of the continuum hypothesis (Dahroug), and under further
-assumptions (Weiss). None of these constructions has been checked here, and none is
-treated on this site.
+*Examples under additional axioms.* *Martin's axiom* states that for every partial order
+with the countable chain condition and every family of fewer than $\mathfrak{c}$ dense
+subsets, there is a filter meeting every set in the family. In the literature, separable
+examples are known under additional axioms: under the
+[continuum hypothesis](../axioms/ch.md) (due to M. E. Rudin), under the
+[diamond principle](../axioms/diamond.md) (Ostaszewski's and Wage's spaces, both
+hereditarily separable), and under Martin's axiom together with the negation of the
+continuum hypothesis (due to Dahroug), as well as under further set-theoretic assumptions.
 
-*Not known.* Whether any such space exists in ZFC alone.
+*Not known.* Whether any such space exists in ZFC alone is open.
 
 *Relation to Nyikos's problem.* The question is closely related to
 [Nyikos's Problem 1](nyikos-problem-1.md), which asks for a separable, first countable,
-countably compact Hausdorff space that is not compact. A regular space that is not normal is
-not compact, since [compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md)
-(being [σ-compact](../theorems/compact-implies-sigma-compact.md)) and
+countably compact Hausdorff space that is not compact. A regular space that is not normal
+is not compact, since
+[compact spaces are σ-compact](../theorems/compact-implies-sigma-compact.md),
+[σ-compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md), and
 [regular Lindelöf spaces are normal](../theorems/regular-lindelof-implies-normal.md). So an
-example for this question, passed through the quotient above, answers Nyikos's problem
-positively. The converse is not known: an example for Nyikos's problem need not be
-non-normal. For instance the
-[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), an example for
-Nyikos's problem when $\mathfrak{t} = \aleph_1$, is
+example for this question, passed through its Kolmogorov quotient, answers Nyikos's
+problem positively. The converse is not known: an example for Nyikos's problem need not be
+non-normal. For instance, the
+[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), an example
+for Nyikos's problem when the [tower number](../axioms/tower-number-aleph-one.md)
+satisfies $\mathfrak{t} = \aleph_1$, is
 [normal](../spaces/franklin-rajagopalan-space/normal.md).
 
 ## Why it matters here

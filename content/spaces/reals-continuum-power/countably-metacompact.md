@@ -3,4 +3,10 @@ value: false
 status: lean
 lean: TopologyByExample.RealsContinuumPower.not_countablyMetacompactSpace
 ---
-The coordinatewise inclusion of $\mathbb N^I$ is a closed embedding, since $\mathbb N$ is closed in $\mathbb R$. Countable metacompactness passes to closed subspaces, whereas [the continuum natural-number power fails it](../naturals-continuum-power/countably-metacompact.md). $\blacksquare$
+The coordinatewise inclusion $\mathbb{N}^I \hookrightarrow \mathbb{R}^I$ is a
+closed embedding, since $\mathbb{N}$ is closed in $\mathbb{R}$ and carries its
+discrete topology as a subspace.
+[Countable metacompactness passes to closed subspaces](../../theorems/closed-subspace-countably-metacompact.md),
+whereas the
+[continuum power of the discrete naturals is not countably metacompact](../naturals-continuum-power/countably-metacompact.md).
+$\blacksquare$

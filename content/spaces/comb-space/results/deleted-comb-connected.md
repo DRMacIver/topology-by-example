@@ -13,7 +13,7 @@ connected.
 
 Let $C'$ be the union of the base and the teeth $\{1/n\} \times [0, 1]$,
 $n \ge 1$, so that $D = C' \cup \{(0, 1)\}$. As in the proof that the comb is
-[path connected](../arc-connected.md), every point of $C'$ is joined to the
+[arc connected](../arc-connected.md), every point of $C'$ is joined to the
 origin by a path in $C'$, so $C'$ is path connected, and hence connected, since
 [path connected spaces are connected](../../../theorems/path-connected-implies-connected.md).
 The points $(1/n, 1)$ of $C'$ converge to $(0, 1)$, so $(0, 1)$ lies in the closure

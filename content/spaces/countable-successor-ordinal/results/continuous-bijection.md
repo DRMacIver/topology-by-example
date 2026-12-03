@@ -7,15 +7,15 @@ references:
 ---
 ## Statement
 
-Let $H_0=\{0\}\cup\{1/n:n\geq1\}$, a real subspace homeomorphic to
-the convergent sequence $[0,\omega]$. The map $e:\mathbb N\to H_0$ given
-by $e(0)=0$ and $e(n+1)=1/(n+1)$ is a continuous bijection. Nevertheless,
-$\mathbb N$ with the discrete topology is not homeomorphic to $H_0$.
+Let $H_0 = \{0\} \cup \{1/n : n \ge 1\}$ carry the subspace topology of $\mathbb{R}$. The map
+$e : \mathbb{N} \to H_0$ defined by $e(0) = 0$ and $e(n + 1) = 1/(n + 1)$ is a continuous
+bijection from $\mathbb{N}$ (with the discrete topology) onto $H_0$, yet $\mathbb{N}$ and $H_0$
+are not homeomorphic.
 
 ## Proof
 
-Every point of $H_0$ occurs exactly once, and a map from a discrete space is
-continuous. The convergent sequence together with its limit is compact.
-The infinite discrete space $\mathbb N$ is not compact, as its singleton
-cover has no finite subcover. A homeomorphism would preserve compactness.
-$\blacksquare$
+Every point of $H_0$ occurs exactly once as $e(m)$, so $e$ is bijective, and every map from a
+discrete space is continuous. The space $H_0$ is compact (any open set containing $0$ contains all
+but finitely many points $1/n$), whereas the infinite discrete space $\mathbb{N}$ is not compact,
+as its cover by singletons has no finite subcover. Because homeomorphisms preserve compactness,
+$\mathbb{N}$ and $H_0$ are not homeomorphic. $\blacksquare$

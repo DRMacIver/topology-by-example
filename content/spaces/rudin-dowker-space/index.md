@@ -22,24 +22,24 @@ references:
 ---
 ## Definition
 
-Let $\omega_n$ be the initial ordinal of cardinality $\aleph_n$, with $\omega_0=\omega$.
-The *cofinality* $\operatorname{cf}(\alpha)$ of a limit ordinal $\alpha$ is the least cardinality of an unbounded subset of $\alpha$.
-Rudin’s space consists of functions $x$ on the positive integers such that
+Let $\omega_n$ be the initial ordinal of cardinality $\aleph_n$, with $\omega_0 = \omega$.
+The *cofinality* $\operatorname{cf}(\alpha)$ of an ordinal $\alpha$ is the least cardinality of a cofinal subset of $\alpha$ (for a limit ordinal, an unbounded subset of $\alpha$).
+Rudin’s Dowker space $X$ consists of all functions $x$ on the positive integers $\{1, 2, \dots\}$ such that
 $$
-x(n)\leq\omega_n\quad(n\geq1),\qquad
-\exists i<\omega\ \forall n\geq1:\quad
-\aleph_0<\operatorname{cf}(x(n))<\aleph_i.
+x(n) \le \omega_n \quad (n \ge 1), \qquad
+\exists i < \omega\ \forall n \ge 1:\quad
+\aleph_0 < \operatorname{cf}(x(n)) < \aleph_i.
 $$
-The finite bound $i$ may depend on $x$.
+The finite bound $i$ may depend on $x$. In particular, every coordinate $x(n)$ is a limit ordinal with $x(n) \ge \omega_1$.
 
-For bounded ordinal functions $a,b$, put
+Write $0$ for the constant zero function on $\{1, 2, \dots\}$. For functions $a$ and $b$ on $\{1, 2, \dots\}$ satisfying $a(n) \le \omega_n$ and $b(n) \le \omega_n$ for every $n \ge 1$, define the basic half-open box
 $$
-(a,b]=\{x:a(n)<x(n)\leq b(n)\text{ for every }n\geq1\}.
+(a, b] = \{x \in X : a(n) < x(n) \le b(n) \text{ for every } n \ge 1\}.
 $$
-These sets form a base: they cover the space, and the intersection of two such boxes has coordinatewise maximum as its lower bound and coordinatewise minimum as its upper bound. A neighbourhood of $x$ contains a box $(a,x]$.
+These boxes form a base for the topology on $X$: taking $a = 0$ and $b(n) = \omega_n$ gives all of $X$, and the intersection of $(a, b]$ and $(a', b']$ is $(c, d]$ where $c(n) = \max(a(n), a'(n))$ and $d(n) = \min(b(n), b'(n))$. If $x \in (a, b]$, then $x \in (a, x] \subseteq (a, b]$, so every open neighbourhood of $x$ contains a box of the form $(a, x]$ with $a(n) < x(n)$ for every $n \ge 1$.
 
 ## Description
 
-The space is [normal](normal.md) and [Hausdorff](t2.md), but [not countably paracompact](countably-paracompact.md). Its [product with the unit interval is not normal](results/interval-product.md). Every discrete family of subsets admits [pairwise disjoint open neighbourhoods](results/collectionwise-normality.md).
+The space is [normal](normal.md) and [Hausdorff](t2.md), but [not countably paracompact](countably-paracompact.md), so its [product with the unit interval is not normal](results/interval-product.md). Every discrete family of subsets admits [pairwise disjoint open neighbourhoods](results/collectionwise-normality.md).
 
-It is a [P-space](p-space.md), has an [isolated point](has-isolated-point.md), and is [not scattered](scattered.md). It is [not completely normal](completely-normal.md) and [not extremally disconnected](extremally-disconnected.md). Its [cardinality](results/cardinality.md) is $\aleph_\omega^{\aleph_0}$.
+It is a [P-space](p-space.md), has an [isolated point](has-isolated-point.md), and is [not scattered](scattered.md). It is [not completely normal](completely-normal.md), [not extremally disconnected](extremally-disconnected.md), [not realcompact](realcompact.md), and fails the [countable chain condition](countable-chain-condition.md). Its [cardinality](results/cardinality.md) is $\aleph_\omega^{\aleph_0}$.

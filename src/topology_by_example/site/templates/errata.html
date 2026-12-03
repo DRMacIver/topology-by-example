@@ -35,7 +35,7 @@ disagreements.</p>
   {% endfor %}
   {% set other = site.other_differences() %}
   {% if other %}
-  <h3>Differences in the theory of a slice</h3>
+  <h3>Differences in the theory of a study</h3>
   <ul>{% for d in other %}<li>{{ d.slice }} — {{ d.source }}, {{ d.kind }} {{ d.subject }}: ours {{ d.ours }}{% if d.theirs is not none %}; theirs {{ d.theirs }}{% endif %}{% if d.note %}. {{ d.note }}{% endif %}</li>{% endfor %}</ul>
   {% endif %}
 </section>
@@ -70,7 +70,7 @@ disagreements.</p>
   <p>Where the book and π-Base give different values for an example and property outside our grid:
   {{ counts.total }} disagreement{{ "s" if counts.total != 1 }} over {{ counts.examples }} example{{ "s" if counts.examples != 1 }}
   ({% for st, n in counts.by_status.items() %}{{ n }} {{ st }}{% if not loop.last %}, {% endif %}{% endfor %}).
-  These are open questions: this project has not yet taken a position on them.</p>
+  This project has not yet examined them.</p>
   {% for num, entries in open %}
   <details class="open-ex">
     <summary>Example {{ num }}{% set nm = site.book_space_name("steen-seebach-2e", num) %}{% if nm %}: {{ nm }}{% endif %} <span class="muted">({{ entries|length }})</span></summary>

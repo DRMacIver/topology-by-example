@@ -8,8 +8,8 @@ references:
 ---
 ## Statement
 
-The natural-number subspace is a $G_\delta$ subset of Λ.
+The subset $\mathbb{N}$ is a $G_\delta$ subset of $\Lambda$.
 
 ## Proof
 
-The natural numbers are closed, hence a countable intersection of open sets, in the metrizable real line. The real inclusion into Λ is open and injective. Its images of those open sets are open in Λ, and injectivity identifies their intersection with the natural-number image. $\blacksquare$
+Since $\mathbb{N}$ is closed in the metrizable space $\mathbb{R}$, it is a countable intersection $\mathbb{N} = \bigcap_{k \in \mathbb{N}} U_k$ of subsets $U_k$ open in $\mathbb{R}$. Because $\mathbb{R}$ is locally compact and dense in the Hausdorff compactification $\beta\mathbb{R}$, $\mathbb{R}$ is open in $\beta\mathbb{R}$ and therefore open in $\Lambda$. Thus each $U_k$ is also open in $\Lambda$, so $\mathbb{N} = \bigcap_{k \in \mathbb{N}} U_k$ is a $G_\delta$ subset of $\Lambda$. $\blacksquare$

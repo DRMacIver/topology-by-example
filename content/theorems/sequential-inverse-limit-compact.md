@@ -10,16 +10,10 @@ references:
 ---
 ## Statement
 
-Let $(X_n)_{n\ge0}$ be a sequence of topological spaces with continuous
-bonding maps $f_n:X_{n+1}\to X_n$. Their *inverse limit* is the subspace
-$$L=\{x\in\prod_{n\ge0}X_n:f_n(x_{n+1})=x_n\text{ for every }n\}$$
-of the product. Write $\pi_n(x)=x_n$ for its coordinate projections.
-
-If each $X_n$ is compact Hausdorff, $L$ is compact.
+Let $(X_n)_{n \ge 0}$ be a sequence of compact Hausdorff spaces with continuous bonding maps $f_n : X_{n+1} \to X_n$. Then their *inverse limit*, the subspace
+$$L = \left\{x \in \prod_{n \ge 0} X_n : f_n(x_{n+1}) = x_n \text{ for every } n \in \mathbb{N}\right\}$$
+of the product $\prod_{n \ge 0} X_n$, is compact.
 
 ## Proof
 
-For each $n$, the equation $f_n(x_{n+1})=x_n$ defines a closed subset of
-the product: both sides are continuous maps into the Hausdorff space $X_n$.
-Their intersection $L$ is closed in the compact product, hence compact.
-$\blacksquare$
+By Tychonoff's theorem, the product $\prod_{n \ge 0} X_n$ is compact. For each $n \in \mathbb{N}$, the maps $x \mapsto f_n(x_{n+1})$ and $x \mapsto x_n$ from $\prod_{k \ge 0} X_k$ to the Hausdorff space $X_n$ are continuous, so the set $\{x \in \prod_{k \ge 0} X_k : f_n(x_{n+1}) = x_n\}$ is closed in the product. Their intersection $L$ is therefore a closed subset of a compact space, hence compact. $\blacksquare$

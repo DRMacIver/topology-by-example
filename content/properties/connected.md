@@ -36,3 +36,7 @@ $\{0, 1\}$ is constant: the sets $f^{-1}(\{0\})$ and $f^{-1}(\{1\})$ are disjoin
 open sets with union $X$, so one of them is empty; and if $X = U \cup V$ with $U$
 and $V$ disjoint, nonempty and open, the map that is $0$ on $U$ and $1$ on $V$ is
 continuous and not constant.
+
+## Conventions
+
+- Some authors additionally require a connected space to be nonempty.

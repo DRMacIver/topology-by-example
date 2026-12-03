@@ -7,6 +7,14 @@ references:
 ---
 ## Proof
 
-Let $X$ denote the space. The [strictly positive sequences](results/positive-sequences.md) form an open subset that is not a countable union of closed sets, so $X$ is not perfectly normal.
+The set $P = \{x \in X : \forall n \in \mathbb{N},\ x(n) > 0\} = \prod_{n \in \mathbb{N}} (0, \infty)$
+is open in $X$, but it is
+[not a countable union of closed sets](results/positive-sequences.md). Thus its complement is a
+closed set that is not a $G_\delta$ set, so $X$ is not perfectly normal.
 
-[Splitting off the first coordinate](results/first-coordinate-split.md) identifies $X$ with $\mathbb R\times X$. If $X$ were completely normal, so would $X\times\mathbb R$ be. The real line has a sequence of distinct points converging to zero, so [Katětov's theorem](../../theorems/katetov-product-not-completely-normal.md) would force $X$ to be perfectly normal, a contradiction.
+[Splitting off the first coordinate](results/first-coordinate-split.md) gives a homeomorphism
+$X \cong \mathbb{R} \times X \cong X \times \mathbb{R}$. If $X$ were completely normal, then
+$X \times \mathbb{R}$ would be completely normal. Since $\mathbb{R}$ is T₁ and the sequence
+$(1/(n + 1))_{n \in \mathbb{N}}$ of nonzero reals converges to $0$,
+[Katětov's theorem](../../theorems/katetov-product-not-completely-normal.md) would force $X$ to be
+perfectly normal, a contradiction. $\blacksquare$

@@ -12,8 +12,8 @@ concerns:
 ---
 ## Statement
 
-Every sequentially compact T₁ P-space is finite.
+Every [sequentially compact](../properties/sequentially-compact.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is finite.
 
 ## Proof
 
-If $X$ were infinite, an injective sequence in $X$ would have a convergent subsequence. A convergent sequence in a T₁ P-space is [eventually equal to its limit](p-space-sequentially-discrete.md), whereas a subsequence of an injective sequence is injective. This is a contradiction. $\blacksquare$
+Suppose for a contradiction that $X$ is infinite, and choose an injective sequence $(x_n)_{n \in \mathbb{N}}$ in $X$. By sequential compactness, $(x_n)$ has a convergent subsequence. Because every T₁ P-space is [sequentially discrete](p-space-sequentially-discrete.md), that subsequence is eventually constant, contradicting that a subsequence of an injective sequence is injective. $\blacksquare$

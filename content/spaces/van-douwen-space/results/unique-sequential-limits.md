@@ -9,11 +9,11 @@ If a sequence in $X$ converges to $x$ and to $y$, then $x=y$.
 
 ## Proof
 
-If the sequence has finite range $R$, convergence to $x$ and the $T_1$
-axiom imply that it is eventually equal to $x$: the complement of the
-finite closed set $R\setminus\{x\}$ is a neighbourhood of $x$.
+If the sequence has finite range $R$, convergence to $x$ and the
+[T₁](../t1.md) axiom imply that it is eventually equal to $x$: the complement
+of the finite closed set $R\setminus\{x\}$ is a neighbourhood of $x$.
 An eventually constant sequence can converge only to its eventual value
-in a $T_1$ space. Hence $y=x$.
+in a T₁ space. Hence $y=x$.
 
 Suppose instead that the range is infinite. Maximality gives
 $A\in\mathcal A$ meeting the range infinitely. Any limit $z$ must equal

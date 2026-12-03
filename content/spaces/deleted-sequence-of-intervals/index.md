@@ -15,7 +15,7 @@ forms:
 ## Definition
 
 Let
-$$A = \bigcup_{n \ge 1} \left[\frac{1}{2n+1}, \frac{1}{2n}\right] = \left[\tfrac13, \tfrac12\right] \cup \left[\tfrac15, \tfrac14\right] \cup \cdots,$$
+$$A = \bigcup_{n \ge 1} \left[\frac{1}{2n+1}, \frac{1}{2n}\right] = \left[\tfrac13, \tfrac12\right] \cup \left[\tfrac15, \tfrac14\right] \cup \dots,$$
 a union of disjoint closed intervals accumulating only at $0$. The **deleted sequence of
 intervals topology** on $\mathbb{R}$ is the coarsest topology in which every Euclidean open set
 and the set $\mathbb{R} \setminus A$ are open. Its open sets are the unions of Euclidean open

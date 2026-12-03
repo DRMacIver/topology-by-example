@@ -8,32 +8,24 @@ references:
 ---
 ## Statement
 
-For a metric space $(X,d)$, let $\mathcal H(X)$ consist of all nonempty bounded
-closed subsets of $X$. For $A,B\in\mathcal H(X)$, put
-$$g(A,B)=\sup_{a\in A}\inf_{b\in B}d(a,b).$$
+For a metric space $(X, d)$, let $\mathcal{H}(X)$ consist of all nonempty bounded closed subsets of $X$. For $A, B \in \mathcal{H}(X)$, put
+$$g(A, B) = \sup_{a \in A} \inf_{b \in B} d(a, b).$$
 Then
-$$d_H(A,B)=\max\{g(A,B),g(B,A)\}$$
-is a metric on $\mathcal H(X)$. If $X$ is empty, so is $\mathcal H(X)$.
+$$d_H(A, B) = \max\{g(A, B), g(B, A)\}$$
+defines a metric on $\mathcal{H}(X)$. If $X$ is empty, then so is $\mathcal{H}(X)$.
 
 ## Proof
 
-The Hausdorff extended distance between closed subsets is an extended metric.
-For nonempty bounded sets it is finite: fix $a_0\in A$ and $b_0\in B$.
-Boundedness of $A$ gives a uniform finite bound on $d(a,b_0)$ for $a\in A$,
-and boundedness of $B$ similarly bounds $d(b,a_0)$ for $b\in B$.
-Restricting the extended metric to these sets therefore gives a real-valued
-metric.
+If $X$ is empty, it has no nonempty subsets, so $\mathcal{H}(X)$ is empty. Suppose now that $A, B, C \in \mathcal{H}(X)$.
 
-To identify its formula, write $h$ for this Hausdorff distance. Every
-point-to-set distance from $A$ to $B$ is at most $h$, and likewise in the
-opposite direction. Hence both directed suprema are at most $h$. Conversely,
-every point-to-set distance is bounded by its directed supremum, so the
-Hausdorff distance is at most their maximum. This proves the displayed
-formula. Here point-to-set distance equals the infimum of ordinary distances
-to points of the nonempty target set.
+*Well-definedness and nonnegativity.* Fix $a_0 \in A$ and $b_0 \in B$. For every $a \in A$,
+$$0 \le \inf_{b \in B} d(a, b) \le d(a, b_0) \le d(a, a_0) + d(a_0, b_0).$$
+Since $A$ is bounded, $d(a, a_0)$ is uniformly bounded for $a \in A$, so $g(A, B)$ is a finite nonnegative real number. Exchanging the roles of $A$ and $B$ shows that $g(B, A)$ is also finite and nonnegative, so $d_H(A, B) \in [0, \infty)$.
 
-Closedness ensures that distance zero identifies the two sets, since any
-point at distance zero from a closed set lies in that set. No compactness
-assumption is needed. For empty $X$, there are no nonempty subsets, giving
-an empty hyperspace.
-$\blacksquare$
+*Symmetry and separation.* Symmetry $d_H(A, B) = d_H(B, A)$ is immediate from the definition, and $d_H(A, A) = 0$ because $\inf_{b \in A} d(a, b) = 0$ for every $a \in A$. Conversely, if $d_H(A, B) = 0$, then $g(A, B) = 0$, so every $a \in A$ satisfies $\inf_{b \in B} d(a, b) = 0$. Hence $a \in \overline{B} = B$ because $B$ is closed, giving $A \subseteq B$. Exchanging the roles of $A$ and $B$ gives $B \subseteq A$, so $A = B$.
+
+*Triangle inequality.* For any $a \in A$, $b \in B$, and $c \in C$, the triangle inequality in $X$ gives $d(a, c) \le d(a, b) + d(b, c)$. Taking the infimum over $c \in C$ yields
+$$\inf_{c \in C} d(a, c) \le d(a, b) + \inf_{c \in C} d(b, c) \le d(a, b) + g(B, C).$$
+Taking the infimum over $b \in B$ gives
+$$\inf_{c \in C} d(a, c) \le \inf_{b \in B} d(a, b) + g(B, C) \le g(A, B) + g(B, C).$$
+Taking the supremum over $a \in A$ then gives $g(A, C) \le g(A, B) + g(B, C) \le d_H(A, B) + d_H(B, C)$. Exchanging the roles of $A$ and $C$ yields $g(C, A) \le d_H(C, B) + d_H(B, A) = d_H(A, B) + d_H(B, C)$, and therefore $d_H(A, C) \le d_H(A, B) + d_H(B, C)$. $\blacksquare$

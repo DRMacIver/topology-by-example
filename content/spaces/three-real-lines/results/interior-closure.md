@@ -7,12 +7,10 @@ references:
 ---
 ## Statement
 
-For the subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
-$$\operatorname{int}(\overline A)=(2,4)\cup(5,6)\cup(7,8)$$
-is homeomorphic to the sum of three real lines.
+For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
+$$\operatorname{int}(\overline{A}) = (2, 4) \cup (5, 6) \cup (7, 8)$$
+is homeomorphic to $\mathbb{R} \sqcup \mathbb{R} \sqcup \mathbb{R}$.
 
 ## Proof
 
-The three intervals are disjoint open and closed pieces of their union.
-Each is homeomorphic to the real line, so their topological sum has the
-claimed form. $\blacksquare$
+The three open intervals $(2, 4)$, $(5, 6)$, and $(7, 8)$ are pairwise disjoint and open in $\mathbb{R}$, hence open in their union $\operatorname{int}(\overline{A})$, which is therefore their topological disjoint sum. Each nonempty bounded open interval is homeomorphic to $\mathbb{R}$, so the disjoint sum of these three homeomorphisms identifies $\operatorname{int}(\overline{A})$ with $\mathbb{R} \sqcup \mathbb{R} \sqcup \mathbb{R}$. $\blacksquare$

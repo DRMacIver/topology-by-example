@@ -15,4 +15,4 @@ Every [indiscrete](../properties/indiscrete.md)
 ## Proof
 
 Every nonempty open set is the whole space, which is arc connected.
-Thus each point has the required open neighbourhood basis. $\blacksquare$
+Thus each point has the required open neighbourhood base. $\blacksquare$

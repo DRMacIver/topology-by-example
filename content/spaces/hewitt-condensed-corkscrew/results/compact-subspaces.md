@@ -6,31 +6,21 @@ order: 60
 ---
 ## Statement
 
-Every compact subspace of $X$ is scattered.
+Every compact subspace of $X$ is [scattered](../../../properties/scattered.md).
 
 ## Proof
 
-A set meeting the ordinary part of each copy in at most one point is
-closed. Its preimage in a copy has at most one ordinary point and two
-ideal points. Every subset has the same property, so such a set is
-also discrete. For a compact $K$, choose one point of $K$ from each
-ordinary part that it meets. This closed discrete subset of $K$ must
-be finite. Thus $K$ is contained in the union of finitely many images
-$q_i(T_i)$.
+We show that every compact set $K \subseteq X$ is contained in a finite union of images $q_i(T_i)$, and that every finite union of images $q_i(T_i)$ is scattered.
 
-Each image is closed, by [closedness of $q_i$](closed-plank.md), and
-scattered. To see the latter, take a nonempty subset $D$ of the image.
-If $D$ lies in the two attached points, it is finite and discrete.
-Otherwise remove those two points from $D$, leaving $D'$. Its preimage
-has an isolated point $t$ since $T_i$ is
-[scattered](../../tychonoff-corkscrew/scattered.md). Take an open
-neighbourhood $W$ of $t$ isolating it in this preimage. The point
-$q_i(t)$ has singleton fibre in $T_i$ because $D'$ omits the attached
-points. The complement in $X$ of $q_i(T_i\setminus W)$ is therefore
-an open neighbourhood of $q_i(t)$ meeting $D'$ only there. Removing
-the two attached points from the neighbourhood isolates $q_i(t)$ in $D$.
+*Singletons and thin sets are closed.* For any $S \subseteq X$ that meets the ordinary points of each copy $T_i$ in at most one point, the preimage $q_i^{-1}(S)$ contains at most three points (at most one ordinary point and the two ends $a^-, a^+$). Because singletons are closed in $T_i$, every such preimage is closed in $T_i$, so $S$ is closed in $X$. In particular, $X$ is $T_1$. Moreover, every subset of $S$ satisfies the same condition and is therefore also closed in $X$, so $S$ is a closed discrete subspace.
 
-A finite union of closed scattered subspaces is scattered. For a
-nonempty subset contained in the first piece, use scatteredness there.
-Otherwise its part outside the first piece is relatively open and has
-an isolated point by induction. Scatteredness passes to $K$. $\blacksquare$
+*$K$ meets only finitely many copies.* Choose one point of $K$ from the ordinary part of each copy $T_i$ that $K$ meets. The resulting subset $S \subseteq K$ is closed and discrete in $X$, hence closed and discrete in the compact subspace $K$, and must therefore be finite. Thus $K \subseteq \bigcup_{i \in F} q_i(T_i)$ for a finite set $F$ of indices.
+
+*Each image $q_i(T_i)$ is closed and scattered.* Each map $q_i$ is closed, as shown in the proof of [closed plank quadrants](closed-plank.md), so $q_i(T_i)$ is closed in $X$. Let $D \subseteq q_i(T_i)$ be nonempty, and let $E_i = \{q_i(a^-), q_i(a^+)\}$ be the set of the two attached points of $T_i$.
+
+- If $D \subseteq E_i$, then $D$ is finite and $T_1$, hence discrete, so every point of $D$ is isolated in $D$.
+- Otherwise $D' = D \setminus E_i$ is nonempty, so $q_i^{-1}(D')$ is a nonempty subset of $T_i$. Since $T_i$ is [scattered](../../tychonoff-corkscrew/scattered.md), $q_i^{-1}(D')$ has an isolated point $t$: there is an open neighbourhood $W$ of $t$ in $T_i$ such that $W \cap q_i^{-1}(D') = \{t\}$. Because $q_i(t) \in D'$ is not in $E_i$, its fibre $q_i^{-1}(\{q_i(t)\})$ in $T_i$ is $\{t\} \subseteq W$. Since $q_i$ is a closed map, $O = X \setminus q_i(T_i \setminus W)$ is an open neighbourhood of $q_i(t)$ in $X$, and $q_i^{-1}(O) \subseteq W$. Because $E_i$ is finite and $X$ is $T_1$, the set $O \setminus E_i$ is an open neighbourhood of $q_i(t)$ in $X$. Any point $y \in (O \setminus E_i) \cap D$ lies in $D'$ and satisfies $y = q_i(w)$ for some $w \in T_i$; since $y \in O$, we have $w \in W \cap q_i^{-1}(D') = \{t\}$, so $y = q_i(t)$. Thus $q_i(t)$ is isolated in $D$.
+
+*Finite unions of closed scattered subspaces are scattered.* We argue by induction on the size of $F$ that every nonempty subset $D \subseteq \bigcup_{i \in F} q_i(T_i)$ has an isolated point. The empty case is vacuous. For $F = \{i\} \cup F'$, if $D \subseteq q_i(T_i)$ then $D$ has an isolated point by the previous step; otherwise $D \setminus q_i(T_i)$ is nonempty, open in $D$ (since $q_i(T_i)$ is closed), and contained in $\bigcup_{j \in F'} q_j(T_j)$, so it has an isolated point by the induction hypothesis, which is also isolated in $D$.
+
+Since $K \subseteq \bigcup_{i \in F} q_i(T_i)$ and scatteredness is hereditary, $K$ is scattered. $\blacksquare$

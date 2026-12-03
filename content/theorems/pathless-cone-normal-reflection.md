@@ -14,16 +14,25 @@ references:
 ---
 ## Statement
 
-If the uniform cone with lexicographic height over $X$ is normal, then $X$ is
-countably paracompact.
+If the [uniform cone with lexicographic height](../operators/pathless-cone.md)
+over $X$ is [normal](../properties/normal.md), then $X$ is
+[countably paracompact](../properties/countably-paracompact.md).
 
 ## Proof
 
-Choose $0_K<\delta<1_K$. The closed part of the cone at heights at least
-$\delta$ has the product topology $X\times[\delta,1_K]$. Normality of the
-cone therefore gives normality of this product.
+Since $K$ is densely ordered, choose $\delta \in K$ with $0_K < \delta < 1_K$.
+The set $X \times [\delta, 1_K]$ is the preimage of the closed interval
+$[\delta, 1_K]$ under the continuous height function $h : C_K(X) \to K$, so it is
+closed in $C_K(X)$. Because it lies inside the open cylinder
+$X \times (K \setminus \{0_K\})$, its subspace topology is the product topology
+on $X \times [\delta, 1_K]$. Since normality passes to closed subspaces,
+$X \times [\delta, 1_K]$ is normal.
 
-The interval $K$ is densely ordered and first countable. There is a strictly
-decreasing sequence $t_n\in(\delta,1_K)$ converging to $\delta$. The
-[convergent-sequence criterion for normal products](normal-product-convergent-sequence.md)
-now makes $X$ countably paracompact. $\blacksquare$
+The interval $[\delta, 1_K]$ is a subspace of the linearly ordered space $K$, so
+it is Hausdorff and in particular T₁. Moreover, $K$ is densely ordered and
+[first countable](../spaces/lexicographic-hilbert-cube/first-countable.md), so
+there is a strictly decreasing sequence $(t_n)_{n \in \mathbb{N}}$ in
+$(\delta, 1_K)$ converging to $\delta$ (with $t_n \ne \delta$ for every $n$).
+By the
+[convergent-sequence criterion for normal products](normal-product-convergent-sequence.md),
+$X$ is countably paracompact. $\blacksquare$

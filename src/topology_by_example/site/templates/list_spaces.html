@@ -15,7 +15,7 @@
 {% macro entry(kind, rid, ids) %}{% if kind == "family" %}{{ family_item(rid, ids) }}{% else %}{{ space_item(rid) }}{% endif %}{% endmacro %}
 {% block main %}
 <h1>Spaces</h1>
-<p>Each space has a page with its definition, the value of every property in the <a href="{{ root }}grid.html">grid</a> with a proof of each, and the spaces most like it. A family of spaces is listed once, with the spaces of the grid that stand for it beneath.{% if site.space_groups %} The spaces are grouped by kind, in the order of the rows of the grid; a space built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a> says how.{% else %} Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.{% endif %}</p>
+<p>Each space has a page with its definition, its known properties in the <a href="{{ root }}grid.html">grid</a> (each with a proof), and the spaces most like it. A family of spaces is listed once, with the spaces of the grid that stand for it beneath.{% if site.space_groups %} The spaces are grouped by kind, in the order of the rows of the grid; a space built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a> says how.{% else %} Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.{% endif %}</p>
 {{ m.filter_box("space-list", "spaces") }}
 <div id="space-list">
 {% if site.space_groups %}

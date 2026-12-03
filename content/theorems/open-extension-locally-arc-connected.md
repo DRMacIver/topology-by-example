@@ -15,22 +15,12 @@ lean_proof: |
 ---
 ## Statement
 
-The [open extension](../operators/open-extension.md) of $X$ is
-[locally arc connected](../properties/locally-arc-connected.md) if and only if
-$X$ is locally arc connected and the extension is
-[arc connected](../properties/arc-connected.md).
+The [open extension](../operators/open-extension.md) of $X$ is [locally arc connected](../properties/locally-arc-connected.md) if and only if $X$ is locally arc connected and the extension is [arc connected](../properties/arc-connected.md).
 
 ## Proof
 
-*If $X$ is locally arc connected and the extension is arc connected.* At an old
-point, an open neighbourhood meets $X$ in an open neighbourhood. It therefore
-contains an arc-connected open neighbourhood in $X$, which is also open in the
-extension. At the added point, the whole extension is the only open
-neighbourhood, and it is arc connected by hypothesis.
+Write $X^*$ for the open extension of $X$ and $p$ for the added point.
 
-*If the extension is locally arc connected.* The original space is an
-[open subspace of the extension](open-extension-open-subspace.md), so local
-arc connectedness passes to it by restricting its neighbourhood bases. The
-added point must have an arc-connected open neighbourhood. Its only open
-neighbourhood is the whole extension, so the extension is arc connected.
-$\blacksquare$
+*If $X$ is locally arc connected and $X^*$ is arc connected.* Let $y \in X^*$ and let $U \subseteq X^*$ be an open neighbourhood of $y$. If $y \in X$, then $U \cap X$ is an open neighbourhood of $y$ in $X$, so it contains an arc-connected open neighbourhood $V$ of $y$ in $X$; since $X$ is an [open subspace of $X^*$](open-extension-open-subspace.md), $V$ is also open in $X^*$ and lies in $U$. If $y = p$, then the only open neighbourhood of $p$ is $U = X^*$, which is arc connected by hypothesis.
+
+*If $X^*$ is locally arc connected.* Since $X$ embeds as an [open subspace of $X^*$](open-extension-open-subspace.md), $X$ is [locally arc connected](open-embedding-locally-arc-connected.md). Moreover, $p$ has an arc-connected open neighbourhood in $X^*$; because $X^*$ is the only open neighbourhood of $p$, the space $X^*$ itself is arc connected. $\blacksquare$

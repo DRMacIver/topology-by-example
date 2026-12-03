@@ -11,12 +11,12 @@ references:
 ---
 ## Statement
 
-Let $e_X:X\to\mathbb R^{C(X,\mathbb R)}$ be the evaluation map, $e_X(x)(f)=f(x)$. There is a homeomorphism
+Let $e_X : X \to \mathbb{R}^{C(X, \mathbb{R})}$ be the evaluation map, defined by $e_X(x)(f) = f(x)$. There is a homeomorphism
 $$
-Y\longrightarrow\overline{e_X(X)}
+Y \longrightarrow \overline{e_X(X)}
 $$
-which sends every original point $x\in X$ to $e_X(x)$. Thus $Y$ is the Hewitt realcompactification of $X$.
+sending every point $x \in X$ to $e_X(x)$. Thus $Y$ is the Hewitt realcompactification of $X$.
 
 ## Proof
 
-The inclusion $X\hookrightarrow Y$ is a [dense embedding](dense-inclusion.md), $Y$ is [realcompact](../realcompact.md), and all real-valued continuous functions on $X$ [extend](real-functions-extend.md) to $Y$. Apply the [evaluation criterion for realcompactification](../../../theorems/realcompactification-evaluation-criterion.md). $\blacksquare$
+The inclusion $X \hookrightarrow Y$ is a [dense embedding](dense-inclusion.md), $Y$ is [realcompact](../realcompact.md), and every continuous real-valued function on $X$ [extends continuously](real-functions-extend.md) to $Y$. Applying the [evaluation criterion for realcompactification](../../../theorems/realcompactification-evaluation-criterion.md) gives the required homeomorphism. $\blacksquare$

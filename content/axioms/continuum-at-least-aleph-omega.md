@@ -14,4 +14,21 @@ references:
 ---
 ## Statement
 
-The **large-continuum comparison** states that $\aleph_\omega\leq\mathfrak c$, where $\aleph_\omega=\sup_{n<\omega}\aleph_n$ and $\mathfrak c=2^{\aleph_0}$.
+Let $\aleph_\omega = \sup_{n \in \mathbb{N}} \aleph_n$ be the least cardinal
+strictly greater than $\aleph_n$ for every $n \in \mathbb{N}$, and let
+$\mathfrak{c} = 2^{\aleph_0} = |\mathbb{R}|$ be the cardinality of the
+continuum. The axiom **$\aleph_\omega \le \mathfrak{c}$** states that the
+continuum is at least $\aleph_\omega$: $\aleph_\omega \le \mathfrak{c}$.
+
+Equivalently, $\aleph_n \le \mathfrak{c}$ for every $n \in \mathbb{N}$, since
+$\aleph_\omega$ is the least upper bound of $\{\aleph_n : n \in \mathbb{N}\}$.
+Its negation $\mathfrak{c} < \aleph_\omega$ states that $\mathfrak{c} = \aleph_n$
+for some $n \ge 1$, because $\mathfrak{c} > \aleph_0$ by Cantor's theorem and
+every infinite cardinal strictly below $\aleph_\omega$ is of the form
+$\aleph_n$ for some $n \in \mathbb{N}$.
+
+This axiom implies
+[$\aleph_\omega \le 2^{\mathfrak{c}}$](power-continuum-at-least-aleph-omega.md),
+since [$\aleph_\omega \le \mathfrak{c}$ implies $\aleph_\omega \le 2^{\mathfrak{c}}$](../theorems/large-continuum-implies-large-power-continuum.md).
+It also implies that the [continuum hypothesis](ch.md) fails, since
+$\aleph_1 < \aleph_\omega \le \mathfrak{c}$.

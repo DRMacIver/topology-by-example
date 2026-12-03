@@ -14,4 +14,4 @@ cases:
   lean: TopologyByExample.OrdinalCardinalities.less_of_not_ch
   lean_proof: TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 ---
-The underlying set has [cardinality $\aleph_1$](results/cardinality.md). Under CH this equals $\mathfrak c$; if CH fails it is strictly smaller than $\mathfrak c$. Both alternatives are consistent with $\mathfrak b=\aleph_1$. $\blacksquare$
+By the [cardinality calculation](results/cardinality.md), the underlying set $\omega_1$ has cardinality $\aleph_1$. Under the [continuum hypothesis](../../axioms/ch.md), $\aleph_1 = \mathfrak{c}$; under its negation, $\aleph_1 < \mathfrak{c}$. $\blacksquare$

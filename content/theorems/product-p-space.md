@@ -12,8 +12,18 @@ property: p-space
 ---
 ## Statement
 
-If $X$ and $Y$ are P-spaces, then $X\times Y$ is a P-space.
+If $X$ and $Y$ are [P-spaces](../properties/p-space.md), then $X \times Y$ is a
+P-space.
 
 ## Proof
 
-Fix $(x,y)$ and countably many neighbourhoods of it. Choose an open box $U_n\times V_n$ inside each neighbourhood. The sets $\bigcap_n U_n$ and $\bigcap_n V_n$ are open, so their product is a neighbourhood of $(x,y)$ contained in the original intersection. The [neighbourhood criterion](p-space-neighbourhood-intersections.md) applies. $\blacksquare$
+Let $(x, y) \in X \times Y$ and let $\{W_i : i \in J\}$ be a countable family of
+neighbourhoods of $(x, y)$ in $X \times Y$. For each $i \in J$, choose open
+neighbourhoods $U_i$ of $x$ in $X$ and $V_i$ of $y$ in $Y$ with
+$U_i \times V_i \subseteq W_i$. Because $X$ and $Y$ are P-spaces, the countable
+intersections $\bigcap_{i \in J} U_i$ and $\bigcap_{i \in J} V_i$ are open
+neighbourhoods of $x$ and $y$ by the
+[neighbourhood criterion for P-spaces](p-space-neighbourhood-intersections.md).
+Their product is an open neighbourhood of $(x, y)$ contained in
+$\bigcap_{i \in J} W_i$, so the same criterion shows that $X \times Y$ is a
+P-space. $\blacksquare$

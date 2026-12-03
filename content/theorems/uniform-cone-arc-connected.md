@@ -11,8 +11,8 @@ status: lean
 ---
 ## Statement
 
-The uniform-height cone over a Hausdorff space is arc connected.
+The [uniform-height cone](../operators/uniform-cone.md) over a Hausdorff space is [arc connected](../properties/arc-connected.md).
 
 ## Proof
 
-The cone is [Hausdorff](uniform-cone-t2.md) and [path connected](uniform-cone-path-connected.md). Every path between distinct points in a Hausdorff space contains an arc joining its endpoints. $\blacksquare$
+If $X$ is Hausdorff, then $C_u(X)$ is [Hausdorff](uniform-cone-t2.md) and [path connected](uniform-cone-path-connected.md), and is therefore arc connected since [Hausdorff path-connected spaces are arc connected](hausdorff-path-connected-implies-arc-connected.md). $\blacksquare$

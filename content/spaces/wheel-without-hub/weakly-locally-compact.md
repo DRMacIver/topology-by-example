@@ -3,13 +3,15 @@ value: false
 status: lean
 lean: TopologyByExample.WheelWithoutHub.not_weaklyLocallyCompactSpace
 ---
-Suppose a rim point has a compact neighbourhood $K$. Every neighbourhood of
-that point contains a Euclidean neighbourhood relative to the punctured disc:
-interior radial intervals contain no rim point, so a finite intersection of
-generators containing that point consists entirely of relative Euclidean opens.
-Consequently, for some radius $0<r<1$, the intersection of $K$ with the circle
-$|z|=r$ contains a nonempty Euclidean open arc and is therefore infinite.
+Suppose a rim point $v$ ($|v| = 1$) has a compact neighbourhood $K$ in $X$.
+Because open radial intervals contain no rim point, every neighbourhood of
+$v$ in $X$ contains a Euclidean open neighbourhood of $v$ relative to $X$.
+Consequently, for some radius $0 < r < 1$, the intersection of $K$ with the
+interior circle $C_r = \{z \in X : |z| = r\}$ contains a nonempty Euclidean
+open arc and is therefore infinite.
 
-But the circle $|z|=r$ is closed and discrete in the wheel topology: each
-point is isolated within it by an open radial interval. Its intersection with
-$K$ must be compact and discrete, hence finite, a contradiction. $\blacksquare$
+On the other hand, $C_r$ is closed in $X$ (since $z \mapsto |z|$ is
+continuous) and discrete in $X$ (each point $z \in C_r$ is isolated in $C_r$
+by the open radial interval $\{s(z/r) : 0 < s < 1\}$). Hence $K \cap C_r$ is
+a closed subset of the compact set $K$ and is also discrete, so it must be
+finite, a contradiction. $\blacksquare$

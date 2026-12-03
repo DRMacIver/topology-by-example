@@ -29,15 +29,4 @@ that $U$ contains a punctured interval of the lower line about $x$.
 
 ## Description
 
-[Each map $\varphi_q$ is a homeomorphism of the real line onto an open subset of $X$](results/locally-homeomorphic-to-the-line.md),
-so every point has an open neighbourhood homeomorphic to the real line. The space is [T₁](t1.md), [first countable](first-countable.md),
-[locally compact](locally-compact.md) and [locally path connected](locally-arc-connected.md). It is
-also [path connected](path-connected.md) and [separable](separable.md). The points $(0, 0)$ and
-$(0, 1)$ have the same punctured neighbourhoods, so by the theorem on
-[points with the same punctured neighbourhoods](../../theorems/twin-points.md) and
-[its consequences](../../theorems/closure-neighbourhood-regular-open.md) the two have no disjoint
-neighbourhoods, and the space is [not semiregular](semiregular.md). The upper line is
-[a closed discrete set of cardinality $\mathfrak{c}$](closed-discrete-continuum.md), and the closure of
-every open set containing $(0, 0)$ contains infinitely many of its points, so the space is
-[not locally relatively compact](locally-relatively-compact.md). The first coordinate is an unbounded continuous real function, so the space is
-[not pseudocompact](pseudocompact.md).
+[Each map $\varphi_q$ is a homeomorphism of the real line onto an open subset of $X$](results/locally-homeomorphic-to-the-line.md), so every point has an open neighbourhood homeomorphic to the real line. The space is [T₁](t1.md), [first countable](first-countable.md), [locally compact](locally-compact.md), [separable](separable.md), [path connected](path-connected.md), and [locally arc connected](locally-arc-connected.md) (hence [locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)), with [cardinality continuum](cardinality-c.md), yet it is [not arc connected](arc-connected.md) and [not countably metacompact](countably-metacompact.md). The points $(0, 0)$ and $(0, 1)$ have the same punctured neighbourhoods, so by the theorem on [points with the same punctured neighbourhoods](../../theorems/twin-points.md) and [its consequences](../../theorems/closure-neighbourhood-regular-open.md) the two have no disjoint neighbourhoods, and the space is [not semiregular](semiregular.md). The upper line is [a closed discrete set of cardinality $\mathfrak{c}$](closed-discrete-continuum.md), and the closure of every open set containing $(0, 0)$ contains infinitely many of its points, so the space is [not locally relatively compact](locally-relatively-compact.md). The first coordinate is an unbounded continuous real function, so the space is [not pseudocompact](pseudocompact.md).

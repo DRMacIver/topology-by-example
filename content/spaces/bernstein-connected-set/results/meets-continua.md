@@ -5,8 +5,8 @@ lean: TopologyByExample.BernsteinPlane.meets
 ---
 ## Statement
 
-Every nondegenerate closed connected subset of $\mathbb R^2$ meets $A$.
+Every nondegenerate closed connected subset of $\mathbb{R}^2$ meets $A$.
 
 ## Proof
 
-Each such set is $C_\alpha$ for some $\alpha$, and $a_\alpha\in C_\alpha\cap A$. $\blacksquare$
+Every such set appears in the enumeration as $C_\alpha$ for some $\alpha < \mathfrak{c}$, and by construction $a_\alpha \in C_\alpha \cap A$. $\blacksquare$

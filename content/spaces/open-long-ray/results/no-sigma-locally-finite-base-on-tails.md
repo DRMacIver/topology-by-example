@@ -6,14 +6,16 @@ order: 3
 ---
 ## Statement
 
-For every point $a$ in the open long ray $M$, the tail
-$C=\{x\in M:x\ge a\}$ has no [σ-locally finite base](../../../properties/sigma-locally-finite-base.md).
+For every point $a$ in the open long ray $M$, the closed ray
+$C = \{x \in M : x \ge a\}$ has no
+[σ-locally finite base](../../../properties/sigma-locally-finite-base.md).
 
 ## Proof
 
-The tail $C$ is [countably compact](rays-countably-compact.md), so a
-σ-locally finite base would make it [second countable](../../../theorems/countably-compact-sigma-locally-finite-base-implies-second-countable.md)
-and hence [Lindelöf](../../../theorems/second-countable-implies-lindelof.md).
-Every open cover of $C$ would have a countable subcover and then a finite
-subcover. But $C$ has its order topology and has no greatest element, so it
-is [not compact](../../../theorems/no-greatest-element-not-compact.md). $\blacksquare$
+The subspace $C$ is [countably compact](rays-countably-compact.md). If $C$ had a
+σ-locally finite base, it would be
+[second countable](../../../theorems/countably-compact-sigma-locally-finite-base-implies-second-countable.md),
+hence [Lindelöf](../../../theorems/second-countable-implies-lindelof.md), and
+therefore [compact](../../../theorems/lindelof-countably-compact-implies-compact.md).
+However, $C$ carries the order topology and has no greatest element, so it is
+[not compact](../../../theorems/no-greatest-element-not-compact.md). $\blacksquare$

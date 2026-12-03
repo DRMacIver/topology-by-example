@@ -11,8 +11,8 @@ lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_sum h1 h2
 ---
 ## Statement
 
-A disjoint sum of two spaces each of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$.
+If $X$ and $Y$ each have [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md), then their disjoint sum $X \sqcup Y$ also has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-Put $\kappa=2^{\mathfrak{c}}$. The cardinality of the sum is at most $\kappa+\kappa=\kappa$. $\blacksquare$
+Writing $\kappa = 2^{\mathfrak{c}}$, we have $|X \sqcup Y| = |X| + |Y| \le \kappa + \kappa = \kappa$. $\blacksquare$

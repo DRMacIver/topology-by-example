@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.closedExtension h1
 ---
 ## Statement
 
-The closed extension of a space with continuum cardinality also has continuum cardinality.
+The [closed extension](../operators/closed-extension.md) of a space of [cardinality $\mathfrak{c}$](../properties/cardinality-c.md) also has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-The construction adds one point. Since $\mathfrak c$ is infinite, $\mathfrak c+1=\mathfrak c$. $\blacksquare$
+The closed extension adjoins one point, and since $\mathfrak{c}$ is infinite, $|X^+| = |X| + 1 = \mathfrak{c} + 1 = \mathfrak{c}$. $\blacksquare$

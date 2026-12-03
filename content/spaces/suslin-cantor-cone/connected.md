@@ -5,6 +5,4 @@ lean: instance
 ---
 ## Proof
 
-For each $c\in C$, the image of $\{c\}\times S$ is connected, since $S$ is a
-complete densely ordered interval. These radial fibres cover the cone and
-all contain the apex. Their union is connected. $\blacksquare$
+The interval $S = [a, b]$ is a complete densely ordered space and is therefore connected. For each $c \in C$, the radial fibre $q(\{c\} \times S)$ is the continuous image of $S$ under $s \mapsto q(c, s)$, hence connected. These radial fibres cover $X$ and all contain the apex $v = q(c, a)$. Since a union of connected subsets sharing a common point is connected, $X$ is connected. $\blacksquare$

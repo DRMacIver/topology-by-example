@@ -10,13 +10,10 @@ references:
 ---
 ## Statement
 
-A product of nonempty metrizable spaces is paracompact if and only if at
-most countably many of its factors are noncompact.
+A product of nonempty metrizable spaces is [paracompact](../properties/paracompact.md) if and only if at most countably many of its factors are noncompact.
 
 ## Proof
 
-The product is Hausdorff, so paracompactness implies normality; the
-[normality criterion](metric-products-normality-criterion.md) then gives
-countability of the noncompact factors. Conversely, split the product into
-a countable metrizable subproduct and a compact subproduct. A product of a
-paracompact space and a compact space is paracompact. $\blacksquare$
+*At most countably many noncompact factors imply paracompactness.* Partition the index set into the noncompact factors and the compact factors, writing the product up to homeomorphism as $Y \times K$. The subproduct $Y$ of the noncompact factors is a countable product of metrizable spaces, hence metrizable and [paracompact](metrizable-implies-paracompact.md). The subproduct $K$ of the compact factors is compact by Tychonoff's theorem. Therefore $Y \times K$ is [paracompact](product-paracompact-compact.md).
+
+*Paracompactness implies at most countably many noncompact factors.* Each metrizable factor is Hausdorff, so the product is Hausdorff. A [paracompact Hausdorff space is normal](paracompact-t2-implies-normal.md), so the [normality criterion for products of metrizable spaces](metric-products-normality-criterion.md) yields that at most countably many factors are noncompact. $\blacksquare$

@@ -13,9 +13,6 @@ axiom_implication:
 
 ## Proof
 
-Fix a diamond sequence and an injection of $\mathbb N$ into a bounded subset of
-$\omega_1$. Every subset of this image is guessed in full at a stage beyond its
-bound: intersect its stationary set of correct guesses with the final club of
-stages above that bound. Distinct subsets require distinct guesses. Thus
-$2^{\aleph_0}\leq\aleph_1$. Cantor's theorem gives the reverse inequality.
-$\blacksquare$
+Fix a $\diamondsuit$-sequence $(D_\alpha)_{\alpha < \omega_1}$. View $\mathbb{N}$ as the first infinite ordinal $\omega < \omega_1$, so every subset $A \subseteq \omega$ is a subset of $\omega_1$ bounded by $\omega$. Because the tail $\{\alpha < \omega_1 : \omega < \alpha\}$ is club in $\omega_1$, $\diamondsuit$ provides for each $A \subseteq \omega$ an ordinal $\alpha_A > \omega$ such that $D_{\alpha_A} = A \cap \alpha_A = A$.
+
+The assignment $A \mapsto \alpha_A$ is an injection from $\mathcal{P}(\omega)$ into $\omega_1$, since $A = D_{\alpha_A}$ is uniquely recovered from $\alpha_A$. Therefore $\mathfrak{c} = 2^{\aleph_0} \le \aleph_1$. Conversely, Cantor's theorem gives $\aleph_0 < 2^{\aleph_0}$, so $\aleph_1 \le 2^{\aleph_0}$. Hence $\mathfrak{c} = \aleph_1$. $\blacksquare$

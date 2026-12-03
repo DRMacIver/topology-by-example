@@ -9,9 +9,8 @@ concerns:
 ## Statement
 
 A space containing an uncountable closed discrete subspace does not have
-countable extent.
+[countable extent](../properties/countable-extent.md).
 
 ## Proof
 
-The closed discrete subspace has no accumulation points in the whole space,
-contradicting the definition of countable extent. $\blacksquare$
+Let $D \subseteq Y$ be an uncountable closed discrete subspace. Every point of $Y \setminus D$ has the open neighbourhood $Y \setminus D$ missing $D$, and every point $x \in D$ has an open neighbourhood meeting $D$ only in $x$. Thus $D$ has no accumulation point in $Y$, contradicting [countable extent](../properties/countable-extent.md). $\blacksquare$

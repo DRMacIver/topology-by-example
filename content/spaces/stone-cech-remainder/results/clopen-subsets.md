@@ -8,8 +8,10 @@ references:
 ---
 ## Statement
 
-Every clopen subset of $\mathbb N^*$ is $A^*$ for some $A\subseteq\mathbb N$.
+Every clopen subset of $\mathbb{N}^*$ is $A^*$ for some $A \subseteq \mathbb{N}$.
 
 ## Proof
 
-Let $V$ be clopen. For each point of $V$, choose a basic clopen neighbourhood contained in $V$. Compactness of $V$ gives a finite subcover. A finite union $A_1^*\cup\cdots\cup A_k^*$ equals $(A_1\cup\cdots\cup A_k)^*$, because an ultrafilter contains a finite union exactly when it contains one of its terms. This also handles $V=\varnothing$ using the empty union. $\blacksquare$
+Let $V \subseteq \mathbb{N}^*$ be clopen. Since $V$ is open and the sets $A^*$ form a base, each $u \in V$ has a basic clopen neighbourhood $A_u^*$ with $u \in A_u^* \subseteq V$. Because $V$ is closed in the [compact](../compact.md) space $\mathbb{N}^*$, $V$ is compact, so finitely many of these neighbourhoods cover $V$, say $V = A_1^* \cup \dots \cup A_k^*$ (taking $k = 0$ if $V = \emptyset$).
+
+Put $A = A_1 \cup \dots \cup A_k$ (with $A = \emptyset$ when $k = 0$). Since an ultrafilter contains a finite union if and only if it contains one of its terms, $A^* = A_1^* \cup \dots \cup A_k^* = V$ (and $\emptyset^* = \emptyset$). $\blacksquare$

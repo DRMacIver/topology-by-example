@@ -17,13 +17,11 @@ forms:
 ---
 ## Definition
 
-Let
-$$E=\left\{x=(x_n)_{n\in\mathbb N}\in\mathbb Q^{\mathbb N}:
-\sum_{n=0}^\infty x_n^2<\infty\right\}.$$
-Give $E$ the metric
-$$d(x,y)=\left(\sum_{n=0}^\infty(x_n-y_n)^2\right)^{1/2}.$$
-This is the [norm subspace topology](results/hilbert-inclusion.md) inherited
-from the real Hilbert space $\ell^2$.
+**Erdős space** is the set of square-summable rational sequences,
+$$E = \left\{x = (x_n)_{n \in \mathbb{N}} \in \mathbb{Q}^{\mathbb{N}} : \sum_{n=0}^\infty x_n^2 < \infty\right\},$$
+with the metric
+$$d(x, y) = \left(\sum_{n=0}^\infty (x_n - y_n)^2\right)^{1/2}$$
+and norm $\lVert x \rVert = d(x, 0)$. This is the [norm subspace topology](results/hilbert-inclusion.md) inherited from the real Hilbert space $\ell^2(\mathbb{N}, \mathbb{R})$.
 
 ## Description
 

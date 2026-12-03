@@ -12,4 +12,4 @@ cases:
   lean: TopologyByExample.OrdinalCardinalities.less_of_not_ch
   lean_proof: "TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial"
 ---
-The space has [cardinality $\aleph_1$](results/cardinality.md). Under CH this equals $\mathfrak c$; if CH fails, $\aleph_1<\mathfrak c$. $\blacksquare$
+The space has [cardinality $\aleph_1$](results/cardinality.md). Under the [continuum hypothesis](../../axioms/ch.md), $\aleph_1 = \mathfrak{c}$, so the cardinality is not strictly less than $\mathfrak{c}$; if the continuum hypothesis fails, $\aleph_1 < \mathfrak{c}$. $\blacksquare$

@@ -8,11 +8,8 @@ references:
 ---
 ## Statement
 
-Let $X$ carry the order topology of a linear order, and suppose $a<p<b$
-in $X$. Then the subspace $X\setminus\{p\}$ is disconnected.
+Let $X$ carry the order topology of a linear order, and suppose $a < p < b$ in $X$. Then the subspace $X \setminus \{p\}$ is disconnected.
 
 ## Proof
 
-The open rays $\{x:x<p\}$ and $\{x:x>p\}$ are disjoint and cover the
-punctured space. They are both nonempty, since they contain $a$ and $b$
-respectively, and so give a separation. $\blacksquare$
+The open rays $\{x \in X : x < p\}$ and $\{x \in X : x > p\}$ are disjoint open subsets of $X$, hence open in $X \setminus \{p\}$. Because the order is linear, their union is $X \setminus \{p\}$. Both sets are nonempty, containing $a$ and $b$ respectively, so $X \setminus \{p\}$ is not connected. $\blacksquare$

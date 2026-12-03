@@ -6,29 +6,16 @@ order: 70
 ---
 ## Statement
 
-The space $X$ can be partitioned into two strongly connected
-subspaces, each containing at least two points.
+The space $X$ can be partitioned into two [strongly connected](../../../properties/strongly-connected.md) subspaces, each containing at least two points.
 
 ## Proof
 
-Colour the copy indices red and blue so as to arrange the following:
-for every $x,y\in X$ and either colour $c$, there is a point $z$ whose
-own copy index, $\Gamma(x,z)$ and $\Gamma(y,z)$ all have colour $c$.
+We partition the index set $\omega_1$ into two colour classes (red and blue) so that for every pair $(x, y) \in X \times X$ and each colour $c$, there is a point $z \in X$ whose copy index, $\Gamma(x, z)$, and $\Gamma(y, z)$ all have colour $c$.
 
-To construct the colouring, fix one ordinary point $z_j$ in each copy
-$j$ and enumerate the pairs $(x,y)$ in order type $\omega_1$. At each
-stage only countably many indices have been coloured. For a given pair
-choose $j$ so that $j,\Gamma(x,z_j),\Gamma(y,z_j)$ all avoid the indices
-used thus far. This is possible since each of the three functions of $j$
-is injective. Colour these indices red. Repeat the choice avoiding the
-newly used indices as well, and colour the second triple blue. After
-all stages, assign any remaining indices blue.
+*Constructing the colouring.* For each $j < \omega_1$, fix one ordinary point $z_j$ belonging to copy $T_j$. Enumerate the pairs $(x, y) \in X \times X$ as $\Gamma^{-1}(\alpha)$ for $\alpha < \omega_1$, and assign colours to disjoint triples of indices by transfinite recursion over $\alpha < \omega_1$.
 
-For each colour take the ordinary points of all copies with that
-colour. Given $x,y$ in this part, choose $z$ as above. The entire map
-$q_{\Gamma(x,z)}$ has image in the part, since all its ordinary points
-have the chosen colour and its attached points are $x,z$. The same holds
-for $q_{\Gamma(y,z)}$. A continuous real function on the part has equal
-values at $x,z$ and at $y,z$ by the [equal-end property](../../tychonoff-corkscrew/results/ideal-values.md).
-It is therefore constant. Each colour has a copy index and hence contains
-at least two ordinary points. $\blacksquare$
+At stage $\alpha$, write $(x, y) = \Gamma^{-1}(\alpha)$. Only countably many indices have been assigned a colour in stages $\beta < \alpha$; call this countable set $D_\alpha$. The maps $j \mapsto j$, $j \mapsto \Gamma(x, z_j)$, and $j \mapsto \Gamma(y, z_j)$ are all injective on $\omega_1$, so the set of indices $j < \omega_1$ for which $\{j, \Gamma(x, z_j), \Gamma(y, z_j)\}$ meets $D_\alpha$ is countable. Since $\omega_1$ is uncountable, we may choose $j_1 < \omega_1$ so that $\{j_1, \Gamma(x, z_{j_1}), \Gamma(y, z_{j_1})\}$ is disjoint from $D_\alpha$, and colour these indices red. Repeating the same argument with $D_\alpha \cup \{j_1, \Gamma(x, z_{j_1}), \Gamma(y, z_{j_1})\}$ in place of $D_\alpha$, choose $j_2 < \omega_1$ avoiding all previously used indices and colour $\{j_2, \Gamma(x, z_{j_2}), \Gamma(y, z_{j_2})\}$ blue. After all $\omega_1$ stages, colour any remaining uncoloured indices blue.
+
+*Verifying the partition.* For each colour $c$, let $X_c \subseteq X$ be the union of the sets of ordinary points of all copies $T_j$ whose index $j$ has colour $c$. Then $X_{\mathrm{red}}$ and $X_{\mathrm{blue}}$ partition $X$. Each colour receives at least one index $j$ at stage $0$, and copy $T_j$ contributes infinitely many ordinary points to $X_c$, so each $X_c$ contains at least two points.
+
+Now let $f : X_c \to \mathbb{R}$ be continuous and take any $x, y \in X_c$. By construction, there is an index $j$ of colour $c$ such that $z = z_j \in X_c$ and both $i_1 = \Gamma(x, z)$ and $i_2 = \Gamma(y, z)$ have colour $c$. For $i_1 = \Gamma(x, z)$, every ordinary point of $T_{i_1}$ lies in $X_c$ (since $i_1$ has colour $c$) and its attached points $x$ and $z$ also lie in $X_c$, so $q_{i_1}$ maps $T_{i_1}$ continuously into $X_c$. Composing with $f$ yields a continuous real-valued function on $T_{i_1}$, which takes the same value at both ends by the [equal-end property of the Tychonoff corkscrew](../../tychonoff-corkscrew/results/ideal-values.md); hence $f(x) = f(z)$. The same argument for $i_2 = \Gamma(y, z)$ gives $f(y) = f(z)$, so $f(x) = f(y)$. Thus $f$ is constant, and $X_c$ is strongly connected. $\blacksquare$

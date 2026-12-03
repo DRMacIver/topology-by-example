@@ -7,14 +7,17 @@ references:
 ---
 ## Statement
 
-In $H_0=\{0\}\cup\{1/n:n\geq1\}$, the set
-$$E=\{1/(2n+2):n\in\mathbb N\}$$
-is open and has closure $E\cup\{0\}$. This closure is not open in $H_0$.
+In $H_0 = \{0\} \cup \{1/n : n \ge 1\}$ with the subspace topology of $\mathbb{R}$, the set
+$$E = \{1/(2n + 2) : n \in \mathbb{N}\}$$
+is open and has closure $E \cup \{0\}$ in $H_0$, and this closure is not open in $H_0$.
 
 ## Proof
 
-Each nonzero reciprocal is isolated, so $E$ is open. Its terms converge to
-zero, and a convergent sequence together with its limit is compact and
-therefore closed in $H_0$. This proves the closure formula. The intervening
-odd reciprocals $1,1/3,1/5,\dots$ also tend to zero and all lie outside the
-closure. Thus the closure contains no neighbourhood of zero. $\blacksquare$
+Every nonzero point $1/m$ of $H_0$ is isolated in $H_0$, so $E$ is open in $H_0$. The sequence
+$(1/(2n + 2))_{n \in \mathbb{N}}$ converges to $0$, so $0 \in \overline{E}$. Conversely,
+$E \cup \{0\}$ is compact (any open set containing $0$ contains all but finitely many terms of
+$E$) and hence closed in the Hausdorff space $H_0$; thus $\overline{E} = E \cup \{0\}$.
+
+Finally, the sequence $(1/(2n + 1))_{n \in \mathbb{N}}$ of odd reciprocals also converges to $0$
+in $H_0$ while lying entirely outside $E \cup \{0\}$. Hence $E \cup \{0\}$ contains no
+neighbourhood of $0$ in $H_0$, so $\overline{E}$ is not open in $H_0$. $\blacksquare$

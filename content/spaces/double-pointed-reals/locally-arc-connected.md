@@ -3,6 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
 ---
-The sets $I\times\{0,1\}$ for open intervals $I$ form a base. The
-[arc construction](arc-connected.md) works within each one: for a pair
-over the same $x\in I$, choose a turning point in $I$ different from $x$. $\blacksquare$
+The sets $J \times \{0, 1\}$, where $J = (a, b)$ ranges over nonempty open intervals in
+$\mathbb{R}$, form a base of open sets for $\mathbb{R} \times \{0, 1\}$. The
+[arc construction for the whole space](arc-connected.md) stays inside each $J \times \{0, 1\}$:
+for $(x, i)$ and $(y, j)$ with $x \ne y$ in $J$, the straight-line segment between $x$ and $y$
+lies in $J$; for $(x, i)$ and $(x, j)$ with $i \ne j$ and $x \in J$, choose any $w \in J$ with
+$w \ne x$ and use the linear path from $x$ to $w$ (with second coordinate $i$) on $[0, 1/2]$
+and back from $w$ to $x$ (with second coordinate $j$) on $(1/2, 1]$. Thus every basic open set
+$J \times \{0, 1\}$ is [arc connected](../../properties/arc-connected.md), so
+$\mathbb{R} \times \{0, 1\}$ is locally arc connected. $\blacksquare$

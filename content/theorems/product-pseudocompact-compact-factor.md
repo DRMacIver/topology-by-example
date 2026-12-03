@@ -19,8 +19,34 @@ lean_proof: ⟨fun _ _ ↦ TopologyByExample.PseudocompactSpace.prod_of_compactS
 ---
 ## Statement
 
-If $X$ is pseudocompact and $Y$ is compact, then $X\times Y$ and $Y\times X$ are pseudocompact.
+If $X$ is [pseudocompact](../properties/pseudocompact.md) and $Y$ is compact,
+then $X \times Y$ and $Y \times X$ are pseudocompact.
 
 ## Proof
 
-Let $f:X\times Y\to\mathbb R$ be continuous. If $Y$ is empty the assertion is immediate. Otherwise define $g(x)=\max_{y\in Y}|f(x,y)|$. Compactness of $Y$ makes this maximum finite and makes $g$ continuous. To see continuity at $x$, use continuity of $f$ and a finite subcover of $Y$ to obtain a neighbourhood of $x$ on which $|f(x',y)-f(x,y)|<\varepsilon$ for every $y$. The same bound holds for $|g(x')-g(x)|$. Pseudocompactness of $X$ bounds $g$, and hence bounds $f$ above and below. Interchanging the coordinates gives the other product. $\blacksquare$
+Let $f : X \times Y \to \mathbb{R}$ be continuous. If $Y$ is empty, then
+$X \times Y$ is empty and $f$ is vacuously bounded. Suppose $Y$ is nonempty,
+and define $g : X \to \mathbb{R}$ by
+$$
+g(x) = \max_{y \in Y} |f(x, y)|.
+$$
+Because $Y$ is compact and nonempty, this maximum is attained and finite for
+every $x \in X$.
+
+To see that $g$ is continuous at $x \in X$, let $\varepsilon > 0$. By
+continuity of $f$, each $y \in Y$ has open neighbourhoods $U_y$ of $x$ in $X$
+and $V_y$ of $y$ in $Y$ such that $|f(x', y') - f(x, y)| < \varepsilon/2$ for
+all $(x', y') \in U_y \times V_y$. Because $Y$ is compact, finitely many sets
+$V_{y_1}, \dots, V_{y_m}$ cover $Y$. Put $U = \bigcap_{k=1}^m U_{y_k}$; this is
+an open neighbourhood of $x$ in $X$. For any $x' \in U$ and any $y \in Y$,
+choosing $k$ with $y \in V_{y_k}$ gives
+$$
+|f(x', y) - f(x, y)| \le |f(x', y) - f(x, y_k)| + |f(x, y_k) - f(x, y)| < \varepsilon.
+$$
+Hence $\bigl||f(x', y)| - |f(x, y)|\bigr| < \varepsilon$ for every $y \in Y$,
+which implies $|g(x') - g(x)| \le \varepsilon$.
+
+Thus $g$ is continuous on the pseudocompact space $X$, so $g$ is bounded above
+by some $M \in \mathbb{R}$. Then $|f(x, y)| \le M$ for all $(x, y) \in X \times Y$,
+showing that $X \times Y$ is pseudocompact. Interchanging coordinates is a
+homeomorphism, giving the same for $Y \times X$. $\blacksquare$

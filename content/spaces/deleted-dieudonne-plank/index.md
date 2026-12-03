@@ -46,7 +46,7 @@ the product.
 ## Description
 
 The plank $T$ is a product of two zero-dimensional spaces, and $D$ is
-[zero-dimensional](zero-dimensional.md) and [scattered](scattered.md). Its row $F \times \{0\}$
+[zero-dimensional](zero-dimensional.md) and [scattered](scattered.md). The subset $F \times \{0\}$
 is a closed copy of $F$, which is not weakly locally compact, so $D$ is
 [not weakly locally compact](weakly-locally-compact.md), and it maps onto $F$, so it does
 [not satisfy the countable chain condition](countable-chain-condition.md).

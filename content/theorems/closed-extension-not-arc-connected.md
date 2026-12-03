@@ -10,12 +10,10 @@ lean: TopologyByExample.ClosedExtension.not_arcConnectedSpace
 ---
 ## Statement
 
-The [closed extension](../operators/closed-extension.md) $X^+$ of a nonempty
-space $X$ is not [arc connected](../properties/arc-connected.md).
+The [closed extension](../operators/closed-extension.md) $X^+$ of a nonempty space $X$ is not [arc connected](../properties/arc-connected.md).
 
 ## Proof
 
-Let $p$ be the added point and choose $x\in X$. The singleton $\{p\}$ is open
-in $X^+$. If an injective path from $p$ to $x$ existed, the inverse image of
-$\{p\}$ would be $\{0\}$, which is not open in $[0,1]$. This contradicts
-continuity. $\blacksquare$
+Let $p$ be the added point of $X^+$, and choose a point $x \in X$ (using that $X$ is nonempty). Because $\{p\}$ is open in $X^+$, if $\gamma : I \to X^+$ were an injective continuous map with $\gamma(0) = p$ and $\gamma(1) = x$, then $\gamma^{-1}(\{p\}) = \{0\}$ would be open in $I$, a contradiction. $\blacksquare$
+
+The nonemptiness hypothesis is necessary: the closed extension of the empty space is a one-point space, which is arc connected.

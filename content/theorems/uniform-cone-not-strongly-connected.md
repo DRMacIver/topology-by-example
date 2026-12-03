@@ -11,9 +11,11 @@ status: lean
 ---
 ## Statement
 
-The uniform-height cone over a nonempty space is
+The [uniform-height cone](../operators/uniform-cone.md) over a nonempty space is
 [not strongly connected](../properties/strongly-connected.md).
 
 ## Proof
 
-Height is a continuous real-valued function on the cone. It has value zero at the apex and value one at each point of the height-one copy, so it is nonconstant. $\blacksquare$
+Because $X$ is nonempty, choose a point $x \in X$. The continuous height function $h : C_u(X) \to \mathbb{R}$ satisfies $h(v) = 0$ at the apex and $h(x, 1) = 1$, so it is nonconstant. $\blacksquare$
+
+Nonemptiness is needed: when $X$ is empty, $C_u(\emptyset) = \{v\}$ is a one-point space and is strongly connected.

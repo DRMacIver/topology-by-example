@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-Each singleton natural point is clopen. A basic neighbourhood $\{p_A\}\cup(A\setminus F)$ is compact: a member of an open cover containing $p_A$ covers all but finitely many of its natural points. Since the space is Hausdorff, this neighbourhood is closed, and it is open by definition. These sets form a clopen base. $\blacksquare$
+Each singleton $\{n\}$ ($n \in \mathbb{N}$) is open and compact, and each basic open neighbourhood $\{p_A\} \cup (A \setminus F)$ is [compact](weakly-locally-compact.md). Since the space is [Hausdorff](t2.md), every compact subset is closed. Thus the basic open sets form a base of clopen sets. $\blacksquare$

@@ -37,7 +37,7 @@ as well.
 
 The sphere is [compact](compact.md) and [metrizable](metrizable.md),
 [path connected](path-connected.md) and
-[locally path connected](locally-arc-connected.md), and
+[locally arc connected](locally-arc-connected.md), and
 [infinite](finite.md): the same properties as the
 [circle](../circle/index.md). It is the
 [one-point compactification of the plane](results/one-point-compactification.md).

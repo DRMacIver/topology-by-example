@@ -10,12 +10,8 @@ lean_proof: "fun _ _ ↦ TopologyByExample.hasDispersionPoint_onePoint"
 ---
 ## Statement
 
-If $X$ is [totally disconnected](../properties/totally-disconnected.md) and its
-[one-point compactification](../operators/one-point-compactification.md) $X^*$ is
-[connected](../properties/connected.md), then $X^*$ has a
-[dispersion point](../properties/has-dispersion-point.md).
+If $X$ is [totally disconnected](../properties/totally-disconnected.md) and its [one-point compactification](../operators/one-point-compactification.md) $X^*$ is [connected](../properties/connected.md), then $X^*$ has a [dispersion point](../properties/has-dispersion-point.md).
 
 ## Proof
 
-Removing the point at infinity leaves a subspace homeomorphic to $X$. It is
-totally disconnected, so infinity is a dispersion point. $\blacksquare$
+Removing the point at infinity from $X^*$ leaves a subspace homeomorphic to $X$, which is totally disconnected. Since $X^*$ is connected, the point at infinity is a dispersion point of $X^*$. $\blacksquare$

@@ -20,17 +20,37 @@ references:
 ---
 ## Definition
 
-Fix pairwise disjoint dense subsets $C_1,C_2,\ldots$ of $\mathbb Q$.
-On line $i$ place the points $(r,i)$ with $r\in C_i$, and adjoin a point
-$\omega$. If $I$ is a rational open interval containing $r$, a basic
-neighbourhood of $(r,i)$ consists of the points with horizontal coordinate
-in $I$ on the following lines. For even $i$ use only line $i$. For odd $i$
-use line $i$ and each adjacent positive-numbered line. Thus at line one
-the neighbourhood uses lines one and two. At $\omega$ the basic neighbourhoods
-are $\omega$ together with all lines from $2n$ upwards, for $n\geq1$.
+Fix pairwise disjoint dense subsets $C_1, C_2, \dots$ of $\mathbb{Q}$ (for
+example, enumerate all pairs of a positive integer and a nonempty open
+interval of $\mathbb{Q}$, and choose distinct rationals recursively). For each
+integer $i \ge 1$, *line $i$* consists of the pairs $(r, i)$ with $r \in C_i$,
+where $r$ is the *horizontal coordinate*. The underlying set of **Roy's lattice
+space** consists of all these *ordinary points* $(r, i)$ ($i \ge 1$,
+$r \in C_i$) together with one adjoined *ideal point* $\omega$.
+
+For an ordinary point $(r, i)$ and rational numbers $a < r < b$, the basic
+neighbourhood $B(r, i; a, b)$ consists of all ordinary points $(s, j)$ with
+$s \in (a, b)$ on line $j = i$ alone when $i$ is even, and on line $i$ together
+with each adjacent positive line ($j \in \{i - 1, i, i + 1\}$ with $j \ge 1$)
+when $i$ is odd. In particular, at line $1$ the set $B(r, 1; a, b)$ uses lines
+$1$ and $2$. At $\omega$, the basic neighbourhoods are the *tails* $T_n$
+($n \ge 1$) consisting of $\omega$ together with all ordinary points on lines
+$j \ge 2n$.
+
+These basic sets form a base for a topology. Every set $B(r, i; a, b)$ contains
+a basic neighbourhood of each of its points $(s, j)$: if $j = i$ this is
+$B(s, i; a, b) = B(r, i; a, b)$, and if $j \ne i$ then $i$ is odd and $j$ is
+even, so $B(s, j; a, b)$ uses only line $j$ and lies inside $B(r, i; a, b)$.
+Similarly, because $T_n$ begins at the even line $2n$, every ordinary point of
+$T_n$ has a basic neighbourhood contained in $T_n$. Moreover, the intersection
+of two basic neighbourhoods containing a point contains a basic neighbourhood
+of that point (obtained by intersecting the horizontal intervals or taking the
+larger tail index).
 
 ## Description
 
-The space is [countable](countable.md) and [Urysohn](urysohn.md).
-The point $\omega$ is a [dispersion point](has-dispersion-point.md). Removing
-it leaves [Roy's lattice subspace](../roy-lattice-subspace/index.md).
+The space is [countable](countable.md), [first countable](first-countable.md)
+and [Urysohn](urysohn.md), with [no isolated points](has-isolated-point.md),
+and it is [not semiregular](semiregular.md). The point $\omega$ is a
+[dispersion point](has-dispersion-point.md); removing it leaves
+[Roy's lattice subspace](../roy-lattice-subspace/index.md).

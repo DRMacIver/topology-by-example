@@ -7,4 +7,4 @@ references:
   locator: Theorems 2–3, pp. 829–833
   note: Coordinate-cut argument; the starting ordinal bounds in this paper are larger.
 ---
-A space is [realcompact](../../properties/realcompact.md) when its evaluation map into the product of its continuous real-valued functions has closed image. The [coordinate-cut argument](results/real-ultrafilters-converge.md) shows that every ultrafilter on $Y$ along which all continuous real-valued functions converge has a limit in $Y$. By the [real-ultrafilter criterion](../../theorems/real-ultrafilter-criterion.md), $Y$ is realcompact. $\blacksquare$
+Because $Y$ is [Hausdorff](t2.md) and has a base of clopen boxes (whose indicator functions are continuous and separate points from closed sets not containing them), $Y$ is Tychonoff. The [coordinate-cut argument](results/real-ultrafilters-converge.md) shows that every ultrafilter on $Y$ along which all continuous real-valued functions have finite limits converges in $Y$. By the [real-ultrafilter criterion](../../theorems/real-ultrafilter-criterion.md), $Y$ is [realcompact](../../properties/realcompact.md). $\blacksquare$

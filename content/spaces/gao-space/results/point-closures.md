@@ -8,13 +8,8 @@ references:
 ---
 ## Statement
 
-The closure of $\{y\}$ is the set $T_y$ of truncations of $y$.
+For every word $y \in X$, the closure of $\{y\}$ is the set $T_y$ of truncations of $y$.
 
 ## Proof
 
-The set $T_y$ is closed and contains $y$. Conversely, every subbasic
-closed set containing $y$ contains its truncations. This holds for $T_z$
-because a truncation of a truncation of $z$ is a truncation of $z$, and for
-$K_n$ because truncation can only decrease length. Finite unions and arbitrary
-intersections preserve this property. Every closed set containing $y$
-therefore contains $T_y$. $\blacksquare$
+The set $T_y$ is closed (being in the closed subbase) and contains $y$, so $\overline{\{y\}} \subseteq T_y$. Conversely, every subbasic closed set containing $y$ also contains $T_y$: this holds for $T_z$ because truncation is transitive ($x \preceq y$ and $y \preceq z$ imply $x \preceq z$), and for $K_n$ because truncation does not increase length. Because finite unions and arbitrary intersections preserve the property of containing $T_y$ whenever they contain $y$, every closed set containing $y$ contains $T_y$. Therefore $\overline{\{y\}} = T_y$. $\blacksquare$

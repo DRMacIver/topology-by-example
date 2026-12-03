@@ -3,19 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.TychonoffCorkscrew.countablyMetacompactSpace
 ---
-Let $O$ consist of all points represented at finite height in a plank.
-Its preimage on each plank is open, and it contains neither end, so $O$
-is open. Each finite-height row is a continuous image of the compact
-ordinal interval $[0,\omega_1]$. There are only countably many such rows
-across all the planks. Thus $O$ is $\sigma$-compact and Lindelöf.
-As a [regular](regular.md) subspace it is paracompact and hence countably
-metacompact.
+Let $O = q\bigl(\bigcup_{n \in \mathbb{Z}} \{n\} \times ([0, \omega_1] \times \mathbb{N})\bigr)$ be the set of points represented by pairs with finite second coordinate. Because the gluing identifications preserve the second coordinate (identifying points of $H = [0, \omega_1) \times \{\omega\}$ only with points of $H$, and points of $K = \{\omega_1\} \times \mathbb{N}$ only with points of $K$), we have $q^{-1}(O) = \bigcup_{n \in \mathbb{Z}} \{n\} \times ([0, \omega_1] \times \mathbb{N})$. This preimage meets each $P_n$ in the open set $[0, \omega_1] \times \mathbb{N}$ and contains neither $a^-$ nor $a^+$, so $O$ is open in $X$.
 
-The complement consists of both ends and the images of all top edges.
-Given a countable open cover of this complement, take members containing
-the ends. They cover the complementary points in two full tails. The
-remaining finitely many top edges are continuous images of the countably
-compact ordinal space $[0,\omega_1)$, so each admits a finite subcover.
-The complement is countably compact. The
-[open-part criterion](../../theorems/open-countably-metacompact-countably-compact-complement.md)
-now gives countable metacompactness. $\blacksquare$
+*The open subspace $O$ is countably metacompact.* For each $n \in \mathbb{Z}$ and $k \in \mathbb{N}$, the image $q_n([0, \omega_1] \times \{k\})$ is a continuous image of the compact ordinal space $[0, \omega_1]$, hence compact. As $O$ is the countable union of these compact sets, $O$ is $\sigma$-compact, and therefore [Lindelöf](../../theorems/sigma-compact-implies-lindelof.md). Since $X$ is [regular](regular.md), its subspace $O$ is regular as well, so $O$ is [paracompact](../../theorems/regular-lindelof-implies-paracompact.md), hence [countably paracompact](../../theorems/paracompact-implies-countably-paracompact.md) and [countably metacompact](../../theorems/countably-paracompact-implies-countably-metacompact.md).
+
+*The closed complement $F = X \setminus O$ is countably compact.* The complement $F$ consists of $a^-$, $a^+$, and the images $q_n(H)$ of the top edges $H = [0, \omega_1) \times \{\omega\}$ for $n \in \mathbb{Z}$. Let $\mathcal{U}$ be a countable open cover of $F$ in $F$, and choose for each $U \in \mathcal{U}$ an open set $\tilde{U} \subseteq X$ with $U = \tilde{U} \cap F$. Pick $U^-, U^+ \in \mathcal{U}$ with $a^- \in U^-$ and $a^+ \in U^+$. By definition of the quotient topology, $q^{-1}(\tilde{U}^-)$ contains $\bigcup_{n \le N_-} P_n$ for some $N_- \in \mathbb{Z}$, and $q^{-1}(\tilde{U}^+)$ contains $\bigcup_{n \ge N_+} P_n$ for some $N_+ \in \mathbb{Z}$.
+
+Thus $U^- \cup U^+$ covers $a^-$, $a^+$, and every $q_n(H)$ with $n \le N_-$ or $n \ge N_+$. Only finitely many top edges $q_n(H)$ ($N_- < n < N_+$) remain. Each $q_n(H)$ is a continuous image of $[0, \omega_1)$, which is [$\omega$-bounded](../omega-one/omega-bounded.md) and hence [countably compact](../../theorems/omega-bounded-implies-countably-compact.md), so each $q_n(H)$ is countably compact and covered by finitely many members of $\mathcal{U}$. Combining $U^-$, $U^+$, and these finite subcovers gives a finite subcover of $F$.
+
+By the [open-part criterion for countable metacompactness](../../theorems/open-countably-metacompact-countably-compact-complement.md), $X$ is countably metacompact. $\blacksquare$

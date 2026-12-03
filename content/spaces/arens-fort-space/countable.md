@@ -4,7 +4,7 @@ status: lean
 lean: instance
 ---
 The underlying set $\mathbb{N} \times \mathbb{N}$ is countable, so the space is
-countable.
+countable. $\blacksquare$
 
 It is therefore separable and Lindelöf, since
 [countable spaces are separable](../../theorems/countable-implies-separable.md)

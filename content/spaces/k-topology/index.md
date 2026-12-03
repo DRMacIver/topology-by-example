@@ -45,8 +45,8 @@ The K-topology is finer than the Euclidean topology (take $B = \emptyset$), so i
 is [Hausdorff](t2.md). The intervals $(p, q)$ and the sets $(p, q) \setminus K$
 with $p < q$ rational form a countable base, so it is
 [second countable](second-countable.md). The set $K$ is closed, but it and the
-point $0$ have no disjoint open neighbourhoods, so the space is not
-[regular](regular.md). Hence it is not metrizable, since
+point $0$ have no disjoint open neighbourhoods, so the space is
+[not regular](regular.md). Hence it is not metrizable, since
 [metrizable spaces are regular](../../theorems/metrizable-implies-regular.md),
 and a Hausdorff second countable space need not be regular.
 

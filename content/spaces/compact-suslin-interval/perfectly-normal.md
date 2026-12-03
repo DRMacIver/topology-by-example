@@ -3,6 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-## Proof
-
-Perfect normality passes to subspaces of the selected Suslin line. $\blacksquare$
+The ambient [nowhere-separable Suslin line](../suslin-line/index.md) $L$ is [perfectly normal](../suslin-line/perfectly-normal.md). Since [subspaces of perfectly normal spaces are perfectly normal](../../theorems/subspace-perfectly-normal.md), $S = [a, b]$ is perfectly normal. $\blacksquare$

@@ -14,8 +14,8 @@ conclusion: discrete
 ---
 ## Statement
 
-Every weakly locally compact T₁ P-space is discrete.
+Every [weakly locally compact](../properties/weakly-locally-compact.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is [discrete](../properties/discrete.md).
 
 ## Proof
 
-Each point has a compact neighbourhood $K$. As a subspace, $K$ is a T₁ P-space, and compactness makes it countably compact. Therefore $K$ is [finite](p-space-countably-compact-finite.md). Removing its other finitely many points leaves a neighbourhood consisting of the original point alone, because finite sets are closed in a T₁ space. Thus every singleton is open. $\blacksquare$
+Let $x \in X$. By weak local compactness, $x$ has a compact neighbourhood $K \subseteq X$, containing some open neighbourhood $U$ of $x$. As a subspace of $X$, $K$ is a T₁ [P-space](p-space-subspace.md) and is compact (hence countably compact), so $K$ is [finite](p-space-countably-compact-finite.md). Because $X$ is T₁, the finite set $K \setminus \{x\}$ is closed in $X$, so $\{x\} = U \setminus (K \setminus \{x\})$ is open in $X$. Thus every singleton is open and $X$ is discrete. $\blacksquare$

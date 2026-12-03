@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.WeakPPointDeletion.not_seqCompactSpace
 ---
-## Proof
-
-The space is infinite and sequentially discrete. An injective sequence cannot have a convergent subsequence, since such a subsequence would eventually be constant. $\blacksquare$
+The space $X$ is infinite (it has [cardinality $2^{\mathfrak{c}}$](results/cardinality.md)) and [sequentially discrete](sequentially-discrete.md). An injective sequence in $X$ cannot have a convergent subsequence, since every convergent sequence in $X$ is eventually constant. $\blacksquare$

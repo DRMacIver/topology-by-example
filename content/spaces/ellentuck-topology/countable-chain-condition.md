@@ -9,7 +9,7 @@ segments. This set is infinite, since the initial segments have different
 lengths. Distinct sequences have only finitely many common initial segments,
 so $A_x\cap A_y$ is finite when $x\ne y$.
 
-The basic open sets $[\varnothing,A_x]$ are nonempty and pairwise disjoint:
-an infinite subset cannot lie in a finite intersection $A_x\cap A_y$.
+The basic open sets $[\emptyset, A_x]$ are nonempty (each contains $A_x$) and pairwise disjoint:
+an infinite subset cannot lie in a finite intersection $A_x \cap A_y$.
 There are continuum many binary sequences, giving an uncountable disjoint
 family of nonempty open sets. $\blacksquare$

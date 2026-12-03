@@ -8,77 +8,30 @@ references:
 ---
 ## Statement
 
-There are an infinite maximal almost-disjoint family $\mathcal A$ of infinite
-subsets of $\mathbb N$ and a map $L:\mathcal A\to\mathbb N$ with the following
-property. Whenever infinitely many members of $\mathcal A$ meet $S$ infinitely,
-then, for every $n\in\mathbb N$, infinitely many such members have label $n$.
+There exist an infinite maximal almost-disjoint family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ and a map $L : \mathcal{A} \to \mathbb{N}$ such that, for every subset $S \subseteq \mathbb{N}$ meeting infinitely many members of $\mathcal{A}$ in infinite sets, and for every $n \in \mathbb{N}$, infinitely many such members $A \in \mathcal{A}$ satisfy $L(A) = n$.
 
 ## Proof
 
-For a family $\mathcal A$, write
-$$\operatorname{supp}_{\mathcal A}(S)=
-  \{A\in\mathcal A:|A\cap S|=\aleph_0\}.$$
-Call $S$ *positive* when this support is infinite. Positivity is preserved by
-enlarging a set and by changing finitely many points. Removing finitely many
-members of an almost-disjoint family from a positive set also preserves
-positivity: every other supported member loses only finitely many points.
+For an almost-disjoint family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ and a set $S \subseteq \mathbb{N}$, write
+$$\operatorname{supp}_{\mathcal{A}}(S) = \{A \in \mathcal{A} : |A \cap S| = \aleph_0\}.$$
+Call $S$ *positive* (with respect to $\mathcal{A}$) when $\operatorname{supp}_{\mathcal{A}}(S)$ is infinite. Enlarging a positive set or altering it by finitely many points preserves positivity. Removing finitely many members of $\mathcal{A}$ from a positive set also preserves positivity, because every other member of $\operatorname{supp}_{\mathcal{A}}(S)$ intersects each removed member in only finitely many points and thus still meets the remainder infinitely.
 
-*Positive pseudointersections.* Start with an
-[infinite maximal almost-disjoint family](infinite-maximal-almost-disjoint-family.md)
-$\mathcal A$. Suppose $Q_0\supseteq Q_1\supseteq\cdots$ are positive, and put
-$\mathcal F=\bigcap_n\operatorname{supp}_{\mathcal A}(Q_n)$.
-This family is infinite. Otherwise each
-$T_n=Q_n\setminus\bigcup\mathcal F$ is infinite. Choose an infinite set $P$
-almost contained in every $T_n$ by choosing its $n$th point in $T_n$ beyond
-the earlier chosen points. Maximality gives $A\in\mathcal A$ meeting $P$
-infinitely. Then $A\in\mathcal F$, but $P$ is almost contained in $T_0$,
-which avoids $A$, a contradiction.
+*Positive pseudointersections.* Start with an [infinite maximal almost-disjoint family](infinite-maximal-almost-disjoint-family.md) $\mathcal{A}$. We show that every decreasing sequence $Q_0 \supseteq Q_1 \supseteq \cdots$ of positive subsets of $\mathbb{N}$ has a positive *pseudointersection*, that is, a positive set $P \subseteq \mathbb{N}$ such that $P \setminus Q_m$ is finite for every $m \in \mathbb{N}$.
 
-Choose distinct $A_k\in\mathcal F$. For every $n$ and $k\le n$, choose
-$a_{n,k}\in A_k\cap Q_n$ with $a_{n,k}>n$, and let
-$P=\{a_{n,k}:k\le n\}$. Only the finitely many choices with $n<m$ can
-lie outside $Q_m$. For each $k$, the values $a_{n,k}$ are unbounded as
-$n\ge k$ varies, so $A_k\cap P$ is infinite. Thus $P$ is positive and
-almost contained in every $Q_m$.
+Put $\mathcal{F} = \bigcap_{n \in \mathbb{N}} \operatorname{supp}_{\mathcal{A}}(Q_n)$. We first verify that $\mathcal{F}$ is infinite. If $\mathcal{F}$ were finite, then each $T_n = Q_n \setminus \bigcup \mathcal{F}$ would still be positive and in particular infinite. Picking inductively a strictly increasing sequence $(p_n)_{n \in \mathbb{N}}$ with $p_n \in T_n$ gives an infinite set $P_0 = \{p_n : n \in \mathbb{N}\}$ such that $P_0 \setminus T_m$ is finite for every $m \in \mathbb{N}$. By maximality of $\mathcal{A}$, some $A \in \mathcal{A}$ meets $P_0$ infinitely. Then $A$ meets every $Q_m$ infinitely (since $P_0 \setminus Q_m \subseteq P_0 \setminus T_m$ is finite), so $A \in \mathcal{F}$; yet $P_0 \setminus T_0$ is finite and $T_0$ is disjoint from $A$, so $A \cap P_0$ is finite, a contradiction.
 
-*A splitting step.* Say that $\mathcal B\subseteq\mathcal A$ *captures*
-a positive set $S$ if every positive subset of $S$ has infinite support
-in $\mathcal B$. Suppose $\mathcal B$ captures the positive set $S$.
-We claim that some coordinate $n$ and some positive
-$T\subseteq S$ make both
-$$\mathcal B_0=\{A\in\mathcal B:n\notin A\},\qquad
-  \mathcal B_1=\{A\in\mathcal B:n\in A\}$$
+Because $\mathcal{F}$ is infinite, choose a sequence $(A_k)_{k \in \mathbb{N}}$ of pairwise distinct members of $\mathcal{F}$. For each $n \in \mathbb{N}$ and each $k \le n$, choose $a_{n, k} \in A_k \cap Q_n$ with $a_{n, k} > n$, and set $P = \{a_{n, k} : k \le n\}$. For each $m \in \mathbb{N}$, every $a_{n, k}$ with $n \ge m$ belongs to $Q_n \subseteq Q_m$, so $P \setminus Q_m$ is finite. For each $k \in \mathbb{N}$, the elements $a_{n, k} \in A_k \cap P$ for $n \ge k$ are unbounded, so $A_k \cap P$ is infinite; hence $P$ is positive.
+
+*A splitting step.* Say that a subfamily $\mathcal{B} \subseteq \mathcal{A}$ *captures* a positive set $S$ if $\operatorname{supp}_{\mathcal{A}}(T) \cap \mathcal{B}$ is infinite for every positive subset $T \subseteq S$. Suppose $\mathcal{B}$ captures a positive set $S$. We claim that there exist $n \in \mathbb{N}$ and a positive subset $T \subseteq S$ such that both
+$$\mathcal{B}_{n, 0} = \{A \in \mathcal{B} : n \notin A\} \qquad \text{and} \qquad \mathcal{B}_{n, 1} = \{A \in \mathcal{B} : n \in A\}$$
 capture $T$.
 
-Suppose no such choice exists. Starting with $S$, at coordinate $n$ choose
-a positive subset on which one of the two families fails to capture.
-There is a further positive subset supported by only finitely many members
-of that family. Remove those finitely many members. The resulting positive
-set has no infinite intersection with any member of the selected family.
-This gives a decreasing positive sequence. Its positive pseudointersection
-$P$ can be intersected with $S$ while remaining positive. Because
-$\mathcal B$ captures $S$, two distinct members $A,C\in\mathcal B$ meet
-$P$ infinitely. They differ at some coordinate $n$. One belongs to the
-family eliminated at step $n$, contradicting the fact that $P$ is almost
-contained in that step's set. This proves the claim.
+Suppose for a contradiction that no such pair $(n, T)$ exists. Construct a decreasing sequence $(S_n)_{n \in \mathbb{N}}$ of positive subsets of $S$ and indices $i_n \in \{0, 1\}$ recursively as follows. Set $S_0 = S$. Given a positive set $S_n \subseteq S$, our assumption gives $i_n \in \{0, 1\}$ such that $\mathcal{B}_{n, i_n}$ does not capture $S_n$; hence there is a positive subset $R_n \subseteq S_n$ whose support in $\mathcal{B}_{n, i_n}$ is finite. Let $S_{n+1} = R_n \setminus \bigcup (\operatorname{supp}_{\mathcal{A}}(R_n) \cap \mathcal{B}_{n, i_n})$. Removing finitely many members of $\mathcal{A}$ preserves positivity, so $S_{n+1} \subseteq S_n$ is positive and no member of $\mathcal{B}_{n, i_n}$ meets $S_{n+1}$ infinitely.
 
-*Countably many labels.* Starting with $\mathcal B=\mathcal A$ and
-$S=\mathbb N$, repeat the splitting step. Keep one part for the next step
-and set the other part aside as $\mathcal C_n$. This produces disjoint
-families $\mathcal C_n$ and decreasing positive underlying sets $S_n$,
-with $\mathcal C_n$ capturing $S_{n+1}$.
-Take a positive pseudointersection $Y$ of the $S_n$.
-Each $\mathcal C_n$ captures $Y$: for positive $T\subseteq Y$, the set
-$T\cap S_{n+1}$ differs from $T$ by finitely many points and is positive.
-Assign label $n$ to every member of $\mathcal C_n$, and label $0$ to
-any remaining member. Every positive subset of $Y$ then has infinitely
-many supported members of each label.
+Let $P$ be a positive pseudointersection of $(S_n)_{n \in \mathbb{N}}$. Since $P \setminus S_0$ is finite, $P \cap S$ is also a positive subset of $S$. Because $\mathcal{B}$ captures $S$, there are two distinct sets $A, C \in \operatorname{supp}_{\mathcal{A}}(P \cap S) \cap \mathcal{B}$. Since $A \ne C$, they differ at some coordinate $n \in \mathbb{N}$, so one lies in $\mathcal{B}_{n, 0}$ and the other in $\mathcal{B}_{n, 1}$; hence one of them, say $D \in \{A, C\}$, lies in $\mathcal{B}_{n, i_n}$. Because $(P \cap S) \setminus S_{n+1}$ is finite and $D \cap (P \cap S)$ is infinite, $D \cap S_{n+1}$ is infinite, contradicting the construction of $S_{n+1}$. This proves the claim.
 
-Finally restrict the family to $Y$, retaining exactly those intersections
-$A\cap Y$ that are infinite. Distinct retained members remain distinct,
-since otherwise two members of the original almost-disjoint family would
-meet infinitely. The restricted family is maximal: an infinite subset
-of $Y$ meets an original member infinitely and hence meets a retained
-member infinitely. Positivity and the labels are preserved. Enumerating
-the infinite set $Y$ by $\mathbb N$ gives the required family and labelling
-on $\mathbb N$. $\blacksquare$
+*Countably many labels.* Starting with $\mathcal{B}_0 = \mathcal{A}$ and $S_0 = \mathbb{N}$ (so $\mathcal{B}_0$ captures $S_0$), apply the splitting step inductively: given $\mathcal{B}_n$ capturing $S_n$, obtain a coordinate $k_n$ and a positive $S_{n+1} \subseteq S_n$ captured by both $\{A \in \mathcal{B}_n : k_n \notin A\}$ and $\{A \in \mathcal{B}_n : k_n \in A\}$, and set $\mathcal{C}_n$ to the first subfamily and $\mathcal{B}_{n+1}$ to the second. Then the families $\mathcal{C}_n$ are pairwise disjoint (since $\mathcal{C}_m \subseteq \mathcal{B}_{n+1}$ for $m > n$), $(S_n)_{n \in \mathbb{N}}$ is a decreasing sequence of positive sets, and each $\mathcal{C}_n$ captures $S_{n+1}$.
+
+Take a positive pseudointersection $Y$ of $(S_n)_{n \in \mathbb{N}}$. For every $n \in \mathbb{N}$ and every positive subset $T \subseteq Y$, the difference $T \setminus S_{n+1} \subseteq Y \setminus S_{n+1}$ is finite, so $T \cap S_{n+1}$ is a positive subset of $S_{n+1}$ and therefore has infinite support in $\mathcal{C}_n$; hence $T$ also has infinite support in $\mathcal{C}_n$. Assign label $L_0(A) = n$ for $A \in \mathcal{C}_n$, and $L_0(A) = 0$ for $A \in \mathcal{A} \setminus \bigcup_{n \in \mathbb{N}} \mathcal{C}_n$.
+
+Finally, restrict to $Y$ by setting $\mathcal{A}_Y = \{A \cap Y : A \in \operatorname{supp}_{\mathcal{A}}(Y)\}$. Distinct members $A, A' \in \operatorname{supp}_{\mathcal{A}}(Y)$ yield distinct sets $A \cap Y \ne A' \cap Y$ (otherwise $A \cap A' \supseteq A \cap Y$ would be infinite), so $L_0$ induces a well-defined labelling on $\mathcal{A}_Y$. The family $\mathcal{A}_Y$ is infinite because $Y$ is positive, almost disjoint because $\mathcal{A}$ is, and maximal among infinite subsets of $Y$: any infinite $B \subseteq Y$ meets some $A \in \mathcal{A}$ infinitely, which forces $A \in \operatorname{supp}_{\mathcal{A}}(Y)$ and $|B \cap (A \cap Y)| = \aleph_0$. Moreover, for any $S \subseteq Y$, the sets in $\mathcal{A}_Y$ meeting $S$ infinitely correspond bijectively to $\operatorname{supp}_{\mathcal{A}}(S)$, so if infinitely many members of $\mathcal{A}_Y$ meet $S$ infinitely then $S$ is positive and therefore meets infinitely many members of each label $n \in \mathbb{N}$. Transporting $\mathcal{A}_Y$ and its labelling along a bijection between the infinite set $Y$ and $\mathbb{N}$ gives the required family and map on $\mathbb{N}$. $\blacksquare$

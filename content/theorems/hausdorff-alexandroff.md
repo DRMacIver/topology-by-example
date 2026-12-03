@@ -14,24 +14,27 @@ ternary Cantor set.
 
 ## Proof
 
-Let $X$ be the compact metric space and $C$ the Cantor set. Cover $X$
-by finitely many nonempty compact sets of diameter less than $1$.
-Partition $C$ into the same number of nonempty clopen sets and assign
-one compact set to each part. Such finite partitions exist: sufficiently
-long binary cylinders give at least the required number of pieces,
-and any excess pieces can be combined.
+Let $X$ be a nonempty compact metric space and let $C$ be the ternary Cantor
+set (homeomorphic to $\{0, 1\}^{\mathbb{N}}$). Cover $X$ by finitely many
+closed balls of radius $1/3$, each nonempty and compact with diameter less
+than $1$. Partition $C$ into the same number of nonempty clopen sets and assign
+one compact set to each part; such a partition exists because sufficiently long
+binary cylinders split $C$ into at least the required number of nonempty clopen
+pieces, and any excess pieces can be combined.
 
-Refine each assigned compact set by a finite cover of nonempty compact
-subsets of diameter less than $1/2$, and partition its clopen domain
-part accordingly. Continue with diameters less than $1/(n+1)$. Each
-nonempty clopen subset of $C$ can again be partitioned into any prescribed
-finite number of nonempty clopen pieces, by refining its finitely many
-cylinders.
+Recursively, at stage $n \ge 1$, cover each compact set assigned at stage
+$n - 1$ by finitely many nonempty compact subsets of diameter less than
+$1/(n + 1)$, and partition its corresponding clopen part of $C$ into the same
+number of nonempty clopen pieces (again by refining its finitely many basic
+cylinders), assigning one compact subset to each piece.
 
-For $c\in C$, its nested assigned compact sets have a unique common
-point; define $f(c)$ to be this point. A sufficiently late clopen part
-around $c$ has image of arbitrarily small diameter, so $f$ is continuous.
-Given $x\in X$, choose at each stage an assigned compact set containing
-$x$ inside the previously chosen one. The corresponding nested nonempty
-compact domain parts have a common point $c$, and $f(c)=x$. Thus $f$
-is onto. $\blacksquare$
+For each $c \in C$, the nested sequence of nonempty compact sets assigned to
+the clopen parts containing $c$ has diameters tending to $0$, so in the compact
+metric space $X$ its intersection consists of a unique point $f(c) \in X$. At
+stage $n$, the clopen part containing $c$ maps into the assigned compact set of
+diameter less than $1/(n + 1)$, so $f$ is continuous. Given $x \in X$, choose
+recursively at each stage an assigned compact set containing $x$ inside the
+previously chosen one. The corresponding nested nonempty compact clopen parts
+of $C$ have a common point $c \in C$; for every $n$, both $f(c)$ and $x$ lie
+in the stage-$n$ assigned compact set of diameter less than $1/(n + 1)$, so
+$f(c) = x$. Thus $f : C \to X$ is surjective. $\blacksquare$

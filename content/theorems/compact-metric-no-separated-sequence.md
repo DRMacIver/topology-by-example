@@ -9,8 +9,8 @@ concerns:
 ---
 ## Statement
 
-Let $K$ be a compact subset of a metric space and $\varepsilon>0$. There is no sequence $(x_n)_{n\in\mathbb N}$ in $K$ with $d(x_n,x_m)\geq\varepsilon$ whenever $n\ne m$.
+Let $K$ be a compact subset of a metric space and let $\varepsilon > 0$. There is no sequence $(x_n)_{n \in \mathbb{N}}$ in $K$ with $d(x_n, x_m) \ge \varepsilon$ whenever $n \ne m$.
 
 ## Proof
 
-Compactness gives a convergent subsequence indexed by a strictly increasing map. The distances between successive terms of that subsequence tend to zero. Each is at least $\varepsilon$, a contradiction. $\blacksquare$
+Suppose such a sequence $(x_n)_{n \in \mathbb{N}}$ exists. Because $K$ is a compact metric space, it is sequentially compact, so there is a strictly increasing map $\varphi : \mathbb{N} \to \mathbb{N}$ such that $(x_{\varphi(k)})_{k \in \mathbb{N}}$ converges. Then $d(x_{\varphi(k)}, x_{\varphi(k+1)}) \to 0$ as $k \to \infty$. On the other hand, $\varphi(k) \ne \varphi(k + 1)$ for every $k$, so $d(x_{\varphi(k)}, x_{\varphi(k+1)}) \ge \varepsilon$ for all $k$, contradicting $\varepsilon > 0$. $\blacksquare$

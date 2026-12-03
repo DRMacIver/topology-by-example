@@ -8,14 +8,15 @@ references:
 ---
 ## Statement
 
-The map $n\mapsto1/(n+1)$ is a homeomorphism from the discrete space
-$\mathbb N$ onto the real subspace $\{1/n:n\geq1\}$.
+The map $n \mapsto 1/(n + 1)$ is a homeomorphism from the discrete space
+$\mathbb{N}$ onto the subspace $\{1/(n + 1) : n \in \mathbb{N}\}$ of
+$\mathbb{R}$.
 
 ## Proof
 
-The [convergent sequence with its limit](../families/fort-spaces/results/convergent-sequence.md)
-is the one-point compactification of the discrete natural numbers, with the
-point at infinity mapped to $0$ and $n$ mapped to $1/(n+1)$. Restricting this
-homeomorphism to the original natural numbers removes exactly the point $0$
-and gives the required homeomorphism onto the positive reciprocal sequence.
-$\blacksquare$
+The map $n \mapsto 1/(n + 1)$ is a bijection from $\mathbb{N}$ onto
+$A = \{1/(n + 1) : n \in \mathbb{N}\}$, and it is continuous because
+$\mathbb{N}$ is discrete. Each point $1/(n + 1) \in A$ is isolated in $A$: for
+$n = 0$ the open interval $(1/2, 2)$ meets $A$ only at $1$, and for $n \ge 1$
+the open interval $(1/(n + 2), 1/n)$ meets $A$ only at $1/(n + 1)$. Hence $A$
+is discrete, so the bijection is a homeomorphism. $\blacksquare$

@@ -60,8 +60,9 @@ discrete spaces are the
 ## Terminology
 
 The name records that $X$ is a closed subspace of $X^+$: the closed sets of $X^+$
-other than $X^+$ itself are exactly the closed sets of $X$. The *open extension* of
-$X$ instead adjoins a point whose only neighbourhood is the whole space, so that $X$
-is an open subspace and the open sets other than the whole space are exactly those
-of $X$; the open extensions of discrete spaces are the
+other than $X^+$ itself are exactly the closed sets of $X$. The
+[open extension](open-extension.md) of $X$ instead adjoins a point whose only
+neighbourhood is the whole space, so that $X$ is an open subspace and the open
+sets other than the whole space are exactly those of $X$; the open extensions of
+discrete spaces are the
 [excluded point topologies](../families/excluded-point-topologies/index.md).

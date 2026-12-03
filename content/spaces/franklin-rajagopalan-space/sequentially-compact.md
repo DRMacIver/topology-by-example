@@ -24,18 +24,20 @@ and only finitely many lie in the finite set $F$, since each value occurs
 finitely often. So all but finitely many $u_j$ lie in $B(\gamma, \mu, F)$.
 
 *All but finitely many terms are indices.* Pass to the subsequence $(w_k)$ of
-indices. We find a nondecreasing subsequence. Call $n$ a *peak* if $w_m < w_n$
-for all $m > n$. Infinitely many peaks would give a strictly decreasing
-sequence of ordinals, which is impossible. So there are only finitely many
-peaks, and every $n$ beyond all of them has some $m > n$ with $w_m \ge w_n$;
-starting beyond the peaks and choosing such $m$ repeatedly gives a
-nondecreasing subsequence $(w'_j)$. Its set
-of terms is countable, so by the theorem that
+indices. We first extract a nondecreasing subsequence. Call $n$ a *peak* if
+$w_m < w_n$ for all $m > n$. Infinitely many peaks would give a strictly
+decreasing sequence of ordinals, which is impossible. Thus there are only
+finitely many peaks, and every $n$ beyond all of them has some $m > n$ with
+$w_m \ge w_n$; starting beyond the peaks and choosing such $m$ repeatedly gives
+a nondecreasing subsequence $(w'_j)$.
+
+The set of terms of $(w'_j)$ is countable, so by the theorem that
 [every countable set of indices of a tower is bounded](../../theorems/tower-countable-sets-bounded.md)
-it has an upper bound in $\tau$, and hence, since $\tau$ is well ordered, a least
-upper bound $\lambda < \tau$. We show that $w'_j \to \lambda$. Let $B(\gamma, \lambda, F)$ be a basic
-neighbourhood of $\lambda$. Since $\gamma < \lambda$, the index $\gamma$ is not
-an upper bound of the terms (this is clear if $\gamma = -1$), so
+it has an upper bound in $\tau$, and hence, since $\tau$ is well ordered, a
+least upper bound $\lambda < \tau$. We show that $w'_j \to \lambda$. Let
+$B(\gamma, \lambda, F)$ be a basic neighbourhood of $\lambda$. Since
+$\gamma < \lambda$, the index $\gamma$ is not an upper bound of the terms
+(automatically if $\gamma = -1$, since every index is at least $0 > -1$), so
 $w'_{j_0} > \gamma$ for some $j_0$. For $j \ge j_0$ we then have
 $\gamma < w'_{j_0} \le w'_j \le \lambda$, so $w'_j \in B(\gamma, \lambda, F)$.
 $\blacksquare$

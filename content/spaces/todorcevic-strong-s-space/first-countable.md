@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.TodorcevicStrongSSpace.firstCountableTopology
 ---
-At $\beta$, the sets $B(\beta,n)$ for $n\in\mathbb N$ form a [neighbourhood basis](results/compact-clopen-basis.md). $\blacksquare$
+For every $\beta \in X$, the countable family $\{B(\beta, n) : n \in \mathbb{N}\}$ forms a [neighbourhood base at $\beta$](results/compact-clopen-basis.md), so $X$ is first countable. $\blacksquare$

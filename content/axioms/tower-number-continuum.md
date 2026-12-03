@@ -14,10 +14,11 @@ references:
 ---
 ## Statement
 
-The [tower number](tower-number-aleph-one.md) equals the continuum: $\mathfrak t=\mathfrak c$.
+The axiom **$\mathfrak{t} = \mathfrak{c}$** states that the
+[tower number](tower-number-aleph-one.md) equals the continuum:
+$\mathfrak{t} = \mathfrak{c}$, where $\mathfrak{c} = 2^{\aleph_0}$.
 
-Since [the tower number is at most continuum](../theorems/tower-number-at-most-continuum.md), the negation of this equality is $\mathfrak t<\mathfrak c$.
-
-## Consistency
-
-The equality follows from CH, because $\aleph_1\leq\mathfrak t\leq\mathfrak c$. More generally, there are models with prescribed regular cardinals $\aleph_1\leq\kappa\leq\lambda$ with $\mathfrak t=\kappa$ and $\mathfrak c=\lambda$. Taking $\kappa=\lambda=\aleph_1$ gives the equality; taking $\kappa=\aleph_1$ and $\lambda=\aleph_2$ gives its negation. Both conclusions are relative to the consistency of ZFC.
+Since [the tower number is at most the continuum](../theorems/tower-number-at-most-continuum.md),
+the negation of this equality is $\mathfrak{t} < \mathfrak{c}$. The equality
+follows from the [continuum hypothesis](ch.md), since
+[CH implies $\mathfrak{t} = \mathfrak{c}$](../theorems/ch-implies-tower-number-continuum.md).

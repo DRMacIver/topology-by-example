@@ -9,24 +9,10 @@ references:
 ---
 ## Statement
 
-A compact connected metrizable locally connected space is
-[hereditarily unicoherent](hereditary-unicoherence-inverse-limits.md)
-if and only if it contains no [simple closed curve](no-circle-unique-arcs.md).
-A *dendrite* is a nonempty compact connected metrizable locally connected
-space containing no simple closed curve.
+A compact [connected](../properties/connected.md) [metrizable](../properties/metrizable.md) [locally connected](../properties/locally-connected.md) space is [hereditarily unicoherent](hereditary-unicoherence-inverse-limits.md) if and only if it contains no [simple closed curve](no-circle-unique-arcs.md). A *dendrite* is a nonempty compact connected metrizable locally connected space containing no simple closed curve.
 
 ## Proof
 
-*Hereditary unicoherence excludes simple closed curves.* If an embedded
-circle were present, its two closed semicircles would be compact connected
-subsets whose intersection consists of two distinct points. This intersection
-is disconnected, contrary to hereditary unicoherence.
+*Hereditary unicoherence excludes simple closed curves.* If $X$ contained a subspace homeomorphic to the unit circle $S^1$, its two closed semicircles would be compact connected subsets of $X$ whose intersection consists of two distinct points. Because $X$ is metrizable (hence Hausdorff), a two-point set is disconnected, contradicting hereditary unicoherence.
 
-*Absence of simple closed curves gives hereditary unicoherence.* The space
-is [locally path connected](completely-metrizable-locally-connected-implies-locally-path-connected.md)
-and [arc connected](peano-continua-arc-connected.md). Let $A,B$ be compact
-connected subsets. Any two distinct points of $A\cap B$ can be joined by an
-arc, and each of $A$ and $B$ [contains that arc](no-circle-connected-sets-contain-arcs.md).
-Thus any two points of the intersection lie in a connected subset of the
-intersection, so the intersection is connected. Empty and singleton
-intersections are connected as well. $\blacksquare$
+*Absence of simple closed curves gives hereditary unicoherence.* If $X$ is empty, every intersection of subsets of $X$ is empty and connected. Suppose $X$ is nonempty. Because $X$ is compact and metrizable, it is completely metrizable, so it is [locally path connected](completely-metrizable-locally-connected-implies-locally-path-connected.md) and [arc connected](peano-continua-arc-connected.md). Let $A, B \subseteq X$ be compact connected subsets. If $A \cap B$ has at most one point, it is connected. Otherwise, any two distinct points $x, y \in A \cap B$ are joined by an arc in $X$, and since $X$ contains no simple closed curve, each of $A$ and $B$ [contains that arc](no-circle-connected-sets-contain-arcs.md). Thus any two points of $A \cap B$ lie in a connected subset of $A \cap B$, so $A \cap B$ is connected. $\blacksquare$

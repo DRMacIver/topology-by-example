@@ -9,17 +9,10 @@ references:
 ---
 ## Statement
 
-For a point $x$ of a compact Hausdorff space $X$,
-the *composant* $C(x)$ is the union of all proper subcontinua containing
-$x$. If $X$ is nondegenerate and connected, every $C(x)$ is dense in $X$.
+A *subcontinuum* of a space is a compact connected subset. For a point $x$ of a compact Hausdorff space $X$, the *composant* $C(x)$ is the union of all proper subcontinua of $X$ containing $x$. If $X$ is connected and has at least two points, then $C(x)$ is dense in $X$ for every $x \in X$.
 
 ## Proof
 
-Let $U$ be a nonempty open set. If $x\in U$, the proper singleton
-$\{x\}$ already gives a point of $C(x)\cap U$. Otherwise choose a
-nonempty open set $V$ with $\overline V\subseteq U$. The component $K$
-of $x$ in $X\setminus V$ is compact and connected. It is proper because
-it misses the nonempty set $V$. By
-[boundary bumping](sierpinski-theorem.md), $K$ meets $\overline V$, and
-therefore meets $U$. Since $K\subseteq C(x)$, the composant meets every
-nonempty open set. $\blacksquare$
+Let $x \in X$ and let $U \subseteq X$ be a nonempty open set. If $x \in U$, then $\{x\}$ is a proper subcontinuum of $X$ (because $X$ has at least two points), so $x \in C(x) \cap U$.
+
+Suppose instead that $x \notin U$. Pick a point $y \in U$. Because $X$ is compact and Hausdorff, it is regular, so there is an open neighbourhood $V$ of $y$ with $\overline{V} \subseteq U$. In particular $V$ is nonempty and $x \notin \overline{V}$, hence $x \in X \setminus V$. Let $K$ be the connected component of $x$ in the closed set $X \setminus V$. Then $K$ is closed in $X \setminus V$, hence closed in $X$ and compact; it is connected, contains $x$, and misses the nonempty set $V$, so $K$ is a proper subcontinuum containing $x$ and therefore $K \subseteq C(x)$. By the [boundary bumping lemma](sierpinski-theorem.md) applied to $D = X$ and the open set $V$, $K$ meets $\overline{V} \subseteq U$. Thus $C(x) \cap U$ is nonempty, proving that $C(x)$ is dense in $X$. $\blacksquare$

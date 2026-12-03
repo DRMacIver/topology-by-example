@@ -8,26 +8,18 @@ references:
 ---
 ## Statement
 
-The real subspace
-$$S=\{1/n:n\geq1\}\cup\{1+1/n:n\geq1\}$$
-is homeomorphic to the [ordinal space $[0,\omega\cdot2)$](../spaces/countable-limit-ordinal/index.md).
-In particular, the point $1\in S$ is the limit of the translated reciprocals;
-it is not isolated.
+The subspace
+$$S = \{1/n : n \ge 1\} \cup \{1 + 1/n : n \ge 1\}$$
+of $\mathbb{R}$ is homeomorphic to the [ordinal space $[0, \omega \cdot 2)$](../spaces/countable-limit-ordinal/index.md).
 
 ## Proof
 
-Write $S=L\cup U$, where
-$$L=\{1/n:n\geq2\},\qquad U=\{1\}\cup\{1+1/n:n\geq1\}.$$
-The cut at $3/4$ separates these subsets into open and closed summands.
-The lower summand $L$ is an embedded discrete copy of $\mathbb N$, obtained
-by deleting the first point of the reciprocal sequence. Translation by $1$
-identifies $U$ with the convergent reciprocal sequence together with its limit.
-Thus $S$ is homeomorphic to $\mathbb N\sqcup[0,\omega]$.
+Since $1 = 1/1$ belongs to the first set in the union, we can decompose $S = L \cup U$, where
+$$L = \{1/n : n \ge 2\}, \qquad U = \{1\} \cup \{1 + 1/n : n \ge 1\}.$$
+Every point of $L$ is at most $1/2 < 3/4$ and every point of $U$ is at least $1 > 3/4$, so the open rays $(-\infty, 3/4)$ and $(3/4, \infty)$ separate $S$ into the disjoint open summands $L$ and $U$.
 
-In $[0,\omega\cdot2)$, the compact initial segment $[0,\omega]$ and the
-remaining points $\omega+n+1$, for $n\in\mathbb N$, are disjoint open
-summands. Every point of the second summand is a successor ordinal and hence
-isolated. The map that is the identity on $[0,\omega]$ and sends $n$ to
-$\omega+n+1$ identifies $[0,\omega]\sqcup\mathbb N$ with the whole ordinal
-space. Combining this map with the preceding decomposition proves the result.
-$\blacksquare$
+In $L$, each point $1/n$ ($n \ge 2$) is isolated in $S$, so $L$ is homeomorphic to the discrete space $\mathbb{N}$. Translation by $1$ maps $\{0\} \cup \{1/n : n \ge 1\}$ homeomorphically onto $U$, identifying $U$ with the convergent sequence together with its limit, which is homeomorphic to the compact ordinal space $[0, \omega]$ (with $1$ corresponding to $\omega$). Hence $S$ is homeomorphic to $\mathbb{N} \sqcup [0, \omega]$.
+
+In $[0, \omega \cdot 2)$, the initial segment $[0, \omega] = [0, \omega + 1)$ and its complement $\{\omega + n + 1 : n \in \mathbb{N}\}$ are disjoint open subsets covering the space. Each point $\omega + n + 1$ is a successor ordinal and therefore isolated in $[0, \omega \cdot 2)$, so sending $n \in \mathbb{N}$ to $\omega + n + 1$ and acting as the identity on $[0, \omega]$ defines a homeomorphism $[0, \omega] \sqcup \mathbb{N} \to [0, \omega \cdot 2)$. Composing with the homeomorphism $S \cong \mathbb{N} \sqcup [0, \omega] \cong [0, \omega] \sqcup \mathbb{N}$ gives the required homeomorphism $S \cong [0, \omega \cdot 2)$. $\blacksquare$
+
+In particular, the point $1 \in S$ corresponds to $\omega$ and is the unique non-isolated point of $S$, being the limit of the sequence $(1 + 1/n)_{n \ge 1}$.

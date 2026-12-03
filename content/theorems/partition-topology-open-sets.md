@@ -8,16 +8,10 @@ references:
 ---
 ## Statement
 
-Let $\sim$ be an equivalence relation on $X$, and give $X$ the topology
-induced by the quotient map to the discrete set $X/{\sim}$. A set $U\subseteq X$
-is open exactly when
-$$x\in U\text{ and }x\sim y\quad\Longrightarrow\quad y\in U.$$
-These are precisely the unions of equivalence classes.
+Let $\sim$ be an equivalence relation on a set $X$, and give $X$ the topology induced by the quotient map $q : X \to X/{\sim}$ to the discrete space $X/{\sim}$. A subset $U \subseteq X$ is open if and only if
+$$x \in U \text{ and } x \sim y \quad \Longrightarrow \quad y \in U,$$
+that is, precisely when $U$ is a union of equivalence classes.
 
 ## Proof
 
-A preimage of a subset of the quotient contains either every point of an
-equivalence class or none of them. Conversely, if $U$ satisfies the stated
-condition, it is the preimage of its image in the quotient, and this image
-is open in the discrete topology. This proves the characterization.
-$\blacksquare$
+If $U = q^{-1}(S)$ for some $S \subseteq X/{\sim}$, then $x \in U$ and $x \sim y$ imply $q(y) = q(x) \in S$, hence $y \in U$. Conversely, if $U$ satisfies the condition, then $U = q^{-1}(q(U))$, and $q(U)$ is open in the discrete space $X/{\sim}$, so $U$ is open in the induced topology. $\blacksquare$

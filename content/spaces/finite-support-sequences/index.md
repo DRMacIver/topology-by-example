@@ -13,9 +13,7 @@ forms:
 ---
 ## Definition
 
-Let $E$ be the real vector space of sequences $(x_n)_{n\in\mathbb N}$ for which
-$x_n=0$ for all sufficiently large $n$. Give $E$ the subspace topology inherited
-from the product $\mathbb R^{\mathbb N}$.
+The space of **eventually-zero real sequences** is the linear subspace $E$ of $\mathbb{R}^{\mathbb{N}}$ consisting of all sequences $(x_n)_{n \in \mathbb{N}}$ for which $x_n = 0$ for all sufficiently large $n$, endowed with the subspace topology inherited from the product $\mathbb{R}^{\mathbb{N}}$.
 
 ## Description
 

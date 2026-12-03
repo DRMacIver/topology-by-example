@@ -6,4 +6,4 @@ references:
 - source: rudin-1971-dowker
   locator: §IV.4, pp. 184–186
 ---
-The [realcompactification](../rudin-realcompactification/results/hewitt-identification.md) contains the original space densely and [properly](../rudin-realcompactification/results/proper-extension.md). If the original space were realcompact, its real evaluation image would be closed, so its Hewitt realcompactification would contain no further points. $\blacksquare$
+Let $Y$ be [Rudin’s realcompactification](../rudin-realcompactification/index.md) of $X$. By the [identification with the Hewitt realcompactification](../rudin-realcompactification/results/hewitt-identification.md), there is a homeomorphism from $Y$ onto the closure $\overline{e_X(X)}$ of the image of $X$ under the evaluation map $e_X : X \to \mathbb{R}^{C(X, \mathbb{R})}$ sending each $x \in X$ to $e_X(x)$. Because $Y$ contains $X$ [properly](../rudin-realcompactification/results/proper-extension.md), $e_X(X)$ is not closed in $\mathbb{R}^{C(X, \mathbb{R})}$. Hence $e_X$ is not a closed embedding, so $X$ is not [realcompact](../../properties/realcompact.md). $\blacksquare$

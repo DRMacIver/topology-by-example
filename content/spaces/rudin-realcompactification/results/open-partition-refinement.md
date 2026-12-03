@@ -8,16 +8,24 @@ references:
 ---
 ## Statement
 
-Every open cover of $Y$ has a subordinate partition into open sets.
+Every open cover of $Y$ has a subordinate partition of $Y$ into open sets.
 
 ## Proof
 
-Fix an open cover $\mathcal C$. Call an open set *good* if it lies in a member of $\mathcal C$. For each nonempty open set $U$, put $t_U(n)=\sup\{x(n):x\in U\}$. These ordinal ranks are monotone under inclusion. Each $t_U(n)$ is a nonzero limit ordinal.
+Fix an open cover $\mathcal{C}$ of $Y$. Call an open subset of $Y$ *good* if it is contained in some member of $\mathcal{C}$. For each nonempty open set $U \subseteq Y$, define its coordinatewise supremum $t_U$ by $t_U(n) = \sup\{x(n) : x \in U\}$ for $n \ge 1$. Each $t_U(n)$ is a nonzero limit ordinal at most $\omega_n$, and $U \subseteq V$ implies $t_U(n) \le t_V(n)$ for all $n \ge 1$.
 
-We first partition $U$ into open pieces so that every piece which is not good has smaller rank in at least one coordinate. If some $t_U(n)$ has countable cofinality, choose a countable cofinal sequence below it and assign each point to the first upper cut containing its $n$th coordinate. These disjoint clopen strips cover $U$: no point can have its $n$th coordinate equal to the countable-cofinality endpoint. Each strip has strictly smaller $n$th rank.
+*Step 1: local refinement.* Given a nonempty open set $U \subseteq Y$, we partition $U$ into pairwise disjoint open subsets such that every piece $V$ that is not good satisfies $t_V(n) < t_U(n)$ for some $n \ge 1$.
 
-Otherwise all $t_U(n)$ have uncountable cofinality, so $t_U\in Y$. Choose a cover member containing $t_U$ and a box $(a,t_U]$ inside that member. Partition $U$ according to the truth values of $x(n)\leq a(n)$ for all $n$. These pieces are open, since the coordinate cuts are clopen and $Y$ is a P-space. The piece on which all inequalities fail lies in $(a,t_U]$ and is good. Every other piece has its rank in some coordinate at most $a(n)<t_U(n)$.
+If some $t_U(n)$ has countable cofinality, choose a strictly increasing cofinal sequence $(\alpha_k)_{k \in \mathbb{N}}$ in $t_U(n)$ with $\alpha_0 = 0$. No point $x \in U$ has $x(n) = t_U(n)$ because $\operatorname{cf}(x(n)) > \aleph_0$, so the sets $U_k = \{x \in U : \alpha_k < x(n) \le \alpha_{k+1}\}$ form a partition of $U$ into open sets, each with $t_{U_k}(n) \le \alpha_{k+1} < t_U(n)$.
 
-Starting with $Y$, refine its open partition by this procedure, and take common refinements at each countable limit stage. The P-space property keeps all cells open. For a fixed point, the rank in each coordinate is nonincreasing along the countable ordinal stages. Each coordinate attains its least rank; the countably many first attainment stages are bounded by a countable ordinal. Beyond that bound no coordinate rank can decrease, so the point's next cell is good.
+Otherwise, $\operatorname{cf}(t_U(n)) > \aleph_0$ for every $n \ge 1$, so $t_U \in Y$. Choose a member of $\mathcal{C}$ containing $t_U$ and a basic box $(a, t_U]$ inside it, with $a(n) < t_U(n)$ for all $n \ge 1$. For each subset $S \subseteq \{1, 2, \dots\}$, let
+$$
+U_S = \{x \in U : x(n) \le a(n) \text{ for } n \in S,\; x(n) > a(n) \text{ for } n \notin S\}.
+$$
+Each coordinate cut $\{x \in Y : x(n) \le a(n)\}$ and its complement are open, so every $U_S$ is open because $Y$ is a [P-space](../p-space.md). The sets $U_S$ partition $U$. The piece $U_\emptyset$ lies inside $(a, t_U]$ and is therefore good, while every nonempty $S$ has some $n \in S$ giving $t_{U_S}(n) \le a(n) < t_U(n)$.
 
-For each point choose its first good cell. Two chosen cells that meet are nested, since they come from successive partitions. If their first-good stages differed, the point choosing the later cell already lay in the earlier good cell, a contradiction. Thus intersecting chosen cells coincide. They form the required open partition. $\blacksquare$
+*Step 2: refinement through $\omega_1$.* Recursively define an open partition $\mathcal{P}_\alpha$ of $Y$ for each ordinal $\alpha < \omega_1$, writing $P_\alpha(x)$ for the unique cell of $\mathcal{P}_\alpha$ containing $x \in Y$. Start with $\mathcal{P}_0 = \{Y\}$. Given $\mathcal{P}_\beta$ for all $\beta < \alpha$, first form the common refinement whose cell at $x$ is $V_\alpha(x) = \bigcap_{\beta < \alpha} P_\beta(x)$; since $\alpha < \omega_1$ is countable and $Y$ is a P-space, each $V_\alpha(x)$ is open, and these sets partition $Y$. Then apply Step 1 to each cell $V_\alpha(x)$ to obtain $\mathcal{P}_\alpha$.
+
+Fix $x \in Y$. For each $n \ge 1$, the ordinals $t_{P_\alpha(x)}(n)$ ($\alpha < \omega_1$) are nonincreasing and therefore attain a minimum at some $\alpha_n < \omega_1$. Choose $\beta < \omega_1$ above every $\alpha_n$, and put $\gamma = \beta + 1$. Then $t_{P_\gamma(x)}(n) = t_{P_\beta(x)}(n)$ for all $n \ge 1$, so by Step 1 the cell $P_\gamma(x)$ must be good.
+
+*Step 3: collecting first good cells.* For each $x \in Y$, let $\alpha(x) < \omega_1$ be the least ordinal such that $P_{\alpha(x)}(x)$ is good, and set $G(x) = P_{\alpha(x)}(x)$. Suppose $G(x)$ and $G(y)$ intersect. Exchanging the roles of $x$ and $y$ if necessary, assume $\alpha(x) \le \alpha(y)$. Since $\mathcal{P}_{\alpha(y)}$ refines $\mathcal{P}_{\alpha(x)}$, the intersecting cells satisfy $G(y) \subseteq G(x)$, so $y \in G(x) = P_{\alpha(x)}(y)$. Because $G(x)$ is good, minimality of $\alpha(y)$ gives $\alpha(y) \le \alpha(x)$, whence $\alpha(x) = \alpha(y)$ and $G(x) = G(y)$. Thus the distinct sets $G(x)$ form a subordinate open partition of $Y$. $\blacksquare$

@@ -9,8 +9,8 @@ status: lean
 ---
 ## Statement
 
-If $X$ is second countable, its uniform-height cone is second countable.
+If $X$ is [second countable](../properties/second-countable.md), then its [uniform-height cone](../operators/uniform-cone.md) $C_u(X)$ is second countable.
 
 ## Proof
 
-Take a countable basis of $X\times(0,1]$. Its images in the cone, together with the strips of positive rational height, form a countable basis. Every neighbourhood of the apex contains one of these strips. $\blacksquare$
+Because both $X$ and $(0, 1]$ are second countable, the open cylinder $X \times (0, 1]$ has a countable open base $\mathcal{B}$. Adjoining the open strips $\{v\} \cup (X \times (0, q))$ for all positive rational $q$ yields a countable collection of open subsets of $C_u(X)$. Every open set in $C_u(X)$ containing a positive-height point contains a member of $\mathcal{B}$ around that point, and every open neighbourhood of the apex $v$ contains a strip of some positive rational height $q$. Hence this countable collection is a base for $C_u(X)$. $\blacksquare$

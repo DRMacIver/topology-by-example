@@ -7,10 +7,10 @@ references:
 ---
 ## Statement
 
-The space has cardinality $\aleph_1=\mathfrak c$.
+The space $X$ has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-Its underlying set is $\omega_1\times\mathbb N$, of cardinality $\aleph_1$.
-[Diamond implies CH](../../../theorems/diamond-implies-ch.md), giving
-$\aleph_1=\mathfrak c$. $\blacksquare$
+The underlying set $\omega_1 \times \mathbb{N}$ has cardinality $\aleph_1$.
+Since [the diamond principle implies the continuum hypothesis](../../../theorems/diamond-implies-ch.md),
+$\aleph_1 = \mathfrak{c}$. $\blacksquare$

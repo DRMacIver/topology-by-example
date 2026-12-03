@@ -12,12 +12,6 @@ Every metrizable space has a [σ-locally finite base](../properties/sigma-locall
 
 ## Proof
 
-Choose a compatible metric. For each natural number $n$, cover the space by balls
-of radius $1/(n+1)$. [Paracompactness](metrizable-implies-paracompact.md) supplies a locally finite open refinement
-$\mathcal B_n$ of this cover. Every member of $\mathcal B_n$ has diameter at most
-$2/(n+1)$.
+Choose a metric $d$ compatible with the topology of $X$. For each $n \in \mathbb{N}$, the family $\{B(y, 1/(n+1)) : y \in X\}$ is an open cover of $X$. Because every [metrizable space is paracompact](metrizable-implies-paracompact.md), this cover has a locally finite open refinement $\mathcal{B}_n$. Each $V \in \mathcal{B}_n$ lies inside some ball of radius $1/(n+1)$, so by the triangle inequality any two points of $V$ have distance strictly less than $2/(n+1)$.
 
-The union of these families is a base. Given a point $x$ in an open set $U$,
-choose $\varepsilon>0$ with $B(x,\varepsilon)\subseteq U$, and then choose $n$
-with $2/(n+1)<\varepsilon$. A member of $\mathcal B_n$ containing $x$ is contained
-in $B(x,\varepsilon)$, and hence in $U$. $\blacksquare$
+The countable union $\mathcal{B} = \bigcup_{n \in \mathbb{N}} \mathcal{B}_n$ is a $\sigma$-locally finite family of open sets. To see that $\mathcal{B}$ is a base, let $x \in U$ with $U$ open. Choose $\varepsilon > 0$ such that $B(x, \varepsilon) \subseteq U$, and choose $n \in \mathbb{N}$ with $2/(n+1) \le \varepsilon$. Since $\mathcal{B}_n$ covers $X$, some $V \in \mathcal{B}_n$ contains $x$; then every $z \in V$ satisfies $d(x, z) < 2/(n+1) \le \varepsilon$, so $x \in V \subseteq B(x, \varepsilon) \subseteq U$. $\blacksquare$

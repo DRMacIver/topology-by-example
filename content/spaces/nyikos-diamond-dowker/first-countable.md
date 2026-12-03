@@ -7,6 +7,8 @@ references:
 ---
 ## Proof
 
-At an initial point the singleton is a neighbourhood basis. At every later
-point the sets $V_r$, $r\in\mathbb N$, form a descending neighbourhood basis.
-These same sets remain a neighbourhood basis in every later stage and in $X$. $\blacksquare$
+By the [compact clopen neighbourhood basis theorem](results/compact-clopen-bases.md),
+the countable family $\{V_r(x) : r \in \mathbb{N}\}$ is a neighbourhood basis
+at every point $x \in X$ (consisting of the singleton $\{x\}$ for points in the
+initial block $X_\omega$, and the descending sets $V_r(\lambda + p, q)$ for
+points added at a successor stage). Hence $X$ is first countable. $\blacksquare$

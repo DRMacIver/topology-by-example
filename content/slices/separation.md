@@ -23,7 +23,7 @@ This study considers nine separation properties together:
 [completely regular](../properties/completely-regular.md),
 [normal](../properties/normal.md),
 [completely normal](../properties/completely-normal.md) and
-[perfectly normal](../properties/perfectly-normal.md). This study determines which of the $2^9 = 512$ combinations of these
+[perfectly normal](../properties/perfectly-normal.md). It determines which of the $2^9 = 512$ combinations of these
 properties occur in a topological space.
 
 ## The implications
@@ -65,11 +65,12 @@ way from the combinations of the following ten spaces:
 
 - the [one-point space](../spaces/one-point-space/index.md), which has all nine
   properties;
-- the [first uncountable ordinal](../spaces/omega-one/index.md): completely
-  normal, and so each of the other properties, but not perfectly normal;
+- the [first uncountable ordinal](../spaces/omega-one/index.md): T₀, T₁,
+  Hausdorff, Urysohn, regular, completely regular, normal and completely normal,
+  but not perfectly normal;
 - the [one-point compactification of the rational sequence topology](../spaces/rational-sequence-compactification/index.md):
-  normal and completely regular, and so T₀, T₁, Hausdorff, Urysohn and regular,
-  but not completely normal and not perfectly normal;
+  T₀, T₁, Hausdorff, Urysohn, regular, completely regular and normal, but not
+  completely normal and not perfectly normal;
 - the [rational sequence topology](../spaces/rational-sequence-topology/index.md):
   T₀, T₁, Hausdorff, Urysohn, regular and completely regular, but not normal,
   not completely normal and not perfectly normal;

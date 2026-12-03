@@ -10,16 +10,10 @@ lean_proof: "fun _ _ ↦ TopologyByExample.OpenExtension.biconnectedSpace_of_ope
 ---
 ## Statement
 
-If $X$ is [connected](../properties/connected.md) and its
-[open extension](../operators/open-extension.md) is
-[biconnected](../properties/biconnected.md), then $X$ is biconnected.
+If $X$ is [connected](../properties/connected.md) and its [open extension](../operators/open-extension.md) is [biconnected](../properties/biconnected.md), then $X$ is biconnected.
 
 ## Proof
 
-Write $p$ for the added point. Suppose $X=A\cup B$ is a partition into two
-connected sets, each with at least two points. The inclusion of $X$ into its
-open extension preserves connectedness. Every neighbourhood of $p$ meets the
-nonempty set $B$, so $p\in\overline B$. Thus $B\cup\{p\}$ is connected, since it lies
-[between a connected set and its closure](preconnected-between-closure.md).
-The sets $A$ and $B\cup\{p\}$ partition the extension into two connected sets,
-each with at least two points, contradicting biconnectedness. $\blacksquare$
+Write $X^*$ for the open extension of $X$ and $p$ for the added point. Because $X$ is connected by hypothesis, suppose for a contradiction that $X = A \cup B$ is a partition of $X$ into two disjoint connected subsets, each having at least two points.
+
+Under the continuous inclusion $X \hookrightarrow X^*$, the sets $A$ and $B$ remain connected in $X^*$. Because the only open neighbourhood of $p$ in $X^*$ is the whole space $X^*$ and $B$ is nonempty, every neighbourhood of $p$ meets $B$, so $p \in \overline{B}$. Lying [between the connected set $B$ and its closure](preconnected-between-closure.md), the set $B \cup \{p\}$ is connected. Thus $A$ and $B \cup \{p\}$ partition $X^*$ into two disjoint connected subsets, each with at least two points, contradicting the biconnectedness of $X^*$. $\blacksquare$

@@ -9,71 +9,28 @@ references:
 ---
 ## Proof
 
-Let $A,B$ be disjoint closed subsets of $X$.
+Let $A$ and $B$ be disjoint closed subsets of $X$.
 
-*One of these sets meets only boundedly many added intervals.* Suppose a
-closed set $F$ meets uncountably many intervals $I_\alpha$. Cover $[0,1)$
-by countably many compact intervals. For some compact interval $K$ and some
-level $n$, uncountably many indices $\alpha\in S_n$ satisfy
-$F\cap(\{\alpha\}\times K)\ne\varnothing$.
+*One of $A$ and $B$ meets only boundedly many attached intervals.* Suppose a closed set $F \subseteq X$ meets uncountably many attached intervals $I_\alpha$. Covering $[0, 1)$ by countably many compact intervals $[0, 1 - 1/(k + 2)]$, there exist a compact interval $K \subseteq [0, 1)$ and a level $n \in \mathbb{N}$ such that uncountably many indices $\alpha \in S_n$ satisfy $F \cap (\{\alpha\} \times K) \ne \emptyset$.
 
-Club guessing produces a club of limits whose ladders meet those indices
-cofinally. At each such limit $\beta\in S_{n+1}$, every neighbourhood of
-$o_\beta$ contains the copies of $K$ on all sufficiently late selected
-ladder intervals. It therefore meets $F$, so $o_\beta\in F$.
-Consequently $F\cap O$ is uncountable, where $O$ is the origin set.
+Club guessing produces a club of nonzero limit ordinals whose ladders meet this set of indices cofinally. At each limit ordinal $\beta \in S_{n+1}$ in this club, every neighbourhood of $o_\beta$ contains $\{\gamma\} \times K$ for all sufficiently late active ladder indices $\gamma \in R_\beta \cap S_n$, and therefore meets $F$. Since $F$ is closed, $o_\beta \in F$. Hence $F \cap O$ is uncountable, where $O = \{o_\alpha : 0 < \alpha < \omega_1\}$ is the origin subspace.
 
-The proof of [failure of countable metacompactness](countably-metacompact.md)
-shows that two uncountable closed subsets of $O$ intersect. Thus $A$ and
-$B$ cannot both meet uncountably many added intervals. Exchange their names
-if necessary, so that all intervals met by $A$ have indices below some
-$\gamma<\omega_1$.
+The proof of [failure of countable metacompactness](countably-metacompact.md) shows that any two uncountable closed subsets of $O$ intersect. Thus $A$ and $B$ cannot both meet uncountably many attached intervals. Exchanging the roles of $A$ and $B$ if necessary, assume that every attached interval met by $A$ has index below some $\gamma < \omega_1$.
 
-*The set $A$ has a uniform height bound outside a bounded part of the strip.*
-For every $\alpha>\gamma$, the origin $o_\alpha$ is outside $A$.
-The central vertical $(c_\alpha,t)$ converges to $o_\alpha$ as $t\to1$,
-so a final portion of that vertical misses $A$.
+*$A$ has a uniform height bound outside a bounded part of the strip.* For every $\alpha > \gamma$, the origin $o_\alpha$ lies outside $A$. Since the central vertical segment $\{(c_\alpha, t) : t \in (0, 1)\}$ converges to $o_\alpha$ as $t \to 1$, a final portion of that segment misses $A$.
 
-Suppose, nevertheless, that for every rational $q\in(0,1)$ the projection
-of $A\cap(L\times(q,1))$ onto $L$ were unbounded. Cover $(q,1)$ by
-countably many compact intervals. Some compact vertical slab still has
-unbounded projection, since countably many bounded subsets of the long ray
-have bounded union. Its intersection with $A$ is closed in that slab, so its
-projection is closed. A closed unbounded subset of the long ray contains
-$c_\alpha$ for a club of ordinals $\alpha$: alternately choose points of
-the set and later ordinal cuts, then take their common supremum.
+Suppose, for contradiction, that for every rational $q \in (0, 1)$ the projection of $A \cap (L \times (q, 1))$ onto $L$ were unbounded. Covering $(q, 1)$ by countably many compact subintervals, some compact horizontal slab $L \times [a, b] \subseteq L \times (q, 1)$ has intersection with $A$ whose projection onto $L$ is unbounded, since countably many bounded subsets of $L$ have bounded union. Because $[a, b]$ is compact, this projection is closed in $L$. Any closed unbounded subset of $L$ contains $c_\alpha$ for a club of ordinals $\alpha < \omega_1$: alternately choose points of the set and later ordinal cuts $c_\beta$, then take their common supremum.
 
-Intersect these clubs over the rational $q$, and choose an ordinal
-$\alpha>\gamma$ in the intersection. The vertical at $c_\alpha$ meets
-$A$ above every rational height below $1$, contradicting its final portion
-missing $A$. Hence there are $\delta<\omega_1$ and $q<1$ such that
+Intersecting these clubs over all rational $q \in (0, 1)$ yields a club; pick an ordinal $\alpha > \gamma$ in the intersection. Then the vertical segment $\{c_\alpha\} \times (0, 1)$ meets $A$ above every rational height below $1$, contradicting that its final portion misses $A$. Hence there exist $\delta < \omega_1$ (taken above $\gamma$) and $q \in (0, 1)$ such that
 $$
-A\subseteq\{p:\pi_1(p)\le c_\delta\}
-\cup\{p:\pi_2(p)\le q\}.
+A \subseteq \{p \in X : \pi_1(p) \le c_\delta\} \cup \{p \in X : \pi_2(p) \le q\},
 $$
-Here $\pi_1,\pi_2$ are the longitude and height coordinates of the
-continuous map $\pi$ in the definition; increase $\delta$ to include all
-the intervals met by $A$.
+where $\pi = (\pi_1, \pi_2) : X \to \overline{L} \times (0, 1]$ is the continuous projection from the definition.
 
-*The set $A$ lies inside a closed normal neighbourhood.* Choose
-$\delta'>\delta$ and $q<e<1$. Put
+*$A$ lies inside the interior of a closed normal subset.* Choose $\delta' > \delta$ and $q < e < 1$, and put
 $$
-N_1=\{p:\pi_1(p)\le c_{\delta'}\},\qquad
-N_2=\{p:\pi_2(p)\le e\},\qquad N=N_1\cup N_2.
+N_1 = \{p \in X : \pi_1(p) \le c_{\delta'}\}, \qquad N_2 = \{p \in X : \pi_2(p) \le e\}, \qquad N = N_1 \cup N_2.
 $$
-Both sets are closed, and the strict inequalities give
-$A\subseteq\operatorname{int}_X N$.
-The first lies as a closed subspace of a plane stage, so it is normal.
-The second is a closed lower band of the original strip. That strip is
-normal: it is homeomorphic to $L\times\mathbb R$, and $L$ is normal and
-[countably paracompact](../open-long-ray/countably-paracompact.md), so the
-[normal product theorem](../../theorems/normal-countably-paracompact-real-product.md)
-applies. Thus $N_2$ is normal. The
-[finite closed cover by $N_1,N_2$](../../theorems/normal-locally-finite-closed-cover.md)
-makes $N$ normal.
+By continuity of $\pi$, both $N_1$ and $N_2$ are closed in $X$, and the strict inequalities give $A \subseteq \operatorname{int}_X(N)$. The set $N_1$ is a closed subspace of the open stage $X_{\delta'} \cong \mathbb{R}^2$, so $N_1$ is normal. The set $N_2 = L \times (0, e]$ is a closed subset of the open long strip $L \times (0, 1)$, which is homeomorphic to $L \times \mathbb{R}$. Since $L$ is normal (as a linearly ordered space) and [countably paracompact](../open-long-ray/countably-paracompact.md), $L \times \mathbb{R}$ is normal because [the product of a normal countably paracompact space with $\mathbb{R}$ is normal](../../theorems/normal-countably-paracompact-real-product.md), so $N_2$ is normal. By the theorem that [a space with a locally finite closed cover by normal subspaces is normal](../../theorems/normal-locally-finite-closed-cover.md), $N = N_1 \cup N_2$ is normal.
 
-In $N$, choose an open set $V$ containing $A$ whose closure lies in
-$\operatorname{int}_X N\setminus B$. Since $V$ lies in the interior of
-$N$, it is open in $X$. Since $N$ is closed, its closure in $X$ equals
-its closure in $N$. Therefore $V$ and $X\setminus\overline V$ are
-disjoint open neighbourhoods of $A$ and $B$. $\blacksquare$
+In the normal space $N$, the closed sets $A$ and $N \setminus (\operatorname{int}_X(N) \setminus B)$ are disjoint, so there is an open subset $V$ of $N$ containing $A$ whose closure $\overline{V}^N$ in $N$ lies in $\operatorname{int}_X(N) \setminus B$. Since $V \subseteq \operatorname{int}_X(N)$, $V$ is open in $X$; since $N$ is closed in $X$, $\overline{V}^X = \overline{V}^N$ is disjoint from $B$. Therefore $V$ and $X \setminus \overline{V}^X$ are disjoint open neighbourhoods of $A$ and $B$ in $X$. $\blacksquare$

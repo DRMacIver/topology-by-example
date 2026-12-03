@@ -9,15 +9,8 @@ references:
 ---
 ## Statement
 
-Every nonempty compact connected subset of a
-[dendrite](dendrite-hereditary-unicoherence.md) is a dendrite.
+Every nonempty compact connected subset of a [dendrite](dendrite-hereditary-unicoherence.md) is a dendrite.
 
 ## Proof
 
-Let $K$ be such a subset of a dendrite $X$. It is nonempty, compact,
-connected and metrizable. By the
-[hereditary-unicoherence characterization](dendrite-hereditary-unicoherence.md),
-$X$ is hereditarily unicoherent. Its compact connected subsets are
-[locally connected](hereditarily-unicoherent-subcontinua-locally-connected.md),
-so $K$ is locally connected. A simple closed curve in $K$ would also be
-one in $X$. Hence $K$ is a dendrite. $\blacksquare$
+Let $K$ be a nonempty compact connected subset of a dendrite $X$. Then $K$ is metrizable as a subspace of the metrizable space $X$. By the [hereditary-unicoherence characterisation of dendrites](dendrite-hereditary-unicoherence.md), $X$ is hereditarily unicoherent, so every compact connected subset of $X$ is [locally connected](hereditarily-unicoherent-subcontinua-locally-connected.md); in particular, $K$ is locally connected. Any simple closed curve in $K$ would also be a simple closed curve in $X$, so $K$ contains none. Hence $K$ is a dendrite. $\blacksquare$

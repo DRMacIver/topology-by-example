@@ -3,9 +3,14 @@ value: false
 status: lean
 lean: TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
 ---
-The first projection of a continuous path is constant, because its target is
-discrete and the interval is connected. Thus every path lies in one two-point
-block, so no nonconstant path can be injective. Every arc-connected subset
-therefore has at most one point. But no singleton is open: a neighbourhood of
-either point of a block contains both points. Consequently no point has a
-basis of open arc-connected neighbourhoods. $\blacksquare$
+Let $\gamma : I \to \mathbb{R} \times \{0, 1\}$ be any continuous path. Its composition with the
+first projection into the discrete space $\mathbb{R}$ is continuous on the connected interval
+$I$, and is therefore constant. Hence $\gamma(I)$ lies inside a single two-point block
+$\{x\} \times \{0, 1\}$. Since $I$ is infinite and $\{x\} \times \{0, 1\}$ has only two
+points, $\gamma$ cannot be injective.
+
+Thus no two distinct points can be joined by an injective continuous path, so every
+[arc-connected](../../properties/arc-connected.md) subset has at most one point. On the other
+hand, every nonempty open set is a union of two-point blocks and therefore contains at least
+two points. Consequently no point has an open arc-connected neighbourhood, and the space is
+not locally arc connected. $\blacksquare$

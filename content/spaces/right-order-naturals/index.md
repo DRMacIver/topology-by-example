@@ -32,5 +32,5 @@ The space is [compact](../../families/right-order-topologies/values/compact.md),
 least element, and [first countable](../../families/right-order-topologies/values/first-countable.md),
 being countable. Yet it is
 [meagre in itself](../../families/right-order-topologies/values/not-second-category.md): it is the
-union of the countably many closed rays $(\leftarrow, x]$, $x \in X$, each nowhere dense since some
+union of the countably many closed rays $\{y \in X : y \le x\}$, $x \in X$, each nowhere dense since some
 point lies above it. So it is a compact space that is not of second category.

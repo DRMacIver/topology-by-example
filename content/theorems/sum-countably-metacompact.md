@@ -16,12 +16,9 @@ both $X$ and $Y$ are countably metacompact.
 ## Proof
 
 *If both summands are countably metacompact.* Restrict a countable open cover
-of $X \sqcup Y$ to each summand and choose point-finite open refinements there.
-The summands are open, so every member of the combined refinement is open in the sum.
-This refinement covers the sum and refines the original cover. Each point belongs to only
-one summand and therefore to finitely many members of this refinement.
+of $X \sqcup Y$ to each summand and choose point-finite open refinements in $X$ and in $Y$.
+Since both summands are open in $X \sqcup Y$, every member of the combined refinement is open in the sum.
+This combined family covers $X \sqcup Y$ and refines the original cover; each point belongs to only
+one summand and therefore to only finitely many members of the refinement.
 
-*If the sum is countably metacompact.* Each summand is closed in the sum. Countable metacompactness is
-inherited by closed subspaces: extend a countable open cover of a closed
-subspace to ambient open sets, add its open complement, take a point-finite
-open refinement, restrict it to the subspace, and discard empty traces. $\blacksquare$
+*If the sum is countably metacompact.* Each summand is closed in $X \sqcup Y$, so both summands are countably metacompact because [closed subspaces of countably metacompact spaces are countably metacompact](closed-subspace-countably-metacompact.md). $\blacksquare$

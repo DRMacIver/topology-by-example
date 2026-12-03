@@ -8,21 +8,12 @@ concerns:
 ---
 ## Statement
 
-Let $e:\mathbb R^2\to X$ be a map such that $x\mapsto e(x,y)$ and
-$y\mapsto e(x,y)$ are continuous for every fixed coordinate. If
-$X=\bigcup_n C_n$, with each $C_n$ closed, then some $e^{-1}(C_n)$ contains
-a nonempty open rectangle.
+Let $X$ be a topological space, and let $e : \mathbb{R}^2 \to X$ be a map such that $x \mapsto e(x, y)$ is continuous for every $y \in \mathbb{R}$ and $y \mapsto e(x, y)$ is continuous for every $x \in \mathbb{R}$. If $X = \bigcup_{n \in \mathbb{N}} C_n$ with each $C_n$ closed in $X$, then there exist $n \in \mathbb{N}$ and nonempty open subsets $U, V \subseteq \mathbb{R}$ such that $U \times V \subseteq e^{-1}(C_n)$.
 
 ## Proof
 
-For each $x$, the closed sets $\{y:e(x,y)\in C_n\}$ cover $\mathbb R$.
-The Baire category theorem gives an index $n$ and a nonempty interval $J$
-with rational endpoints such that $e(x,y)\in C_n$ for every $y\in J$.
+For each fixed $x \in \mathbb{R}$, the vertical map $y \mapsto e(x, y)$ is continuous, so the sets $\{y \in \mathbb{R} : e(x, y) \in C_n\}$ ($n \in \mathbb{N}$) form a countable closed cover of $\mathbb{R}$. By the Baire category theorem, some $\{y \in \mathbb{R} : e(x, y) \in C_n\}$ has nonempty interior, and therefore contains a nonempty open interval $J$ with rational endpoints.
 
-For each such pair $(n,J)$, put
-$$E_{n,J}=\{x:e(x,y)\in C_n\text{ for every }y\in J\}.$$
-These sets are closed, being intersections of inverse images under the
-continuous horizontal maps. They form a countable cover of $\mathbb R$.
-A second application of the Baire category theorem gives a nonempty open
-set $U\subseteq E_{n,J}$. Then $U\times J\subseteq e^{-1}(C_n)$.
-$\blacksquare$
+For each $n \in \mathbb{N}$ and each nonempty open interval $J \subseteq \mathbb{R}$ with rational endpoints, put
+$$E_{n, J} = \{x \in \mathbb{R} : e(x, y) \in C_n \text{ for every } y \in J\} = \bigcap_{y \in J} \{x \in \mathbb{R} : e(x, y) \in C_n\}.$$
+Each $E_{n, J}$ is closed in $\mathbb{R}$, being an intersection of closed preimages of $C_n$ under the continuous horizontal maps $x \mapsto e(x, y)$. By the first paragraph, these countably many closed sets $E_{n, J}$ cover $\mathbb{R}$. Applying the Baire category theorem a second time yields a pair $(n, J)$ such that $E_{n, J}$ contains a nonempty open set $U \subseteq \mathbb{R}$. Then $U \times J \subseteq e^{-1}(C_n)$. $\blacksquare$

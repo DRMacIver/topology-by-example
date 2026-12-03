@@ -12,8 +12,17 @@ concerns:
 ---
 ## Statement
 
-There is an infinite maximal almost-disjoint family of infinite subsets of $\mathbb N$.
+A family of infinite subsets of $\mathbb{N}$ is *almost disjoint* if any two
+distinct members have finite intersection, and *maximal* if it is not properly
+contained in any larger almost-disjoint family. There exists an infinite
+maximal almost-disjoint family of infinite subsets of $\mathbb{N}$.
 
 ## Proof
 
-Use a bijection between $\mathbb N\times\mathbb N$ and $\mathbb N$ to obtain countably many pairwise disjoint infinite subsets of $\mathbb N$, one for each set $\{n\}\times\mathbb N$. Apply the [maximal-extension theorem](almost-disjoint-maximal-extension.md). The resulting family contains the original infinite family. $\blacksquare$
+Using a bijection between $\mathbb{N} \times \mathbb{N}$ and $\mathbb{N}$,
+transfer the sets $\{n\} \times \mathbb{N}$ ($n \in \mathbb{N}$) to countably
+many pairwise disjoint infinite subsets of $\mathbb{N}$. These form an infinite
+almost-disjoint family. Applying the
+[maximal-extension theorem](almost-disjoint-maximal-extension.md) yields a
+maximal almost-disjoint family containing it, which is therefore infinite.
+$\blacksquare$

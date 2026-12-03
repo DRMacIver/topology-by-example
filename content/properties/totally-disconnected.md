@@ -24,15 +24,16 @@ forms:
 A space $X$ is **totally disconnected** if every [connected](connected.md) subset
 of $X$ has at most one point (the empty set counts as connected).
 
-Equivalently, the component of every point $x$, the union of the connected sets
-containing $x$, is $\{x\}$. The component is connected (a union of connected sets
-with a common point), so in a totally disconnected space it is $\{x\}$.
-Conversely, if every component is a point, a connected set containing a point $x$
-lies in the component of $x$, so it is $\{x\}$.
+Equivalently, the *component* of every point $x$ (the union of the connected
+sets containing $x$) is $\{x\}$. The component is connected (a union of
+connected sets with a common point), so in a totally disconnected space it is
+$\{x\}$. Conversely, if every component is a point, a connected set containing a
+point $x$ lies in the component of $x$, so it is $\{x\}$.
 
 ## Conventions
 
 - Some authors call these spaces *hereditarily disconnected*, and use "totally
-  disconnected" for the stronger property that for any two distinct points $x$
-  and $y$ some set that is both open and closed contains $x$ but not $y$, which is
-  [total separatedness](totally-separated.md).
+  disconnected" for the property that for any two distinct points $x$ and $y$
+  some set that is both open and closed contains $x$ but not $y$, which is
+  [total separatedness](totally-separated.md)
+  ([totally separated spaces are totally disconnected](../theorems/totally-separated-implies-totally-disconnected.md)).

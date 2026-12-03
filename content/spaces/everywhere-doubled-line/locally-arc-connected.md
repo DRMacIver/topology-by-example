@@ -3,6 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.EverywhereDoubledLine.locallyArcConnectedSpace
 ---
-Each point lies in an open chart homeomorphic to the real line. The images of
-open intervals in that chart give a basis of arc-connected neighbourhoods at
-the point. $\blacksquare$
+For every point $q \in X$, the map [$\varphi_q : \mathbb{R} \to X$ is a homeomorphism onto an open neighbourhood of $q$](results/locally-homeomorphic-to-the-line.md). The images under $\varphi_q$ of open intervals containing $\varphi_q^{-1}(q)$ form a base of arc-connected open neighbourhoods at $q$. $\blacksquare$

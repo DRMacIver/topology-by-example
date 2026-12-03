@@ -3,12 +3,19 @@ value: true
 status: lean
 lean: TopologyByExample.RadialMetric.locallyArcConnectedSpace
 ---
-At a nonzero centre $c$, use balls of radius at most $\lVert c\rVert$.
-Every point of such a ball is collinear with $c$ and the origin, since the
-distance from $c$ to any point $y$ off that line is
-$\lVert c\rVert+\lVert y\rVert$. At the origin any radius works.
-The segment from the centre to a point of the ball stays in the ball and,
-for distinct endpoints, is an arc: the radial metric on a line through
-the origin is Euclidean. Two such segments can be
-[joined by an arc](../../theorems/joining-arcs-in-hausdorff-spaces.md)
-in the ball. $\blacksquare$
+We show that every point $c \in X$ has a neighbourhood base of arc-connected
+open balls. For $c \ne 0$, consider the open ball $B(c, r)$ with
+$0 < r \le \|c\|$. Every point $y \in B(c, r)$ is radially aligned with $c$:
+otherwise $d(c, y) = \|c\| + \|y\| \ge \|c\| \ge r$, a contradiction. For
+$c = 0$, every open ball $B(0, r)$ ($r > 0$) consists of points radially
+aligned with $0$.
+
+In either case, every point $y$ in the ball lies on a line through the origin
+together with $c$, and
+[the radial metric restricts to the Euclidean metric on each such line](results/lines-euclidean.md).
+The straight segment joining $c$ to $y$ therefore stays inside the ball and,
+for $y \ne c$, is an arc from $c$ to $y$. Given any two distinct points $x, y$
+in the ball, their arcs to $c$ can be
+[joined to form an arc from $x$ to $y$ inside the ball](../../theorems/joining-arcs-in-hausdorff-spaces.md),
+since the metric space $X$ is Hausdorff. Hence these open balls are arc
+connected and form a neighbourhood base at every point. $\blacksquare$

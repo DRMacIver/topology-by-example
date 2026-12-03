@@ -16,6 +16,28 @@ forms:
 ---
 ## Definition
 
-The space consists of all real sequences. A basis consists of the sets
-$\prod_{n\in\mathbb N}U_n$, where each $U_n$ is open in $\mathbb R$.
-Every coordinate may be restricted independently.
+The **countable box product of the reals** is the set $X = \mathbb{R}^{\mathbb{N}}$ of all real
+sequences $x = (x(n))_{n \in \mathbb{N}}$, equipped with the *box topology*: a base consists of all
+boxes
+$$\prod_{n \in \mathbb{N}} U_n,$$
+where each $U_n$ is open in $\mathbb{R}$ (with the Euclidean topology). These sets form a base
+because the intersection of two boxes $\prod_{n \in \mathbb{N}} U_n$ and
+$\prod_{n \in \mathbb{N}} V_n$ is the box $\prod_{n \in \mathbb{N}} (U_n \cap V_n)$. Unlike the
+ordinary product topology, infinitely many coordinates may be restricted simultaneously.
+
+## Description
+
+The countable box product of the reals is [completely regular](completely-regular.md),
+[submetrizable](submetrizable.md), and [a Baire space](baire.md), of
+[cardinality $\mathfrak{c}$](cardinality-c.md). It is [not first countable](first-countable.md),
+[not weakly locally compact](weakly-locally-compact.md), and [not pseudocompact](pseudocompact.md).
+It has a [closed discrete subset of cardinality $\mathfrak{c}$](closed-discrete-continuum.md), does
+[not satisfy the countable chain condition](countable-chain-condition.md), and is
+[not completely normal](completely-normal.md). The space is [not connected](connected.md) and
+[not locally connected](locally-connected.md), yet
+[not totally path disconnected](totally-path-disconnected.md).
+
+Under the [continuum hypothesis](../../axioms/ch.md) the space is
+[paracompact](results/paracompact-under-ch.md), whereas whether it is [normal](normal.md) or
+[paracompact](paracompact.md) in ZFC is an
+[open problem](../../problems/real-box-normality.md).

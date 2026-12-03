@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.ThomasCorkscrew.not_firstCountableTopology
 ---
-A [plank quadrant](results/closed-plank.md) is
-[not first countable](../thomas-plank/first-countable.md).
-First countability is inherited by subspaces. $\blacksquare$
+The [plank quadrant](results/closed-plank.md) $q_0(P)$ is a subspace homeomorphic to the Thomas plank, which is [not first countable](../thomas-plank/first-countable.md). Since first countability is hereditary, $X$ is not first countable. $\blacksquare$

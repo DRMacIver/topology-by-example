@@ -5,19 +5,14 @@ lean: TopologyByExample.Solomon.exists_deleted_interval_subset_trace
 ---
 ## Statement
 
-Let $r\in(0,1)$, and let $U$ be an open set containing every middle point
-$p_{r,s}$ with $s\in\mathcal F_r$. There are $l<r<b$ such that every
-$x\in(l,b)\setminus\{r\}$ belongs to the isolated trace of $U$.
+Let $r \in (0, 1)$, and let $U \subseteq X$ be an open set containing the entire middle fibre at $r$ (every point $p_{r, s}$ with $s \in \mathcal{F}_r$). Then there exist $l < r < b$ in $(0, 1)$ such that $(l, b) \setminus \{r\}$ is contained in the isolated trace $U \cap (0, 1)$ of $U$.
 
 ## Proof
 
-If no left interval $(l,r)$ lay in the trace, its complement would contain a
-strictly increasing sequence in $(r-i_r,r)$ converging to $r$. Maximality
-would give $s\in\mathcal F_r$ meeting that sequence infinitely. This
-contradicts the cofinite support neighbourhood required by $p_{r,s}\in U$.
+Let $A = U \cap (0, 1)$ be the isolated trace of $U$.
 
-For the right interval, reflect a sequence of omitted points approaching $r$
-from above. Apply the same maximality argument to the reflected increasing
-sequence. Infinitely many of the omitted points would then lie in $s^*$,
-again contradicting the cofinite neighbourhood at $p_{r,s}$. Combining the
-two intervals gives the stated deleted neighbourhood. $\blacksquare$
+*Left interval.* Suppose no interval $(l, r)$ with $l < r$ is contained in $A$. Then $(0, 1) \setminus A$ contains points arbitrarily close to $r$ from below, so we may choose a strictly increasing sequence in $(r - i_r, r)$ converging to $r$ (in the Euclidean topology) whose range lies in $(0, 1) \setminus A$. By maximality of $\mathcal{F}_r$, some $s \in \mathcal{F}_r$ meets this range infinitely often. However, $p_{r, s} \in U$ and $U$ is open in $X$, so $A$ contains all but finitely many points of $s \cup s^*$, a contradiction. Thus $(l, r) \subseteq A$ for some $l \in (0, r)$.
+
+*Right interval.* Suppose no interval $(r, b)$ with $r < b$ is contained in $A$. Then $(0, 1) \setminus A$ contains points arbitrarily close to $r$ from above, so their reflections $2r - x$ lie in $(r - i_r, r)$ arbitrarily close to $r$ from below. Choose a strictly increasing sequence in $(r - i_r, r)$ converging to $r$ whose reflection across $r$ lies in $(0, 1) \setminus A$. By maximality of $\mathcal{F}_r$, some $s \in \mathcal{F}_r$ meets this sequence infinitely often, so $s^*$ meets $(0, 1) \setminus A$ infinitely often, again contradicting that $p_{r, s} \in U$ is open in $X$. Thus $(r, b) \subseteq A$ for some $b \in (r, 1)$.
+
+Combining the two intervals yields $(l, b) \setminus \{r\} \subseteq A$. $\blacksquare$

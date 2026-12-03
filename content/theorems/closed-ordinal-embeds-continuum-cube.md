@@ -8,18 +8,10 @@ concerns:
 ---
 ## Statement
 
-The ordinal interval $[0,\omega_1]$ embeds as a closed subspace of the continuum cube $I^I$.
+The [ordinal space $[0, \omega_1]$](../spaces/omega-one-plus-one/index.md) embeds as a closed subspace of the [continuum cube](../spaces/continuum-cube/index.md) $I^I$.
 
 ## Proof
 
-Every initial interval $[0,\alpha]$ in $[0,\omega_1]$ is clopen. For
-$\alpha<\omega_1$ it equals $[0,\alpha+1)$, which is open, and the case
-$\alpha=\omega_1$ is the whole space. All these intervals are closed.
-Their indicator functions are therefore continuous maps to $I$, and they
-separate points: if $x<y$, the indicator of $[0,x]$ takes different values at
-$x$ and $y$.
+Every initial interval $[0, \alpha]$ ($\alpha \le \omega_1$) in $[0, \omega_1]$ is clopen: its complement $(\alpha, \omega_1]$ is open, so $[0, \alpha]$ is closed; and $[0, \alpha]$ equals $[0, \alpha + 1)$ for $\alpha < \omega_1$ and the whole space for $\alpha = \omega_1$, so it is open. Its indicator function $\chi_{[0, \alpha]} : [0, \omega_1] \to I$ is therefore continuous, and these indicator functions separate points: if $x < y$, then $\chi_{[0, x]}(x) = 1 \ne 0 = \chi_{[0, x]}(y)$.
 
-There are $\aleph_1\leq\mathfrak c$ ordinal bounds. Choose a surjection from
-$I$ onto this set of bounds and repeat coordinates accordingly. The combined
-indicator map is a continuous injection into $I^I$. Its domain is compact and
-its codomain Hausdorff, so it is a closed embedding. $\blacksquare$
+Since $[0, \omega_1]$ has cardinality $\aleph_1 \le \mathfrak{c} = |I|$, choose a surjection $\varphi : I \to [0, \omega_1]$ and define $e : [0, \omega_1] \to I^I$ by $e(x)(t) = \chi_{[0, \varphi(t)]}(x)$. Then $e$ is continuous and injective. Because $[0, \omega_1]$ is compact and $I^I$ is Hausdorff, $e$ is a closed topological embedding. $\blacksquare$

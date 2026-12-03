@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.openExtension h1
 ---
 ## Statement
 
-The open extension of a space with continuum cardinality also has continuum cardinality.
+The [open extension](../operators/open-extension.md) of a space of [cardinality $\mathfrak{c}$](../properties/cardinality-c.md) also has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-The construction adds one point. Since $\mathfrak c$ is infinite, $\mathfrak c+1=\mathfrak c$. $\blacksquare$
+The open extension adds a single point, and $\mathfrak{c} + 1 = \mathfrak{c}$ since $\mathfrak{c}$ is infinite. $\blacksquare$

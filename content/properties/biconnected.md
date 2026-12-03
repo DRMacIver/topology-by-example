@@ -18,4 +18,11 @@ forms:
 ---
 ## Definition
 
-A space $X$ is **biconnected** if it is [connected](connected.md) and cannot be partitioned into two connected subsets each containing at least two points.
+A space $X$ is **biconnected** if it is [connected](connected.md) and cannot be
+partitioned into two connected subsets each containing at least two points. In
+particular the empty space and every one-point space are biconnected.
+
+## Conventions
+
+- Some authors additionally require a biconnected space to have at least two
+  points.

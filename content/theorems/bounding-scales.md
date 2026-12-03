@@ -9,21 +9,17 @@ references:
 ---
 ## Statement
 
-A *$\mathfrak b$-scale* is a family $(f_\alpha)_{\alpha<\mathfrak b}$ of strictly increasing functions $\mathbb N\to\mathbb N$ which is unbounded for [eventual domination](bounding-dominating-splitting-numbers.md), with
+A *$\mathfrak{b}$-scale* is a family $(f_\alpha)_{\alpha < \mathfrak{b}}$ of strictly increasing functions $\mathbb{N} \to \mathbb{N}$ that is unbounded for [eventual domination](bounding-dominating-splitting-numbers.md) and satisfies
 $$
-\alpha<\beta\quad\Longrightarrow\quad
-f_\alpha(n)<f_\beta(n)\text{ for all sufficiently large }n.
+\alpha < \beta \quad \Longrightarrow \quad
+f_\alpha(n) < f_\beta(n) \text{ for all sufficiently large } n.
 $$
-There exists a $\mathfrak b$-scale.
+There exists a $\mathfrak{b}$-scale.
 
 ## Proof
 
-Choose an unbounded family $(u_\alpha)_{\alpha<\mathfrak b}$ of size $\mathfrak b$.
-Suppose $f_\xi$ has been chosen for $\xi<\alpha$.
-There are fewer than $\mathfrak b$ earlier functions, so they have a common eventual bound $g_\alpha$.
-Choose a strictly increasing $f_\alpha$ with
-$f_\alpha(n)>g_\alpha(n)$ and $f_\alpha(n)\geq u_\alpha(n)$ for every $n$.
-Such a function is obtained recursively by also making its next value exceed its previous value.
+Choose an unbounded family $(u_\alpha)_{\alpha < \mathfrak{b}}$ of functions $\mathbb{N} \to \mathbb{N}$ of cardinality $\mathfrak{b}$. We define $f_\alpha : \mathbb{N} \to \mathbb{N}$ by transfinite recursion on $\alpha < \mathfrak{b}$. Given $f_\xi$ for all $\xi < \alpha$, the family $\{f_\xi : \xi < \alpha\}$ has cardinality strictly less than $\mathfrak{b}$ and therefore has a common $\le^*$-bound $g_\alpha : \mathbb{N} \to \mathbb{N}$. Define $f_\alpha : \mathbb{N} \to \mathbb{N}$ recursively by
+$$f_\alpha(0) = \max\bigl(g_\alpha(0) + 1,\ u_\alpha(0)\bigr), \qquad f_\alpha(n + 1) = \max\bigl(f_\alpha(n) + 1,\ g_\alpha(n + 1) + 1,\ u_\alpha(n + 1)\bigr).$$
+Then $f_\alpha$ is strictly increasing, with $f_\alpha(n) > g_\alpha(n)$ and $f_\alpha(n) \ge u_\alpha(n)$ for every $n \in \mathbb{N}$.
 
-This recursion gives the required strict eventual increase.
-A common eventual bound for all $f_\alpha$ would also bound every $u_\alpha$, contradicting the choice of that family. $\blacksquare$
+For $\xi < \alpha$, since $f_\xi(n) \le g_\alpha(n) < f_\alpha(n)$ for all sufficiently large $n$, the family is strictly eventually increasing. Finally, any common $\le^*$-bound for $(f_\alpha)_{\alpha < \mathfrak{b}}$ would also be a $\le^*$-bound for $(u_\alpha)_{\alpha < \mathfrak{b}}$, contradicting the unboundedness of $(u_\alpha)_{\alpha < \mathfrak{b}}$. $\blacksquare$

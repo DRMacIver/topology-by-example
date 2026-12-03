@@ -25,6 +25,8 @@ containing the point.
 ## Conventions
 
 - Some authors call this property "locally compact".
-- Many authors reserve "locally compact" for the stronger property that every
-  point has a neighbourhood base of compact sets, and some include the
-  Hausdorff property in the definition.
+- Many authors reserve "locally compact" for the property that every point has
+  a neighbourhood base of compact sets, which is
+  [locally compact](locally-compact.md) here
+  ([locally compact spaces are weakly locally compact](../theorems/locally-compact-implies-weakly-locally-compact.md)),
+  and some include the Hausdorff property in the definition.

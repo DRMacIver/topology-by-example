@@ -8,7 +8,7 @@ lean: TopologyByExample.t1Space_of_fullyNormalSpace
 ---
 ## Statement
 
-Fully normal spaces are T₁.
+Every [fully normal](../properties/fully-normal.md) space is [T₁](../properties/t1.md).
 
 ## Proof
 

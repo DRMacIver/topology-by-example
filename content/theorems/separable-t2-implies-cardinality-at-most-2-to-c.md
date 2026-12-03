@@ -10,8 +10,13 @@ lean: TopologyByExample.cardinalityAtMostTwoToContinuum_of_separable_t2
 ---
 ## Statement
 
-Every separable Hausdorff space has cardinality at most $2^{\mathfrak{c}}$.
+Every [separable](../properties/separable.md) Hausdorff space has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 
-Choose a countable dense subset $D$. Associate to each point $x$ the collection of subsets $A\subseteq D$ for which $x\in\overline A$. This assignment is injective: if $x\ne y$, choose disjoint open neighbourhoods $U,V$ of $x,y$. Density gives $x\in\overline{U\cap D}$, while $y\notin\overline{U\cap D}$ because $V$ misses $U$. There are at most $2^{2^{\aleph_0}}=2^{\mathfrak{c}}$ collections of subsets of $D$. $\blacksquare$
+Let $X$ be a separable Hausdorff space, and choose a countable dense subset $D \subseteq X$. Associate to each point $x \in X$ the collection $\Phi(x) = \{A \subseteq D : x \in \overline{A}\}$ of subsets of $D$ whose closure contains $x$.
+
+This map $\Phi : X \to \mathcal{P}(\mathcal{P}(D))$ is injective. Indeed, if $x, y \in X$ are distinct, choose disjoint open neighbourhoods $U$ of $x$ and $V$ of $y$. Every open neighbourhood $W$ of $x$ meets $U$ in a nonempty open set, which meets $D$ by density, so $W$ meets $U \cap D$; thus $x \in \overline{U \cap D}$. On the other hand, $V$ is an open neighbourhood of $y$ disjoint from $U \cap D$, so $y \notin \overline{U \cap D}$. Hence $U \cap D \in \Phi(x) \setminus \Phi(y)$.
+
+Because $D$ is countable, $|D| \le \aleph_0$, and therefore
+$$|X| \le |\mathcal{P}(\mathcal{P}(D))| = 2^{2^{|D|}} \le 2^{2^{\aleph_0}} = 2^{\mathfrak{c}}. \quad \blacksquare$$

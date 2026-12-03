@@ -16,14 +16,17 @@ is not [T₀](../properties/t0.md), then $X$ is
 
 ## Proof
 
-Let $p$ be a dispersion point. Since the space is not T₀, there are distinct
-points $a,b$ belonging to exactly the same open sets. Their pair is connected.
-They cannot both lie outside $p$, since $X\setminus\{p\}$ is totally disconnected.
-Thus $p$ is one of them; call the other point $q$.
+Let $p \in X$ be a dispersion point. Since $X$ is not T₀, there are distinct
+points $a, b \in X$ belonging to the same open sets. Every open set meeting
+$\{a, b\}$ contains both points, so $\{a, b\}$ is connected. Since
+$X \setminus \{p\}$ is [totally disconnected](../properties/totally-disconnected.md),
+$a$ and $b$ cannot both lie in $X \setminus \{p\}$. Thus $p$ is one of them;
+call the other point $q$.
 
-Replace $p$ by $q$ and fix every other point. The inverse image of each open
-set is that set itself, so this map is continuous. Its image
-$X\setminus\{p\}$ is connected, since $X$ is connected. Being also totally
-disconnected, this image has at most one point. It contains $q$, so
-$X=\{p,q\}$. The two points belong to the same open sets, and consequently
-only the empty set and the whole space are open. $\blacksquare$
+Define $f : X \to X$ by $f(p) = q$ and $f(x) = x$ for $x \ne p$. Because $p$
+and $q$ belong to the same open sets, we have $f^{-1}(U) = U$ for every open
+set $U \subseteq X$, so $f$ is continuous. Its image $X \setminus \{p\}$ is
+connected because $X$ is connected; being also totally disconnected,
+$X \setminus \{p\}$ has at most one point. Since $q \in X \setminus \{p\}$, it
+follows that $X = \{p, q\}$. As $p$ and $q$ belong to the same open sets, only
+$\emptyset$ and $X$ are open, so $X$ is indiscrete. $\blacksquare$

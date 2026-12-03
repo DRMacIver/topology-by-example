@@ -17,10 +17,13 @@ references:
 ---
 ## Statement
 
-The power set of a set of cardinality $\aleph_1$ has the same cardinality as the real line: $2^{\aleph_1}=\mathfrak c$.
+The axiom **$2^{\aleph_1} = \mathfrak{c}$** states that the power set of a set
+of cardinality $\aleph_1$ has the same cardinality as the real line:
+$2^{\aleph_1} = \mathfrak{c}$, where
+$\mathfrak{c} = 2^{\aleph_0} = |\mathbb{R}|$.
 
-Since $\aleph_0\leq\aleph_1$, one has $\mathfrak c=2^{\aleph_0}\leq 2^{\aleph_1}$. The negation of the equality therefore says that $2^{\aleph_1}>\mathfrak c$.
-
-## Consistency
-
-Assigning $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ in Easton’s theorem gives the equality. Under CH, Cantor’s theorem gives $\mathfrak c=\aleph_1<2^{\aleph_1}$. In the positive construction the prescribed values extend to a nondecreasing function on the regular cardinals whose value at each regular cardinal has strictly larger cofinality. Both consistency conclusions are relative to the consistency of ZFC.
+Since $\aleph_0 \le \aleph_1$, the inequality
+$\mathfrak{c} = 2^{\aleph_0} \le 2^{\aleph_1}$ always holds. The negation of
+the equality is therefore $2^{\aleph_1} > \mathfrak{c}$. The equality implies
+that the [continuum hypothesis](ch.md) fails, since
+[$2^{\aleph_1} = \mathfrak{c}$ implies CH fails](../theorems/continuum-power-aleph-one-implies-not-ch.md).

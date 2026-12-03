@@ -9,8 +9,8 @@ axiom_implication:
 ---
 ## Statement
 
-If $\aleph_2<\mathfrak c$, then CH fails.
+If $\aleph_2 < \mathfrak{c}$, then the [continuum hypothesis](../axioms/ch.md) fails.
 
 ## Proof
 
-Then $\aleph_1<\aleph_2<\mathfrak c$. $\blacksquare$
+Since $\aleph_1 < \aleph_2 < \mathfrak{c}$, we have $\mathfrak{c} \ne \aleph_1$. $\blacksquare$

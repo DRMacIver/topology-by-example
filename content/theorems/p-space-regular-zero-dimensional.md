@@ -13,8 +13,12 @@ conclusion: zero-dimensional
 ---
 ## Statement
 
-Every regular P-space is zero-dimensional.
+Every [regular](../properties/regular.md) [P-space](../properties/p-space.md) is [zero-dimensional](../properties/zero-dimensional.md).
 
 ## Proof
 
-Fix a point $x$ and an open neighbourhood $U$. Regularity gives open neighbourhoods $V_n$ of $x$ with $V_0\subseteq U$ and $\overline{V_{n+1}}\subseteq V_n$ for every $n$. The intersection $V=\bigcap_n V_n$ is open by the P-space property. Moreover $V=\bigcap_n\overline{V_n}$: one inclusion follows from $V_n\subseteq\overline{V_n}$, and the other from the shrinking condition. Thus $V$ is closed, contains $x$, and lies in $U$. These clopen neighbourhoods form a base. $\blacksquare$
+Let $X$ be a regular P-space, let $x \in X$, and let $U \subseteq X$ be an open neighbourhood of $x$. Set $V_0 = U$, and using regularity choose recursively for each $n \in \mathbb{N}$ an open neighbourhood $V_{n+1}$ of $x$ with $\overline{V_{n+1}} \subseteq V_n$.
+
+Set $V = \bigcap_{n \in \mathbb{N}} V_n$. Because $X$ is a P-space, $V$ is open; moreover, $x \in V \subseteq V_0 = U$. Since $V_n \subseteq \overline{V_n}$ and $\overline{V_{n+1}} \subseteq V_n$ for every $n$, we have
+$$V = \bigcap_{n \in \mathbb{N}} V_n \subseteq \bigcap_{n \in \mathbb{N}} \overline{V_n} \subseteq \bigcap_{n \in \mathbb{N}} \overline{V_{n+1}} \subseteq \bigcap_{n \in \mathbb{N}} V_n = V,$$
+so $V = \bigcap_{n \in \mathbb{N}} \overline{V_n}$ is also closed. Thus every point has a neighbourhood base of clopen sets, and $X$ is zero-dimensional. $\blacksquare$

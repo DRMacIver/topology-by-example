@@ -15,17 +15,18 @@ references:
 ---
 ## Statement
 
-Is [Novak's space](../spaces/novak-space/index.md) nonnormal in ZFC?
+Is [Novak's space](../spaces/novak-space/index.md) provably not
+[normal](../properties/normal.md) in ZFC?
 
 ## What is known
 
 It is [not normal](../spaces/novak-space/normal.md), with no hypothesis beyond
 ZFC. The proof uses only three properties of the points $p_\alpha$ chosen in the
-construction: every countably infinite subset of $\beta\mathbb N$ has one of them
+construction: every countably infinite subset of $\beta\mathbb{N}$ has one of them
 in its closure but not in the subset, none of them is principal, and the
-involution maps none of them to one of them. From these one finds a countable set $C$ of chosen points and a closed set
-$F\subseteq\beta\mathbb N$ such that $\overline C\cap F$ is a single point $q$
-outside the space, and $q$ lies in the closure of the chosen points that belong to
-$F$. The traces of $\overline C$ and $F$ on the space are disjoint closed sets, and
-a continuous function separating them would extend over $\beta\mathbb N$ and take
-both values $0$ and $1$ at $q$.
+involution maps none of them to another. From these one finds a countable set $C$
+of chosen points and a closed set $F \subseteq \beta\mathbb{N}$ such that
+$\overline{C} \cap F$ is a single point $q$ outside the space, with $q$ in the
+closure of the chosen points belonging to $F$. The traces of $\overline{C}$ and $F$
+on the space are disjoint closed sets, and a continuous function separating them
+would extend over $\beta\mathbb{N}$ and take both values $0$ and $1$ at $q$.

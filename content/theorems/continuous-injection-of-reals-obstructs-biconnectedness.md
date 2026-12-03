@@ -7,12 +7,8 @@ lean: TopologyByExample.not_biconnected_of_continuous_injective_real
 ---
 ## Statement
 
-A space admitting a continuous injective map from the real line is not
-[biconnected](../properties/biconnected.md).
+A space admitting a continuous injective map from $\mathbb{R}$ is not [biconnected](../properties/biconnected.md).
 
 ## Proof
 
-Restrict the map to the unit interval. This gives an injective path, which
-[cannot exist in a biconnected space](disjoint-connected-subsets-of-biconnected.md):
-the images of two disjoint nondegenerate closed subintervals would be disjoint
-connected subsets, each containing more than one point. $\blacksquare$
+Let $f : \mathbb{R} \to X$ be a continuous injection. The images $f([0, 1/3])$ and $f([2/3, 1])$ are disjoint (by injectivity of $f$), connected (as continuous images of intervals), and each has at least two points (again by injectivity). By the [disjoint-subset criterion for biconnectedness](disjoint-connected-subsets-of-biconnected.md), $X$ is not biconnected. $\blacksquare$

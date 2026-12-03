@@ -9,8 +9,15 @@ lean: instance
 ---
 ## Statement
 
-The product of two arc connected spaces is arc connected.
+The product of two [arc connected](../properties/arc-connected.md) spaces is arc
+connected.
 
 ## Proof
 
-For distinct endpoints $(x,y)$ and $(x',y')$, choose paths in the two factors, taking an injective path in a coordinate where the endpoints differ. Their product is continuous and is injective because that coordinate is injective. $\blacksquare$
+Let $(x, y)$ and $(x', y')$ be distinct points of $X \times Y$. Take a path in
+$X$ from $x$ to $x'$—an injective path if $x \ne x'$, and the constant path at
+$x$ if $x = x'$—and likewise a path in $Y$ from $y$ to $y'$—an injective path
+if $y \ne y'$, and the constant path at $y$ if $y = y'$. The paired map into
+$X \times Y$ is a continuous path from $(x, y)$ to $(x', y')$, and it is
+injective because at least one coordinate differs and is therefore injective.
+$\blacksquare$

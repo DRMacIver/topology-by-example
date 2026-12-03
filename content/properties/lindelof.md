@@ -31,16 +31,34 @@ forms:
 A space $X$ is **Lindelöf** if every open cover of $X$ has a countable
 subcover.
 
-Equivalently, every nontrivial filter that is closed under countable
-intersections has a cluster point. (If such a filter has no cluster point, the
-complements of the closures of its members form an open cover with no countable
-subcover. Conversely, if an open cover has no countable subcover, the
-complements of countable unions of its members generate such a filter with no
-cluster point.) A space is *hereditarily Lindelöf* if every subspace is
-Lindelöf; this is a stronger property.
+A *proper filter* on $X$ is a nonempty family $\mathcal{F}$ of nonempty subsets
+of $X$ that is closed under finite intersections and supersets. A *cluster
+point* of $\mathcal{F}$ is a point lying in $\overline{F}$ for every
+$F \in \mathcal{F}$.
+
+Equivalently, every proper filter on $X$ that is closed under countable
+intersections has a cluster point.
+
+- If a proper filter $\mathcal{F}$ closed under countable intersections has no
+  cluster point, then $\{X \setminus \overline{F} : F \in \mathcal{F}\}$ is an
+  open cover of $X$. No countable subfamily covers $X$: the empty subfamily
+  cannot cover $X$ because $\mathcal{F}$ contains a nonempty subset of $X$, and
+  for any nonempty countable subfamily $\mathcal{G} \subseteq \mathcal{F}$, the
+  intersection $\bigcap_{F \in \mathcal{G}} F$ belongs to $\mathcal{F}$ and is
+  therefore nonempty, so
+  $\bigcup_{F \in \mathcal{G}} (X \setminus \overline{F}) = X \setminus \bigcap_{F \in \mathcal{G}} \overline{F} \ne X$.
+- Conversely, if an open cover $\mathcal{U}$ of $X$ has no countable subcover,
+  then $X$ is nonempty and the complements of countable unions of members of
+  $\mathcal{U}$ are nonempty and closed under countable intersections. The
+  subsets of $X$ containing at least one such complement therefore form a proper
+  filter closed under countable intersections. For each $x \in X$, some
+  $U \in \mathcal{U}$ contains $x$ and is disjoint from the filter member
+  $X \setminus U$, so $x \notin \overline{X \setminus U}$; thus the filter has
+  no cluster point.
 
 ## Conventions
 
-- Some authors include regularity in the definition of a Lindelöf space.
+- Some authors include [regularity](regular.md) in the definition of a Lindelöf
+  space.
 - The property is also called *finally compact*, the usual term in the Russian
   literature.

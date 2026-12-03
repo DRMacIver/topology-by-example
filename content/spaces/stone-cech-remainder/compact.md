@@ -5,4 +5,4 @@ lean: instance
 ---
 ## Proof
 
-The principal ultrafilters form an open subset of $\beta\mathbb N$: each is isolated, since the ultrafilters containing a given singleton form an open singleton. Their complement is closed in the compact space $\beta\mathbb N$, hence compact. $\blacksquare$
+The set of principal ultrafilters $\{\hat{n} : n \in \mathbb{N}\}$ is open in $\beta\mathbb{N}$, since each singleton $\{\hat{n}\} = \widehat{\{n\}}$ is a basic open set. Its complement $\mathbb{N}^*$ is therefore closed in the [compact](../stone-cech-naturals/compact.md) space $\beta\mathbb{N}$, hence compact. $\blacksquare$

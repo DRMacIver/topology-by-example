@@ -56,15 +56,16 @@ neighbourhoods.
 With a single origin the space is therefore the real line itself, and with no origin it is empty.
 In general it inherits the local properties of the line: it is [T₁](values/t1.md),
 [first countable](values/first-countable.md), [locally compact](values/locally-compact.md) and
-[locally path connected](values/locally-arc-connected.md), and also
-[path connected](values/path-connected.md), [separable](values/separable.md) and a
+[locally arc connected](values/locally-arc-connected.md) (and hence
+[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)),
+and also [path connected](values/path-connected.md), [separable](values/separable.md) and a
 [Baire space](values/baire.md). With at least one origin it is
 [not pseudocompact](values/not-pseudocompact.md).
 
 The origins cannot be told apart by their neighbourhoods:
 [any neighbourhood of one origin meets any neighbourhood of another](results/neighbourhoods-of-origins-meet.md),
 and [the closure of a neighbourhood of one origin contains every origin](results/closure-contains-all-origins.md).
-So with two origins or more the space is T₁ but not Hausdorff, although
+So with two origins or more the space is T₁, not Hausdorff and [not arc connected](values/not-arc-connected.md), although
 [every point has a neighbourhood homeomorphic to the real line](results/locally-homeomorphic-to-the-line.md).
 [A regular open set containing one origin contains all of them](results/regular-open-sets-contain-every-origin.md),
 so the space is [not semiregular](values/not-semiregular.md).

@@ -3,15 +3,21 @@ value: false
 status: lean
 lean: TopologyByExample.RefinedErdosInfinity.not_pseudocompactSpace
 ---
-Suppose the refined space were pseudocompact. Composing any continuous real
-function on the original space $X$ with the continuous identity from the
-refinement would make that function bounded. Thus $X$ would be pseudocompact.
+Suppose the refined space were pseudocompact. Composing any continuous
+real-valued function on $X$ (in the original topology) with the continuous
+identity map from the refined space to $X$ would yield a continuous real-valued
+function on the refined space, which would be bounded. Thus $X$ itself would be
+pseudocompact.
 
-The original metric space is normal, so it would be
-[limit point compact](../../theorems/normal-pseudocompact-implies-limit-point-compact.md),
-and its Hausdorff property would then make it
+Because $X$ is metrizable, it is normal and Hausdorff, so pseudocompactness
+would make it
+[limit point compact](../../theorems/normal-pseudocompact-implies-limit-point-compact.md)
+and hence
 [countably compact](../../theorems/t1-limit-point-compact-implies-countably-compact.md).
-It is second countable and hence Lindelöf, so it would be
-[compact](../../theorems/lindelof-countably-compact-implies-compact.md),
-contrary to its [failure of σ-compactness](../complete-erdos-dispersion-space/sigma-compact.md).
+Since $X$ is also
+[second countable](../complete-erdos-dispersion-space/second-countable.md) and
+therefore Lindelöf, it would be
+[compact](../../theorems/lindelof-countably-compact-implies-compact.md) and in
+particular σ-compact, contradicting its
+[failure of σ-compactness](../complete-erdos-dispersion-space/sigma-compact.md).
 $\blacksquare$

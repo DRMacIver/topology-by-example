@@ -26,7 +26,7 @@ forms:
 
 The [right order topology](../../families/right-order-topologies/index.md) on a nonempty countable
 linearly ordered set $X$ with no least element, in which every nonempty subset has a greatest
-element. The example is the natural numbers in reverse order, $\cdots < 2 < 1 < 0$; its right order
+element. The example is the natural numbers in reverse order, $\dots < 2 < 1 < 0$; its right order
 topology is the left order topology of $\mathbb{N}$, whose nonempty open sets are $\mathbb{N}$ and
 the sets $\{0, 1, \dots, n\}$.
 

@@ -18,11 +18,27 @@ Every finite power of the [generic Luzin set](../spaces/generic-luzin-set/index.
 
 ## Proof
 
-The constructed set $H$ satisfies $S_1(\Omega,\Omega)$ for arbitrary open $\omega$-covers.
-To obtain this from its [diagonal selection property](../spaces/generic-luzin-set/results/selection.md), first replace each open $\omega$-cover by a countable $\omega$-subcover.
-For every $k$, its sets $U^k$ cover $H^k$; second countability gives a countable subcover.
-Combining these choices over all $k$ gives the required countable family covering every finite subset of $H$ in one member.
-Write each member as the intersection of $H$ with an ambient real open set.
-The diagonal selection property chooses one ambient set from each enumeration, still covering every finite subset of $H$ in one chosen member.
-Intersecting back with $H$ gives $S_1(\Omega,\Omega)$.
-Its [finite-power theorem](omega-selection-finite-powers.md) now makes every $H^n$ Rothberger. $\blacksquare$
+We show that the constructed set $H \subseteq \mathbb{R}$ satisfies
+$S_1(\Omega, \Omega)$ for arbitrary open $\omega$-covers.
+
+Given any open $\omega$-cover $\mathcal{U}$ of $H$, we first extract a
+countable $\omega$-subcover. For each $k \ge 1$, every $k$-tuple
+$(x_1, \dots, x_k) \in H^k$ has finite coordinate set $\{x_1, \dots, x_k\}$
+contained in some $U \in \mathcal{U}$, so $\{U^k : U \in \mathcal{U}\}$ is an
+open cover of $H^k$. Because $H^k$ is a subspace of $\mathbb{R}^k$, it is
+second countable and hence Lindelöf, so $\{U^k : U \in \mathcal{U}\}$ has a
+countable subcover $\{U^k : U \in \mathcal{U}_k\}$. The countable union
+$\mathcal{U}' = \bigcup_{k \ge 1} \mathcal{U}_k$ is then a countable
+$\omega$-subcover of $\mathcal{U}$ (every nonempty finite subset of $H$ lies in
+some member of $\mathcal{U}'$, and any member covers $\emptyset$).
+
+Given a sequence $(\mathcal{U}_n)_{n \in \mathbb{N}}$ of open $\omega$-covers
+of $H$, replace each $\mathcal{U}_n$ by a countable $\omega$-subcover
+$\mathcal{U}'_n$, and write each member of $\mathcal{U}'_n$ as $H \cap V$ for
+an open set $V \subseteq \mathbb{R}$. Applying the
+[diagonal selection property](../spaces/generic-luzin-set/results/selection.md)
+of $H$ picks one such ambient open set $V_n$ from each $n$ so that every finite
+subset of $H$ lies in some $V_n$. Intersecting with $H$ yields $H \cap V_n \in \mathcal{U}_n$
+forming an $\omega$-cover of $H$, establishing $S_1(\Omega, \Omega)$. By the
+[finite-power theorem for $\omega$-selection](omega-selection-finite-powers.md),
+every finite power $H^n$ is Rothberger. $\blacksquare$

@@ -26,14 +26,16 @@ The members of $\mathcal{B}_x$ may be assumed open: the interior of a
 neighbourhood of $x$ is an open neighbourhood of $x$ contained in it, so
 replacing each member by its interior gives a countable neighbourhood base of
 open sets. They may also be assumed decreasing,
-$B_1 \supseteq B_2 \supseteq \cdots$: replacing the $n$-th member $B_n$ of an
-enumeration by $B_1 \cap \dots \cap B_n$, again an (open) neighbourhood of $x$
-contained in $B_n$, gives such a base.
+$B_0 \supseteq B_1 \supseteq \cdots$: since $X$ is a neighbourhood of $x$, the
+family $\mathcal{B}_x$ is nonempty and can be enumerated, with repetitions if
+finite, as $B_0, B_1, \dots$; replacing each $B_n$ by
+$B_0 \cap \dots \cap B_n$, again an (open) neighbourhood of $x$ contained in
+$B_n$, gives a decreasing countable neighbourhood base.
 
 Equivalently, the neighbourhood filter of every point is countably generated. A
 countable neighbourhood base generates it, and conversely the finite
-intersections of a countable generating family form a countable neighbourhood
-base.
+intersections of a countable generating family (with the empty intersection
+taken to be $X$) form a countable neighbourhood base.
 
 ## Conventions
 

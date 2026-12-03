@@ -24,19 +24,14 @@ forms:
 ---
 ## Definition
 
-Assume the continuum hypothesis. Give $G=\mathbb Z^{\mathbb N}$ its product
-topology, with each factor discrete. Enumerate the closed nowhere-dense
-subsets of $G$ as $(F_\alpha)_{\alpha<\omega_1}$ and the points of $G$ as
-$(r_\alpha)_{\alpha<\omega_1}$. Recursively choose $x_\alpha,y_\alpha\in G$
-with $x_\alpha+y_\alpha=r_\alpha$, avoiding every $F_\beta$ for
-$\beta\leq\alpha$ and all points chosen earlier. The special Luzin set is
-$$L=\{x_\alpha:\alpha<\omega_1\}\cup\{y_\alpha:\alpha<\omega_1\},$$
-with its subspace topology.
+Assume the [continuum hypothesis](../../axioms/ch.md). Give $G = \mathbb{Z}^{\mathbb{N}}$ the product topology, with each factor $\mathbb{Z}$ carrying the discrete topology. Because $G$ is second countable and has cardinality $\aleph_0^{\aleph_0} = \mathfrak{c} = \aleph_1$, it has at most $2^{\aleph_0} = \aleph_1$ closed subsets; enumerate the closed nowhere-dense subsets of $G$ as $(F_\alpha)_{\alpha < \omega_1}$ and the elements of $G$ as $(r_\alpha)_{\alpha < \omega_1}$.
+
+Recursively for each $\alpha < \omega_1$, set $M_\alpha = \bigl(\bigcup_{\beta \le \alpha} F_\beta\bigr) \cup \{x_\beta, y_\beta : \beta < \alpha\}$ and choose points $x_\alpha, y_\alpha \in G$ with $x_\alpha + y_\alpha = r_\alpha$ such that neither $x_\alpha$ nor $y_\alpha$ lies in $M_\alpha$. Such a choice exists at every stage $\alpha < \omega_1$ because $G$ is completely metrizable (hence a Baire space) and the forbidden set $M_\alpha$ is meagre (every singleton in $G$ is closed and nowhere dense), so $G \setminus (M_\alpha \cup (r_\alpha - M_\alpha))$ is nonempty; taking $x_\alpha$ in this complement and $y_\alpha = r_\alpha - x_\alpha$ meets the requirement (see the [Luzin property](results/construction.md)). The *special Luzin set* is
+$$
+L = \{x_\alpha : \alpha < \omega_1\} \cup \{y_\alpha : \alpha < \omega_1\},
+$$
+equipped with the subspace topology inherited from $G$.
 
 ## Description
 
-The construction gives a [Luzin subset](results/construction.md) with [full sumset](results/full-sumset.md).
-It is [metrizable](metrizable.md), [second countable](second-countable.md),
-and [zero-dimensional](zero-dimensional.md). It is
-[of second category](second-category.md), but [not σ-compact](sigma-compact.md),
-and has [cardinality continuum](cardinality-c.md).
+The construction yields an uncountable [Luzin subset](results/construction.md) of $\mathbb{Z}^{\mathbb{N}}$ with [full sumset](results/full-sumset.md) $L + L = \mathbb{Z}^{\mathbb{N}}$. It is [metrizable](metrizable.md), [second countable](second-countable.md), and [zero-dimensional](zero-dimensional.md). It is [of second category](second-category.md), but [not σ-compact](sigma-compact.md) and [not completely metrizable](completely-metrizable.md), and has [cardinality $\mathfrak{c}$](cardinality-c.md).

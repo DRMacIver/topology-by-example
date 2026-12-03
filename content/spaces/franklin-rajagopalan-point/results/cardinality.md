@@ -6,8 +6,8 @@ order: 10
 ---
 ## Statement
 
-The space has cardinality $\mathfrak t$.
+The space has cardinality $\mathfrak{t}$.
 
 ## Proof
 
-The underlying set is the Franklin–Rajagopalan space with one additional point. Since the original space has cardinality $\mathfrak t\geq\aleph_1$, adding that point leaves cardinality $\mathfrak t$. $\blacksquare$
+The underlying set $Z = X \cup \{\infty\}$ is obtained from the Franklin–Rajagopalan space $X$ by adjoining one point. Since [$X$ has cardinality $\mathfrak{t}$](../../franklin-rajagopalan-space/results/cardinality.md) and [the tower number is uncountable](../../../theorems/tower-number-uncountable.md), $\mathfrak{t}$ is infinite, so $|Z| = \mathfrak{t} + 1 = \mathfrak{t}$. $\blacksquare$

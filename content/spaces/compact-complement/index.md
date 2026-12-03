@@ -39,8 +39,8 @@ $[-n, p] \cup [q, n]$ with $p, q$ rational form a countable base, so the space i
 Numbers of large absolute value lie in every nonempty open set, so
 [a sequence that eventually leaves every bounded set converges to every point](results/sequences-tending-to-infinity.md).
 A path can therefore run off to infinity in finite time, and
-[every nonempty open set is path connected](results/open-sets-path-connected.md):
-the space is [locally path connected](locally-arc-connected.md).
+[every nonempty open set is path connected](results/open-sets-path-connected.md);
+in fact, the space is [locally arc connected](locally-arc-connected.md) (and hence locally path connected).
 
 The closures of two distinct points are the points themselves, so the space is
 [not ultraconnected](ultraconnected.md). Being hyperconnected, it is strongly connected, since

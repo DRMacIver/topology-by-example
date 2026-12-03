@@ -12,8 +12,10 @@ concerns:
 ---
 ## Statement
 
-Every family of infinite subsets of $\mathbb N$ whose distinct members have finite intersection is contained in a maximal such family.
+An *almost-disjoint family* on $\mathbb{N}$ is a collection of infinite subsets of $\mathbb{N}$ whose distinct members have finite intersection. Every almost-disjoint family $\mathcal{S}$ on $\mathbb{N}$ is contained in an almost-disjoint family $\mathcal{A}$ on $\mathbb{N}$ that is maximal in the sense that every infinite subset of $\mathbb{N}$ has infinite intersection with some member of $\mathcal{A}$.
 
 ## Proof
 
-Order the almost-disjoint families extending the given family by inclusion. The union of a nonempty chain is again such a family: each member is infinite, and any two members occur together in one family in the chain, so their intersection is finite. Zorn’s lemma gives a maximal element $\mathcal A$. If an infinite set $B$ met every member of $\mathcal A$ only finitely, it could be adjoined. Maximality would then give $B\in\mathcal A$, contradicting the finiteness of $B\cap B$. Thus every infinite set meets some member of $\mathcal A$ infinitely, which also prevents any further infinite set from being adjoined. $\blacksquare$
+Order the collection of all almost-disjoint families on $\mathbb{N}$ by inclusion; this collection contains $\mathcal{S}$. The union $\bigcup \mathcal{C}$ of any nonempty chain $\mathcal{C}$ of almost-disjoint families is again an almost-disjoint family: each member belongs to some family in $\mathcal{C}$ and is therefore infinite, and any two distinct members lie together in a single family in $\mathcal{C}$ (since $\mathcal{C}$ is linearly ordered by inclusion), so their intersection is finite.
+
+By Zorn's lemma, there is an inclusion-maximal almost-disjoint family $\mathcal{A}$ containing $\mathcal{S}$. Let $B \subseteq \mathbb{N}$ be infinite. If $A \cap B$ were finite for every $A \in \mathcal{A}$, then $\mathcal{A} \cup \{B\}$ would be an almost-disjoint family containing $\mathcal{A}$. Maximality of $\mathcal{A}$ would then force $B \in \mathcal{A}$, contradicting the finiteness of $B \cap B = B$. Hence $A \cap B$ is infinite for some $A \in \mathcal{A}$. $\blacksquare$

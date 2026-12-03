@@ -3,7 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.DeletedTychonoffPlank.not_metacompactSpace
 ---
-The top edge is a closed subspace homeomorphic to $[0,\omega_1)$, which is
-countably compact but not compact. Metacompactness would pass to this closed
-subspace. A countably compact metacompact space is compact, giving a
-contradiction. $\blacksquare$
+The top edge $\omega_1 \times \{\omega\}$ is closed in $D$ (its complement is the union of the
+open rows $[0, \omega_1] \times \{n\}$ for $n \in \mathbb{N}$) and is homeomorphic to
+[$\omega_1$](../omega-one/index.md), which is countably compact but not compact. If $D$ were
+metacompact, this closed subspace would also be metacompact, and hence compact since
+[countably compact metacompact spaces are compact](../../theorems/metacompact-countably-compact-implies-compact.md),
+a contradiction. $\blacksquare$

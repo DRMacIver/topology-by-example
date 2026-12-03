@@ -10,18 +10,12 @@ references:
 ---
 ## Statement
 
-Let $(X_n)_{n\ge0}$ be a sequence of topological spaces with continuous
-bonding maps $f_n:X_{n+1}\to X_n$. Their *inverse limit* is the subspace
-$$L=\{x\in\prod_{n\ge0}X_n:f_n(x_{n+1})=x_n\text{ for every }n\}$$
-of the product. Write $\pi_n(x)=x_n$ for its coordinate projections.
-
-If all $X_n$ are nonempty and each bonding map is surjective, every
-projection $\pi_m:L\to X_m$ is surjective. Compactness is unnecessary.
+Let $(X_n)_{n \ge 0}$ be a sequence of nonempty topological spaces with continuous surjective bonding maps $f_n : X_{n+1} \to X_n$, and let
+$$L = \left\{x \in \prod_{n \ge 0} X_n : f_n(x_{n+1}) = x_n \text{ for every } n \in \mathbb{N}\right\}$$
+be their *inverse limit*, with coordinate projections $\pi_n(x) = x_n$. Then every coordinate projection $\pi_m : L \to X_m$ is surjective.
 
 ## Proof
 
-Given $y\in X_m$, put $x_m=y$. Choose a right inverse of each bonding
-map and use them recursively to fill the coordinates above $m$. Fill the
-coordinates below $m$ by applying the bonding maps backward. The resulting
-point satisfies every compatibility equation and projects to $y$.
-$\blacksquare$
+Using the surjectivity of each $f_n$, choose a right inverse $g_n : X_n \to X_{n+1}$ satisfying $f_n(g_n(z)) = z$ for all $z \in X_n$. Given $m \in \mathbb{N}$ and $y \in X_m$, define a sequence $x = (x_n)_{n \ge 0} \in \prod_{n \ge 0} X_n$ by setting $x_m = y$, defining $x_{n+1} = g_n(x_n)$ recursively for all $n \ge m$, and defining $x_n = f_n(x_{n+1})$ recursively downward for $n = m-1, \dots, 0$.
+
+Then $f_n(x_{n+1}) = x_n$ holds for $n < m$ by construction and for $n \ge m$ because $f_n(g_n(x_n)) = x_n$. Thus $x \in L$ and $\pi_m(x) = x_m = y$. $\blacksquare$

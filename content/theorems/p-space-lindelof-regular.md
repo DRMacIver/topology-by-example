@@ -14,8 +14,10 @@ conclusion: regular
 ---
 ## Statement
 
-Every Hausdorff Lindelöf P-space is regular.
+Every Hausdorff [Lindelöf](../properties/lindelof.md) [P-space](../properties/p-space.md) is [regular](../properties/regular.md).
 
 ## Proof
 
-Let $O$ be an open neighbourhood of $x$. For each $y\notin O$, choose disjoint open neighbourhoods $U_y$ of $x$ and $V_y$ of $y$. The closed set $X\setminus O$ is Lindelöf, so countably many of the sets $V_y$ cover it. Let $W$ be the intersection of the corresponding $U_y$ and $D$ the union of those $V_y$. Then $W$ is open and $x\in W\subseteq X\setminus D\subseteq O$. Since $X\setminus D$ is closed, it contains $\overline W$. This proves regularity. $\blacksquare$
+Let $X$ be a Hausdorff Lindelöf P-space, let $x \in X$, and let $O \subseteq X$ be an open neighbourhood of $x$. For each $y \in X \setminus O$, the Hausdorff property gives disjoint open neighbourhoods $U_y$ of $x$ and $V_y$ of $y$. Because $X \setminus O$ is closed in the Lindelöf space $X$, it is Lindelöf, so there is a countable subset $C \subseteq X \setminus O$ with $X \setminus O \subseteq \bigcup_{y \in C} V_y$.
+
+Set $W = \bigcap_{y \in C} U_y$ (taking $W = X$ if $C = \emptyset$) and $D = \bigcup_{y \in C} V_y$. Because $X$ is a P-space and $C$ is countable, $W$ is an open neighbourhood of $x$. Since $U_y \cap V_y = \emptyset$ for each $y \in C$, we have $W \cap D = \emptyset$, so $x \in W \subseteq X \setminus D \subseteq O$. As $X \setminus D$ is closed, $\overline{W} \subseteq X \setminus D \subseteq O$. Thus $X$ is regular. $\blacksquare$

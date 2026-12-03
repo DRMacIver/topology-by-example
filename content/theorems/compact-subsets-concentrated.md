@@ -11,25 +11,14 @@ references:
 ---
 ## Statement
 
-Suppose $A\subseteq2^{\mathbb N}$ is [$\kappa$-concentrated](bounding-scale-concentration.md) on a countable set $Q\subseteq2^{\mathbb N}$, where $\kappa\leq\mathfrak c$.
-Every compact subset of $A$ is countable.
+Suppose $A \subseteq 2^{\mathbb{N}}$ is [$\kappa$-concentrated](bounding-scale-concentration.md) on a countable set $Q \subseteq 2^{\mathbb{N}}$, where $\kappa \le \mathfrak{c}$. Then every compact subset of $A$ is countable.
 
 ## Proof
 
-Suppose a compact $K\subseteq A$ is uncountable.
-First it contains a nonempty perfect subset.
-To see this, use a countable base and remove the union of all basic open sets having countable intersection with $K$.
-Only countably many points of $K$ are removed.
-The remaining set $P$ is nonempty and closed, and every neighbourhood of one of its points meets $K$ uncountably.
-Removing the countably many discarded points leaves other points of $P$ in that neighbourhood, so $P$ has no isolated points.
+Suppose for a contradiction that a compact subset $K \subseteq A$ is uncountable. We first extract a nonempty perfect subset of $K$. Fix a countable base $\mathcal{B}$ for $2^{\mathbb{N}}$, and let $U$ be the union of all $B \in \mathcal{B}$ such that $B \cap K$ is countable. Because $\mathcal{B}$ is countable, $U \cap K$ is countable. The remaining set $P = K \setminus U$ is closed in $K$ (hence closed in the compact Hausdorff space $2^{\mathbb{N}}$), and it is nonempty since $K$ is uncountable. Every neighbourhood of any point $x \in P$ contains some $B \in \mathcal{B}$ with $x \in B$; then $B \cap K$ is uncountable (otherwise $B \subseteq U$, contradicting $x \in P$), and removing the countable set $U \cap K$ leaves uncountably many points of $P$ in $B$. Thus $P$ has no isolated points, so $P$ is a nonempty perfect subset of the complete metric space $2^{\mathbb{N}}$.
 
-The [perfect-set construction](perfect-complete-metric-cantor-injection.md) gives a continuous injection of Cantor space into $P$.
-Its image contains a further Cantor copy disjoint from $Q$.
-Indeed, identify Cantor space with the countable product of copies of itself.
-The inverse image of $Q$ is countable, so its first-coordinate projection omits some binary sequence $y$.
-The set of tuples whose first coordinate is $y$ and whose remaining coordinates are all equal to a freely varying binary sequence is a Cantor copy avoiding that inverse image.
+By the [Cantor injection into a perfect complete metric set](perfect-complete-metric-cantor-injection.md), there is a continuous injection $f : 2^{\mathbb{N}} \to P$. Identify $2^{\mathbb{N}}$ with $2^{\mathbb{N}} \times 2^{\mathbb{N}}$ via a homeomorphism $h : 2^{\mathbb{N}} \times 2^{\mathbb{N}} \to 2^{\mathbb{N}}$ (for instance, interleaving coordinates). Because $f \circ h$ is injective and $Q$ is countable, the preimage $(f \circ h)^{-1}(Q)$ is countable, so its first-coordinate projection omits some $y \in 2^{\mathbb{N}}$ (as $2^{\mathbb{N}}$ is uncountable). The map $z \mapsto f(h(y, z))$ is then a continuous injection from $2^{\mathbb{N}}$ into $P \setminus Q$.
 
-Let $C\subseteq K$ be the resulting copy.
-It is compact, has cardinality $\mathfrak c$, and misses $Q$.
-Its complement is an open set containing $Q$.
-Concentration gives $|A\cap C|<\kappa\leq\mathfrak c$, contradicting $C\subseteq A$ and $|C|=\mathfrak c$. $\blacksquare$
+Let $C \subseteq P \setminus Q \subseteq K \subseteq A$ be the image of this injection. Because $2^{\mathbb{N}}$ is compact, $C$ is compact and hence closed in $2^{\mathbb{N}}$; because the map is injective, $|C| = \mathfrak{c}$. Since $C \cap Q = \emptyset$, the open set $2^{\mathbb{N}} \setminus C$ contains $Q$. Concentration of $A$ on $Q$ therefore yields
+$$|C| = |A \cap C| = |A \setminus (2^{\mathbb{N}} \setminus C)| < \kappa \le \mathfrak{c},$$
+contradicting $|C| = \mathfrak{c}$. $\blacksquare$

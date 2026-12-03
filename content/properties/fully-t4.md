@@ -18,4 +18,10 @@ forms:
 ---
 ## Definition
 
-A space $X$ is **fully T₄** if every open cover $\mathcal U$ has an open cover $\mathcal V$ such that, for each point $x$, the union of all members of $\mathcal V$ containing $x$ is contained in a member of $\mathcal U$. Such a cover is called an **open point-star refinement**.
+Given an open cover $\mathcal{U}$ of a space $X$, an open cover $\mathcal{V}$ of
+$X$ is an *open point-star refinement* of $\mathcal{U}$ if for each point
+$x \in X$, the union of all members of $\mathcal{V}$ containing $x$ is contained
+in some member of $\mathcal{U}$.
+
+A space $X$ is **fully T₄** if every open cover of $X$ has an open point-star
+refinement.

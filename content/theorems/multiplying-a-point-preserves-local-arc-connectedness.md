@@ -7,17 +7,10 @@ lean: TopologyByExample.WithOrigins.locallyArcConnectedSpace
 ---
 ## Statement
 
-Let $X$ be [locally arc connected](../properties/locally-arc-connected.md) and
-[$T_1$](../properties/t1.md), and choose $p\in X$. Form a disjoint sum of copies
-of $X$ indexed by a set $I$, then identify the copies of each $x\ne p$, leaving
-the copies of $p$ distinct. This quotient is locally arc connected.
+Let $X$ be a [locally arc connected](../properties/locally-arc-connected.md) [T₁](../properties/t1.md) space, let $p \in X$, and let $J$ be any index set. Form the quotient $Q$ of the disjoint sum $\bigsqcup_{i \in J} X$ by identifying the copies of each $x \ne p$ across all summands, leaving the copies of $p$ distinct. Then $Q$ is locally arc connected.
 
 ## Proof
 
-Each copy of $X$ maps injectively and continuously into the quotient. The image
-of an open set $U$ in one copy is open, since its preimage in any other copy is
-$U\setminus\{p\}$, which is open by the $T_1$ property. Thus the copies are open
-subspaces homeomorphic to $X$, and their images cover the quotient. Given a
-point and an open neighbourhood, choose a copy through the point and then an
-arc-connected open neighbourhood inside the preimage of the given one. Its
-image is the required arc-connected open neighbourhood. $\blacksquare$
+For each $i \in J$, let $q_i : X \to Q$ be the canonical map from the $i$-th copy of $X$ into $Q$. Each $q_i$ is continuous and injective. Moreover, if $U \subseteq X$ is open, then the preimage of $q_i(U)$ in the disjoint sum is $U$ in the $i$-th summand and $U \setminus \{p\}$ in every other summand; since $X$ is T₁, $\{p\}$ is closed and $U \setminus \{p\}$ is open in $X$, so $q_i(U)$ is open in $Q$. Thus every $q_i$ is an open embedding, and the images $q_i(X)$ ($i \in J$) cover $Q$.
+
+Let $y \in Q$ and let $W \subseteq Q$ be an open neighbourhood of $y$. Choose $i \in J$ and $x \in X$ with $q_i(x) = y$. Because $q_i^{-1}(W)$ is an open neighbourhood of $x$ in the locally arc connected space $X$, there is an [arc connected](../properties/arc-connected.md) open neighbourhood $V$ of $x$ with $V \subseteq q_i^{-1}(W)$. Since $q_i$ is an open embedding, $q_i(V)$ is an arc connected open neighbourhood of $y$ contained in $W$. Hence $Q$ is locally arc connected. $\blacksquare$

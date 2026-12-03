@@ -5,4 +5,4 @@ lean: instance
 ---
 ## Proof
 
-The real line lies in Λ: the trace of $H$ on $\mathbb R$ is exactly the closed set $\mathbb N$, whose points are retained. Its image is dense in $\beta\mathbb R$ and hence in Λ. The closure of a connected subspace is connected, so Λ is connected. $\blacksquare$
+Since $\mathbb{N}$ is closed in $\mathbb{R}$ and $j : \mathbb{R} \to \beta\mathbb{R}$ is an embedding, we have $H \cap j(\mathbb{R}) = j(\mathbb{N})$, so $j(\mathbb{R}) \subseteq \Lambda$. Because $j(\mathbb{R})$ is dense in $\beta\mathbb{R}$, it is also dense in the subspace $\Lambda$. Since $\mathbb{R}$ is connected and the closure of a connected subset is connected, $\Lambda$ is connected. $\blacksquare$

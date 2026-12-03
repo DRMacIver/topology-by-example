@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.PowerCardinalities.power h1
 ---
 ## Statement
 
-The countable power of a space of cardinality $\mathfrak c$ also has cardinality $\mathfrak c$.
+The countable power $X^{\mathbb{N}}$ of a space $X$ of [cardinality $\mathfrak{c}$](../properties/cardinality-c.md) also has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-Its cardinality is $\mathfrak c^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=\mathfrak c$. $\blacksquare$
+If $|X| = \mathfrak{c}$, then $|X^{\mathbb{N}}| = \mathfrak{c}^{\aleph_0} = (2^{\aleph_0})^{\aleph_0} = 2^{\aleph_0 \cdot \aleph_0} = 2^{\aleph_0} = \mathfrak{c}$. $\blacksquare$

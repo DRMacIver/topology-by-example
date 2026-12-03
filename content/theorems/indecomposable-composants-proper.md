@@ -9,15 +9,18 @@ references:
 ---
 ## Statement
 
-Every [composant](composants-dense.md) of a compact connected second
-countable Hausdorff indecomposable space is proper.
+Every [composant](composants-dense.md) of a nonempty compact connected
+[second-countable](../properties/second-countable.md)
+[Hausdorff](../properties/t2.md) indecomposable space is a proper subset.
 
 ## Proof
 
 Each composant is a
 [countable union of proper compact connected sets](composants-countable-compact-union.md).
 Every nonempty term is
-[nowhere dense](indecomposable-subcontinua-nowhere-dense.md); an empty
-term is nowhere dense as well. A compact Hausdorff space is a Baire
-space. Thus this union has empty interior and cannot equal the nonempty
-space. $\blacksquare$
+[nowhere dense](indecomposable-subcontinua-nowhere-dense.md), and any empty
+term is nowhere dense as well; moreover, every compact subset of a Hausdorff
+space is closed. Because a compact Hausdorff space is a
+[Baire](../properties/baire.md) space, this countable union of closed nowhere
+dense sets has empty interior and therefore cannot equal the nonempty space.
+$\blacksquare$

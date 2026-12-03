@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.cardinality_closure
 ---
 ## Proof
 
-The space is a subset of the real line and contains a nondegenerate interval, so its cardinality is the continuum. $\blacksquare$
+The underlying set $X$ is contained in $\mathbb{R}$, which has cardinality $\mathfrak{c}$, and contains the interval $[2, 4]$, which also has cardinality $\mathfrak{c}$. Hence $|X| = \mathfrak{c}$. $\blacksquare$

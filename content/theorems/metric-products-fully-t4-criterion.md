@@ -10,13 +10,10 @@ references:
 ---
 ## Statement
 
-A product of nonempty metrizable spaces is fully T₄ if and only if at most
-countably many of its factors are noncompact.
+A product of nonempty metrizable spaces is [fully T₄](../properties/fully-t4.md) if and only if at most countably many of its factors are noncompact.
 
 ## Proof
 
-Full T₄ implies normality, so the
-[normality criterion](metric-products-normality-criterion.md) proves the
-necessary condition. Conversely, the condition makes the product
-[paracompact](metric-products-paracompactness-criterion.md) and normal.
-A normal paracompact space is fully T₄. $\blacksquare$
+*At most countably many noncompact factors imply full T₄.* If at most countably many factors are noncompact, then the product is [paracompact](metric-products-paracompactness-criterion.md) and [normal](metric-products-normality-criterion.md). Every [normal paracompact space is fully T₄](normal-paracompact-implies-fully-t4.md).
+
+*Full T₄ implies at most countably many noncompact factors.* Every [fully T₄ space is normal](fully-t4-implies-normal.md), so the [normality criterion for products of metrizable spaces](metric-products-normality-criterion.md) yields that at most countably many factors are noncompact. $\blacksquare$

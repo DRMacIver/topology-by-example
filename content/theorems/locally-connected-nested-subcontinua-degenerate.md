@@ -8,18 +8,25 @@ concerns:
 ---
 ## Statement
 
-Let $X$ be a compact connected Hausdorff space in which any two intersecting
-subcontinua are nested. If $X$ is locally connected, it has at most one point.
+Let $X$ be a compact [connected](../properties/connected.md)
+[Hausdorff](../properties/t2.md) space in which any two intersecting compact
+connected subsets are nested (one is contained in the other). If $X$ is
+[locally connected](../properties/locally-connected.md), then $X$ has at most
+one point.
 
 ## Proof
 
-Suppose $x\ne y$. Regularity and local connectedness give a connected open
-neighbourhood $V$ of $x$ whose closure $C$ misses $y$. The compact connected
-set $C$ is proper and nonempty, so its frontier is nonempty. Choose a
-frontier point $z$. Since $x\in V\subseteq\operatorname{int}C$, $z\ne x$.
+Suppose for contradiction that $x, y \in X$ are distinct. Because $X$ is
+compact Hausdorff (hence regular) and locally connected, there is a connected
+open neighbourhood $V$ of $x$ whose closure $C = \overline{V}$ misses $y$. The
+set $C$ is compact (closed in $X$), connected (closure of $V$), nonempty
+($x \in C$), and proper ($y \notin C$). Since $X$ is connected, $C$ cannot be
+clopen, so its boundary $\partial C$ is nonempty; choose $z \in \partial C$.
+Since $x \in V \subseteq \operatorname{int}(C)$, we have $z \ne x$.
 
-Choose a connected open neighbourhood $W$ of $z$ whose closure $D$ misses
-$x$. The continua $C,D$ meet at $z$. They cannot satisfy $C\subseteq D$,
-since $x\in C\setminus D$. They cannot satisfy $D\subseteq C$, since that
-would make $W$ a neighbourhood of the frontier point $z$ contained in $C$.
-This contradicts nesting. $\blacksquare$
+Again by regularity and local connectedness, choose a connected open
+neighbourhood $W$ of $z$ whose closure $D = \overline{W}$ misses $x$. Then $C$
+and $D$ are compact connected subsets meeting at $z$. We cannot have
+$C \subseteq D$, since $x \in C \setminus D$; and we cannot have
+$D \subseteq C$, since then $W \subseteq D \subseteq C$, contradicting
+$z \in \partial C$. This contradicts nesting. $\blacksquare$

@@ -19,7 +19,10 @@ references:
 ---
 ## Definition
 
-The space is the topological sum of two copies of $[0,\infty)$ and two copies of $[0,1]$. Each interval has its usual real subspace topology.
-The real subset
-$$(-\infty,2]\cup[4,5]\cup[6,7]\cup[8,\infty)$$
-is [homeomorphic to this sum](results/real-subset.md).
+The **sum of two closed rays and two closed intervals** is the topological disjoint sum $([0, \infty) \sqcup I \sqcup [0, \infty)) \sqcup I$ of the [sum of two closed rays and a closed interval](../two-closed-rays-and-interval/index.md) and a copy of the [unit interval](../unit-interval/index.md) $I = [0, 1]$, where each closed ray $[0, \infty)$ carries the subspace topology from the [real line](../real-line/index.md).
+
+## Description
+
+As a disjoint sum of the [sum of two closed rays and a closed interval](../two-closed-rays-and-interval/index.md) and the [unit interval](../unit-interval/index.md), the space is [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), [$\sigma$-compact](../../theorems/sum-sigma-compact.md), and [locally arc connected](../../theorems/sum-locally-arc-connected.md), while it is [not compact](../../theorems/sum-compact.md) and [not connected](../../theorems/sum-not-connected.md).
+
+In the construction of [fourteen closure–complement sets](../../theorems/fourteen-closure-complement-sets.md) from a single subset $A \subseteq \mathbb{R}$, the subspace [$\mathbb{R} \setminus \operatorname{int}(\overline{A})$](results/real-subset.md) is homeomorphic to this sum.

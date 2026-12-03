@@ -21,15 +21,23 @@ references:
 ## Definition
 
 Remove the ideal point $\omega$ from [Roy's lattice space](../roy-lattice-space/index.md)
-and give the remaining points their subspace topology. On each positive
-line $i$ the horizontal coordinates form a dense subset $C_i$ of $\mathbb Q$.
-The sets $C_i$ are pairwise disjoint. A basic neighbourhood cuts out a
-common open interval on line $i$ alone when $i$ is even, and on line $i$
-and its adjacent positive lines when $i$ is odd.
+and give the remaining set the subspace topology. Concretely, fix pairwise
+disjoint dense subsets $C_1, C_2, \dots$ of $\mathbb{Q}$. The underlying set
+consists of all pairs $(r, i)$ with $i \ge 1$ an integer and $r \in C_i$; the
+subset $C_i \times \{i\}$ is called line $i$, and $r$ is the horizontal
+coordinate of $(r, i)$. For an open interval $(a, b)$ in $\mathbb{Q}$
+containing $r$, a basic neighbourhood of $(r, i)$ consists of all points
+$(s, j)$ with $s \in (a, b)$ on line $j = i$ alone when $i$ is even, and on
+line $i$ together with its adjacent positive lines ($j \in \{i - 1, i, i + 1\}$
+with $j \ge 1$) when $i$ is odd. In particular, at line $1$ a basic
+neighbourhood meets lines $1$ and $2$.
 
 ## Description
 
-Projection to the horizontal coordinate makes this space
-[submetrizable](submetrizable.md) and [totally separated](totally-separated.md).
-The neighbourhoods on the two lowest lines show that it is
+The space is [countable](countable.md), [first countable](first-countable.md)
+and has [no isolated points](has-isolated-point.md). Projecting to the
+horizontal coordinate makes it [submetrizable](submetrizable.md),
+[totally separated](totally-separated.md) and
+[not pseudocompact](pseudocompact.md), while the interaction between
+neighbourhoods on lines $1$ and $2$ shows that it is
 [not semiregular](semiregular.md).

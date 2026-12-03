@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.FiniteSupportSequences.arcConnectedSpace
 ---
-For distinct sequences $x,y$, the straight segment $t\mapsto(1-t)x+ty$ is an injective continuous path. Each point on the segment is eventually zero. $\blacksquare$
+For distinct sequences $x, y \in E$, the straight segment $\gamma : I \to E$ given by $\gamma(t) = (1 - t)x + ty$ takes values in $E$ (since $E$ is a linear subspace of $\mathbb{R}^{\mathbb{N}}$) and is continuous and injective. Because $I$ is compact and $E$ is Hausdorff (being a subspace of $\mathbb{R}^{\mathbb{N}}$), $\gamma$ is a topological embedding, and thus an arc from $x$ to $y$. $\blacksquare$

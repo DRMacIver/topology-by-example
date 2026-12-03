@@ -8,10 +8,26 @@ concerns:
 ---
 ## Statement
 
-Every infinite Hausdorff space contains a sequence of pairwise disjoint infinite open subsets.
+Every infinite [Hausdorff](../properties/t2.md) space contains a sequence of
+pairwise disjoint infinite open subsets.
 
 ## Proof
 
-First construct pairwise disjoint nonempty open sets $V_n$. If the space is discrete, choose distinct points and take their singletons. Otherwise, fix a nonisolated point $x$. Suppose finitely many $V_i$ have been chosen with $x\notin\overline{V_i}$. The complements of their closures have intersection an open neighbourhood $W$ of $x$. Choose $y\in W\setminus\{x\}$ and disjoint open neighbourhoods $P$ of $y$ and $Q$ of $x$. The set $V_n=P\cap W$ is nonempty and open, misses all previous $V_i$, and its closure misses $x$ because it is disjoint from the open neighbourhood $Q$. This continues the induction.
+We first construct a sequence $(V_n)_{n \in \mathbb{N}}$ of pairwise disjoint
+nonempty open sets. If $X$ is discrete, choose a sequence of distinct points
+and take their singletons. Otherwise, fix a nonisolated point $x \in X$ and
+construct $V_n$ recursively so that $x \notin \overline{V_i}$ for all $i$.
+Given $V_0, \dots, V_{n-1}$, the set
+$W = X \setminus \bigcup_{i < n} \overline{V_i}$ is an open neighbourhood of
+$x$ (taking $W = X$ when $n = 0$). Because $x$ is not isolated, $W \setminus \{x\}$
+is nonempty; choose $y \in W \setminus \{x\}$, and by Hausdorffness pick
+disjoint open neighbourhoods $P$ of $y$ and $Q$ of $x$. Then $V_n = P \cap W$
+is an open neighbourhood of $y$ (hence nonempty), is disjoint from every
+$V_i$ ($i < n$), and misses the open neighbourhood $Q$ of $x$, so
+$x \notin \overline{V_n}$.
 
-Partition the indices into countably many disjoint infinite sets $I_n$ and put $U_n=\bigcup_{i\in I_n}V_i$. These sets are open and pairwise disjoint. Each contains infinitely many nonempty disjoint subsets, so is infinite. $\blacksquare$
+Now partition $\mathbb{N}$ into countably many pairwise disjoint infinite
+subsets $(J_n)_{n \in \mathbb{N}}$, and put $U_n = \bigcup_{i \in J_n} V_i$.
+The sets $U_n$ are open and pairwise disjoint, and each $U_n$ is infinite
+because it contains infinitely many pairwise disjoint nonempty subsets $V_i$.
+$\blacksquare$

@@ -18,7 +18,8 @@ forms:
 ---
 ## Definition
 
-A space $X$ has a **σ-locally finite base** if it has a topological basis
-$\mathcal B=\bigcup_{n\in\mathbb N}\mathcal B_n$ such that each family
-$\mathcal B_n$ is locally finite in $X$: every point of $X$ has a neighbourhood
-meeting only finitely many members of $\mathcal B_n$.
+A family $\mathcal{F}$ of subsets of a space $X$ is *locally finite* if every
+point of $X$ has a neighbourhood meeting only finitely many members of
+$\mathcal{F}$. A space $X$ **has a σ-locally finite base** if its topology has
+a base $\mathcal{B} = \bigcup_{n \in \mathbb{N}} \mathcal{B}_n$ where each
+family $\mathcal{B}_n$ is locally finite.

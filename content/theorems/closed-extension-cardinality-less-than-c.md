@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1
 ---
 ## Statement
 
-The closed extension of a space with cardinality smaller than continuum also has cardinality smaller than continuum.
+The [closed extension](../operators/closed-extension.md) of a space of [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) also has cardinality less than $\mathfrak{c}$.
 
 ## Proof
 
-The construction adds one point. For $\kappa<\mathfrak c$, one has $\kappa+1<\mathfrak c$: it is finite if $\kappa$ is finite, and equals $\kappa$ otherwise. $\blacksquare$
+The closed extension adjoins one point, so $|X^+| = |X| + 1$. For any cardinal $\kappa < \mathfrak{c}$, the cardinal $\kappa + 1$ is finite when $\kappa$ is finite and equals $\kappa$ when $\kappa$ is infinite; in either case $\kappa + 1 < \mathfrak{c}$. $\blacksquare$

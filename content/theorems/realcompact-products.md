@@ -15,8 +15,22 @@ concerns:
 ---
 ## Statement
 
-If each $X_i$ is realcompact, then $\prod_i X_i$ is realcompact.
+If $(X_i)_{i \in A}$ is a family of [realcompact](../properties/realcompact.md)
+spaces, then the product $\prod_{i \in A} X_i$ is realcompact.
 
 ## Proof
 
-Embed each $X_i$ as a closed subspace of a power $\mathbb R^{J_i}$. The product of these embeddings is an embedding with closed image: its image is the intersection of the inverse images of the individual closed images under the coordinate projections. The product $\prod_i\mathbb R^{J_i}$ is homeomorphic to $\mathbb R^{\bigsqcup_iJ_i}$. Thus the product has a closed embedding into a power of $\mathbb R$. $\blacksquare$
+For each $i \in A$, choose an index set $J_i$ and a closed embedding
+$e_i : X_i \to \mathbb{R}^{J_i}$. The product map
+$$
+e : \prod_{i \in A} X_i \to \prod_{i \in A} \mathbb{R}^{J_i}, \qquad
+e\bigl((x_i)_{i \in A}\bigr) = \bigl(e_i(x_i)\bigr)_{i \in A},
+$$
+is an embedding whose image is
+$\bigcap_{i \in A} \pi_i^{-1}(e_i(X_i))$, where
+$\pi_i : \prod_{k \in A} \mathbb{R}^{J_k} \to \mathbb{R}^{J_i}$ is the $i$-th
+projection. Since each $e_i(X_i)$ is closed in $\mathbb{R}^{J_i}$, the image of
+$e$ is closed. Composing $e$ with the canonical homeomorphism
+$\prod_{i \in A} \mathbb{R}^{J_i} \cong \mathbb{R}^{\bigsqcup_{i \in A} J_i}$
+yields a closed embedding of $\prod_{i \in A} X_i$ into a product of copies of
+$\mathbb{R}$, so $\prod_{i \in A} X_i$ is realcompact. $\blacksquare$

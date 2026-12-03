@@ -9,12 +9,30 @@ concerns:
 ---
 ## Statement
 
-Let $u_j$ and $x$ belong to $\ell^2(\mathbb N,\mathbb R)$, and let $\mathcal F$ be a filter on the index set. If $u_j(i)\to x_i$ along $\mathcal F$ for every $i$ and $\|u_j\|_2\to\|x\|_2$, then $u_j\to x$ in norm along $\mathcal F$.
+Let $(u_j)_{j \in J}$ be a family in $\ell^2(\mathbb{N}, \mathbb{R})$, let
+$x \in \ell^2(\mathbb{N}, \mathbb{R})$, and let $\mathcal{F}$ be a filter on
+$J$. If $u_j(i) \to x_i$ along $\mathcal{F}$ for every $i \in \mathbb{N}$ and
+$\|u_j\|_2 \to \|x\|_2$ along $\mathcal{F}$, then $u_j \to x$ in norm along
+$\mathcal{F}$.
 
 ## Proof
 
-Write $P_N$ for truncation to the first $N$ coordinates. Coordinate convergence implies $P_Nu_j\to P_Nx$ in norm for each fixed $N$. The identity
-$$\|u_j-P_Nu_j\|_2^2=\|u_j\|_2^2-\sum_{i<N}|u_j(i)|^2$$
-then gives convergence of the tail norms to $\|x-P_Nx\|_2$.
+Write $P_N$ for truncation to the first $N$ coordinates. For each fixed $N$,
+coordinatewise convergence implies $P_N u_j \to P_N x$ in norm along
+$\mathcal{F}$. The identity
+$$
+\|u_j - P_N u_j\|_2^2 = \|u_j\|_2^2 - \sum_{i < N} |u_j(i)|^2
+$$
+and the assumption $\|u_j\|_2 \to \|x\|_2$ then give
+$\|u_j - P_N u_j\|_2 \to \|x - P_N x\|_2$ along $\mathcal{F}$.
 
-Given $\varepsilon>0$, choose $N$ with $\|x-P_Nx\|_2<\varepsilon/4$. Eventually the tail norm of $u_j$ and the norm of $P_Nu_j-P_Nx$ are each less than $\varepsilon/3$. The triangle inequality, using these two terms and the tail of $x$, gives $\|u_j-x\|_2<\varepsilon$. $\blacksquare$
+Given $\varepsilon > 0$, choose $N$ with $\|x - P_N x\|_2 < \varepsilon / 4$.
+Since $\varepsilon / 4 < \varepsilon / 3$, eventually along $\mathcal{F}$ both
+$\|u_j - P_N u_j\|_2 < \varepsilon / 3$ and
+$\|P_N u_j - P_N x\|_2 < \varepsilon / 3$. By the triangle inequality,
+$$
+\|u_j - x\|_2 \le \|u_j - P_N u_j\|_2 + \|P_N u_j - P_N x\|_2 + \|P_N x - x\|_2
+< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{4} < \varepsilon
+$$
+eventually along $\mathcal{F}$. Thus $u_j \to x$ in norm along $\mathcal{F}$.
+$\blacksquare$

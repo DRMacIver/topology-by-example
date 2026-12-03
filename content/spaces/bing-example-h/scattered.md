@@ -5,6 +5,4 @@ lean: instance
 ---
 ## Proof
 
-A nonempty subset meeting $X\setminus M$ contains an isolated point of the
-whole space. Otherwise it lies in $M$, and every spike at one of its points
-meets $M$ only in its centre. $\blacksquare$
+Let $A \subseteq X$ be nonempty. If $A$ meets $X \setminus M$, any point of $A \setminus M$ is isolated in $X$ and hence in $A$. Otherwise $A \subseteq M$; for any $x_p \in A$, the spike $N(p, \emptyset, 0)$ meets $M$ only at $x_p$, so $x_p$ is isolated in $A$. $\blacksquare$

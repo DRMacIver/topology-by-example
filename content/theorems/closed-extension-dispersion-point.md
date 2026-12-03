@@ -11,19 +11,12 @@ lean_proof: "⟨TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr, To
 ---
 ## Statement
 
-The [closed extension](../operators/closed-extension.md) $X^+$ has a
-[dispersion point](../properties/has-dispersion-point.md) if and only if
-$X$ is [totally disconnected](../properties/totally-disconnected.md).
+The [closed extension](../operators/closed-extension.md) $X^+$ has a [dispersion point](../properties/has-dispersion-point.md) if and only if $X$ is [totally disconnected](../properties/totally-disconnected.md).
 
 ## Proof
 
-Write $p$ for the added point. The extension is
-[path connected](closed-extension-path-connected.md). Removing $p$ leaves a copy of $X$,
-so $p$ is a dispersion point whenever $X$ is totally disconnected.
+Write $p$ for the added point of $X^+$.
 
-Conversely, suppose $w$ is a dispersion point. If $w=p$, its complement is
-the required copy of $X$. If $w\ne p$, its complement is totally disconnected
-and hence $T_1$. For each ordinary point $x$, every neighbourhood of $x$ contains $p$.
-When $x\ne w$, this also holds in the complement of $w$, contrary to the
-$T_1$ property there. Thus $w$ is the only ordinary point, and $X$ is a
-singleton. $\blacksquare$
+*If $X$ is totally disconnected.* The space $X^+$ is [path connected](closed-extension-path-connected.md) and therefore connected. Removing $p$ leaves a subspace homeomorphic to $X$, which is totally disconnected, so $p$ is a dispersion point of $X^+$.
+
+*If $X^+$ has a dispersion point.* Let $w \in X^+$ be a dispersion point. If $w = p$, then $X \cong X^+ \setminus \{p\}$ is totally disconnected. Suppose instead that $w \ne p$, so $w \in X$. Because $X^+ \setminus \{w\}$ is totally disconnected, it is [T₁](totally-disconnected-implies-t1.md). However, every open neighbourhood in $X^+$ of any point $x \in X$ contains $p$; if there were a point $x \in X \setminus \{w\}$, then every neighbourhood of $x$ in $X^+ \setminus \{w\}$ would contain $p$, contradicting the T₁ property of $X^+ \setminus \{w\}$. Thus $X = \{w\}$ is a one-point space, and is therefore totally disconnected. $\blacksquare$

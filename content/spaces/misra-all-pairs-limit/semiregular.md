@@ -5,4 +5,4 @@ lean: instance
 ---
 ## Proof
 
-Let $x$ lie in an open set $O$ and choose a finite stage representing $x$. There is a [regular open subset of $O$](results/regular-open-refinements.md) with the same trace as $O$ on that stage, so it contains $x$. The regular open sets therefore form a base. $\blacksquare$
+Let $z \in O$ with $O \subseteq X_\omega$ open, and choose $n \in \mathbb{N}$ and $x \in X_n$ with $j_n(x) = z$. There is a [regular open subset $V \subseteq O$](results/regular-open-refinements.md) with $j_n^{-1}(V) = j_n^{-1}(O)$, so $x \in j_n^{-1}(V)$ and hence $z \in V$. The regular open sets therefore form a base for $X_\omega$. $\blacksquare$

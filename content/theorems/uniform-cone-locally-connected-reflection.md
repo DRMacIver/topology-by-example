@@ -10,11 +10,8 @@ lean_proof: fun _ ↦ TopologyByExample.UniformCone.locallyConnectedSpace_of
 ---
 ## Statement
 
-If the uniform-height cone over $X$ is locally connected, then $X$ is locally
-connected.
+If the [uniform-height cone](../operators/uniform-cone.md) over $X$ is [locally connected](../properties/locally-connected.md), then $X$ is locally connected.
 
 ## Proof
 
-The positive-height part is the open subspace $X\times(0,1]$, so it is locally
-connected. Projection onto $X$ is an open continuous surjection. Local
-connectedness passes through this quotient map. $\blacksquare$
+Let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of $x$. The cylinder $X \times (0, 1]$ is an open subspace of $C_u(X)$ with the product topology, and $U \times (0, 1]$ is an open neighbourhood of $(x, 1)$ in $C_u(X)$. Because $C_u(X)$ is locally connected, there is a connected open neighbourhood $W$ of $(x, 1)$ with $W \subseteq U \times (0, 1]$. The first-coordinate projection $\pi_1 : X \times (0, 1] \to X$ is continuous and open, so $\pi_1(W)$ is a connected open neighbourhood of $x$ contained in $U$. Thus $X$ is locally connected. $\blacksquare$

@@ -9,12 +9,19 @@ status: lean
 ---
 ## Statement
 
-If every path in $X$ is constant, every path in its uniform cone with
-lexicographic height is constant.
+If $X$ is [totally path disconnected](../properties/totally-path-disconnected.md),
+then the [uniform cone with lexicographic height](../operators/pathless-cone.md)
+over $X$ is totally path disconnected.
 
 ## Proof
 
-The height projection is continuous. Composing a path in the cone with height
-gives a path in $K$, which is constant. A path at height zero is constantly the
-apex. A path of positive constant height lies in a copy of $X$, so it too is
-constant. $\blacksquare$
+Let $\gamma : I \to C_K(X)$ be a continuous path. Composing $\gamma$ with the
+continuous height function $h : C_K(X) \to K$ gives a continuous path
+$h \circ \gamma : I \to K$. Because $K$ is
+[totally path disconnected](../spaces/lexicographic-hilbert-cube/totally-path-disconnected.md),
+$h \circ \gamma$ is constant, say with value $t \in K$.
+
+If $t = 0_K$, then $\gamma(s) = v$ for all $s \in I$, so $\gamma$ is constant.
+If $t > 0_K$, then $\gamma$ takes values in the copy $X \times \{t\}$ inside the
+open cylinder $X \times (K \setminus \{0_K\})$. This copy is homeomorphic to $X$,
+which is totally path disconnected, so $\gamma$ is again constant. $\blacksquare$

@@ -18,17 +18,11 @@ forms:
 ## Definition
 
 Give
-$$X=\mathbb R^2\setminus\mathbb Q^2
-  =\{(x,y):x\text{ is irrational or }y\text{ is irrational}\}$$
-the subspace topology from the Euclidean plane.
+$$
+X = \mathbb{R}^2 \setminus \mathbb{Q}^2 = \{(x, y) \in \mathbb{R}^2 : x \notin \mathbb{Q} \text{ or } y \notin \mathbb{Q}\}
+$$
+the subspace topology from the Euclidean plane $\mathbb{R}^2$.
 
 ## Description
 
-This space is [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md). It is
-[second countable](second-countable.md),
-[completely metrizable](completely-metrizable.md), and has
-[cardinality continuum](cardinality-c.md).
-Every [compact subset has empty interior](results/compact-interiors.md).
-Consequently the space is [not weakly locally compact](weakly-locally-compact.md)
-and, by the Baire category theorem, [not σ-compact](sigma-compact.md).
+This space is [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md). It is [second countable](second-countable.md) and [completely metrizable](completely-metrizable.md), and has [cardinality $\mathfrak{c}$](cardinality-c.md). Every [compact subset has empty interior](results/compact-interiors.md), so the space is [not weakly locally compact](weakly-locally-compact.md) and, since [completely metrizable spaces are Baire](../../theorems/completely-metrizable-implies-baire.md), [not σ-compact](sigma-compact.md).

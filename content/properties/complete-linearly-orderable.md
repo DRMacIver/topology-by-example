@@ -13,10 +13,17 @@ forms:
 ---
 ## Definition
 
-A linear order is **complete** if every subset, including the empty set, has a
+A linear order is *complete* if every subset, including the empty set, has a
 least upper bound and a greatest lower bound. In particular a complete linear
 order has a least element (the least upper bound of the empty set) and a
 greatest element, so the empty order is not complete.
 
 A space $X$ is **completely linearly orderable** if there is a complete linear
-order on $X$ whose order topology is the topology of $X$.
+order on $X$ whose [order topology](linearly-orderable.md) is the topology of
+$X$.
+
+## Conventions
+
+- Some authors call a linear order *complete* (or *Dedekind complete*) when
+  every nonempty subset bounded above has a least upper bound, without
+  requiring a least or greatest element.

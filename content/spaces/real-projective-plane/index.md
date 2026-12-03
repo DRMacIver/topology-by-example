@@ -25,16 +25,18 @@ $U \subseteq \mathbb{R}P^2$ is open exactly when $\{v \in E : [v] \in U\}$ is op
 The quotient map $v \mapsto [v]$ is open: if $V \subseteq E$ is open, the set of vectors equivalent
 to a point of $V$ is the union of the open sets $aV$, $a \ne 0$.
 
-The *projection matrix* of a line $[v]$ is the matrix $P(v) = v v^{\mathsf{T}} / |v|^2$, with entries
-$v_i v_j / |v|^2$; it is the matrix of orthogonal projection onto the line, and does not change when
-$v$ is replaced by $a v$. The map $[v] \mapsto P(v)$ is continuous, since its composite with the
-quotient map is, and injective: if $P(v) = P(w)$, choose $i$ with $v_i \ne 0$; comparing the
-$(i, i)$ entries gives $w_i \ne 0$, and comparing the $(i, j)$ entries with the $(i, i)$ entries gives
+Each line $[v] \in \mathbb{R}P^2$ is uniquely determined by the orthogonal projection onto it,
+represented by the $3 \times 3$ *projection matrix* $P(v) = v v^{\mathsf{T}} / |v|^2$ with entries
+$v_i v_j / |v|^2$. This matrix does not change when $v$ is replaced by $a v$ ($a \ne 0$), so
+$[v] \mapsto P(v)$ is a well-defined map from $\mathbb{R}P^2$ to the space of real $3 \times 3$
+matrices. It is continuous, since its composite with the quotient map $E \to \mathbb{R}P^2$ is
+continuous, and injective: if $P(v) = P(w)$, choose $i$ with $v_i \ne 0$; comparing the $(i, i)$
+entries gives $w_i \ne 0$, and comparing the $(i, j)$ entries with the $(i, i)$ entries gives
 $v_j w_i = v_i w_j$ for every $j$, so $v = (v_i / w_i) w$ and $[v] = [w]$.
 
 ## Description
 
 The real projective plane is [compact](compact.md), [metrizable](metrizable.md),
-[path connected](path-connected.md), [locally path connected](locally-arc-connected.md) and
+[path connected](path-connected.md), [locally arc connected](locally-arc-connected.md) and
 [infinite](finite.md). It is the
 [quotient of the sphere by the identification of antipodal points](results/sphere-quotient.md).

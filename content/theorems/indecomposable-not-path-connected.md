@@ -9,20 +9,21 @@ references:
 ---
 ## Statement
 
-A nondegenerate compact connected second countable Hausdorff
-indecomposable space is not path connected.
+A nondegenerate compact connected
+[second-countable](../properties/second-countable.md)
+[Hausdorff](../properties/t2.md) indecomposable space is not
+[path connected](../properties/path-connected.md).
 
 ## Proof
 
-Every path has compact connected image. Its image is proper: otherwise
-the path would be a continuous surjection from $[0,1]$, making the
-Hausdorff target a quotient of a compact locally connected space and
-therefore [locally connected](compact-locally-connected-image.md).
-This contradicts
+Every path $p : I \to X$ has compact connected image. Its image is proper:
+otherwise $p$ would be a continuous surjection from the compact locally
+connected space $I$ onto the Hausdorff space $X$, making $X$
+[locally connected](compact-locally-connected-image.md) and contradicting
 [indecomposability](indecomposable-not-locally-connected.md).
 
 Thus the endpoints of every path belong to the same
-[composant](composants-dense.md). If the space were path connected, the
-composant of any fixed point would be the whole space, contradicting
+[composant](composants-dense.md). If $X$ were path connected, the composant of
+any fixed point would be all of $X$, contradicting
 [properness of composants](indecomposable-composants-proper.md).
 $\blacksquare$

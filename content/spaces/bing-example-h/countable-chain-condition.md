@@ -5,7 +5,4 @@ lean: TopologyByExample.BingExampleH.not_countableChainCondition
 ---
 ## Proof
 
-For each $p\in\mathbb R$, take the function equal to $5$ at the single
-coordinate $\{p\}$ and to $4$ at every other coordinate. These functions are
-distinct isolated points, giving uncountably many pairwise disjoint nonempty
-open singletons. $\blacksquare$
+For each $p \in \mathbb{R}$, define $y_p \in X$ by $y_p(\{p\}) = 5$ and $y_p(q) = 4$ for every $q \ne \{p\}$. Since every coordinate of $y_p$ exceeds $1$, none of these functions lies in $M$, so they are distinct isolated points. Their singletons $\{y_p\}$ form uncountably many pairwise disjoint nonempty open sets. $\blacksquare$

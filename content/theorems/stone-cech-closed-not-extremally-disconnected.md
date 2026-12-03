@@ -11,8 +11,8 @@ concerns:
 ---
 ## Statement
 
-There is a closed subspace of $\beta\mathbb N$ which is not extremally disconnected.
+There is a closed subspace of [$\beta\mathbb{N}$](../spaces/stone-cech-naturals/index.md) that is not [extremally disconnected](../properties/extremally-disconnected.md).
 
 ## Proof
 
-The principal ultrafilters are isolated points of $\beta\mathbb N$, so their union is open. Its complement, the remainder $\mathbb N^*$, is closed and is [not extremally disconnected](../spaces/stone-cech-remainder/extremally-disconnected.md). $\blacksquare$
+The principal ultrafilters are isolated points of $\beta\mathbb{N}$, so their union is open. Its complement, the [Stone–Čech remainder](../spaces/stone-cech-remainder/index.md) $\mathbb{N}^*$, is closed in $\beta\mathbb{N}$ and is [not extremally disconnected](../spaces/stone-cech-remainder/extremally-disconnected.md). $\blacksquare$

@@ -15,8 +15,11 @@ forms:
 ---
 ## Definition
 
-A space $X$ is **linearly orderable** if there is a linear order $<$ on $X$
-whose order topology is the topology of $X$. The order topology is the topology
-with subbase the open rays $\{x : x < a\}$ and $\{x : x > a\}$, $a \in X$. The
-finite intersections of open rays, namely $X$ itself (the empty intersection),
-the open rays and the open intervals $(a, b) = \{x : a < x < b\}$, form a base.
+Given a linear order $<$ on a set $X$, the *order topology* is the topology with
+subbase the open rays $\{x \in X : x < a\}$ and $\{x \in X : x > a\}$ for
+$a \in X$. The finite intersections of open rays, namely $X$ itself (the empty
+intersection), the open rays and the open intervals
+$(a, b) = \{x \in X : a < x < b\}$, form a base.
+
+A space $X$ is **linearly orderable** if its topology is the order topology of
+some linear order $<$ on $X$.

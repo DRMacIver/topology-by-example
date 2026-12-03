@@ -27,9 +27,13 @@ $\{p, a, b\}$.
 
 ## Description
 
-Being finite, the space is compact and second countable. It is connected, indeed path
-connected and hyperconnected, but not ultraconnected: $\{a\}$ and $\{b\}$ are disjoint
-closed sets. With fewer ordinary points the space is the
+Being [finite](../../families/particular-point-topologies/values/finite.md), the space is
+[compact](../../theorems/finite-implies-compact.md) and
+[second countable](../../theorems/finite-implies-second-countable.md). It is
+[hyperconnected](../../families/particular-point-topologies/values/hyperconnected.md), hence connected and even
+[path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md), but
+[not ultraconnected](../../families/particular-point-topologies/values/not-ultraconnected.md): any two distinct points $a, b \in X$ give disjoint
+closed sets $\{a\}$ and $\{b\}$. With fewer ordinary points the space is the
 [one-point space](../one-point-space/index.md) or the
 [Sierpiński space](../sierpinski-space/index.md), both of which are ultraconnected, so
 three points is the smallest size at which this failure occurs.

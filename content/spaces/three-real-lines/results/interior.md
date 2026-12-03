@@ -7,13 +7,10 @@ references:
 ---
 ## Statement
 
-For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
-the set $iA$ is $(2,3)\cup(3,4)\cup(5,6)$ and is homeomorphic to $\mathbb R\sqcup\mathbb R\sqcup\mathbb R$.
-Here $c$ denotes closure and $i$ interior, applied from right to left.
+For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md), the interior
+$$\operatorname{int}(A) = (2, 3) \cup (3, 4) \cup (5, 6)$$
+is homeomorphic to $\mathbb{R} \sqcup \mathbb{R} \sqcup \mathbb{R}$.
 
 ## Proof
 
-The three intervals are pairwise disjoint and open in their union.
-They therefore form a topological sum, even though the first two share
-an omitted endpoint. Each interval is homeomorphic to the real line.
-Taking the sum of these homeomorphisms gives the claimed identification. $\blacksquare$
+The three open intervals $(2, 3)$, $(3, 4)$, and $(5, 6)$ are pairwise disjoint and open in $\mathbb{R}$, hence open in their union $\operatorname{int}(A)$. Therefore $\operatorname{int}(A)$ is their topological disjoint sum, even though the first two intervals share the omitted endpoint $3$. Each nonempty bounded open interval $(a, b) \subseteq \mathbb{R}$ is homeomorphic to $\mathbb{R}$ (for instance via $x \mapsto \tan\bigl(\pi(\frac{x - a}{b - a} - \frac{1}{2})\bigr)$). Taking the disjoint sum of these three homeomorphisms identifies $\operatorname{int}(A)$ with $\mathbb{R} \sqcup \mathbb{R} \sqcup \mathbb{R}$. $\blacksquare$

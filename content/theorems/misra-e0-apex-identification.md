@@ -8,8 +8,10 @@ concerns:
 ---
 ## Statement
 
-Every continuous map from [Misra's two-sheet space](../spaces/misra-e0/index.md) to a first-countable Hausdorff space takes the same value at its two apices. In fact, the conclusion holds for any first-countable space in which singletons are closed.
+Every continuous map from [Misra's two-sheet space](../spaces/misra-e0/index.md) $E_0$ to a first-countable [T₁](../properties/t1.md) space takes the same value at the two apices of $E_0$.
 
 ## Proof
 
-The inverse image of a point is closed. It is also open: a countable local base at that point expresses its singleton as a countable intersection of open sets, and $E_0$ is a P-space. The fibre containing either apex therefore contains an open apex neighbourhood. The closure of such a neighbourhood contains every sufficiently high row point. The two apex fibres, being closed, consequently share a row point and must be equal. $\blacksquare$
+Let $f : E_0 \to Y$ be continuous, where $Y$ is first countable and T₁, and let $a$ and $b$ be the two apices of $E_0$. Because $E_0$ is a [P-space](../spaces/misra-e0/p-space.md), [point fibres of a continuous map from a P-space to a first-countable T₁ space are open](p-space-open-fibres.md); they are also closed because singletons in $Y$ are closed. Thus $U = f^{-1}(\{f(a)\})$ and $V = f^{-1}(\{f(b)\})$ are clopen subsets of $E_0$ containing $a$ and $b$ respectively.
+
+By definition of the topology on $E_0$, there are countable ordinals $\delta_1, \delta_2 < \omega_1$ such that for every $\alpha > \delta_1$, the open set $U$ contains all but countably many cells $a_{\alpha\beta}$ ($\beta < \omega_1$), and for every $\alpha > \delta_2$, the open set $V$ contains all but countably many cells $b_{\alpha\beta}$ ($\beta < \omega_1$). Pick $\alpha < \omega_1$ with $\alpha > \max(\delta_1, \delta_2)$. Every open neighbourhood of the row point $c_\alpha$ contains all but countably many cells $a_{\alpha\beta}$ and all but countably many cells $b_{\alpha\beta}$, so it meets both $U$ and $V$. Hence $c_\alpha \in \overline{U} \cap \overline{V} = U \cap V$, which gives $f(a) = f(c_\alpha) = f(b)$. $\blacksquare$

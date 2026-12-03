@@ -8,8 +8,12 @@ references:
 ---
 ## Statement
 
-There is no continuous $f:\Lambda\to\mathbb R$ whose zero-set is exactly $\mathbb N$.
+There is no continuous function $f : \Lambda \to \mathbb{R}$ with $f^{-1}(\{0\}) = \mathbb{N}$.
 
 ## Proof
 
-Use the [interval-valued extension](interval-extension.md) to extend the function $n\mapsto1/(n+1)$ to a continuous $h:\Lambda\to[0,1]$. If $f$ had zero-set $\mathbb N$, the function $|f|+h$ would be strictly positive everywhere. Its reciprocal minus one would then be continuous and agree with $n\mapsto n$ on $\mathbb N$, contradicting the [extension obstruction](unbounded-extension-obstruction.md). $\blacksquare$
+By the [interval-valued extension](interval-extension.md), the function $n \mapsto 1 / (n + 1)$ on $\mathbb{N}$ extends to a continuous function $h : \Lambda \to I$. Suppose $f : \Lambda \to \mathbb{R}$ is continuous with $f^{-1}(\{0\}) = \mathbb{N}$. Then $|f| + h$ is strictly positive everywhere on $\Lambda$: on $\mathbb{N}$ we have $h(n) = 1 / (n + 1) > 0$, while off $\mathbb{N}$ we have $|f(x)| > 0$ and $h(x) \ge 0$. Hence
+$$
+g(x) = \frac{1}{|f(x)| + h(x)} - 1
+$$
+defines a continuous function $g : \Lambda \to \mathbb{R}$ satisfying $g(n) = n$ for all $n \in \mathbb{N}$, contradicting the [unextendible natural-number function](unbounded-extension-obstruction.md). $\blacksquare$

@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.secondCountable_complement
 ---
 ## Proof
 
-The space inherits a countable basis from the real line. $\blacksquare$
+As a subspace of $\mathbb{R}$, the space inherits a countable base, formed by intersecting $\mathbb{R} \setminus A$ with the open intervals with rational endpoints. $\blacksquare$

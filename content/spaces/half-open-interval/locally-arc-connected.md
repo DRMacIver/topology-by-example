@@ -5,4 +5,4 @@ lean: TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
 ---
 ## Proof
 
-Intersections with open metric balls form a neighbourhood basis in the interval. These intersections are convex, so straight segments give injective paths between distinct points in each of them. $\blacksquare$
+Intersections of $J$ with open metric balls in $\mathbb{R}$ form a base of open neighbourhoods in $J$. Each such intersection is convex, so the straight line segment between any two distinct points in it is an injective continuous path lying in it. $\blacksquare$

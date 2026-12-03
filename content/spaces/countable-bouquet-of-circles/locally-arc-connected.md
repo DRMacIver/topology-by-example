@@ -3,8 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.CountableBouquet.locallyArcConnectedSpace
 ---
-Every real number has an open interval about it containing at most one integer.
-The quotient map is injective there, since it identifies only the integers.
-The bouquet is Hausdorff and the real line is locally arc connected, so the
-[criterion for final topologies](../../theorems/locally-injective-final-locally-arc-connected.md)
-applies. $\blacksquare$
+Every real number has an open interval around it containing at most one integer, so the quotient map
+$\mathbb{R} \to X$ is locally injective (as it identifies only the integers). Since $X$ is
+[T₁](t1.md) and [perfectly normal](perfectly-normal.md), it is Hausdorff; and $\mathbb{R}$ is
+locally arc connected. By the
+[criterion for final topologies of locally injective maps](../../theorems/locally-injective-final-locally-arc-connected.md),
+$X$ is locally arc connected. $\blacksquare$

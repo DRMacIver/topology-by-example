@@ -10,4 +10,4 @@ cases:
   status: lean
   lean: TopologyByExample.CohenModifiedPlank.cardinalityLessThanContinuum_of_not_ch
 ---
-The carrier has [cardinality $\aleph_1$](results/cardinality.md). Under CH this equals $\mathfrak c$; if CH fails, $\aleph_1<\mathfrak c$. $\blacksquare$
+The space has [cardinality $\aleph_1$](results/cardinality.md). Under [the continuum hypothesis](../../axioms/ch.md) this equals $\mathfrak{c}$; if the continuum hypothesis fails, $\aleph_1 < \mathfrak{c}$. $\blacksquare$

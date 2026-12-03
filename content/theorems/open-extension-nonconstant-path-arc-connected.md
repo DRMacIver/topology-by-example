@@ -14,13 +14,8 @@ lean_proof: |
 ---
 ## Statement
 
-If $X$ is [arc connected](../properties/arc-connected.md) and
-[not totally path disconnected](../properties/totally-path-disconnected.md),
-then its [open extension](../operators/open-extension.md) is arc connected.
+If $X$ is [arc connected](../properties/arc-connected.md) and [not totally path disconnected](../properties/totally-path-disconnected.md), then its [open extension](../operators/open-extension.md) is arc connected.
 
 ## Proof
 
-The failure of total path disconnectedness implies that $X$ has two distinct
-points. Its open extension is therefore arc connected by the
-[theorem for nontrivial arc connected spaces](open-extension-arc-connected.md).
-$\blacksquare$
+Because $X$ is not totally path disconnected, it admits a nonconstant path and therefore has at least two distinct points. Its open extension is then arc connected by the [theorem for nontrivial arc connected spaces](open-extension-arc-connected.md). $\blacksquare$

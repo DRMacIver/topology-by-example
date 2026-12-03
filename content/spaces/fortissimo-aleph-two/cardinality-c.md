@@ -12,4 +12,4 @@ cases:
   status: lean
   lean: TopologyByExample.CardinalArithmeticCases.fortissimo_not_continuum
 ---
-The space has [cardinality $\aleph_2$](results/cardinality.md), which equals the continuum exactly when $\mathfrak c=\aleph_2$. $\blacksquare$
+The space has [cardinality $\aleph_2$](results/cardinality.md), which equals the continuum exactly when [$\mathfrak{c} = \aleph_2$](../../axioms/continuum-aleph-two.md). $\blacksquare$

@@ -7,8 +7,8 @@ axiom_implication: {hypothesis: ch, conclusion: tower-number-continuum}
 ---
 ## Statement
 
-Under CH, $\mathfrak t=\mathfrak c$.
+The [continuum hypothesis](../axioms/ch.md) implies that the [tower number equals the continuum](../axioms/tower-number-continuum.md): $\mathfrak{t} = \mathfrak{c}$.
 
 ## Proof
 
-The inequalities $\aleph_1\leq\mathfrak t\leq\mathfrak c$ become $\mathfrak c\leq\mathfrak t\leq\mathfrak c$. $\blacksquare$
+Since [$\aleph_1 \le \mathfrak{t}$](tower-number-uncountable.md) and [$\mathfrak{t} \le \mathfrak{c}$](tower-number-at-most-continuum.md), the continuum hypothesis $\mathfrak{c} = \aleph_1$ gives $\mathfrak{c} \le \mathfrak{t} \le \mathfrak{c}$ and hence $\mathfrak{t} = \mathfrak{c}$. $\blacksquare$

@@ -10,8 +10,12 @@ lean: TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0
 ---
 ## Statement
 
-Every second countable T₀ space has cardinality at most $2^{\mathfrak{c}}$.
+Every [second countable](../properties/second-countable.md)
+[T₀](../properties/t0.md) space has
+[cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 
-Let $\mathcal B$ be a countable base. The map $x\mapsto\{B\in\mathcal B:x\in B\}$ is injective, since the T₀ condition separates distinct points by an open set, and hence by a basic open set. Thus $|X|\le 2^{\aleph_0}=\mathfrak{c}\le 2^{\mathfrak{c}}$. $\blacksquare$
+By the
+[cardinal upper bound for second-countable T₀ spaces](second-countable-t0-cardinal-upper-bound.md),
+$|X| \le \mathfrak{c} \le 2^{\mathfrak{c}}$. $\blacksquare$

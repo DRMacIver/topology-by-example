@@ -40,24 +40,29 @@ of $p$ by $\delta$ gives a point of $X^{\mathbb{N}}$ that misses $A$ or misses $
 So for one of the two sets, say $A$, this happens for a stationary set of indices
 $\delta$. Fodor's pressing-down lemma and the result that
 [coordinates outside a compact set lie in one basic set](../spaces/franklin-rajagopalan-space/results/coordinates-avoiding-compact-set.md)
-then show that [$p$ is not in the closure of $A$](../spaces/franklin-rajagopalan-power/results/closures-in-compactification-power.md);
-stationary sets of indices are defined there.
+then show that [$p$ is not in the closure of $A$](../spaces/franklin-rajagopalan-power/results/closures-in-compactification-power.md)
+(stationary sets of indices are defined there).
 
 In particular every finite power $X^n$, being homeomorphic to a closed subspace of
-$X^{\mathbb{N}}$ (fix a point in the other coordinates; points of $X$ are closed,
+$X^{\mathbb{N}}$ (fix a point in the remaining coordinates; singletons in $X$ are closed,
 since $X$ is [Hausdorff](../spaces/franklin-rajagopalan-space/t2.md)), is normal, since
 [closed subspaces of normal spaces are normal](../theorems/closed-subspace-normal.md).
 
-The disjoint sum of $X^{\mathbb{N}}$ with the
+The
+[disjoint sum of $X^{\mathbb{N}}$ and the one-point compactification of the rational sequence topology](../spaces/franklin-rajagopalan-power-plus-compactification/index.md)
+is normal if and only if $X^{\mathbb{N}}$ is, since the
 [one-point compactification of the rational sequence topology](../spaces/rational-sequence-compactification/index.md)
-is normal too, since that compactification is compact and Hausdorff, so
-[normal](../theorems/compact-t2-implies-normal.md), and
-[a disjoint sum is normal iff both summands are](../theorems/sum-normal.md). This
+is compact and Hausdorff, hence [normal](../theorems/compact-t2-implies-normal.md),
+and [a disjoint sum is normal if and only if both summands are](../theorems/sum-normal.md). This
 settles [that space's normality](../spaces/franklin-rajagopalan-power-plus-compactification/index.md).
 
 ## Why it matters here
 
-The answer decides no combination of the separation axioms: the countable power
-is completely regular and not completely normal, and both combinations of this
-with normality or its failure are realised by other examples. It settles whether
-the power, and its sum with the one-point compactification, are normal.
+The answer decides no combination of properties in the
+[separation axioms](../slices/separation.md) study: the countable power is
+completely regular and not completely normal, and both combinations with normality
+or its failure are already realised by other examples. It settles whether
+[the countable power of the Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-power/index.md)
+and its
+[disjoint sum with the one-point compactification of the rational sequence topology](../spaces/franklin-rajagopalan-power-plus-compactification/index.md)
+are normal.

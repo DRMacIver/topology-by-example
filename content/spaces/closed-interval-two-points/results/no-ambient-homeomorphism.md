@@ -7,18 +7,14 @@ references:
 ---
 ## Statement
 
-For $A=\{0\}\cup[1,2]\cup\{3\}$ and $B=[0,1]\cup\{2,3\}$, no
-homeomorphism $h:\mathbb R\to\mathbb R$ satisfies $h(A)=B$.
+For the subspaces $A = \{0\} \cup [1, 2] \cup \{3\}$ and $B = [0, 1] \cup \{2, 3\}$ of $\mathbb{R}$, no homeomorphism $h : \mathbb{R} \to \mathbb{R}$ satisfies $h(A) = B$.
 
 ## Proof
 
-A continuous injective real function is strictly increasing or strictly
-decreasing. If $h$ is increasing and $h(A)=B$, then $h(0)=0$ and $h(1)>0$.
-Choose $0<y<\min\{h(1),1\}$. The point $y$ belongs to $B$, so it has a
-preimage in $A$, but monotonicity places that preimage strictly between
-zero and one, where $A$ has no points.
+Suppose $h : \mathbb{R} \to \mathbb{R}$ is a homeomorphism with $h(A) = B$. Every continuous injective function $\mathbb{R} \to \mathbb{R}$ is either strictly increasing or strictly decreasing (by the intermediate value theorem).
 
-If $h$ is decreasing, then $h(3)=0$ and $h(2)>0$. A point strictly between
-zero and $\min\{h(2),1\}$ similarly requires a preimage strictly between
-two and three, again outside $A$. Both possibilities are impossible.
-$\blacksquare$
+*If $h$ is strictly increasing.* Then $h$ maps the least element of $A$ to the least element of $B$, so $h(0) = 0$, and hence $h(1) > h(0) = 0$. Choose $y$ with $0 < y < \min\{h(1), 1\}$. Then $y \in [0, 1] \subseteq B = h(A)$, so $y = h(x)$ for some $x \in A$. Because $h(0) < h(x) < h(1)$ and $h$ is strictly increasing, we have $0 < x < 1$, contradicting $x \in A$.
+
+*If $h$ is strictly decreasing.* Then $h$ maps the greatest element of $A$ to the least element of $B$, so $h(3) = 0$, and hence $h(2) > h(3) = 0$. Choose $y$ with $0 < y < \min\{h(2), 1\}$. Again $y \in B = h(A)$, so $y = h(x)$ for some $x \in A$. Because $h(3) < h(x) < h(2)$ and $h$ is strictly decreasing, we have $2 < x < 3$, contradicting $x \in A$.
+
+Both cases fail, so no such homeomorphism exists. $\blacksquare$

@@ -10,12 +10,17 @@ status: lean
 ---
 ## Statement
 
-If the uniform cone with lexicographic height over $X$ is locally connected,
-then $X$ is locally connected.
+If the [uniform cone with lexicographic height](../operators/pathless-cone.md)
+over $X$ is [locally connected](../properties/locally-connected.md), then $X$ is
+locally connected.
 
 ## Proof
 
-The positive cylinder is open in the cone, so it is locally connected. Its
-projection onto $X$ is continuous, open and surjective. Images of connected
-open neighbourhoods therefore give connected open neighbourhoods in $X$.
+The positive cylinder $X \times (K \setminus \{0_K\})$ is open in $C_K(X)$, so
+it inherits local connectedness. Because $K \setminus \{0_K\}$ is nonempty
+(it contains $1_K$), the projection $\pi : X \times (K \setminus \{0_K\}) \to X$
+is continuous, open, and surjective. Given $x \in X$ and an open neighbourhood
+$U$ of $x$, choose a connected open neighbourhood $V$ of $(x, 1_K)$ in the
+cylinder with $V \subseteq \pi^{-1}(U)$. Then $\pi(V)$ is a connected open
+neighbourhood of $x$ contained in $U$. Thus $X$ is locally connected.
 $\blacksquare$

@@ -14,8 +14,8 @@ references:
 ---
 ## Statement
 
-Every first-countable T₁ P-space is discrete.
+Every [first countable](../properties/first-countable.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is [discrete](../properties/discrete.md).
 
 ## Proof
 
-Fix $x$ and a countable open neighbourhood base at $x$. The intersection of the base is $\{x\}$: every other point is excluded by some neighbourhood, since the space is T₁. This intersection is open in a P-space. Thus every singleton is open. $\blacksquare$
+Let $x \in X$ and let $\mathcal{B}$ be a countable open neighbourhood base at $x$. Because $X$ is T₁, every point $y \ne x$ lies outside some open neighbourhood of $x$ and hence outside some member of $\mathcal{B}$, so $\bigcap \mathcal{B} = \{x\}$. Because $X$ is a P-space and $\mathcal{B}$ is countable, $\{x\}$ is open. Thus every singleton is open and $X$ is discrete. $\blacksquare$

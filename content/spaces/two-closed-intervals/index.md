@@ -15,5 +15,10 @@ forms:
 ---
 ## Definition
 
-The space is the topological sum $[0,1]\sqcup[0,1]$. The real subspace
-$[2,4]\cup[5,6]$ is [homeomorphic to it](results/closure-interior.md).
+The **sum of two closed intervals** is the topological disjoint sum $I \sqcup I$ of two copies of the [unit interval](../unit-interval/index.md) $I = [0, 1]$.
+
+## Description
+
+As a disjoint sum of two copies of $I$, the space is [compact](../../theorems/sum-compact.md), [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), and [locally arc connected](../../theorems/sum-locally-arc-connected.md), while it is [not connected](../../theorems/sum-not-connected.md).
+
+In the construction of [fourteen closure–complement sets](../../theorems/fourteen-closure-complement-sets.md) from a single subset $A \subseteq \mathbb{R}$, the [closure of the interior $\overline{\operatorname{int}(A)}$](results/closure-interior.md) is homeomorphic to $I \sqcup I$.

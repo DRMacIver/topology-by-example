@@ -8,16 +8,8 @@ references:
 ---
 ## Statement
 
-Let $x\in\overline S$ in a topological space $X$. If $\kappa$ is infinite
-and $\chi(x,X)\le\kappa$, then some $A\subseteq S$ satisfies
-$|A|\le\kappa$ and $x\in\overline A$.
-Here $\chi$ denotes [local character](local-character-bases.md).
+Let $X$ be a topological space, let $S \subseteq X$, and let $x \in \overline{S}$. If $\kappa$ is an infinite cardinal and the [local character](local-character-bases.md) satisfies $\chi(x, X) \le \kappa$, then there exists a subset $A \subseteq S$ with $|A| \le \kappa$ and $x \in \overline{A}$.
 
 ## Proof
 
-Choose a local base $(U_i)_{i<\kappa}$ at $x$, with repetitions if necessary.
-For each finite $a\subseteq\kappa$, choose a point
-$f(a)\in S\cap\bigcap_{i\in a}U_i$. Put $A=\{f(a):a\subseteq\kappa
-\text{ is finite}\}$. Then $A\subseteq S$ and $|A|\le\kappa$.
-Every neighbourhood of $x$ contains some $U_i$, and therefore contains
-$f(\{i\})$. Hence $x\in\overline A$. $\blacksquare$
+Because $\chi(x, X) \le \kappa$ and any local base at $x$ is nonempty, we can index a local base at $x$ (with repetitions if necessary) as $(U_i)_{i < \kappa}$. Since $x \in \overline{S}$, each $U_i$ meets $S$; choose a point $a_i \in S \cap U_i$ for every $i < \kappa$, and put $A = \{a_i : i < \kappa\}$. Then $A \subseteq S$ and $|A| \le \kappa$. Every neighbourhood of $x$ contains some $U_i$ and therefore contains $a_i \in A$, so $x \in \overline{A}$. $\blacksquare$

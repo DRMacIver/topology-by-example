@@ -5,4 +5,4 @@ lean: TopologyByExample.LexicographicIntegerOmegaOne.not_weaklyLocallyCompact
 ---
 ## Proof
 
-A compact neighbourhood would be finite, because compact subsets are finite. In a Hausdorff space, a point with a finite neighbourhood is isolated: remove the other finitely many points using their open complements. But every prefix cylinder contains points different from its centre, so no point is isolated. $\blacksquare$
+Suppose a point $x \in \mathbb{Z}^{\omega_1}$ had a compact neighbourhood $K$. Since [every compact subset is finite](anticompact.md), $K$ would be finite. Because singletons are closed in an order topology, removing the finitely many points of $K \setminus \{x\}$ from the interior of $K$ would leave $\{x\}$ open, contradicting that [no point is isolated](scattered.md). $\blacksquare$

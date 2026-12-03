@@ -17,8 +17,11 @@ references:
 ---
 ## Statement
 
-The set of real numbers has cardinality strictly greater than $\aleph_2$.
+The axiom **$\aleph_2 < \mathfrak{c}$** states that the real line has
+cardinality strictly greater than $\aleph_2$: $\aleph_2 < \mathfrak{c}$, where
+$\mathfrak{c} = 2^{\aleph_0} = |\mathbb{R}|$. Its negation is
+$\mathfrak{c} \le \aleph_2$.
 
-## Consistency
-
-Easton’s theorem realizes $2^{\aleph_0}=\aleph_3$, giving the strict inequality. CH gives its negation. In the positive construction the prescribed values extend to a nondecreasing function on the regular cardinals whose value at each regular cardinal has strictly larger cofinality. Both consistency conclusions are relative to the consistency of ZFC.
+It implies that the [continuum hypothesis](ch.md) fails, since
+[$\aleph_2 < \mathfrak{c}$ implies CH fails](../theorems/continuum-above-aleph-two-implies-not-ch.md),
+and that [$\mathfrak{c} \ne \aleph_2$](../theorems/continuum-above-aleph-two-implies-not-continuum-aleph-two.md).

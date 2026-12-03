@@ -18,24 +18,12 @@ forms:
 ---
 ## Definition
 
-Let $Y$ be the real line with the cocountable topology, and let
-$Z=\mathbb N\cup\{\infty\}$ be a convergent sequence with its limit.
-On the disjoint union $X=Y\sqcup Z$, declare $U$ open if it is empty, or if
-$X\setminus U$ is countable and $U\cap Z$ is open in $Z$.
-Thus the nonempty open sets have the form $(Y\setminus C)\cup V$, where
-$C\subseteq Y$ is countable and $V$ is open in $Z$.
+Let $Y$ be the real line $\mathbb{R}$ with the cocountable topology, and let $Z = \mathbb{N} \cup \{\infty\}$ be a convergent sequence with its limit (the one-point compactification of the discrete space $\mathbb{N}$, where points of $\mathbb{N}$ are isolated and neighbourhoods of $\infty$ are cofinite subsets containing $\infty$). On the disjoint union $X = Y \sqcup Z$, declare a subset $U \subseteq X$ to be open if $U = \emptyset$, or if $X \setminus U$ is countable and $U \cap Z$ is open in $Z$. Thus the nonempty open sets are precisely those of the form $(Y \setminus C) \cup V$, where $C \subseteq Y$ is countable and $V$ is open in $Z$.
 
-The inclusions identify $Y$ with an [open subspace](results/open-cocountable-part.md)
-and $Z$ with a [closed subspace](results/closed-sequence.md).
+This defines a topology on $X$: $\emptyset$ and $X$ are open, and both the countable-complement condition and openness of $U \cap Z$ in $Z$ are preserved by arbitrary unions and finite intersections.
 
 ## Description
 
-This is a [hyperconnected](hyperconnected.md), [$T_1$](t1.md),
-[Lindelöf](lindelof.md) space of [cardinality continuum](cardinality-c.md).
-It is [not separable](separable.md) and [not first countable](first-countable.md).
-Every [compact subset is countable](results/compact-subsets.md), and
-[every path is constant](totally-path-disconnected.md).
-The space is [of second category](second-category.md) but
-[not countably metacompact](countably-metacompact.md),
-[not weakly locally compact](weakly-locally-compact.md), and
-[not σ-compact](sigma-compact.md).
+Hart's modified cocountable topology is a [hyperconnected](hyperconnected.md), [T₁](t1.md), [Lindelöf](lindelof.md) space of [cardinality continuum](cardinality-c.md). The inclusions identify $Y$ with an [open subspace](results/open-cocountable-part.md) and $Z$ with a [closed subspace](results/closed-sequence.md).
+
+The space is [not separable](separable.md), [not first countable](first-countable.md) and [not biconnected](biconnected.md). Every [compact subset is countable](results/compact-subsets.md), and [every path is constant](totally-path-disconnected.md). It is of [second category](second-category.md) yet [not countably metacompact](countably-metacompact.md), [not weakly locally compact](weakly-locally-compact.md) and [not σ-compact](sigma-compact.md).

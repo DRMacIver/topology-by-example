@@ -7,13 +7,16 @@ references:
 ---
 ## Statement
 
-The subspace $(0,\tfrac12)\cup(\tfrac12,1)$ is homeomorphic to $\mathbb R\sqcup\mathbb R$.
+The subspace $(0, 1/2) \cup (1/2, 1)$ of $\mathbb{R}$ is homeomorphic to
+$\mathbb{R} \sqcup \mathbb{R}$.
 
 ## Proof
 
-The two intervals are disjoint open subsets whose union is the whole space,
-so their union is homeomorphic to their topological sum. Each nonempty bounded
-open real interval is homeomorphic to $\mathbb R$: first rescale it affinely
-to $(-1,1)$, then apply the inverse of the homeomorphism
-$x\mapsto x/(1+|x|)$ from $\mathbb R$ onto $(-1,1)$. Taking the sum of these
-two homeomorphisms gives the claimed identification. $\blacksquare$
+The intervals $(0, 1/2)$ and $(1/2, 1)$ are disjoint open subsets whose union is
+the whole subspace, so their union is homeomorphic to their disjoint sum. Every
+nonempty bounded open interval $(a, b) \subseteq \mathbb{R}$ is homeomorphic to
+$\mathbb{R}$: first rescale it affinely onto $(-1, 1)$ via
+$t \mapsto (2t - a - b)/(b - a)$, and then compose with the inverse of the
+homeomorphism $x \mapsto x/(1 + |x|)$ from $\mathbb{R}$ onto $(-1, 1)$. Taking
+the disjoint sum of these two homeomorphisms yields a homeomorphism onto
+$\mathbb{R} \sqcup \mathbb{R}$. $\blacksquare$

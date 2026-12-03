@@ -13,8 +13,8 @@ conclusion: totally-separated
 ---
 ## Statement
 
-Every functionally Hausdorff P-space is totally separated.
+Every [functionally Hausdorff](../properties/functionally-hausdorff.md) [P-space](../properties/p-space.md) is [totally separated](../properties/totally-separated.md).
 
 ## Proof
 
-For distinct $x,y$, choose a continuous real function $f$ with $f(x)\ne f(y)$. The fibre $f^{-1}(\{f(x)\})$ is closed and [open](p-space-open-fibres.md). It contains $x$ and excludes $y$, so it and its complement separate the two points. $\blacksquare$
+Let $x$ and $y$ be distinct points of a functionally Hausdorff P-space $X$, and choose a continuous function $f : X \to \mathbb{R}$ with $f(x) \ne f(y)$. Because $\mathbb{R}$ is first countable and T₁, the fibre $U = f^{-1}(\{f(x)\})$ is closed and [open](p-space-open-fibres.md) in $X$. Since $x \in U$ and $y \notin U$, the clopen set $U$ and its complement separate $x$ and $y$. $\blacksquare$

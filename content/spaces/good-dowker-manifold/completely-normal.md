@@ -9,27 +9,10 @@ references:
 ---
 ## Proof
 
-Use the origin set $O$ and levels $O_n$ from the proof of
-[failure of countable metacompactness](countably-metacompact.md). By the
-stationary-set splitting theorem, choose disjoint stationary sets
-$H,K\subseteq S_1\setminus\{0\}$. Their origin sets are separated in $O$:
-each origin has a neighbourhood meeting its own level only at that origin.
+Let $O = \{o_\alpha : 0 < \alpha < \omega_1\}$ and $O_n = \{o_\alpha : \ell(\alpha) = n\}$ be the origin subspace and its level partition from the proof of [failure of countable metacompactness](countably-metacompact.md). Since every stationary subset of $\omega_1$ can be partitioned into two disjoint stationary subsets, choose disjoint stationary sets $H, K \subseteq S_1 \setminus \{0\}$. Set $A_H = \{o_\alpha : \alpha \in H\}$ and $A_K = \{o_\alpha : \alpha \in K\}$. Because every origin in $O_1$ has a neighbourhood in $O$ meeting $O_1$ only at itself, $A_H$ and $A_K$ are separated subsets of $O$ (neither meets the closure of the other).
 
-Let $U$ be open in $O$ and contain all origins indexed by $H$. Then
-$A=\{\beta:o_\beta\in U\cap O_0\}$ is uncountable. To see this, suppose
-$A$ were bounded by $\gamma$. Club guessing applied to $S_0\setminus\{0\}$
-gives a club of limits whose ladders meet that set cofinally. Choose
-$\alpha\in H$ in this club above $\gamma$. The ladder-neighbourhood property
-forces $U$ to contain a level-zero ladder origin with index greater than
-$\gamma$, a contradiction. Countable subsets of $\omega_1$ are bounded,
-so $A$ is uncountable.
+Let $U$ be an open subset of $O$ containing $A_H$, and put $A = \{\beta < \omega_1 : o_\beta \in U \cap O_0\}$. We show that $A$ is uncountable. Suppose instead that $A$ were countable, hence bounded below some $\gamma < \omega_1$. Applying club guessing to the uncountable set $S_0 \setminus \{0\}$ yields a club of nonzero limit ordinals whose ladders meet $S_0 \setminus \{0\}$ cofinally. Since $H$ is stationary, there is a limit ordinal $\alpha \in H$ in this club with $\alpha > \gamma$. Because $U$ is a neighbourhood of $o_\alpha$ and $\ell(\alpha) = 1$, the ladder-convergence property forces $U$ to contain $o_\beta$ for some $\beta \in R_\alpha \cap S_0$ with $\beta > \gamma$, contradicting the choice of $\gamma$. Hence $A$ is uncountable.
 
-Apply club guessing to $A$, and choose $\alpha\in K$ on the resulting club.
-The ladder at $\alpha$ meets $A$ cofinally. Every neighbourhood of
-$o_\alpha$ therefore meets $U\cap O_0$. In particular, every open set $V$
-containing the origins indexed by $K$ intersects $U$.
+Now apply club guessing to the uncountable set $A$, and choose a nonzero limit ordinal $\alpha \in K$ in the resulting club. The ladder $R_\alpha$ meets $A$ cofinally, and $\ell(\alpha) = 1$ while every element of $A$ has level $0$, so every neighbourhood of $o_\alpha$ in $O$ meets $U \cap O_0$. Consequently every open set $V \subseteq O$ containing $A_K$ intersects $U$.
 
-Thus the two separated origin sets have no disjoint open neighbourhoods,
-and $O$ is not completely normal. Since
-[complete normality passes to subspaces](../../theorems/subspace-completely-normal.md),
-$X$ is not completely normal. $\blacksquare$
+Thus the separated sets $A_H$ and $A_K$ have no disjoint open neighbourhoods in $O$, so $O$ is not completely normal. Since [complete normality passes to subspaces](../../theorems/subspace-completely-normal.md), $X$ is not completely normal. $\blacksquare$

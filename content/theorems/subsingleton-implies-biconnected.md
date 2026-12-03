@@ -13,5 +13,7 @@ Every space with [at most one point](../properties/subsingleton.md) is
 
 ## Proof
 
-Such a space is connected, since it has no separation into two nonempty open
-sets. Every part of every partition has at most one point. $\blacksquare$
+A space with at most one point is not the union of two disjoint nonempty open
+sets, so it is connected. Since every subset has at most one point, the space
+cannot be partitioned into two connected subsets each containing at least two
+points. $\blacksquare$

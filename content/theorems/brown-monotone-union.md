@@ -10,30 +10,16 @@ references:
 ---
 ## Statement
 
-Let $E$ be a real normed vector space whose closed balls are compact. If a
-topological space $X$ has an increasing sequence $(U_n)_{n\in\mathbb N}$ of
-open subsets covering $X$, each homeomorphic to $E$, then $X$ is homeomorphic
-to $E$.
+Let $E$ be a real normed vector space whose closed balls are compact. If a topological space $X$ has an increasing sequence $(U_n)_{n \in \mathbb{N}}$ of open subsets covering $X$, each homeomorphic to $E$, then $X$ is homeomorphic to $E$.
 
 ## Proof
 
-Any two points belong to one Hausdorff open subspace $U_n$, so $X$ is
-Hausdorff. The images of closed coordinate balls in all the $U_n$ give a
-countable compact cover $(K_n)$ of $X$.
+Any two points of $X$ lie in a single open subspace $U_n$, which is Hausdorff (being homeomorphic to $E$), so $X$ is Hausdorff. For each $n \in \mathbb{N}$, the images under a homeomorphism $E \cong U_n$ of the closed balls $\overline{B}(0, m)$ ($m \in \mathbb{N}$) are compact subsets covering $U_n$. Collecting these over all $n$ gives a countable family of compact subsets covering $X$, which we enumerate as $(K_n)_{n \in \mathbb{N}}$.
 
-Start with an open embedding $f_0:E\to X$ whose image is $U_0$. Inductively
-keep the image of $f_n$ inside a single $U_j$. Choose a later open cell
-containing both this image and $K_n$. Apply
-[compact engulfing](open-cell-compact-engulfing.md) to the inner cell
-$f_n(B(0,n+1))$, fixing $f_n(\overline B(0,n))$, and engulfing $K_n$.
-Composing $f_n$ with the resulting ambient homeomorphism gives $f_{n+1}$.
-Its whole image stays in the chosen later cell, and
+We construct recursively open embeddings $f_n : E \to X$ whose images each lie in some $U_{j_n}$. Start with an open embedding $f_0 : E \to X$ with image $U_0$. Given $f_n$ with $f_n(E) \subseteq U_{j_n}$, the increasing open cover $(U_k)$ of the compact set $K_n$ contains some $U_m \supseteq K_n$; let $j = \max(j_n, m)$, so that $f_n(E) \cup K_n \subseteq U_j$. Applying [compact engulfing](open-cell-compact-engulfing.md) inside the open copy $U_j$ of $E$ produces a homeomorphism $h : U_j \to U_j$ that fixes $f_n(\overline{B}(0, n))$ pointwise and maps $f_n(B(0, n + 1))$ onto a set containing $K_n$. Setting $f_{n+1} = h \circ f_n$ gives an open embedding $E \to X$ with $f_{n+1}(E) \subseteq U_j$ such that
 $$
-f_{n+1}=f_n\quad\text{on }\overline B(0,n),
-\qquad K_n\subseteq f_{n+1}(B(0,n+1)).
+f_{n+1} = f_n \quad \text{on } \overline{B}(0, n),
+\qquad K_n \subseteq f_{n+1}\bigl(B(0, n + 1)\bigr).
 $$
 
-The maps stabilize on every ball, defining a continuous map $f:E\to X$.
-Any two source points lie in a common stabilized ball, so $f$ is injective.
-The displayed containment makes it surjective. Locally it agrees with an
-open embedding, so it is open and hence a homeomorphism. $\blacksquare$
+For each $x \in E$, the sequence $(f_n(x))_{n \in \mathbb{N}}$ stabilises once $n \ge \|x\|$, defining a map $f : E \to X$ that agrees with the open embedding $f_n$ on the open ball $B(0, n)$ for every $n$. Because these open balls cover $E$, the map $f$ is continuous and open. Any two points of $E$ lie in a common ball $B(0, n)$ on which $f = f_n$ is injective, so $f$ is injective; and $K_n \subseteq f_{n+1}(B(0, n + 1)) = f(B(0, n + 1))$ for every $n$, so $f$ is surjective. Thus $f$ is a homeomorphism. $\blacksquare$

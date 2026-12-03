@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.ThomasCorkscrew.not_countablyParacompactSpace
 ---
-A [closed quadrant](results/closed-plank.md) is a Thomas plank, which
-[fails countable paracompactness](../thomas-plank/countably-paracompact.md).
-Countable paracompactness is inherited by closed subspaces. $\blacksquare$
+The [plank quadrant](results/closed-plank.md) $q_0(P)$ is a closed subspace homeomorphic to the Thomas plank, which is [not countably paracompact](../thomas-plank/countably-paracompact.md). Since countable paracompactness is inherited by closed subspaces, $X$ is not countably paracompact. $\blacksquare$

@@ -8,17 +8,12 @@ lean: TopologyByExample.countablyCompactSpace_of_countablyMetacompact_of_nonmeag
 ---
 ## Statement
 
-A hyperconnected space of second category that is countably metacompact is
-countably compact.
+Every [hyperconnected](../properties/hyperconnected.md), [countably metacompact](../properties/countably-metacompact.md) space of [second category](../properties/second-category.md) is [countably compact](../properties/countably-compact.md).
 
 ## Proof
 
-Every nonempty open set is dense. A point-finite family of nonempty open sets
-must be finite: otherwise choose countably many distinct members. Each
-complement is closed and nowhere dense, and these complements cover the
-space, since no point belongs to all the chosen members. This would make the
-space meagre.
+Let $X$ be hyperconnected, countably metacompact and of second category. In a hyperconnected space, any two nonempty open sets intersect, so every nonempty open set is dense and its complement is closed with empty interior, hence nowhere dense.
 
-Refine any countable open cover by a point-finite open family. Discarding empty
-members leaves a finite cover. Choosing an original cover member containing
-each refinement member gives a finite subcover. $\blacksquare$
+Any point-finite family of nonempty open subsets of $X$ must be finite. Indeed, if it contained infinitely many distinct members, we could choose a sequence $(V_n)_{n \in \mathbb{N}}$ of pairwise distinct members. By point-finiteness, no point of $X$ belongs to $V_n$ for all $n$, so $X = \bigcup_{n \in \mathbb{N}} (X \setminus V_n)$ is a countable union of nowhere dense sets, contradicting that $X$ is of second category.
+
+Now let $\mathcal{U}$ be a countable open cover of $X$. By countable metacompactness, $\mathcal{U}$ has a point-finite open refinement $\mathcal{V}$. Discarding $\emptyset$ (if present) from $\mathcal{V}$ leaves a point-finite family of nonempty open sets covering $X$, which must be finite by the previous paragraph. Picking one member of $\mathcal{U}$ containing each member of this finite cover yields a finite subcover of $\mathcal{U}$. $\blacksquare$

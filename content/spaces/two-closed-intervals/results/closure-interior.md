@@ -8,11 +8,9 @@ references:
 ## Statement
 
 For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
-the set $ciA$ is $[2,4]\cup[5,6]$ and is homeomorphic to $[0,1]\sqcup[0,1]$.
-Here $c$ denotes closure and $i$ interior, applied from right to left.
+$$\overline{\operatorname{int}(A)} = [2, 4] \cup [5, 6]$$
+is homeomorphic to $I \sqcup I$.
 
 ## Proof
 
-The two closed intervals are separated by a gap, so each is open and
-closed in their union. Affine homeomorphisms from each interval to
-$[0,1]$ combine to give the claimed homeomorphism. $\blacksquare$
+The open sets $(-\infty, \tfrac{9}{2})$ and $(\tfrac{9}{2}, \infty)$ in $\mathbb{R}$ intersect $[2, 4] \cup [5, 6]$ in $[2, 4]$ and $[5, 6]$ respectively, so $[2, 4]$ and $[5, 6]$ are disjoint open subsets of $\overline{\operatorname{int}(A)}$. Their union is therefore their topological disjoint sum. The affine maps $x \mapsto \frac{x - 2}{2}$ and $x \mapsto x - 5$ are homeomorphisms from $[2, 4]$ and $[5, 6]$ onto $I = [0, 1]$. Taking their disjoint sum yields a homeomorphism from $\overline{\operatorname{int}(A)}$ onto $I \sqcup I$. $\blacksquare$

@@ -18,7 +18,7 @@ $p$ of $U$ lies, on each line through $p$, in an open segment contained in $U$; 
 shorter as the direction changes. It is the finest topology for which every map
 $t \mapsto p + tv$ from $\mathbb{R}$, with $p, v \in \mathbb{R}^2$, is continuous: in that finest
 topology a set is open exactly when its preimage under each of these maps is open, and the preimage
-of $U$ is $U \cap L$ carried to $\mathbb{R}$ when $v \neq 0$ and $L$ is the line through $p$ in
+of $U$ is $U \cap L$ carried to $\mathbb{R}$ when $v \ne 0$ and $L$ is the line through $p$ in
 direction $v$, and is $\emptyset$ or $\mathbb{R}$ when $v = 0$. This topology is also called the *core
 topology*.
 
@@ -26,8 +26,8 @@ topology*.
 
 Every line $t \mapsto p + tv$ [is continuous](results/lines-continuous.md), and the topology
 [is finer than the Euclidean one](results/finer-than-euclidean.md), so the space is
-[submetrizable](submetrizable.md). Segments make it [path connected](arc-connected.md) and
-[locally path connected](locally-arc-connected.md). The points with rational coordinates are
+[submetrizable](submetrizable.md). Segments make it [arc connected](arc-connected.md) and
+[locally arc connected](locally-arc-connected.md). The points with rational coordinates are
 dense, so it is [separable](separable.md), and it is a [Baire space](baire.md).
 
 A set meeting every line in finitely many points
@@ -35,7 +35,7 @@ A set meeting every line in finitely many points
 [is a closed discrete set of cardinality at least $\mathfrak{c}$](results/circle-closed-discrete.md), and the
 space, being separable, is [not normal](../../theorems/jones-lemma-implies-not-normal.md) and
 [not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md). The space is
-[not Fréchet–Urysohn](frechet-urysohn.md), hence not
-[first countable](../../theorems/first-countable-implies-frechet-urysohn.md). It is
-[not semiregular](semiregular.md), and the first coordinate shows that it is
+[not Fréchet–Urysohn](frechet-urysohn.md), hence
+[not first countable](../../theorems/first-countable-implies-frechet-urysohn.md). It is
+[not semiregular](semiregular.md), and the first-coordinate projection shows that it is
 [not pseudocompact](pseudocompact.md).

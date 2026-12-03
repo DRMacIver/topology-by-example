@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-The added points include distinct points indexed by all infinite binary sequences, so there are at least $\mathfrak c$ points. There are at most $\mathfrak c$ members of $\mathcal A$, since $\mathcal A\subseteq\mathcal P(\mathbb N)$. Adjoining countably many natural points leaves cardinality $\mathfrak c$. $\blacksquare$
+By construction, $\mathcal{A}$ contains a distinct set for each infinite binary sequence, so $|P| = |\mathcal{A}| \ge \mathfrak{c}$. Since $\mathcal{A} \subseteq \mathcal{P}(\mathbb{N})$, we also have $|P| \le \mathfrak{c}$. Adjoining the countable set $\mathbb{N}$ leaves cardinality $\mathfrak{c}$. $\blacksquare$

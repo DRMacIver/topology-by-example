@@ -21,8 +21,13 @@ forms:
 ---
 ## Definition
 
-A space is a **P-space** if every countable intersection of open sets is open.
+A space $X$ is a **P-space** if every countable intersection of open subsets of
+$X$ is open.
+
+Equivalently, every countable union of closed subsets of $X$ is closed, by
+taking complements.
 
 ## Conventions
 
-No separation axiom is included in this definition.
+- Some authors also require a P-space to be
+  [completely regular](completely-regular.md) and [T₁](t1.md).

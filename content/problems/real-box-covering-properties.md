@@ -28,16 +28,37 @@ for the [countable box product of the reals](../spaces/countable-box-product-rea
 ## What is known
 
 All five properties hold under the [continuum hypothesis](../axioms/ch.md).
-The [conditional paracompactness theorem](../spaces/countable-box-product-reals/results/paracompact-under-ch.md)
-gives [metacompactness](../theorems/paracompact-implies-metacompact.md) and
-[countable paracompactness](../theorems/paracompact-implies-countably-paracompact.md),
-which gives [countable metacompactness](../theorems/countably-paracompact-implies-countably-metacompact.md).
-Hausdorff paracompact spaces are normal, and
+The space is [submetrizable](../spaces/countable-box-product-reals/submetrizable.md),
+hence Hausdorff (in particular T₁). Under the continuum hypothesis it is
+[paracompact](../spaces/countable-box-product-reals/results/paracompact-under-ch.md).
+Paracompactness gives [metacompactness](../theorems/paracompact-implies-metacompact.md)
+and [countable paracompactness](../theorems/paracompact-implies-countably-paracompact.md),
+and countable paracompactness gives
+[countable metacompactness](../theorems/countably-paracompact-implies-countably-metacompact.md).
+Because the space is Hausdorff, paracompactness also implies
+[normality](../theorems/paracompact-t2-implies-normal.md), and
 [normal paracompact spaces are fully T₄](../theorems/normal-paracompact-implies-fully-t4.md).
-The space is T₁, so full T₄ is equivalent here to full normality by definition.
+Since the space is T₁, full T₄ is equivalent here to full normality:
+[fully T₄ T₁ spaces are fully normal](../theorems/fully-t4-t1-implies-fully-normal.md)
+and [fully normal spaces are fully T₄](../theorems/fully-normal-implies-fully-t4.md).
 
-These questions are recorded separately from
-[normality and paracompactness](real-box-normality.md). An unresolved stronger
-property does not imply that a weaker property is unresolved. No unconditional
-answer to any of the five questions was obtained in the search, and no negative
-consistent case is claimed.
+In ZFC, full T₄ (and hence full normality) implies
+[normality](../theorems/fully-t4-implies-normal.md) and
+[countable paracompactness](../theorems/fully-t4-implies-countably-paracompact.md),
+and both [metacompactness](../theorems/metacompact-implies-countably-metacompact.md)
+and [countable paracompactness](../theorems/countably-paracompact-implies-countably-metacompact.md)
+imply countable metacompactness. These five questions are weaker than or related to the
+[normality and paracompactness](real-box-normality.md) of the countable box product of the
+reals; leaving a stronger property unresolved in ZFC does not by itself leave a weaker one
+unresolved. Neither a ZFC decision nor a consistent model in which any of the five
+properties fails is known for this space.
+
+## Why it matters here
+
+This problem concerns whether the
+[countable box product of the reals](../spaces/countable-box-product-reals/index.md) is
+[fully normal](../properties/fully-normal.md),
+[fully T₄](../properties/fully-t4.md),
+[metacompact](../properties/metacompact.md),
+[countably paracompact](../properties/countably-paracompact.md), or
+[countably metacompact](../properties/countably-metacompact.md).

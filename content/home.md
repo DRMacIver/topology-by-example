@@ -28,11 +28,11 @@ featured:
     title: An open problem from the literature
     blurb: Is there, provably in ZFC, a separable, first countable, countably compact Hausdorff space that is not compact? Whether some combinations of properties occur depends on the answer.
 ---
-A catalogue of topological spaces, of their properties, and of the theorems that
-connect those properties. Each space has a page that says which properties it has
-and proves each answer; each theorem has a page with its proof.
+A catalogue of topological spaces, their properties, and the theorems that connect
+them. Each space has a page stating its definition, its established properties, and
+a proof of every known answer; each theorem has a page with its proof.
 
-The properties are worked through a few at a time. Take [compact](properties/compact.md),
-[Lindelöf](properties/lindelof.md) and [Hausdorff](properties/t2.md): each way of
+The properties are also studied in groups. Take [compact](properties/compact.md),
+[Lindelöf](properties/lindelof.md) and [Hausdorff](properties/t2.md): every way of
 choosing which of them a space should have is settled, either by a space with
 exactly that combination or by a theorem showing that no space has it.

@@ -15,13 +15,16 @@ forms:
 ---
 ## Definition
 
-The **doubled discrete real line** is $\mathbb R\times\{0,1\}$, with the real
-factor discrete and the two-point factor indiscrete. Its open sets are unions
-of the pairs $\{x\}\times\{0,1\}$.
+The **doubled discrete real line** is the product $\mathbb{R} \times \{0, 1\}$ of the
+[real line with the discrete topology](../discrete-reals/index.md) and the
+[two-point indiscrete space](../indiscrete-pair/index.md). Its open sets are arbitrary unions
+of the two-point *blocks* $\{x\} \times \{0, 1\}$ ($x \in \mathbb{R}$).
 
 ## Description
 
-This space is [not locally arc connected](locally-arc-connected.md). Its
-pairs are open connected neighbourhoods, but neither point in a pair is
-isolated. It is [limit point compact](../../theorems/product-indiscrete-limit-point-compact.md)
-and [not Lindelöf](../../theorems/product-lindelof-first-factor.md).
+Each block $\{x\} \times \{0, 1\}$ is the smallest open neighbourhood of both of its points,
+so every nonempty open set has at least two points and no point is isolated; yet every
+arc-connected subset has at most one point, so the space is
+[not locally arc connected](locally-arc-connected.md). It is
+[limit point compact](../../theorems/product-indiscrete-limit-point-compact.md) and
+[not Lindelöf](../../theorems/product-lindelof-first-factor.md).

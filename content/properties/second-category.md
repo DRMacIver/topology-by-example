@@ -32,12 +32,14 @@ of $X$ is nonempty.
 *If $X$ is meagre.* Write $X = \bigcup_{n \in N} A_n$ with $N$ countable and
 each $A_n$ nowhere dense. Each set $G_n = X \setminus \overline{A_n}$ is open,
 and it is dense, since a nonempty open set missing $G_n$ would lie in
-$\overline{A_n}$. Their intersection is empty.
+$\overline{A_n}$, which has empty interior. Their intersection is empty, since
+each $G_n$ misses $A_n$ and the sets $A_n$ cover $X$.
 
 *If dense open sets $G_n$, $n \in N$ with $N$ countable, have empty
-intersection.* Each closed set $X \setminus G_n$ has empty interior, since an
-open set inside it misses the dense set $G_n$. So each $X \setminus G_n$ is
-nowhere dense, and $X = \bigcup_{n \in N} (X \setminus G_n)$ is meagre.
+intersection.* Each closed set $X \setminus G_n$ has empty interior, since a
+nonempty open set inside it would miss the dense set $G_n$. So each
+$X \setminus G_n$ is nowhere dense, and $X = \bigcup_{n \in N} (X \setminus G_n)$
+is meagre.
 $\blacksquare$
 
 [A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).

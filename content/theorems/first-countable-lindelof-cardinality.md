@@ -10,12 +10,13 @@ concerns:
 ---
 ## Statement
 
-Every first-countable Lindelöf Hausdorff space has cardinality at most
-$\mathfrak c$.
+Every [first-countable](../properties/first-countable.md)
+[Lindelöf](../properties/lindelof.md) [Hausdorff](../properties/t2.md) space
+has cardinality at most $\mathfrak{c}$.
 
 ## Proof
 
-First countability gives $\chi(X)\le\aleph_0$, and the Lindelöf property
-gives $L(X)=\aleph_0$. The
+First countability gives character $\chi(X) \le \aleph_0$, and the Lindelöf
+property gives Lindelöf degree $L(X) = \aleph_0$. The
 [Lindelöf-degree and character bound](lindelof-character-cardinality.md)
-therefore gives $|X|\le 2^{\aleph_0}=\mathfrak c$. $\blacksquare$
+therefore gives $|X| \le 2^{\aleph_0} = \mathfrak{c}$. $\blacksquare$

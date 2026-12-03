@@ -17,8 +17,10 @@ references:
 ---
 ## Statement
 
-The set of real numbers has cardinality $\aleph_2$: $\mathfrak c=\aleph_2$.
+The axiom **$\mathfrak{c} = \aleph_2$** states that the real line has
+cardinality $\aleph_2$: $\mathfrak{c} = \aleph_2$, where
+$\mathfrak{c} = 2^{\aleph_0} = |\mathbb{R}|$. Its negation is
+$\mathfrak{c} \ne \aleph_2$.
 
-## Consistency
-
-Easton’s theorem realizes $2^{\aleph_0}=\aleph_2$. CH gives the negation, since then $\mathfrak c=\aleph_1$. In the positive construction the prescribed values extend to a nondecreasing function on the regular cardinals whose value at each regular cardinal has strictly larger cofinality. Both consistency conclusions are relative to the consistency of ZFC.
+It implies that the [continuum hypothesis](ch.md) fails, since
+[$\mathfrak{c} = \aleph_2$ implies CH fails](../theorems/continuum-aleph-two-implies-not-ch.md).

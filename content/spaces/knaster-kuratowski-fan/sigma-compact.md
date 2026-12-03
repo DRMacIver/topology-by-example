@@ -14,16 +14,18 @@ segment $L(c')$ with $c' \ne c$ at height $y$, since $c'(1 - 2y) + y \ne c(1 - 2
 $L(c)$ at the rational height $y$ with $c \in F$, so it is not in $K$. Hence $M$ is disjoint from
 $\bigcup_n Z_n$.
 
-Let $Q = C \times [0, \tfrac12]$, a compact subset of the plane, hence a
+Let $Q = C \times [0, \tfrac12]$, a compact subset of the plane and hence a
 [Baire space](../../theorems/regular-weakly-locally-compact-implies-baire.md). The set $G$ is a
 $G_\delta$ set of the plane: $F = C \cap \bigcap_{e \in E} (\mathbb{R} \setminus \{e\})$ is the
 intersection of countably many open sets and a closed set (which is a countable intersection of
 open sets in a metric space), since [$E$ is countable](results/endpoints.md); the irrationals are
-the intersection of the open sets $\mathbb{R} \setminus \{q\}$, $q \in \mathbb{Q}$. So $G$ is a
+the intersection of the open sets $\mathbb{R} \setminus \{q\}$, $q \in \mathbb{Q}$. Hence $G$ is a
 $G_\delta$ set of $Q$, and so is $Q \setminus \bigcup_n Z_n = Q \cap \bigcap_n (\mathbb{R}^2
-\setminus Z_n)$. Both are dense in $Q$: near any $(c, y) \in Q$ there are points $(c', y')$ with
+\setminus Z_n)$.
+
+Both $G$ and $Q \setminus \bigcup_n Z_n$ are dense in $Q$: near any $(c, y) \in Q$ there are points $(c', y')$ with
 $c' \in F$, [as close to $c$ as we like](results/endpoints.md), and $y' \in (0, \tfrac12)$ close to
-$y$, irrational (a point of $G$) or rational (a point of $M \subseteq Q \setminus \bigcup_n Z_n$).
+$y$, chosen to be irrational (giving a point of $G$) or rational (giving a point of $M \subseteq Q \setminus \bigcup_n Z_n$).
 In a Baire space the intersection of two dense $G_\delta$ sets is a countable intersection of dense
-open sets, hence dense and in particular nonempty, since $Q$ is nonempty. But a point of $G$ lies
+open sets, hence dense and in particular nonempty, since $Q$ is nonempty. Yet every point of $G$ lies
 in $\bigcup_n Z_n$. This contradiction shows that $K$ is not σ-compact. $\blacksquare$

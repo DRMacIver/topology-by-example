@@ -22,12 +22,26 @@ forms:
 ---
 ## Definition
 
-The **deleted integer topology** is the product of the [discrete natural numbers](../discrete-naturals/index.md) and the [indiscrete real line](../indiscrete-reals/index.md).
+The **deleted integer topology** is the product of the [discrete natural numbers](../discrete-naturals/index.md)
+and the [indiscrete real line](../indiscrete-reals/index.md).
 
-It is [homeomorphic](results/deleted-integer-presentation.md) to $\mathbb{R}\setminus\mathbb{Z}$ with the topology whose open sets are unions of intervals $(n,n+1)$, for integers $n$.
-
-Restricting the interval presentation to the positive real numbers gives a homeomorphic space: a bijection between the positive integers and the integers reindexes the discrete set of blocks.
+Equivalently, it is [homeomorphic](results/deleted-integer-presentation.md) to
+$\mathbb{R} \setminus \mathbb{Z}$ with the topology whose open sets are arbitrary unions of the
+open intervals $(n, n + 1)$ for $n \in \mathbb{Z}$. Restricting this interval presentation to the
+positive reals $(0, \infty) \setminus \mathbb{Z}$ gives a homeomorphic space, since a bijection
+between $\mathbb{N}$ and $\mathbb{Z}$ reindexes the discrete family of open intervals
+$(n, n + 1)$.
 
 ## Description
 
-Its underlying set has [cardinality $\mathfrak{c}$](../../theorems/product-cardinality-c-right-smaller-other.md). Each set $\{n\}\times\mathbb{R}$ is open and closed, and every open set is a union of these sets. Each of them carries the indiscrete topology.
+The space has [cardinality $\mathfrak{c}$](../../theorems/product-cardinality-c-right-smaller-other.md).
+Each set $\{n\} \times \mathbb{R}$ is clopen and carries the indiscrete topology, and every open
+set is a union of these sets. As a product of discrete $\mathbb{N}$ and indiscrete $\mathbb{R}$,
+it is [second countable](../../theorems/product-second-countable.md),
+[zero-dimensional](../../theorems/product-zero-dimensional.md),
+[extremally disconnected](../../theorems/product-with-discrete-first-factor-extremally-disconnected.md),
+[completely normal](../../theorems/product-with-discrete-first-factor-completely-normal.md),
+[paracompact](../../theorems/product-paracompact-compact.md), and
+[limit point compact](../../theorems/product-indiscrete-limit-point-compact.md), yet
+[not T₀](../../theorems/product-t0.md), [not compact](../../theorems/product-compact.md), and
+[not connected](../../theorems/product-connected.md).

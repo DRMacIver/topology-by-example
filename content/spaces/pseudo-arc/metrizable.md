@@ -3,5 +3,5 @@ value: true
 status: lean
 lean: instance
 ---
-The restriction of the plane's metric induces the subspace topology on
-$P$. $\blacksquare$
+The space $P$ is a subspace of the metrizable space $\mathbb{R}^2$, so the
+restriction of the metric $d$ induces its topology. $\blacksquare$

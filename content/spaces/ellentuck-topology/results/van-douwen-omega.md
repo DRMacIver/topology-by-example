@@ -7,32 +7,24 @@ references:
 ---
 ## Statement
 
-The Ellentuck space is countably metacompact if and only if van Douwen's space
-$\Omega$ is countably metacompact. Here $\Omega$ consists of all subsets of
-$\mathbb N$, with basic neighbourhoods
+The Ellentuck space is [countably metacompact](../../../properties/countably-metacompact.md) if and only if van Douwen's space $\Omega$ is countably metacompact. Here $\Omega$ consists of all subsets of $\mathbb{N}$, with basic neighbourhoods at each $A \subseteq \mathbb{N}$ given by
 $$
-U(A,F)=\{B:A\subseteq B\subseteq\mathbb N\setminus F\},
-\qquad F\subseteq\mathbb N\setminus A\text{ finite}.
+U(A, F) = \{B \subseteq \mathbb{N} : A \subseteq B \subseteq \mathbb{N} \setminus F\},
+\qquad F \subseteq \mathbb{N} \setminus A \text{ finite}.
 $$
 
 ## Proof
 
-Taking complements embeds the Ellentuck space in $\Omega$. Indeed, if $X$ is
-infinite and $s\subseteq X$ is finite, the inverse image of $U(\mathbb N\setminus X,s)$
-is the Ellentuck neighbourhood $[s,X]$. The image consists of the sets with
-infinite complement. It is closed, since every superset of a cofinite set is
-cofinite.
+We embed each space as a closed subspace of the other.
 
-For the other embedding, let $E$ be the set of even natural numbers and put
-$$
-e(A)=E\cup\{2n+1:n\notin A\}.
-$$
-Its image consists of all sets containing $E$. This is closed because any set
-missing an even number has an Ellentuck neighbourhood all of whose members
-miss that number. The odd coordinates determine $A$. At $e(A)$ the inverse
-image of $[s,e(A)]$ is $U(A,\{n:2n+1\in s\})$, and every finite
-$F\subseteq\mathbb N\setminus A$ occurs by taking $s=\{2n+1:n\in F\}$.
-Thus $e$ induces the topology of $\Omega$ on its image.
+*The Ellentuck space embeds as a closed subspace of $\Omega$.* Send each infinite set $X \subseteq \mathbb{N}$ to its complement $c(X) = \mathbb{N} \setminus X \in \Omega$. The map $c$ is injective. For any infinite $X \subseteq \mathbb{N}$ and finite $s \subseteq X$, we have $c(B) \in U(\mathbb{N} \setminus X, s)$ if and only if $\mathbb{N} \setminus X \subseteq \mathbb{N} \setminus B \subseteq \mathbb{N} \setminus s$, which is equivalent to $s \subseteq B \subseteq X$; thus $c^{-1}(U(\mathbb{N} \setminus X, s)) = [s, X]$, so $c$ is an embedding. Its image consists of all subsets of $\mathbb{N}$ with infinite complement. This image is closed in $\Omega$: if $A \subseteq \mathbb{N}$ is cofinite, then every $B \in U(A, \emptyset)$ satisfies $A \subseteq B$ and is therefore also cofinite.
 
-Countable metacompactness passes to closed subspaces, so each embedding gives
-one implication. $\blacksquare$
+*$\Omega$ embeds as a closed subspace of the Ellentuck space.* Let $E$ be the set of even natural numbers and define $e$ on $\Omega$ by
+$$
+e(A) = E \cup \{2n + 1 : n \notin A\}.
+$$
+Every $e(A)$ contains $E$ and is therefore infinite, and $e$ is injective because $n \in A$ if and only if $2n + 1 \notin e(A)$. The image of $e$ consists of all infinite subsets of $\mathbb{N}$ containing $E$, which is closed in the Ellentuck space: any infinite set $B$ omitting an even number has neighbourhood $[\emptyset, B]$ disjoint from the image.
+
+For any $A \in \Omega$ and finite $s \subseteq e(A)$, we have $e(B) \in [s, e(A)]$ if and only if $s \subseteq e(B) \subseteq e(A)$, which holds if and only if $A \subseteq B$ and $n \notin B$ whenever $2n + 1 \in s$; thus $e^{-1}([s, e(A)]) = U(A, \{n \in \mathbb{N} : 2n + 1 \in s\})$. Every finite $F \subseteq \mathbb{N} \setminus A$ arises in this way by taking $s = \{2n + 1 : n \in F\}$, so $e$ is an embedding.
+
+Since [countable metacompactness passes to closed subspaces](../../../theorems/closed-subspace-countably-metacompact.md), each closed embedding gives one implication. $\blacksquare$

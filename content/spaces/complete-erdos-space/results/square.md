@@ -9,11 +9,11 @@ references:
 ## Statement
 
 The map
-$$x\longmapsto ((x_{2i})_{i\in\mathbb N},(x_{2i+1})_{i\in\mathbb N})$$
-is a homeomorphism $E_c\to E_c\times E_c$.
+$$x \longmapsto \bigl((x_{2i})_{i \in \mathbb{N}}, (x_{2i+1})_{i \in \mathbb{N}}\bigr)$$
+is a homeomorphism $E_c \to E_c \times E_c$.
 
 ## Proof
 
-Its inverse interleaves the coordinates of the two sequences. Both operations preserve the allowed coordinate set and square summability. Coordinate restriction does not increase the norm, so the forward map is continuous. If $w$ interleaves $u$ and $v$, then
-$$\|w\|_2^2=\|u\|_2^2+\|v\|_2^2,$$
-whence $\|w\|_2\leq2\max(\|u\|_2,\|v\|_2)$. Applying this estimate to differences proves continuity of the inverse. $\blacksquare$
+The inverse map interleaves the coordinates of a pair $(u, v) \in E_c \times E_c$ into the sequence $w = (u_0, v_0, u_1, v_1, \dots)$. Both operations preserve membership in $A$ at each coordinate and preserve square summability, since $\lVert w \rVert_2^2 = \lVert u \rVert_2^2 + \lVert v \rVert_2^2$. Restricting to even or odd coordinates does not increase the $\ell^2$ norm, so the forward map is continuous in both components and hence continuous into $E_c \times E_c$. Conversely, if $w$ interleaves $(u, v)$ and $w'$ interleaves $(u', v')$, then $w - w'$ interleaves $(u - u', v - v')$, giving
+$$\lVert w - w' \rVert_2^2 = \lVert u - u' \rVert_2^2 + \lVert v - v' \rVert_2^2,$$
+which proves continuity of the inverse. $\blacksquare$

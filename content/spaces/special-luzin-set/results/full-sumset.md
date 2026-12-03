@@ -5,9 +5,8 @@ lean: TopologyByExample.SpecialLuzinSpace.full_sumset
 ---
 ## Statement
 
-Every $z\in\mathbb Z^{\mathbb N}$ is a sum of two elements of $L$.
+Assuming the [continuum hypothesis](../../../axioms/ch.md), every $z \in \mathbb{Z}^{\mathbb{N}}$ is a sum of two elements of $L$.
 
 ## Proof
 
-Choose $\alpha$ with $r_\alpha=z$. The points chosen at that stage satisfy
-$x_\alpha+y_\alpha=z$. $\blacksquare$
+Choose $\alpha < \omega_1$ with $r_\alpha = z$. By construction, the points $x_\alpha, y_\alpha \in L$ chosen at stage $\alpha$ satisfy $x_\alpha + y_\alpha = z$. $\blacksquare$

@@ -12,7 +12,11 @@ If two [arc connected](../properties/arc-connected.md) subspaces of a
 
 ## Proof
 
-Choose a point in the intersection. Every other point of the union can
-be joined to it by an arc in one of the subspaces. The union is itself
-Hausdorff, so [joining these arcs](joining-arcs-in-hausdorff-spaces.md)
-gives an arc in the union between any two distinct points. $\blacksquare$
+Let $A$ and $B$ be the two arc-connected subspaces, and choose a point
+$p \in A \cap B$. Given distinct points $x, y \in A \cup B$, if $x = p$ then
+$y$ belongs to either $A$ or $B$, which contains $p$ and is arc connected, so
+an arc in $A \cup B$ joins $x$ to $y$; similarly if $y = p$. Otherwise both
+$x$ and $y$ differ from $p$, so each is joined to $p$ by an arc in $A$ or $B$,
+and hence in $A \cup B$. Since $A \cup B$ is Hausdorff as a subspace,
+[joining these arcs](joining-arcs-in-hausdorff-spaces.md) yields an arc in
+$A \cup B$ from $x$ to $y$. $\blacksquare$

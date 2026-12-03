@@ -9,8 +9,8 @@ axiom_implication:
 ---
 ## Statement
 
-If $\mathfrak c=\aleph_2$, then CH fails.
+If $\mathfrak{c} = \aleph_2$, then the [continuum hypothesis](../axioms/ch.md) fails.
 
 ## Proof
 
-The cardinals $\aleph_1$ and $\aleph_2$ are distinct. $\blacksquare$
+Since $\aleph_1 < \aleph_2$, we have $\mathfrak{c} = \aleph_2 \ne \aleph_1$. $\blacksquare$

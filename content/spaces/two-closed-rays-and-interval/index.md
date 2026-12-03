@@ -19,7 +19,10 @@ conditions:
 ---
 ## Definition
 
-The space is the topological sum $[0,\infty)\sqcup[0,1]\sqcup[0,\infty)$. Each interval has its usual real subspace topology.
-The real subset
-$$(-\infty,2]\cup[4,5]\cup[6,\infty)$$
-is [homeomorphic to this sum](results/real-subset.md).
+The **sum of two closed rays and a closed interval** is the topological disjoint sum $[0, \infty) \sqcup I \sqcup [0, \infty)$, where $I = [0, 1]$ is the [unit interval](../unit-interval/index.md) and each copy of the closed ray $[0, \infty)$ carries the subspace topology from the [real line](../real-line/index.md).
+
+## Description
+
+The space is [metrizable](metrizable.md), [$\sigma$-locally compact](sigma-locally-compact.md), and [locally arc connected](locally-arc-connected.md), and has [cardinality $\mathfrak{c}$](cardinality-c.md). It is [not compact](compact.md), [not connected](connected.md), and [not totally path disconnected](totally-path-disconnected.md).
+
+In the construction of [fourteen closure–complement sets](../../theorems/fourteen-closure-complement-sets.md) from a single subset $A \subseteq \mathbb{R}$, the subspace [$\mathbb{R} \setminus \operatorname{int}(\overline{\operatorname{int}(A)})$](results/real-subset.md) is homeomorphic to this sum.

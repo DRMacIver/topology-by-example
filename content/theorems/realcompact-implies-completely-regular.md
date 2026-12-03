@@ -12,8 +12,12 @@ conclusion: completely-regular
 ---
 ## Statement
 
-Every realcompact space is completely regular.
+Every [realcompact](../properties/realcompact.md) space is
+[completely regular](../properties/completely-regular.md).
 
 ## Proof
 
-The real line is completely regular. Products and subspaces of completely regular spaces are completely regular, so a closed subspace of a power of the real line is completely regular. $\blacksquare$
+The real line $\mathbb{R}$ is completely regular, and complete regularity is
+preserved by arbitrary products and subspaces. A realcompact space is
+homeomorphic to a closed subspace of a product $\mathbb{R}^J$ and is therefore
+completely regular. $\blacksquare$

@@ -8,14 +8,8 @@ references:
 ---
 ## Statement
 
-Erdős space has small inductive dimension exactly one. Small inductive
-dimension at most one means that there is a basis of open sets with
-zero-dimensional frontiers.
+Erdős space has small inductive dimension exactly one. A space has *small inductive dimension at most one* if it has a base of open sets whose frontiers are zero-dimensional, and *small inductive dimension exactly one* if in addition it is not zero-dimensional.
 
 ## Proof
 
-Every metric-ball frontier lies in the corresponding sphere, which is
-[zero-dimensional](spheres.md). Zero-dimensionality passes to subspaces,
-and metric balls form a basis. This gives small inductive dimension at most
-one. Erdős space is [not zero-dimensional](../zero-dimensional.md), so its
-small inductive dimension is exactly one. $\blacksquare$
+Every open metric ball $B(c, r)$ has frontier contained in the metric sphere $\{x \in E : d(x, c) = r\}$, which is [zero-dimensional](spheres.md). Zero-dimensionality passes to subspaces, and open metric balls form a base for $E$, so $E$ has small inductive dimension at most one. Since Erdős space is [not zero-dimensional](../zero-dimensional.md), its small inductive dimension is exactly one. $\blacksquare$

@@ -70,5 +70,6 @@ The space is glued from two Euclidean pieces: the open half-plane is
 [submetrizable](submetrizable.md). It is [σ-compact](sigma-compact.md) and a
 [Baire space](baire.md). Since [the bow-ties are path connected](results/bow-ties-path-connected.md),
 it is [path connected](path-connected.md) and
-[locally path connected](locally-arc-connected.md). But
-[no point of the axis has a compact neighbourhood](weakly-locally-compact.md).
+[locally arc connected](locally-arc-connected.md). But
+[the origin $(0, 0)$ has no compact neighbourhood](weakly-locally-compact.md), so the space is not
+weakly locally compact.

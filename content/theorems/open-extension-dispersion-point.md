@@ -11,19 +11,12 @@ lean_proof: "⟨TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr, Topo
 ---
 ## Statement
 
-The [open extension](../operators/open-extension.md) $X^{\triangledown}$ has a
-[dispersion point](../properties/has-dispersion-point.md) if and only if
-$X$ is [totally disconnected](../properties/totally-disconnected.md).
+The [open extension](../operators/open-extension.md) $X^{\triangledown}$ has a [dispersion point](../properties/has-dispersion-point.md) if and only if $X$ is [totally disconnected](../properties/totally-disconnected.md).
 
 ## Proof
 
-Write $p$ for the added point. The extension is
-[path connected](open-extension-path-connected.md). Removing $p$ leaves a copy of $X$,
-so $p$ is a dispersion point whenever $X$ is totally disconnected.
+Write $p$ for the added point of $X^{\triangledown}$.
 
-Conversely, suppose $w$ is a dispersion point. If $w=p$, its complement is
-the required copy of $X$. If $w\ne p$, its complement is totally disconnected
-and hence $T_1$. For each ordinary point $x$, every neighbourhood of $p$ contains $x$.
-When $x\ne w$, this also holds in the complement of $w$, contrary to the
-$T_1$ property there. Thus $w$ is the only ordinary point, and $X$ is a
-singleton. $\blacksquare$
+*If $X$ is totally disconnected.* The open extension $X^{\triangledown}$ is [path connected](open-extension-path-connected.md) and hence [connected](path-connected-implies-connected.md). Removing $p$ leaves a subspace homeomorphic to $X$, which is totally disconnected, so $p$ is a dispersion point of $X^{\triangledown}$.
+
+*If $X^{\triangledown}$ has a dispersion point.* Let $w \in X^{\triangledown}$ be a dispersion point. If $w = p$, then $X^{\triangledown} \setminus \{p\}$ is homeomorphic to $X$ and is totally disconnected, so $X$ is totally disconnected. If $w \ne p$, then $w \in X$, and the subspace $X^{\triangledown} \setminus \{w\}$ is totally disconnected and hence [T₁](totally-disconnected-implies-t1.md). Because the only open neighbourhood of $p$ in $X^{\triangledown}$ is the whole space $X^{\triangledown}$, the only open neighbourhood of $p$ in $X^{\triangledown} \setminus \{w\}$ is $X^{\triangledown} \setminus \{w\}$ itself. If there were any point $x \in X$ with $x \ne w$, then every open neighbourhood of $p$ in $X^{\triangledown} \setminus \{w\}$ would contain $x$, contradicting that $X^{\triangledown} \setminus \{w\}$ is T₁. Hence $X = \{w\}$ is a one-point space, which is totally disconnected. $\blacksquare$

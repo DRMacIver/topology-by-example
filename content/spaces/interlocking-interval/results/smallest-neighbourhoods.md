@@ -11,10 +11,7 @@ it contains $S_n$.
 
 ## Proof
 
-We first show that $S_n$ is the only generating set containing $x$. Clearly
-$x \in S_n$. Let $m \ge 1$ with $x \in S_m$. Since $x > n \ge 1 \ge \tfrac1m$, $x$ is
-not in $(0, \tfrac1m)$, so $m < x < m + 1$. Together with $n < x < n + 1$ this gives
-$m < n + 1$ and $n < m + 1$, so $m = n$.
+We first show that $S_n$ is the only generating set containing $x$. By definition $x \in (n, n + 1) \subseteq S_n$. Let $m \ge 1$ with $x \in S_m$. Since $x > n \ge 1 \ge \tfrac1m$, $x$ is not in $(0, \tfrac1m)$, so $m < x < m + 1$. Together with $n < x < n + 1$ this gives $m < n + 1$ and $n < m + 1$, so $m = n$.
 
 The finite intersections of generating sets, together with $X$, form a base. Those
 that contain $x$ are $X$ and $S_n$ itself, so the open sets containing $x$ are exactly

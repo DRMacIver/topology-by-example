@@ -3,8 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.BucketHandle.not_pathPreconnectedSpace
 ---
-The space is a nondegenerate compact second countable Hausdorff
-[indecomposable continuum](results/indecomposable.md). Such a space is
-[not path connected](../../theorems/indecomposable-not-path-connected.md):
-every path stays in one composant, and every composant is proper.
-$\blacksquare$
+The space $B$ is a nondegenerate compact second countable Hausdorff [indecomposable continuum](results/indecomposable.md), so it is [not path connected](../../theorems/indecomposable-not-path-connected.md). $\blacksquare$

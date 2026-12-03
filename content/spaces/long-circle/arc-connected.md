@@ -3,12 +3,14 @@ value: true
 status: lean
 lean: TopologyByExample.LongCircle.arcConnectedSpace
 ---
-Send the least point of the long ray $L$ to $\infty$ and each remaining point
-to itself in the long circle. This gives a continuous bijection. Away from
-the least point it is the inclusion of the open long ray. At the least point,
-the inverse image of a basic neighbourhood $N(a,b)$ of $\infty$ contains the
-open initial segment below $a$.
+Define $f : L \to M^*$ by sending the least point $0$ of the long ray $L$ to $\infty$ and fixing
+every point of $M = L \setminus \{0\}$. Then $f$ is a bijection. It is continuous: on the open
+subspace $M \subseteq L$ it is the open inclusion $M \hookrightarrow M^*$, and at $0$ the preimage
+of a basic neighbourhood $N(a, b)$ of $\infty$ contains the open ray $\{x \in L : x < a\}$.
 
-The [closed intervals of the long ray](../long-ray/results/closed-intervals-arcs.md)
-join any two distinct points by an arc. Its image under the bijection is a
-continuous injective path between their images in the long circle. $\blacksquare$
+Given two distinct points $u, v \in M^*$, let $x = f^{-1}(u)$ and $y = f^{-1}(v)$ in $L$. By the
+result that [every nondegenerate closed interval of $L$ is homeomorphic to $I$](../long-ray/results/closed-intervals-arcs.md),
+there is an arc $\gamma : I \to L$ joining $x$ to $y$. The composite $f \circ \gamma : I \to M^*$
+is a continuous injection joining $u$ to $v$. Since $I$ is compact and $M^*$ is
+[Hausdorff](../../theorems/one-point-compactification-t2.md), $f \circ \gamma$ is a topological
+embedding, hence an arc in $M^*$ from $u$ to $v$. $\blacksquare$

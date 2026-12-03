@@ -20,12 +20,46 @@ references:
 ---
 ## Statement
 
-Is the [remainder with a weak non-P-point removed](../spaces/weak-p-point-deletion/index.md) normal? More generally, which weak P-points $p$ that are not P-points have a normal punctured remainder $\mathbb N^*\setminus\{p\}$?
+Is the
+[Stone–Čech remainder with a weak non-P-point removed](../spaces/weak-p-point-deletion/index.md)
+[normal](../properties/normal.md) in ZFC?
 
-## Context
+## What is known
 
-Under the continuum hypothesis, [every punctured remainder is nonnormal](../theorems/ch-puncture-nonnormality.md), including this one. The question here asks for a decision without that additional assumption.
+In a topological space, a point $p$ is a *weak P-point* if it does not lie in the
+closure of any countable set omitting $p$, and a *P-point* if every countable
+intersection of neighbourhoods of $p$ is again a neighbourhood of $p$. The
+[punctured remainder](../spaces/weak-p-point-deletion/index.md) is
+$\mathbb{N}^* \setminus \{p\}$, where $\mathbb{N}^*$ is the
+[Stone–Čech remainder](../spaces/stone-cech-remainder/index.md) and $p$ is a
+[weak P-point of $\mathbb{N}^*$ that is not a P-point](../theorems/weak-p-not-p-existence.md).
 
-The updated survey asks which points yield nonnormal punctured remainders. This general question does not establish that the particular choice in this construction is unresolved or independent; determining its normality requires a further argument.
+Under the [continuum hypothesis](../axioms/ch.md),
+[every punctured remainder $\mathbb{N}^* \setminus \{q\}$ is not normal](../theorems/ch-puncture-nonnormality.md),
+so in particular this space is not normal. Whether it is provably not normal in
+ZFC, or whether it can be normal in some model where the continuum hypothesis
+fails, is unknown. More generally, it is a known question in the literature which
+points $q \in \mathbb{N}^*$ (and in particular which weak P-points that are not
+P-points) have a normal punctured remainder $\mathbb{N}^* \setminus \{q\}$; that
+general question does not by itself determine the status of this particular
+choice of $p$.
 
-The punctured space is locally compact and ω-bounded. It is not completely normal, since it contains a clopen copy of $\mathbb N^*$. Neither fact settles normality.
+Unconditionally in ZFC, the punctured remainder is
+[Hausdorff](../spaces/weak-p-point-deletion/t2.md),
+[weakly locally compact](../spaces/weak-p-point-deletion/weakly-locally-compact.md)
+(hence locally compact), and
+[ω-bounded](../spaces/weak-p-point-deletion/omega-bounded.md). It is
+[not completely normal](../spaces/weak-p-point-deletion/completely-normal.md),
+because it contains a
+[clopen copy of $\mathbb{N}^*$](../spaces/weak-p-point-deletion/results/remainder-copy.md),
+the remainder $\mathbb{N}^*$ is
+[not completely normal](../spaces/stone-cech-remainder/completely-normal.md), and
+[subspaces of completely normal spaces are completely normal](../theorems/subspace-completely-normal.md).
+Neither local compactness, ω-boundedness, nor the failure of complete normality
+settles normality.
+
+## Why it matters here
+
+This question concerns only whether the
+[Stone–Čech remainder with a weak non-P-point removed](../spaces/weak-p-point-deletion/index.md)
+is [normal](../properties/normal.md).

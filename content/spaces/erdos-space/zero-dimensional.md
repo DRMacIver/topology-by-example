@@ -5,15 +5,12 @@ lean: TopologyByExample.ErdosSpace.not_zeroDimensionalSpace
 references:
   - {source: erdos-1940, locator: "pp. 734–735", note: "A dyadic version of the boundary construction."}
 ---
-Suppose $U$ is a clopen neighbourhood of zero contained in the unit norm
-ball. Starting with $u_0=0$, recursively choose the smallest $m_n\geq0$
-for which
-$$u_{n+1}=u_n+2^{-m_n}e_n\in U.$$
-Openness guarantees such a choice. Since the $n$th coordinate of $u_n$
-is zero and $U$ lies in the unit ball, $m_n>0$. Minimality gives
-$$v_n=u_n+2\cdot2^{-m_n}e_n\notin U.$$
-The bounded norms of the finite vectors $u_n$ imply that
-$x=(2^{-m_n})_n$ is square summable. Thus $x\in E$ and $u_n\to x$ in norm.
-Consequently $2^{-m_n}e_n=u_{n+1}-u_n\to0$, so $v_n\to x$ as well.
-Closedness of both $U$ and its complement is a contradiction. Therefore
-zero has no clopen neighbourhood contained in the unit ball. $\blacksquare$
+For each $n \in \mathbb{N}$, let $e_n \in E$ be the $n$-th standard basis vector (having $1$ in coordinate $n$ and $0$ elsewhere). Suppose for a contradiction that $U$ is a clopen neighbourhood of $0$ contained in the open unit ball $\{x \in E : \lVert x \rVert < 1\}$.
+
+Starting with $u_0 = 0 \in U$, we construct recursively a sequence $(u_n)_{n \in \mathbb{N}}$ in $U$ such that $u_n$ is supported on the first $n$ coordinates. Given $u_n \in U$, openness of $U$ gives some integer $m \ge 0$ with $u_n + 2^{-m} e_n \in U$; let $m_n \ge 0$ be the least such integer, and put
+$$u_{n+1} = u_n + 2^{-m_n} e_n \in U.$$
+Because the $n$-th coordinate of $u_n$ is $0$, we have $\lVert u_n + e_n \rVert^2 = \lVert u_n \rVert^2 + 1 \ge 1$, so $u_n + e_n \notin U$ and hence $m_n \ge 1$. By minimality of $m_n$, the point
+$$v_n = u_n + 2^{-(m_n - 1)} e_n = u_n + 2 \cdot 2^{-m_n} e_n$$
+does not belong to $U$.
+
+Since $u_{n+1} \in U$ lies in the open unit ball, the partial sums $\lVert u_{n+1} \rVert^2 = \sum_{k=0}^n 2^{-2 m_k}$ are bounded by $1$. Hence $x = (2^{-m_k})_{k \in \mathbb{N}}$ is square-summable and belongs to $E$, with $\lVert x - u_n \rVert^2 = \sum_{k=n}^\infty 2^{-2 m_k} \to 0$. In particular $2^{-m_n} \to 0$, so $\lVert v_n - x \rVert \le \lVert v_n - u_n \rVert + \lVert u_n - x \rVert = 2 \cdot 2^{-m_n} + \lVert u_n - x \rVert \to 0$ as well. Since $u_n \in U$ and $U$ is closed, $x \in U$; since $v_n \notin U$ and $U$ is open, $x \notin U$, a contradiction. Therefore $0$ has no clopen neighbourhood contained in the open unit ball. $\blacksquare$

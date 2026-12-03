@@ -6,27 +6,12 @@ lean: TopologyByExample.CountableLinearCover.exists_countable_meets_subcontinua
 ---
 ## Statement
 
-A set $D\subseteq X$ is *continuumwise dense* if it meets every
-nondegenerate compact connected subset of $X$.
-Suppose that a metric space $X$ has a countable compact cover $(K_n)$
-and that each $K_n$ admits an injective continuous map $c_n:K_n\to\mathbb R$.
-Then $X$ has a countable continuumwise-dense subset.
+A subset $D \subseteq X$ is *continuumwise dense* if it meets every compact connected subset of $X$ with at least two points. Suppose that a metric space $X$ is covered by a sequence $(K_n)_{n \in \mathbb{N}}$ of compact subsets, each admitting a continuous injective map $c_n : K_n \to \mathbb{R}$. Then $X$ has a countable continuumwise-dense subset.
 
 ## Proof
 
-Take all points of $K_n$ whose $c_n$-coordinate is rational, and then
-take the union over $n$. Injectivity gives at most one point for each
-pair consisting of an index and a rational, so the resulting set $D$
-is countable.
+For each $n \in \mathbb{N}$, let $D_n = c_n^{-1}(\mathbb{Q}) \subseteq K_n$, and set $D = \bigcup_{n \in \mathbb{N}} D_n$. Because each $c_n$ is injective and $\mathbb{Q}$ is countable, each $D_n$ is countable, and therefore $D$ is countable.
 
-Let $C$ be a nondegenerate compact connected subset of $X$.
-The closed sets $C\cap K_n$ cover the compact metric space $C$.
-The Baire category theorem gives an index $n$ for which $C\cap K_n$
-has nonempty interior relative to $C$. Choose a point $a$ in this
-interior, another point $b\in C$, and a small positive radius $r$
-such that the closed ball about $a$ in $C$ lies in $K_n$ and misses $b$.
-[Boundary bumping](sierpinski-theorem.md) gives a connected subset of this closed ball containing
-$a$ and a point on its boundary. Its image under $c_n$ is a nondegenerate
-connected subset of the line, so it contains an interval and a rational.
-The corresponding point belongs to $C\cap D$.
-$\blacksquare$
+Now let $C \subseteq X$ be a compact connected subset with at least two points. Because each $K_n$ is compact in the metric space $X$, each $C \cap K_n$ is closed in $C$, and these sets cover the compact metric space $C$. By the Baire category theorem, some $C \cap K_n$ has nonempty interior in $C$. Pick a point $a$ in the interior of $C \cap K_n$ relative to $C$, and pick another point $b \in C \setminus \{a\}$. Choose $r > 0$ small enough that $r < d(a, b)$ and the closed ball $B = \{x \in C : d(a, x) \le r\}$ in $C$ is contained in $C \cap K_n$.
+
+Set $U = C \setminus B$. Then $U$ is open in $C$, contains $b$, and does not contain $a$. By the [boundary bumping lemma](sierpinski-theorem.md) applied to $C$ and $U$, the connected component $E$ of $a$ in $C \setminus U = B$ meets $\overline{U}$ (closure in $C$). Since the open ball $\{x \in C : d(a, x) < r\}$ is disjoint from $U$ and hence from $\overline{U}$, $E$ contains a point $z$ with $d(a, z) = r > 0$, so $z \ne a$. Because $E \subseteq B \subseteq K_n$ is connected and $c_n : K_n \to \mathbb{R}$ is continuous and injective, $c_n(E)$ is a connected subset of $\mathbb{R}$ containing the two distinct points $c_n(a)$ and $c_n(z)$. By the intermediate value theorem, $c_n(E)$ contains the interval between them and therefore contains a rational number $q$. The point $x \in E \subseteq C \cap K_n$ with $c_n(x) = q$ belongs to $C \cap D$. $\blacksquare$

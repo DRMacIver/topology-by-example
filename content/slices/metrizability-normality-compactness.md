@@ -48,8 +48,10 @@ second countable regular Hausdorff spaces are metrizable;
 [compact Hausdorff spaces are normal](../theorems/compact-t2-implies-normal.md);
 [first countable, countably compact Hausdorff spaces are regular](../theorems/first-countable-t2-countably-compact-implies-regular.md);
 and [sequentially compact metrizable spaces are compact](../theorems/metrizable-sequentially-compact-implies-compact.md).
-The study shows that these, with a few elementary implications, are all there is: every
-other implication among the eleven properties follows from them.
+Together with a few elementary implications, these account for all combinations ruled out
+here: every other combination outside the two open problems is realised in ZFC, and the two
+normal combinations of the open problems are realised under additional set-theoretic
+assumptions.
 
 ## The implications
 
@@ -142,13 +144,14 @@ way.
 The last five examples show that the classical theorems above are sharp in the directions the
 open problems do not touch.
 
-- Normality does not give regularity without Hausdorffness: the left ray topology is
-  separable, first countable, countably compact and normal but not regular.
+- Normality does not give regularity without the Hausdorff property: the left ray topology on
+  $\omega_1$ is separable, first countable, countably compact and normal but not regular.
 - A separable, first countable, normal space need not be Lindelöf: the sum of the initial
   part of the Franklin–Rajagopalan space and the countably infinite discrete space is one.
 - Regularity can fail for a separable, countably compact Hausdorff space that is not first
-  countable: the space with a point at infinity is one.
+  countable: the Franklin–Rajagopalan space with a point at infinity is one.
 - Normality can fail for a separable, countably compact, regular space that is not first
-  countable: the product is one.
+  countable: the product of the Franklin–Rajagopalan space with its one-point compactification
+  is one.
 - Normality can fail for a first countable, countably compact Hausdorff space that is not
   separable: Vaughan's space is one.

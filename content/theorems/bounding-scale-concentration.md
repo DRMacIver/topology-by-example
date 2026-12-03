@@ -11,17 +11,14 @@ references:
 ---
 ## Statement
 
-For subsets $A,Q\subseteq2^{\mathbb N}$ and a cardinal $\kappa$, say that $A$ is *$\kappa$-concentrated on $Q$* if every open $U\subseteq2^{\mathbb N}$ containing $Q$ satisfies $|A\setminus U|<\kappa$.
+For subsets $A, Q \subseteq 2^{\mathbb{N}}$ and a cardinal $\kappa$, say that $A$ is *$\kappa$-concentrated on $Q$* if every open set $U \subseteq 2^{\mathbb{N}}$ containing $Q$ satisfies $|A \setminus U| < \kappa$.
 
-Let $(f_\alpha)_{\alpha<\mathfrak b}$ be a [$\mathfrak b$-scale](bounding-scales.md), identify each function with its range in $2^{\mathbb N}$, and put
-$$A=[\mathbb N]^{<\omega}\cup\{\operatorname{range}(f_\alpha):\alpha<\mathfrak b\}.$$
-Then $A$ is $\mathfrak b$-concentrated on $Q=[\mathbb N]^{<\omega}$.
+Identify each subset of $\mathbb{N}$ with its characteristic function in $2^{\mathbb{N}}$, writing $[\mathbb{N}]^{<\omega}$ for the set of finite subsets of $\mathbb{N}$. Let $(f_\alpha)_{\alpha < \mathfrak{b}}$ be a [$\mathfrak{b}$-scale](bounding-scales.md), and put
+$$A = [\mathbb{N}]^{<\omega} \cup \{\operatorname{range}(f_\alpha) : \alpha < \mathfrak{b}\}.$$
+Then $A$ is $\mathfrak{b}$-concentrated on $Q = [\mathbb{N}]^{<\omega}$.
 
 ## Proof
 
-Let $U$ be open and contain $Q$.
-Its complement is compact and disjoint from $Q$, so the [compact support bound](compact-support-bounds.md) gives a function $g$ pointwise bounding the increasing enumerations of its members.
-Choose $\alpha$ with $f_\alpha\not\leq^*g$, using unboundedness of the scale.
-No $\operatorname{range}(f_\beta)$ with $\beta\geq\alpha$ can lie outside $U$.
-Otherwise $f_\beta\leq g$ pointwise, while $f_\alpha\leq^*f_\beta$, contradicting the choice of $\alpha$.
-Thus $A\setminus U$ contains only scale points with indices below $\alpha$, and has size less than $\mathfrak b$. $\blacksquare$
+Let $U \subseteq 2^{\mathbb{N}}$ be an open set containing $Q$. Its complement $2^{\mathbb{N}} \setminus U$ is closed in the compact space $2^{\mathbb{N}}$, hence compact, and is disjoint from $Q$. By the [compact support bound](compact-support-bounds.md), there is a function $g : \mathbb{N} \to \mathbb{N}$ such that every infinite subset of $\mathbb{N}$ in $2^{\mathbb{N}} \setminus U$ has its strictly increasing enumeration bounded pointwise by $g$.
+
+Since $(f_\alpha)_{\alpha < \mathfrak{b}}$ is unbounded for $\le^*$, there exists $\alpha < \mathfrak{b}$ with $f_\alpha \not\le^* g$. For any $\beta$ with $\alpha \le \beta < \mathfrak{b}$, we have $f_\alpha \le^* f_\beta$, and $f_\beta$ is the strictly increasing enumeration of $\operatorname{range}(f_\beta)$. If $\operatorname{range}(f_\beta) \notin U$, then $f_\beta \le g$ pointwise and hence $f_\alpha \le^* g$, contradicting the choice of $\alpha$. Thus every element of $A \setminus U$ has the form $\operatorname{range}(f_\beta)$ for some $\beta < \alpha$. Since $\alpha < \mathfrak{b}$, there are fewer than $\mathfrak{b}$ such ordinals, so $|A \setminus U| < \mathfrak{b}$. $\blacksquare$

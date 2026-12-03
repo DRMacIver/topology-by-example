@@ -3,10 +3,14 @@ value: true
 status: lean
 lean: TopologyByExample.DeletedDiameter.locallyArcConnectedSpace
 ---
-Each basic neighbourhood about $p$ is a disc with the horizontal diameter
-removed except for $p$. Its other points have different height from $p$.
-The segment from $p$ to such a point stays in the disc by convexity and
-meets the horizontal diameter only at $p$. Its usual parametrization is
-[continuous](results/non-horizontal-lines.md) and injective. Since these
-arcs can be [joined](../../theorems/joining-arcs-in-hausdorff-spaces.md)
-within the neighbourhood, it is arc connected. $\blacksquare$
+We show that every basic open neighbourhood $B_r(p)$ is arc connected. Every point
+$q \in B_r(p) \setminus \{p\}$ has second coordinate $q_2 \ne p_2$, so the straight-line segment
+$\gamma(t) = (1 - t)p + t q$ ($t \in I$) lies on a non-horizontal line. By convexity of the disc
+$D_r(p)$, this segment stays inside $D_r(p)$, and it meets the horizontal line through $p$ only at
+$p$, so its image lies in $B_r(p)$.
+
+The map $\gamma$ is [continuous](results/non-horizontal-lines.md) and injective; since $I$ is
+compact and the space is [submetrizable](submetrizable.md) (hence Hausdorff), $\gamma$ is an arc
+in $B_r(p)$ from $p$ to $q$. Given any two distinct points of $B_r(p)$, either one of them is $p$
+or [joining their arcs to $p$](../../theorems/joining-arcs-in-hausdorff-spaces.md) yields an arc
+between them in $B_r(p)$. Thus $B_r(p)$ is arc connected. $\blacksquare$

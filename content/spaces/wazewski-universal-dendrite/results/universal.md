@@ -7,8 +7,8 @@ references:
 ---
 ## Statement
 
-Every dendrite has a closed topological embedding in $D_\omega$.
-The source dendrite may be a singleton.
+Every dendrite (including a one-point space) admits a closed topological
+embedding into $D_\omega$.
 
 ## Proof
 

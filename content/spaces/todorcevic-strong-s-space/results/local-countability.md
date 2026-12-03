@@ -9,8 +9,8 @@ references:
 ---
 ## Statement
 
-Every point has a countable open neighbourhood.
+Every point of Todorčević's strong S-space $X$ has a countable open neighbourhood.
 
 ## Proof
 
-The neighbourhood $C_\beta=B(\beta,0)$ is open and lies in the countable ordinal interval $[0,\beta]$. $\blacksquare$
+For each $\beta < \omega_1$, the basic set $B(\beta, 0) = C_\beta$ is an [open neighbourhood of $\beta$](compact-clopen-basis.md) contained in the countable ordinal interval $[0, \beta]$, so it is countable. $\blacksquare$

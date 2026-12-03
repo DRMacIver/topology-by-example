@@ -6,8 +6,10 @@ order: 1
 ---
 ## Statement
 
-The space has cardinality $\aleph_1$.
+The Dieudonné plank on the first uncountable ordinal has cardinality $\aleph_1$.
 
 ## Proof
 
-The Fortissimo factor has cardinality $\aleph_1$, and the ordinal interval $[0,\omega]$ is countably infinite. Their product therefore has cardinality $\aleph_1\cdot\aleph_0=\aleph_1$. $\blacksquare$
+The fortissimo factor $F$ has cardinality $\aleph_1$, and the ordinal interval $[0, \omega]$
+is countably infinite. Their product therefore has cardinality
+$\aleph_1 \cdot \aleph_0 = \aleph_1$. $\blacksquare$

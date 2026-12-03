@@ -32,7 +32,7 @@ number it contains the next even number.
 ## Description
 
 The space is [T₀](../../theorems/product-t0.md), since Sierpiński space is, but
-[not T₁](../../theorems/product-t1.md): the point $(n, 1)$ lies in the closure of $(n, 0)$. Like
+[not T₁](../../theorems/product-t1.md): the point $(n, 0)$ lies in the closure of $\{(n, 1)\}$. Like
 Sierpiński space it is [normal](../../theorems/product-with-discrete-first-factor-normal.md), and even
 [completely normal](../../theorems/product-with-discrete-first-factor-completely-normal.md), but
 [not regular](../../theorems/product-regular.md).

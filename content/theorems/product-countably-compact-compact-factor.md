@@ -12,14 +12,15 @@ lean_proof: ⟨fun _ _ ↦ TopologyByExample.countablyCompactSpace_prod_of_compa
 ---
 ## Statement
 
-If $X$ is countably compact and $K$ is compact, then $X\times K$ and
-$K\times X$ are countably compact.
+If $X$ is [countably compact](../properties/countably-compact.md) and $K$ is
+compact, then $X \times K$ and $K \times X$ are countably compact.
 
 ## Proof
 
-The projection $X\times K\to X$ is continuous, closed and has compact fibres,
-so it is proper. The inverse image of the countably compact set $X$ is the whole
-product, which is countably compact by
+Because $K$ is compact, the projection $X \times K \to X$ is closed (by the
+tube lemma); it is also continuous and has compact fibres $\{x\} \times K$, so
+it is proper. The inverse image of the countably compact space $X$ is the whole
+product $X \times K$, which is therefore countably compact by
 [preservation under proper inverse images](proper-countably-compact-preimage.md).
-The coordinate interchange $(x,k)\mapsto(k,x)$ is a homeomorphism, giving the
-other order of factors. $\blacksquare$
+The coordinate interchange $(x, k) \mapsto (k, x)$ is a homeomorphism, giving
+the same for $K \times X$. $\blacksquare$

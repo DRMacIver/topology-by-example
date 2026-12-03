@@ -9,6 +9,6 @@ Every compact subset of $E_c$ has empty interior.
 
 ## Proof
 
-Suppose a compact set $K$ has nonempty interior. Density of the finite-support points gives $x\in\operatorname{int}K$ supported in the first $N$ coordinates. Choose $\varepsilon>0$ with $B(x,\varepsilon)\subseteq K$, and a positive reciprocal $a<\varepsilon$.
+Suppose a compact subset $K \subseteq E_c$ has nonempty interior. Because the finitely supported points are dense in $E_c$ (as shown in the [separability proof](../separable.md)), there is a point $x \in \operatorname{int}(K)$ supported in the first $N$ coordinates (so $x_i = 0$ for all $i \ge N$). Choose $\varepsilon > 0$ with $B(x, \varepsilon) \subseteq K$, and choose a positive reciprocal $a = 1/(k + 1) \in A$ with $a < \varepsilon$.
 
-For each $n$, insert $a$ at coordinate $N+n$ of $x$, leaving all other coordinates unchanged. The resulting point $u^{(n)}$ belongs to $E_c$ and has distance $a$ from $x$, so lies in $K$. For $n\ne m$, the difference at coordinate $N+n$ is $a$, hence $\|u^{(n)}-u^{(m)}\|_2\geq a$. This is an [infinite uniformly separated sequence in a compact metric set](../../../theorems/compact-metric-no-separated-sequence.md), a contradiction. $\blacksquare$
+For each $n \in \mathbb{N}$, let $u^{(n)} \in E_c$ be obtained from $x$ by setting coordinate $N + n$ to $a$ and leaving all other coordinates unchanged. Then $\lVert u^{(n)} - x \rVert_2 = a < \varepsilon$, so $u^{(n)} \in K$. For $n \ne m$, the vectors $u^{(n)}$ and $u^{(m)}$ differ by $a$ in coordinates $N + n$ and $N + m$, so $\lVert u^{(n)} - u^{(m)} \rVert_2 = \sqrt{2}\,a \ge a$. This yields an [infinite uniformly separated sequence in a compact metric space](../../../theorems/compact-metric-no-separated-sequence.md), a contradiction. $\blacksquare$

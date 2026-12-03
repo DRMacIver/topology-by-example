@@ -8,15 +8,10 @@ references:
 ---
 ## Statement
 
-Let $X$ be a compact metric space. Suppose that for every $\varepsilon>0$
-there is a continuous surjection $g:X\to I$ whose fibres have pairwise
-distances less than $\varepsilon$. Then $X$ is nonempty and connected
-and has at least two points.
+Let $X$ be a compact metric space. Suppose that for every $\varepsilon > 0$ there is a continuous surjection $g : X \to I$ such that $g(x) = g(y)$ implies $d_X(x, y) < \varepsilon$. Then $X$ is nonempty, connected, and has at least two points.
 
 ## Proof
 
-The [inverse-limit representation](arc-like-inverse-limit-characterization.md)
-expresses $X$ as an inverse limit of unit intervals. Such an inverse limit
-is [nonempty and connected](sequential-inverse-limit-connected.md).
-The preimages of $0$ and $1$ under any of the given surjections are distinct,
-so $X$ has at least two points. $\blacksquare$
+By the [inverse-limit characterisation](arc-like-inverse-limit-characterization.md), $X$ is homeomorphic to an inverse limit of unit intervals $I$ with continuous surjective bonding maps. Such an inverse limit is [nonempty and connected](sequential-inverse-limit-connected.md), so $X$ is nonempty and connected.
+
+Taking $\varepsilon = 1$ gives a surjection $g : X \to I$. Choosing points $x \in g^{-1}(0)$ and $y \in g^{-1}(1)$ produces two distinct points of $X$, since $g(x) = 0 \ne 1 = g(y)$. $\blacksquare$

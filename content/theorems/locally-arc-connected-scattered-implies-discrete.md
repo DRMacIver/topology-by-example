@@ -13,8 +13,9 @@ Every [locally arc-connected](../properties/locally-arc-connected.md)
 
 ## Proof
 
-Let $x$ be a point. Local arc connectedness supplies an open arc-connected
+Let $x \in X$. Local arc connectedness supplies an open arc-connected
 neighbourhood $V$ of $x$. Since
 [subspaces of scattered spaces are scattered](injective-continuous-scattered.md),
-[it has at most one point](arc-connected-scattered-implies-subsingleton.md).
-Thus $V=\{x\}$, and every singleton is open. $\blacksquare$
+$V$ is scattered and arc connected, so
+[$V$ has at most one point](arc-connected-scattered-implies-subsingleton.md).
+Thus $V = \{x\}$, and every singleton is open. $\blacksquare$

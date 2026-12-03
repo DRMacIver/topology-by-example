@@ -9,6 +9,4 @@ No point of $A$ has a compact neighbourhood.
 
 ## Proof
 
-Every compact subset of $A$ has
-[empty relative interior](compact-interior.md), so none is a
-neighbourhood of any point. $\blacksquare$
+Every compact subset of $A$ has [empty interior relative to $A$](compact-interior.md), whereas a neighbourhood of a point in $A$ contains that point in its interior. Hence no compact subset of $A$ is a neighbourhood of any point of $A$. $\blacksquare$

@@ -15,7 +15,22 @@ forms:
 ---
 ## Definition
 
-The space is the real subspace
-$$\{1/n:n\geq1\}\cup[2,3].$$
-It is [homeomorphic to the sum of a countably infinite discrete space and a
-closed interval](results/separated-sum.md).
+The space is the subspace
+$$\{1/n : n \ge 1\} \cup [2, 3]$$
+of the [real line](../real-line/index.md). It is
+[homeomorphic to the disjoint sum of a countably infinite discrete space and a closed interval](results/separated-sum.md).
+
+## Description
+
+Because the space is the disjoint sum of the
+[countably infinite discrete space](../discrete-naturals/index.md) and the
+[closed unit interval](../unit-interval/index.md), it is
+[completely metrizable](../../theorems/sum-completely-metrizable.md),
+[σ-compact](../../theorems/sum-sigma-compact.md),
+[weakly locally compact](../../theorems/sum-weakly-locally-compact.md) and
+[locally arc connected](../../theorems/sum-locally-arc-connected.md), while it
+is [not compact](../../theorems/sum-compact.md),
+[not connected](../../theorems/sum-not-connected.md) and
+[not totally disconnected](../../theorems/sum-totally-disconnected.md). As a
+subset of $\mathbb{R}$, it also gives an example of
+[infinite accumulation without condensation](results/accumulation.md) at $0$.

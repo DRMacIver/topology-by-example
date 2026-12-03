@@ -10,64 +10,22 @@ concerns:
 ---
 ## Statement
 
-Let $X$ be a nonempty compact Hausdorff space and $\kappa$ an infinite
-cardinal. If the [local character](local-character-bases.md) satisfies
-$\chi(x,X)\ge\kappa$ for every $x\in X$, then $|X|\ge 2^\kappa$.
+Let $X$ be a nonempty [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) space and let $\kappa$ be an infinite cardinal. If the [local character](local-character-bases.md) satisfies $\chi(x, X) \ge \kappa$ for every $x \in X$, then $|X| \ge 2^\kappa$.
 
 ## Proof
 
-*The countable case.* Suppose $\kappa=\aleph_0$. There are no isolated
-points, since an isolated point has local character one. A closed set is
-*perfect* if none of its points is isolated in that set. Starting with $X$,
-construct a binary tree of nonempty perfect closed subsets with disjoint
-children contained in their parent.
+*The countable case.* Suppose $\kappa = \aleph_0$. Then $X$ has no isolated points, since an isolated point has local character $1$. A closed subset $P \subseteq X$ is *perfect* if no point of $P$ is isolated in $P$. Starting from $P_\emptyset = X$, we construct a binary tree $(P_s)_{s \in 2^{<\omega}}$ of nonempty perfect closed subsets of $X$ such that $P_{s^\frown 0}$ and $P_{s^\frown 1}$ are disjoint subsets of $P_s$.
 
-To split a perfect set $P$, choose distinct points of $P$ and open
-neighbourhoods $U,V$ in $X$ with disjoint closures. The sets
-$\overline{U\cap P}$ and $\overline{V\cap P}$ are nonempty closed subsets
-of $P$ and are disjoint. They are perfect: points of $U\cap P$ are
-accumulation points of $U\cap P$, since $U$ is open and $P$ is perfect;
-every additional point in its closure is also an accumulation point.
-The same argument applies to $V\cap P$.
+To split a nonempty perfect set $P$, pick two distinct points of $P$ (which exist because no point of $P$ is isolated in $P$). Since $X$ is compact Hausdorff (hence regular), choose open neighbourhoods $U$ and $V$ in $X$ of these points with $\overline{U} \cap \overline{V} = \emptyset$. Then $\overline{U \cap P}$ and $\overline{V \cap P}$ are disjoint nonempty closed subsets of $P$. Moreover, $\overline{U \cap P}$ is perfect: every point of $U \cap P$ is an accumulation point of $U \cap P$ because $U$ is open and $P$ is perfect, and every point of $\overline{U \cap P} \setminus (U \cap P)$ is a limit point of $U \cap P$. The same holds for $\overline{V \cap P}$.
 
-Compactness gives a point in the nested intersection along each infinite
-binary branch. Two branches first differing at a node lie in disjoint
-children, so their selected points differ. There are $2^{\aleph_0}$ branches.
+Along each infinite branch $\sigma \in 2^{\mathbb{N}}$, the nested nonempty closed sets $P_{\sigma|_n}$ have nonempty intersection by compactness; pick a point $x_\sigma$ in this intersection. Two distinct branches first differ at some level $n$, so their chosen points lie in the disjoint children $P_{\sigma|_n^\frown 0}$ and $P_{\sigma|_n^\frown 1}$ and are therefore distinct. Thus $|X| \ge 2^{\aleph_0}$.
 
-*Singleton intersections in compact spaces.* If a point $x$ is the
-intersection of at most an infinite cardinal $\mu$ many open sets, shrink
-each to a closed neighbourhood of $x$. Their intersection is still $\{x\}$.
-The finite intersections of these closed neighbourhoods form a local base:
-otherwise, outside some open neighbourhood of $x$, the resulting closed
-sets would have the finite intersection property, contradicting compactness.
-There are at most $\mu$ finite intersections, so $\chi(x,X)\le\mu$.
+*Singleton intersections in compact Hausdorff spaces.* Suppose $x \in X$ satisfies $\{x\} = \bigcap_{i \in J} U_i$ where each $U_i$ is open and $|J| \le \mu$ for an infinite cardinal $\mu$. By regularity of $X$, choose for each $i \in J$ a closed neighbourhood $C_i$ of $x$ with $C_i \subseteq U_i$; then $\bigcap_{i \in J} C_i = \{x\}$. The finite intersections of the sets $C_i$ form a local base at $x$: if an open neighbourhood $W$ of $x$ contained no finite intersection of the $C_i$, then the closed sets $C_i \setminus W$ would have the finite intersection property, and compactness would give a point in $\bigcap_{i \in J} (C_i \setminus W) = \{x\} \setminus W = \emptyset$, a contradiction. Since $J$ has at most $\mu$ finite subsets, $\chi(x, X) \le \mu$.
 
-*The uncountable case.* Suppose $\aleph_0<\kappa$, and index stages by
-the initial ordinal of cardinality $\kappa$. A *closed G-delta set* is a
-closed set that is a countable intersection of open sets. For each binary
-prefix $s:\alpha\to\{0,1\}$, let $F_s$ be the intersection of all the
-closed G-delta sets selected by its earlier choices. Begin with
-$F_{\varnothing}=X$.
+*The uncountable case.* Suppose $\kappa > \aleph_0$, and identify $\kappa$ with its initial ordinal. By transfinite recursion on $\alpha < \kappa$, we assign to each binary sequence $s : \alpha \to \{0, 1\}$ a pair of disjoint closed $G_\delta$ sets $K_{s, 0}$ and $K_{s, 1}$ such that, setting $F_s = \bigcap_{\beta < \alpha} K_{s|_\beta, s(\beta)}$ (with $F_\emptyset = X$), both $F_s \cap K_{s, 0}$ and $F_s \cap K_{s, 1}$ are nonempty.
 
-At each stage $F_s$ is nonempty. For any finite collection of its defining
-conditions, the last condition belongs to a cut previously chosen to meet
-the node determined by all earlier conditions. Thus those finitely many
-closed sets meet. Compactness gives the full intersection, including at
-limit stages.
+At stage $\alpha$, for a given $s : \alpha \to \{0, 1\}$, we first verify that $F_s$ is nonempty. Any nonempty finite collection of the closed sets $K_{s|_\beta, s(\beta)}$ ($\beta < \alpha$) has a largest index $\beta_0$, and by the induction hypothesis $K_{s|_{\beta_0}, s(\beta_0)}$ meets $F_{s|_{\beta_0}}$, which is contained in all the sets for $\beta < \beta_0$. Thus the defining closed sets have the finite intersection property, and compactness of $X$ gives $F_s \ne \emptyset$.
 
-The set $F_s$ cannot be a singleton. It is the intersection of at most
-$\max(\aleph_0,|\alpha|)<\kappa$ open sets, obtained by expressing each
-of its closed G-delta conditions as a countable open intersection. The
-preceding character bound would contradict $\chi(x,X)\ge\kappa$.
-Choose distinct $x,y\in F_s$. A continuous function $f:X\to[0,1]$ with
-$f(x)=0$ and $f(y)=1$ gives disjoint closed G-delta sets
-$f^{-1}(\{0\})$ and $f^{-1}(\{1\})$. Use these as the next two cuts.
-Each meets $F_s$, so both children are nonempty.
+Next, $F_s$ cannot be a singleton: if $\alpha = 0$ then $F_\emptyset = X$ has no isolated points, while if $\alpha > 0$ then writing each closed $G_\delta$ set $K_{s|_\beta, s(\beta)}$ as a countable intersection of open sets expresses $F_s$ as the intersection of at most $\max(\aleph_0, |\alpha|) < \kappa$ open sets, so if $F_s = \{x\}$ the previous step would give $\chi(x, X) < \kappa$, contradicting $\chi(x, X) \ge \kappa$. Choose distinct points $x, y \in F_s$. Since the compact Hausdorff space $X$ is normal, Urysohn's lemma yields a continuous map $f : X \to I$ with $f(x) = 0$ and $f(y) = 1$. Put $K_{s, 0} = f^{-1}(\{0\})$ and $K_{s, 1} = f^{-1}(\{1\})$; these are disjoint closed $G_\delta$ sets (since $\{0\} = \bigcap_{n \ge 1} [0, 1/n)$ and $\{1\} = \bigcap_{n \ge 1} (1 - 1/n, 1]$) meeting $F_s$ at $x$ and $y$, respectively.
 
-This recursion defines every level below $\kappa$. Along any full binary
-branch, the closed conditions again have the finite intersection property,
-so compactness gives a point in their intersection. At the first index
-where two branches differ they have the same earlier prefix and choose
-opposite members of the same disjoint cut. Their selected points are
-therefore different. The $2^\kappa$ branches give $2^\kappa$ distinct
-points of $X$. $\blacksquare$
+Along every full branch $\sigma : \kappa \to \{0, 1\}$, the closed sets $K_{\sigma|_\alpha, \sigma(\alpha)}$ ($\alpha < \kappa$) again have the finite intersection property, so compactness yields a point $x_\sigma$ in their intersection. Distinct branches first differ at some ordinal $\alpha < \kappa$, so their selected points lie in the disjoint sets $K_{\sigma|_\alpha, 0}$ and $K_{\sigma|_\alpha, 1}$ and are distinct. Thus $|X| \ge 2^\kappa$. $\blacksquare$

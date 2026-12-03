@@ -13,8 +13,8 @@ conclusion: realcompact
 ---
 ## Statement
 
-Every compact Hausdorff space is realcompact.
+Every compact Hausdorff space is [realcompact](../properties/realcompact.md).
 
 ## Proof
 
-Continuous real functions separate points of a compact Hausdorff space. The evaluation map into the product of real lines indexed by these functions is therefore continuous and injective. Its domain is compact and its codomain is Hausdorff, so it is a closed embedding. $\blacksquare$
+Let $X$ be a compact Hausdorff space. Then $X$ is normal, so by Urysohn's lemma continuous real-valued functions separate points of $X$. The evaluation map $e : X \to \mathbb{R}^{C(X, \mathbb{R})}$, defined by $e(x)(f) = f(x)$, is therefore continuous and injective. Because its domain $X$ is compact and its codomain $\mathbb{R}^{C(X, \mathbb{R})}$ is Hausdorff, $e$ is a closed map, hence a closed embedding. Thus $X$ is [realcompact](../properties/realcompact.md). $\blacksquare$

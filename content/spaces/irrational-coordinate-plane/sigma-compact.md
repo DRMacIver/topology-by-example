@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.IrrationalCoordinatePlane.not_sigmaCompactSpace
 ---
-Compact subsets are closed and have [empty interior](results/compact-interiors.md), hence are nowhere dense. A countable compact cover would make the nonempty completely metrizable space $X$ meagre in itself, contrary to the Baire category theorem. $\blacksquare$
+Every compact subset of the Hausdorff space $X$ is closed and has [empty interior](results/compact-interiors.md), hence is nowhere dense in $X$. Because $X$ is [completely metrizable](completely-metrizable.md), it is [Baire](../../theorems/completely-metrizable-implies-baire.md), and since $X$ is nonempty it is [of second category](../../theorems/baire-nonempty-implies-second-category.md). Thus $X$ cannot be covered by countably many compact subsets. $\blacksquare$

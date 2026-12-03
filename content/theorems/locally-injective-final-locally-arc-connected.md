@@ -7,21 +7,29 @@ lean: TopologyByExample.locallyArcConnectedSpace_of_final
 ---
 ## Statement
 
-Let a Hausdorff space $X$ have the final topology for a family of locally
-injective continuous maps $f_i:Y_i\to X$ from
-[locally arc connected](../properties/locally-arc-connected.md) spaces.
+Let a [Hausdorff](../properties/t2.md) space $X$ have the final topology for a
+family of locally injective continuous maps $f_j : Y_j \to X$ ($j \in J$) from
+[locally arc-connected](../properties/locally-arc-connected.md) spaces $Y_j$.
 Then $X$ is locally arc connected.
 
 ## Proof
 
-Fix $x$ in an open set $U$ of $X$. Let $C$ consist of $x$ and the points
-joined to $x$ by an arc in $U$. In a Hausdorff space
-[arcs can be joined](joining-arcs-in-hausdorff-spaces.md). Every point along an arc from $x$ is
-joined to $x$ by its initial segment. Consequently any two distinct points of
-$C$ can be joined by an arc in $C$.
+Fix $x \in X$ and an open neighbourhood $U$ of $x$. Let $C \subseteq U$ consist
+of $x$ together with all points joined to $x$ by an arc in $U$. Every point on
+an arc in $U$ starting at $x$ is joined to $x$ by its initial segment, so the
+entire arc lies in $C$. Because $U$ is Hausdorff,
+[arcs in $U$ can be joined](joining-arcs-in-hausdorff-spaces.md), and the
+resulting arc stays inside the union of the two arcs and therefore in $C$.
+Hence any two distinct points of $C$ are joined by an arc in $C$, so $C$ is arc
+connected.
 
-If $f_i(y)\in C$, choose an arc connected open neighbourhood $V$ of $y$
-inside $f_i^{-1}(U)$ on which $f_i$ is injective. Its points map to points
-joined to $f_i(y)$ inside $U$, so $f_i(V)\subseteq C$. This proves that each
-$f_i^{-1}(C)$ is open. By the final topology $C$ is open, giving the required
-neighbourhood of $x$. $\blacksquare$
+Now fix $j \in J$ and $y \in f_j^{-1}(C)$, so $f_j(y) \in C \subseteq U$.
+Because $f_j$ is continuous and locally injective and $Y_j$ is locally arc
+connected, there is an arc-connected open neighbourhood
+$V \subseteq f_j^{-1}(U)$ of $y$ on which $f_j$ is injective. For every
+$z \in V \setminus \{y\}$, an arc in $V$ from $y$ to $z$ composes with $f_j$ to
+give an arc in $U$ from $f_j(y)$ to $f_j(z)$; joining with an arc in $U$ from
+$x$ to $f_j(y)$ (when $f_j(y) \ne x$) puts $f_j(z) \in C$. Thus
+$V \subseteq f_j^{-1}(C)$, so $f_j^{-1}(C)$ is open in $Y_j$ for every
+$j \in J$. By the definition of the final topology, $C$ is open in $X$, giving
+an arc-connected open neighbourhood of $x$ contained in $U$. $\blacksquare$

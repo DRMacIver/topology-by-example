@@ -3,9 +3,13 @@ value: true
 status: lean
 lean: TopologyByExample.OverlappingInterval.locallyArcConnectedSpace
 ---
-Each nonempty subbasic set is an interval containing $0$. Finite intersections
-inherit these properties, and any union of such intervals is again an interval.
-Hence every nonempty open set is an interval. Straight segments joining its
-distinct points stay inside it and are injective and continuous in the subspace
-topology. Thus the nonempty open sets form an arc-connected basis.
-$\blacksquare$
+Every subbasic set $[-1, b)$ ($b > 0$) or $(a, 1]$ ($a < 0$) is an interval
+containing $0$. Finite intersections of intervals containing $0$ are intervals
+containing $0$, and any union of intervals containing $0$ is again an interval
+containing $0$. Hence every nonempty open set $U$ is an interval. Since the
+overlapping interval topology is
+[coarser than the Euclidean topology](results/coarser-than-euclidean.md), the
+straight segment $\gamma(t) = (1 - t)x + ty$ ($t \in I$) between any two
+distinct points $x, y \in U$ remains inside $U$ and is injective and continuous
+in the subspace topology. Every nonempty open set is therefore arc connected, so
+the space is locally arc connected. $\blacksquare$

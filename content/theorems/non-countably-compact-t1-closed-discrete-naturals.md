@@ -8,14 +8,10 @@ concerns:
 ---
 ## Statement
 
-Every T₁ space which is not countably compact contains a closed subspace
-homeomorphic to the discrete natural numbers.
+Every [T₁](../properties/t1.md) space that is not [countably compact](../properties/countably-compact.md) contains a closed subspace homeomorphic to the discrete space $\mathbb{N}$.
 
 ## Proof
 
-The accumulation-point characterization of countable compactness provides
-an infinite subset $S$ with no accumulation point. Every subset of $S$ also
-has no accumulation point and is therefore closed. Choose an injection
-$f:\mathbb N\to S$. Viewed as a map into the original space, $f$ is
-continuous because its domain is discrete, and it sends every closed set
-to a closed set. It is consequently a closed embedding. $\blacksquare$
+Since $X$ is T₁ and not countably compact, it is not [limit point compact](t1-limit-point-compact-implies-countably-compact.md), so there is an infinite subset $S \subseteq X$ with no accumulation point in $X$. Every subset $A \subseteq S$ also has no accumulation point in $X$, and is therefore closed in $X$.
+
+Choose an injection $f : \mathbb{N} \to S$. Equipping $\mathbb{N}$ with the discrete topology, $f$ is continuous and injective. For every subset $B \subseteq \mathbb{N}$, its image $f(B)$ is a subset of $S$ and hence closed in $X$. Thus $f$ is a continuous closed injection, and therefore a closed embedding of discrete $\mathbb{N}$ into $X$. $\blacksquare$

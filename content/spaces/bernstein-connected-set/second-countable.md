@@ -3,6 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-## Proof
-
-Intersections with $A$ of a countable basis for the Euclidean plane form a countable basis for $A$. $\blacksquare$
+Intersecting a countable base for the Euclidean plane $\mathbb{R}^2$ with $A$ yields a countable base for $A$. $\blacksquare$

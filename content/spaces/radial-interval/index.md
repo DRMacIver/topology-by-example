@@ -35,6 +35,6 @@ from $\mathbb{R} \times D$, where $D$ is the set of lines through the origin wit
 topology, by collapsing $\{0\} \times D$ to a point. Through this description it is
 [T₁](t1.md), [perfectly normal](perfectly-normal.md), [paracompact](paracompact.md) and
 [a Baire space](baire.md), but [not first countable](first-countable.md).
-It is [path connected](path-connected.md) and [locally path connected](locally-arc-connected.md).
+It is [path connected](path-connected.md) and [locally arc connected](locally-arc-connected.md).
 The vertical line through $(1, 0)$ meets each line through the origin at most once, so
 [it is closed and discrete](closed-discrete-continuum.md), with as many points as the real line.

@@ -8,9 +8,8 @@ concerns:
 ---
 ## Statement
 
-Every closed subspace of a space with countable extent has countable extent.
+Every closed subspace of a space with [countable extent](../properties/countable-extent.md) has countable extent.
 
 ## Proof
 
-A closed discrete subset of a closed subspace is closed and discrete in the
-whole space, and therefore countable. $\blacksquare$
+Let $Y$ be a closed subspace of a space $X$ with [countable extent](../properties/countable-extent.md), and let $D \subseteq Y$ be closed and discrete in $Y$. Because $Y$ is closed in $X$, $D$ is also closed in $X$, and its subspace topology from $X$ agrees with its subspace topology from $Y$, so $D$ is discrete in $X$. Since $X$ has countable extent, $D$ is countable. Thus $Y$ has countable extent. $\blacksquare$

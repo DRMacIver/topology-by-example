@@ -16,8 +16,13 @@ lean_proof: fun _ _ _ ↦ TopologyByExample.PSpace.lindelofSpace_prod
 ---
 ## Statement
 
-If $X$ is a Lindelöf P-space and $Y$ is Lindelöf, then $X\times Y$ is Lindelöf.
+If $X$ is a [Lindelöf](../properties/lindelof.md) [P-space](../properties/p-space.md) and $Y$ is Lindelöf, then $X \times Y$ is Lindelöf.
 
 ## Proof
 
-Let $\mathcal W$ cover $X\times Y$ by open sets. For fixed $x$, choose for every $y\in Y$ an open box $U_y\times V_y$ containing $(x,y)$ and contained in a member of $\mathcal W$. Countably many of the $V_y$ cover $Y$. Their corresponding $U_y$ have an open intersection $U_x$ containing $x$, and $U_x\times Y$ is covered by countably many members of $\mathcal W$. Countably many $U_x$ cover $X$; their associated countable collections cover the product. If either factor is empty, the product is empty. $\blacksquare$
+If $X$ or $Y$ is empty, then $X \times Y$ is empty and hence Lindelöf. Otherwise, let $\mathcal{W}$ be an open cover of $X \times Y$.
+
+Fix $x \in X$. For each $y \in Y$, choose $W_{x, y} \in \mathcal{W}$ containing $(x, y)$ and open neighbourhoods $U_{x, y}$ of $x$ in $X$ and $V_{x, y}$ of $y$ in $Y$ such that $U_{x, y} \times V_{x, y} \subseteq W_{x, y}$. Because $Y$ is Lindelöf, there is a countable subset $C_x \subseteq Y$ with $Y = \bigcup_{y \in C_x} V_{x, y}$. Since $X$ is a P-space and $C_x$ is countable, the set $U_x = \bigcap_{y \in C_x} U_{x, y}$ is an open neighbourhood of $x$ in $X$, and
+$$U_x \times Y \subseteq \bigcup_{y \in C_x} (U_{x, y} \times V_{x, y}) \subseteq \bigcup_{y \in C_x} W_{x, y}.$$
+
+Because $X$ is Lindelöf, the open cover $\{U_x : x \in X\}$ of $X$ has a countable subcover $\{U_x : x \in D\}$ for some countable $D \subseteq X$. Then $\{W_{x, y} : x \in D,\ y \in C_x\}$ is a countable subcover of $\mathcal{W}$. Hence $X \times Y$ is Lindelöf. $\blacksquare$

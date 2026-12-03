@@ -9,57 +9,104 @@ references:
 ## Statement
 
 Assume [club guessing with cofinal intersections](../axioms/club-guessing-star.md).
-There is a first-countable, locally compact, zero-dimensional Hausdorff space
-on $\omega_1$ which is scattered and normal, but neither countably
-metacompact nor completely normal.
+There is a [first-countable](../properties/first-countable.md),
+[locally compact](../properties/locally-compact.md),
+[zero-dimensional](../properties/zero-dimensional.md)
+[Hausdorff](../properties/t2.md) space on $\omega_1$ which is
+[scattered](../properties/scattered.md) and [normal](../properties/normal.md),
+but neither [countably metacompact](../properties/countably-metacompact.md)
+nor [completely normal](../properties/completely-normal.md).
 
 ## Construction
 
-Partition $\omega_1$ into stationary sets $S_n$, $n\in\mathbb N$, and write
-$\ell(\alpha)=n$ when $\alpha\in S_n$. Choose an increasing cofinal ladder
-$R_\alpha=(r_\alpha(j))_{j\in\mathbb N}$ at every nonzero countable limit
-ordinal, as supplied by the hypothesis.
+Partition $\omega_1$ into stationary sets $S_n$ ($n \in \mathbb{N}$), and write
+$\ell(\alpha) = n$ when $\alpha \in S_n$. Choose an increasing cofinal ladder
+$R_\alpha = (r_\alpha(j))_{j \in \mathbb{N}}$ at every nonzero countable limit
+ordinal $\alpha < \omega_1$, as supplied by club guessing with cofinal
+intersections.
 
-Define decreasing basic neighbourhoods $B_\alpha(k)$ by recursion on $\alpha$.
-At a nonlimit ordinal put $B_\alpha(k)=\{\alpha\}$. At a limit ordinal, for
-each $j$ choose the first previously defined basic neighbourhood
+Define decreasing basic neighbourhoods $B_\alpha(k)$ ($k \in \mathbb{N}$) by
+transfinite recursion on $\alpha < \omega_1$, maintaining that
+$B_\alpha(k) \subseteq [0, \alpha]$, that all points of
+$B_\alpha(k) \setminus \{\alpha\}$ have level strictly less than
+$\ell(\alpha)$, and that for every $\gamma < \alpha$ some $B_\alpha(m)$ lies
+in $(\gamma, \alpha]$. At a nonlimit ordinal $\alpha$, put
+$B_\alpha(k) = \{\alpha\}$. At a nonzero limit ordinal $\alpha$, since
+$r_\alpha(j) < r_\alpha(j+1) < \alpha$, for each $j \in \mathbb{N}$ choose the
+least $m \in \mathbb{N}$ such that
 $$
-K_{\alpha,j}=B_{r_\alpha(j+1)}(m)
-\subseteq(r_\alpha(j),r_\alpha(j+1)].
+K_{\alpha, j} = B_{r_\alpha(j+1)}(m) \subseteq (r_\alpha(j), r_\alpha(j+1)].
 $$
 Then put
 $$
-B_\alpha(k)=\{\alpha\}\cup
-\bigcup_{\substack{j\ge k\\
-\ell(r_\alpha(j+1))+1=\ell(\alpha)}}K_{\alpha,j}.
+B_\alpha(k) = \{\alpha\} \cup
+\bigcup_{\substack{j \ge k \\ \ell(r_\alpha(j+1)) + 1 = \ell(\alpha)}} K_{\alpha, j}.
 $$
-These sets form neighbourhood bases. Each lies below its centre, and all its
-other points have smaller finite level. The topology consists of those sets
-which contain a basic neighbourhood of each of their points.
+Since $r_\alpha(j) \to \alpha$, for every $\gamma < \alpha$ choosing $k$ with
+$r_\alpha(k) \ge \gamma$ puts $B_\alpha(k) \subseteq (\gamma, \alpha]$.
+Declare a subset $U \subseteq \omega_1$ open if every $\alpha \in U$ has some
+$B_\alpha(k) \subseteq U$.
 
 ## Proof
 
-Every basic neighbourhood is a convergent union of previously constructed
-compact pieces and its centre, so it is compact. Ordinal cuts separate points;
-the basic neighbourhoods are therefore closed as well as open. Every ordinal
-initial segment is open, so the least point of any nonempty subset is isolated
-within that subset.
+*Local and separation properties.* For every $\beta < \omega_1$, each
+$\alpha \le \beta$ has $B_\alpha(0) \subseteq [0, \beta]$ and each
+$\alpha > \beta$ has some $B_\alpha(k) \subseteq (\beta, \alpha]$, so every
+closed initial segment $[0, \beta]$ is clopen. In particular, ordinal cuts
+separate any two distinct points, so the space is Hausdorff. By the
+[compact clopen base theorem](good-ordinal-compact-bases.md), the sets
+$B_\alpha(k)$ form a countable base of compact clopen neighbourhoods at each
+$\alpha$, making the space first-countable, locally compact, and
+zero-dimensional. Because every closed initial segment $[0, \beta]$ is open,
+the least ordinal in any nonempty subset $A \subseteq \omega_1$ is isolated in
+$A$, so the space is scattered.
 
-If a closed set meets $S_n$ uncountably, club guessing forces it to contain
-all points of $S_{n+1}$ on a club. Repeating this observation shows that two
-uncountable closed sets intersect. One of any two disjoint closed sets is
-therefore countable. It lies in a countable clopen initial segment, where
-regularity and the Lindelöf property give a separation which extends to the
-whole space. Thus the space is normal.
+*Normality.* Suppose a closed set $F \subseteq \omega_1$ meets $S_n$
+uncountably. By club guessing with cofinal intersections, there is a club
+$C \subseteq \omega_1$ such that for every limit $\alpha \in C$, the ladder
+$R_\alpha$ meets $F \cap S_n$ cofinally. Every $\alpha \in C \cap S_{n+1}$ then
+has points of $F \cap S_n$ in every $B_\alpha(k)$, so $\alpha \in F$ because
+$F$ is closed; thus $F$ contains $C \cap S_{n+1}$, which is uncountable.
 
-The upper levels $D_n=\bigcup_{j\ge n}S_j$ are closed and decrease to the
-empty set. Every open superset of $D_n$ has countable complement, so countably
-many such open supersets cannot have empty intersection. This contradicts the
-decreasing-closed-set consequence of countable metacompactness.
+Repeating this step shows that every uncountable closed set contains a club
+intersection with $S_m$ for all sufficiently large $m$, so any two uncountable
+closed sets meet. Consequently, of any two disjoint closed sets $A$ and $B$, at
+least one is countable and therefore lies in a proper closed initial segment
+$[0, \beta]$. By the
+[countable metrizable initial-stage theorem](good-ordinal-initial-stages.md),
+$[0, \beta]$ is a countable metrizable clopen subspace, hence normal. Separating
+$A \cap [0, \beta]$ and $B \cap [0, \beta]$ inside the clopen subspace
+$[0, \beta]$ extends to a separation of $A$ and $B$ in $\omega_1$. Thus the
+space is normal.
 
-Finally split $S_1$ into two disjoint stationary subsets $H,K$. They are
-separated sets: a basic neighbourhood meets its own level only at its centre.
-Every open neighbourhood of $H$ meets $S_0$ uncountably. Club guessing makes
-that trace accumulate at a point of $K$, so no disjoint open neighbourhoods
-of $H,K$ exist. The space is not completely normal.
+*Failure of countable metacompactness.* Set $D_n = \bigcup_{j \ge n} S_j$ for
+$n \in \mathbb{N}$. Each point $\alpha \notin D_n$ has $\ell(\alpha) < n$, so
+$B_\alpha(0) \subseteq \omega_1 \setminus D_n$; thus the sets $D_n$ are closed
+and decrease to $\emptyset$. If $U_n \supseteq D_n$ is open, its closed
+complement $F = \omega_1 \setminus U_n$ misses $S_n$; if $F$ were uncountable,
+it would meet some $S_k$ ($k < n$) uncountably, and repeating the club-guessing
+argument $n - k$ times would put points of $S_n$ in $F$, a contradiction.
+Hence each $U_n$ has countable complement, so $\bigcap_{n \in \mathbb{N}} U_n$
+is nonempty. This contradicts the
+[decreasing closed-set property of countably metacompact spaces](countably-metacompact-decreasing-closed-sets.md),
+so the space is not countably metacompact.
+
+*Failure of complete normality.* Partition the stationary set $S_1$ into two
+disjoint stationary subsets $H$ and $K$. Because each basic neighbourhood
+$B_\alpha(0)$ meets level $\ell(\alpha)$ only at $\alpha$, no point of $S_1$
+lies in the closure of any subset of $S_1 \setminus \{\alpha\}$, so $H$ and $K$
+are separated sets.
+
+Let $U$ be any open neighbourhood of $H$. If $U \cap S_0$ were countable, it
+would lie in $[0, \beta]$ for some $\beta < \omega_1$. Applying club guessing
+to the uncountable set $S_0$ yields a club $C$ of limit ordinals whose ladders
+meet $S_0$ cofinally; since $H$ is stationary, some $\alpha \in H \cap C$
+satisfies $\alpha > \beta$. Every basic neighbourhood of $\alpha$ meets $S_0$,
+so the open neighbourhood $U \cap (\beta, \omega_1)$ of $\alpha$ meets $S_0$,
+contradicting $U \cap S_0 \subseteq [0, \beta]$. Thus $U \cap S_0$ is
+uncountable. Applying club guessing to $U \cap S_0$ produces a club $C'$ of
+limit ordinals whose ladders meet $U \cap S_0$ cofinally; picking
+$\alpha \in K \cap C'$ puts $\alpha \in \overline{U \cap S_0} \subseteq \overline{U}$,
+so every open neighbourhood $V$ of $K$ meets $U$. Therefore $H$ and $K$ have no
+disjoint open neighbourhoods, and the space is not completely normal.
 $\blacksquare$

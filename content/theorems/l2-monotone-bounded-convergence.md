@@ -9,10 +9,25 @@ concerns:
 ---
 ## Statement
 
-Let $u^{(n)}\in\ell^2(\mathbb N,\mathbb R)$ have nonnegative coordinates. Suppose each coordinate increases with $n$ and $\|u^{(n)}\|_2\leq C$ for every $n$. Then there is $u\in\ell^2$ such that $u^{(n)}\to u$ in norm, $\|u\|_2\leq C$, and $0\leq u^{(n)}_i\leq u_i$ for every $n,i$.
+Let $(u^{(n)})_{n \in \mathbb{N}}$ be a sequence in $\ell^2(\mathbb{N}, \mathbb{R})$
+with nonnegative coordinates such that each coordinate sequence
+$(u^{(n)}_i)_{n \in \mathbb{N}}$ is nondecreasing and $\|u^{(n)}\|_2 \le C$ for
+every $n \in \mathbb{N}$. Then there exists $u \in \ell^2(\mathbb{N}, \mathbb{R})$
+such that $u^{(n)} \to u$ in norm, $\|u\|_2 \le C$, and
+$0 \le u^{(n)}_i \le u_i$ for all $n, i \in \mathbb{N}$.
 
 ## Proof
 
-Each coordinate is bounded above by $C$, so has a supremum $u_i$ and converges to it. Passing to the limit in each finite sum of coordinate squares gives $\sum_{i\in F}u_i^2\leq C^2$. Consequently $u\in\ell^2$ with norm at most $C$. Monotonicity gives $0\leq u^{(n)}_i\leq u_i$.
+For every $n$ and $i$, we have $0 \le u^{(n)}_i \le \|u^{(n)}\|_2 \le C$, so
+each nondecreasing coordinate sequence $(u^{(n)}_i)_{n \in \mathbb{N}}$ is
+bounded above by $C$ and converges to its supremum $u_i \ge 0$, with
+$0 \le u^{(n)}_i \le u_i$. For every finite set $F \subseteq \mathbb{N}$,
+passing to the limit as $n \to \infty$ in
+$\sum_{i \in F} (u^{(n)}_i)^2 \le C^2$ gives $\sum_{i \in F} u_i^2 \le C^2$.
+Hence $u \in \ell^2(\mathbb{N}, \mathbb{R})$ with $\|u\|_2 \le C$.
 
-The squared differences $(u^{(n)}_i-u_i)^2$ converge to zero coordinatewise and are bounded by the summable sequence $u_i^2$. Dominated convergence for series gives $\|u^{(n)}-u\|_2^2\to0$, and hence norm convergence. $\blacksquare$
+Because $0 \le u^{(n)}_i \le u_i$, the squared differences satisfy
+$0 \le (u^{(n)}_i - u_i)^2 \le u_i^2$ for all $n$ and $i$, and converge to $0$
+coordinatewise as $n \to \infty$. Since $\sum_i u_i^2 < \infty$, dominated
+convergence for series gives $\|u^{(n)} - u\|_2^2 \to 0$, and hence
+$u^{(n)} \to u$ in norm. $\blacksquare$

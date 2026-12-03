@@ -9,10 +9,10 @@ references:
 ---
 ## Statement
 
-Each $q_\beta$ is injective on $\beta$. For each $\alpha<\omega_1$, the restrictions $q_\beta\mathbin{\upharpoonright}\alpha$, with $\beta\geq\alpha$, form a countable family.
+For every $\beta < \omega_1$, the ordinal code $q_\beta$ is injective on $[0, \beta)$. Moreover, for every $\alpha < \omega_1$, the family of restrictions $\{q_\beta \mathbin{\upharpoonright} [0, \alpha) : \alpha \le \beta < \omega_1\}$ is countable.
 
 ## Proof
 
-Within a fibre of $e_\beta$, the rank $r_\beta(\gamma)$ strictly increases with $\gamma$. The fibres are finite, so these ranks are natural numbers. Pairing the fibre value with its rank therefore gives an injection.
+*Injectivity of $q_\beta$ on $[0, \beta)$.* Let $\alpha_1 < \alpha_2 < \beta$, and suppose $q_\beta(\alpha_1) = q_\beta(\alpha_2)$. Because the pairing map $\langle a, b \rangle$ is injective, $e_\beta(\alpha_1) = e_\beta(\alpha_2)$ and $r_\beta(\alpha_1) = r_\beta(\alpha_2)$. Since $e_\beta$ is finite-to-one on $[0, \beta)$, the set $F_2 = \{\gamma \le \alpha_2 : e_\beta(\gamma) = e_\beta(\alpha_2)\}$ is finite and strictly contains $F_1 = \{\gamma \le \alpha_1 : e_\beta(\gamma) = e_\beta(\alpha_1)\}$ (as $\alpha_2 \in F_2 \setminus F_1$). Hence $r_\beta(\alpha_1) = |F_1| < |F_2| = r_\beta(\alpha_2)$, a contradiction.
 
-For fixed $\alpha$, every $e_\beta\mathbin{\upharpoonright}\alpha$ differs from $e_\alpha$ at only finitely many places. There are countably many finite subsets of $\alpha$ and countably many assignments of natural numbers to each one. Thus there are countably many possible restrictions. The rank of a point below $\alpha$ depends only on values at earlier points and that point, so $q_\beta\mathbin{\upharpoonright}\alpha$ is determined by $e_\beta\mathbin{\upharpoonright}\alpha$. $\blacksquare$
+*Countability of restrictions at level $\alpha$.* Fix $\alpha < \omega_1$. By coherence of $(e_\beta)_{\beta < \omega_1}$, for every $\beta \ge \alpha$ the restriction $e_\beta \mathbin{\upharpoonright} [0, \alpha)$ agrees with $e_\alpha$ except on a finite subset of $[0, \alpha)$. Because $[0, \alpha)$ is countable, it has only countably many finite subsets, and for each finite subset $S \subseteq [0, \alpha)$ there are only countably many functions $S \to \mathbb{N}$. Hence $\{e_\beta \mathbin{\upharpoonright} [0, \alpha) : \alpha \le \beta < \omega_1\}$ is countable. For every $\gamma < \alpha$, the rank $r_\beta(\gamma)$ depends only on the values of $e_\beta$ on $[0, \gamma] \subseteq [0, \alpha)$, so $q_\beta \mathbin{\upharpoonright} [0, \alpha)$ is uniquely determined by $e_\beta \mathbin{\upharpoonright} [0, \alpha)$. Thus $\{q_\beta \mathbin{\upharpoonright} [0, \alpha) : \alpha \le \beta < \omega_1\}$ is countable. $\blacksquare$

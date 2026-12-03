@@ -13,8 +13,22 @@ Every [fully T₄](../properties/fully-t4.md) space is [countably paracompact](.
 
 ## Proof
 
-Let $F_n$ be decreasing closed sets with empty intersection. Their complements form an open cover. Choose an open point-star refinement $\mathcal V$, and let $U_n$ be the union of all $V\in\mathcal V$ meeting $F_n$. These are open neighbourhoods of $F_n$.
+Let $(F_n)_{n \in \mathbb{N}}$ be a decreasing sequence of closed subsets of
+$X$ with $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$. Their complements
+$X \setminus F_n$ form an open cover of $X$. By the
+[point-star form of full T₄](../properties/fully-t4.md), choose an open
+point-star refinement $\mathcal{V}$ of $\{X \setminus F_n : n \in \mathbb{N}\}$,
+and for each $n$ let $U_n$ be the union of all $V \in \mathcal{V}$ meeting
+$F_n$. Because $\mathcal{V}$ covers $X$, each $U_n$ is an open neighbourhood of
+$F_n$.
 
-For any point $x$, its point-star lies in some $X\setminus F_k$. Hence no refinement member containing $x$ meets $F_k$, so $x\notin U_k$. Thus $\bigcap_n U_n=\varnothing$.
+For any $x \in X$, the union of all members of $\mathcal{V}$ containing $x$
+lies in some $X \setminus F_k$. Hence no member of $\mathcal{V}$ containing $x$
+meets $F_k$, so $x \notin U_k$. Thus $\bigcap_{n \in \mathbb{N}} U_n = \emptyset$.
 
-A fully T₄ space is [normal](fully-t4-implies-normal.md). Shrink each $U_n$ to an open neighbourhood $G_n$ of $F_n$ with $\overline{G_n}\subseteq U_n$. The closures have empty intersection, and the [closed-sequence criterion](countably-paracompact-decreasing-closed-sets.md) gives countable paracompactness. $\blacksquare$
+Since every fully T₄ space is [normal](fully-t4-implies-normal.md), for each
+$n$ we may choose an open set $G_n$ with
+$F_n \subseteq G_n \subseteq \overline{G_n} \subseteq U_n$. Then
+$\bigcap_{n \in \mathbb{N}} \overline{G_n} = \emptyset$, and the
+[closed-sequence criterion](countably-paracompact-closed-sequence-criterion.md)
+gives countable paracompactness of $X$. $\blacksquare$

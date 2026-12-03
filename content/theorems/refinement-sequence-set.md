@@ -8,18 +8,26 @@ concerns:
 ---
 ## Statement
 
-Let $X$ be a first-countable Hausdorff Baire space without isolated points.
-For every $p\in X$ there is a countable set $K$ such that
-$p\notin K$, $p\in\overline K$, $K\cup\{p\}$ is closed and
-$X\setminus K$ is dense.
+Let $X$ be a [first-countable](../properties/first-countable.md)
+[Hausdorff](../properties/t2.md) [Baire](../properties/baire.md) space without
+isolated points. For every $p \in X$, there is a countable subset
+$K \subseteq X$ such that $p \notin K$, $p \in \overline{K}$, $K \cup \{p\}$
+is closed, and $X \setminus K$ is dense in $X$.
 
 ## Proof
 
-Since $p$ is not isolated, first countability gives a sequence $(x_n)$ in
-$X\setminus\{p\}$ converging to $p$. Put $K=\{x_n:n\in\mathbb N\}$.
-The sequence together with its limit is compact, and hence closed in the
-Hausdorff space $X$. Also $p\in\overline K\setminus K$.
+Because $p$ is not isolated, $p \in \overline{X \setminus \{p\}}$. Since $X$ is
+first countable, there is a sequence $(x_n)_{n \in \mathbb{N}}$ in
+$X \setminus \{p\}$ converging to $p$. Set $K = \{x_n : n \in \mathbb{N}\}$;
+then $K$ is countable, $p \notin K$, and $p \in \overline{K}$.
 
-Each complement $X\setminus\{x_n\}$ is open and dense because the space is
-Hausdorff and has no isolated points. The Baire property makes their
-intersection $X\setminus K$ dense. $\blacksquare$
+Every open cover of $K \cup \{p\}$ has a member containing $p$, which contains
+$x_n$ for all sufficiently large $n$ and leaves only finitely many points
+uncovered; hence $K \cup \{p\}$ is compact, and therefore closed in the
+Hausdorff space $X$.
+
+For each $n \in \mathbb{N}$, the complement $X \setminus \{x_n\}$ is open
+because $X$ is Hausdorff (hence T₁) and dense because $x_n$ is not isolated.
+Because $X$ is a Baire space, the countable intersection
+$X \setminus K = \bigcap_{n \in \mathbb{N}} (X \setminus \{x_n\})$ is dense in
+$X$. $\blacksquare$

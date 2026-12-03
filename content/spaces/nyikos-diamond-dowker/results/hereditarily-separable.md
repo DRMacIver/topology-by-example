@@ -11,12 +11,21 @@ Every subspace of $X$ is separable.
 
 ## Proof
 
-Let $S\subseteq X$. For each $k$, consider $S_k=S\cap(\omega_1\times\{k\})$.
-If $S_k$ is countable, retain all of it. Otherwise choose a ladder
-$L_\lambda\times\{k\}\subseteq S_k$ and retain this ladder together with
-$S_k\cap(\lambda\times\{k\})$. The retained set is countable and lies in $S_k$.
-Its closure contains $S_k$, since the [ladder closure](ladder-closure.md)
-contains the entire final part of that horizontal line.
-Taking the union of the retained sets over $k$ gives a countable subset of $S$
-whose closure in $X$ contains $S$. It is dense in the subspace $S$.
-$\blacksquare$
+Let $S \subseteq X$. For each $k \in \mathbb{N}$, set
+$S_k = S \cap (\omega_1 \times \{k\})$ and define a countable subset
+$D_k \subseteq S_k$ as follows. If $S_k$ is countable, put $D_k = S_k$. If $S_k$
+is uncountable, the guessing property of the ladder system $(L_\lambda)$ yields
+a nonzero countable limit ordinal $\lambda$ whose ladder range satisfies
+$L_\lambda(\mathbb{N}) \times \{k\} \subseteq S_k$; put
+$$
+D_k = \bigl(L_\lambda(\mathbb{N}) \times \{k\}\bigr)
+\cup \bigl(S_k \cap (\lambda \times \{k\})\bigr).
+$$
+In either case $D_k$ is a countable subset of $S_k$, and $S_k \subseteq \overline{D_k}$:
+in the uncountable case, the [upper-right rectangle closure property](ladder-closure.md)
+gives $[\lambda, \omega_1) \times \{k\} \subseteq R(\lambda, k) \subseteq \overline{L_\lambda(\mathbb{N}) \times \{k\}} \subseteq \overline{D_k}$,
+while $S_k \cap (\lambda \times \{k\}) \subseteq D_k$.
+
+The union $D = \bigcup_{k \in \mathbb{N}} D_k$ is a countable subset of $S$
+whose closure in $X$ contains $\bigcup_{k \in \mathbb{N}} S_k = S$. Therefore
+$D$ is dense in the subspace $S$. $\blacksquare$

@@ -8,7 +8,7 @@ lean: TopologyByExample.fullyT4Space_of_fullyNormalSpace
 ---
 ## Statement
 
-Fully normal spaces are fully T₄.
+Every [fully normal](../properties/fully-normal.md) space is [fully T₄](../properties/fully-t4.md).
 
 ## Proof
 

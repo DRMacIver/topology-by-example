@@ -22,5 +22,8 @@ The space is the product of [the long ray](../long-ray/index.md) and the
 
 ## Description
 
-This product is [not normal](normal.md). It contains a closed copy of
-$\omega_1\times[0,\omega_1]$, which is not normal.
+This product is [countably compact](countably-compact.md), but
+[not sequentially compact](sequentially-compact.md) and [not normal](normal.md):
+it contains a closed copy of the [non-normal](../omega-one-times-successor/normal.md)
+ordinal product $\omega_1 \times [0, \omega_1]$. Its cardinality
+[exceeds $\mathfrak{c}$](cardinality-c.md).

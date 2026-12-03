@@ -3,11 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.EverywhereDoubledLine.not_arcConnectedSpace
 ---
-Suppose an injective path joined the two points over $0$, and let $g$ be
-its continuous real coordinate. At time $1/2$ the coordinate is nonzero,
-since both points over zero have already been used as endpoints. The upper
-line is closed and discrete, so it meets the compact image of the path in
-only finitely many points. Choose $m$ strictly between $0$ and $g(1/2)$
-outside the coordinates of those points. By the intermediate value theorem
-$g$ takes the value $m$ both before and after $1/2$. Both times the path
-must visit the lower point over $m$, contradicting injectivity. $\blacksquare$
+Suppose an arc $\gamma : I \to X$ joined $(0, 0)$ and $(0, 1)$; in particular, $\gamma$ is continuous and injective. The first-coordinate projection $\pi_1 : X \to \mathbb{R}$, $\pi_1(x, i) = x$, is continuous because $\pi_1^{-1}(U) = U \times \{0, 1\}$ is open in $X$ for every open $U \subseteq \mathbb{R}$. Hence $g = \pi_1 \circ \gamma : I \to \mathbb{R}$ is continuous, with $g(0) = g(1) = 0$.
+
+At $t = 1/2$, we have $g(1/2) \ne 0$, since both points over $0$ are already taken as $\gamma(0)$ and $\gamma(1)$ and $\gamma$ is injective. The upper line $B = \mathbb{R} \times \{1\}$ is closed and discrete, so its intersection with the compact image $\gamma(I)$ is finite. Choose a real number $m$ strictly between $0$ and $g(1/2)$ that is not the first coordinate of any point in $\gamma(I) \cap B$. By the intermediate value theorem applied on $[0, 1/2]$ and on $[1/2, 1]$, there exist $t_1 \in (0, 1/2)$ and $t_2 \in (1/2, 1)$ such that $g(t_1) = g(t_2) = m$. By the choice of $m$, neither $\gamma(t_1)$ nor $\gamma(t_2)$ lies in $B$, so $\gamma(t_1) = (m, 0) = \gamma(t_2)$, contradicting injectivity of $\gamma$. $\blacksquare$

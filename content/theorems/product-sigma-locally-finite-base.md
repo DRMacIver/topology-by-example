@@ -17,15 +17,27 @@ product has a σ-locally finite base, then each factor has one.
 
 ## Proof
 
-Write the bases as $\bigcup_i\mathcal B_i$ and $\bigcup_j\mathcal C_j$, with
-each family locally finite. The rectangles $B\times C$ from these bases form
-a base of the product. For each pair $(i,j)$, the rectangles with
-$B\in\mathcal B_i$ and $C\in\mathcal C_j$ form a locally finite family.
-Indeed, at $(x,y)$ choose neighbourhoods of $x$ and $y$ meeting only finitely
-many members of the respective families. Their product meets only rectangles
-formed from these finitely many choices. There are countably many pairs $(i,j)$.
+*If $X$ and $Y$ have $\sigma$-locally finite bases.* Write their bases as
+$\bigcup_{i \in \mathbb{N}} \mathcal{B}_i$ and
+$\bigcup_{j \in \mathbb{N}} \mathcal{C}_j$, where each $\mathcal{B}_i$ is
+locally finite in $X$ and each $\mathcal{C}_j$ is locally finite in $Y$. For
+each pair $(i, j) \in \mathbb{N} \times \mathbb{N}$, let
+$\mathcal{D}_{i,j} = \{B \times C : B \in \mathcal{B}_i,\ C \in \mathcal{C}_j\}$.
+Then $\bigcup_{(i,j) \in \mathbb{N} \times \mathbb{N}} \mathcal{D}_{i,j}$ is a
+base for $X \times Y$ written as a countable union of families. Each
+$\mathcal{D}_{i,j}$ is locally finite in $X \times Y$: given $(x, y) \in X \times Y$,
+choose neighbourhoods $U$ of $x$ meeting only finitely many sets in
+$\mathcal{B}_i$ and $V$ of $y$ meeting only finitely many sets in
+$\mathcal{C}_j$; then $U \times V$ meets $B \times C \in \mathcal{D}_{i,j}$ only
+if $U$ meets $B$ and $V$ meets $C$, which leaves only finitely many rectangles.
 
-For the converse, restricting a σ-locally finite base to any subspace gives a
-base of that subspace, and each restricted family remains locally finite.
-Fixing a point in either factor embeds the other as a subspace of the product.
-$\blacksquare$
+*If $X$ and $Y$ are nonempty and $X \times Y$ has a $\sigma$-locally finite base.*
+Restricting a $\sigma$-locally finite base to any subspace yields a
+$\sigma$-locally finite base for the subspace (each restricted family remains
+locally finite). Because $Y$ is nonempty, we may choose $y_0 \in Y$; then $X$ is
+homeomorphic to the subspace $X \times \{y_0\}$ of $X \times Y$ and hence has a
+$\sigma$-locally finite base. Exchanging the roles of $X$ and $Y$ (using
+nonemptiness of $X$) gives the same for $Y$. $\blacksquare$
+
+Nonemptiness is necessary for the converse: if $Y$ is empty, then $X \times Y$
+is empty and has a $\sigma$-locally finite base regardless of $X$.

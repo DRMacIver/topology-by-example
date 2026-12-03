@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-At a natural point the singleton is a neighbourhood base. At an added point the finite-tail neighbourhoods form a base, and there are only countably many finite subsets of $\mathbb N$. $\blacksquare$
+At each $n \in \mathbb{N}$, the singleton $\{n\}$ forms a countable neighbourhood base. At each added point $p_A$, the basic neighbourhoods $\{p_A\} \cup (A \setminus F)$ indexed by finite subsets $F \subseteq \mathbb{N}$ form a countable neighbourhood base, since $\mathbb{N}$ has only countably many finite subsets. $\blacksquare$

@@ -12,8 +12,8 @@ concerns:
 ---
 ## Statement
 
-Every countably compact T₁ P-space is finite.
+Every [countably compact](../properties/countably-compact.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is finite.
 
 ## Proof
 
-If $X$ were infinite, choose a countably infinite subset $A$. It is [closed](p-space-countable-closed.md), so it is countably compact. Its subspace topology is a P-space topology, and hence is [discrete](p-space-countable-discrete.md). The countable cover of $A$ by its singletons has no finite subcover, a contradiction. $\blacksquare$
+Suppose for a contradiction that $X$ is infinite, and choose a countably infinite subset $A \subseteq X$. Because $X$ is a T₁ P-space, $A$ is [closed](p-space-countable-closed.md), so $A$ is countably compact as a closed subspace of $X$. On the other hand, $A$ is a countable T₁ [P-space](p-space-subspace.md), hence [discrete](p-space-countable-discrete.md). The countable open cover $\{\{a\} : a \in A\}$ of $A$ has no finite subcover, a contradiction. $\blacksquare$

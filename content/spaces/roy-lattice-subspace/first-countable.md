@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-The basic neighbourhoods at a point may be cut out by intervals with rational endpoints, of which there are countably many. $\blacksquare$
+At each point $(r, i)$, the basic neighbourhoods determined by open intervals $(a, b)$ with rational endpoints $a < r < b$ form a countable neighbourhood base. $\blacksquare$

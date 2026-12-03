@@ -7,11 +7,15 @@ references:
 ---
 ## Statement
 
-For $L=(0,1/2)$ and $R=(1/2,1)$ in $\mathbb R$,
-$$\overline{L\cap R}=\varnothing,\qquad
-\overline L\cap\overline R=\{1/2\}.$$
+For $L = (0, 1/2)$ and $R = (1/2, 1)$ in $\mathbb{R}$,
+$$
+\overline{L \cap R} = \emptyset,
+\qquad
+\overline{L} \cap \overline{R} = \{1/2\}.
+$$
 
 ## Proof
 
-The intervals are disjoint, while their closures $[0,1/2]$ and $[1/2,1]$
-have exactly the midpoint in common. $\blacksquare$
+The intervals $L$ and $R$ are disjoint, so $\overline{L \cap R} = \overline{\emptyset} = \emptyset$.
+Their closures in $\mathbb{R}$ are $[0, 1/2]$ and $[1/2, 1]$, which have
+exactly the midpoint $1/2$ in common. $\blacksquare$

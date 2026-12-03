@@ -11,13 +11,24 @@ status: lean
 ---
 ## Statement
 
-The uniform cone with lexicographic height over a nonempty Hausdorff space is
-not biconnected.
+The [uniform cone with lexicographic height](../operators/pathless-cone.md) over
+a nonempty [Hausdorff](../properties/t2.md) space is not
+[biconnected](../properties/biconnected.md).
 
 ## Proof
 
-Choose $x\in X$. The radial map from $K$ to the cone sends $0_K$ to the apex
-and $1_K$ to $(x,1_K)$, so it is nonconstant. It is continuous, and $K$ is
-connected and locally connected. Every continuous map from such a space to a
+Because $X$ is nonempty, we may choose a point $x \in X$. Define the radial map
+$r_x : K \to C_K(X)$ by $r_x(0_K) = v$ and $r_x(t) = (x, t)$ for $t > 0_K$. As
+shown in the proof that [every such cone is connected](pathless-cone-connected.md),
+$r_x$ is continuous; it is nonconstant since $r_x(0_K) = v \ne (x, 1_K) = r_x(1_K)$.
+
+Because $X$ is Hausdorff, $C_K(X)$ is [Hausdorff](pathless-cone-t2.md). The
+height space $K$ is
+[connected](../spaces/lexicographic-hilbert-cube/connected.md) and
+[locally connected](../spaces/lexicographic-hilbert-cube/locally-connected.md),
+and every continuous map from a connected, locally connected space to a
 [Hausdorff biconnected space is constant](continuous-maps-into-hausdorff-biconnected-spaces.md).
-The cone therefore cannot be biconnected. $\blacksquare$
+Therefore $C_K(X)$ cannot be biconnected. $\blacksquare$
+
+The nonemptiness hypothesis is necessary: when $X = \emptyset$, the cone
+$C_K(\emptyset) = \{v\}$ is a one-point space and is therefore biconnected.

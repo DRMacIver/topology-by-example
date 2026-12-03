@@ -32,10 +32,20 @@ A space $X$ is **Urysohn** (or T₂½) if any two distinct points $x \ne y$ have
 open neighbourhoods $U \ni x$ and $V \ni y$ whose closures are disjoint:
 $\overline{U} \cap \overline{V} = \emptyset$.
 
+Equivalently, any two distinct points $x \ne y$ have disjoint closed
+neighbourhoods. If $U$ and $V$ are open neighbourhoods of $x$ and $y$ with
+disjoint closures, then $\overline{U}$ and $\overline{V}$ are disjoint closed
+neighbourhoods of $x$ and $y$. Conversely, if $F$ and $G$ are disjoint closed
+neighbourhoods of $x$ and $y$, then $\operatorname{int} F$ and
+$\operatorname{int} G$ are open neighbourhoods of $x$ and $y$ whose closures lie
+in $F$ and $G$, and are therefore disjoint.
+
 ## Conventions
 
 - Some authors call this property *completely Hausdorff* and use "Urysohn" for
-  the stronger property that for any two distinct points there is a continuous
-  function $f : X \to [0, 1]$ with value $0$ at one and $1$ at the other.
+  being [functionally Hausdorff](functionally-hausdorff.md), that is, for any
+  two distinct points there is a continuous function $f : X \to [0, 1]$ taking
+  value $0$ at one and $1$ at the other
+  ([functionally Hausdorff spaces are Urysohn](../theorems/functionally-hausdorff-implies-urysohn.md)).
   Others use "Urysohn" for the property defined above and "completely
-  Hausdorff" for that stronger property.
+  Hausdorff" for being functionally Hausdorff.

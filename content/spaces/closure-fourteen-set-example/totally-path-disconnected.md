@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_clo
 ---
 ## Proof
 
-The interval $[5,6]$ supplies a path joining two distinct points. $\blacksquare$
+The map $t \mapsto 5 + t$ ($t \in [0, 1]$) is a nonconstant path in $X$ joining $5$ to $6$ within $[5, 6] \subseteq X$. $\blacksquare$

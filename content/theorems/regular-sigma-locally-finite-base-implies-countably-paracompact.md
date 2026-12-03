@@ -14,21 +14,27 @@ Every [regular](../properties/regular.md) space with a
 
 ## Proof
 
-Write the base as a union of locally finite families $\mathcal B_j$ for
-$j\in\mathbb N$. By the [closed-set criterion for countable paracompactness](perfectly-normal-implies-countably-paracompact.md),
-it suffices, given any decreasing sequence of closed sets $F_n$ with empty
-intersection, to find open sets $G_n\supseteq F_n$ whose closures have empty
-intersection.
+Write the $\sigma$-locally finite base as $\bigcup_{j \in \mathbb{N}} \mathcal{B}_j$,
+where each family $\mathcal{B}_j$ is locally finite. By
+[Ishikawa's closed-sequence criterion for countable paracompactness](countably-paracompact-closed-sequence-criterion.md),
+it suffices, given any decreasing sequence $(F_n)_{n \in \mathbb{N}}$ of closed
+subsets of $X$ with $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$, to find open
+sets $G_n \supseteq F_n$ with $\bigcap_{n \in \mathbb{N}} \overline{G_n} = \emptyset$.
 
-For each $n$, remove from $X$ the closures of all basis sets $B$ in the
-first $n+1$ families for which $\overline B\cap F_n=\varnothing$.
-Call the remaining set $G_n$. It contains $F_n$ and is open: in each family
-the selected closures are locally finite, so their union is closed, and
-only finitely many families are used.
+For each $n \in \mathbb{N}$, define
+$$
+G_n = X \setminus \bigcup_{j \le n} \bigcup \bigl\{\overline{B} : B \in \mathcal{B}_j,\ \overline{B} \cap F_n = \emptyset\bigr\}.
+$$
+For each $j \le n$, the family of closures $\{\overline{B} : B \in \mathcal{B}_j\}$
+is locally finite, so the inner union is closed; taking the finite union over
+$j \le n$ therefore leaves an open set $G_n$, and by definition
+$F_n \subseteq G_n$.
 
-Given $x\in X$, choose $n$ with $x\notin F_n$. By regularity, $x$ has an open
-neighbourhood whose closure misses $F_n$. Choose a basis set $B\in\mathcal B_j$
-containing $x$ inside this neighbourhood, and put $m=\max(n,j)$. Then
-$\overline B$ misses $F_m\subseteq F_n$, so $G_m$ is disjoint from $B$.
-Since $B$ is open, $x\notin\overline{G_m}$. Thus no point belongs to every
-$\overline{G_n}$. $\blacksquare$
+Given $x \in X$, choose $n \in \mathbb{N}$ with $x \notin F_n$. By regularity,
+$x$ has an open neighbourhood $U$ with $\overline{U} \cap F_n = \emptyset$.
+Choose a basic open set $B \in \mathcal{B}_j$ with $x \in B \subseteq U$, and
+set $m = \max\{n, j\}$. Because $F_m \subseteq F_n$, we have
+$\overline{B} \cap F_m = \emptyset$; since $j \le m$, it follows that
+$\overline{B}$ is removed in forming $G_m$, so $B \cap G_m = \emptyset$. As $B$
+is an open neighbourhood of $x$, we obtain $x \notin \overline{G_m}$. Thus
+$\bigcap_{n \in \mathbb{N}} \overline{G_n} = \emptyset$. $\blacksquare$

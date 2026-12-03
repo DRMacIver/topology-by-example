@@ -11,12 +11,17 @@ references:
 ---
 ## Statement
 
-A subset of $\omega_1$ is *club* if it is unbounded and closed under suprema of
-increasing countable sequences whose supremum is below $\omega_1$.
-A subset is *stationary* if it meets every club subset of $\omega_1$.
+A subset of $\omega_1$ is *closed unbounded* (or *club*) if it is unbounded in
+$\omega_1$ and contains the supremum of every nonempty bounded subset. A subset
+of $\omega_1$ is *stationary* if it meets every club subset of $\omega_1$.
 
 The **diamond principle** $\diamondsuit$ states that there is a sequence
-$(D_\alpha)_{\alpha<\omega_1}$ with $D_\alpha\subseteq\alpha$ such that, for every
-$A\subseteq\omega_1$, the set
-$$\{\alpha<\omega_1:D_\alpha=A\cap\alpha\}$$
-is stationary.
+$(D_\alpha)_{\alpha < \omega_1}$ with $D_\alpha \subseteq \alpha$ for each
+$\alpha < \omega_1$ such that, for every $A \subseteq \omega_1$, the set
+$$
+\{\alpha < \omega_1 : D_\alpha = A \cap \alpha\}
+$$
+is stationary in $\omega_1$.
+
+It implies the [continuum hypothesis](ch.md), since
+[diamond implies the continuum hypothesis](../theorems/diamond-implies-ch.md).

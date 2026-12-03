@@ -7,5 +7,6 @@ references:
 ---
 ## Proof
 
-Every point has a [compact clopen neighbourhood basis](results/compact-clopen-bases.md).
-Thus every neighbourhood contains a compact neighbourhood of the point. $\blacksquare$
+By the [compact clopen neighbourhood basis theorem](results/compact-clopen-bases.md),
+for every point $x \in X$ the set $V_0(x)$ is a compact open neighbourhood of
+$x$. Hence $X$ is weakly locally compact. $\blacksquare$

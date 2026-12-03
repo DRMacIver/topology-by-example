@@ -10,4 +10,4 @@ cases:
   status: lean
   lean: TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_continuum_of_not_ch
 ---
-The space has [cardinality $\aleph_1$](results/cardinality.md). This equals $\mathfrak c$ under [CH](../../axioms/ch.md) and is smaller than $\mathfrak c$ when CH fails. $\blacksquare$
+The space has [cardinality $\aleph_1$](results/cardinality.md). This equals $\mathfrak{c}$ under [the continuum hypothesis](../../axioms/ch.md) and is strictly smaller than $\mathfrak{c}$ when the continuum hypothesis fails. $\blacksquare$

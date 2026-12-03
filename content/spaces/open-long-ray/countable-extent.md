@@ -3,9 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.OpenLongRay.countableExtent
 ---
-Choose points $r_n$ in the first real interval that decrease to its missing
-left endpoint. The closed tails $[r_n,\rightarrow)$ cover the open long ray.
-Each tail is countably compact: every sequence is bounded above, so lies
-in a compact closed interval and has a cluster point. The
-[countable-cover criterion](../../theorems/countable-countably-compact-cover-implies-countable-extent.md)
-gives countable extent. $\blacksquare$
+The closed rays $\{x \in M : x \ge r_n\}$ ($n \in \mathbb{N}$), where
+$r_n = (0, 2^{-(n+1)})$, form a countable cover of the open long ray $M$. Each
+ray $\{x \in M : x \ge r_n\}$ is
+[countably compact](results/rays-countably-compact.md). By the
+[countable countably compact cover criterion](../../theorems/countable-countably-compact-cover-implies-countable-extent.md),
+$M$ has countable extent. $\blacksquare$

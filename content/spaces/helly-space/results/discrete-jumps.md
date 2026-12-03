@@ -8,12 +8,12 @@ references:
 ---
 ## Statement
 
-Helly space contains a discrete subspace of cardinality $\mathfrak c$.
+Helly space contains a discrete subspace of cardinality $\mathfrak{c}$.
 
 ## Proof
 
-For $t\in I$ define $j_t$ to be zero below $t$, to take the value $1/2$
-at $t$, and to be one above $t$. The condition $0<f(t)<1$ defines an
-open set of Helly space. Among the functions $j_s$ it picks out just
-$j_t$. In particular the map $t\mapsto j_t$ is injective, and its image
-is discrete in the subspace topology. $\blacksquare$
+For each $t \in I$, define the nondecreasing function $j_t \in H$ by
+$$
+j_t(x) = \begin{cases} 0 & \text{if } x < t, \\ 1/2 & \text{if } x = t, \\ 1 & \text{if } x > t. \end{cases}
+$$
+For each $t \in I$, the set $U_t = \{f \in H : 0 < f(t) < 1\}$ is open in $H$ and satisfies $U_t \cap \{j_s : s \in I\} = \{j_t\}$. In particular, the map $t \mapsto j_t$ is injective, so $\{j_t : t \in I\}$ is a discrete subspace of $H$ of cardinality $|I| = \mathfrak{c}$. $\blacksquare$

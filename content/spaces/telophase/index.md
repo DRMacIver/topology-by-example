@@ -33,7 +33,8 @@ to be open.
 
 [Removing either endpoint leaves a copy of $I$](results/removing-an-endpoint.md). The space is
 [T₁](t1.md), [compact](compact.md), [second countable](second-countable.md),
-[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md). Its
+[path connected](path-connected.md) and [locally arc connected](locally-arc-connected.md), but
+[not arc connected](arc-connected.md). Its
 two endpoints have the same punctured neighbourhoods, so by the theorem on
 [points with the same punctured neighbourhoods](../../theorems/twin-points.md) and
 [its consequences](../../theorems/closure-neighbourhood-regular-open.md) every neighbourhood of $1$

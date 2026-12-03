@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.WeakPPointDeletion.not_completelyNormalSpace
 ---
-## Proof
-
-The [clopen copy of $\mathbb N^*$](results/remainder-copy.md) is not completely normal. Complete normality is hereditary, so $X$ is not completely normal. $\blacksquare$
+The space $X$ contains a [copy of $\mathbb{N}^*$](results/remainder-copy.md), and $\mathbb{N}^*$ is [not completely normal](../stone-cech-remainder/completely-normal.md). Since complete normality is hereditary, $X$ is not completely normal. $\blacksquare$

@@ -8,8 +8,12 @@ references:
 ---
 ## Statement
 
-The closed hull $H=\overline{\mathbb N}^{\,\beta\mathbb R}$ is homeomorphic to $\beta\mathbb N$.
+The closure $H = \overline{\mathbb{N}}^{\,\beta\mathbb{R}}$ is homeomorphic to $\beta\mathbb{N}$.
 
 ## Proof
 
-Extend the natural-number inclusion to a continuous map from $\beta\mathbb N$ into $\beta\mathbb R$. Its image is exactly $H$, by compactness and density of the principal ultrafilters. Every continuous function from $\beta\mathbb N$ to $[0,1]$ extends along this map: restrict it to $\mathbb N$, extend to $\mathbb R$ by Tietze’s theorem, and then extend to $\beta\mathbb R$. Such functions separate distinct points of $\beta\mathbb N$, so the hull map is injective. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism. $\blacksquare$
+Extending the inclusion $\mathbb{N} \hookrightarrow \beta\mathbb{R}$ gives a continuous map $\varphi : \beta\mathbb{N} \to \beta\mathbb{R}$. Since $\beta\mathbb{N}$ is compact and $\beta\mathbb{R}$ is Hausdorff, $\varphi(\beta\mathbb{N})$ is closed in $\beta\mathbb{R}$; because $\mathbb{N}$ is dense in $\beta\mathbb{N}$, it follows that $\varphi(\beta\mathbb{N}) = \overline{\mathbb{N}}^{\,\beta\mathbb{R}} = H$.
+
+To see that $\varphi$ is injective, take any continuous function $f : \beta\mathbb{N} \to I$. Its restriction $f|_{\mathbb{N}}$ extends to a continuous function $\mathbb{R} \to I$ by the Tietze extension theorem, and then to a continuous function $g : \beta\mathbb{R} \to I$ by compactness of $I$. Then $g \circ \varphi$ agrees with $f$ on the dense set $\mathbb{N} \subseteq \beta\mathbb{N}$, so $g \circ \varphi = f$. Since $\beta\mathbb{N}$ is compact Hausdorff and hence completely regular, continuous maps into $I$ separate points of $\beta\mathbb{N}$, so $\varphi$ is injective.
+
+Therefore $\varphi : \beta\mathbb{N} \to H$ is a continuous bijection from a compact space to a Hausdorff space, hence a homeomorphism. $\blacksquare$

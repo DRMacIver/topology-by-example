@@ -12,23 +12,14 @@ references:
 ---
 ## Statement
 
-Let $X$ and $Y$ be spaces, with $Y$ T₁. Suppose that a sequence $y_n$ in $Y$
-converges to a point $z$ distinct from every $y_n$. If $X\times Y$ is normal,
-then $X$ is countably paracompact.
+Let $X$ and $Y$ be spaces with $Y$ [T₁](../properties/t1.md), and suppose a sequence $(y_n)_{n \in \mathbb{N}}$ in $Y$ converges to a point $z \in Y$ with $y_n \ne z$ for every $n$. If $X \times Y$ is [normal](../properties/normal.md), then $X$ is [countably paracompact](../properties/countably-paracompact.md).
 
 ## Proof
 
-Let $F_n$ be decreasing closed subsets of $X$ with empty intersection. Put
-$$A=\bigcup_n F_n\times\{y_n\},\qquad B=X\times\{z\}.$$
-The family defining $A$ is locally finite: at any first coordinate $x$,
-a neighbourhood disjoint from some $F_N$ misses every term with index at
-least $N$. Thus $A$ is closed, as is $B$, and they are disjoint.
-Normality gives an open $U$ containing $A$ whose closure misses $B$.
+Let $(F_n)_{n \in \mathbb{N}}$ be a decreasing sequence of closed subsets of $X$ with $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$. Set
+$$A = \bigcup_{n \in \mathbb{N}} (F_n \times \{y_n\}), \qquad B = X \times \{z\}.$$
+Because $Y$ is T₁, every singleton $\{y_n\}$ and $\{z\}$ is closed in $Y$, so $B$ and each $F_n \times \{y_n\}$ are closed in $X \times Y$. The family $\{F_n \times \{y_n\} : n \in \mathbb{N}\}$ is locally finite: given $(x, y) \in X \times Y$, choose $N \in \mathbb{N}$ with $x \notin F_N$; since the sets $F_n$ decrease, the open neighbourhood $(X \setminus F_N) \times Y$ of $(x, y)$ misses $F_n \times \{y_n\}$ for every $n \ge N$. Therefore $A$ is closed in $X \times Y$. Moreover, $A \cap B = \emptyset$ because $y_n \ne z$ for all $n$.
 
-Put $G_n=\{x:(x,y_n)\in U\}$. These are open and contain $F_n$.
-If $x$ belonged to every $\overline{G_n}$, continuity of
-$x'\mapsto(x',y_n)$ would put every $(x,y_n)$ in $\overline U$.
-Their limit $(x,z)$ would also belong to $\overline U$, contradicting its
-disjointness from $B$. Hence $\bigcap_n\overline{G_n}$ is empty.
-The [closed-sequence criterion](countably-paracompact-closed-sequence-criterion.md)
-gives countable paracompactness of $X$. $\blacksquare$
+By normality of $X \times Y$, there are disjoint open sets $U, W \subseteq X \times Y$ with $A \subseteq U$ and $B \subseteq W$; in particular $\overline{U} \cap B = \emptyset$. For each $n \in \mathbb{N}$, define $G_n = \{x \in X : (x, y_n) \in U\}$. Each $G_n$ is open in $X$ (as the preimage of $U$ under the continuous map $x \mapsto (x, y_n)$) and satisfies $F_n \subseteq G_n$.
+
+Suppose for a contradiction that some $x \in X$ belongs to $\bigcap_{n \in \mathbb{N}} \overline{G_n}$. By continuity of $x' \mapsto (x', y_n)$, we have $(x, y_n) \in \overline{U}$ for every $n \in \mathbb{N}$. Because $(x, y_n) \to (x, z)$ in $X \times Y$ and $\overline{U}$ is closed, it follows that $(x, z) \in \overline{U} \cap B$, a contradiction. Thus $\bigcap_{n \in \mathbb{N}} \overline{G_n} = \emptyset$, and $X$ is countably paracompact by the [closed-sequence criterion](countably-paracompact-closed-sequence-criterion.md). $\blacksquare$

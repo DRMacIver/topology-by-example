@@ -18,11 +18,11 @@ forms:
 A space $X$ is **Alexandrov** if the intersection of every family of open subsets
 of $X$ is open.
 
-Equivalently, every point $x$ of $X$ has a smallest open neighbourhood, the
-intersection of all open sets containing $x$: if $X$ is Alexandrov this
-intersection is open, and conversely, if every point has a smallest open
-neighbourhood $U_x$, the intersection of a family of open sets is the union of
-the sets $U_x$ over its points $x$, so it is open.
+Equivalently, every point $x \in X$ has a smallest open neighbourhood, namely
+the intersection $U_x$ of all open sets containing $x$. If $X$ is Alexandrov,
+then $U_x$ is open; conversely, if each $U_x$ is open, then any intersection
+$W$ of open sets satisfies $U_x \subseteq W$ for every $x \in W$, so
+$W = \bigcup_{x \in W} U_x$ is open.
 
 Equivalently, the union of every family of closed subsets of $X$ is closed, by
 taking complements.

@@ -5,4 +5,4 @@ lean: TopologyByExample.Tangora.submetrizableSpace
 ---
 ## Proof
 
-The ordinary Euclidean metric gives a coarser topology on the same real line. $\blacksquare$
+The Euclidean topology on $\mathbb{R}$ is metrizable and coarser than Tangora's topology, so Tangora's space is submetrizable. $\blacksquare$

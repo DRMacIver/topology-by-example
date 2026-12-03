@@ -40,6 +40,9 @@ $V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
 ## Conventions
 
-- Some authors call this property T₃ and use "regular" for regular T₀ spaces,
-  which are the same as regular T₁ spaces. Others use "regular" for this property
-  and T₃ for regular T₁ spaces.
+- Some authors call this property T₃ and use "regular" for regular [T₀](t0.md)
+  spaces, which are the same as regular [T₁](t1.md) spaces (since
+  [regular spaces are R₀](../theorems/regular-implies-r0.md),
+  [R₀ T₀ spaces are T₁](../theorems/r0-t0-implies-t1.md), and
+  [T₁ spaces are T₀](../theorems/t1-implies-t0.md)). Others use "regular" for
+  this property and T₃ for regular T₁ spaces.

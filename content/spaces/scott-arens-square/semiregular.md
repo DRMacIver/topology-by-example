@@ -34,30 +34,30 @@ open, and $p \in U_{\varepsilon/2}(p) \subseteq V$ since $U_{\varepsilon/2}(p)$ 
 $V \subseteq U_\varepsilon(p)$. Let $w \in V$; then $w \in \overline{U_{\varepsilon/2}(p)}$, and
 some $U_\delta(w)$ lies in $\overline{U_{\varepsilon/2}(p)}$.
 
-*Case $p = L$.* By 1 and 2, $\overline{U_{\varepsilon/2}(L)}$ lies in the closed set of points with
-$p_x \le \tfrac14$ and $|p_y| \le \varepsilon/2$. So $w \ne R$, and if $w = L$ we are done.
+*Case $p = L$.* By 1 and 2, $\overline{U_{\varepsilon/2}(L)}$ lies in the closed set of points $q$ with
+$q_x \le \tfrac14$ and $|q_y| \le \varepsilon/2$. So $w \ne R$, and if $w = L$ we are done.
 Otherwise $w \in S$ with $w_x \le \tfrac14$ and $w_y \le \varepsilon/2 < \varepsilon$. If
-$w_x = \tfrac14$, then $U_\delta(w)$ contains, by 4, a point of $S$ with $x > \tfrac14$, which is
+$w_x = \tfrac14$, then $U_\delta(w)$ contains, by 4, a point $q \in S$ with $q_x > \tfrac14$, which is
 not in the closure; so $w_x < \tfrac14$ and $w \in U_\varepsilon(L)$.
 
-*Case $p = R$.* In the same way $\overline{U_{\varepsilon/2}(R)}$ lies in the closed set of points
-with $p_x \ge \tfrac34$ and $|p_y| \le \varepsilon/2$. So $w \ne L$, and if $w = R$ we are done.
+*Case $p = R$.* In the same way $\overline{U_{\varepsilon/2}(R)}$ lies in the closed set of points $q$
+with $q_x \ge \tfrac34$ and $|q_y| \le \varepsilon/2$. So $w \ne L$, and if $w = R$ we are done.
 Otherwise $w \in S$ with $w_x \ge \tfrac34$ and $w_y \le \varepsilon/2 < \varepsilon$. If
-$w_x = \tfrac34$, then $U_\delta(w)$ contains, by 4, a point of $S$ with $x < \tfrac34$, which is
+$w_x = \tfrac34$, then $U_\delta(w)$ contains, by 4, a point $q \in S$ with $q_x < \tfrac34$, which is
 not in the closure; so $w_x > \tfrac34$ and $w \in U_\varepsilon(R)$.
 
-*Case $p \in M$.* By 1 and 2, $\overline{U_{\varepsilon/2}(p)}$ lies in the closed set of points
-with $\tfrac14 \le p_x \le \tfrac34$ and $|p_y - h| \le \varepsilon/2$, where $h$ is the height
-of $p$. So $w$ is not a corner. If $w \in M$, then $w \in U_\varepsilon(p)$. If $w \in S$, then
-$w_x \ne \tfrac14$, since otherwise $U_\delta(w)$ would contain, by 4, a point of $S$ with
-$x < \tfrac14$; likewise $w_x \ne \tfrac34$. So $\tfrac14 < w_x < \tfrac34$ and
-$w \in U_\varepsilon(p)$.
+*Case $p \in M$.* By 1 and 2, $\overline{U_{\varepsilon/2}(p)}$ lies in the closed set of points $q$
+with $\tfrac14 \le q_x \le \tfrac34$ and $|q_y - p_y| \le \varepsilon/2$. So $w$ is not a corner. If
+$w \in M$, then $w \in U_\varepsilon(p)$. If $w \in S$, then $w_x \ne \tfrac14$, since otherwise
+$U_\delta(w)$ would contain, by 4, a point $q \in S$ with $q_x < \tfrac14$; likewise
+$w_x \ne \tfrac34$. So $\tfrac14 < w_x < \tfrac34$ and $w \in U_\varepsilon(p)$.
 
 *Case $p \in S$.* By 3, with $r = \varepsilon/2 < p_y$, the closure of $U_{\varepsilon/2}(p)$
-lies in the closed set $C$. If $w$ were a corner, $U_\delta(w)$ would contain, by 4, a point of
-$S$ of height less than $p_y - \varepsilon/2$, which is not in $C$. If $w$ were in $M$, its strip
-$U_\delta(w)$ would contain, by 4, a point $q \in S$ with $\tfrac58 < q_x < \tfrac34$ if
-$p_x \le \tfrac12$, and with $\tfrac14 < q_x < \tfrac38$ otherwise; then
-$|q_x - p_x| > \tfrac18 \ge \varepsilon/2$, so $q \notin C$. So $w \in S \cap C$, which gives
-$|w_x - p_x| \le \varepsilon/2$ and $|w_y - p_y| \le \varepsilon/2$, and $w \in U_\varepsilon(p)$.
+lies in the closed set $C$. If $w$ were a corner, $U_\delta(w)$ would contain, by 4 (since
+$p_y - \varepsilon/2 > 0$), a point of $S$ of height less than $p_y - \varepsilon/2$, which is not in
+$C$. If $w$ were in $M$, its strip $U_\delta(w)$ would contain, by 4, a point $q \in S$ with
+$\tfrac58 < q_x < \tfrac34$ if $p_x \le \tfrac12$, and with $\tfrac14 < q_x < \tfrac38$ otherwise;
+then $|q_x - p_x| > \tfrac18 \ge \varepsilon/2$, so $q \notin C$. So $w \in S \cap C$, which gives
+$|w_x - p_x| \le \varepsilon/2 < \varepsilon$ and $|w_y - p_y| \le \varepsilon/2 < \varepsilon$, and
+$w \in U_\varepsilon(p)$.
 $\blacksquare$

@@ -8,19 +8,14 @@ concerns:
 ---
 ## Statement
 
-In a countably metacompact space, every decreasing sequence of closed sets
-$F_n$ with empty intersection admits open supersets $G_n\supseteq F_n$ with
-empty intersection.
+In a [countably metacompact](../properties/countably-metacompact.md) space $X$, every decreasing sequence $(F_n)_{n \in \mathbb{N}}$ of closed subsets with $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$ admits open supersets $G_n \supseteq F_n$ ($n \in \mathbb{N}$) with $\bigcap_{n \in \mathbb{N}} G_n = \emptyset$.
 
 ## Proof
 
-The complements of the $F_n$ form a countable open cover. Take a point-finite
-open refinement $\mathcal V$, and for each $V\in\mathcal V$ choose an index
-$i(V)$ such that $V\subseteq X\setminus F_{i(V)}$. Put
-$G_n=\bigcup\{V\in\mathcal V:i(V)>n\}$.
+Because $\bigcap_{n \in \mathbb{N}} F_n = \emptyset$, the open complements $X \setminus F_n$ ($n \in \mathbb{N}$) form a countable open cover of $X$. By countable metacompactness, this cover has a point-finite open refinement $\mathcal{V}$. For each $V \in \mathcal{V}$, choose an index $i(V) \in \mathbb{N}$ such that $V \subseteq X \setminus F_{i(V)}$, and define
+$$G_n = \bigcup \{V \in \mathcal{V} : i(V) > n\}.$$
+Each $G_n$ is open.
 
-A point of $F_n$ belongs to some refinement member $V$. Since the $F_n$
-decrease, the inclusion $V\subseteq X\setminus F_{i(V)}$ forces $i(V)>n$,
-so $F_n\subseteq G_n$. Each point belongs to only finitely many refinement
-members, so their chosen indices are bounded. That point therefore lies
-outside some $G_n$, proving that the intersection is empty. $\blacksquare$
+Given $x \in F_n$, pick $V \in \mathcal{V}$ with $x \in V$. Then $x \notin F_{i(V)}$. If $i(V) \le n$, then $F_n \subseteq F_{i(V)}$ because the sequence $(F_k)$ is decreasing, contradicting $x \in F_n$; thus $i(V) > n$, giving $x \in V \subseteq G_n$. Hence $F_n \subseteq G_n$ for every $n \in \mathbb{N}$.
+
+For any $x \in X$, only finitely many members $V \in \mathcal{V}$ contain $x$. Let $N$ be the maximum of $i(V)$ over those finitely many sets (or $0$ if none, though $\mathcal{V}$ covers $X$). Then no $V \in \mathcal{V}$ containing $x$ satisfies $i(V) > N$, so $x \notin G_N$. Hence $\bigcap_{n \in \mathbb{N}} G_n = \emptyset$. $\blacksquare$

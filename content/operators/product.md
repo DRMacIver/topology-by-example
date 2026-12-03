@@ -31,8 +31,8 @@ The [Lindelöf](../properties/lindelof.md) property is not preserved: the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is the square of the
 Lindelöf [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and is not
 Lindelöf.
-The product of a Lindelöf space and a [compact](../theorems/product-lindelof-compact-factor.md)
-space is Lindelöf. If $X \times Y$ is Lindelöf or extremally disconnected and $Y$ is nonempty,
+The product of a Lindelöf space and a compact space is
+[Lindelöf](../theorems/product-lindelof-compact-factor.md). If $X \times Y$ is Lindelöf or extremally disconnected and $Y$ is nonempty,
 then $X$ has the same property ([Lindelöf](../theorems/product-lindelof-first-factor.md),
 [extremally disconnected](../theorems/product-extremally-disconnected-first-factor.md)); likewise
 $Y$ has it when $X$ is nonempty ([Lindelöf](../theorems/product-lindelof-second-factor.md),

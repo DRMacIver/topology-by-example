@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.sum_less h1 h2
 ---
 ## Statement
 
-The sum of two spaces each smaller than the continuum is smaller than the continuum.
+If $X$ and $Y$ each have [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md), then their disjoint sum $X \sqcup Y$ has cardinality less than $\mathfrak{c}$.
 
 ## Proof
 
-If the two cardinalities are finite, their sum is finite. Otherwise their sum is at most their maximum, which is smaller than $\mathfrak c$. $\blacksquare$
+If both $|X|$ and $|Y|$ are finite, then $|X \sqcup Y| = |X| + |Y|$ is finite and hence less than $\mathfrak{c}$. Otherwise at least one of $|X|, |Y|$ is infinite, so $|X \sqcup Y| = |X| + |Y| = \max(|X|, |Y|) < \mathfrak{c}$. $\blacksquare$

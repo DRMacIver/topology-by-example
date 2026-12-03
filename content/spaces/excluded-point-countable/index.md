@@ -24,10 +24,12 @@ numbers with $0$ as the excluded point give a countably infinite example.
 
 ## Description
 
-Finite or countably infinite, the space is countable and each point has a smallest open
-neighbourhood, so it is second countable: every open set is the union of the smallest
+Finite or countably infinite, the space is
+[countable](../../families/excluded-point-topologies/values/countable.md) and each point has a smallest open
+neighbourhood, so it is
+[second countable](../../theorems/countable-first-countable-implies-second-countable.md): every open set is the union of the smallest
 open neighbourhoods of its points. It is
 [compact](../../families/excluded-point-topologies/values/compact.md), and
 [semiregular](../../families/excluded-point-topologies/values/semiregular.md) since $X$
-has two points, but not regular. When $X$ is infinite, the compact space contains an
+has at least two points, but not regular. When $X$ is infinite, the compact space contains an
 infinite subspace, $X$ itself, that is open and discrete.

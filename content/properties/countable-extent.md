@@ -20,9 +20,9 @@ A space $X$ has **countable extent** if every uncountable subset of $X$ has an
 accumulation point: a point $x$ every neighbourhood of which contains a point
 of the subset other than $x$.
 
-Equivalently, every closed discrete subset of $X$ is countable. To see this,
-observe that a subset $D$ has no accumulation point exactly when it is closed
-and discrete.
+Equivalently, every closed discrete subset of $X$ is countable, because a
+subset $D \subseteq X$ has no accumulation point exactly when it is closed and
+discrete.
 
 - If $D$ has no accumulation point, then each $x \notin D$ has a neighbourhood
   missing $D$, so $D$ is closed, and each $x \in D$ has a neighbourhood meeting

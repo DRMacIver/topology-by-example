@@ -19,9 +19,10 @@ forms:
 ---
 ## Definition
 
-A space $X$ is **locally compact** if every neighbourhood of every point $x$
-of $X$ contains a compact neighbourhood of $x$; that is, every point has a
-neighbourhood base of compact sets.
+A *neighbourhood* of a point $x$ in a space $X$ is a set that contains an open
+set containing $x$. A space $X$ is **locally compact** if every neighbourhood of
+every point $x \in X$ contains a compact neighbourhood of $x$; that is, every
+point has a neighbourhood base of compact sets.
 
 ## Conventions
 
@@ -30,10 +31,13 @@ neighbourhood base of compact sets.
   [weakly locally compact](weakly-locally-compact.md) here; every point lies in
   an open set with compact closure, which is
   [locally relatively compact](locally-relatively-compact.md) here; and the
-  property defined above. They agree for Hausdorff spaces: a
-  [weakly locally compact Hausdorff space is regular](../theorems/t2-weakly-locally-compact-implies-regular.md),
-  and a
-  [weakly locally compact regular space is locally compact](../theorems/regular-weakly-locally-compact-implies-locally-compact.md),
-  while
+  property defined above. Each of the last two implies the first, since
+  [locally relatively compact spaces are weakly locally compact](../theorems/locally-relatively-compact-implies-weakly-locally-compact.md)
+  and
   [locally compact spaces are weakly locally compact](../theorems/locally-compact-implies-weakly-locally-compact.md).
+  For Hausdorff spaces the three agree:
+  [weakly locally compact Hausdorff spaces are regular](../theorems/t2-weakly-locally-compact-implies-regular.md),
+  and weakly locally compact regular spaces are both
+  [locally relatively compact](../theorems/regular-weakly-locally-compact-implies-locally-relatively-compact.md)
+  and [locally compact](../theorems/regular-weakly-locally-compact-implies-locally-compact.md).
 - Some authors also require locally compact spaces to be Hausdorff.

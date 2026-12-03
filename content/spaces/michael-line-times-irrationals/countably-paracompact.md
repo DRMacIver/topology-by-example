@@ -16,7 +16,7 @@ and the set where the function $(x, f) \mapsto |x - e(f)|$ is at most
 $1/(n + 1)$; that function is continuous, since every Euclidean open set is
 open in $M$ and $e$ is continuous.
 
-*They decrease and have empty intersection.* Clearly
+*They decrease and have empty intersection.* By definition
 $F_0 \supseteq F_1 \supseteq \cdots$. A point $(q, f)$ in every $F_n$ has
 $q = e(f)$, which is impossible, since $q$ is rational and $e(f)$ is
 irrational.

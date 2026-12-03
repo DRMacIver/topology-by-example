@@ -12,4 +12,6 @@ cases:
   lean: TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch
   lean_proof: "TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality"
 ---
-By the [cardinality calculation](results/cardinality.md), the deleted corkscrew has $\aleph_1$ points. Under CH this equals $\mathfrak c$, while under its negation $\aleph_1<\mathfrak c$. $\blacksquare$
+By the [cardinality calculation](results/cardinality.md), the deleted Tychonoff corkscrew has
+$\aleph_1$ points. Under the [continuum hypothesis](../../axioms/ch.md) this equals
+$\mathfrak{c}$, whereas under its negation $\aleph_1 < \mathfrak{c}$. $\blacksquare$

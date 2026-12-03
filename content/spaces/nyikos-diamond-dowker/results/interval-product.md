@@ -7,10 +7,11 @@ references:
 ---
 ## Statement
 
-The product $X\times[0,1]$ is not normal.
+The product $X \times I$ is not normal.
 
 ## Proof
 
-The space is [not countably metacompact](../countably-metacompact.md), hence not
-countably paracompact. Apply the [normal-product criterion](../../../theorems/dowker-product-characterization.md).
-$\blacksquare$
+The space $X$ is [not countably metacompact](../countably-metacompact.md), hence
+not countably paracompact. By the
+[normal-product characterisation of countably paracompact normal spaces](../../../theorems/dowker-product-characterization.md),
+$X \times I$ is not normal. $\blacksquare$

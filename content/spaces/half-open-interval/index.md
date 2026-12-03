@@ -23,8 +23,8 @@ topology of the metric $d(s, t) = |s - t|$.
 The interval $J$ is the [unit interval](../unit-interval/index.md) with one end
 point removed. Like the unit interval it is
 [metrizable](metrizable.md), [σ-locally compact](sigma-locally-compact.md),
-[path connected](arc-connected.md) and
-[locally path connected](locally-arc-connected.md), but it is
+[arc connected](arc-connected.md) and
+[locally arc connected](locally-arc-connected.md), but it is
 [not compact](compact.md). Being metrizable and weakly locally compact, it is
 completely metrizable, since
 [metrizable weakly locally compact spaces are completely metrizable](../../theorems/metrizable-weakly-locally-compact-implies-completely-metrizable.md),

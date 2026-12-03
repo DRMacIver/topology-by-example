@@ -7,11 +7,8 @@ references:
 ---
 ## Statement
 
-Every closed subset of the Sorgenfrey plane is Gδ.
+Every closed subset of the Sorgenfrey plane $\mathbb{S} \times \mathbb{S}$ is a $G_\delta$ set (a countable intersection of open sets).
 
 ## Proof
 
-The plane is homeomorphic to the two-coordinate Sorgenfrey power, whose
-closed sets are Gδ by the
-[finite-power theorem](../../../theorems/finite-sorgenfrey-powers-closed-gdelta.md).
-Homeomorphisms preserve closed sets and Gδ sets. $\blacksquare$
+The Sorgenfrey plane $\mathbb{S} \times \mathbb{S}$ is homeomorphic to the two-fold power $\mathbb{S}^{\{0, 1\}}$, whose closed subsets are $G_\delta$ by the [finite-power theorem](../../../theorems/finite-sorgenfrey-powers-closed-gdelta.md). Homeomorphisms preserve closed sets and $G_\delta$ sets. $\blacksquare$

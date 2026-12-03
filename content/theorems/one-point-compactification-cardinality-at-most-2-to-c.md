@@ -11,8 +11,8 @@ lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_onePoint h1
 ---
 ## Statement
 
-A one-point compactification of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$.
+The [one-point compactification](../operators/one-point-compactification.md) of a space of [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) also has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-Adding one point preserves this infinite cardinal bound. $\blacksquare$
+The one-point compactification adds a single point, so $|X^*| = |X| + 1 \le 2^{\mathfrak{c}} + 1 = 2^{\mathfrak{c}}$ because $2^{\mathfrak{c}}$ is infinite. $\blacksquare$

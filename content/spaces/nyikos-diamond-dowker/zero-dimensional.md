@@ -7,4 +7,7 @@ references:
 ---
 ## Proof
 
-The [chosen neighbourhoods](results/compact-clopen-bases.md) form a base of clopen sets. $\blacksquare$
+By the [compact clopen neighbourhood basis theorem](results/compact-clopen-bases.md),
+the sets $V_r(x)$ ($x \in X$, $r \in \mathbb{N}$) are clopen and form a
+neighbourhood basis at every point of $X$. They therefore form a base of clopen
+sets for the topology of $X$. $\blacksquare$

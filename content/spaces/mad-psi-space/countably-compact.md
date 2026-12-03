@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-The added points form an infinite closed discrete subspace. If the whole space were countably compact, this closed subspace would also be countably compact. An infinite discrete space is not countably compact, a contradiction. $\blacksquare$
+The set $P$ of added points is infinite, closed (its complement $\mathbb{N}$ is a union of isolated singletons, hence open) and discrete (for each $A \in \mathcal{A}$, the basic open neighbourhood $\{p_A\} \cup A$ meets $P$ only at $p_A$). If the whole space were countably compact, the closed subspace $P$ would also be countably compact, contradicting that an infinite discrete space is not countably compact. $\blacksquare$

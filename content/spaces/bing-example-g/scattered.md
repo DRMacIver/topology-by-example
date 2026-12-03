@@ -3,6 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-## Proof
-
-If a nonempty subset contains a nonprincipal point, that point is isolated. Otherwise it lies in the discrete subspace of principal evaluations. $\blacksquare$
+Let $S \subseteq X$ be nonempty. If $S$ contains a point $y \notin M$, then $\{y\}$ is open in $X$ and hence $y$ is isolated in $S$. Otherwise $S \subseteq M$; choose $x_r \in S$, and then $C^+(\{r\}) \cap S = \{x_r\}$, so $x_r$ is isolated in $S$. Thus every nonempty subset of $X$ has an isolated point, so $X$ is scattered. $\blacksquare$

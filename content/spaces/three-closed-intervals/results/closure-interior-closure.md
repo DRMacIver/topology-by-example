@@ -7,12 +7,8 @@ references:
 ---
 ## Statement
 
-For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
-the set $cicA$ is $[2,4]\cup[5,6]\cup[7,8]$ and is homeomorphic to $[0,1]\sqcup[0,1]\sqcup[0,1]$.
-Here $c$ denotes closure and $i$ interior, applied from right to left.
+For the real subset $A \subseteq \mathbb{R}$ generating [fourteen distinct closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md), the set $\overline{\operatorname{int}(\overline{A})}$ equals $[2, 4] \cup [5, 6] \cup [7, 8]$ and is homeomorphic to $(I \sqcup I) \sqcup I$.
 
 ## Proof
 
-The three closed intervals are separated by gaps, so each is open and
-closed in their union. Affine homeomorphisms from each interval to
-$[0,1]$ combine to give the claimed homeomorphism. $\blacksquare$
+By the calculation of the [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md), $\overline{\operatorname{int}(\overline{A})} = [2, 4] \cup [5, 6] \cup [7, 8]$. Because the three closed intervals are separated by the open gaps $(4, 5)$ and $(6, 7)$, each is clopen in their union, so the subspace $[2, 4] \cup [5, 6] \cup [7, 8]$ is homeomorphic to the disjoint sum $([2, 4] \sqcup [5, 6]) \sqcup [7, 8]$. The affine homeomorphisms $x \mapsto (x - a) / (b - a)$ from each closed interval $[a, b]$ onto $I = [0, 1]$ combine to give a homeomorphism onto $(I \sqcup I) \sqcup I$. $\blacksquare$

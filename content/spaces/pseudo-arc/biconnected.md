@@ -3,6 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.PseudoArcConstruction.not_biconnected
 ---
-The space $P$ is a nondegenerate compact metric continuum. Every such
-continuum [contains two disjoint nondegenerate connected subsets](../../theorems/compact-metric-continuum-not-biconnected.md),
-so it is not biconnected. $\blacksquare$
+The space $P$ is [compact](compact.md), [connected](connected.md) and
+[metrizable](metrizable.md), and it contains the two distinct points $(0, 0)$
+and $(1, 0)$. Every nondegenerate compact metric continuum
+[contains two disjoint nondegenerate connected subsets](../../theorems/compact-metric-continuum-not-biconnected.md),
+so $P$ is not biconnected. $\blacksquare$

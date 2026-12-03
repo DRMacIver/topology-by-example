@@ -3,20 +3,28 @@ value: true
 status: lean
 lean: TopologyByExample.MichaelLineTimesIrrationals.exists_closed_discrete_continuum_le
 ---
-Restrict the [Engel series](results/engel-series.md) $e$ to the closed set
-$C=\{0,3\}^{\mathbb N}$ of sequences taking only the values zero and three.
-The graph $G=\{(e(f),f): f\in C\}$ is closed. Indeed, the second coordinate
-must belong to $C$, and the first coordinate, viewed in the Euclidean real
-line, must equal the continuous function $e$ of the second coordinate.
-Both conditions are closed.
+Restrict the [Engel series](results/engel-series.md) $e : \mathbb{N}^{\mathbb{N}} \to \mathbb{R}$
+to the closed subset $C = \{0, 3\}^{\mathbb{N}}$ of sequences taking only the values $0$ and $3$,
+and let $G = \{(e(f), f) : f \in C\} \subseteq M \times \mathbb{N}^{\mathbb{N}}$.
 
-On $C$, the tails of the series determine the digits. From
-$t_n=(1+t_{n+1})/((n+1)(f(n)+3))$ and $0<t_{n+1}\le 1/2$, one gets
-$(n+1)t_n>1/3$ if $f(n)=0$ and $(n+1)t_n\le 1/4$ if $f(n)=3$.
-Knowing $t_n$ thus determines $f(n)$ and then $t_{n+1}$. Starting at
-$t_0=e(f)$ recovers every entry of $f$, so $e$ is injective on $C$.
+*Closedness.* Because every Euclidean open set is open in $M$, the identity map $M \to \mathbb{R}$
+into the Euclidean real line is continuous, and $e$ is continuous into the Euclidean real line.
+Hence the map $(x, f) \mapsto x - e(f)$ from $M \times \mathbb{N}^{\mathbb{N}}$ to $\mathbb{R}$
+(with the Euclidean topology) is continuous, so $\{(x, f) : x = e(f)\}$ is closed in
+$M \times \mathbb{N}^{\mathbb{N}}$. Intersecting with the closed set $M \times C$ shows that $G$
+is closed in $M \times \mathbb{N}^{\mathbb{N}}$.
 
-Each $e(f)$ is irrational and therefore isolated in the Michael line.
-Restricting the first coordinate to $\{e(f)\}$ isolates $(e(f),f)$ in $G$.
-Finally, the two choices at each coordinate give $|G|=|C|=\mathfrak c$.
+*Injectivity of $e$ on $C$.* For $f \in C$, let $t_n(f)$ be the tails defined in
+[the Engel series result](results/engel-series.md), which satisfy $t_0(f) = e(f)$,
+$0 < t_{n+1}(f) \le 1/2$, and
+$$t_n(f) = \frac{1 + t_{n+1}(f)}{(n + 1)(f(n) + 3)}.$$
+Multiplying by $n + 1$ gives $(n + 1) t_n(f) = (1 + t_{n+1}(f))/(f(n) + 3)$. If $f(n) = 0$, this
+exceeds $1/3$; if $f(n) = 3$, it is at most $(3/2)/6 = 1/4$. Since $1/4 < 1/3$, knowing $t_n(f)$
+uniquely determines $f(n)$ and therefore also $t_{n+1}(f) = (n + 1)(f(n) + 3) t_n(f) - 1$. By
+induction starting from $t_0(f) = e(f)$, the value $e(f)$ determines every entry of $f$, so $e$ is
+injective on $C$.
+
+*Discreteness and cardinality.* Every value $e(f)$ is irrational and hence isolated in $M$. By
+injectivity of $e$ on $C$, the open set $\{e(f)\} \times \mathbb{N}^{\mathbb{N}}$ meets $G$ only
+at $(e(f), f)$, so $G$ is discrete. Finally, $|G| = |C| = 2^{\aleph_0} = \mathfrak{c}$.
 $\blacksquare$

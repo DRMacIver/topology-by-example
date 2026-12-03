@@ -37,16 +37,18 @@ infinitely many $n$.
   $U_m$ be the set of points $y$ having an open neighbourhood that contains
   $x_n$ for no $n \ge m$. Each $U_m$ is open and $U_0 \subseteq U_1 \subseteq \cdots$.
   The $U_m$ cover $X$, since every point has a neighbourhood containing only
-  finitely many terms. A finite subfamily is contained in a single $U_m$, which
-  does not contain $x_m$. So the countable open cover $\{U_m\}$ has no finite
-  subcover.
-- Conversely, suppose that the countable open cover $U_0, U_1, \dots$ has no
-  finite subcover, and choose $x_n \notin U_0 \cup \dots \cup U_n$. A point $y$
-  lies in some $U_m$, which is a neighbourhood of $y$ containing $x_n$ for no
-  $n \ge m$; so $y$ is not a cluster point of $(x_n)$.
+  finitely many terms. The union of any finite subfamily is contained in a
+  single $U_m$ (using $U_0$ for the empty subfamily), which does not contain
+  $x_m$. So the countable open cover $\{U_m\}$ has no finite subcover.
+- Conversely, suppose that a countable open cover of $X$ has no finite
+  subcover. Such a cover cannot be finite, so it can be enumerated as
+  $U_0, U_1, \dots$. For each $n$ choose $x_n \notin U_0 \cup \dots \cup U_n$.
+  A point $y \in X$ lies in some $U_m$, which is a neighbourhood of $y$
+  containing $x_n$ for no $n \ge m$; so $y$ is not a cluster point of $(x_n)$.
 
-Equivalently, every countable family of closed sets with the finite
-intersection property has a nonempty intersection: pass to complements.
+Equivalently, every countable family of closed sets with the
+[finite intersection property](compact.md) has nonempty intersection: pass to
+complements.
 
 ## Conventions
 
@@ -54,13 +56,9 @@ intersection property has a nonempty intersection: pass to complements.
 - The condition that every infinite subset has an accumulation point is
   [limit point compactness](limit-point-compact.md).
   [Countably compact spaces are limit point compact](../theorems/countably-compact-implies-limit-point-compact.md),
-  and in a T₁ space the two properties agree. Indeed, let $(x_n)$ be a sequence
-  without a cluster point in a T₁ space. No value occurs for infinitely many
-  $n$, so the set $A$ of values is infinite. If $y$ were an accumulation point
-  of $A$, every neighbourhood of $y$ would contain infinitely many points of
-  $A$ (remove the finitely many others, a closed set, from the neighbourhood),
-  hence $x_n$ for infinitely many $n$, and $y$ would be a cluster point. In
-  general the two differ: $\mathbb{N} \times \{0, 1\}$, with the open sets
-  $U \times \{0, 1\}$ for $U \subseteq \mathbb{N}$, is limit point compact,
-  since $(n, 1 - i)$ is an accumulation point of any set containing $(n, i)$,
-  but the cover by the sets $\{n\} \times \{0, 1\}$ has no finite subcover.
+  and [limit point compact T₁ spaces are countably compact](../theorems/t1-limit-point-compact-implies-countably-compact.md),
+  so the two properties agree for T₁ spaces. In general they differ:
+  $\mathbb{N} \times \{0, 1\}$, with the open sets $U \times \{0, 1\}$ for
+  $U \subseteq \mathbb{N}$, is limit point compact, since $(n, 1 - i)$ is an
+  accumulation point of any set containing $(n, i)$, but the countable open
+  cover by the sets $\{n\} \times \{0, 1\}$ has no finite subcover.

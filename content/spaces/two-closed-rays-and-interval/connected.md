@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosedRealRaySums.not_preconnected_space
 ---
 ## Proof
 
-A ray component and its nonempty complement are disjoint open sets covering the space. $\blacksquare$
+The first closed ray $[0, \infty)$ and its complement $I \sqcup [0, \infty)$ are disjoint nonempty open subsets whose union is the whole space, so the space is not connected. $\blacksquare$

@@ -18,20 +18,30 @@ references:
 ---
 ## Definition
 
-Let $H=\ell^2(\mathbb N,\mathbb R)$ consist of the real sequences $x$ for
-which $\sum_i x_i^2$ is finite. Give $H$ the weakest topology making
-every norm-continuous linear functional $H\to\mathbb R$ continuous.
+Let $H = \ell^2(\mathbb{N}, \mathbb{R})$ be the real Hilbert space of real
+sequences $x = (x_i)_{i \in \mathbb{N}}$ with $\sum_{i=0}^\infty x_i^2 < \infty$,
+equipped with the inner product $\langle a, b \rangle = \sum_{i=0}^\infty a_i b_i$
+and norm $\lVert x \rVert = \langle x, x \rangle^{1/2}$. Give $H$ the *weak
+topology*, the coarsest topology making every norm-continuous linear
+functional $H \to \mathbb{R}$ continuous.
+
 By the [Riesz correspondence](results/riesz-correspondence.md), a basic
-neighbourhood of $x$ is specified by finitely many vectors
-$u_1,\ldots,u_m\in H$ and a number $\varepsilon>0$. It consists of the
-vectors $y$ satisfying $|\langle y-x,u_j\rangle|<\varepsilon$ for each $j$,
-where $\langle a,b\rangle=\sum_i a_i b_i$.
+weak neighbourhood of $x \in H$ is specified by finitely many vectors
+$u_1, \dots, u_m \in H$ and a real number $\varepsilon > 0$; it consists
+of the vectors $y \in H$ satisfying $|\langle y - x, u_j \rangle| < \varepsilon$
+for every $j = 1, \dots, m$.
 
 ## Description
 
-The closed norm balls are [weakly compact](results/compact-balls.md),
-yet each has [empty weak interior](second-category.md). The space is
-[hereditarily Lindelöf](hereditarily-lindelof.md) and
-[regular](regular.md). Its [failure of sequentiality](sequential.md)
-distinguishes the weak topology on the whole space from
+The closed norm balls of $H$ are [weakly compact](results/compact-balls.md)
+(making the space [σ-compact](sigma-compact.md)), yet each has empty weak
+interior, so the space is [meagre (not of second category)](second-category.md).
+It is [regular](regular.md), [separable](separable.md),
+[hereditarily Lindelöf](hereditarily-lindelof.md),
+[submetrizable](submetrizable.md), [arc connected](arc-connected.md) and
+[locally arc connected](locally-arc-connected.md), and has
+[cardinality $\mathfrak{c}$](cardinality-c.md). It is
+[not sequential](sequential.md) (and therefore
+[not linearly orderable](linearly-orderable.md)), which distinguishes the
+weak topology on the whole space from
 [coordinatewise convergence](results/coordinate-topology.md).

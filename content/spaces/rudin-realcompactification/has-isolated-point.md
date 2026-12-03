@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-Every ordinal of uncountable cofinality is at least $\omega_1$. Consequently the box $(0,x]$ at the constant point $x(n)=\omega_1$ contains just $x$. $\blacksquare$
+Every coordinate of every point $y \in Y$ has uncountable cofinality and hence satisfies $y(n) \ge \omega_1$. Let $x \in Y$ be the constant function $x(n) = \omega_1$ for all $n \ge 1$. Then every $y \in (0, x]$ satisfies $\omega_1 \le y(n) \le \omega_1$ for all $n \ge 1$, so the open box $(0, x]$ is the singleton $\{x\}$. $\blacksquare$

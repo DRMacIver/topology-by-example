@@ -9,14 +9,19 @@ references:
 ---
 ## Statement
 
-Any two [composants](composants-dense.md) of an indecomposable continuum
+Any two [composants](composants-dense.md) of an indecomposable space (a space
+that cannot be written as the union of two proper compact connected subsets)
 are equal or disjoint.
 
 ## Proof
 
-Sharing a proper subcontinuum is a symmetric relation. It is also
-transitive. If proper subcontinua $A,B$ contain $x,y$ and $y,z$,
-respectively, then $A\cup B$ is compact and connected. Indecomposability
-makes this union proper, so it contains $x,z$ in one proper subcontinuum.
-If $w\in C(x)\cap C(y)$, transitivity in both directions gives
-$C(x)=C(y)$. $\blacksquare$
+The relation "$y \in C(x)$" (there exists a proper compact connected subset
+containing $x$ and $y$) is symmetric. It is also transitive: if $A$ and $B$
+are proper compact connected subsets containing $x, y$ and $y, z$ respectively,
+then $A \cup B$ is compact and connected (since $y \in A \cap B$), and
+indecomposability ensures $A \cup B \ne X$, so $z \in C(x)$.
+
+If $w \in C(x) \cap C(y)$, then for every $u \in C(x)$, symmetry and
+transitivity give $u \in C(x) \implies u \in C(w) \implies u \in C(y)$, so
+$C(x) \subseteq C(y)$; exchanging the roles of $x$ and $y$ gives
+$C(y) \subseteq C(x)$, hence $C(x) = C(y)$. $\blacksquare$

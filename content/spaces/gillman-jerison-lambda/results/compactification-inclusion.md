@@ -8,8 +8,8 @@ references:
 ---
 ## Statement
 
-The [compactification homeomorphism](compactification.md) sends the canonical image of each $x\in\Lambda$ in $\beta\Lambda$ to its ambient image in $\beta\mathbb R$.
+The [compactification homeomorphism](compactification.md) $\beta\Lambda \to \beta\mathbb{R}$ sends the canonical image of each $x \in \Lambda$ in $\beta\Lambda$ to $x \in \beta\mathbb{R}$.
 
 ## Proof
 
-The homeomorphism is constructed by extending the ambient inclusion of Λ. Its defining extension equation gives the stated equality. $\blacksquare$
+The homeomorphism $\beta\Lambda \to \beta\mathbb{R}$ is defined as the unique continuous extension of the subspace inclusion $\Lambda \hookrightarrow \beta\mathbb{R}$, so by definition it sends the canonical image of each $x \in \Lambda$ in $\beta\Lambda$ to $x \in \beta\mathbb{R}$. $\blacksquare$

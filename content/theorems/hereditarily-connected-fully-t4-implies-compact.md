@@ -13,10 +13,21 @@ Every [hereditarily connected](../properties/hereditarily-connected.md)
 
 ## Proof
 
-The empty space is compact. Otherwise fix a point $x$, and take an open
-point-star refinement of an arbitrary open cover. The open sets are linearly
-ordered by inclusion. Given any point $y$, choose refinement members containing
-$x$ and $y$. One contains the other, so the larger contains both points.
-Consequently the point-star at $x$ is the whole space. It lies in a member of
-the original cover, which therefore covers the whole space by itself.
+If $X$ is empty, it is compact. Otherwise, fix a point $x \in X$ and let
+$\mathcal{U}$ be an open cover of $X$. By the
+[point-star form of full T₄](../properties/fully-t4.md), $\mathcal{U}$ has an
+open point-star refinement $\mathcal{V}$.
+
+In a hereditarily connected space, the open sets are linearly ordered by
+inclusion: if two open sets $A$ and $B$ satisfied $a \in A \setminus B$ and
+$b \in B \setminus A$, then $\{a\}$ and $\{b\}$ would be disjoint nonempty
+relatively open sets covering the subspace $\{a, b\}$, contradicting
+connectedness of $\{a, b\}$.
+
+Now let $y \in X$ be arbitrary, and choose $V_x, V_y \in \mathcal{V}$ with
+$x \in V_x$ and $y \in V_y$. One of $V_x$ and $V_y$ contains the other, so the
+larger set belongs to $\mathcal{V}$ and contains both $x$ and $y$. Hence the
+point-star of $x$ in $\mathcal{V}$ is all of $X$. Because $\mathcal{V}$ is a
+point-star refinement of $\mathcal{U}$, this point-star lies in a single member
+of $\mathcal{U}$, which therefore covers $X$ by itself. Thus $X$ is compact.
 $\blacksquare$

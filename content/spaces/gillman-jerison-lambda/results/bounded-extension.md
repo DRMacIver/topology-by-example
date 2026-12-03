@@ -8,8 +8,8 @@ references:
 ---
 ## Statement
 
-Every bounded function $f:\mathbb N\to\mathbb R$ extends to a continuous $g:\Lambda\to\mathbb R$ with $|g(x)|\le\sup_n|f(n)|$ for every $x\in\Lambda$.
+Every bounded function $f : \mathbb{N} \to \mathbb{R}$ extends to a continuous function $g : \Lambda \to \mathbb{R}$ with $|g(x)| \le \sup_{n \in \mathbb{N}} |f(n)|$ for every $x \in \Lambda$.
 
 ## Proof
 
-Tietze’s theorem extends $f$ from the closed discrete subset $\mathbb N$ to a continuous real function on $\mathbb R$ with the same supremum norm. Regard it as a map into the compact interval determined by that norm, extend to $\beta\mathbb R$, and restrict to Λ. The interval-valued extension retains the bound. $\blacksquare$
+Let $M = \sup_{n \in \mathbb{N}} |f(n)|$. Since $\mathbb{N}$ is a closed discrete subset of the normal space $\mathbb{R}$, the Tietze extension theorem extends $f$ to a continuous function $f_1 : \mathbb{R} \to [-M, M]$. Because $[-M, M]$ is compact and Hausdorff, $f_1$ extends continuously to $\beta\mathbb{R}$, and restricting this extension to $\Lambda$ yields a continuous function $g : \Lambda \to [-M, M]$ extending $f$. $\blacksquare$

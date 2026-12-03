@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-The added-point set is closed and discrete, and its complement is the countable set of natural points. The space is T₁, so the [closed-discrete-remainder criterion](../../theorems/closed-discrete-countable-complement-implies-countably-metacompact.md) applies. $\blacksquare$
+The set $P$ of added points is closed (its complement $\mathbb{N}$ is open) and discrete (each basic neighbourhood $\{p_A\} \cup A$ meets $P$ only at $p_A$), and its complement $\mathbb{N}$ is countable. The space is [Hausdorff](t2.md), hence T₁, so the [closed discrete remainder criterion](../../theorems/closed-discrete-countable-complement-implies-countably-metacompact.md) yields countable metacompactness. $\blacksquare$

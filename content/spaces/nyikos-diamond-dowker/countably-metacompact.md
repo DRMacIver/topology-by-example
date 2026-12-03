@@ -8,12 +8,15 @@ references:
 ---
 ## Proof
 
-The increasing open sets $H_n$ cover $X$.
-Every closed set $F\subseteq H_n$ is countable. Otherwise some horizontal
-intersection of $F$ would be uncountable, and the
-[closure property](results/ladder-closure.md) would put a point of height at least
-$n$ in $F$.
+Every basic neighbourhood $V_r(\alpha, q)$ contains only points of height at
+most $q$, so the increasing finite-height subspaces $H_n$ ($n \in \mathbb{N}$)
+form a countable open cover of $X$. Every closed subset $F \subseteq H_n$ is
+countable: if $F$ were uncountable, its closure (which is $F$ itself) would
+contain an [upper-right rectangle](results/ladder-closure.md) $R(\lambda, k)$,
+which contains points of height at least $n$, contradicting $F \subseteq H_n$.
 
-Countable metacompactness would give closed sets $F_n\subseteq H_n$ whose union
-is $X$, by the [decreasing-closed-set criterion](../../theorems/countably-metacompact-decreasing-closed-sets.md).
-This would make $X$ countable, contradicting $|X|=\aleph_1$. $\blacksquare$
+If $X$ were countably metacompact, the
+[decreasing-closed-set criterion](../../theorems/countably-metacompact-decreasing-closed-sets.md)
+would yield closed sets $F_n \subseteq H_n$ ($n \in \mathbb{N}$) whose union is
+$X$. Each $F_n$ would be countable, making $X$ countable and contradicting
+$|X| = \aleph_1$. $\blacksquare$

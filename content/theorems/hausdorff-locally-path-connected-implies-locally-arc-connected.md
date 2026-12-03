@@ -14,7 +14,11 @@ Every [Hausdorff](../properties/t2.md),
 
 ## Proof
 
-For a point $x$ and an open neighbourhood $U$, the path component of $x$ in
-$U$ is open and path connected. It is Hausdorff as a subspace, hence
-[arc connected](hausdorff-path-connected-implies-arc-connected.md).
-These components form the required neighbourhood basis. $\blacksquare$
+Given a point $x \in X$ and an open neighbourhood $U$ of $x$, let $C$ be the
+path component of $x$ in $U$. Because $X$ is locally path connected, every
+point of $C$ has a path-connected open neighbourhood inside $U$, which must lie
+in $C$; thus $C$ is open and path connected. As a subspace of a Hausdorff
+space, $C$ is Hausdorff, hence
+[arc connected](hausdorff-path-connected-implies-arc-connected.md). These path
+components form a neighbourhood base of arc-connected open sets at $x$.
+$\blacksquare$

@@ -8,20 +8,14 @@ concerns:
 ---
 ## Statement
 
-Suppose each $x\in X$ is assigned an open neighbourhood $A_x$ and each
-point of $X$ belongs to $A_x$ for only finitely many indices $x$. If
-$q:X\to Y$ is a closed surjection, then $Y$ is metacompact.
+Suppose each $x \in X$ is assigned an open neighbourhood $A_x \subseteq X$ such that each point of $X$ belongs to $A_x$ for only finitely many $x \in X$. If $q : X \to Y$ is a closed surjection, then $Y$ is [metacompact](../properties/metacompact.md).
 
 ## Proof
 
-For $y\in Y$ let $O_y$ be the union of $A_x$ over all $x\in q^{-1}(y)$.
-This open set contains the entire fibre. Since $q$ is closed,
-$B_y=Y\setminus q(X\setminus O_y)$ is an open neighbourhood of $y$.
-Fix $z\in Y$ and $w\in q^{-1}(z)$. If $z\in B_y$, then $w\in O_y$,
-so there is some $x$ with $q(x)=y$ and $w\in A_x$. Only finitely many
-$x$ satisfy the latter condition. Thus $z$ belongs to only finitely many
-of the indexed sets $B_y$.
+For each $y \in Y$, put $O_y = \bigcup_{x \in q^{-1}(\{y\})} A_x$. Then $O_y$ is open in $X$ and contains the entire fibre $q^{-1}(\{y\})$. Since $q$ is a closed map, the set
+$$B_y = Y \setminus q(X \setminus O_y)$$
+is open in $Y$; moreover $y \in B_y$ because $q^{-1}(\{y\}) \subseteq O_y$.
 
-Given an open cover of $Y$, intersect each $B_y$ with one cover member
-containing $y$. These intersections form a point-finite open refinement.
-$\blacksquare$
+To see that every $z \in Y$ belongs to $B_y$ for only finitely many $y \in Y$, choose $w \in q^{-1}(\{z\})$ using surjectivity of $q$. Whenever $z \in B_y$, we have $q(w) = z \notin q(X \setminus O_y)$, so $w \in O_y$, and therefore $w \in A_x$ for some $x \in X$ with $q(x) = y$. Because $w \in A_x$ holds for only finitely many $x \in X$, only finitely many values $y = q(x)$ can occur.
+
+Now let $\mathcal{U}$ be any open cover of $Y$. For each $y \in Y$, pick $U_y \in \mathcal{U}$ containing $y$ and set $W_y = B_y \cap U_y$. Then $\{W_y : y \in Y\}$ is an open cover of $Y$ refining $\mathcal{U}$, and since each $z \in Y$ belongs to $B_y$ for only finitely many indices $y$, this refinement is point finite. $\blacksquare$

@@ -16,21 +16,12 @@ references:
 ---
 ## Statement
 
-Does [Duncan's space](../spaces/duncan-space/index.md) have a basis of sets that
-are both open and closed?
+Is [Duncan's space](../spaces/duncan-space/index.md)
+[zero-dimensional](../properties/zero-dimensional.md), that is, does it have a
+base of sets that are both open and closed?
 
 ## What is known
 
-It does not. [Every nonempty subset that is both open and closed contains a
-point of density one](../spaces/duncan-space/results/clopen-density-one.md),
-while the points of density less than one form an open set that contains
-[a point of density zero](../spaces/duncan-space/results/quadratic-density-zero.md).
-No set that is both open and closed contains that point and lies inside this
-open set, so Duncan's space is
-[not zero-dimensional](../spaces/duncan-space/zero-dimensional.md).
+It is [not zero-dimensional](../spaces/duncan-space/zero-dimensional.md). [Every nonempty clopen subset contains a point of density one](../spaces/duncan-space/results/clopen-density-one.md), whereas the points of density less than $1$ form an open set containing [a point of density zero](../spaces/duncan-space/results/quadratic-density-zero.md). No clopen set containing that point can lie inside this open set.
 
-A search on 1 December 2026 for Duncan's space,
-zero-dimensionality, and the numbered problem located no later resolution.
-The original Duncan articles were identified through publisher indexes, but
-their full texts were not available for this search, so it does not rule out
-an earlier answer.
+A search on 1 December 2026 for Duncan's space, zero-dimensionality, and the numbered problem located no later resolution. The original Duncan articles were identified through publisher indexes, but their full texts were not available for this search, so it does not rule out an earlier answer.

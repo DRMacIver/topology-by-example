@@ -9,15 +9,12 @@ references:
 ---
 ## Statement
 
-Every sigma compact space is [Hurewicz](selection-principles.md).
+Every [$\sigma$-compact](../properties/sigma-compact.md) space is [Hurewicz](selection-principles.md).
 
 ## Proof
 
-Write $X=\bigcup_n K_n$, where each $K_n$ is compact, and replace $K_n$ by $K_0\cup\cdots\cup K_n$ to make the sequence increasing.
-For open covers $\mathcal U_n$ having no finite subcover, choose finite $\mathcal F_n\subseteq\mathcal U_n$ covering $K_n$.
-Each $x\in X$ belongs to $\bigcup\mathcal F_n$ for all sufficiently large $n$.
-None of these unions equals $X$.
+Let $X$ be a $\sigma$-compact space, and write $X = \bigcup_{n \in \mathbb{N}} K_n$ with each $K_n$ compact. Replacing $K_n$ by $K_0 \cup \dots \cup K_n$, we may assume that $K_0 \subseteq K_1 \subseteq \dots$ is an increasing sequence of compact subsets covering $X$.
 
-Their family is infinite: if there were only finitely many distinct unions, choose a point outside each; eventual membership of these finitely many points in the unions gives a contradiction.
-For any fixed $x$, all unions omitting it occur among finitely many initial indices.
-Thus the family of unions is a $\gamma$-cover. $\blacksquare$
+Let $(\mathcal{U}_n)_{n \in \mathbb{N}}$ be a sequence of open covers of $X$ such that no $\mathcal{U}_n$ has a finite subcover. For each $n \in \mathbb{N}$, compactness of $K_n$ gives a finite subfamily $\mathcal{F}_n \subseteq \mathcal{U}_n$ covering $K_n$. Set $V_n = \bigcup \mathcal{F}_n$ and $\mathcal{V} = \{V_n : n \in \mathbb{N}\}$. Each $V_n$ is open, and $V_n \ne X$ because $\mathcal{U}_n$ has no finite subcover. Moreover, every point $x \in X$ belongs to $K_m$ for some $m$, and hence $x \in V_n$ for all $n \ge m$.
+
+In particular, $\mathcal{V}$ covers $X$ and is infinite: if $\mathcal{V}$ were finite, we could choose a point $x_V \in X \setminus V$ for each $V \in \mathcal{V}$, and then for sufficiently large $n$ the set $V_n \in \mathcal{V}$ would contain all of the finitely many points $x_V$, contradicting $x_{V_n} \notin V_n$. Finally, for any $x \in X$, choosing $m$ so that $x \in V_n$ for all $n \ge m$ ensures that every member of $\mathcal{V}$ omitting $x$ lies in $\{V_0, \dots, V_{m-1}\}$, a finite set. Therefore $\mathcal{V}$ is an open $\gamma$-cover of $X$. $\blacksquare$

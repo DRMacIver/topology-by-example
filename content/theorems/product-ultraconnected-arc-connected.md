@@ -22,23 +22,46 @@ then $X\times Y$ is arc connected.
 
 ## Proof
 
-The hypotheses on $Y$ imply that it has at least two points. Consider distinct
-endpoints $(x,i)$ and $(y,j)$. If $i\ne j$, choose an injective path from $i$ to
-$j$ in $Y$ and any path from $x$ to $y$ in $X$, using
-[path connectedness of ultraconnected spaces](ultraconnected-implies-path-connected.md).
-Their product is injective because its second coordinate is injective.
+Because $Y$ is not totally path disconnected, it admits a nonconstant path and
+therefore has at least two points. Let $(x, i)$ and $(y, j)$ be distinct points
+of $X \times Y$.
 
-If $i=j$, then $x\ne y$. Ultraconnectedness gives a point
-$z\in\overline{\{x\}}\cap\overline{\{y\}}$. Choose $w\ne i$ in $Y$ and an
-injective path $p$ from $i$ to $w$. Traverse $p$ with first coordinate $x$
-until the last point, where the first coordinate is $z$. Then traverse $p$
-backwards with first coordinate $y$ except at the initial point, where it is
-$z$. Each first-coordinate map is continuous: any open set containing $z$
-contains both $x$ and $y$, and the preimages of all other open sets are either
-empty or an interval missing the relevant endpoint.
+*Case $i \ne j$.* Because $Y$ is arc connected, there is an injective
+continuous path $p : I \to Y$ from $i$ to $j$. Because $X$ is ultraconnected, it
+is [path connected](ultraconnected-implies-path-connected.md), so there is a
+continuous path $q : I \to X$ from $x$ to $y$. Then $t \mapsto (q(t), p(t))$ is
+a continuous path in $X \times Y$ from $(x, i)$ to $(y, j)$, and it is
+injective because its second coordinate $p$ is injective.
 
-Each product path is injective because its second coordinate is injective.
-The two paths meet only at $(z,w)$: away from their shared endpoint their first
-coordinates are the distinct points $x$ and $y$, while the second coordinate
-equals $w$ only at that endpoint. Their concatenation is therefore an
-injective path from $(x,i)$ to $(y,i)$. $\blacksquare$
+*Case $i = j$.* Then $x \ne y$. Because $X$ is ultraconnected, the nonempty
+closed sets $\overline{\{x\}}$ and $\overline{\{y\}}$ meet at some point
+$z \in \overline{\{x\}} \cap \overline{\{y\}}$. Because $Y$ has at least two
+points, choose $w \in Y \setminus \{i\}$ and an injective continuous path
+$p : I \to Y$ from $i$ to $w$. Define $\alpha = (q, r) : I \to X \times Y$ by
+$$
+q(t) = \begin{cases}
+x & \text{if } 0 \le t < \tfrac{1}{2}, \\
+z & \text{if } t = \tfrac{1}{2}, \\
+y & \text{if } \tfrac{1}{2} < t \le 1,
+\end{cases}
+\qquad
+r(t) = \begin{cases}
+p(2t) & \text{if } 0 \le t \le \tfrac{1}{2}, \\
+p(2 - 2t) & \text{if } \tfrac{1}{2} \le t \le 1.
+\end{cases}
+$$
+
+The second coordinate $r$ is continuous because the two formulas agree at
+$t = \tfrac{1}{2}$ (both equal $w$). To see that $q$ is continuous, let
+$U \subseteq X$ be open. If $z \in U$, then $z \in \overline{\{x\}} \cap \overline{\{y\}}$
+forces $x \in U$ and $y \in U$, so $q^{-1}(U) = I$; if $z \notin U$, then
+$q^{-1}(U)$ is one of $\emptyset$, $[0, \tfrac{1}{2})$, $(\tfrac{1}{2}, 1]$, or
+$[0, \tfrac{1}{2}) \cup (\tfrac{1}{2}, 1]$, all of which are open in $I$. Hence
+$\alpha$ is a continuous path from $(x, i)$ to $(y, i)$.
+
+Finally, $\alpha$ is injective. Since $p$ is injective, $r$ is injective on
+$[0, \tfrac{1}{2})$ and on $(\tfrac{1}{2}, 1]$, and $r(t) = w$ holds only at
+$t = \tfrac{1}{2}$, so $\alpha(\tfrac{1}{2}) = (z, w)$ is not attained
+elsewhere. Any $s \in [0, \tfrac{1}{2})$ and $t \in (\tfrac{1}{2}, 1]$ have
+distinct first coordinates $q(s) = x \ne y = q(t)$. Thus $X \times Y$ is arc
+connected. $\blacksquare$

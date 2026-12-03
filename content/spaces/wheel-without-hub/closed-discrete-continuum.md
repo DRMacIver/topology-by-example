@@ -3,7 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.WheelWithoutHub.exists_closed_discrete_continuum_le
 ---
-The set $C=\{z:|z|=1/2\}$ is closed because the radial coordinate is continuous.
-For $z\in C$, the open radial interval in the direction $2z$ meets $C$ only
-at $z$, so $C$ is discrete. Radial scaling identifies its underlying set with
-the unit circle, which has cardinality $\mathfrak c$. $\blacksquare$
+The middle circle $C = \{z \in X : |z| = 1/2\}$ is closed in $X$ because the
+modulus $z \mapsto |z|$ is Euclidean continuous and therefore continuous in
+the finer wheel topology. For each $z \in C$, the open radial interval
+$\{r(2z) : 0 < r < 1\}$ in direction $2z$ is open in $X$ and meets $C$ only
+at $z$, so $C$ is discrete. Scaling by $1/2$ identifies the unit circle with
+$C$, giving $|C| = \mathfrak{c}$. $\blacksquare$

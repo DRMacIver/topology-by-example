@@ -8,29 +8,44 @@ references:
 ## Statement
 
 Every nondegenerate subcontinuum of $D_\omega$ contains a branch point.
-In particular, branch points are dense in every nondegenerate arc.
 
 ## Proof
 
-Let $C$ be such a subcontinuum. Some coordinate image $C_n\subseteq X_n$
-is nondegenerate; otherwise all coordinate functions would be constant
-on $C$, making $C$ a singleton. Every later coordinate image is then
-nondegenerate as well.
+Let $C \subseteq D_\omega$ be a nondegenerate subcontinuum (a compact
+connected subset with at least two points), and for each $m \in \mathbb{N}$
+let $C_m \subseteq X_m$ be the image of $C$ under the $m$-th coordinate
+projection. Since $C$ has at least two points, some $C_n$ is nondegenerate.
+Because $f_m(C_{m+1}) = C_m$, every $C_m$ with $m \ge n$ is also
+nondegenerate.
 
-A connected subset of one interval attachment with nondegenerate
-projection contains the retained copy of every projected point.
-The only point requiring proof is the attachment center: if the subset
-meets the positive new interval and projects to another point, the
-two closed pieces force it to contain their common center.
-Iteration shows that the forward retained copy of $C_n$ belongs to
-every later coordinate image. Compactness of $C$ then puts the full
-retained copy $\iota_n(C_n)$ inside $C$.
+We first show that for every $m \ge n$ and every $y \in C_m$, the retained
+point $(y, 0)$ lies in $C_{m+1}$. If $y \ne p_m$, the fibre $f_m^{-1}(y)$
+is the singleton $\{(y, 0)\}$, so $(y, 0) \in C_{m+1}$. If $y = p_m$ and
+$(p_m, 0) \notin C_{m+1}$, then $C_{m+1}$ splits into the two closed
+subsets $C_{m+1} \cap (X_m \times \{0\})$ and
+$C_{m+1} \cap (\{p_m\} \times I)$, which are disjoint because
+$(X_m \times \{0\}) \cap (\{p_m\} \times I) = \{(p_m, 0)\}$ and
+$(p_m, 0) \notin C_{m+1}$. Since $C_m = f_m(C_{m+1})$ contains both
+$p_m$ and another point, both pieces are nonempty, contradicting the
+connectedness of $C_{m+1}$.
 
-The rational ports of $X_n$ meet every nondegenerate subcontinuum:
-its compact arc cover and the
-[rational-coordinate density theorem](../../../theorems/countable-linear-cover-continuumwise-dense.md)
-give this directly.
-Choose such a port in $C_n$. Its retained image belongs to $C$ and
-to $P$, so it is a [branch point](branch-points.md).
-Applying this result to each closed subarc proves density along arcs.
-$\blacksquare$
+By induction, for every $y \in C_n$ and every $m \ge n$, the $m$-th
+coordinate of $\iota_n(y)$ lies in $C_m$. Every basic open neighbourhood of
+$\iota_n(y)$ in $\prod_{m \ge 0} X_m$ restricts only coordinates $m \le M$
+for some $M \ge n$; choosing $z \in C$ whose $M$-th coordinate equals that
+of $\iota_n(y)$ makes $z$ agree with $\iota_n(y)$ in every coordinate
+$m \le M$ by compatibility with the bonding projections $f_m$, so $z$ lies
+in the neighbourhood. Because $C$ is compact (hence closed in the Hausdorff
+product $\prod_{m \ge 0} X_m$), this gives $\iota_n(y) \in C$. Thus
+$\iota_n(C_n) \subseteq C$.
+
+Each finite stage $X_n$ is covered by finitely many copies of $I$ (the
+initial interval and the $n$ attached intervals) on which the ports $q_n$
+include all rational points. By the
+[rational-coordinate density theorem](../../../theorems/countable-linear-cover-continuumwise-dense.md),
+the nondegenerate subcontinuum $C_n$ contains some port $q_n(i)$. Its
+retained image $\iota_n(q_n(i))$ lies in $\iota_n(C_n) \subseteq C$ and in
+$P$, so it is a [branch point](branch-points.md). $\blacksquare$
+
+In particular, applying this result to every closed subarc shows that the
+branch points are dense in every nondegenerate arc of $D_\omega$.

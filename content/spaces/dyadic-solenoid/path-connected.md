@@ -3,8 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.DyadicSolenoid.not_pathPreconnectedSpace
 ---
-The space is a nondegenerate compact second countable Hausdorff
-[indecomposable continuum](results/indecomposable.md). Such a space is
-[not path connected](../../theorems/indecomposable-not-path-connected.md):
-every path stays in one composant, and every composant is proper.
+The dyadic solenoid $\Sigma_2$ is a nondegenerate [compact](compact.md),
+[connected](connected.md), [second countable](second-countable.md), Hausdorff (being
+[metrizable](metrizable.md)), [indecomposable](results/indecomposable.md) space, and is
+therefore [not path connected](../../theorems/indecomposable-not-path-connected.md).
 $\blacksquare$

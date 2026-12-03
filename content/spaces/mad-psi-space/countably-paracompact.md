@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-The added-point set is closed and discrete and contains a point for each infinite binary sequence, so its cardinality is at least $\mathfrak c$. The space is separable. Therefore the [closed discrete subspace obstruction](../../theorems/jones-lemma-countably-paracompact.md) rules out countable paracompactness. $\blacksquare$
+The set $P$ of added points is closed (its complement $\mathbb{N}$ is open) and discrete (each $\{p_A\} \cup A$ meets $P$ only at $p_A$), and contains one point for each infinite binary sequence, so $|P| \ge \mathfrak{c}$. The space is [separable](separable.md). By the theorem that [a separable space with a closed discrete subspace of size continuum is not countably paracompact](../../theorems/jones-lemma-countably-paracompact.md), the space is not countably paracompact. $\blacksquare$

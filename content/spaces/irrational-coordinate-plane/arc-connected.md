@@ -3,4 +3,8 @@ value: true
 status: lean
 lean: instance
 ---
-Choose a point $(a,b)$ with both coordinates irrational. If $x$ is irrational, join $(x,y)$ first to $(x,b)$ by a vertical segment and then to $(a,b)$ by a horizontal segment. Both segments lie in $X$. If $y$ is irrational, use the horizontal segment to $(a,y)$ followed by the vertical segment to $(a,b)$. Each nonconstant segment is an arc. Joining by arcs is transitive in a Hausdorff space, so any two points are joined by an arc. $\blacksquare$
+Fix a point $(a, b) \in X$ with both coordinates irrational. For any point $(x, y) \in X$:
+- if $x$ is irrational, the vertical segment from $(x, y)$ to $(x, b)$ and the horizontal segment from $(x, b)$ to $(a, b)$ lie entirely in $X$;
+- if $y$ is irrational, the horizontal segment from $(x, y)$ to $(a, y)$ and the vertical segment from $(a, y)$ to $(a, b)$ lie entirely in $X$.
+
+Each nondegenerate line segment is an arc. Because [joining by arcs is transitive in a Hausdorff space](../../theorems/joining-arcs-in-hausdorff-spaces.md), every point of $X$ is joined by an arc to $(a, b)$ (or coincides with it), and hence any two distinct points of $X$ are joined by an arc. $\blacksquare$

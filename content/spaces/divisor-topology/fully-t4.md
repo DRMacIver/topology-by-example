@@ -3,8 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.DivisorTopology.not_fullyT4Space
 ---
-The finite open sets $U_n$ of divisors of $n$, for $n\geq2$, cover the space.
-In any open refinement, every member containing an even integer also contains
-$2$. Thus the point-star at $2$ contains every even integer. It cannot lie in
-any of the finite sets $U_n$, so no open point-star refinement exists.
-$\blacksquare$
+The finite basic open sets $U_n$ ($n \ge 2$) form an open cover of $X$. In any open refinement
+$\mathcal{V}$ of this cover, every member containing an even integer also contains its divisor
+$2$. Hence the star of $2$ with respect to $\mathcal{V}$ (the union of all sets in
+$\mathcal{V}$ containing $2$) contains every even integer in $X$, and therefore cannot be
+contained in any finite set $U_n$. Thus no open point-star refinement of $\{U_n : n \ge 2\}$
+exists, so $X$ is not fully T₄. $\blacksquare$

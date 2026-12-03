@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.metrizable_original
 ---
 ## Proof
 
-The space inherits the usual metric from the real line. $\blacksquare$
+As a subspace of $\mathbb{R}$, the space inherits the Euclidean metric. $\blacksquare$

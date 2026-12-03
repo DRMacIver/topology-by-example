@@ -13,7 +13,10 @@ it has one or two points.
 
 ## Proof
 
-For each $p\in X$, the complement of $p$ is connected by hereditary connectedness.
-It is therefore totally disconnected exactly when it has at most one point. Since
-$X$ is connected, $p$ is then a dispersion point. Such a point exists precisely
-when $X$ has one or two points. $\blacksquare$
+A point $p \in X$ is a dispersion point if and only if $X$ is connected and
+$X \setminus \{p\}$ is [totally disconnected](../properties/totally-disconnected.md).
+Because $X$ is hereditarily connected, both $X$ and $X \setminus \{p\}$ are
+connected; hence $X \setminus \{p\}$ is totally disconnected if and only if it
+has at most one point. Thus $p \in X$ is a dispersion point if and only if
+$X \setminus \{p\}$ has at most one point, and such a point $p \in X$ exists if
+and only if $X$ has one or two points. $\blacksquare$

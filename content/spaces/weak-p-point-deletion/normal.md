@@ -2,6 +2,6 @@
 value: unknown
 problem: weak-p-point-deletion-normality
 ---
-The [normality question](../../problems/weak-p-point-deletion-normality.md) is recorded separately. The known failure of complete normality does not decide it.
+The [normality question](../../problems/weak-p-point-deletion-normality.md) is recorded separately; the failure of [complete normality](completely-normal.md) does not decide it.
 
-Under the continuum hypothesis, it is [not normal](../../theorems/ch-puncture-nonnormality.md).
+Under [the continuum hypothesis](../../axioms/ch.md), $X$ is [not normal](../../theorems/ch-puncture-nonnormality.md).

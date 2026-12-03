@@ -13,7 +13,10 @@ $b\in\overline{\{a\}}$ and $d\in\overline{\{c\}}$. Then $X$ is not
 
 ## Proof
 
-Every relatively open neighbourhood of $b$ in $\{a,b\}$ contains $a$, so
-this pair is connected. Similarly $\{c,d\}$ is connected. The two pairs
-are disjoint, which [rules out biconnectedness](disjoint-connected-subsets-of-biconnected.md).
+Because $b \in \overline{\{a\}}$, every relatively open neighbourhood of $b$ in
+$\{a, b\}$ contains $a$, so $\{a, b\}$ cannot be split into two disjoint
+nonempty relatively open sets and is therefore connected. Similarly,
+$\{c, d\}$ is connected. Since $a, b, c, d$ are distinct, $\{a, b\}$ and
+$\{c, d\}$ are disjoint two-point connected subsets of $X$, which
+[rules out biconnectedness](disjoint-connected-subsets-of-biconnected.md).
 $\blacksquare$

@@ -5,6 +5,6 @@ lean: instance
 references:
   - {source: steen-seebach-2e, locator: 'Examples 90–91, item 6'}
 ---
-The deleted corkscrew is a subspace of the
-[regular two-ended corkscrew](../tychonoff-corkscrew/regular.md).
-Regularity is inherited by subspaces. $\blacksquare$
+The deleted Tychonoff corkscrew is a subspace of the
+[regular Tychonoff corkscrew](../tychonoff-corkscrew/regular.md), and
+[regularity is inherited by subspaces](../../theorems/subspace-regular.md). $\blacksquare$

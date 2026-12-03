@@ -8,18 +8,10 @@ references:
 ---
 ## Statement
 
-Let $(X,\tau)$ be zero-dimensional, and let $R$ be a reflexive transitive
-relation whose graph is closed in $(X,\tau)\times(X,\tau)$.
-The [order refinement](order-refinement-character.md) $(X,\tau_R)$ is
-zero-dimensional.
+Let $(X, \tau)$ be a [zero-dimensional](../properties/zero-dimensional.md) space, and let $R$ be a reflexive transitive relation on $X$ whose graph is closed in $(X, \tau) \times (X, \tau)$. Then the [order refinement](order-refinement-character.md) $(X, \tau_R)$ is zero-dimensional.
 
 ## Proof
 
-Each initial set $I_x$ is clopen in $\tau_R$: closedness follows by taking
-the inverse image of the closed graph under $y\mapsto(y,x)$ and then
-passing to the finer topology; openness is part of the definition.
+For each $x \in X$, the initial set $I_x = \{y \in X : y R x\}$ is closed in $\tau$, being the preimage of the closed graph of $R$ under $y \mapsto (y, x)$, and hence closed in the finer topology $\tau_R$; it is also open in $\tau_R$ by definition, so $I_x$ is clopen in $\tau_R$.
 
-Intersect an old clopen local base at $x$ with $I_x$. The resulting sets
-are clopen in $\tau_R$, and the neighbourhood description of the order
-refinement shows that they form a local base at $x$. Thus the refined
-topology has a clopen base. $\blacksquare$
+Let $\mathcal{B}_x$ be a local base of $\tau$-clopen neighbourhoods of $x$. Because $\tau_R$ is finer than $\tau$, each set $B \cap I_x$ ($B \in \mathcal{B}_x$) is clopen in $\tau_R$. By the [neighbourhood description of $\tau_R$](order-refinement-character.md), every $\tau_R$-neighbourhood of $x$ contains $V \cap I_x$ for some $\tau$-neighbourhood $V$ of $x$, and hence contains $B \cap I_x$ for some $B \in \mathcal{B}_x$. Thus $(X, \tau_R)$ has a clopen base. $\blacksquare$

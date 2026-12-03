@@ -7,4 +7,5 @@ references:
 ---
 ## Proof
 
-Apply [hereditary separability](results/hereditarily-separable.md) to the whole space. $\blacksquare$
+By [hereditary separability](results/hereditarily-separable.md), every subspace
+of $X$ is separable; in particular, $X$ itself is separable. $\blacksquare$

@@ -20,7 +20,7 @@ is the segment
 $$A_n = \bigl\{t u_n : 2^{-(n + 1)} \le t \le 1\bigr\},$$
 and the **wheel with detached spokes** is
 $$W = \{o\} \cup \bigcup_{n \ge 0} A_n,$$
-where $o$ is the origin, with the subspace topology of the plane.
+where $o = (0, 0)$ is the origin (the *hub*), with the subspace topology of the plane.
 
 ## Description
 

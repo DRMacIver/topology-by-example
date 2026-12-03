@@ -10,19 +10,10 @@ references:
 ---
 ## Statement
 
-A product of nonempty metrizable spaces is normal if and only if at most
-countably many of its factors are noncompact.
+A product of nonempty metrizable spaces is [normal](../properties/normal.md) if and only if at most countably many of its factors are noncompact.
 
 ## Proof
 
-A metrizable space is countably compact if and only if it is compact.
-Indeed, metrizable spaces are paracompact, and a
-[countably compact paracompact space is compact](paracompact-countably-compact-implies-compact.md).
-The forward implication therefore follows from the
-[countable compactness obstruction](normal-products-countably-compact-factors.md).
+*At most countably many noncompact factors imply normality.* Partition the index set into the noncompact factors and the compact factors, so the product is homeomorphic to $Y \times K$, where $Y$ is the subproduct of the noncompact factors and $K$ is the subproduct of the compact factors. Because $Y$ is a countable (possibly empty or finite) product of metrizable spaces, $Y$ is metrizable and hence [paracompact](metrizable-implies-paracompact.md). By Tychonoff's theorem, $K$ is compact. Therefore $Y \times K$ is [paracompact](product-paracompact-compact.md). Since every metrizable space is Hausdorff, the product $Y \times K$ is Hausdorff as well, and a [paracompact Hausdorff space is normal](paracompact-t2-implies-normal.md).
 
-For the converse, split the product into the subproduct of noncompact
-factors and the subproduct of compact factors. The former is a countable
-product of metrizable spaces, hence metrizable and paracompact. The latter
-is compact Hausdorff. Their product is paracompact and Hausdorff, hence
-normal. $\blacksquare$
+*Normality implies at most countably many noncompact factors.* Every metrizable space is [paracompact](metrizable-implies-paracompact.md), and every [countably compact paracompact space is compact](paracompact-countably-compact-implies-compact.md), so a metrizable space is [countably compact](../properties/countably-compact.md) if and only if it is compact. If the product is normal, then by the [countable compactness criterion for normal products](normal-products-countably-compact-factors.md) all but at most countably many factors are countably compact, and hence compact. $\blacksquare$

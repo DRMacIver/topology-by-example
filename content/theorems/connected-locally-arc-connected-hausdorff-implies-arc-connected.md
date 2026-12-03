@@ -13,9 +13,6 @@ Every [connected](../properties/connected.md), [locally arc connected](../proper
 
 ## Proof
 
-Declare two points equivalent when they coincide or can be joined by an arc.
-An arc can be reversed, and [two arcs can be joined](joining-arcs-in-hausdorff-spaces.md),
-so this is an equivalence relation. Each point has an arc connected open
-neighbourhood contained in its class. Thus every class is open and its
-complement, a union of other classes, is open as well. Connectedness puts
-any two points in the same class. $\blacksquare$
+Let $X$ be a connected, locally arc connected Hausdorff space. Define a relation on $X$ by declaring $x \sim y$ if $x = y$ or there is an arc in $X$ from $x$ to $y$. The relation is reflexive by definition, symmetric because reversing the parameter $t \mapsto 1 - t$ reverses an arc, and transitive because $X$ is Hausdorff and [two arcs in a Hausdorff space can be joined](joining-arcs-in-hausdorff-spaces.md). Thus $\sim$ is an equivalence relation.
+
+For each $x \in X$, local arc connectedness gives an arc-connected neighbourhood $N$ of $x$, which contains an open neighbourhood $U$ of $x$. Every point of $U$ is equivalent to $x$, so every equivalence class is open in $X$. The complement of any equivalence class is a union of the remaining classes and is therefore also open. For any $x, y \in X$, the equivalence class of $x$ is a nonempty clopen subset of the connected space $X$, so it equals $X$ and contains $y$. Hence $X$ is arc connected. $\blacksquare$

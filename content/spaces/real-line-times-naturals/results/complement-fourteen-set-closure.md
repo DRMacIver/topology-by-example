@@ -7,27 +7,38 @@ references:
 ---
 ## Statement
 
-Let $A$ be the real subset giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md).
-Then $\mathbb R\setminus\overline A$ is homeomorphic to $\mathbb R\times\mathbb N$,
-where $\mathbb N$ has the discrete topology.
+Let $A$ be the subset of $\mathbb{R}$ giving
+[fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md).
+Then $\mathbb{R} \setminus \overline{A}$ is homeomorphic to
+$\mathbb{R} \times \mathbb{N}$, where $\mathbb{N}$ has the discrete topology.
 
 ## Proof
 
-The complementary components are the intervals
-$$\left(\frac1{n+2},\frac1{n+1}\right),\qquad n\in\mathbb N,$$
-together with
-$$(-\infty,0),\quad(1,2),\quad(4,9/2),\quad(9/2,5),\quad(6,7),\quad(8,\infty).$$
-To check that no interval is missing near zero, take $x\in(0,1]$ that is not
-a reciprocal. Since $1/(k+1)$ tends to zero, there is a least $k$ for which
-$1/(k+1)<x$. This index is positive. Its predecessor gives
-$1/(k+1)<x<1/k$, the second inequality being strict because $x$ is not a
-reciprocal. Thus $x$ lies in one of the displayed gaps. Away from $[0,1]$,
-the remaining intervals follow directly by complementing the closed intervals
-and the singleton in $\overline A$.
+By definition,
+$$A = \{1/n : n \ge 1\} \cup (2, 3) \cup (3, 4) \cup \{9/2\} \cup [5, 6] \cup \bigl(\mathbb{Q} \cap [7, 8)\bigr),$$
+so its closure in $\mathbb{R}$ is
+$$\overline{A} = \{0\} \cup \{1/n : n \ge 1\} \cup [2, 4] \cup \{9/2\} \cup [5, 6] \cup [7, 8].$$
+We claim that $\mathbb{R} \setminus \overline{A}$ is the disjoint union of the
+open intervals
+$$\left(\frac{1}{n + 2}, \frac{1}{n + 1}\right), \qquad n \in \mathbb{N},$$
+together with the six open intervals
+$$(-\infty, 0), \quad (1, 2), \quad (4, 9/2), \quad (9/2, 5), \quad (6, 7), \quad (8, \infty).$$
 
-All these intervals are pairwise disjoint and open in the real line, so their
-union has the topology of their disjoint sum. Each bounded open interval is
-homeomorphic to $\mathbb R$; translated or reflected logarithms give the same
-identification for the two open rays. There are countably infinitely many
-components. Enumerating them by $\mathbb N$ gives the desired homeomorphism.
+Every listed interval is disjoint from $\overline{A}$. Conversely, if
+$x \in \mathbb{R} \setminus \overline{A}$ lies outside $(0, 1]$, then $x$
+belongs to one of the six displayed intervals outside $[0, 1]$. If instead
+$x \in (0, 1] \setminus \overline{A}$, then $x$ is not of the form $1/m$ for
+any $m \ge 1$. Since $1/(k + 1) \to 0$, there is a least $k \in \mathbb{N}$
+with $1/(k + 1) < x$. Because $x \le 1 = 1/1$, this index satisfies $k \ge 1$,
+and minimality together with $x \ne 1/k$ gives $1/(k + 1) < x < 1/k$; setting
+$n = k - 1$ places $x$ in $(1/(n + 2), 1/(n + 1))$.
+
+These open intervals are pairwise disjoint and open in $\mathbb{R}$, so their
+union $\mathbb{R} \setminus \overline{A}$ carries the disjoint-sum topology.
+Each bounded open interval $(a, b)$ is homeomorphic to $\mathbb{R}$ (via an
+affine map onto $(-1, 1)$ followed by $t \mapsto t/(1 - |t|)$), and the two
+open rays $(-\infty, 0)$ and $(8, \infty)$ are homeomorphic to $\mathbb{R}$ via
+$x \mapsto \log(-x)$ and $x \mapsto \log(x - 8)$. Since there are countably
+infinitely many intervals, enumerating them by $\mathbb{N}$ produces a
+homeomorphism $\mathbb{R} \setminus \overline{A} \to \mathbb{R} \times \mathbb{N}$.
 $\blacksquare$

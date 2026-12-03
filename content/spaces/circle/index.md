@@ -34,8 +34,8 @@ a ball, and so such an arc.
 ## Description
 
 The circle is [compact](compact.md) and [metrizable](metrizable.md),
-[path connected](arc-connected.md) and
-[locally path connected](locally-arc-connected.md), like the
+[arc connected](arc-connected.md) and
+[locally arc connected](locally-arc-connected.md), like the
 [unit interval](../unit-interval/index.md). What separates the two is finer
 structure. A loop in the circle can wind around it, and the number of turns
 classifies loops up to homotopy:

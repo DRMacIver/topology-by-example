@@ -6,4 +6,4 @@ lean_proof: by exact TopologyByExample.SuslinLine.not_compactSpace required_pos_
 ---
 ## Proof
 
-A nonempty compact subset of an ordered space has a greatest point. The order on $S$ has no greatest point. $\blacksquare$
+Because $S$ has no greatest element, the open rays $\{x \in S : x < b\}$ for $b \in S$ cover $S$. Any finite subfamily $\{x \in S : x < b_1\}, \dots, \{x \in S : x < b_n\}$ omits $\max(b_1, \dots, b_n)$ (and the empty subfamily omits every point of the nonempty space $S$). Thus $S$ is not compact. $\blacksquare$

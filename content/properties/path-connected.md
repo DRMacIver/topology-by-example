@@ -44,11 +44,13 @@ both take the value $x_0$; it is a path from $x$ to $y$.
 
 ## Conventions
 
-- Some authors call a space *arc connected* when any two distinct points are
-  joined by an injective path, or by a path that is a homeomorphism onto its
-  image. Either property implies path connectedness, but not conversely: in the
-  two-point space $\{0, 1\}$ whose open sets are $\emptyset$, $\{1\}$ and
-  $\{0, 1\}$, the map sending $t < 1$ to $1$ and $1$ to $0$ is a path from $1$ to
-  $0$ (the preimages of the open sets are $\emptyset$, $[0, 1)$ and $[0, 1]$), so
-  the space is path connected, but no map from the infinite set $[0, 1]$ to a
+- A space is [arc connected](arc-connected.md) when any two distinct points are
+  joined by an injective path; some authors additionally require the path to be
+  a homeomorphism onto its image. Either property implies path connectedness
+  (see [arc connected spaces are path connected](../theorems/arc-connected-implies-path-connected.md)),
+  but not conversely: in the two-point space $\{0, 1\}$ whose open sets are
+  $\emptyset$, $\{1\}$ and $\{0, 1\}$, the map sending $t < 1$ to $1$ and $1$ to
+  $0$ is a path from $1$ to $0$ (the preimages of the open sets are $\emptyset$,
+  $[0, 1)$ and $[0, 1]$), so $1$ is joined by a path to every point and the
+  space is path connected, but no map from the infinite set $[0, 1]$ to a
   two-point set is injective.

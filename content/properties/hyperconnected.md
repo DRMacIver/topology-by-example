@@ -24,9 +24,9 @@ meet. In particular the empty space is hyperconnected.
 Equivalently, every nonempty open subset of $X$ is dense, since a set is dense
 exactly when it meets every nonempty open set.
 
-Equivalently, $X$ is not the union of two closed sets both different from $X$:
-closed sets $F$ and $G$ with $F \cup G = X$ are both different from $X$ exactly
-when their complements are disjoint nonempty open sets.
+Equivalently, $X$ is not the union of two proper closed subsets: closed sets $F$
+and $G$ satisfy $F \cup G = X$ with $F \ne X$ and $G \ne X$ exactly when their
+complements are disjoint nonempty open sets.
 
 ## Conventions
 

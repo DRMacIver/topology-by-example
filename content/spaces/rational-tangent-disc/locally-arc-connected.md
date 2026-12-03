@@ -3,9 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
 ---
-The rational tangent disc space is open in the
-[locally arc connected Niemytzki plane](../niemytzki-plane/locally-arc-connected.md).
-It contains the open upper half-plane, and each of its rational points on the
-axis has a whole tangent-disc neighbourhood inside the space. Thus each open
-neighbourhood is also open in the Niemytzki plane and contains an arc
-connected open neighbourhood of its point. $\blacksquare$
+The space $X$ is open in the
+[locally arc connected Niemytzki plane](../niemytzki-plane/locally-arc-connected.md):
+it contains the open upper half-plane $H$, and each of its rational points
+$(q, 0)$ on the axis has the entire tangent-disc neighbourhood
+$\{(q, 0)\} \cup D_r(q)$ inside $X$. Consequently, every open neighbourhood $U$
+of a point $x \in X$ is also open in the Niemytzki plane, so it contains an
+arc connected open neighbourhood $V$ of $x$ in the Niemytzki plane. Since
+$V \subseteq U \subseteq X$, $V$ is also an open arc connected neighbourhood of
+$x$ in $X$. $\blacksquare$

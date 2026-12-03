@@ -9,7 +9,7 @@ axiom_implication:
 ---
 ## Statement
 
-If [$\aleph_\omega\leq\mathfrak c$](../axioms/continuum-at-least-aleph-omega.md), then [$\aleph_\omega\leq2^{\mathfrak c}$](../axioms/power-continuum-at-least-aleph-omega.md).
+If [$\aleph_\omega \le \mathfrak{c}$](../axioms/continuum-at-least-aleph-omega.md), then [$\aleph_\omega \le 2^{\mathfrak{c}}$](../axioms/power-continuum-at-least-aleph-omega.md).
 
 ## Proof
 

@@ -12,4 +12,4 @@ cases:
   lean: TopologyByExample.TowerCardinalityCases.not_continuum
   lean_proof: "TopologyByExample.TowerCardinalityCases.not_continuum TopologyByExample.TowerCardinalityCases.point"
 ---
-The space has [cardinality $\mathfrak t$](results/cardinality.md). If $\mathfrak t=\mathfrak c$ it has continuum cardinality; otherwise $\mathfrak t<\mathfrak c$, since the tower number is at most continuum. $\blacksquare$
+The space has [cardinality $\mathfrak{t}$](results/cardinality.md). If [$\mathfrak{t} = \mathfrak{c}$](../../axioms/tower-number-continuum.md), it has cardinality $\mathfrak{c}$; otherwise $\mathfrak{t} < \mathfrak{c}$, since [the tower number is at most the continuum](../../theorems/tower-number-at-most-continuum.md). $\blacksquare$

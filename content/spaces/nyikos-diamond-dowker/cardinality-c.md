@@ -8,6 +8,6 @@ references:
 ---
 ## Proof
 
-The carrier $\omega_1\times\mathbb N$ has cardinality $\aleph_1$.
-[Diamond implies the continuum hypothesis](../../theorems/diamond-implies-ch.md),
-so this cardinal equals $\mathfrak c$. $\blacksquare$
+The underlying set $\omega_1 \times \mathbb{N}$ has cardinality $\aleph_1$.
+Since [the diamond principle implies the continuum hypothesis](../../theorems/diamond-implies-ch.md),
+this cardinal equals $\mathfrak{c}$. $\blacksquare$

@@ -48,7 +48,7 @@ is [Hausdorff](t2.md), [completely regular](completely-regular.md),
 [a closed set, discrete as a subspace, of cardinality $\mathfrak{c}$](results/axis-closed-discrete.md),
 and [a separable space with such a set is not normal](../../theorems/jones-lemma.md), so the
 plane is [not normal](../../theorems/jones-lemma-implies-not-normal.md), and for the same reason
-[not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md). Being regular, since
+[not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md), although it is [countably metacompact](countably-metacompact.md). Being regular, since
 [completely regular spaces are regular](../../theorems/completely-regular-implies-regular.md),
 but not normal, it is not
 Lindelöf, since [regular Lindelöf spaces are normal](../../theorems/regular-lindelof-implies-normal.md).
@@ -59,6 +59,6 @@ Away from the axis nothing unusual happens: the open half-plane $H$
 [is an open subspace carrying its Euclidean topology](results/open-half-plane-euclidean.md), and
 the whole topology [is finer than the Euclidean one](results/finer-than-euclidean.md). A vertical
 segment from a point of the axis enters every disc tangent there, so the plane is
-[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md); it
+[path connected](path-connected.md) and [locally arc connected](locally-arc-connected.md); it
 is a [Baire space](baire.md). It is [not pseudocompact](pseudocompact.md), and
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

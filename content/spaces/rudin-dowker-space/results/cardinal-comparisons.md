@@ -5,8 +5,12 @@ lean: TopologyByExample.RudinDowker.cardinal_eq_continuum_iff
 ---
 ## Statement
 
-Rudin’s space has cardinality $\mathfrak c$ if and only if $\aleph_\omega\leq\mathfrak c$.
+Rudin’s Dowker space $X$ has cardinality $\mathfrak{c}$ if and only if $\aleph_\omega \le \mathfrak{c}$.
 
 ## Proof
 
-The [cardinality formula](cardinality.md) gives $\aleph_\omega\leq |X|$ and $\mathfrak c\leq|X|$. If $\aleph_\omega\leq\mathfrak c$, then $|X|\leq\mathfrak c^{\aleph_0}=\mathfrak c$. Conversely, $|X|=\mathfrak c$ implies $\aleph_\omega\leq\mathfrak c$. $\blacksquare$
+By the [cardinality formula](cardinality.md), $|X| = \aleph_\omega^{\aleph_0}$, which is at least both $\aleph_\omega$ and $2^{\aleph_0} = \mathfrak{c}$.
+
+*If $\aleph_\omega \le \mathfrak{c}$.* Then $\mathfrak{c} \le |X| = \aleph_\omega^{\aleph_0} \le \mathfrak{c}^{\aleph_0} = \mathfrak{c}$, so $|X| = \mathfrak{c}$.
+
+*If $|X| = \mathfrak{c}$.* Since $\aleph_\omega \le |X|$, we obtain $\aleph_\omega \le \mathfrak{c}$. $\blacksquare$

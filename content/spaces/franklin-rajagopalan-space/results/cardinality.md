@@ -6,8 +6,8 @@ order: 10
 ---
 ## Statement
 
-The Franklin–Rajagopalan space has cardinality $\mathfrak t$.
+The Franklin–Rajagopalan space has cardinality $\mathfrak{t}$.
 
 ## Proof
 
-Its points are the natural numbers together with the indices of a tower of least length. The index set has cardinality $\mathfrak t$, which is uncountable, so adjoining the natural numbers leaves cardinality $\aleph_0+\mathfrak t=\mathfrak t$. $\blacksquare$
+The underlying set of $X$ is the disjoint union of $\mathbb{N}$ (of cardinality $\aleph_0$) and the set of indices $\alpha < \tau$ (of cardinality $\mathfrak{t}$). Since [the tower number is uncountable](../../../theorems/tower-number-uncountable.md), $\mathfrak{t}$ is infinite, so $|X| = \aleph_0 + \mathfrak{t} = \mathfrak{t}$. $\blacksquare$

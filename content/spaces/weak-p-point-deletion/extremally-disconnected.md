@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.WeakPPointDeletion.not_extremallyDisconnected
 ---
-## Proof
-
-The [clopen copy of $\mathbb N^*$](results/remainder-copy.md) is not extremally disconnected. Open subspaces inherit extremal disconnectedness, so $X$ cannot have this property. $\blacksquare$
+The space $X$ contains an [open copy of $\mathbb{N}^*$](results/remainder-copy.md), and $\mathbb{N}^*$ is [not extremally disconnected](../stone-cech-remainder/extremally-disconnected.md). Every open subspace of an extremally disconnected space is extremally disconnected, so $X$ cannot be extremally disconnected. $\blacksquare$

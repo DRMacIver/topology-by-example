@@ -12,7 +12,7 @@ The *Lindelöf degree* $L(X)$ is the least infinite cardinal $\lambda$ such
 that every open cover of $X$ has a subcover of cardinality at most $\lambda$.
 Write $\chi(X)$ for the [character](local-character-bases.md) of $X$.
 
-Every Hausdorff space satisfies
+Every [Hausdorff](../properties/t2.md) space satisfies
 $$|X|\le 2^{L(X)\cdot\chi(X)}.$$
 
 ## Proof
@@ -37,7 +37,7 @@ $|H_\alpha|\le\mu$. Thus $H=\bigcup_{\alpha<\kappa^+}H_\alpha$ also
 has cardinality at most $\mu$.
 
 The set $H$ is closed. If $x\in\overline H$, the
-[small closure-witness theorem](character-small-closure-witness.md) gives
+[small closure-subset theorem](character-small-closure-witness.md) gives
 $A\subseteq H$ with $|A|\le\kappa$ and $x\in\overline A$.
 The stages needed to contain $A$ have a strict upper bound below $\kappa^+$.
 Indeed, the union of at most $\kappa$ initial segments, each of size at most
@@ -45,7 +45,7 @@ $\kappa$, cannot exhaust $\kappa^+$. Consequently $A$ is contained in
 one $H_\alpha$, which is closed, and $x\in H_\alpha\subseteq H$.
 
 *The construction exhausts $X$.* Suppose $q\notin H$. For each $x\in H$,
-choose $B_x\in\mathcal B_x$ with $q\notin B_x$. Since $H$ is closed,
+Hausdorffness allows us to choose $B_x\in\mathcal B_x$ with $q\notin B_x$. Since $H$ is closed,
 its open covers have subcovers of size at most $L(X)$: add $X\setminus H$
 to obtain a cover of $X$ and then discard it from the selected subcover.
 Choose at most $\kappa$ of the sets $B_x$ covering $H$.

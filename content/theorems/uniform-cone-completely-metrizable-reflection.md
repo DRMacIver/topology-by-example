@@ -11,8 +11,8 @@ status: lean
 ---
 ## Statement
 
-If the uniform-height cone over $X$ is completely metrizable, then $X$ is completely metrizable.
+If the [uniform-height cone](../operators/uniform-cone.md) over $X$ is [completely metrizable](../properties/completely-metrizable.md), then $X$ is completely metrizable.
 
 ## Proof
 
-The height-one copy of $X$ is closed in the cone. Restricting a compatible complete metric to that closed copy gives a compatible complete metric on $X$. $\blacksquare$
+The height-one subspace $X \times \{1\}$ is closed in $C_u(X)$ and homeomorphic to $X$. Restricting a compatible complete metric on $C_u(X)$ to this closed subspace yields a compatible complete metric on $X$. $\blacksquare$

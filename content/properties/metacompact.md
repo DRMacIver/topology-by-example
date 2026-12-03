@@ -21,9 +21,10 @@ forms:
 ---
 ## Definition
 
-A family of subsets is *point finite* if each point belongs to only finitely many
-members. An open cover *refines* another if each member of the first is contained
-in a member of the second.
+A family $\mathcal{V}$ of subsets of a space $X$ is *point finite* if every
+point of $X$ belongs to only finitely many members of $\mathcal{V}$. A family
+$\mathcal{V}$ *refines* a family $\mathcal{U}$ if every member of $\mathcal{V}$
+is contained in some member of $\mathcal{U}$.
 
-A space is **metacompact** if every open cover has a point-finite open
-refinement that covers the space.
+A space $X$ is **metacompact** if every open cover of $X$ is refined by a
+point-finite open cover of $X$.

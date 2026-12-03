@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.sum_left_less
 ---
 ## Statement
 
-If $X$ has cardinality $\mathfrak c$ and $Y$ has cardinality smaller than $\mathfrak c$, then $X\sqcup Y$ has cardinality $\mathfrak c$.
+If $X$ has [cardinality $\mathfrak{c}$](../properties/cardinality-c.md) and $Y$ has [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md), then $X \sqcup Y$ has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-Write $\kappa$ for the smaller cardinality. Then $\mathfrak c+\kappa=\mathfrak c$. $\blacksquare$
+Since $|Y| < \mathfrak{c}$ and $\mathfrak{c}$ is infinite, $|X \sqcup Y| = |X| + |Y| = \mathfrak{c} + |Y| = \mathfrak{c}$. $\blacksquare$

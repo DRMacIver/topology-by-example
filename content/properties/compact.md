@@ -27,11 +27,13 @@ forms:
 
 A space $X$ is **compact** if every open cover of $X$ has a finite subcover.
 
-Equivalently, every family of closed sets with the finite intersection property
-(each finite subfamily has nonempty intersection, the intersection of the empty
-subfamily being $X$) has nonempty intersection. Indeed, the complements of a family of closed sets
-with empty intersection form an open cover, and a finite subcover corresponds
-to a finite subfamily with empty intersection.
+A family of subsets of $X$ has the *finite intersection property* if every
+finite subfamily has nonempty intersection, with the intersection of the empty
+subfamily taken to be $X$. Equivalently, every family of closed subsets of $X$
+with the finite intersection property has nonempty intersection: the
+complements of a family of closed sets with empty intersection form an open
+cover, and a finite subcover corresponds to a finite subfamily with empty
+intersection.
 
 ## Conventions
 

@@ -4,12 +4,11 @@ status: lean
 lean: TopologyByExample.PrimeIdealTopology.not_biconnected
 ---
 Every nonempty open set contains a basic open set $D(n)$ for some nonzero
-integer $n$. Its complement consists of prime ideals containing $n$, of which
-there are finitely many: they correspond to prime divisors of $n$. Thus every
-nonempty open set has finite complement.
+integer $n$. The complement of $D(n)$ consists of the prime ideals containing
+$n$, which correspond to the prime divisors of $n$ and are therefore finite in
+number. Thus every nonempty open set has finite complement.
 
-The spectrum is infinite. Indeed, a finite $T_0$ space is scattered and a
-nonempty scattered space has an isolated point, whereas this space has
-[no isolated point](has-isolated-point.md). The
-[finite-complement criterion](../../theorems/finite-complement-open-sets-obstruct-biconnectedness.md)
+Moreover, $\operatorname{Spec} \mathbb{Z}$ is infinite, since there are
+infinitely many prime numbers $p$ and each yields a distinct prime ideal $(p)$.
+The [finite-complement criterion](../../theorems/finite-complement-open-sets-obstruct-biconnectedness.md)
 therefore rules out biconnectedness. $\blacksquare$

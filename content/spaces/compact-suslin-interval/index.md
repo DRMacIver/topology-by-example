@@ -17,14 +17,8 @@ references:
 ---
 ## Definition
 
-Assume [that a normal binary Souslin tree exists](../../axioms/binary-souslin-tree.md).
-Choose $a<b$ in the [selected nowhere-separable Suslin line](../suslin-line/index.md).
-The **compact Suslin interval** is $S=[a,b]$ with its subspace topology.
+Assume [that a normal binary Souslin tree exists](../../axioms/binary-souslin-tree.md), and let $L$ be the resulting [nowhere-separable Suslin line](../suslin-line/index.md), whose linear order is dense and conditionally complete and in which every nonempty open interval is nonseparable. Choose two points $a < b$ in $L$. The **compact Suslin interval** is the closed interval $S = [a, b] \subseteq L$ equipped with the subspace topology. Because $[a, b]$ is order-convex in $L$, this subspace topology coincides with the order topology on $[a, b]$.
 
 ## Description
 
-The interval is [compact](compact.md), [Hausdorff](t2.md),
-[perfectly normal](perfectly-normal.md), [connected](connected.md) and
-[locally connected](locally-connected.md). Nevertheless,
-[every path is constant](totally-path-disconnected.md).
-It is [nonseparable](separable.md).
+The space $S$ is [compact](compact.md), [Hausdorff](t2.md), [perfectly normal](perfectly-normal.md), [connected](connected.md) and [locally connected](locally-connected.md), yet [every path is constant](totally-path-disconnected.md) and $S$ is [not separable](separable.md). Thus compactness, perfect normality and local connectedness together do not imply separability or the existence of nonconstant paths.

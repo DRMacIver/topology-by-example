@@ -11,8 +11,8 @@ lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_power h1
 ---
 ## Statement
 
-A countable power of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$.
+The countable power $X^{\mathbb{N}}$ of a space $X$ of [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) also has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-Its cardinality is at most $(2^{\mathfrak{c}})^{\aleph_0}=2^{\mathfrak{c}\cdot\aleph_0}=2^{\mathfrak{c}}$. $\blacksquare$
+If $|X| \le 2^{\mathfrak{c}}$, then $|X^{\mathbb{N}}| = |X|^{\aleph_0} \le (2^{\mathfrak{c}})^{\aleph_0} = 2^{\mathfrak{c} \cdot \aleph_0} = 2^{\mathfrak{c}}$. $\blacksquare$

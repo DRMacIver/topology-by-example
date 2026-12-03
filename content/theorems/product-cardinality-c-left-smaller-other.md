@@ -11,8 +11,14 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.prod_left_less
 ---
 ## Statement
 
-If $X$ has cardinality $\mathfrak c$ and $Y$ has cardinality smaller than $\mathfrak c$ and is nonempty, then $X\times Y$ has cardinality $\mathfrak c$.
+If $X$ has [cardinality $\mathfrak{c}$](../properties/cardinality-c.md) and $Y$
+is nonempty with
+[cardinality smaller than $\mathfrak{c}$](../properties/cardinality-less-than-c.md),
+then $X \times Y$ has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-Write $\kappa$ for the smaller cardinality. Then $1\leq\kappa<\mathfrak c$ and $\mathfrak c\cdot\kappa=\mathfrak c$. $\blacksquare$
+Write $\kappa = |Y|$. Because $Y$ is nonempty, we have $1 \le \kappa < \mathfrak{c}$,
+so $|X \times Y| = \mathfrak{c} \cdot \kappa = \mathfrak{c}$. $\blacksquare$
+
+Nonemptiness of $Y$ is necessary: if $Y$ is empty, then $X \times Y$ is empty.

@@ -9,9 +9,4 @@ Every compact subset of $A$ is totally disconnected.
 
 ## Proof
 
-Let $K$ be a compact subset of $A$, viewed in the plane, and let $S\subseteq K$
-be connected. Its closure in the plane is compact, connected and contained
-in $K$. If $S$ contained two distinct points, its closure would be a
-nondegenerate closed connected plane set contained in $A$, contrary to the
-[complement's intersection property](complement-meets-continua.md).
-Thus every connected subset of $K$ has at most one point. $\blacksquare$
+Let $K \subseteq A$ be compact, and let $S \subseteq K$ be connected. Viewed in $\mathbb{R}^2$, $K$ is compact and hence closed, so the closure $\overline{S}$ of $S$ in $\mathbb{R}^2$ is a closed connected subset of $\mathbb{R}^2$ contained in $K \subseteq A$. If $S$ had at least two points, then $\overline{S}$ would be a nondegenerate closed connected subset of $\mathbb{R}^2$ disjoint from $\mathbb{R}^2 \setminus A$, contradicting that [every nondegenerate closed connected subset of $\mathbb{R}^2$ meets $\mathbb{R}^2 \setminus A$](complement-meets-continua.md). Thus every connected subset of $K$ has at most one point, so $K$ is totally disconnected. $\blacksquare$

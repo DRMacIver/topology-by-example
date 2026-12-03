@@ -18,4 +18,13 @@ forms:
 ---
 ## Definition
 
-A space is **locally arc connected** if it has a basis of open sets that are [arc connected](arc-connected.md) in their subspace topologies.
+A space $X$ is **locally arc connected** if every point has a neighbourhood base
+of open [arc connected](arc-connected.md) sets: for every point $x \in X$ and
+every open set $U$ containing $x$, there is an open set $V$ with
+$x \in V \subseteq U$ that is arc connected in its subspace topology.
+
+Equivalently, the topology of $X$ has a base of open sets that are arc connected
+in their subspace topologies. If every point has a neighbourhood base of open
+arc connected sets, then every open set is the union of the open arc connected
+subsets it contains; conversely, the members of a base of open arc connected sets
+containing a point $x$ form a neighbourhood base at $x$.

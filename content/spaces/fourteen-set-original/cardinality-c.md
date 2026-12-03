@@ -5,4 +5,4 @@ lean: TopologyByExample.ClosureComplementSubsets.cardinality_original
 ---
 ## Proof
 
-The space is a subset of the real line and contains a nondegenerate interval, so its cardinality is the continuum. $\blacksquare$
+The space $A$ is a subset of $\mathbb{R}$ and contains the nondegenerate interval $[5, 6]$, so its cardinality is $\mathfrak{c}$. $\blacksquare$

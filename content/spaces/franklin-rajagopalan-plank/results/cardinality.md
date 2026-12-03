@@ -6,8 +6,8 @@ order: 10
 ---
 ## Statement
 
-The space has cardinality $\mathfrak t$.
+The space has cardinality $\mathfrak{t}$.
 
 ## Proof
 
-The underlying set is the product of a set of cardinality $\mathfrak t$ and its one-point extension. As $\mathfrak t$ is infinite, the cardinality is $\mathfrak t(\mathfrak t+1)=\mathfrak t$. $\blacksquare$
+The [Franklin–Rajagopalan space $X$ has cardinality $\mathfrak{t}$](../../franklin-rajagopalan-space/results/cardinality.md). Since [the tower number is uncountable](../../../theorems/tower-number-uncountable.md), $\mathfrak{t}$ is infinite, so the one-point compactification $X^*$ has cardinality $\mathfrak{t} + 1 = \mathfrak{t}$. Hence the product $X \times X^*$ has cardinality $\mathfrak{t} \cdot \mathfrak{t} = \mathfrak{t}$. $\blacksquare$

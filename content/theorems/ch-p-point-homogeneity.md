@@ -11,49 +11,18 @@ concerns:
 ---
 ## Statement
 
-Assume the continuum hypothesis. If $p$ and $q$ are P-points of
-$\mathbb N^*=\beta\mathbb N\setminus\mathbb N$, there is a homeomorphism
-$h:\mathbb N^*\to\mathbb N^*$ with $h(p)=q$.
-Here a point is a **P-point** when the intersection of every countable
-family of its neighbourhoods is again a neighbourhood.
+Assume the [continuum hypothesis](../axioms/ch.md). If $p$ and $q$ are P-points of $\mathbb{N}^* = \beta\mathbb{N} \setminus \mathbb{N}$, then there is a homeomorphism $h : \mathbb{N}^* \to \mathbb{N}^*$ with $h(p) = q$. Here a point is a *P-point* if the intersection of every countable family of its neighbourhoods is again a neighbourhood.
 
 ## Proof
 
-Use the clopen back-and-forth construction from the
-[Parovičenko characterization](parovicenko-characterization.md), preserving
-one additional condition: each matched pair of clopens must agree on whether
-it contains the distinguished point. At a countable stage, write the matched
-families as $(A_i)$ and $(B_i)$. Their finite Boolean patterns agree, and the
-membership pattern of $p$ in the $A_i$ equals that of $q$ in the $B_i$.
+We modify the clopen back-and-forth construction from the [Parovičenko characterisation](parovicenko-characterization.md) so that every matched pair of clopen sets $(A, B)$ additionally satisfies $p \in A \iff q \in B$. At a countable stage, let $(A_i)_{i \in J}$ and $(B_i)_{i \in J}$ be the matched families of clopen subsets of $\mathbb{N}^*$ (with $J$ countable), preserving all finite Boolean combinations (a finite intersection of the $A_i$ and their complements is nonempty if and only if the corresponding intersection of the $B_i$ and their complements is nonempty) and satisfying $p \in A_i \iff q \in B_i$ for all $i \in J$.
 
-Suppose a new clopen $U$ is prescribed on the source side. The ordinary
-extension step gives a target clopen $V$ that splits every old finite pattern
-in the same way as $U$. It remains to arrange $p\in U$ if and only if
-$q\in V$.
+Suppose a new clopen set $U \subseteq \mathbb{N}^*$ is prescribed on the source side. The ordinary extension step from the [Parovičenko characterisation](parovicenko-characterization.md) produces a clopen set $V \subseteq \mathbb{N}^*$ whose finite Boolean combinations with the $B_i$ match those of $U$ with the $A_i$. If $p \in U \iff q \in V$, we are done.
 
-Consider first $p\in U$ and $q\notin V$. The set of points sharing all of
-$q$'s old membership coordinates is a countable intersection of clopen
-neighbourhoods of $q$. Since $q$ is a P-point, its intersection with the
-complement of $V$ is a neighbourhood of $q$. There are no isolated points,
-so choose another point $r$ in that neighbourhood. Choose a clopen
-neighbourhood $D$ of $q$ contained in this common membership set and outside
-$V$, with $r\notin D$, and replace $V$ by $V\cup D$.
+Suppose first that $p \in U$ and $q \notin V$. Let $M$ be the intersection of all $B_i$ containing $q$ and all $\mathbb{N}^* \setminus B_i$ containing $q$. Because $J$ is countable and $q$ is a P-point, $M \setminus V$ is a neighbourhood of $q$. Since $\mathbb{N}^*$ has no isolated points, pick a point $r \in (M \setminus V) \setminus \{q\}$, and choose a clopen neighbourhood $D$ of $q$ with $D \subseteq M \setminus V$ and $r \notin D$. Replace $V$ by $V' = V \cup D$, so that $q \in V'$.
 
-Every finite pattern meeting $D$ is satisfied by $q$, hence by $p$ on the
-source side; it already meets $U$. Thus no forbidden positive pattern has
-been introduced. If adding $D$ removes a witness outside $V$, the point
-$r$ supplies another outside witness with the same old coordinates. All
-finite patterns are therefore preserved. When $p\notin U$ and $q\in V$,
-apply the same argument to the complements. The reverse extension step
-uses the P-point property of $p$.
+Every finite Boolean combination of the $B_i$ that meets $D$ is satisfied by $q$ (since $D \subseteq M$), so the corresponding combination of the $A_i$ contains $p \in U$ and is therefore nonempty inside $U$. Thus adding $D$ introduces no new nonempty positive combinations. On the other hand, any finite Boolean combination of the $B_i$ whose intersection with $\mathbb{N}^* \setminus V$ was contained in $D$ contains $q$, and hence also contains $r \in M \setminus (V \cup D) = M \setminus V'$. Thus all finite Boolean combinations with $\mathbb{N}^* \setminus V'$ remain nonempty whenever they were nonempty with $\mathbb{N}^* \setminus V$.
 
-Under CH, enumerate all clopens on each side in order type $\omega_1$.
-At each stage the earlier correspondence is countable; take its union and
-perform the two pointed extension steps. The union of the resulting
-correspondences matches every clopen on both sides and preserves every
-finite Boolean pattern. Compactness realizes the full matched membership
-pattern of each point, and clopens distinguish points, giving a bijection.
-Preimages of clopens are clopen, so this bijection is a homeomorphism.
-The maintained distinguished-point condition makes its value at $p$ equal
-to $q$.
-$\blacksquare$
+If instead $p \notin U$ and $q \in V$, apply the same adjustment to $\mathbb{N}^* \setminus U$ and $\mathbb{N}^* \setminus V$ and take complements. The symmetric back-step prescribing a clopen set on the target side uses the P-point property of $p$ in the same way.
+
+Under CH, enumerate all clopen sets on each side in order type $\omega_1$. Performing the forward and backward pointed extension steps at each successor stage and taking unions at limit stages produces a bijection between the clopen algebras of $\mathbb{N}^*$ preserving all finite Boolean combinations and matching $p$-membership with $q$-membership. By compactness and zero-dimensional Hausdorffness, this Boolean isomorphism is induced by a homeomorphism $h : \mathbb{N}^* \to \mathbb{N}^*$ with $h(p) = q$. $\blacksquare$

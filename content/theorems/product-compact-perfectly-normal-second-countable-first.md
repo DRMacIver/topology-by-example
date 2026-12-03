@@ -10,10 +10,12 @@ lean_proof: fun _ _ _ _ _ _ _ ↦ TopologyByExample.SuslinCantorCone.perfectlyNo
 ---
 ## Statement
 
-If $X$ and $Y$ are compact Hausdorff perfectly normal spaces and the first
-factor is second countable, then $X\times Y$ is perfectly normal.
+If $X$ and $Y$ are compact Hausdorff
+[perfectly normal](../properties/perfectly-normal.md) spaces and $X$ is second
+countable, then $X \times Y$ is perfectly normal.
 
 ## Proof
 
-Apply the [compact perfectly normal product theorem](compact-perfectly-normal-product.md).
+Apply the
+[compact perfectly normal product theorem](compact-perfectly-normal-product.md).
 $\blacksquare$

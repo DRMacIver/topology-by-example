@@ -15,6 +15,10 @@ nonempty, then $Y$ is countably metacompact.
 
 ## Proof
 
-Choose $x\in X$. The second projection $X\times Y\to Y$ and its
-continuous section $y\mapsto (x,y)$ exhibit $Y$ as a
-[retract of a countably metacompact space](retract-countably-metacompact.md). $\blacksquare$
+Because $X$ is nonempty, we may choose $x \in X$. The second projection
+$X \times Y \to Y$ and its continuous section $y \mapsto (x, y)$ exhibit $Y$ as
+a [retract of a countably metacompact space](retract-countably-metacompact.md),
+so $Y$ is countably metacompact. $\blacksquare$
+
+Nonemptiness of $X$ is necessary: if $X$ is empty, then $X \times Y$ is empty
+and hence countably metacompact for every space $Y$.

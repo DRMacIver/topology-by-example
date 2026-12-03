@@ -3,5 +3,5 @@ value: true
 status: lean
 lean: instance
 ---
-Intersect the countable base of rational rectangles in the plane with
-$P$. The resulting family is a countable base for $P$. $\blacksquare$
+The intersections with $P$ of the open rectangles in $\mathbb{R}^2$ with
+rational corners form a countable base for the subspace topology on $P$. $\blacksquare$

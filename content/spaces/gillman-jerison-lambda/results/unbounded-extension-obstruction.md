@@ -8,8 +8,8 @@ references:
 ---
 ## Statement
 
-There is no continuous $g:\Lambda\to\mathbb R$ satisfying $g(n)=n$ for every $n\in\mathbb N$.
+There is no continuous function $g : \Lambda \to \mathbb{R}$ satisfying $g(n) = n$ for every $n \in \mathbb{N}$.
 
 ## Proof
 
-Every continuous real function on Λ is bounded by [pseudocompactness](../pseudocompact.md). The values $g(n)=n$ would violate that bound. $\blacksquare$
+By [pseudocompactness](../pseudocompact.md), every continuous real-valued function on $\Lambda$ is bounded, so no continuous function $g : \Lambda \to \mathbb{R}$ can satisfy $g(n) = n$ for all $n \in \mathbb{N}$. $\blacksquare$

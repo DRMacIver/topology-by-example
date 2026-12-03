@@ -12,8 +12,8 @@ lean_proof: ⟨fun _ _ ↦ TopologyByExample.countablyMetacompactSpace_prod_comp
 ---
 ## Statement
 
-If $X$ is countably metacompact and $K$ is compact, then $X\times K$
-and $K\times X$ are countably metacompact.
+If $X$ is [countably metacompact](../properties/countably-metacompact.md) and
+$K$ is compact, then $X \times K$ and $K \times X$ are countably metacompact.
 
 ## Proof
 

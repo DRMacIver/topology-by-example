@@ -55,36 +55,43 @@ Is there, provably in ZFC, a [separable](../properties/separable.md),
 
 *Reformulations.* Such a space is regular, since
 [first countable, countably compact Hausdorff spaces are regular](../theorems/first-countable-t2-countably-compact-implies-regular.md).
-Asking for a regular space, or for a regular T₁ space, therefore gives the same
-problem. Asking for a regular space that need not be Hausdorff also gives the same
-problem: if $X$ is first countable, separable, countably compact and regular but not
-compact, then identifying the points of $X$ that have the same neighbourhoods gives a
-first countable, separable, countably compact Hausdorff space that is not compact, and
-that is normal exactly when $X$ is, since
-[a space is normal if and only if its Kolmogorov quotient is](../theorems/kolmogorov-quotient-normal.md).
+Asking for a regular Hausdorff space, or for a regular T₁ space (which is Hausdorff,
+since [regular T₀ spaces are Urysohn](../theorems/t0-regular-implies-urysohn.md) and
+[Urysohn spaces are Hausdorff](../theorems/urysohn-implies-t2.md)), therefore gives
+the same problem. Asking for a regular space without the Hausdorff assumption also
+gives the same problem: if $X$ is first countable, separable, countably compact and
+regular but not compact, then identifying the points of $X$ that have the same
+neighbourhoods (its Kolmogorov quotient) gives a first countable, separable, countably
+compact Hausdorff space that is not compact, and that is normal if and only if $X$ is,
+since [a space is normal if and only if its Kolmogorov quotient is](../theorems/kolmogorov-quotient-normal.md).
 Conversely, the disjoint sum of a Hausdorff example with the
 [two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is
-regular but not Hausdorff. Every example also gives one that is not weakly locally compact:
-by the theorem that
-[the countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact](../theorems/countable-power-nyikos-example.md),
-the countable power of an example is an example that is not weakly locally compact.
+regular but not Hausdorff. Every example also gives one that is not
+[weakly locally compact](../properties/weakly-locally-compact.md):
+[the countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact](../theorems/countable-power-nyikos-example.md).
 
-*Examples under additional axioms.* Write $\mathfrak{b}$ for the least
-cardinality of a family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that
-no single $g : \mathbb{N} \to \mathbb{N}$ satisfies, for every $f \in F$,
-$f(n) \le g(n)$ for all but finitely many $n$, and $\mathfrak{t}$ for the
+*Examples under additional axioms.* Write $\mathfrak{b}$ for the
+[bounding number](../axioms/bounding-number-aleph-one.md) (the least cardinality of a
+family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that no single
+$g : \mathbb{N} \to \mathbb{N}$ satisfies, for every $f \in F$, $f(n) \le g(n)$ for all
+but finitely many $n$), and $\mathfrak{t}$ for the
 [tower number](../axioms/tower-number-aleph-one.md). Always
-$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
+$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ (with
+[$\aleph_1 \le \mathfrak{t}$](../theorems/tower-number-uncountable.md),
+[$\mathfrak{t} \le \mathfrak{c}$](../theorems/tower-number-at-most-continuum.md),
+[$\aleph_1 \le \mathfrak{b} \le \mathfrak{c}$](../theorems/bounding-number-bounds.md),
+and $\mathfrak{t} \le \mathfrak{b}$ from the literature).
 
 - The [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md),
   built from a tower indexed by the least possible ordinal, is separable,
-  Hausdorff, sequentially compact (so countably compact) and weakly locally
-  compact, but not compact, and it is first countable exactly when
+  Hausdorff, sequentially compact (hence countably compact, since
+  [sequentially compact spaces are countably compact](../theorems/sequentially-compact-implies-countably-compact.md))
+  and weakly locally compact, but not compact, and it is first countable if and only if
   $\mathfrak{t} = \aleph_1$. So if $\mathfrak{t} = \aleph_1$ it is an example, and its
   [countable power](../spaces/franklin-rajagopalan-power/index.md) is then an
   example that is not weakly locally compact.
-- If $\mathfrak{b} = \mathfrak{c}$, a construction of van Douwen gives an
-  example. This construction is reported in the literature and has not been checked here.
+- If $\mathfrak{b} = \mathfrak{c}$, a construction of van Douwen in the literature
+  gives an example.
 
 Under the [continuum hypothesis](../axioms/ch.md) both conditions hold, since
 then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \aleph_1$. In particular
@@ -106,7 +113,8 @@ answer to it would answer this problem positively too.
 ## Why it matters here
 
 The problem concerns the combinations of the properties first countable,
-separable, Hausdorff, countably compact, compact and weakly locally compact.
+separable, Hausdorff, countably compact, compact and weakly locally compact in the
+study of [countability, metrizability and compactness](../slices/countability-and-compactness.md).
 Two combinations are affected: first countable, separable, Hausdorff and
 countably compact but not compact, either with or without weak local
 compactness. A space with either combination is an example for the problem,
@@ -126,7 +134,7 @@ compact. In the study of
 it consists of two combinations of the eleven properties there, with and without the
 Hausdorff property; both are then sequentially compact, and neither second countable,
 Lindelöf nor metrizable. A space with either of them gives an example for the problem,
-by the identification of points described above. Every example for the problem is regular,
+by the Kolmogorov quotient described above. Every example for the problem is regular,
 so it has this combination or the combination first countable, separable, countably
 compact and regular but neither normal nor compact, which is the subject of
 [Vaughan's question](separable-countably-compact-non-normal.md). If

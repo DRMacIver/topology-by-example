@@ -12,8 +12,10 @@ property: realcompact
 ---
 ## Statement
 
-If $X$ and $Y$ are realcompact, then $X\times Y$ is realcompact.
+If $X$ and $Y$ are [realcompact](../properties/realcompact.md), then
+$X \times Y$ is realcompact.
 
 ## Proof
 
-This is the two-factor case of the [product theorem for realcompact spaces](realcompact-products.md). $\blacksquare$
+This is the two-factor case of the
+[product theorem for realcompact spaces](realcompact-products.md). $\blacksquare$

@@ -10,4 +10,4 @@ The space has cardinality $\aleph_1$.
 
 ## Proof
 
-Every point is either a natural number or an index corresponding to a countable ordinal. Distinct countable ordinals give distinct index points, so the cardinality is $\aleph_0+\aleph_1=\aleph_1$. $\blacksquare$
+The underlying set of $X_1$ is the disjoint union of $\mathbb{N}$ (of cardinality $\aleph_0$) and the set of countable ordinals $\alpha < \omega_1$ (of cardinality $\aleph_1$). Thus $|X_1| = \aleph_0 + \aleph_1 = \aleph_1$. $\blacksquare$

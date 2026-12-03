@@ -32,14 +32,17 @@ neighbourhood $N$ of $x$ there is a path connected neighbourhood $M$ of $x$ with
 $M \subseteq N$.
 
 Equivalently, every point has a neighbourhood base of open path connected sets.
-Such a base is in particular a base of path connected neighbourhoods. Conversely,
-let $N$ be a neighbourhood of $x$, let $W$ be its interior, and let $P$ be the set
-of points joined to $x$ by a path with values in $W$. Each point on such a path is
-itself joined to $x$ by a path in $W$ (an initial part of it), so the path has its
-values in $P$; two points of $P$ are therefore joined in $P$ by going back along
-the path from the first to $x$ and then along the path from $x$ to the second. So
-$P$ is path connected; it contains $x$ and lies in $N$. It is open: for $y \in P$ there is a path connected
-neighbourhood $M \subseteq W$ of $y$; each point $z \in M$ is joined to $y$ by a
-path in $M$, and a path in $W$ from $x$ to $y$ followed by it is a path in $W$
-from $x$ to $z$. So $M \subseteq P$, and $P$ is a neighbourhood of each of its
-points.
+
+- An open path connected set containing $x$ is in particular a path connected
+  neighbourhood of $x$.
+- Conversely, let $N$ be a neighbourhood of $x$, let $W$ be its interior, and
+  let $P$ be the set of points joined to $x$ by a path in $W$. Then $x \in P$
+  (by the constant path) and $P \subseteq W \subseteq N$. Every point on a path
+  in $W$ starting at $x$ is joined to $x$ by an initial segment of that path, so
+  the path takes all its values in $P$. Any two points of $P$ are therefore
+  joined in $P$ by reversing the path from $x$ to the first point and following
+  it with the path from $x$ to the second, so $P$ is path connected. Finally,
+  $P$ is open: for each $y \in P$ there is a path connected neighbourhood $M$ of
+  $y$ with $M \subseteq W$, and concatenating a path in $W$ from $x$ to $y$ with
+  a path in $M$ from $y$ to any $z \in M$ shows that $M \subseteq P$. Thus $P$
+  is a neighbourhood of each of its points, hence open.

@@ -14,8 +14,8 @@ concerns:
 ---
 ## Statement
 
-Every Lindelöf subset of a Hausdorff P-space is closed.
+Every [Lindelöf](../properties/lindelof.md) subset of a Hausdorff [P-space](../properties/p-space.md) is closed.
 
 ## Proof
 
-Let $A$ be Lindelöf and $x\notin A$. For every $a\in A$, choose disjoint open neighbourhoods $U_a$ of $x$ and $V_a$ of $a$. Countably many $V_a$ cover $A$. The intersection of the corresponding $U_a$ is an open neighbourhood of $x$ disjoint from $A$. Thus the complement of $A$ is open. $\blacksquare$
+Let $A \subseteq X$ be Lindelöf and let $x \in X \setminus A$. For every $a \in A$, the Hausdorff property supplies disjoint open neighbourhoods $U_a$ of $x$ and $V_a$ of $a$. Because $A$ is Lindelöf, there is a countable subset $C \subseteq A$ with $A \subseteq \bigcup_{a \in C} V_a$. The intersection $\bigcap_{a \in C} U_a$ (taken to be $X$ if $C = \emptyset$) is an open neighbourhood of $x$ in the P-space $X$ disjoint from $A$. Hence $X \setminus A$ is open, so $A$ is closed. $\blacksquare$

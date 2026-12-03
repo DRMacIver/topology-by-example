@@ -17,12 +17,18 @@ If $X$ is nontrivial, [arc connected](../properties/arc-connected.md) and
 
 ## Proof
 
-Every nonempty open subset of $X$ has at least two points. Otherwise it is an
-open singleton $\{x\}$. An injective path from $x$ to another point would have
-$\{0\}$ as the inverse image of this open set, contradicting continuity.
+We first show that every nonempty open subset of $X$ has at least two points.
+Suppose for contradiction that $\{x\}$ is open in $X$. Because $X$ has at least
+two points, there exists $x' \in X \setminus \{x\}$, and because $X$ is arc
+connected there is an injective continuous path $\gamma : I \to X$ from $x$ to
+$x'$. Then $\gamma^{-1}(\{x\}) = \{0\}$ would be open in $I$, a contradiction.
 
-Given a point of $X\times Y$ and an open neighbourhood, choose an open rectangle
-inside it. In its first factor choose a smaller open arc-connected neighbourhood
-$C$. This set is nontrivial by the preceding observation. The second factor $B$
-is an indiscrete subspace of $Y$. Thus $C\times B$ is open and
-[arc connected](product-arc-connected-indiscrete.md), as required. $\blacksquare$
+Now let $(x, y) \in U$ with $U \subseteq X \times Y$ open. Choose open
+neighbourhoods $A \subseteq X$ of $x$ and $B \subseteq Y$ of $y$ such that
+$A \times B \subseteq U$. Because $X$ is locally arc connected, there is an open
+arc-connected neighbourhood $C$ of $x$ with $C \subseteq A$. By the preceding
+paragraph, $C$ has at least two points. Since $B$ is a subspace of the
+indiscrete space $Y$, $B$ is indiscrete. By the
+[product theorem for a nontrivial arc-connected space and an indiscrete space](product-arc-connected-indiscrete.md),
+$C \times B$ is an open arc-connected neighbourhood of $(x, y)$ contained in
+$U$. Thus $X \times Y$ is locally arc connected. $\blacksquare$

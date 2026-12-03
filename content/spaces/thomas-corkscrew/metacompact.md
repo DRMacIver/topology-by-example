@@ -3,17 +3,12 @@ value: true
 status: lean
 lean: TopologyByExample.ThomasCorkscrew.metacompactSpace
 ---
-For each point of the Thomas plank, fix its coordinates different from
-$\infty$ in the Fort factor and from $\omega$ in the height factor, and
-allow its other coordinates to vary. The resulting neighbourhood is
-open because each fixed coordinate is isolated. A given point belongs
-to at most four of these neighbourhoods. In each factor the centre
-of such a neighbourhood has either the given coordinate or the point
-at infinity.
+For each point $y = (s, t)$ of the Thomas plank $P = ((\mathbb{R} \cup \{\infty\}) \times [0, \omega]) \setminus \{(\infty, \omega)\}$, define an open neighbourhood $A_y \subseteq P$ by fixing each non-limit coordinate:
 
-Use this assignment separately in each quadrant before gluing, and
-assign the entire space to each of the two ideal points. This remains
-a point-finite assignment of open neighbourhoods. The
-[quotient map is closed](regular.md), so the
-[closed-image theorem](../../theorems/closed-image-point-finite-neighbourhoods-metacompact.md)
-gives metacompactness. $\blacksquare$
+- if $s \in \mathbb{R}$ and $t \in \mathbb{N}$, set $A_y = \{(s, t)\}$;
+- if $s = \infty$ and $t \in \mathbb{N}$, set $A_y = (\mathbb{R} \cup \{\infty\}) \times \{t\}$;
+- if $s \in \mathbb{R}$ and $t = \omega$, set $A_y = \{s\} \times [0, \omega]$.
+
+Each $A_y$ is open in $P$ because each fixed coordinate ($s \in \mathbb{R}$ or $t \in \mathbb{N}$) is isolated in its factor. A point $w = (u, v) \in P$ can belong to $A_y$ only when $s \in \{u, \infty\}$ and $t \in \{v, \omega\}$; since $(\infty, \omega) \notin P$, each $w \in P$ belongs to at most three sets $A_y$.
+
+On the unglued space $Z$, assign to each $(n, y) \in P_n$ the open neighbourhood $\{n\} \times A_y \subseteq P_n$, and assign the whole space $Z$ to both ends $a^-$ and $a^+$. Every point of $Z$ belongs to at most five of these neighbourhoods (at most three from its own plank plus the two assigned to $a^-$ and $a^+$). Because the [quotient map $q : Z \to X$ is closed](regular.md), the [closed-image theorem for point-finite neighbourhood assignments](../../theorems/closed-image-point-finite-neighbourhoods-metacompact.md) shows that $X$ is metacompact. $\blacksquare$

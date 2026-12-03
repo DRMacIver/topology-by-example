@@ -14,18 +14,32 @@ references:
 ---
 ## Statement
 
-Does every countable open cover of the [Ellentuck space](../spaces/ellentuck-topology/index.md)
-have a point-finite open refinement covering the space?
+Is the [Ellentuck space](../spaces/ellentuck-topology/index.md)
+[countably metacompact](../properties/countably-metacompact.md), that is, does
+every countable open cover have a point-finite open refinement covering the
+space?
 
-## Equivalent formulation
+## What is known
 
-Van Douwen and B. Scott independently asked whether van Douwen's space $\Omega$ is
-[countably metacompact](../properties/countably-metacompact.md). Its points may be
-taken to be all subsets of $\mathbb N$, including the empty set. A basic
-neighbourhood of $A$ consists of all supersets of $A$ disjoint from a prescribed
-finite set $F\subseteq\mathbb N\setminus A$.
+*Equivalent formulation.* Let *van Douwen's space* $\Omega$ be the set of all
+subsets of $\mathbb{N}$ (including $\emptyset$), where a basic neighbourhood of
+$A \subseteq \mathbb{N}$ is
+$$U(A, F) = \{B \subseteq \mathbb{N} : A \subseteq B \subseteq \mathbb{N} \setminus F\}$$
+for a finite set $F \subseteq \mathbb{N} \setminus A$. Each of the
+[Ellentuck space](../spaces/ellentuck-topology/index.md) and $\Omega$ embeds
+as a closed subspace of the other. Since
+[closed subspaces of countably metacompact spaces are countably metacompact](../theorems/closed-subspace-countably-metacompact.md),
+[the Ellentuck space is countably metacompact if and only if $\Omega$ is](../spaces/ellentuck-topology/results/van-douwen-omega.md).
 
-Each of the two spaces embeds as a closed subspace of the other. Thus
-[the two questions have the same answer](../spaces/ellentuck-topology/results/van-douwen-omega.md).
-Van Mill's 1994 collection lists the question about $\Omega$ as open. We have
-found no later resolution under either formulation.
+*Related covering properties.* The Ellentuck space is
+[not normal](../spaces/ellentuck-topology/normal.md),
+[not metacompact](../spaces/ellentuck-topology/metacompact.md), and
+[not countably paracompact](../spaces/ellentuck-topology/countably-paracompact.md),
+so none of the stronger covering properties holds. Whether countable
+metacompactness holds remains open under both formulations.
+
+## Why it matters here
+
+This question concerns only whether the
+[Ellentuck space](../spaces/ellentuck-topology/index.md) is
+[countably metacompact](../properties/countably-metacompact.md).

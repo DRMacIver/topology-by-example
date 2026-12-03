@@ -12,4 +12,4 @@ cases:
   lean: TopologyByExample.OrdinalCardinalities.less_of_not_ch
   lean_proof: "TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TychonoffCorkscrew.cardinality"
 ---
-By the [cardinality calculation](results/cardinality.md), the corkscrew has $\aleph_1$ points. Under CH this equals $\mathfrak c$, while under its negation $\aleph_1<\mathfrak c$. $\blacksquare$
+By the [cardinality calculation](results/cardinality.md), the Tychonoff corkscrew has cardinality $\aleph_1$. Under the [continuum hypothesis](../../axioms/ch.md) we have $\aleph_1 = \mathfrak{c}$, whereas under its negation $\aleph_1 < \mathfrak{c}$. $\blacksquare$

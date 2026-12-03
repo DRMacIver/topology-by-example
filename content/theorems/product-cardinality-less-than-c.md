@@ -10,8 +10,12 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.prod_less h1 h2
 ---
 ## Statement
 
-The product of two spaces each smaller than the continuum is smaller than the continuum.
+The product of two spaces each of
+[cardinality smaller than $\mathfrak{c}$](../properties/cardinality-less-than-c.md)
+has cardinality smaller than $\mathfrak{c}$.
 
 ## Proof
 
-If the two cardinalities are finite, their product is finite. Otherwise their product is at most their maximum, which is smaller than $\mathfrak c$. $\blacksquare$
+If both spaces are finite, their product is finite and therefore has cardinality
+smaller than $\mathfrak{c}$. Otherwise, at least one factor is infinite, so
+$|X \times Y| \le \max\{|X|, |Y|\} < \mathfrak{c}$. $\blacksquare$

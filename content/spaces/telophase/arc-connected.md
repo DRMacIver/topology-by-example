@@ -3,6 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.Telophase.not_arcConnectedSpace
 ---
-The interval embeds in the real line. The [obstruction for a point with
-multiple copies](../../theorems/multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs.md)
-applies to the two copies of its right endpoint. $\blacksquare$
+The [unit interval](../unit-interval/index.md) $I$ is T₁, and the inclusion $I \hookrightarrow \mathbb{R}$ is continuous and injective. Because $X$ is formed from two copies of $I$ by identifying all points except the right endpoint $1$, [multiplying a point in a space with a continuous injection into the line obstructs arc connectedness](../../theorems/multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs.md) shows that $X$ is not arc connected. $\blacksquare$

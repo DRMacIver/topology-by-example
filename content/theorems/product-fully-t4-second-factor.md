@@ -16,6 +16,11 @@ then $Y$ is fully T₄.
 
 ## Proof
 
-Choose $x\in X$. The continuous maps $y\mapsto(x,y)$ and the second projection
-exhibit $Y$ as a retract of the product. Apply
-[inheritance by continuous retracts](retract-fully-t4.md). $\blacksquare$
+Because $X$ is nonempty, we may choose $x \in X$. The continuous section
+$y \mapsto (x, y)$ and the second projection $X \times Y \to Y$ exhibit $Y$ as a
+retract of $X \times Y$. By
+[inheritance by continuous retracts](retract-fully-t4.md), $Y$ is fully T₄.
+$\blacksquare$
+
+Nonemptiness of $X$ is necessary: if $X$ is empty, then $X \times Y$ is empty
+and hence fully T₄ for every space $Y$.

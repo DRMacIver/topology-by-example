@@ -11,68 +11,30 @@ concerns:
 ---
 ## Statement
 
-Assume the continuum hypothesis. For every $p\in\mathbb N^*$ there is a
-closed subspace $K\subseteq\mathbb N^*$ containing $p$ such that
-$K\cong\mathbb N^*$ and $p$ is a [P-point](ch-p-point-homogeneity.md) of $K$.
-The P-point property here concerns neighbourhoods in the subspace $K$.
+Assume the [continuum hypothesis](../axioms/ch.md). For every $p \in \mathbb{N}^*$ there is a closed subspace $K \subseteq \mathbb{N}^*$ containing $p$ such that $K \cong \mathbb{N}^*$ and $p$ is a [P-point](ch-p-point-homogeneity.md) of $K$ (with respect to neighbourhoods in the subspace $K$).
 
 ## Proof
 
-If $p$ is already a P-point, take $K=\mathbb N^*$. Otherwise there is a
-countable union $U$ of clopen sets with $p\in\overline U\setminus U$.
-Indeed, a countable family of neighbourhoods whose intersection is not a
-neighbourhood can be refined to clopen neighbourhoods; their complements
-have the required union.
+If $p$ is already a P-point of $\mathbb{N}^*$, take $K = \mathbb{N}^*$. Otherwise, $p$ has a countable family of neighbourhoods whose intersection is not a neighbourhood of $p$. Since $\mathbb{N}^*$ is zero-dimensional, refine these to clopen neighbourhoods $W_n$ of $p$; then $U = \bigcup_{n \in \mathbb{N}} (\mathbb{N}^* \setminus W_n)$ is a countable union of clopen sets with $p \in \overline{U} \setminus U$.
 
-Under CH, enumerate all clopen neighbourhoods of $p$ as
-$(C_\alpha)_{\alpha<\omega_1}$. Recursively choose nonempty clopen sets
-$E_\alpha$ that are pairwise disjoint, avoid $\overline U$, and satisfy
-$$E_\alpha\subseteq\bigcap_{\beta\le\alpha}C_\beta.$$
-At stage $\alpha$, the earlier pieces form a countable clopen union
-disjoint from $U$. The F-space property makes their closures disjoint,
-so $p$ lies outside the closure of the earlier pieces. The intersection
-of the prescribed neighbourhoods, $\mathbb N^*\setminus U$, and the
-complement of that earlier closure is a nonempty G-delta. It has nonempty
-interior, from which a new nonempty clopen piece can be chosen. Since this
-piece is open and misses $U$, it also misses $\overline U$.
+Under CH, $\mathbb{N}^*$ has $\mathfrak{c} = \aleph_1$ clopen sets, so we may enumerate all clopen neighbourhoods of $p$ as $(C_\alpha)_{\alpha < \omega_1}$. We recursively choose pairwise disjoint nonempty clopen sets $E_\alpha \subseteq \mathbb{N}^*$ avoiding $\overline{U}$ such that
+$$E_\alpha \subseteq \bigcap_{\beta \le \alpha} C_\beta.$$
+At stage $\alpha < \omega_1$, the union $\bigcup_{\beta < \alpha} E_\beta$ is a countable union of clopen sets disjoint from $U$. Because $\mathbb{N}^*$ is an F-space (disjoint countable unions of clopen sets have disjoint closures), $\overline{\bigcup_{\beta < \alpha} E_\beta}$ is disjoint from $\overline{U}$, and in particular does not contain $p$. Therefore
+$$G_\alpha = \left(\bigcap_{\beta \le \alpha} C_\beta\right) \cap (\mathbb{N}^* \setminus U) \cap \left(\mathbb{N}^* \setminus \overline{\bigcup_{\beta < \alpha} E_\beta}\right)$$
+is a $G_\delta$ set containing $p$. In $\mathbb{N}^*$, every nonempty $G_\delta$ set has nonempty interior, so we can choose a nonempty clopen set $E_\alpha \subseteq G_\alpha$. Because $E_\alpha$ is open and disjoint from $U$, it is also disjoint from $\overline{U}$.
 
-Put $Y=\overline{\bigcup_\alpha E_\alpha}$. Then
-$$Y\cap\overline U=\{p\}.$$
-Every neighbourhood of $p$ contains a later piece, giving $p\in Y$.
-For $y\ne p$, choose $C_\mu$ excluding $y$. All pieces with index at least
-$\mu$ lie in $C_\mu$, so any such $y\in Y$ belongs to the closure of the
-countable initial union. That closure is disjoint from $\overline U$.
-The point $p$ is a P-point of $Y$: a sigma-compact subset of $Y$ avoiding
-$p$ misses $\overline U$, and can be enlarged to a countable clopen union
-still missing $\overline U$. The F-space separation property keeps its
-closure away from $p$.
+Put $Y = \overline{\bigcup_{\alpha < \omega_1} E_\alpha}$. We claim that $Y \cap \overline{U} = \{p\}$ and that $p$ is a P-point of $Y$. Every clopen neighbourhood $C_\alpha$ of $p$ contains $E_\alpha$, so $p \in Y$. For any $y \in Y \setminus \{p\}$, choose $C_\mu$ excluding $y$; since $E_\alpha \subseteq C_\mu$ for all $\alpha \ge \mu$, the clopen neighbourhood $\mathbb{N}^* \setminus C_\mu$ of $y$ misses $\bigcup_{\alpha \ge \mu} E_\alpha$, so $y \in \overline{\bigcup_{\alpha < \mu} E_\alpha}$, which is disjoint from $\overline{U}$. Thus $Y \cap \overline{U} = \{p\}$. Now let $S \subseteq Y \setminus \{p\}$ be $\sigma$-compact (in particular, a countable union of compact subsets of $Y \setminus \{p\}$). Then $S$ misses $\overline{U}$; covering each compact piece by finitely many clopen sets disjoint from $\overline{U}$ enlarges $S$ to a countable union of clopen sets disjoint from $U$. By the F-space property, its closure misses $\overline{U}$ and hence avoids $p$, so $p$ is a P-point of $Y$.
 
-Choose $x_\alpha\in E_\alpha$, set $D=\{x_\alpha:\alpha<\omega_1\}$,
-and define
-$$K=\overline D\setminus D.$$
-Each $E_\alpha$ meets $\overline D$ in just $x_\alpha$. Consequently
-$K=\overline D\setminus\bigcup_\alpha E_\alpha$ is closed. The tail
-condition gives $p\in\overline D$, while $p\notin D$, so $p\in K$.
-Since $K\subseteq Y$, the point $p$ remains a P-point in $K$.
+Choose $x_\alpha \in E_\alpha$ for each $\alpha < \omega_1$, set $D = \{x_\alpha : \alpha < \omega_1\}$, and define
+$$K = \overline{D} \setminus D.$$
+Since each $E_\alpha$ is open and meets $D$ only at $x_\alpha$, we have $E_\alpha \cap \overline{D} = \{x_\alpha\}$, and hence $K = \overline{D} \setminus \bigcup_{\alpha < \omega_1} E_\alpha$ is closed in $\mathbb{N}^*$. Every $C_\alpha$ contains $x_\alpha \in D$, so $p \in \overline{D}$, while $p \notin D$ (as $D$ avoids $\overline{U}$), giving $p \in K$. Since $K \subseteq Y$, the point $p$ remains a P-point in $K$.
 
-A countably infinite subfamily of the $x_\alpha$ has closure homeomorphic
-to $\beta\mathbb N$. To see this, separate the clopen unions belonging to
-any subset of its indices and to its complement. The resulting ambient
-clopen realizes that subset on the chosen points. Extending the family
-from ordinary ultrafilters therefore gives an injective continuous map
-onto its closure. Its remainder is a copy of $\mathbb N^*$.
+For any countably infinite subset $J \subseteq \omega_1$, the closure $\overline{\{x_\alpha : \alpha \in J\}}$ is homeomorphic to $\beta\mathbb{N}$: for any partition $J = J_0 \sqcup J_1$, the disjoint countable clopen unions $\bigcup_{\alpha \in J_0} E_\alpha$ and $\bigcup_{\alpha \in J_1} E_\alpha$ have disjoint closures (again by the F-space property), so a clopen set in $\mathbb{N}^*$ separates $\{x_\alpha : \alpha \in J_0\}$ from $\{x_\alpha : \alpha \in J_1\}$. Thus the discrete countable set $\{x_\alpha : \alpha \in J\}$ is $C^*$-embedded in its closure, identifying its closure with $\beta\mathbb{N}$ and its remainder $\overline{\{x_\alpha : \alpha \in J\}} \setminus \{x_\alpha : \alpha \in J\}$ with $\mathbb{N}^*$.
 
-For $y\in K\setminus\{p\}$, a clopen neighbourhood missing a suitable
-$C_\mu$ identifies a neighbourhood of $y$ with an open part of such a
-countable initial remainder. Every nonempty G-delta meeting this
-neighbourhood has infinite interior. At $p$, a G-delta containing $p$ is
-a neighbourhood because $p$ is a P-point. Every neighbourhood of $p$ in $K$
-contains the remainder of a countably infinite tail subfamily, hence
-contains infinitely many points.
+We verify the hypotheses of the [Parovičenko characterisation](parovicenko-characterization.md) for $K$. As a closed subspace of $\mathbb{N}^*$, $K$ is compact Hausdorff, zero-dimensional, of weight at most $\mathfrak{c}$, and inherits the property that disjoint countable unions of clopen sets have disjoint closures (from the F-space property of $\mathbb{N}^*$). Let $G$ be a nonempty $G_\delta$ subset of $K$.
 
-Thus $K$ is compact Hausdorff and zero-dimensional, has weight at most
-$\mathfrak c$, inherits countable clopen separation, and every nonempty
-G-delta in $K$ has infinite interior. The clopen back-and-forth construction
-of the [Parovičenko characterization](parovicenko-characterization.md)
-gives $K\cong\mathbb N^*$.
-$\blacksquare$
+*Case $p \in G$.* Since $p$ is a P-point of $K$, $G$ is a neighbourhood of $p$ in $K$. Any clopen neighbourhood $C_\mu$ of $p$ contains the remainder of the countably infinite set $\{x_{\mu + n} : n \in \mathbb{N}\}$, which is homeomorphic to $\mathbb{N}^*$ and hence infinite; thus $G$ has infinite interior in $K$.
+
+*Case $y \in G \setminus \{p\}$.* Choose $C_\mu$ excluding $y$. Since $x_\alpha \in C_\mu$ for all $\alpha \ge \mu$, the clopen neighbourhood $\mathbb{N}^* \setminus C_\mu$ of $y$ meets $K$ in the same set as it meets $\overline{\{x_\alpha : \alpha < \mu\}} \setminus \{x_\alpha : \alpha < \mu\}$. Because $y$ belongs to this remainder, $\{x_\alpha : \alpha < \mu\}$ must be infinite, so this remainder is homeomorphic to $\mathbb{N}^*$; its open subset $K \setminus C_\mu$ therefore inherits the property that every nonempty $G_\delta$ set has infinite interior, giving $G$ infinite interior in $K$.
+
+Under CH, the [Parovičenko characterisation](parovicenko-characterization.md) therefore yields $K \cong \mathbb{N}^*$. $\blacksquare$

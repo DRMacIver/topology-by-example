@@ -11,13 +11,24 @@ references:
 ---
 ## Statement
 
-There is a nonempty tree $T$ of binary sequences of length less than $\omega_1$
-with the following properties:
+The **existence of a normal binary Souslin tree** asserts that there is a
+nonempty set $T$ of binary sequences $t : \alpha \to \{0, 1\}$ of countable
+ordinal length $\alpha < \omega_1$, ordered by extension (so $s \le t$ when $s$
+is an initial segment of $t$), with the following properties:
 
-- Every initial segment of a node belongs to $T$.
-- Both one-letter extensions of each node belong to $T$.
-- Every node extends to a node at each higher countable ordinal length.
-- Every family of pairwise incomparable nodes is countable.
+- Every initial segment of a node in $T$ belongs to $T$.
+- Every node $t : \alpha \to \{0, 1\}$ in $T$ has both one-letter extensions of
+  length $\alpha + 1$ in $T$.
+- Every node of length $\alpha$ extends to a node of length $\beta$ in $T$ for
+  every ordinal $\beta$ with $\alpha \le \beta < \omega_1$.
+- Every family of pairwise incomparable nodes in $T$ is countable, where two
+  nodes are *incomparable* if neither is an initial segment of the other.
 
-The order on $T$ is extension of sequences. Here two nodes are incomparable
-when neither is an initial segment of the other.
+Every chain in $T$ is then also countable. Indeed, if a chain $C \subseteq T$
+were uncountable, then no node in $C$ could be maximal, because a node of
+countable length has only countably many initial segments. Every node $t \in C$
+of length $\alpha$ is therefore properly extended by some $u \in C$, and all
+such $u$ agree at coordinate $\alpha$; choosing for each $t \in C$ the
+one-letter extension of $t$ with the opposite value at $\alpha$ produces an
+uncountable family of pairwise incomparable nodes, contradicting the last
+property.

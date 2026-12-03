@@ -12,4 +12,4 @@ Every space that is [countably paracompact](../properties/countably-paracompact.
 
 ## Proof
 
-A locally finite open refinement is point finite. $\blacksquare$
+Every locally finite family of subsets is point-finite: if a point has a neighbourhood meeting only finitely many members of the family, then in particular only finitely many members contain that point. Thus any locally finite open refinement of a countable open cover is also point-finite. $\blacksquare$

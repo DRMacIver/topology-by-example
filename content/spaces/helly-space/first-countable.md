@@ -5,21 +5,10 @@ lean: instance
 references:
   - {source: steen-seebach-2e, locator: 'Example 107, item 2'}
 ---
-Fix $f$ in Helly space $H$. A nondecreasing function has only countably
-many discontinuities. Indeed, at each interior discontinuity its left and
-right limits bound a nonempty open interval. The intervals for distinct
-points are disjoint, and each contains a rational. Include both endpoints
-of $I$, all the discontinuities of $f$, and the rational points of $I$ in
-a countable set $D$.
+## Proof
 
-The continuous restriction map $p:H\to I^D$ has singleton fibre over
-$p(f)$. To see this, suppose $g$ agrees with $f$ on $D$. At each
-$x\notin D$, take points of $D$ tending to $x$ from each side.
-Monotonicity traps $g(x)$ between their values under $f$, which converge
-to $f(x)$ by continuity.
+Fix $f \in H$. A nondecreasing function on $I$ has only countably many discontinuities: at each discontinuity $x \in (0, 1)$, its left and right limits bound a nonempty open interval $(f(x^-), f(x^+))$, and these intervals are pairwise disjoint for distinct discontinuities, so each contains a distinct rational number. Let $D \subseteq I$ be the countable set consisting of $\mathbb{Q} \cap I$ (which includes the endpoints $0$ and $1$) together with all discontinuities of $f$.
 
-For each open neighbourhood $U$ of $f$, the image $p(H\setminus U)$ is
-compact by [compactness of $H$](compact.md) and hence closed in $I^D$.
-Its complement contains $p(f)$ and pulls back into $U$. A countable
-neighbourhood base in the countable product $I^D$ therefore pulls back
-to a neighbourhood base at $f$. $\blacksquare$
+Consider the continuous restriction map $p : H \to I^D$, $p(g) = g|_D$. We show that $p^{-1}(\{p(f)\}) = \{f\}$. Suppose $g \in H$ agrees with $f$ on $D$. For any $x \in I \setminus D$, we have $x \in (0, 1)$ and $f$ is continuous at $x$. Taking points of $D$ approaching $x$ from the left and from the right, monotonicity traps $g(x)$ between their values under $f$, which converge to $f(x)$ by continuity; hence $g(x) = f(x)$, so $g = f$.
+
+Now let $U$ be an open neighbourhood of $f$ in $H$. Since $H$ is [compact](compact.md), the closed set $H \setminus U$ is compact, so $p(H \setminus U)$ is compact and hence closed in the Hausdorff space $I^D$. Because $p^{-1}(\{p(f)\}) = \{f\} \subseteq U$, the open set $V = I^D \setminus p(H \setminus U)$ contains $p(f)$ and satisfies $p^{-1}(V) \subseteq U$. Since $D$ is countable, the product $I^D$ is metrizable and therefore first countable; pulling back a countable neighbourhood base at $p(f)$ in $I^D$ along $p$ yields a countable neighbourhood base at $f$ in $H$. $\blacksquare$

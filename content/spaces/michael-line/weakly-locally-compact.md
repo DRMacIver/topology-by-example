@@ -11,7 +11,9 @@ $1/(m + 1) < \varepsilon/2$, and put
 $$c_n = a + \frac{1}{n + m + 1}, \qquad n \in \mathbb{N}.$$
 Each $c_n$ is irrational, as the sum of an irrational and a rational number, and
 $0 < c_n < \varepsilon$; the $c_n$ are distinct and converge to $a$ in the
-Euclidean topology. The set $C = \{a\} \cup \{c_n : n \in \mathbb{N}\}$ is
+Euclidean topology.
+
+The set $C = \{a\} \cup \{c_n : n \in \mathbb{N}\}$ is
 therefore closed in the Euclidean topology (it contains the limit of its only
 convergent sequence of distinct points), hence closed in $M$, and
 $C \subseteq (-\varepsilon, \varepsilon) \subseteq K$. A closed subset of a

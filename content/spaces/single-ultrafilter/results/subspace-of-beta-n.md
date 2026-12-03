@@ -17,7 +17,7 @@ $\{\hat{n} : n \in \mathbb{N}\} \cup \{F\}$, a subspace of the
 ## Proof
 
 For $A \subseteq \mathbb{N}$ write $\widehat{A} = \{u \in \beta\mathbb{N} : A \in u\}$;
-these sets form a base of $\beta\mathbb{N}$. Note that
+these sets form a base of $\beta\mathbb{N}$. We have
 $\iota^{-1}(\widehat{A}) = A$ if $A \notin F$, and $A \cup \{p\}$ if
 $A \in F$, since $\hat{n}$ contains $A$ exactly when $n \in A$.
 

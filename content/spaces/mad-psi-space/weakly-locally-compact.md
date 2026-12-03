@@ -8,4 +8,4 @@ references:
 ---
 ## Proof
 
-Natural points have compact singleton neighbourhoods. In a basic neighbourhood of $p_A$, any open set containing $p_A$ leaves only finitely many points uncovered. An open cover therefore has a finite subcover. $\blacksquare$
+Each $n \in \mathbb{N}$ has the compact open neighbourhood $\{n\}$. For each added point $p_A$, any basic neighbourhood $K = \{p_A\} \cup (A \setminus F)$ is compact: given an open cover $\mathcal{U}$ of $K$, choose $U_0 \in \mathcal{U}$ containing $p_A$; then $U_0$ contains $A \setminus F'$ for some finite $F' \subseteq \mathbb{N}$, leaving only the finitely many points of $(A \setminus F) \cap F'$ to be covered by finitely many additional members of $\mathcal{U}$. $\blacksquare$

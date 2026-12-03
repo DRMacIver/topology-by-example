@@ -16,16 +16,24 @@ hereditarily unicoherent, its inverse limit is hereditarily unicoherent.
 
 ## Proof
 
-Write $L$ for the inverse limit and $\pi_n:L\to X_n$ for its projections.
-Let $A,B\subseteq L$ be compact and connected. Put
-$$S_n=\pi_n(A)\cap\pi_n(B).$$
-Each $S_n$ is compact and connected. The bonding maps send $S_{n+1}$ into
-$S_n$, so these sets form a restricted inverse system. Compact subsets are
+Write $L$ for the inverse limit and $\pi_n : L \to X_n$ for its projections.
+Let $A, B \subseteq L$ be compact and connected, and put
+$$
+S_n = \pi_n(A) \cap \pi_n(B).
+$$
+For each $n$, the images $\pi_n(A)$ and $\pi_n(B)$ are compact and connected
+subsets of the Hausdorff space $X_n$, so their intersection $S_n$ is compact
+(being closed in $\pi_n(A)$) and connected (by hereditary unicoherence of
+$X_n$). The bonding maps send $S_{n+1}$ into $S_n$, so the sets $S_n$ form a
+restricted inverse sequence. Because compact subsets of an inverse limit are
 [determined by their coordinate images](compact-subsets-inverse-limit-projections.md),
-which gives
-$$A\cap B=\{x\in L:\pi_n(x)\in S_n\text{ for every }n\}.$$
-This set is the image of the restricted inverse limit under its continuous
-inclusion into $L$.
-If some $S_n$ is empty, the intersection is empty. Otherwise all the $S_n$
-are nonempty compact connected Hausdorff spaces, whose inverse limit is
-[connected](sequential-inverse-limit-connected.md). $\blacksquare$
+$$
+A \cap B = \{x \in L : \pi_n(x) \in S_n \text{ for every } n\}.
+$$
+Thus $A \cap B$ is the continuous image of the restricted inverse limit under
+coordinate inclusion into $L$.
+
+If some $S_n$ is empty, then $A \cap B$ is empty (hence connected). Otherwise,
+all the $S_n$ are nonempty compact connected Hausdorff spaces, whose inverse
+limit is [connected](sequential-inverse-limit-connected.md), so its continuous
+image $A \cap B$ is connected. $\blacksquare$

@@ -13,9 +13,10 @@ space is [zero-dimensional](../properties/zero-dimensional.md).
 
 ## Proof
 
-Choose a compatible metric. There is a [countable cover by sets all of whose
-subsets are closed](scattered-metric-closed-discrete-cover.md).
-The space is normal and singletons are closed. For any point $x$ in an open
-set $W$, [clopen separation](closed-discrete-cover-clopen-separation.md) of
-$\{x\}$ and $X\setminus W$ supplies a clopen set $U$ with $x\in U\subseteq W$.
-These sets form a basis. $\blacksquare$
+Choose a compatible metric on $X$. There is a
+[countable cover by sets all of whose subsets are closed](scattered-metric-closed-discrete-cover.md).
+Because $X$ is metrizable, it is normal and T₁, so singletons are closed. For
+any point $x \in X$ and any open neighbourhood $W$ of $x$,
+[clopen separation](closed-discrete-cover-clopen-separation.md) of $\{x\}$ and
+$X \setminus W$ supplies a clopen set $U$ with $x \in U \subseteq W$. Hence
+$X$ has a base of clopen sets, so it is zero-dimensional. $\blacksquare$

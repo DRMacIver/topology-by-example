@@ -8,29 +8,14 @@ references:
 ---
 ## Statement
 
-Let $(X,d)$ be a metric space. On the set of Cauchy sequences in $X$, declare
-$(x_n)$ and $(y_n)$ equivalent when $d(x_n,y_n)\to0$. The quotient $X^*$ has
-the complete metric
-$$d^*([(x_n)],[(y_n)])=\lim_{n\to\infty}d(x_n,y_n).$$
-Sending $x\in X$ to the class of its constant sequence defines a dense
-isometric embedding $X\to X^*$.
+Let $(X, d)$ be a metric space. On the set of Cauchy sequences in $X$, declare $(x_n)$ and $(y_n)$ equivalent when $d(x_n, y_n) \to 0$. The quotient $X^*$ carries the complete metric
+$$d^*\bigl([(x_n)], [(y_n)]\bigr) = \lim_{n \to \infty} d(x_n, y_n),$$
+and sending $x \in X$ to the equivalence class of the constant sequence $(x)$ defines a dense isometric embedding $X \to X^*$.
 
 ## Proof
 
-Let $\widehat X$ be a metric completion of $X$, with canonical dense isometry
-$j:X\to\widehat X$. Every Cauchy sequence $(x_n)$ in $X$ has a limit
-$L(x_n)$ after applying $j$. Continuity of distance gives
-$$d(x_n,y_n)\longrightarrow d(L(x_n),L(y_n)).$$
-It follows that two sequences are equivalent exactly when their associated
-limits agree. Thus the limit map descends to an injection $X^*\to\widehat X$,
-and the displayed distance formula is independent of the representatives.
+Let $\widehat{X}$ be a metric completion of $X$, with dense isometric embedding $j : X \to \widehat{X}$. For every Cauchy sequence $(x_n)$ in $X$, the image sequence $(j(x_n))$ is Cauchy in $\widehat{X}$ and therefore converges to a unique limit $L(x_n) \in \widehat{X}$. Because $j$ is an isometry and the metric on $\widehat{X}$ is continuous,
+$$d(x_n, y_n) = d\bigl(j(x_n), j(y_n)\bigr) \longrightarrow d\bigl(L(x_n), L(y_n)\bigr)$$
+for any two Cauchy sequences $(x_n)$ and $(y_n)$. Hence $(x_n)$ and $(y_n)$ are equivalent if and only if $L(x_n) = L(y_n)$. Thus $L$ descends to an injection $\Phi : X^* \to \widehat{X}$, and the limit $\lim_{n \to \infty} d(x_n, y_n)$ equals $d(\Phi([(x_n)]), \Phi([(y_n)]))$, so it is independent of representatives and satisfies the metric axioms.
 
-For every $z\in\widehat X$, density supplies a sequence $(j(x_n))$ converging
-to $z$. This sequence is Cauchy, so the isometry of $j$ implies that $(x_n)$
-is Cauchy in $X$. Its class maps to $z$. The quotient limit map is therefore
-bijective, and the distance formula makes it an isometry. Completeness of
-$\widehat X$ transfers to $X^*$. Finally, the constant sequence at $x$ maps
-to $j(x)$, which proves both the isometry and density of the stated embedding.
-This also covers the empty space, whose sequence quotient and completion are
-both empty.
-$\blacksquare$
+For any $z \in \widehat{X}$, density of $j(X)$ supplies a sequence $(x_n)$ in $X$ with $j(x_n) \to z$. Then $(j(x_n))$ is Cauchy in $\widehat{X}$, so $(x_n)$ is Cauchy in $X$ (as $j$ is an isometry) and $\Phi([(x_n)]) = z$. Hence $\Phi : X^* \to \widehat{X}$ is a surjective isometry, transferring completeness from $\widehat{X}$ to $X^*$. Finally, $\Phi$ sends the class of the constant sequence $(x)$ to $j(x)$; since $j$ is a dense isometric embedding, so is $x \mapsto [(x)]$. This argument also covers the empty space, for which both $X^*$ and $\widehat{X}$ are empty. $\blacksquare$

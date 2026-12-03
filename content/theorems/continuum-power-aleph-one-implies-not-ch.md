@@ -9,8 +9,8 @@ axiom_implication:
 ---
 ## Statement
 
-If $2^{\aleph_1}=\mathfrak c$, then CH fails.
+If $2^{\aleph_1} = \mathfrak{c}$, then the [continuum hypothesis](../axioms/ch.md) fails.
 
 ## Proof
 
-Cantor’s theorem gives $\aleph_1<2^{\aleph_1}=\mathfrak c$. $\blacksquare$
+By Cantor's theorem, $\aleph_1 < 2^{\aleph_1} = \mathfrak{c}$, so $\mathfrak{c} \ne \aleph_1$. $\blacksquare$

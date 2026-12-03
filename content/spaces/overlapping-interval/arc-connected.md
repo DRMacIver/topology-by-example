@@ -3,7 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.OverlappingInterval.arcConnectedSpace
 ---
-The topology is coarser than the Euclidean topology on $[-1,1]$, since every
-subbasic set is relatively Euclidean open. The straight segment between any
-two distinct points is therefore continuous and injective in this topology.
-$\blacksquare$
+The overlapping interval topology is
+[coarser than the Euclidean topology](results/coarser-than-euclidean.md) on
+$[-1, 1]$. For any two distinct points $x, y \in [-1, 1]$, the straight segment
+$\gamma : I \to [-1, 1]$ given by $\gamma(t) = (1 - t)x + ty$ is injective and
+continuous into the Euclidean topology, hence also continuous into the
+overlapping interval topology. $\blacksquare$

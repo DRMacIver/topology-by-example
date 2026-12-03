@@ -10,8 +10,8 @@ lean_proof: TopologyByExample.ExactCardinalityTransfers.sum h1 h2
 ---
 ## Statement
 
-The sum of two spaces of cardinality $\mathfrak c$ has cardinality $\mathfrak c$.
+If $X$ and $Y$ each have [cardinality $\mathfrak{c}$](../properties/cardinality-c.md), then their disjoint sum $X \sqcup Y$ has cardinality $\mathfrak{c}$.
 
 ## Proof
 
-Its cardinality is $\mathfrak c+\mathfrak c=\mathfrak c$. $\blacksquare$
+Since $\mathfrak{c}$ is infinite, $|X \sqcup Y| = |X| + |Y| = \mathfrak{c} + \mathfrak{c} = \mathfrak{c}$. $\blacksquare$

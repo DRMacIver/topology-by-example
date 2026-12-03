@@ -8,21 +8,12 @@ references:
 ---
 ## Statement
 
-Let $(F_i)_{i\in I}$ be a discrete family of closed sets in a
-[collectionwise-normal space](fully-t4-implies-collectionwise-normal.md),
-and let $O_i$ be open with $F_i\subseteq O_i$. There is a discrete family
-of open sets $W_i$ with $F_i\subseteq W_i\subseteq O_i$.
+Let $(F_i)_{i \in J}$ be a discrete family of closed sets in a [collectionwise-normal space](fully-t4-implies-collectionwise-normal.md) $X$, and let $(O_i)_{i \in J}$ be open sets with $F_i \subseteq O_i$ for each $i \in J$. Then there is a discrete family $(W_i)_{i \in J}$ of open sets in $X$ with $F_i \subseteq W_i \subseteq O_i$ for every $i \in J$.
 
 ## Proof
 
-Choose pairwise disjoint open expansions $U_i$ and put $V_i=U_i\cap O_i$.
-The union $F=\bigcup_iF_i$ is closed, since the family is locally finite.
-Collectionwise normality implies normality by applying it to a two-member
-family of disjoint closed sets. Hence there is an open set $A$ with
-$$F\subseteq A\subseteq\overline A\subseteq\bigcup_iV_i.$$
-Set $W_i=V_i\cap A$.
+By collectionwise normality, choose a pairwise disjoint family $(U_i)_{i \in J}$ of open sets with $F_i \subseteq U_i$, and set $V_i = U_i \cap O_i$; then the sets $V_i$ are pairwise disjoint open sets with $F_i \subseteq V_i \subseteq O_i$. Because $(F_i)_{i \in J}$ is a discrete (hence locally finite) family of closed sets, its union $F = \bigcup_{i \in J} F_i$ is closed in $X$. Applying collectionwise normality to any pair of disjoint closed sets shows that $X$ is normal, so there is an open set $A \subseteq X$ with
+$$F \subseteq A \subseteq \overline{A} \subseteq \bigcup_{i \in J} V_i.$$
+Set $W_i = V_i \cap A$ for each $i \in J$. Then each $W_i$ is open and satisfies $F_i \subseteq V_i \cap A = W_i \subseteq O_i$.
 
-At a point of $\overline A$, some $V_i$ is a neighbourhood meeting no
-$W_j$ for $j\ne i$. Outside $\overline A$, its complement is a
-neighbourhood missing every $W_i$. Thus the family is discrete.
-$\blacksquare$
+To verify that $(W_i)_{i \in J}$ is discrete, let $x \in X$. If $x \in \overline{A}$, then $x \in V_i$ for some $i \in J$; since the sets $V_j$ are pairwise disjoint and $W_j \subseteq V_j$, the open neighbourhood $V_i$ of $x$ meets no $W_j$ with $j \ne i$. If $x \notin \overline{A}$, then $X \setminus \overline{A}$ is an open neighbourhood of $x$ disjoint from every $W_i$ (as $W_i \subseteq A \subseteq \overline{A}$). $\blacksquare$

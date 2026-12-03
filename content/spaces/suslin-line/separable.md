@@ -6,4 +6,4 @@ lean_proof: by exact TopologyByExample.SuslinLine.not_separableSpace required_po
 ---
 ## Proof
 
-The entire interval $S$ is nonseparable by its construction. $\blacksquare$
+By construction, $S = (a, b)$ is a nonempty open interval in $L$ disjoint from every member of the maximal pairwise disjoint family $\mathcal{U}$ of nonempty separable open subsets of $L$. If $S$ were separable, it could be adjoined to $\mathcal{U}$, contradicting maximality. $\blacksquare$

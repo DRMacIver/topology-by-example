@@ -12,4 +12,4 @@ cases:
   status: lean
   lean: TopologyByExample.CardinalArithmeticCases.fortissimo_not_less
 ---
-The space has [cardinality $\aleph_2$](results/cardinality.md). It is smaller than the continuum exactly when $\aleph_2<\mathfrak c$. $\blacksquare$
+The space has [cardinality $\aleph_2$](results/cardinality.md), which is strictly smaller than the continuum exactly when [$\aleph_2 < \mathfrak{c}$](../../axioms/continuum-above-aleph-two.md). $\blacksquare$

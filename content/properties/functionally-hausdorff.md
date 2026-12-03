@@ -38,6 +38,7 @@ $g$.
 ## Conventions
 
 - Some authors call this property *completely Hausdorff*.
-- Some authors call this property *Urysohn*; others use "Urysohn" for the weaker
+- Some authors call this property *Urysohn*; others use "Urysohn" for the
   property that distinct points have open neighbourhoods with disjoint closures,
-  which is [Urysohn](urysohn.md) here.
+  which is [Urysohn](urysohn.md) here (every
+  [functionally Hausdorff space is Urysohn](../theorems/functionally-hausdorff-implies-urysohn.md)).

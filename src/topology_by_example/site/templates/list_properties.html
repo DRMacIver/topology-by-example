@@ -3,7 +3,7 @@
 {% block title %}Properties{% endblock %}
 {% block main %}
 <h1>Properties</h1>
-<p>Every space here is settled on each of the properties of the <a href="{{ root }}grid.html">grid</a>: its page gives each one’s value, with its proof. They are grouped by the study that works out their combinations{% if site.groups_beyond_studies %}; those that no study covers yet are grouped by subject{% endif %}.</p>
+<p>These are the properties of the <a href="{{ root }}grid.html">grid</a>. Each space’s page gives its known values with proofs, and marks any remaining gaps as open or currently unknown. The properties are grouped by the study that works out their combinations{% if site.groups_beyond_studies %}; those that no study covers yet are grouped by subject{% endif %}.</p>
 {{ m.filter_box("property-list", "properties") }}
 <div id="property-list">
 {% for g, ps in site.property_groups %}
@@ -11,7 +11,7 @@
 <h2 id="{{ g.anchor }}">{{ site.group_label(g, root) }} <span class="group-count">{{ ps|length }}</span></h2>
 <ul class="item-list">
 {% for p in ps %}{% set have, total = site.property_examples(p, true) %}
-  <li data-filter="{{ site.filter_text('property', p) }}">{{ site.link("property", p, root) }} <span class="item-note">{{ total }} of the {{ site.c.spaces|length }} {{ "rows of the grid" if site.c.families else "spaces" }} have it; {{ site.theorems_for_property(p)|length }} theorems</span></li>
+  <li data-filter="{{ site.filter_text('property', p) }}">{{ site.link("property", p, root) }} <span class="item-note">{{ total }} of the {{ site.c.spaces|length }} {{ "rows of the grid" if site.c.families else "spaces" }} known to have it; {{ site.theorems_for_property(p)|length }} theorems</span></li>
 {% endfor %}
 </ul>
 </section>

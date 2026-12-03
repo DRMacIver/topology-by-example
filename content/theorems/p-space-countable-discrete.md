@@ -14,8 +14,8 @@ references:
 ---
 ## Statement
 
-Every countable T₁ P-space is discrete.
+Every [countable](../properties/countable.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is [discrete](../properties/discrete.md).
 
 ## Proof
 
-Every subset is countable, and hence [closed](p-space-countable-closed.md). Taking complements shows that every subset is open. $\blacksquare$
+Every subset of $X$ is countable and hence [closed](p-space-countable-closed.md). Taking complements shows that every subset is open, so $X$ is discrete. $\blacksquare$

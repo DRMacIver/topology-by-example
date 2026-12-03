@@ -9,8 +9,8 @@ references:
 ---
 ## Statement
 
-The space has cardinality $\aleph_1$.
+Todorčević's strong S-space $X$ has cardinality $\aleph_1$.
 
 ## Proof
 
-Its underlying set is $\omega_1$. $\blacksquare$
+The underlying set of $X$ is $\omega_1$, which has cardinality $\aleph_1$. $\blacksquare$

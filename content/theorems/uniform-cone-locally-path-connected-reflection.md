@@ -11,8 +11,8 @@ status: lean
 ---
 ## Statement
 
-If the uniform-height cone over $X$ is locally path connected, then $X$ is locally path connected.
+If the [uniform-height cone](../operators/uniform-cone.md) over $X$ is [locally path connected](../properties/locally-path-connected.md), then $X$ is locally path connected.
 
 ## Proof
 
-The positive-height part is an open subspace, so it is locally path connected. Its projection onto $X$ is an open continuous surjection. Local path connectedness passes through this quotient map. $\blacksquare$
+Let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of $x$. The cylinder $X \times (0, 1]$ is an open subspace of $C_u(X)$ with the product topology, and $U \times (0, 1]$ is an open neighbourhood of $(x, 1)$ in $C_u(X)$. Because $C_u(X)$ is locally path connected, there is a path-connected open neighbourhood $W$ of $(x, 1)$ with $W \subseteq U \times (0, 1]$. The first-coordinate projection $\pi_1 : X \times (0, 1] \to X$ is continuous and open, so $\pi_1(W)$ is a path-connected open neighbourhood of $x$ contained in $U$. Thus $X$ is locally path connected. $\blacksquare$

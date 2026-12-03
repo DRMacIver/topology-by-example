@@ -10,9 +10,8 @@ lean_proof: fun _ ↦ TopologyByExample.UniformCone.metrizableSpace_of
 ---
 ## Statement
 
-If the uniform-height cone over $X$ is metrizable, then $X$ is metrizable.
+If the [uniform-height cone](../operators/uniform-cone.md) over $X$ is [metrizable](../properties/metrizable.md), then $X$ is metrizable.
 
 ## Proof
 
-The height-one subspace is homeomorphic to $X$. Metrizability passes to
-subspaces. $\blacksquare$
+The height-one subspace $X \times \{1\}$ is homeomorphic to $X$, and metrizability passes to subspaces. $\blacksquare$

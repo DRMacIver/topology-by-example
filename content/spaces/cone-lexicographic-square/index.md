@@ -27,7 +27,8 @@ $0 \le r < 1$ let $H_r = \{z \in K : h(z) > r\} = \{v\} \cup L \times (r, 1)$.
 
 The sets $H_r$ are open and form a neighbourhood base at $v$. The complement of
 $H_r$ is $L \times [0, r]$, which is closed in $Z$ and compact, since $L$ is
-[compact](../lexicographic-square/complete-linearly-orderable.md); so $H_r$ is
+[completely linearly orderable](../lexicographic-square/complete-linearly-orderable.md)
+and hence [compact](../../theorems/complete-linearly-orderable-implies-compact.md); so $H_r$ is
 open. Conversely, if $W$ is open and contains $v$, the set $Z \setminus W$ is
 compact, so its image under the continuous projection $(p, t) \mapsto t$ is a
 compact subset of $[0, 1)$, contained in $[0, r]$ for some $r < 1$; then
@@ -36,8 +37,9 @@ $H_r \subseteq W$.
 ## Description
 
 The cone is [compact](compact.md), [Hausdorff](t2.md) and
-[first countable](first-countable.md). It is [path connected](arc-connected.md),
-every point being joined to the apex along its ray, and
+[first countable](first-countable.md). It is [arc connected](arc-connected.md)
+(hence [path connected](../../theorems/arc-connected-implies-path-connected.md)),
+every point being joined to the apex along its vertical ray, and
 [locally connected](locally-connected.md); indeed
 [the apex has a neighbourhood base of path connected sets](results/apex-path-connected-neighbourhoods.md).
 But it is [not locally path connected](locally-path-connected.md), because the
@@ -47,5 +49,6 @@ So a path connected, locally connected, compact Hausdorff space need not be loca
 path connected.
 
 The cone is [not separable](separable.md), since the square is not, and
-[not completely normal](completely-normal.md), by Katětov's theorem; so it is
-neither metrizable nor perfectly normal.
+[not completely normal](completely-normal.md); hence it is
+[not perfectly normal](../../theorems/perfectly-normal-implies-completely-normal.md)
+and [not metrizable](../../theorems/metrizable-implies-perfectly-normal.md).

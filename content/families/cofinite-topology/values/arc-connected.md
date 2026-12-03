@@ -5,4 +5,4 @@ when: [continuum]
 status: lean
 lean: TopologyByExample.ArcExampleCoverage.cofinite_arc
 ---
-Removing finitely many points from a set of cardinality at least $\mathfrak c$ leaves at least $\mathfrak c$ points. For distinct $x,y$, choose an injection from $[0,1]$ into the complement of $\{x,y\}$, then change its values at $0$ and $1$ to $x$ and $y$. It remains injective. Every injective map from a T₁ space into a cofinite space is continuous, so this gives the required arc. $\blacksquare$
+Let $x, y \in X$ be distinct. Since $|X| \ge \mathfrak{c}$, removing two points leaves $|X \setminus \{x, y\}| = |X| \ge \mathfrak{c} = |(0, 1)|$, so there is an injection $(0, 1) \to X \setminus \{x, y\}$. Extending it by $0 \mapsto x$ and $1 \mapsto y$ produces an injection $\gamma : I \to X$ with $\gamma(0) = x$ and $\gamma(1) = y$. Because $I$ is T₁, [every injective map from a T₁ space into a cofinite space is continuous](../results/injective-maps-continuous.md), so $\gamma$ is an arc from $x$ to $y$. $\blacksquare$

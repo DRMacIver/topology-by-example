@@ -3,6 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.LexicographicHilbertCube.instLocallyConnectedSpace
 ---
-## Proof
-
-The order is dense and complete, so every interval is connected. Open intervals and open rays form a base for the order topology, giving connected neighbourhoods at every point. $\blacksquare$
+The lexicographic order on $K$ is [complete](complete-linearly-orderable.md) and [dense](connected.md). Therefore $K$ is locally connected, since [a densely ordered conditionally complete linear order is locally connected](../../theorems/dense-complete-order-locally-connected.md). $\blacksquare$
