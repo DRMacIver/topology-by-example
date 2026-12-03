@@ -142,7 +142,7 @@ theorem fact3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-t0» (X := X) : ((T0Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (T0Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h1 : T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (T0Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h6 (fact2 branchAxiom1)
+  have h1 : T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (T0Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T0Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h6 (fact2 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -150,7 +150,7 @@ theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-t1» (X := X) : ((T1Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (T1Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h7 : T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (T1Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h8 (fact1 branchAxiom1)
+  have h7 : T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (T1Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T1Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h8 (fact1 branchAxiom1)
   exact h7
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -202,7 +202,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-urysohn» (X := X) : ((T25Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (T25Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h11 : T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (T25Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h18 (fact9 branchAxiom1)
+  have h11 : T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (T25Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T25Space (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h18 (fact9 branchAxiom1)
   exact h11
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
@@ -242,7 +242,7 @@ theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-functionally-hausdorff» (X := X) : ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h19 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h26 (fact13 branchAxiom1)
+  have h19 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h26 (fact13 branchAxiom1)
   exact h19
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -260,7 +260,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-completely-regular» (X := X) : ((CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h29 : CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h30 (fact12 branchAxiom1)
+  have h29 : CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CompletelyRegularSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h30 (fact12 branchAxiom1)
   exact h29
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -295,7 +295,7 @@ theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h38
     exact («conditional_rule.uniform-cone-perfectly-normal-compact» (X := X) : ((CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))))
-  have h37 : PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h39 (fact6 branchAxiom1) (fact0 branchAxiom1) (fact19 branchAxiom1)
+  have h37 : PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic93 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h39 (fact6 branchAxiom1) (fact0 branchAxiom1) (fact19 branchAxiom1)
   exact h37
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -407,7 +407,7 @@ theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-locally-path-connected-reflection» (X := X) : ((LocallyPathConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (LocallyPathConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h49 : ¬(LocallyPathConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic87 (LocallyPathConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h60 (fact33 branchAxiom1)
+  have h49 : ¬(LocallyPathConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic88 (LocallyPathConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h60 (fact33 branchAxiom1)
   exact h49
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
@@ -486,7 +486,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-metrizable-reflection» (X := X) : ((TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h77 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic87 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h80 (fact41 branchAxiom1)
+  have h77 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic88 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h80 (fact41 branchAxiom1)
   exact h77
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
@@ -532,14 +532,14 @@ theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   exact h85
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
-  have h88 : (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (Subsingleton (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
+  have h88 : (TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := h1
+    let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := h1
     let : TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := h2
-    exact («conditional_rule.arc-connected-scattered-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
-  have h87 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic25 (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (Subsingleton (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h88 (fact24 branchAxiom1) (fact39 branchAxiom1)
+    exact («conditional_rule.path-connected-scattered-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  have h87 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic25 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h88 (fact22 branchAxiom1) (fact38 branchAxiom1)
   exact h87
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
@@ -557,7 +557,7 @@ theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-completely-metrizable-reflection» (X := X) : ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h89 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic87 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h92 (fact48 branchAxiom1)
+  have h89 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := propLogic88 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h92 (fact48 branchAxiom1)
   exact h89
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
@@ -585,7 +585,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
     clear * -
     let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
     exact («conditional_rule.uniform-cone-countably-metacompact» (X := X) : ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) ∧ ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
-  have h93 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic91 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h98 (fact51 branchAxiom1)
+  have h93 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic92 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) h98 (fact51 branchAxiom1)
   exact h93
 end conditionalProof13
 open conditionalProof13 in
@@ -1704,7 +1704,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly := h2
     let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly := h3
     exact («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)
-  have h78 : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly := propLogic93 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) h79 (fact39 branchAxiom1) (fact40 branchAxiom1) (fact41 branchAxiom1)
+  have h78 : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly := propLogic94 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) h79 (fact39 branchAxiom1) (fact40 branchAxiom1) (fact41 branchAxiom1)
   exact h78
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : LocallyPathConnectedSpace TopologyByExample.Butterfly := by
@@ -1828,7 +1828,7 @@ theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     clear * -
     let X : Type _ := TopologyByExample.Butterfly
     exact («conditional_rule.open-extension-locally-arc-connected» (X := X) : ((TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)))))
-  have h103 : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) := propLogic94 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) h104 (fact41 branchAxiom1) (fact47 branchAxiom1)
+  have h103 : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) := propLogic95 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) h104 (fact41 branchAxiom1) (fact47 branchAxiom1)
   exact h103
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.GoodManifold.Space branchAxiom1) (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) := by

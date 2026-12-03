@@ -63,14 +63,14 @@ def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     assert list(study.properties) == manifest['properties'] == spec['properties']
     assert len(study.properties) == 28
     assert manifest['module_prefix'] == 'TopologyByExample.Slices.ConnectednessSeparationCovering'
-    assert manifest['candidate_count'] == 1035
-    assert manifest['witness_count'] == 573
-    assert manifest['unresolved_candidate_count'] == 462  # conditional examples stay separate
+    assert manifest['candidate_count'] == 1011
+    assert manifest['witness_count'] == 625
+    assert manifest['unresolved_candidate_count'] == 386  # conditional examples stay separate
     assert len(study.sparse.conditional_recipes) == 50
     inventory = selected_inventory(manifest)
     assert inventory['properties'] == list(study.properties)
     witnesses = sorted(manifest['witnesses'], key=lambda w: w['proof_index'])
-    assert [w['proof_index'] for w in witnesses] == list(range(573))
+    assert [w['proof_index'] for w in witnesses] == list(range(625))
     assert inventory['rows'] == [{'pattern': w['pattern'], 'verified_witnesses': [w['recipe']]}
                                  for w in witnesses]
     # The Lean row table is sorted by word value; the proof-index order remains

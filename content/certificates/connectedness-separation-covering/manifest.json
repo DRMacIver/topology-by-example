@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "626e3b131a9b27e8a1bfd416bbb87e7de6090b7e0aa42c849b2be05fcd57c6e0",
+  "input_sha256": "1b689d16bfe1e633cb3e7ee0decc1239a2c7f2c63042777dc27d3b76fca994e8",
   "properties": [
     "t0",
     "t1",
@@ -355,8 +355,6 @@
     "1000000000100000111000010001",
     "1000000000100100000000000000",
     "1000000000100100000000000001",
-    "1000000000100100000000010000",
-    "1000000000100100000000010001",
     "1000000000100100001000000000",
     "1000000000100100001000000001",
     "1000000000100100001000010000",
@@ -371,8 +369,6 @@
     "1000000000100100111000010001",
     "1000000000110000000000000000",
     "1000000000110000000000000001",
-    "1000000000110000000000010000",
-    "1000000000110000000000010001",
     "1000000000110000001000000000",
     "1000000000110000001000000001",
     "1000000000110000001000010000",
@@ -383,8 +379,6 @@
     "1000000000110000101000010001",
     "1000000000110100000000000000",
     "1000000000110100000000000001",
-    "1000000000110100000000010000",
-    "1000000000110100000000010001",
     "1000000000110100001000000000",
     "1000000000110100001000000001",
     "1000000000110100001000010000",
@@ -395,8 +389,6 @@
     "1000000000110100101000010001",
     "1000000000110110000000000000",
     "1000000000110110000000000001",
-    "1000000000110110000000010000",
-    "1000000000110110000000010001",
     "1000000000110110001000000000",
     "1000000000110110001000000001",
     "1000000000110110001000010000",
@@ -457,12 +449,8 @@
     "1000000100100000110000010001",
     "1000000100100100000000000000",
     "1000000100100100000000000001",
-    "1000000100100100000000010000",
-    "1000000100100100000000010001",
     "1000000100110000000000000000",
     "1000000100110000000000000001",
-    "1000000100110000000000010000",
-    "1000000100110000000000010001",
     "1000000100110000001000000000",
     "1000000100110000001000000001",
     "1000000100110000001000010000",
@@ -471,8 +459,6 @@
     "1000000100110000111000010001",
     "1000000100110100000000000000",
     "1000000100110100000000000001",
-    "1000000100110100000000010000",
-    "1000000100110100000000010001",
     "1000000100110100001000000000",
     "1000000100110100001000000001",
     "1000000100110100001000010000",
@@ -481,8 +467,6 @@
     "1000000100110100111000010001",
     "1000000100110110000000000000",
     "1000000100110110000000000001",
-    "1000000100110110000000010000",
-    "1000000100110110000000010001",
     "1000000100110110001000000000",
     "1000000100110110001000000001",
     "1000000100110110001000010000",
@@ -535,12 +519,8 @@
     "1000000110100000110000010001",
     "1000000110100100000000000000",
     "1000000110100100000000000001",
-    "1000000110100100000000010000",
-    "1000000110100100000000010001",
     "1000000110110000000000000000",
     "1000000110110000000000000001",
-    "1000000110110000000000010000",
-    "1000000110110000000000010001",
     "1000000110110000001000000000",
     "1000000110110000001000000001",
     "1000000110110000001000010000",
@@ -549,8 +529,6 @@
     "1000000110110000111000010001",
     "1000000110110100000000000000",
     "1000000110110100000000000001",
-    "1000000110110100000000010000",
-    "1000000110110100000000010001",
     "1000000110110100001000000000",
     "1000000110110100001000000001",
     "1000000110110100001000010000",
@@ -559,8 +537,6 @@
     "1000000110110100111000010001",
     "1000000110110110000000000000",
     "1000000110110110000000000001",
-    "1000000110110110000000010000",
-    "1000000110110110000000010001",
     "1000000110110110001000000000",
     "1000000110110110001000000001",
     "1000000110110110001000010000",
@@ -1079,82 +1055,82 @@
     {
       "pattern": "1000000000000000000000000000",
       "recipe": "sum(opc-rationals, right-order-reals)",
-      "proof_index": 187
+      "proof_index": 207
     },
     {
       "pattern": "1100000000000000000000000000",
       "recipe": "product(cantor-set, everywhere-doubled-line)",
-      "proof_index": 311
+      "proof_index": 332
     },
     {
       "pattern": "1110000000000000000000000000",
       "recipe": "product(misra-e0, radial-plane)",
-      "proof_index": 357
+      "proof_index": 379
     },
     {
       "pattern": "1111000000000000000000000000",
       "recipe": "sum(radial-plane, roy-lattice-space)",
-      "proof_index": 385
+      "proof_index": 407
     },
     {
       "pattern": "1111100000000000000000000000",
       "recipe": "product(radial-plane, rationals-times-discrete-reals)",
-      "proof_index": 417
+      "proof_index": 459
     },
     {
       "pattern": "0000010000000000000000000000",
       "recipe": "product(deleted-integer, sum(mysior-space, naturals-continuum-power))",
-      "proof_index": 100
+      "proof_index": 102
     },
     {
       "pattern": "1111010000000000000000000000",
       "recipe": "sum(naturals-continuum-power, uniform-corkscrew-cone)",
-      "proof_index": 402
+      "proof_index": 434
     },
     {
       "pattern": "1111110000000000000000000000",
       "recipe": "sum(mysior-space, reals-continuum-power)",
-      "proof_index": 446
+      "proof_index": 488
     },
     {
       "pattern": "0000011000000000000000000000",
       "recipe": "sum(double-pointed-reals, naturals-continuum-power)",
-      "proof_index": 109
+      "proof_index": 129
     },
     {
       "pattern": "1111111000000000000000000000",
       "recipe": "sum(arens-fort-space, reals-continuum-power)",
-      "proof_index": 462
+      "proof_index": 514
     },
     {
       "pattern": "0000000100000000000000000000",
       "recipe": "sum(nested-interval, stone-cech-naturals)",
-      "proof_index": 44
+      "proof_index": 46
     },
     {
       "pattern": "1000000100000000000000000000",
       "recipe": "sum(gao-space, rationals)",
-      "proof_index": 239
+      "proof_index": 260
     },
     {
       "pattern": "0000011100000000000000000000",
       "recipe": "sum(double-pointed-reals, rudin-dowker-space)",
-      "proof_index": 137
+      "proof_index": 157
     },
     {
       "pattern": "1111111100000000000000000000",
       "recipe": "sum(radial-interval, rudin-dowker-space)",
-      "proof_index": 492
+      "proof_index": 544
     },
     {
       "pattern": "0000000110000000000000000000",
       "recipe": "sum(appert-space, nested-interval)",
-      "proof_index": 73
+      "proof_index": 75
     },
     {
       "pattern": "1000000110000000000000000000",
       "recipe": "sum(rationals, right-order-reals)",
-      "proof_index": 276
+      "proof_index": 297
     },
     {
       "pattern": "0000000000100000000000000000",
@@ -1164,52 +1140,52 @@
     {
       "pattern": "1000000000100000000000000000",
       "recipe": "product(divisor-topology, tangora-connected-space)",
-      "proof_index": 199
+      "proof_index": 219
     },
     {
       "pattern": "1100000000100000000000000000",
       "recipe": "product(opc-rationals, radial-plane)",
-      "proof_index": 325
+      "proof_index": 346
     },
     {
       "pattern": "1110000000100000000000000000",
       "recipe": "product(golomb-space, radial-plane)",
-      "proof_index": 370
+      "proof_index": 392
     },
     {
       "pattern": "1111000000100000000000000000",
       "recipe": "product(radial-plane, roy-lattice-space)",
-      "proof_index": 393
+      "proof_index": 419
     },
     {
       "pattern": "1111100000100000000000000000",
       "recipe": "product(bucket-handle, radial-plane)",
-      "proof_index": 433
+      "proof_index": 475
     },
     {
       "pattern": "0000010000100000000000000000",
       "recipe": "product(product(indiscrete-loop-blowup(product(hewitt-condensed-corkscrew, reals-continuum-power)), alexandroff-square), bernstein-connected-set)",
-      "proof_index": 102
+      "proof_index": 110
     },
     {
       "pattern": "1111010000100000000000000000",
       "recipe": "product(hewitt-condensed-corkscrew, reals-continuum-power)",
-      "proof_index": 410
+      "proof_index": 446
     },
     {
       "pattern": "1111110000100000000000000000",
       "recipe": "product(product(uniform-cone(product(knaster-kuratowski-fan, sum(mysior-space, naturals-continuum-power))), alexandroff-square), bernstein-connected-set)",
-      "proof_index": 456
+      "proof_index": 502
     },
     {
       "pattern": "0000011000100000000000000000",
       "recipe": "product(product(reals-continuum-power, indiscrete-naturals), arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 119
+      "proof_index": 139
     },
     {
       "pattern": "1111111000100000000000000000",
       "recipe": "product(bucket-handle, reals-continuum-power)",
-      "proof_index": 479
+      "proof_index": 531
     },
     {
       "pattern": "0000000000110000000000000000",
@@ -1219,22 +1195,22 @@
     {
       "pattern": "1000000000110000000000000000",
       "recipe": "wedge(particular-point-countable, alexandroff-square)",
-      "proof_index": 209
+      "proof_index": 229
     },
     {
       "pattern": "1100000000110000000000000000",
       "recipe": "wedge(everywhere-doubled-line, alexandroff-square)",
-      "proof_index": 344
+      "proof_index": 365
     },
     {
       "pattern": "0000010000110000000000000000",
       "recipe": "indiscrete-tail-blowup(product(reals-continuum-power, uniform-corkscrew-cone))",
-      "proof_index": 105
+      "proof_index": 115
     },
     {
       "pattern": "0000011000110000000000000000",
       "recipe": "indiscrete-tail-blowup(product(alexandroff-square, reals-continuum-power))",
-      "proof_index": 123
+      "proof_index": 143
     },
     {
       "pattern": "0000000000111000000000000000",
@@ -1244,52 +1220,52 @@
     {
       "pattern": "1000000000111000000000000000",
       "recipe": "product(integer-broom, radial-plane)",
-      "proof_index": 228
+      "proof_index": 248
     },
     {
       "pattern": "1100000000111000000000000000",
       "recipe": "product(alexandroff-square, product(compact-complement, radial-plane))",
-      "proof_index": 350
+      "proof_index": 371
     },
     {
       "pattern": "1110000000111000000000000000",
       "recipe": "product(alexandroff-square, product(double-origin-plane, radial-plane))",
-      "proof_index": 379
+      "proof_index": 401
     },
     {
       "pattern": "1111000000111000000000000000",
       "recipe": "product(radial-plane, uniform-corkscrew-cone)",
-      "proof_index": 400
+      "proof_index": 428
     },
     {
       "pattern": "1111100000111000000000000000",
       "recipe": "product(alexandroff-square, radial-plane)",
-      "proof_index": 440
+      "proof_index": 482
     },
     {
       "pattern": "0000010000111000000000000000",
       "recipe": "product(indiscrete-loop-blowup(product(reals-continuum-power, uniform-corkscrew-cone)), alexandroff-square)",
-      "proof_index": 107
+      "proof_index": 121
     },
     {
       "pattern": "1111010000111000000000000000",
       "recipe": "product(reals-continuum-power, uniform-corkscrew-cone)",
-      "proof_index": 415
+      "proof_index": 453
     },
     {
       "pattern": "1111110000111000000000000000",
       "recipe": "product(uniform-cone(product(knaster-kuratowski-fan, sum(mysior-space, naturals-continuum-power))), alexandroff-square)",
-      "proof_index": 460
+      "proof_index": 508
     },
     {
       "pattern": "0000011000111000000000000000",
       "recipe": "product(product(reals-continuum-power, indiscrete-naturals), alexandroff-square)",
-      "proof_index": 129
+      "proof_index": 149
     },
     {
       "pattern": "1111111000111000000000000000",
       "recipe": "product(alexandroff-square, reals-continuum-power)",
-      "proof_index": 486
+      "proof_index": 538
     },
     {
       "pattern": "0000000000000100000000000000",
@@ -1299,52 +1275,72 @@
     {
       "pattern": "1000000000000100000000000000",
       "recipe": "sum(cofinite-naturals, right-order-reals)",
-      "proof_index": 191
+      "proof_index": 211
     },
     {
       "pattern": "1100000000000100000000000000",
       "recipe": "sum(circle, cocountable-reals)",
-      "proof_index": 319
+      "proof_index": 340
     },
     {
       "pattern": "1110000000000100000000000000",
       "recipe": "sum(kirch-space, radial-plane)",
-      "proof_index": 365
+      "proof_index": 387
+    },
+    {
+      "pattern": "1111000000000100000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(closed-long-ray, radial-plane))",
+      "proof_index": 415
     },
     {
       "pattern": "1111100000000100000000000000",
       "recipe": "sum(closed-long-ray, radial-plane)",
-      "proof_index": 429
+      "proof_index": 471
+    },
+    {
+      "pattern": "0000010000000100000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, product(product(doubled-discrete-reals, reals-continuum-power), bernstein-connected-set))",
+      "proof_index": 104
+    },
+    {
+      "pattern": "1111010000000100000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(closed-long-ray, reals-continuum-power))",
+      "proof_index": 442
+    },
+    {
+      "pattern": "1111110000000100000000000000",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(closed-long-ray, reals-continuum-power))",
+      "proof_index": 498
     },
     {
       "pattern": "0000011000000100000000000000",
       "recipe": "product(product(doubled-discrete-reals, reals-continuum-power), bernstein-connected-set)",
-      "proof_index": 113
+      "proof_index": 133
     },
     {
       "pattern": "1111111000000100000000000000",
       "recipe": "sum(closed-long-ray, reals-continuum-power)",
-      "proof_index": 474
+      "proof_index": 526
     },
     {
       "pattern": "0000000100000100000000000000",
       "recipe": "sum(gao-space, indiscrete-reals)",
-      "proof_index": 46
+      "proof_index": 48
     },
     {
       "pattern": "1000000100000100000000000000",
       "recipe": "product(discrete-naturals, gao-space)",
-      "proof_index": 243
+      "proof_index": 264
     },
     {
       "pattern": "0000000110000100000000000000",
       "recipe": "sum(closed-long-ray, nested-interval)",
-      "proof_index": 75
+      "proof_index": 77
     },
     {
       "pattern": "1000000110000100000000000000",
       "recipe": "sum(closed-long-ray, right-order-reals)",
-      "proof_index": 280
+      "proof_index": 301
     },
     {
       "pattern": "0000000000100100000000000000",
@@ -1354,32 +1350,52 @@
     {
       "pattern": "1000000000100100000000000000",
       "recipe": "product(closed-long-ray, particular-point-countable)",
-      "proof_index": 205
+      "proof_index": 225
     },
     {
       "pattern": "1100000000100100000000000000",
       "recipe": "product(circle, cocountable-reals)",
-      "proof_index": 335
+      "proof_index": 356
     },
     {
       "pattern": "1110000000100100000000000000",
       "recipe": "product(kirch-space, radial-plane)",
-      "proof_index": 375
+      "proof_index": 397
+    },
+    {
+      "pattern": "1111000000100100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(closed-long-ray, radial-plane))",
+      "proof_index": 426
     },
     {
       "pattern": "1111100000100100000000000000",
       "recipe": "product(closed-long-ray, radial-plane)",
-      "proof_index": 438
+      "proof_index": 480
+    },
+    {
+      "pattern": "0000010000100100000000000000",
+      "recipe": "indiscrete-tail-blowup(wedge(deleted-bernstein-niemytzki-corkscrew, product(closed-long-ray, reals-continuum-power)))",
+      "proof_index": 113
+    },
+    {
+      "pattern": "1111010000100100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(closed-long-ray, reals-continuum-power))",
+      "proof_index": 451
+    },
+    {
+      "pattern": "1111110000100100000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(closed-long-ray, reals-continuum-power))",
+      "proof_index": 506
     },
     {
       "pattern": "0000011000100100000000000000",
       "recipe": "product(product(reals-continuum-power, indiscrete-naturals), bernstein-connected-set)",
-      "proof_index": 121
+      "proof_index": 141
     },
     {
       "pattern": "1111111000100100000000000000",
       "recipe": "product(closed-long-ray, reals-continuum-power)",
-      "proof_index": 483
+      "proof_index": 535
     },
     {
       "pattern": "0000000000110100000000000000",
@@ -1389,52 +1405,77 @@
     {
       "pattern": "1000000000110100000000000000",
       "recipe": "wedge(closed-extension(bernstein-connected-set), product(long-circle, overlapping-interval))",
-      "proof_index": 213
+      "proof_index": 233
     },
     {
       "pattern": "1100000000110100000000000000",
       "recipe": "wedge(everywhere-doubled-line, product(circle-two-origins, product(cone-lexicographic-square, radial-plane)))",
-      "proof_index": 346
+      "proof_index": 367
+    },
+    {
+      "pattern": "0000010000110100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-tail-blowup(product(cone-lexicographic-square, reals-continuum-power)))",
+      "proof_index": 117
     },
     {
       "pattern": "0000011000110100000000000000",
       "recipe": "indiscrete-tail-blowup(product(cone-lexicographic-square, reals-continuum-power))",
-      "proof_index": 125
+      "proof_index": 145
     },
     {
       "pattern": "0000000000111100000000000000",
       "recipe": "product(circle-two-origins, product(long-circle, nested-interval-continuum))",
-      "proof_index": 33
+      "proof_index": 34
     },
     {
       "pattern": "1000000000111100000000000000",
       "recipe": "product(gao-space, radial-plane)",
-      "proof_index": 231
+      "proof_index": 252
     },
     {
       "pattern": "1100000000111100000000000000",
       "recipe": "product(circle-two-origins, product(cone-lexicographic-square, radial-plane))",
-      "proof_index": 352
+      "proof_index": 373
     },
     {
       "pattern": "1110000000111100000000000000",
       "recipe": "product(cone-lexicographic-square, product(double-origin-plane, radial-plane))",
-      "proof_index": 381
+      "proof_index": 403
+    },
+    {
+      "pattern": "1111000000111100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(cone-lexicographic-square, radial-plane))",
+      "proof_index": 430
     },
     {
       "pattern": "1111100000111100000000000000",
       "recipe": "product(cone-lexicographic-square, radial-plane)",
-      "proof_index": 442
+      "proof_index": 484
+    },
+    {
+      "pattern": "0000010000111100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-loop-blowup(product(cone-lexicographic-square, reals-continuum-power)))",
+      "proof_index": 123
+    },
+    {
+      "pattern": "1111010000111100000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(cone-lexicographic-square, reals-continuum-power))",
+      "proof_index": 455
+    },
+    {
+      "pattern": "1111110000111100000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(cone-lexicographic-square, reals-continuum-power))",
+      "proof_index": 510
     },
     {
       "pattern": "0000011000111100000000000000",
       "recipe": "indiscrete-loop-blowup(product(cone-lexicographic-square, reals-continuum-power))",
-      "proof_index": 131
+      "proof_index": 151
     },
     {
       "pattern": "1111111000111100000000000000",
       "recipe": "product(cone-lexicographic-square, reals-continuum-power)",
-      "proof_index": 488
+      "proof_index": 540
     },
     {
       "pattern": "0000000000000110000000000000",
@@ -1444,32 +1485,37 @@
     {
       "pattern": "1000000000000110000000000000",
       "recipe": "sum(cofinite-reals, right-order-reverse-naturals)",
-      "proof_index": 193
+      "proof_index": 213
+    },
+    {
+      "pattern": "0000010000000110000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(indiscrete-naturals, reals-continuum-power))",
+      "proof_index": 106
     },
     {
       "pattern": "0000011000000110000000000000",
       "recipe": "sum(indiscrete-naturals, reals-continuum-power)",
-      "proof_index": 115
+      "proof_index": 135
     },
     {
       "pattern": "0000000100000110000000000000",
       "recipe": "sum(divisor-topology, indiscrete-reals)",
-      "proof_index": 48
+      "proof_index": 50
     },
     {
       "pattern": "1000000100000110000000000000",
       "recipe": "sum(circle, divisor-topology)",
-      "proof_index": 245
+      "proof_index": 266
     },
     {
       "pattern": "0000000110000110000000000000",
       "recipe": "product(discrete-naturals, nested-interval)",
-      "proof_index": 77
+      "proof_index": 79
     },
     {
       "pattern": "1000000110000110000000000000",
       "recipe": "sum(circle, right-order-reverse-naturals)",
-      "proof_index": 282
+      "proof_index": 303
     },
     {
       "pattern": "0000000000110110000000000000",
@@ -1479,22 +1525,32 @@
     {
       "pattern": "1000000000110110000000000000",
       "recipe": "wedge(closed-extension(bernstein-connected-set), product(overlapping-interval, butterfly-space))",
-      "proof_index": 216
+      "proof_index": 236
+    },
+    {
+      "pattern": "0000010000110110000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-tail-blowup(reals-continuum-power))",
+      "proof_index": 119
     },
     {
       "pattern": "0000011000110110000000000000",
       "recipe": "indiscrete-tail-blowup(reals-continuum-power)",
-      "proof_index": 127
+      "proof_index": 147
     },
     {
       "pattern": "0000000000111110000000000000",
       "recipe": "indiscrete-loop-blowup(radial-plane)",
-      "proof_index": 37
+      "proof_index": 38
+    },
+    {
+      "pattern": "0000010000111110000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-loop-blowup(reals-continuum-power))",
+      "proof_index": 125
     },
     {
       "pattern": "0000011000111110000000000000",
       "recipe": "indiscrete-loop-blowup(reals-continuum-power)",
-      "proof_index": 133
+      "proof_index": 153
     },
     {
       "pattern": "0000000000000111000000000000",
@@ -1504,52 +1560,72 @@
     {
       "pattern": "1000000000000111000000000000",
       "recipe": "sum(cofinite-reals, right-order-reals)",
-      "proof_index": 197
+      "proof_index": 217
     },
     {
       "pattern": "1100000000000111000000000000",
       "recipe": "product(discrete-naturals, everywhere-doubled-line)",
-      "proof_index": 323
+      "proof_index": 344
     },
     {
       "pattern": "1110000000000111000000000000",
       "recipe": "sum(double-origin-plane, radial-plane)",
-      "proof_index": 368
+      "proof_index": 390
+    },
+    {
+      "pattern": "1111000000000111000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, product(discrete-naturals, radial-plane))",
+      "proof_index": 417
     },
     {
       "pattern": "1111100000000111000000000000",
       "recipe": "product(discrete-naturals, radial-plane)",
-      "proof_index": 431
+      "proof_index": 473
+    },
+    {
+      "pattern": "0000010000000111000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(deleted-integer, reals-continuum-power))",
+      "proof_index": 108
+    },
+    {
+      "pattern": "1111010000000111000000000000",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(butterfly-space, reals-continuum-power))",
+      "proof_index": 444
+    },
+    {
+      "pattern": "1111110000000111000000000000",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(butterfly-space, reals-continuum-power))",
+      "proof_index": 500
     },
     {
       "pattern": "0000011000000111000000000000",
       "recipe": "sum(deleted-integer, reals-continuum-power)",
-      "proof_index": 117
+      "proof_index": 137
     },
     {
       "pattern": "1111111000000111000000000000",
       "recipe": "sum(butterfly-space, reals-continuum-power)",
-      "proof_index": 477
+      "proof_index": 529
     },
     {
       "pattern": "0000000100000111000000000000",
       "recipe": "sum(helly-space, nested-interval-continuum)",
-      "proof_index": 50
+      "proof_index": 52
     },
     {
       "pattern": "1000000100000111000000000000",
       "recipe": "sum(helly-space, right-order-reals)",
-      "proof_index": 249
+      "proof_index": 270
     },
     {
       "pattern": "0000000110000111000000000000",
       "recipe": "sum(discrete-naturals, nested-interval-continuum)",
-      "proof_index": 79
+      "proof_index": 81
     },
     {
       "pattern": "1000000110000111000000000000",
       "recipe": "sum(discrete-naturals, right-order-reals)",
-      "proof_index": 286
+      "proof_index": 307
     },
     {
       "pattern": "0000000000110111000000000000",
@@ -1559,47 +1635,67 @@
     {
       "pattern": "1000000000110111000000000000",
       "recipe": "wedge(product(overlapping-interval, butterfly-space), everywhere-doubled-line)",
-      "proof_index": 226
+      "proof_index": 246
     },
     {
       "pattern": "1100000000110111000000000000",
       "recipe": "everywhere-doubled-line",
-      "proof_index": 348
+      "proof_index": 369
     },
     {
       "pattern": "0000000000111111000000000000",
       "recipe": "product(radial-plane, indiscrete-reals)",
-      "proof_index": 40
+      "proof_index": 42
     },
     {
       "pattern": "1000000000111111000000000000",
       "recipe": "product(radial-plane, right-order-reals)",
-      "proof_index": 235
+      "proof_index": 256
     },
     {
       "pattern": "1100000000111111000000000000",
       "recipe": "product(circle-two-origins, radial-plane)",
-      "proof_index": 354
+      "proof_index": 375
     },
     {
       "pattern": "1110000000111111000000000000",
       "recipe": "product(double-origin-plane, radial-plane)",
-      "proof_index": 383
+      "proof_index": 405
+    },
+    {
+      "pattern": "1111000000111111000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, radial-plane)",
+      "proof_index": 432
     },
     {
       "pattern": "1111100000111111000000000000",
       "recipe": "radial-plane",
-      "proof_index": 444
+      "proof_index": 486
+    },
+    {
+      "pattern": "0000010000111111000000000000",
+      "recipe": "uniform-cone(sum(bernstein-niemytzki-corkscrew, sum(deleted-integer, reals-continuum-power)))",
+      "proof_index": 127
+    },
+    {
+      "pattern": "1111010000111111000000000000",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, reals-continuum-power)",
+      "proof_index": 457
+    },
+    {
+      "pattern": "1111110000111111000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, reals-continuum-power)",
+      "proof_index": 512
     },
     {
       "pattern": "0000011000111111000000000000",
       "recipe": "product(reals-continuum-power, indiscrete-naturals)",
-      "proof_index": 135
+      "proof_index": 155
     },
     {
       "pattern": "1111111000111111000000000000",
       "recipe": "reals-continuum-power",
-      "proof_index": 490
+      "proof_index": 542
     },
     {
       "pattern": "0000000000100000001000000000",
@@ -1609,12 +1705,12 @@
     {
       "pattern": "1000000000100000001000000000",
       "recipe": "product(opc-rationals, right-order-reals)",
-      "proof_index": 201
+      "proof_index": 221
     },
     {
       "pattern": "1100000000100000001000000000",
       "recipe": "product(cocountable-reals, product(cofinite-reals, golomb-space))",
-      "proof_index": 329
+      "proof_index": 350
     },
     {
       "pattern": "0000000000110000001000000000",
@@ -1624,27 +1720,37 @@
     {
       "pattern": "1000000000110000001000000000",
       "recipe": "product(integer-broom, particular-point-countable)",
-      "proof_index": 211
+      "proof_index": 231
     },
     {
       "pattern": "0000000100110000001000000000",
       "recipe": "product(integer-broom, nested-interval)",
-      "proof_index": 55
+      "proof_index": 57
     },
     {
       "pattern": "1000000100110000001000000000",
       "recipe": "product(divisor-topology, integer-broom)",
-      "proof_index": 255
+      "proof_index": 276
+    },
+    {
+      "pattern": "0000000000111000001000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, open-extension(product(closed-infinite-broom, indiscrete-reals)))",
+      "proof_index": 32
+    },
+    {
+      "pattern": "1000000000111000001000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, product(cofinite-reals, integer-broom))",
+      "proof_index": 250
     },
     {
       "pattern": "0000000100111000001000000000",
       "recipe": "product(integer-broom, nested-interval-continuum)",
-      "proof_index": 64
+      "proof_index": 66
     },
     {
       "pattern": "1000000100111000001000000000",
       "recipe": "product(integer-broom, right-order-reals)",
-      "proof_index": 269
+      "proof_index": 290
     },
     {
       "pattern": "0000000000100100001000000000",
@@ -1654,12 +1760,12 @@
     {
       "pattern": "1000000000100100001000000000",
       "recipe": "product(cofinite-naturals, right-order-reals)",
-      "proof_index": 207
+      "proof_index": 227
     },
     {
       "pattern": "1100000000100100001000000000",
       "recipe": "product(cocountable-reals, cofinite-reals)",
-      "proof_index": 339
+      "proof_index": 360
     },
     {
       "pattern": "0000000000110100001000000000",
@@ -1669,37 +1775,37 @@
     {
       "pattern": "1000000000110100001000000000",
       "recipe": "product(gao-space, khalimsky-line)",
-      "proof_index": 215
+      "proof_index": 235
     },
     {
       "pattern": "0000000100110100001000000000",
       "recipe": "product(gao-space, indiscrete-naturals)",
-      "proof_index": 58
+      "proof_index": 60
     },
     {
       "pattern": "1000000100110100001000000000",
       "recipe": "gao-space",
-      "proof_index": 261
+      "proof_index": 282
     },
     {
       "pattern": "0000000000111100001000000000",
       "recipe": "product(gao-space, interlocking-interval)",
-      "proof_index": 35
+      "proof_index": 36
     },
     {
       "pattern": "1000000000111100001000000000",
       "recipe": "product(cofinite-reals, gao-space)",
-      "proof_index": 233
+      "proof_index": 254
     },
     {
       "pattern": "0000000100111100001000000000",
       "recipe": "product(gao-space, indiscrete-reals)",
-      "proof_index": 67
+      "proof_index": 69
     },
     {
       "pattern": "1000000100111100001000000000",
       "recipe": "product(gao-space, right-order-reals)",
-      "proof_index": 272
+      "proof_index": 293
     },
     {
       "pattern": "0000000000110110001000000000",
@@ -1709,317 +1815,327 @@
     {
       "pattern": "1000000000110110001000000000",
       "recipe": "product(particular-point-countable, right-order-naturals)",
-      "proof_index": 218
+      "proof_index": 238
     },
     {
       "pattern": "0000000100110110001000000000",
       "recipe": "product(divisor-topology, indiscrete-naturals)",
-      "proof_index": 61
+      "proof_index": 63
     },
     {
       "pattern": "1000000100110110001000000000",
       "recipe": "product(divisor-topology, right-order-naturals)",
-      "proof_index": 264
+      "proof_index": 285
     },
     {
       "pattern": "0000000110110110001000000000",
       "recipe": "nested-interval",
-      "proof_index": 88
+      "proof_index": 90
     },
     {
       "pattern": "1000000110110110001000000000",
       "recipe": "closed-extension(right-order-reals)",
-      "proof_index": 298
+      "proof_index": 319
+    },
+    {
+      "pattern": "0000000000111110001000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, wedge(open-extension(indiscrete-loop-blowup(continuum-cube)), overlapping-interval))",
+      "proof_index": 40
     },
     {
       "pattern": "0000000000111111001000000000",
       "recipe": "product(cofinite-reals, product(right-order-reals, indiscrete-reals))",
-      "proof_index": 42
+      "proof_index": 44
     },
     {
       "pattern": "1000000000111111001000000000",
       "recipe": "product(cofinite-reals, right-order-reals)",
-      "proof_index": 237
+      "proof_index": 258
+    },
+    {
+      "pattern": "1100000000111111001000000000",
+      "recipe": "cofinite-with-discrete-tail",
+      "proof_index": 377
     },
     {
       "pattern": "0000000110111111001000000000",
       "recipe": "product(right-order-reals, indiscrete-reals)",
-      "proof_index": 98
+      "proof_index": 100
     },
     {
       "pattern": "1000000110111111001000000000",
       "recipe": "right-order-reals",
-      "proof_index": 309
+      "proof_index": 330
     },
     {
       "pattern": "1000000000110110111000000000",
       "recipe": "closed-extension(baire-space)",
-      "proof_index": 222
+      "proof_index": 242
     },
     {
       "pattern": "1100000000000000000100000000",
       "recipe": "sum(cantor-set, cocountable-reals)",
-      "proof_index": 313
+      "proof_index": 334
     },
     {
       "pattern": "1110000000000000000100000000",
       "recipe": "sum(golomb-space, rudin-dowker-space)",
-      "proof_index": 359
+      "proof_index": 381
     },
     {
       "pattern": "1111000000000000000100000000",
       "recipe": "product(roy-lattice-space, rudin-dowker-space)",
-      "proof_index": 387
+      "proof_index": 409
     },
     {
       "pattern": "1111100000000000000100000000",
       "recipe": "product(discrete-naturals, pointed-irrational-extension)",
-      "proof_index": 419
+      "proof_index": 461
     },
     {
       "pattern": "1111010000000000000100000000",
       "recipe": "sum(hewitt-condensed-corkscrew, naturals-continuum-power)",
-      "proof_index": 404
+      "proof_index": 436
     },
     {
       "pattern": "1111110000000000000100000000",
       "recipe": "product(knaster-kuratowski-fan, sum(mysior-space, naturals-continuum-power))",
-      "proof_index": 448
+      "proof_index": 490
     },
     {
       "pattern": "1111111000000000000100000000",
       "recipe": "sum(bernstein-connected-set, naturals-continuum-power)",
-      "proof_index": 464
+      "proof_index": 516
     },
     {
       "pattern": "1111111100000000000100000000",
       "recipe": "sum(bernstein-connected-set, rudin-dowker-space)",
-      "proof_index": 494
+      "proof_index": 546
     },
     {
       "pattern": "1100000000100000000100000000",
       "recipe": "product(opc-rationals, pointed-irrational-extension)",
-      "proof_index": 327
+      "proof_index": 348
     },
     {
       "pattern": "1110000000100000000100000000",
       "recipe": "product(golomb-space, pointed-irrational-extension)",
-      "proof_index": 372
+      "proof_index": 394
     },
     {
       "pattern": "1111000000100000000100000000",
       "recipe": "product(pointed-irrational-extension, roy-lattice-space)",
-      "proof_index": 395
+      "proof_index": 421
     },
     {
       "pattern": "1111100000100000000100000000",
       "recipe": "pointed-irrational-extension",
-      "proof_index": 435
+      "proof_index": 477
     },
     {
       "pattern": "1111010000100000000100000000",
       "recipe": "product(lexicographic-dowker-cone, hewitt-condensed-corkscrew)",
-      "proof_index": 412
+      "proof_index": 448
     },
     {
       "pattern": "1111110000100000000100000000",
       "recipe": "pathless-cone(product(knaster-kuratowski-fan, sum(mysior-space, naturals-continuum-power)))",
-      "proof_index": 458
+      "proof_index": 504
     },
     {
       "pattern": "1111111000100000000100000000",
       "recipe": "lexicographic-dowker-cone",
-      "proof_index": 481
+      "proof_index": 533
     },
     {
       "pattern": "1100000000000100000100000000",
       "recipe": "sum(cocountable-reals, discrete-naturals)",
-      "proof_index": 321
+      "proof_index": 342
     },
     {
       "pattern": "1100000000100100000100000000",
       "recipe": "product(bernstein-connected-set, cocountable-reals)",
-      "proof_index": 337
+      "proof_index": 358
     },
     {
       "pattern": "1100000000100000001100000000",
       "recipe": "product(cocountable-reals, opc-rationals)",
-      "proof_index": 331
+      "proof_index": 352
     },
     {
       "pattern": "1100000000100100001100000000",
       "recipe": "cocountable-reals",
-      "proof_index": 341
+      "proof_index": 362
     },
     {
       "pattern": "1100000000000000000110000000",
       "recipe": "sum(baire-metric-c, cocountable-fibre-attachment)",
-      "proof_index": 315
+      "proof_index": 336
     },
     {
       "pattern": "1110000000000000000110000000",
       "recipe": "sum(misra-e0, rudin-dowker-space)",
-      "proof_index": 361
+      "proof_index": 383
     },
     {
       "pattern": "1111000000000000000110000000",
       "recipe": "sum(rudin-dowker-space, scott-arens-square)",
-      "proof_index": 389
+      "proof_index": 411
     },
     {
       "pattern": "1111100000000000000110000000",
       "recipe": "sum(rational-extension-plane, rudin-dowker-space)",
-      "proof_index": 421
+      "proof_index": 463
     },
     {
       "pattern": "1111010000000000000110000000",
       "recipe": "sum(naturals-continuum-power, thomas-corkscrew)",
-      "proof_index": 406
+      "proof_index": 438
     },
     {
       "pattern": "1111110000000000000110000000",
       "recipe": "product(mysior-space, sum(naturals-continuum-power, punctured-knaster-kuratowski-fan))",
-      "proof_index": 450
+      "proof_index": 492
     },
     {
       "pattern": "1111111000000000000110000000",
       "recipe": "sum(erdos-norm-extension, naturals-continuum-power)",
-      "proof_index": 466
+      "proof_index": 518
     },
     {
       "pattern": "1111111100000000000110000000",
       "recipe": "sum(erdos-norm-extension, rudin-dowker-space)",
-      "proof_index": 496
+      "proof_index": 548
     },
     {
       "pattern": "1111100000000000000111000000",
       "recipe": "sum(misra-subspace, rudin-dowker-space)",
-      "proof_index": 425
+      "proof_index": 467
     },
     {
       "pattern": "1111110000000000000111000000",
       "recipe": "sum(deleted-tychonoff-corkscrew, naturals-continuum-power)",
-      "proof_index": 452
+      "proof_index": 494
     },
     {
       "pattern": "1111111000000000000111000000",
       "recipe": "product(erdos-space, naturals-continuum-power)",
-      "proof_index": 468
+      "proof_index": 520
     },
     {
       "pattern": "1111111100000000000111000000",
       "recipe": "sum(complete-erdos-space, rudin-dowker-space)",
-      "proof_index": 498
+      "proof_index": 550
     },
     {
       "pattern": "0000011000000000000000100000",
       "recipe": "product(naturals-continuum-power, indiscrete-naturals)",
-      "proof_index": 111
+      "proof_index": 131
     },
     {
       "pattern": "0000011100000000000000100000",
       "recipe": "product(rudin-dowker-space, indiscrete-naturals)",
-      "proof_index": 139
+      "proof_index": 159
     },
     {
       "pattern": "1111111000000000000111100000",
       "recipe": "naturals-continuum-power",
-      "proof_index": 471
+      "proof_index": 523
     },
     {
       "pattern": "1111111100000000000111100000",
       "recipe": "rudin-dowker-space",
-      "proof_index": 500
+      "proof_index": 552
     },
     {
       "pattern": "1000000000000000000000010000",
       "recipe": "sum(cocountable-fibre-attachment, countable-sum-sierpinski)",
-      "proof_index": 189
+      "proof_index": 209
     },
     {
       "pattern": "1000000100000000000000010000",
       "recipe": "sum(appert-space, divisor-topology)",
-      "proof_index": 241
+      "proof_index": 262
     },
     {
       "pattern": "1000000110000000000000010000",
       "recipe": "sum(appert-space, right-order-reverse-naturals)",
-      "proof_index": 278
+      "proof_index": 299
     },
     {
       "pattern": "1000000000000110000000010000",
       "recipe": "product(discrete-naturals, particular-point-countable)",
-      "proof_index": 195
+      "proof_index": 215
     },
     {
       "pattern": "1000000100000110000000010000",
       "recipe": "product(discrete-naturals, divisor-topology)",
-      "proof_index": 247
+      "proof_index": 268
     },
     {
       "pattern": "1000000110000110000000010000",
       "recipe": "product(discrete-naturals, right-order-reverse-naturals)",
-      "proof_index": 284
+      "proof_index": 305
     },
     {
       "pattern": "1000000000110110001000010000",
       "recipe": "closed-extension(khalimsky-line)",
-      "proof_index": 220
+      "proof_index": 240
     },
     {
       "pattern": "1000000100110110001000010000",
       "recipe": "divisor-topology",
-      "proof_index": 266
+      "proof_index": 287
     },
     {
       "pattern": "1000000110110110001000010000",
       "recipe": "right-order-reverse-naturals",
-      "proof_index": 300
+      "proof_index": 321
     },
     {
       "pattern": "1000000000110110111000010000",
       "recipe": "particular-point-countable",
-      "proof_index": 224
+      "proof_index": 244
     },
     {
       "pattern": "1100000000000000000110010000",
       "recipe": "cocountable-fibre-attachment",
-      "proof_index": 317
+      "proof_index": 338
     },
     {
       "pattern": "1110000000000000000110010000",
       "recipe": "sum(misra-e0, solomon-scattered)",
-      "proof_index": 363
+      "proof_index": 385
     },
     {
       "pattern": "1111000000000000000110010000",
       "recipe": "sum(sum(irregular-lattice, thomas-corkscrew), solomon-scattered)",
-      "proof_index": 391
+      "proof_index": 413
     },
     {
       "pattern": "1111100000000000000110010000",
       "recipe": "sum(rational-extension-plane, solomon-scattered)",
-      "proof_index": 423
+      "proof_index": 465
     },
     {
       "pattern": "1111010000000000000110010000",
       "recipe": "sum(sum(thomas-corkscrew, bing-example-g), solomon-scattered)",
-      "proof_index": 408
+      "proof_index": 440
     },
     {
       "pattern": "1111100000000000000111010000",
       "recipe": "sum(franklin-rajagopalan-point, solomon-scattered)",
-      "proof_index": 427
+      "proof_index": 469
     },
     {
       "pattern": "1111110000000000000111010000",
       "recipe": "sum(deleted-tychonoff-corkscrew, solomon-scattered)",
-      "proof_index": 454
+      "proof_index": 496
     },
     {
       "pattern": "1111111000000000000111010000",
       "recipe": "solomon-scattered",
-      "proof_index": 470
+      "proof_index": 522
     },
     {
       "pattern": "0000000000000000000000000001",
@@ -2029,102 +2145,102 @@
     {
       "pattern": "1000000000000000000000000001",
       "recipe": "sum(countable-sum-sierpinski, opc-rationals)",
-      "proof_index": 188
+      "proof_index": 208
     },
     {
       "pattern": "1100000000000000000000000001",
       "recipe": "sum(baire-space, cofinite-reals)",
-      "proof_index": 312
+      "proof_index": 333
     },
     {
       "pattern": "1110000000000000000000000001",
       "recipe": "sum(gustin-sequence-space, long-line)",
-      "proof_index": 358
+      "proof_index": 380
     },
     {
       "pattern": "1111000000000000000000000001",
       "recipe": "sum(long-line, roy-lattice-space)",
-      "proof_index": 386
+      "proof_index": 408
     },
     {
       "pattern": "1111100000000000000000000001",
       "recipe": "alexandroff-plank",
-      "proof_index": 418
+      "proof_index": 460
     },
     {
       "pattern": "0000010000000000000000000001",
       "recipe": "product(indiscrete-naturals, mysior-space)",
-      "proof_index": 101
+      "proof_index": 103
     },
     {
       "pattern": "1111010000000000000000000001",
       "recipe": "product(finite-discrete, uniform-corkscrew-cone)",
-      "proof_index": 403
+      "proof_index": 435
     },
     {
       "pattern": "1111110000000000000000000001",
       "recipe": "sum(alexandroff-square, mysior-space)",
-      "proof_index": 447
+      "proof_index": 489
     },
     {
       "pattern": "0000011000000000000000000001",
       "recipe": "sum(double-pointed-reals, thomas-plank)",
-      "proof_index": 110
+      "proof_index": 130
     },
     {
       "pattern": "1111111000000000000000000001",
       "recipe": "sum(baire-space, niemytzki-plane)",
-      "proof_index": 463
+      "proof_index": 515
     },
     {
       "pattern": "0000000100000000000000000001",
       "recipe": "sum(indiscrete-reals, integer-broom)",
-      "proof_index": 45
+      "proof_index": 47
     },
     {
       "pattern": "1000000100000000000000000001",
       "recipe": "sum(countable-sum-sierpinski, stone-cech-naturals)",
-      "proof_index": 240
+      "proof_index": 261
     },
     {
       "pattern": "0000011100000000000000000001",
       "recipe": "sum(double-pointed-reals, omega-one-power)",
-      "proof_index": 138
+      "proof_index": 158
     },
     {
       "pattern": "1111111100000000000000000001",
       "recipe": "product(helly-space, rationals)",
-      "proof_index": 493
+      "proof_index": 545
     },
     {
       "pattern": "0000000110000000000000000001",
       "recipe": "sum(odd-even, rationals-open-extension)",
-      "proof_index": 74
+      "proof_index": 76
     },
     {
       "pattern": "1000000110000000000000000001",
       "recipe": "sum(rationals, right-order-naturals)",
-      "proof_index": 277
+      "proof_index": 298
     },
     {
       "pattern": "0000011110000000000000000001",
       "recipe": "sum(double-pointed-reals, omega-one)",
-      "proof_index": 153
+      "proof_index": 173
     },
     {
       "pattern": "1111111110000000000000000001",
       "recipe": "concentric-circles",
-      "proof_index": 513
+      "proof_index": 565
     },
     {
       "pattern": "0000011111000000000000000001",
       "recipe": "sum(baire-space, double-pointed-reals)",
-      "proof_index": 167
+      "proof_index": 187
     },
     {
       "pattern": "1111111111000000000000000001",
       "recipe": "sum(baire-space, butterfly-space)",
-      "proof_index": 529
+      "proof_index": 581
     },
     {
       "pattern": "0000000000100000000000000001",
@@ -2134,102 +2250,102 @@
     {
       "pattern": "1000000000100000000000000001",
       "recipe": "product(attached-dispersion-fan, opc-rationals)",
-      "proof_index": 200
+      "proof_index": 220
     },
     {
       "pattern": "1100000000100000000000000001",
       "recipe": "modified-telophase",
-      "proof_index": 326
+      "proof_index": 347
     },
     {
       "pattern": "1110000000100000000000000001",
       "recipe": "product(butterfly-space, golomb-space)",
-      "proof_index": 371
+      "proof_index": 393
     },
     {
       "pattern": "1111000000100000000000000001",
       "recipe": "product(butterfly-space, roy-lattice-space)",
-      "proof_index": 394
+      "proof_index": 420
     },
     {
       "pattern": "1111100000100000000000000001",
       "recipe": "k-topology",
-      "proof_index": 434
+      "proof_index": 476
     },
     {
       "pattern": "0000010000100000000000000001",
       "recipe": "product(product(hewitt-condensed-corkscrew, indiscrete-naturals), alexandroff-square)",
-      "proof_index": 103
+      "proof_index": 111
     },
     {
       "pattern": "1111010000100000000000000001",
       "recipe": "product(bucket-handle, uniform-corkscrew-cone)",
-      "proof_index": 411
+      "proof_index": 447
     },
     {
       "pattern": "1111110000100000000000000001",
       "recipe": "product(wedge(pathless-cone(deleted-tychonoff-corkscrew), alexandroff-square), alexandroff-square)",
-      "proof_index": 457
+      "proof_index": 503
     },
     {
       "pattern": "0000011000100000000000000001",
       "recipe": "product(gillman-jerison-lambda, indiscrete-naturals)",
-      "proof_index": 120
+      "proof_index": 140
     },
     {
       "pattern": "1111111000100000000000000001",
       "recipe": "gillman-jerison-lambda",
-      "proof_index": 480
+      "proof_index": 532
     },
     {
       "pattern": "0000000100100000000000000001",
       "recipe": "product(product(attached-dispersion-fan, indiscrete-naturals), arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 52
+      "proof_index": 54
     },
     {
       "pattern": "1000000100100000000000000001",
       "recipe": "product(attached-dispersion-fan, arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 251
+      "proof_index": 272
     },
     {
       "pattern": "0000011100100000000000000001",
       "recipe": "product(alexandroff-square, product(infinite-broom, indiscrete-naturals))",
-      "proof_index": 144
+      "proof_index": 164
     },
     {
       "pattern": "1111111100100000000000000001",
       "recipe": "product(helly-space, infinite-broom)",
-      "proof_index": 506
+      "proof_index": 558
     },
     {
       "pattern": "0000000110100000000000000001",
       "recipe": "product(attached-dispersion-fan, indiscrete-naturals)",
-      "proof_index": 81
+      "proof_index": 83
     },
     {
       "pattern": "1000000110100000000000000001",
       "recipe": "wedge(attached-dispersion-fan, arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 288
+      "proof_index": 309
     },
     {
       "pattern": "0000011110100000000000000001",
       "recipe": "wedge(indiscrete-loop-blowup(closed-long-ray), arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 158
+      "proof_index": 178
     },
     {
       "pattern": "1111111110100000000000000001",
       "recipe": "wedge(closed-long-ray, arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 522
+      "proof_index": 574
     },
     {
       "pattern": "0000011111100000000000000001",
       "recipe": "product(infinite-broom, indiscrete-naturals)",
-      "proof_index": 174
+      "proof_index": 194
     },
     {
       "pattern": "1111111111100000000000000001",
       "recipe": "product(uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum)), arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 553
+      "proof_index": 605
     },
     {
       "pattern": "0000000000110000000000000001",
@@ -2239,57 +2355,57 @@
     {
       "pattern": "1000000000110000000000000001",
       "recipe": "wedge(khalimsky-line, alexandroff-square)",
-      "proof_index": 210
+      "proof_index": 230
     },
     {
       "pattern": "1100000000110000000000000001",
       "recipe": "wedge(line-countably-many-origins, alexandroff-square)",
-      "proof_index": 345
+      "proof_index": 366
     },
     {
       "pattern": "0000010000110000000000000001",
       "recipe": "indiscrete-tail-blowup(uniform-corkscrew-cone)",
-      "proof_index": 106
+      "proof_index": 116
     },
     {
       "pattern": "0000011000110000000000000001",
       "recipe": "indiscrete-tail-blowup(product(alexandroff-square, niemytzki-plane))",
-      "proof_index": 124
+      "proof_index": 144
     },
     {
       "pattern": "0000000100110000000000000001",
       "recipe": "indiscrete-loop-blowup(integer-broom)",
-      "proof_index": 54
+      "proof_index": 56
     },
     {
       "pattern": "1000000100110000000000000001",
       "recipe": "wedge(closed-ray-bounded-rationals, alexandroff-square)",
-      "proof_index": 254
+      "proof_index": 275
     },
     {
       "pattern": "0000011100110000000000000001",
       "recipe": "indiscrete-tail-blowup(alexandroff-square)",
-      "proof_index": 146
+      "proof_index": 166
     },
     {
       "pattern": "0000000110110000000000000001",
       "recipe": "indiscrete-loop-blowup(rationals-open-extension)",
-      "proof_index": 83
+      "proof_index": 85
     },
     {
       "pattern": "1000000110110000000000000001",
       "recipe": "wedge(open-extension(rationals-open-extension), long-circle)",
-      "proof_index": 291
+      "proof_index": 312
     },
     {
       "pattern": "0000011110110000000000000001",
       "recipe": "wedge(indiscrete-tail-blowup(long-circle), indiscrete-tail-blowup(closed-infinite-broom))",
-      "proof_index": 160
+      "proof_index": 180
     },
     {
       "pattern": "0000011111110000000000000001",
       "recipe": "indiscrete-tail-blowup(closed-infinite-broom)",
-      "proof_index": 176
+      "proof_index": 196
     },
     {
       "pattern": "0000000000111000000000000001",
@@ -2299,102 +2415,102 @@
     {
       "pattern": "1000000000111000000000000001",
       "recipe": "product(deleted-radius, integer-broom)",
-      "proof_index": 229
+      "proof_index": 249
     },
     {
       "pattern": "1100000000111000000000000001",
       "recipe": "product(closed-infinite-broom, cofinite-reals)",
-      "proof_index": 351
+      "proof_index": 372
     },
     {
       "pattern": "1110000000111000000000000001",
       "recipe": "product(alexandroff-square, double-origin-plane)",
-      "proof_index": 380
+      "proof_index": 402
     },
     {
       "pattern": "1111000000111000000000000001",
       "recipe": "product(uniform-cone(roy-lattice-space), alexandroff-square)",
-      "proof_index": 401
+      "proof_index": 429
     },
     {
       "pattern": "1111100000111000000000000001",
       "recipe": "product(alexandroff-square, deleted-radius)",
-      "proof_index": 441
+      "proof_index": 483
     },
     {
       "pattern": "0000010000111000000000000001",
       "recipe": "product(indiscrete-naturals, uniform-corkscrew-cone)",
-      "proof_index": 108
+      "proof_index": 122
     },
     {
       "pattern": "1111010000111000000000000001",
       "recipe": "uniform-corkscrew-cone",
-      "proof_index": 416
+      "proof_index": 454
     },
     {
       "pattern": "1111110000111000000000000001",
       "recipe": "product(uniform-cone(deleted-tychonoff-corkscrew), alexandroff-square)",
-      "proof_index": 461
+      "proof_index": 509
     },
     {
       "pattern": "0000011000111000000000000001",
       "recipe": "product(product(indiscrete-reals, niemytzki-plane), alexandroff-square)",
-      "proof_index": 130
+      "proof_index": 150
     },
     {
       "pattern": "1111111000111000000000000001",
       "recipe": "product(alexandroff-square, niemytzki-plane)",
-      "proof_index": 487
+      "proof_index": 539
     },
     {
       "pattern": "0000000100111000000000000001",
       "recipe": "indiscrete-loop-blowup(product(integer-broom, right-order-unit-interval))",
-      "proof_index": 63
+      "proof_index": 65
     },
     {
       "pattern": "1000000100111000000000000001",
       "recipe": "wedge(right-order-unit-interval, alexandroff-square)",
-      "proof_index": 268
+      "proof_index": 289
     },
     {
       "pattern": "0000011100111000000000000001",
       "recipe": "product(alexandroff-square, indiscrete-reals)",
-      "proof_index": 149
+      "proof_index": 169
     },
     {
       "pattern": "1111111100111000000000000001",
       "recipe": "alexandroff-square",
-      "proof_index": 510
+      "proof_index": 562
     },
     {
       "pattern": "0000000110111000000000000001",
       "recipe": "indiscrete-loop-blowup(open-extension(product(closed-infinite-broom, indiscrete-reals)))",
-      "proof_index": 91
+      "proof_index": 93
     },
     {
       "pattern": "1000000110111000000000000001",
       "recipe": "wedge(open-extension(closed-infinite-broom), long-circle)",
-      "proof_index": 304
+      "proof_index": 325
     },
     {
       "pattern": "0000011110111000000000000001",
       "recipe": "wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum)))",
-      "proof_index": 163
+      "proof_index": 183
     },
     {
       "pattern": "1111111110111000000000000001",
       "recipe": "wedge(long-circle, uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum)))",
-      "proof_index": 526
+      "proof_index": 578
     },
     {
       "pattern": "0000011111111000000000000001",
       "recipe": "product(closed-infinite-broom, indiscrete-reals)",
-      "proof_index": 182
+      "proof_index": 202
     },
     {
       "pattern": "1111111111111000000000000001",
       "recipe": "uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum))",
-      "proof_index": 564
+      "proof_index": 616
     },
     {
       "pattern": "0000000000000100000000000001",
@@ -2404,82 +2520,102 @@
     {
       "pattern": "1000000000000100000000000001",
       "recipe": "sum(cofinite-naturals, countable-sum-sierpinski)",
-      "proof_index": 192
+      "proof_index": 212
     },
     {
       "pattern": "1100000000000100000000000001",
       "recipe": "sum(circle, cofinite-naturals)",
-      "proof_index": 320
+      "proof_index": 341
     },
     {
       "pattern": "1110000000000100000000000001",
       "recipe": "sum(circle, kirch-space)",
-      "proof_index": 366
+      "proof_index": 388
+    },
+    {
+      "pattern": "1111000000000100000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(closed-long-ray, deleted-radius))",
+      "proof_index": 416
     },
     {
       "pattern": "1111100000000100000000000001",
       "recipe": "sum(closed-long-ray, deleted-radius)",
-      "proof_index": 430
+      "proof_index": 472
+    },
+    {
+      "pattern": "0000010000000100000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(product(closed-long-ray, indiscrete-naturals), niemytzki-plane))",
+      "proof_index": 105
+    },
+    {
+      "pattern": "1111010000000100000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(closed-long-ray, niemytzki-plane))",
+      "proof_index": 443
+    },
+    {
+      "pattern": "1111110000000100000000000001",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(closed-long-ray, niemytzki-plane))",
+      "proof_index": 499
     },
     {
       "pattern": "0000011000000100000000000001",
       "recipe": "sum(product(closed-long-ray, indiscrete-naturals), niemytzki-plane)",
-      "proof_index": 114
+      "proof_index": 134
     },
     {
       "pattern": "1111111000000100000000000001",
       "recipe": "sum(closed-long-ray, niemytzki-plane)",
-      "proof_index": 475
+      "proof_index": 527
     },
     {
       "pattern": "0000000100000100000000000001",
       "recipe": "sum(open-extension(kirch-space), odd-even)",
-      "proof_index": 47
+      "proof_index": 49
     },
     {
       "pattern": "1000000100000100000000000001",
       "recipe": "sum(cone-lexicographic-square, countable-sum-sierpinski)",
-      "proof_index": 244
+      "proof_index": 265
     },
     {
       "pattern": "0000011100000100000000000001",
       "recipe": "product(cone-lexicographic-square, point-plus-indiscrete-pair)",
-      "proof_index": 141
+      "proof_index": 161
     },
     {
       "pattern": "1111111100000100000000000001",
       "recipe": "product(cone-lexicographic-square, discrete-naturals)",
-      "proof_index": 503
+      "proof_index": 555
     },
     {
       "pattern": "0000000110000100000000000001",
       "recipe": "product(sum(closed-long-ray, either-or), indiscrete-naturals)",
-      "proof_index": 76
+      "proof_index": 78
     },
     {
       "pattern": "1000000110000100000000000001",
       "recipe": "sum(closed-long-ray, countable-sum-sierpinski)",
-      "proof_index": 281
+      "proof_index": 302
     },
     {
       "pattern": "0000011110000100000000000001",
       "recipe": "sum(closed-long-ray, indiscrete-naturals)",
-      "proof_index": 155
+      "proof_index": 175
     },
     {
       "pattern": "1111111110000100000000000001",
       "recipe": "product(closed-long-ray, discrete-naturals)",
-      "proof_index": 519
+      "proof_index": 571
     },
     {
       "pattern": "0000011111000100000000000001",
       "recipe": "sum(bernstein-connected-set, doubled-discrete-reals)",
-      "proof_index": 169
+      "proof_index": 189
     },
     {
       "pattern": "1111111111000100000000000001",
       "recipe": "sum(bernstein-connected-set, butterfly-space)",
-      "proof_index": 546
+      "proof_index": 598
     },
     {
       "pattern": "0000000000100100000000000001",
@@ -2489,82 +2625,102 @@
     {
       "pattern": "1000000000100100000000000001",
       "recipe": "product(closed-long-ray, khalimsky-line)",
-      "proof_index": 206
+      "proof_index": 226
     },
     {
       "pattern": "1100000000100100000000000001",
       "recipe": "product(circle, cofinite-naturals)",
-      "proof_index": 336
+      "proof_index": 357
     },
     {
       "pattern": "1110000000100100000000000001",
       "recipe": "product(circle, kirch-space)",
-      "proof_index": 376
+      "proof_index": 398
+    },
+    {
+      "pattern": "1111000000100100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(closed-long-ray, deleted-radius))",
+      "proof_index": 427
     },
     {
       "pattern": "1111100000100100000000000001",
       "recipe": "product(closed-long-ray, deleted-radius)",
-      "proof_index": 439
+      "proof_index": 481
+    },
+    {
+      "pattern": "0000010000100100000000000001",
+      "recipe": "indiscrete-tail-blowup(wedge(deleted-bernstein-niemytzki-corkscrew, product(closed-long-ray, niemytzki-plane)))",
+      "proof_index": 114
+    },
+    {
+      "pattern": "1111010000100100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(closed-long-ray, niemytzki-plane))",
+      "proof_index": 452
+    },
+    {
+      "pattern": "1111110000100100000000000001",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(closed-long-ray, niemytzki-plane))",
+      "proof_index": 507
     },
     {
       "pattern": "0000011000100100000000000001",
       "recipe": "product(long-lexicographic-product, indiscrete-pair)",
-      "proof_index": 122
+      "proof_index": 142
     },
     {
       "pattern": "1111111000100100000000000001",
       "recipe": "product(closed-long-ray, niemytzki-plane)",
-      "proof_index": 484
+      "proof_index": 536
     },
     {
       "pattern": "0000000100100100000000000001",
       "recipe": "wedge(open-extension(sum(open-extension(kirch-space), odd-even)), bernstein-connected-set)",
-      "proof_index": 53
+      "proof_index": 55
     },
     {
       "pattern": "1000000100100100000000000001",
       "recipe": "wedge(poset-two-zeros, bernstein-connected-set)",
-      "proof_index": 253
+      "proof_index": 274
     },
     {
       "pattern": "0000011100100100000000000001",
       "recipe": "product(closed-long-ray, product(cone-lexicographic-square, indiscrete-naturals))",
-      "proof_index": 145
+      "proof_index": 165
     },
     {
       "pattern": "1111111100100100000000000001",
       "recipe": "product(bernstein-connected-set, helly-space)",
-      "proof_index": 508
+      "proof_index": 560
     },
     {
       "pattern": "0000000110100100000000000001",
       "recipe": "wedge(indiscrete-pair-open-extension, bernstein-connected-set)",
-      "proof_index": 82
+      "proof_index": 84
     },
     {
       "pattern": "1000000110100100000000000001",
       "recipe": "wedge(closed-ray-bounded-rationals, bernstein-connected-set)",
-      "proof_index": 290
+      "proof_index": 311
     },
     {
       "pattern": "0000011110100100000000000001",
       "recipe": "product(closed-long-ray, indiscrete-naturals)",
-      "proof_index": 159
+      "proof_index": 179
     },
     {
       "pattern": "1111111110100100000000000001",
       "recipe": "closed-long-ray",
-      "proof_index": 524
+      "proof_index": 576
     },
     {
       "pattern": "0000011111100100000000000001",
       "recipe": "product(bernstein-connected-set, indiscrete-naturals)",
-      "proof_index": 175
+      "proof_index": 195
     },
     {
       "pattern": "1111111111100100000000000001",
       "recipe": "wedge(butterfly-space, bernstein-connected-set)",
-      "proof_index": 561
+      "proof_index": 613
     },
     {
       "pattern": "0000000000110100000000000001",
@@ -2574,132 +2730,157 @@
     {
       "pattern": "1000000000110100000000000001",
       "recipe": "wedge(closed-extension(alexandroff-square), product(long-circle, overlapping-interval))",
-      "proof_index": 214
+      "proof_index": 234
     },
     {
       "pattern": "1100000000110100000000000001",
       "recipe": "wedge(line-countably-many-origins, product(circle-two-origins, long-circle))",
-      "proof_index": 347
+      "proof_index": 368
+    },
+    {
+      "pattern": "0000010000110100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-tail-blowup(product(long-circle, niemytzki-plane)))",
+      "proof_index": 118
     },
     {
       "pattern": "0000011000110100000000000001",
       "recipe": "indiscrete-tail-blowup(product(long-circle, niemytzki-plane))",
-      "proof_index": 126
+      "proof_index": 146
     },
     {
       "pattern": "0000000100110100000000000001",
       "recipe": "indiscrete-loop-blowup(open-extension(sum(open-extension(kirch-space), odd-even)))",
-      "proof_index": 57
+      "proof_index": 59
     },
     {
       "pattern": "1000000100110100000000000001",
       "recipe": "wedge(open-extension(cofinite-naturals), cone-lexicographic-square)",
-      "proof_index": 260
+      "proof_index": 281
     },
     {
       "pattern": "0000011100110100000000000001",
       "recipe": "indiscrete-tail-blowup(cone-lexicographic-square)",
-      "proof_index": 147
+      "proof_index": 167
     },
     {
       "pattern": "0000000110110100000000000001",
       "recipe": "indiscrete-tail-blowup(open-extension(product(long-circle, indiscrete-naturals)))",
-      "proof_index": 85
+      "proof_index": 87
     },
     {
       "pattern": "1000000110110100000000000001",
       "recipe": "wedge(closed-extension(closed-ray-bounded-rationals), long-circle)",
-      "proof_index": 296
+      "proof_index": 317
     },
     {
       "pattern": "0000011110110100000000000001",
       "recipe": "indiscrete-tail-blowup(long-circle)",
-      "proof_index": 161
+      "proof_index": 181
     },
     {
       "pattern": "0000011111110100000000000001",
       "recipe": "indiscrete-tail-blowup(uniform-cone(bernstein-connected-set))",
-      "proof_index": 177
+      "proof_index": 197
     },
     {
       "pattern": "0000000000111100000000000001",
       "recipe": "product(interlocking-interval, long-circle)",
-      "proof_index": 34
+      "proof_index": 35
     },
     {
       "pattern": "1000000000111100000000000001",
       "recipe": "product(long-circle, overlapping-interval)",
-      "proof_index": 232
+      "proof_index": 253
     },
     {
       "pattern": "1100000000111100000000000001",
       "recipe": "product(circle-two-origins, long-circle)",
-      "proof_index": 353
+      "proof_index": 374
     },
     {
       "pattern": "1110000000111100000000000001",
       "recipe": "product(double-origin-plane, long-circle)",
-      "proof_index": 382
+      "proof_index": 404
+    },
+    {
+      "pattern": "1111000000111100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(deleted-radius, long-circle))",
+      "proof_index": 431
     },
     {
       "pattern": "1111100000111100000000000001",
       "recipe": "product(deleted-radius, long-circle)",
-      "proof_index": 443
+      "proof_index": 485
+    },
+    {
+      "pattern": "0000010000111100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, indiscrete-loop-blowup(product(long-circle, niemytzki-plane)))",
+      "proof_index": 124
+    },
+    {
+      "pattern": "1111010000111100000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, product(long-circle, niemytzki-plane))",
+      "proof_index": 456
+    },
+    {
+      "pattern": "1111110000111100000000000001",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(long-circle, niemytzki-plane))",
+      "proof_index": 511
     },
     {
       "pattern": "0000011000111100000000000001",
       "recipe": "indiscrete-loop-blowup(product(long-circle, niemytzki-plane))",
-      "proof_index": 132
+      "proof_index": 152
     },
     {
       "pattern": "1111111000111100000000000001",
       "recipe": "product(long-circle, niemytzki-plane)",
-      "proof_index": 489
+      "proof_index": 541
     },
     {
       "pattern": "0000000100111100000000000001",
       "recipe": "indiscrete-loop-blowup(open-extension(product(gao-space, indiscrete-reals)))",
-      "proof_index": 66
+      "proof_index": 68
     },
     {
       "pattern": "1000000100111100000000000001",
       "recipe": "wedge(open-extension(cone-lexicographic-square), cone-lexicographic-square)",
-      "proof_index": 271
+      "proof_index": 292
     },
     {
       "pattern": "0000011100111100000000000001",
       "recipe": "product(cone-lexicographic-square, indiscrete-reals)",
-      "proof_index": 150
+      "proof_index": 170
     },
     {
       "pattern": "1111111100111100000000000001",
       "recipe": "cone-lexicographic-square",
-      "proof_index": 511
+      "proof_index": 563
     },
     {
       "pattern": "0000000110111100000000000001",
       "recipe": "indiscrete-loop-blowup(open-extension(product(long-circle, indiscrete-naturals)))",
-      "proof_index": 93
+      "proof_index": 95
     },
     {
       "pattern": "1000000110111100000000000001",
       "recipe": "wedge(open-extension(long-circle), long-circle)",
-      "proof_index": 306
+      "proof_index": 327
     },
     {
       "pattern": "0000011110111100000000000001",
       "recipe": "product(long-circle, indiscrete-naturals)",
-      "proof_index": 164
+      "proof_index": 184
     },
     {
       "pattern": "1111111110111100000000000001",
       "recipe": "long-circle",
-      "proof_index": 527
+      "proof_index": 579
     },
     {
       "pattern": "0000011111111100000000000001",
       "recipe": "uniform-cone(product(bernstein-connected-set, indiscrete-naturals))",
-      "proof_index": 183
+      "proof_index": 203
     },
     {
       "pattern": "0000000000000110000000000001",
@@ -2709,47 +2890,52 @@
     {
       "pattern": "1000000000000110000000000001",
       "recipe": "sum(countable-sum-sierpinski, prime-ideal-topology)",
-      "proof_index": 194
+      "proof_index": 214
+    },
+    {
+      "pattern": "0000010000000110000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(indiscrete-naturals, niemytzki-plane))",
+      "proof_index": 107
     },
     {
       "pattern": "0000011000000110000000000001",
       "recipe": "sum(indiscrete-naturals, niemytzki-plane)",
-      "proof_index": 116
+      "proof_index": 136
     },
     {
       "pattern": "0000000100000110000000000001",
       "recipe": "sum(indiscrete-reals, poset-two-zeros)",
-      "proof_index": 49
+      "proof_index": 51
     },
     {
       "pattern": "1000000100000110000000000001",
       "recipe": "sum(circle, poset-two-zeros)",
-      "proof_index": 246
+      "proof_index": 267
     },
     {
       "pattern": "0000011100000110000000000001",
       "recipe": "sum(helly-space, indiscrete-naturals)",
-      "proof_index": 142
+      "proof_index": 162
     },
     {
       "pattern": "0000000110000110000000000001",
       "recipe": "sum(countable-sum-sierpinski, indiscrete-naturals)",
-      "proof_index": 78
+      "proof_index": 80
     },
     {
       "pattern": "1000000110000110000000000001",
       "recipe": "sum(circle, countable-sum-sierpinski)",
-      "proof_index": 283
+      "proof_index": 304
     },
     {
       "pattern": "0000011110000110000000000001",
       "recipe": "sum(indiscrete-naturals, long-line)",
-      "proof_index": 156
+      "proof_index": 176
     },
     {
       "pattern": "0000011111000110000000000001",
       "recipe": "sum(circle, indiscrete-naturals)",
-      "proof_index": 170
+      "proof_index": 190
     },
     {
       "pattern": "0000000000110110000000000001",
@@ -2759,82 +2945,92 @@
     {
       "pattern": "1000000000110110000000000001",
       "recipe": "wedge(closed-extension(alexandroff-square), product(overlapping-interval, butterfly-space))",
-      "proof_index": 217
+      "proof_index": 237
+    },
+    {
+      "pattern": "0000010000110110000000000001",
+      "recipe": "indiscrete-tail-blowup(bernstein-niemytzki-corkscrew)",
+      "proof_index": 120
     },
     {
       "pattern": "0000011000110110000000000001",
       "recipe": "indiscrete-tail-blowup(long-ray-times-continuum-cube)",
-      "proof_index": 128
+      "proof_index": 148
     },
     {
       "pattern": "0000000100110110000000000001",
       "recipe": "indiscrete-loop-blowup(poset-two-zeros)",
-      "proof_index": 60
+      "proof_index": 62
     },
     {
       "pattern": "1000000100110110000000000001",
       "recipe": "wedge(closed-extension(integer-broom), continuum-cube)",
-      "proof_index": 263
+      "proof_index": 284
     },
     {
       "pattern": "0000011100110110000000000001",
       "recipe": "indiscrete-tail-blowup(continuum-cube)",
-      "proof_index": 148
+      "proof_index": 168
     },
     {
       "pattern": "0000000110110110000000000001",
       "recipe": "indiscrete-loop-blowup(closed-ray-bounded-rationals)",
-      "proof_index": 87
+      "proof_index": 89
     },
     {
       "pattern": "1000000110110110000000000001",
       "recipe": "wedge(closed-extension(closed-ray-bounded-rationals), long-line)",
-      "proof_index": 297
+      "proof_index": 318
     },
     {
       "pattern": "0000011110110110000000000001",
       "recipe": "indiscrete-tail-blowup(long-line)",
-      "proof_index": 162
+      "proof_index": 182
     },
     {
       "pattern": "0000011111110110000000000001",
       "recipe": "indiscrete-tail-blowup(butterfly-space)",
-      "proof_index": 178
+      "proof_index": 198
     },
     {
       "pattern": "0000000000111110000000000001",
       "recipe": "indiscrete-loop-blowup(circle-two-origins)",
-      "proof_index": 38
+      "proof_index": 39
+    },
+    {
+      "pattern": "0000010000111110000000000001",
+      "recipe": "indiscrete-loop-blowup(bernstein-niemytzki-corkscrew)",
+      "proof_index": 126
     },
     {
       "pattern": "0000011000111110000000000001",
       "recipe": "indiscrete-loop-blowup(long-ray-times-continuum-cube)",
-      "proof_index": 134
+      "proof_index": 154
     },
     {
       "pattern": "0000000100111110000000000001",
       "recipe": "indiscrete-loop-blowup(open-extension(interlocking-interval))",
-      "proof_index": 69
+      "proof_index": 71
     },
     {
       "pattern": "0000011100111110000000000001",
       "recipe": "indiscrete-loop-blowup(continuum-cube)",
-      "proof_index": 151
+      "proof_index": 171
     },
     {
       "pattern": "0000000110111110000000000001",
       "recipe": "indiscrete-loop-blowup(right-order-unit-interval)",
-      "proof_index": 95
+      "proof_index": 97
     },
     {
       "pattern": "0000011110111110000000000001",
       "recipe": "indiscrete-loop-blowup(long-line)",
-      "proof_index": 165
+      "proof_index": 185
     },
     {
       "pattern": "0000011111111110000000000001",
       "recipe": "indiscrete-loop-blowup(butterfly-space)",
-      "proof_index": 184
+      "proof_index": 204
     },
     {
       "pattern": "0000000000000111000000000001",
@@ -2844,82 +3040,102 @@
     {
       "pattern": "1000000000000111000000000001",
       "recipe": "sum(discrete-naturals, overlapping-interval)",
-      "proof_index": 198
+      "proof_index": 218
     },
     {
       "pattern": "1100000000000111000000000001",
       "recipe": "sum(cofinite-reals, discrete-naturals)",
-      "proof_index": 324
+      "proof_index": 345
     },
     {
       "pattern": "1110000000000111000000000001",
       "recipe": "sum(circle, double-origin-plane)",
-      "proof_index": 369
+      "proof_index": 391
+    },
+    {
+      "pattern": "1111000000000111000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, product(deleted-radius, finite-discrete))",
+      "proof_index": 418
     },
     {
       "pattern": "1111100000000111000000000001",
       "recipe": "product(deleted-radius, finite-discrete)",
-      "proof_index": 432
+      "proof_index": 474
+    },
+    {
+      "pattern": "0000010000000111000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, sum(deleted-integer, niemytzki-plane))",
+      "proof_index": 109
+    },
+    {
+      "pattern": "1111010000000111000000000001",
+      "recipe": "sum(bernstein-niemytzki-corkscrew, product(finite-discrete, niemytzki-plane))",
+      "proof_index": 445
+    },
+    {
+      "pattern": "1111110000000111000000000001",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, product(finite-discrete, niemytzki-plane))",
+      "proof_index": 501
     },
     {
       "pattern": "0000011000000111000000000001",
       "recipe": "sum(deleted-integer, niemytzki-plane)",
-      "proof_index": 118
+      "proof_index": 138
     },
     {
       "pattern": "1111111000000111000000000001",
       "recipe": "product(finite-discrete, niemytzki-plane)",
-      "proof_index": 478
+      "proof_index": 530
     },
     {
       "pattern": "0000000100000111000000000001",
       "recipe": "product(sum(continuum-cube, right-order-unit-interval), indiscrete-reals)",
-      "proof_index": 51
+      "proof_index": 53
     },
     {
       "pattern": "1000000100000111000000000001",
       "recipe": "sum(helly-space, right-order-unit-interval)",
-      "proof_index": 250
+      "proof_index": 271
     },
     {
       "pattern": "0000011100000111000000000001",
       "recipe": "sum(helly-space, indiscrete-reals)",
-      "proof_index": 143
+      "proof_index": 163
     },
     {
       "pattern": "1111111100000111000000000001",
       "recipe": "product(discrete-naturals, helly-space)",
-      "proof_index": 505
+      "proof_index": 557
     },
     {
       "pattern": "0000000110000111000000000001",
       "recipe": "sum(indiscrete-reals, right-order-unit-interval)",
-      "proof_index": 80
+      "proof_index": 82
     },
     {
       "pattern": "1000000110000111000000000001",
       "recipe": "sum(discrete-naturals, right-order-unit-interval)",
-      "proof_index": 287
+      "proof_index": 308
     },
     {
       "pattern": "0000011110000111000000000001",
       "recipe": "sum(indiscrete-reals, long-line)",
-      "proof_index": 157
+      "proof_index": 177
     },
     {
       "pattern": "1111111110000111000000000001",
       "recipe": "product(discrete-naturals, long-line)",
-      "proof_index": 521
+      "proof_index": 573
     },
     {
       "pattern": "0000011111000111000000000001",
       "recipe": "sum(discrete-reals, double-pointed-reals)",
-      "proof_index": 172
+      "proof_index": 192
     },
     {
       "pattern": "1111111111000111000000000001",
       "recipe": "product(butterfly-space, discrete-naturals)",
-      "proof_index": 549
+      "proof_index": 601
     },
     {
       "pattern": "0000000000110111000000000001",
@@ -2929,112 +3145,132 @@
     {
       "pattern": "1000000000110111000000000001",
       "recipe": "wedge(product(overlapping-interval, butterfly-space), line-countably-many-origins)",
-      "proof_index": 227
+      "proof_index": 247
     },
     {
       "pattern": "1100000000110111000000000001",
       "recipe": "telophase",
-      "proof_index": 349
+      "proof_index": 370
     },
     {
       "pattern": "0000000000111111000000000001",
       "recipe": "product(cofinite-reals, double-pointed-reals)",
-      "proof_index": 41
+      "proof_index": 43
     },
     {
       "pattern": "1000000000111111000000000001",
       "recipe": "product(overlapping-interval, plane)",
-      "proof_index": 236
+      "proof_index": 257
     },
     {
       "pattern": "1100000000111111000000000001",
       "recipe": "product(cofinite-reals, plane)",
-      "proof_index": 355
+      "proof_index": 376
     },
     {
       "pattern": "1110000000111111000000000001",
       "recipe": "double-origin-plane",
-      "proof_index": 384
+      "proof_index": 406
+    },
+    {
+      "pattern": "1111000000111111000000000001",
+      "recipe": "wedge(bernstein-niemytzki-corkscrew, half-disc)",
+      "proof_index": 433
     },
     {
       "pattern": "1111100000111111000000000001",
       "recipe": "half-disc",
-      "proof_index": 445
+      "proof_index": 487
+    },
+    {
+      "pattern": "0000010000111111000000000001",
+      "recipe": "product(bernstein-niemytzki-corkscrew, indiscrete-pair)",
+      "proof_index": 128
+    },
+    {
+      "pattern": "1111010000111111000000000001",
+      "recipe": "bernstein-niemytzki-corkscrew",
+      "proof_index": 458
+    },
+    {
+      "pattern": "1111110000111111000000000001",
+      "recipe": "deleted-bernstein-niemytzki-corkscrew",
+      "proof_index": 513
     },
     {
       "pattern": "0000011000111111000000000001",
       "recipe": "product(indiscrete-reals, niemytzki-plane)",
-      "proof_index": 136
+      "proof_index": 156
     },
     {
       "pattern": "1111111000111111000000000001",
       "recipe": "niemytzki-plane",
-      "proof_index": 491
+      "proof_index": 543
     },
     {
       "pattern": "0000000100111111000000000001",
       "recipe": "wedge(open-extension(countable-power(interlocking-interval)), continuum-cube)",
-      "proof_index": 71
+      "proof_index": 73
     },
     {
       "pattern": "1000000100111111000000000001",
       "recipe": "wedge(open-extension(circle-two-origins), continuum-cube)",
-      "proof_index": 274
+      "proof_index": 295
     },
     {
       "pattern": "0000011100111111000000000001",
       "recipe": "product(helly-space, indiscrete-naturals)",
-      "proof_index": 152
+      "proof_index": 172
     },
     {
       "pattern": "1111111100111111000000000001",
       "recipe": "helly-space",
-      "proof_index": 512
+      "proof_index": 564
     },
     {
       "pattern": "0000000110111111000000000001",
       "recipe": "wedge(open-extension(countable-power(double-pointed-reals)), long-line)",
-      "proof_index": 97
+      "proof_index": 99
     },
     {
       "pattern": "1000000110111111000000000001",
       "recipe": "wedge(open-extension(butterfly-space), long-line)",
-      "proof_index": 308
+      "proof_index": 329
     },
     {
       "pattern": "0000011110111111000000000001",
       "recipe": "product(long-line, indiscrete-naturals)",
-      "proof_index": 166
+      "proof_index": 186
     },
     {
       "pattern": "1111111110111111000000000001",
       "recipe": "long-ray",
-      "proof_index": 528
+      "proof_index": 580
     },
     {
       "pattern": "0000011111111111000000000001",
       "recipe": "double-pointed-reals",
-      "proof_index": 185
+      "proof_index": 205
     },
     {
       "pattern": "1111111111111111000000000001",
       "recipe": "butterfly-space",
-      "proof_index": 568
+      "proof_index": 620
     },
     {
       "pattern": "1000000000100000110000000001",
       "recipe": "wedge(open-extension(ellentuck-topology), refined-erdos-infinity)",
-      "proof_index": 203
+      "proof_index": 223
     },
     {
       "pattern": "1000000100100000110000000001",
       "recipe": "wedge(open-extension(ellentuck-topology), collapsed-erdos-dispersion-space)",
-      "proof_index": 252
+      "proof_index": 273
     },
     {
       "pattern": "1000000110100000110000000001",
       "recipe": "attached-dispersion-fan",
-      "proof_index": 289
+      "proof_index": 310
     },
     {
       "pattern": "0000000000100000001000000001",
@@ -3044,17 +3280,17 @@
     {
       "pattern": "1000000000100000001000000001",
       "recipe": "product(left-ray-omega-one, opc-rationals)",
-      "proof_index": 202
+      "proof_index": 222
     },
     {
       "pattern": "1100000000100000001000000001",
       "recipe": "product(cofinite-reals, opc-rationals)",
-      "proof_index": 330
+      "proof_index": 351
     },
     {
       "pattern": "0000010000100000001000000001",
       "recipe": "product(hewitt-condensed-corkscrew, indiscrete-naturals)",
-      "proof_index": 104
+      "proof_index": 112
     },
     {
       "pattern": "0000000000110000001000000001",
@@ -3064,57 +3300,57 @@
     {
       "pattern": "1000000000110000001000000001",
       "recipe": "product(integer-broom, khalimsky-line)",
-      "proof_index": 212
+      "proof_index": 232
     },
     {
       "pattern": "0000000100110000001000000001",
       "recipe": "product(indiscrete-naturals, integer-broom)",
-      "proof_index": 56
+      "proof_index": 58
     },
     {
       "pattern": "1000000100110000001000000001",
       "recipe": "integer-broom",
-      "proof_index": 256
+      "proof_index": 277
     },
     {
       "pattern": "0000000110110000001000000001",
       "recipe": "open-extension(product(rationals, indiscrete-naturals))",
-      "proof_index": 84
+      "proof_index": 86
     },
     {
       "pattern": "1000000110110000001000000001",
       "recipe": "open-extension(rationals-open-extension)",
-      "proof_index": 292
+      "proof_index": 313
     },
     {
       "pattern": "0000000000111000001000000001",
       "recipe": "product(integer-broom, interlocking-interval)",
-      "proof_index": 32
+      "proof_index": 33
     },
     {
       "pattern": "1000000000111000001000000001",
       "recipe": "product(cofinite-reals, integer-broom)",
-      "proof_index": 230
+      "proof_index": 251
     },
     {
       "pattern": "0000000100111000001000000001",
       "recipe": "product(indiscrete-reals, integer-broom)",
-      "proof_index": 65
+      "proof_index": 67
     },
     {
       "pattern": "1000000100111000001000000001",
       "recipe": "open-extension(alexandroff-square)",
-      "proof_index": 270
+      "proof_index": 291
     },
     {
       "pattern": "0000000110111000001000000001",
       "recipe": "open-extension(product(closed-infinite-broom, indiscrete-reals))",
-      "proof_index": 92
+      "proof_index": 94
     },
     {
       "pattern": "1000000110111000001000000001",
       "recipe": "open-extension(closed-infinite-broom)",
-      "proof_index": 305
+      "proof_index": 326
     },
     {
       "pattern": "0000000000100100001000000001",
@@ -3124,12 +3360,12 @@
     {
       "pattern": "1000000000100100001000000001",
       "recipe": "product(cofinite-naturals, left-ray-omega-one)",
-      "proof_index": 208
+      "proof_index": 228
     },
     {
       "pattern": "1100000000100100001000000001",
       "recipe": "reals-cocountable-point",
-      "proof_index": 340
+      "proof_index": 361
     },
     {
       "pattern": "0000000000110100001000000001",
@@ -3139,47 +3375,47 @@
     {
       "pattern": "0000000100110100001000000001",
       "recipe": "open-extension(product(gao-space, indiscrete-naturals))",
-      "proof_index": 59
+      "proof_index": 61
     },
     {
       "pattern": "1000000100110100001000000001",
       "recipe": "open-extension(cofinite-naturals)",
-      "proof_index": 262
+      "proof_index": 283
     },
     {
       "pattern": "0000000110110100001000000001",
       "recipe": "wedge(open-extension(product(long-circle, indiscrete-naturals)), closed-extension(closed-ray-bounded-rationals))",
-      "proof_index": 86
+      "proof_index": 88
     },
     {
       "pattern": "0000000000111100001000000001",
       "recipe": "wedge(open-extension(product(cone-lexicographic-square, indiscrete-reals)), overlapping-interval)",
-      "proof_index": 36
+      "proof_index": 37
     },
     {
       "pattern": "1000000000111100001000000001",
       "recipe": "wedge(overlapping-interval, open-extension(cone-lexicographic-square))",
-      "proof_index": 234
+      "proof_index": 255
     },
     {
       "pattern": "0000000100111100001000000001",
       "recipe": "open-extension(product(gao-space, indiscrete-reals))",
-      "proof_index": 68
+      "proof_index": 70
     },
     {
       "pattern": "1000000100111100001000000001",
       "recipe": "open-extension(cone-lexicographic-square)",
-      "proof_index": 273
+      "proof_index": 294
     },
     {
       "pattern": "0000000110111100001000000001",
       "recipe": "open-extension(product(long-circle, indiscrete-naturals))",
-      "proof_index": 94
+      "proof_index": 96
     },
     {
       "pattern": "1000000110111100001000000001",
       "recipe": "open-extension(long-circle)",
-      "proof_index": 307
+      "proof_index": 328
     },
     {
       "pattern": "0000000000110110001000000001",
@@ -3189,757 +3425,757 @@
     {
       "pattern": "1000000000110110001000000001",
       "recipe": "prime-ideal-topology",
-      "proof_index": 219
+      "proof_index": 239
     },
     {
       "pattern": "0000000100110110001000000001",
       "recipe": "product(indiscrete-naturals, poset-two-zeros)",
-      "proof_index": 62
+      "proof_index": 64
     },
     {
       "pattern": "1000000100110110001000000001",
       "recipe": "open-extension(prime-ideal-topology)",
-      "proof_index": 265
+      "proof_index": 286
     },
     {
       "pattern": "0000000110110110001000000001",
       "recipe": "product(right-order-naturals, indiscrete-naturals)",
-      "proof_index": 89
+      "proof_index": 91
     },
     {
       "pattern": "1000000110110110001000000001",
       "recipe": "right-order-naturals",
-      "proof_index": 299
+      "proof_index": 320
     },
     {
       "pattern": "0000000000111110001000000001",
       "recipe": "wedge(open-extension(indiscrete-loop-blowup(continuum-cube)), overlapping-interval)",
-      "proof_index": 39
+      "proof_index": 41
     },
     {
       "pattern": "0000000100111110001000000001",
       "recipe": "open-extension(indiscrete-loop-blowup(continuum-cube))",
-      "proof_index": 70
+      "proof_index": 72
     },
     {
       "pattern": "0000000110111110001000000001",
       "recipe": "open-extension(indiscrete-loop-blowup(long-line))",
-      "proof_index": 96
+      "proof_index": 98
     },
     {
       "pattern": "0000000000111111001000000001",
       "recipe": "interlocking-interval",
-      "proof_index": 43
+      "proof_index": 45
     },
     {
       "pattern": "1000000000111111001000000001",
       "recipe": "overlapping-interval",
-      "proof_index": 238
+      "proof_index": 259
     },
     {
       "pattern": "1100000000111111001000000001",
       "recipe": "cofinite-reals",
-      "proof_index": 356
+      "proof_index": 378
     },
     {
       "pattern": "0000000100111111001000000001",
       "recipe": "open-extension(interlocking-interval)",
-      "proof_index": 72
+      "proof_index": 74
     },
     {
       "pattern": "1000000100111111001000000001",
       "recipe": "open-extension(cofinite-reals)",
-      "proof_index": 275
+      "proof_index": 296
     },
     {
       "pattern": "0000000110111111001000000001",
       "recipe": "product(right-order-unit-interval, indiscrete-reals)",
-      "proof_index": 99
+      "proof_index": 101
     },
     {
       "pattern": "1000000110111111001000000001",
       "recipe": "right-order-unit-interval",
-      "proof_index": 310
+      "proof_index": 331
     },
     {
       "pattern": "0000000110110110101000000001",
       "recipe": "indiscrete-pair-open-extension",
-      "proof_index": 90
+      "proof_index": 92
     },
     {
       "pattern": "1000000000100000111000000001",
       "recipe": "wedge(open-extension(ellentuck-topology), opc-rationals)",
-      "proof_index": 204
+      "proof_index": 224
     },
     {
       "pattern": "1000000100110000111000000001",
       "recipe": "open-extension(ellentuck-topology)",
-      "proof_index": 258
+      "proof_index": 279
     },
     {
       "pattern": "1000000110110000111000000001",
       "recipe": "rationals-open-extension",
-      "proof_index": 294
+      "proof_index": 315
     },
     {
       "pattern": "1000000000110110111000000001",
       "recipe": "closed-extension(cantor-set)",
-      "proof_index": 223
+      "proof_index": 243
     },
     {
       "pattern": "1100000000000000000100000001",
       "recipe": "sum(opc-rationals, rationals)",
-      "proof_index": 314
+      "proof_index": 335
     },
     {
       "pattern": "1110000000000000000100000001",
       "recipe": "product(discrete-naturals, gustin-sequence-space)",
-      "proof_index": 360
+      "proof_index": 382
     },
     {
       "pattern": "1111000000000000000100000001",
       "recipe": "product(discrete-naturals, roy-lattice-space)",
-      "proof_index": 388
+      "proof_index": 410
     },
     {
       "pattern": "1111100000000000000100000001",
       "recipe": "product(finite-discrete, tangora-connected-space)",
-      "proof_index": 420
+      "proof_index": 462
     },
     {
       "pattern": "1111010000000000000100000001",
       "recipe": "product(finite-discrete, hewitt-condensed-corkscrew)",
-      "proof_index": 405
+      "proof_index": 437
     },
     {
       "pattern": "1111110000000000000100000001",
       "recipe": "sum(bernstein-connected-set, mysior-space)",
-      "proof_index": 449
+      "proof_index": 491
     },
     {
       "pattern": "1111111000000000000100000001",
       "recipe": "sum(bernstein-connected-set, thomas-plank)",
-      "proof_index": 465
+      "proof_index": 517
     },
     {
       "pattern": "1111111100000000000100000001",
       "recipe": "sum(bernstein-connected-set, omega-one-power)",
-      "proof_index": 495
+      "proof_index": 547
     },
     {
       "pattern": "1111111110000000000100000001",
       "recipe": "sum(baire-space, lexicographic-hilbert-cube)",
-      "proof_index": 514
+      "proof_index": 566
     },
     {
       "pattern": "1111111111000000000100000001",
       "recipe": "product(collapsed-erdos-dispersion-space, discrete-naturals)",
-      "proof_index": 532
+      "proof_index": 584
     },
     {
       "pattern": "1100000000100000000100000001",
       "recipe": "product(opc-rationals, tangora-connected-space)",
-      "proof_index": 328
+      "proof_index": 349
     },
     {
       "pattern": "1110000000100000000100000001",
       "recipe": "pathless-cone(misra-e0)",
-      "proof_index": 373
+      "proof_index": 395
     },
     {
       "pattern": "1111000000100000000100000001",
       "recipe": "product(lexicographic-hilbert-cube, roy-lattice-space)",
-      "proof_index": 396
+      "proof_index": 422
     },
     {
       "pattern": "1111100000100000000100000001",
       "recipe": "tangora-connected-space",
-      "proof_index": 436
+      "proof_index": 478
     },
     {
       "pattern": "1111010000100000000100000001",
       "recipe": "pathless-cone(thomas-corkscrew)",
-      "proof_index": 413
+      "proof_index": 449
     },
     {
       "pattern": "1111110000100000000100000001",
       "recipe": "pathless-cone(deleted-tychonoff-corkscrew)",
-      "proof_index": 459
+      "proof_index": 505
     },
     {
       "pattern": "1111111000100000000100000001",
       "recipe": "pathless-cone(deleted-dieudonne-plank)",
-      "proof_index": 482
+      "proof_index": 534
     },
     {
       "pattern": "1111111100100000000100000001",
       "recipe": "product(lexicographic-hilbert-cube, pseudo-arc)",
-      "proof_index": 507
+      "proof_index": 559
     },
     {
       "pattern": "1111111110100000000100000001",
       "recipe": "wedge(lexicographic-hilbert-cube, arcless-hereditarily-decomposable-continuum)",
-      "proof_index": 523
+      "proof_index": 575
     },
     {
       "pattern": "1100000000000100000100000001",
       "recipe": "sum(cofinite-naturals, discrete-naturals)",
-      "proof_index": 322
+      "proof_index": 343
     },
     {
       "pattern": "1110000000000100000100000001",
       "recipe": "sum(discrete-naturals, kirch-space)",
-      "proof_index": 367
+      "proof_index": 389
     },
     {
       "pattern": "1111111000000100000100000001",
       "recipe": "sum(long-lexicographic-product, discrete-reals)",
-      "proof_index": 476
+      "proof_index": 528
     },
     {
       "pattern": "1111111100000100000100000001",
       "recipe": "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)",
-      "proof_index": 504
+      "proof_index": 556
     },
     {
       "pattern": "1111111110000100000100000001",
       "recipe": "product(discrete-naturals, lexicographic-hilbert-cube)",
-      "proof_index": 520
+      "proof_index": 572
     },
     {
       "pattern": "1100000000100100000100000001",
       "recipe": "product(bernstein-connected-set, cofinite-naturals)",
-      "proof_index": 338
+      "proof_index": 359
     },
     {
       "pattern": "1110000000100100000100000001",
       "recipe": "pathless-cone(sum(discrete-naturals, kirch-space))",
-      "proof_index": 377
+      "proof_index": 399
     },
     {
       "pattern": "1111111000100100000100000001",
       "recipe": "long-lexicographic-product",
-      "proof_index": 485
+      "proof_index": 537
     },
     {
       "pattern": "1111111100100100000100000001",
       "recipe": "product(lexicographic-hilbert-cube, bernstein-connected-set)",
-      "proof_index": 509
+      "proof_index": 561
     },
     {
       "pattern": "1111111110100100000100000001",
       "recipe": "lexicographic-hilbert-cube",
-      "proof_index": 525
+      "proof_index": 577
     },
     {
       "pattern": "1100000000100000110100000001",
       "recipe": "wedge(opc-rationals, refined-erdos-infinity)",
-      "proof_index": 333
+      "proof_index": 354
     },
     {
       "pattern": "1111000000100000110100000001",
       "recipe": "wedge(roy-lattice-space, refined-erdos-infinity)",
-      "proof_index": 398
+      "proof_index": 424
     },
     {
       "pattern": "1111100000100000110100000001",
       "recipe": "refined-erdos-infinity",
-      "proof_index": 437
+      "proof_index": 479
     },
     {
       "pattern": "1111111111100000110100000001",
       "recipe": "collapsed-erdos-dispersion-space",
-      "proof_index": 558
+      "proof_index": 610
     },
     {
       "pattern": "1100000000100000001100000001",
       "recipe": "opc-rationals-square",
-      "proof_index": 332
+      "proof_index": 353
     },
     {
       "pattern": "1110000000100000001100000001",
       "recipe": "gustin-sequence-space",
-      "proof_index": 374
+      "proof_index": 396
     },
     {
       "pattern": "1111000000100000001100000001",
       "recipe": "product(roy-lattice-space, roy-lattice-space)",
-      "proof_index": 397
+      "proof_index": 423
     },
     {
       "pattern": "1111010000100000001100000001",
       "recipe": "hewitt-condensed-corkscrew",
-      "proof_index": 414
+      "proof_index": 450
     },
     {
       "pattern": "1100000000100100001100000001",
       "recipe": "cofinite-naturals",
-      "proof_index": 342
+      "proof_index": 363
     },
     {
       "pattern": "1110000000100100001100000001",
       "recipe": "kirch-space",
-      "proof_index": 378
+      "proof_index": 400
     },
     {
       "pattern": "1100000000100100101100000001",
       "recipe": "free-ultrafilter-topology",
-      "proof_index": 343
+      "proof_index": 364
     },
     {
       "pattern": "1100000000100000111100000001",
       "recipe": "opc-rationals",
-      "proof_index": 334
+      "proof_index": 355
     },
     {
       "pattern": "1111000000100000111100000001",
       "recipe": "roy-lattice-space",
-      "proof_index": 399
+      "proof_index": 425
     },
     {
       "pattern": "1100000000000000000110000001",
       "recipe": "countable-power(modified-fort)",
-      "proof_index": 316
+      "proof_index": 337
     },
     {
       "pattern": "1110000000000000000110000001",
       "recipe": "arens-square",
-      "proof_index": 362
+      "proof_index": 384
     },
     {
       "pattern": "1111000000000000000110000001",
       "recipe": "scott-arens-square",
-      "proof_index": 390
+      "proof_index": 412
     },
     {
       "pattern": "1111100000000000000110000001",
       "recipe": "sum(baire-space, rational-extension-plane)",
-      "proof_index": 422
+      "proof_index": 464
     },
     {
       "pattern": "1111010000000000000110000001",
       "recipe": "product(cantor-set, thomas-corkscrew)",
-      "proof_index": 407
+      "proof_index": 439
     },
     {
       "pattern": "1111110000000000000110000001",
       "recipe": "sum(erdos-norm-extension, mysior-space)",
-      "proof_index": 451
+      "proof_index": 493
     },
     {
       "pattern": "1111111000000000000110000001",
       "recipe": "sum(erdos-norm-extension, thomas-plank)",
-      "proof_index": 467
+      "proof_index": 519
     },
     {
       "pattern": "1111111100000000000110000001",
       "recipe": "sum(erdos-norm-extension, stone-cech-naturals)",
-      "proof_index": 497
+      "proof_index": 549
     },
     {
       "pattern": "1111111110000000000110000001",
       "recipe": "sum(erdos-norm-extension, omega-one)",
-      "proof_index": 515
+      "proof_index": 567
     },
     {
       "pattern": "1111111111000000000110000001",
       "recipe": "sum(appert-space, erdos-norm-extension)",
-      "proof_index": 535
+      "proof_index": 587
     },
     {
       "pattern": "1111100000000000000111000001",
       "recipe": "roy-lattice-subspace",
-      "proof_index": 426
+      "proof_index": 468
     },
     {
       "pattern": "1111110000000000000111000001",
       "recipe": "product(cantor-set, mysior-space)",
-      "proof_index": 453
+      "proof_index": 495
     },
     {
       "pattern": "1111111000000000000111000001",
       "recipe": "sum(complete-erdos-space, thomas-plank)",
-      "proof_index": 469
+      "proof_index": 521
     },
     {
       "pattern": "1111111100000000000111000001",
       "recipe": "sum(complete-erdos-space, omega-one-power)",
-      "proof_index": 499
+      "proof_index": 551
     },
     {
       "pattern": "1111111110000000000111000001",
       "recipe": "sum(complete-erdos-space, omega-one)",
-      "proof_index": 516
+      "proof_index": 568
     },
     {
       "pattern": "1111111111000000000111000001",
       "recipe": "sum(appert-space, complete-erdos-space)",
-      "proof_index": 538
+      "proof_index": 590
     },
     {
       "pattern": "0000011000000000000000100001",
       "recipe": "sum(indiscrete-naturals, mad-psi-space)",
-      "proof_index": 112
+      "proof_index": 132
     },
     {
       "pattern": "0000011100000000000000100001",
       "recipe": "sum(indiscrete-naturals, stone-cech-naturals)",
-      "proof_index": 140
+      "proof_index": 160
     },
     {
       "pattern": "0000011110000000000000100001",
       "recipe": "product(omega-one, indiscrete-naturals)",
-      "proof_index": 154
+      "proof_index": 174
     },
     {
       "pattern": "0000011111000000000000100001",
       "recipe": "product(rationals, indiscrete-reals)",
-      "proof_index": 168
+      "proof_index": 188
     },
     {
       "pattern": "0000011111000110000000100001",
       "recipe": "odd-even",
-      "proof_index": 171
+      "proof_index": 191
     },
     {
       "pattern": "0000011111000111000000100001",
       "recipe": "product(finite-discrete, indiscrete-reals)",
-      "proof_index": 173
+      "proof_index": 193
     },
     {
       "pattern": "0000011111110110001000100001",
       "recipe": "indiscrete-naturals",
-      "proof_index": 179
+      "proof_index": 199
     },
     {
       "pattern": "0000011111111111001000100001",
       "recipe": "indiscrete-reals",
-      "proof_index": 186
+      "proof_index": 206
     },
     {
       "pattern": "0000011111110110101000100001",
       "recipe": "indiscrete-three",
-      "proof_index": 180
+      "proof_index": 200
     },
     {
       "pattern": "0000011111110110111000100001",
       "recipe": "indiscrete-pair",
-      "proof_index": 181
+      "proof_index": 201
     },
     {
       "pattern": "1111111000000000000111100001",
       "recipe": "novak-space",
-      "proof_index": 472
+      "proof_index": 524
     },
     {
       "pattern": "1111111100000000000111100001",
       "recipe": "stone-cech-naturals",
-      "proof_index": 501
+      "proof_index": 553
     },
     {
       "pattern": "1111111110000000000111100001",
       "recipe": "michael-line",
-      "proof_index": 517
+      "proof_index": 569
     },
     {
       "pattern": "1111111111000000000111100001",
       "recipe": "double-arrow",
-      "proof_index": 541
+      "proof_index": 593
     },
     {
       "pattern": "1000000000000000000000010001",
       "recipe": "sum(countable-sum-sierpinski, mysior-space)",
-      "proof_index": 190
+      "proof_index": 210
     },
     {
       "pattern": "1000000100000000000000010001",
       "recipe": "sum(appert-space, poset-two-zeros)",
-      "proof_index": 242
+      "proof_index": 263
     },
     {
       "pattern": "1000000110000000000000010001",
       "recipe": "fortissimo-sierpinski",
-      "proof_index": 279
+      "proof_index": 300
     },
     {
       "pattern": "1000000000000110000000010001",
       "recipe": "product(discrete-naturals, pseudocircle)",
-      "proof_index": 196
+      "proof_index": 216
     },
     {
       "pattern": "1000000100000110000000010001",
       "recipe": "product(discrete-naturals, poset-two-zeros)",
-      "proof_index": 248
+      "proof_index": 269
     },
     {
       "pattern": "1000000110000110000000010001",
       "recipe": "countable-sum-sierpinski",
-      "proof_index": 285
+      "proof_index": 306
     },
     {
       "pattern": "1000000100110000001000010001",
       "recipe": "open-extension(open-extension(irregular-lattice))",
-      "proof_index": 257
+      "proof_index": 278
     },
     {
       "pattern": "1000000110110000001000010001",
       "recipe": "open-extension(open-extension(appert-space))",
-      "proof_index": 293
+      "proof_index": 314
     },
     {
       "pattern": "1000000000110110001000010001",
       "recipe": "pseudocircle",
-      "proof_index": 221
+      "proof_index": 241
     },
     {
       "pattern": "1000000100110110001000010001",
       "recipe": "sierpinski-square",
-      "proof_index": 267
+      "proof_index": 288
     },
     {
       "pattern": "1000000110110110001000010001",
       "recipe": "left-ray-omega-one",
-      "proof_index": 301
+      "proof_index": 322
     },
     {
       "pattern": "1000000110110110101000010001",
       "recipe": "right-order-reverse-well-ordered",
-      "proof_index": 302
+      "proof_index": 323
     },
     {
       "pattern": "1000000100110000111000010001",
       "recipe": "open-extension(mysior-plane)",
-      "proof_index": 259
+      "proof_index": 280
     },
     {
       "pattern": "1000000110110000111000010001",
       "recipe": "open-extension(appert-space)",
-      "proof_index": 295
+      "proof_index": 316
     },
     {
       "pattern": "1000000000110110111000010001",
       "recipe": "particular-point-finite",
-      "proof_index": 225
+      "proof_index": 245
     },
     {
       "pattern": "1000000110110110111000010001",
       "recipe": "sierpinski-space",
-      "proof_index": 303
+      "proof_index": 324
     },
     {
       "pattern": "1100000000000000000110010001",
       "recipe": "modified-fort",
-      "proof_index": 318
+      "proof_index": 339
     },
     {
       "pattern": "1110000000000000000110010001",
       "recipe": "misra-e0",
-      "proof_index": 364
+      "proof_index": 386
     },
     {
       "pattern": "1111000000000000000110010001",
       "recipe": "sum(irregular-lattice, thomas-corkscrew)",
-      "proof_index": 392
+      "proof_index": 414
     },
     {
       "pattern": "1111100000000000000110010001",
       "recipe": "rational-extension-plane",
-      "proof_index": 424
+      "proof_index": 466
     },
     {
       "pattern": "1111010000000000000110010001",
       "recipe": "thomas-corkscrew",
-      "proof_index": 409
+      "proof_index": 441
     },
     {
       "pattern": "1111100000000000000111010001",
       "recipe": "misra-subspace",
-      "proof_index": 428
+      "proof_index": 470
     },
     {
       "pattern": "1111110000000000000111010001",
       "recipe": "mysior-space",
-      "proof_index": 455
+      "proof_index": 497
     },
     {
       "pattern": "1111111000000000000111110001",
       "recipe": "mysior-plane",
-      "proof_index": 473
+      "proof_index": 525
     },
     {
       "pattern": "1111111100000000000111110001",
       "recipe": "one-point-compactification(thomas-plank)",
-      "proof_index": 502
+      "proof_index": 554
     },
     {
       "pattern": "1111111110000000000111110001",
       "recipe": "omega-one",
-      "proof_index": 518
+      "proof_index": 570
     },
     {
       "pattern": "1111111111000000000111110001",
       "recipe": "appert-space",
-      "proof_index": 544
+      "proof_index": 596
     },
     {
       "pattern": "1111111111000000000000000101",
       "recipe": "product(bucket-handle, rationals)",
-      "proof_index": 530
+      "proof_index": 582
     },
     {
       "pattern": "1111111111100000000000000101",
       "recipe": "wheel-detached-spokes",
-      "proof_index": 554
+      "proof_index": 606
     },
     {
       "pattern": "1111111111111000000000000101",
       "recipe": "product(closed-infinite-broom, finite-support-sequences)",
-      "proof_index": 565
+      "proof_index": 617
     },
     {
       "pattern": "1111111111000100000000000101",
       "recipe": "sum(bernstein-connected-set, circle)",
-      "proof_index": 547
+      "proof_index": 599
     },
     {
       "pattern": "1111111111100100000000000101",
       "recipe": "product(bernstein-connected-set, circle)",
-      "proof_index": 562
+      "proof_index": 614
     },
     {
       "pattern": "1111111111111100000000000101",
       "recipe": "uniform-cone(bernstein-connected-set)",
-      "proof_index": 567
+      "proof_index": 619
     },
     {
       "pattern": "1111111111000111000000000101",
       "recipe": "sum(circle, finite-support-sequences)",
-      "proof_index": 550
+      "proof_index": 602
     },
     {
       "pattern": "1111111111111111000000000101",
       "recipe": "finite-support-sequences",
-      "proof_index": 569
+      "proof_index": 621
     },
     {
       "pattern": "1111111111000000000100000101",
       "recipe": "sum(baire-space, bernstein-connected-set)",
-      "proof_index": 533
+      "proof_index": 585
     },
     {
       "pattern": "1111111111100000000100000101",
       "recipe": "product(bernstein-connected-set, complete-erdos-dispersion-space)",
-      "proof_index": 556
+      "proof_index": 608
     },
     {
       "pattern": "1111111111000100000100000101",
       "recipe": "sum(bernstein-connected-set, discrete-naturals)",
-      "proof_index": 548
+      "proof_index": 600
     },
     {
       "pattern": "1111111111100100000100000101",
       "recipe": "bernstein-connected-set",
-      "proof_index": 563
+      "proof_index": 615
     },
     {
       "pattern": "1111111111100000110100000101",
       "recipe": "knaster-kuratowski-fan",
-      "proof_index": 559
+      "proof_index": 611
     },
     {
       "pattern": "1111111111000000000110000101",
       "recipe": "punctured-knaster-kuratowski-fan",
-      "proof_index": 536
+      "proof_index": 588
     },
     {
       "pattern": "1111111111000000000111000101",
       "recipe": "erdos-space",
-      "proof_index": 539
+      "proof_index": 591
     },
     {
       "pattern": "1111111111000000000111100101",
       "recipe": "rationals",
-      "proof_index": 542
+      "proof_index": 594
     },
     {
       "pattern": "1111111111000000000000000111",
       "recipe": "product(cantor-set, plane)",
-      "proof_index": 531
+      "proof_index": 583
     },
     {
       "pattern": "1111111111100000000000000111",
       "recipe": "infinite-cage",
-      "proof_index": 555
+      "proof_index": 607
     },
     {
       "pattern": "1111111111111000000000000111",
       "recipe": "comb-space",
-      "proof_index": 566
+      "proof_index": 618
     },
     {
       "pattern": "1111111111000111000000000111",
       "recipe": "punctured-open-interval",
-      "proof_index": 551
+      "proof_index": 603
     },
     {
       "pattern": "1111111111111111000000000111",
       "recipe": "real-line",
-      "proof_index": 570
+      "proof_index": 622
     },
     {
       "pattern": "1111111111000000000100000111",
       "recipe": "product(baire-space, complete-erdos-dispersion-space)",
-      "proof_index": 534
+      "proof_index": 586
     },
     {
       "pattern": "1111111111100000000100000111",
       "recipe": "pseudo-arc",
-      "proof_index": 557
+      "proof_index": 609
     },
     {
       "pattern": "1111111111100000110100000111",
       "recipe": "complete-erdos-dispersion-space",
-      "proof_index": 560
+      "proof_index": 612
     },
     {
       "pattern": "1111111111000000000110000111",
       "recipe": "erdos-norm-extension",
-      "proof_index": 537
+      "proof_index": 589
     },
     {
       "pattern": "1111111111000000000111000111",
       "recipe": "complete-erdos-space",
-      "proof_index": 540
+      "proof_index": 592
     },
     {
       "pattern": "1111111111000000000111100111",
       "recipe": "baire-space",
-      "proof_index": 543
+      "proof_index": 595
     },
     {
       "pattern": "1111111111000000000111110111",
       "recipe": "metric-fan",
-      "proof_index": 545
+      "proof_index": 597
     },
     {
       "pattern": "1111111111000111000111111111",
       "recipe": "discrete-naturals",
-      "proof_index": 552
+      "proof_index": 604
     },
     {
       "pattern": "1111111111111111101111111111",
       "recipe": "empty-space",
-      "proof_index": 571
+      "proof_index": 623
     },
     {
       "pattern": "1111111111111111111111111111",
       "recipe": "one-point-space",
-      "proof_index": 572
+      "proof_index": 624
     }
   ],
-  "candidate_count": 1035,
-  "witness_count": 573,
-  "unresolved_candidate_count": 462,
+  "candidate_count": 1011,
+  "witness_count": 625,
+  "unresolved_candidate_count": 386,
   "lean": {
     "module": "TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification",
     "correctness": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct",
@@ -3954,26 +4190,26 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "82a0b4672f5a082d20191831afff0c3fb9c97f9ef3a005eca63eb6936a8cdda2",
-    "WitnessCore.lean": "c6f987d0990c1d939e49e05f95f7bffbd8c51d7bba491e9330d05e9eb4a6061d",
-    "WitnessShard00.lean": "1a624b817f5d3b0b4284b657801d88951c3ab6cdc01d88014bba5083b2f304e3",
-    "WitnessShard01.lean": "defa8d214a2cd43bae4a524f052c71a7e036ed09b672cd3806b43876a4a55fda",
-    "WitnessShard02.lean": "275246dcfe367e6923b767643c01f710df277b09648e1a6a4e718f3bf01239dd",
-    "WitnessShard03.lean": "14edb411bb2a135b9b2220a1e01fd75bd80415f665b62ea87eebfac31837a5b0",
-    "WitnessShard04.lean": "7820a3400721739c4f340c4612ac442cc07d0a16f7a7f7c68655675c22b5077d",
-    "WitnessShard05.lean": "13cc6fa053c1105d95335d479e7cbf3ba6c972c233dfef5f1450aab264705b61",
-    "WitnessShard06.lean": "e5eadf6bd402c1dc119e9faa8287623449dc453f987348eeb7a55b3aa9706b66",
-    "WitnessShard07.lean": "973a53b42cc55aad84379b2e865c1fe21b56d8554eadcbbd8435107cc527365a",
-    "WitnessShard08.lean": "4c8595d085827df88a2930ba024a4c7210de0d82c0a103cb470b57fd4880ef1f",
-    "WitnessShard09.lean": "61158a1e02f9ba7ee62e01ce03314f940dfc50de3b3b1ca4b93f09b34b85c812",
-    "WitnessShard10.lean": "87a6d479125b8a0fe49d4eb928f5b276b758aebf361528bab374dbb3921a9e20",
-    "WitnessShard11.lean": "2ce3b90eafa09de940535efbd185668a5925e731349c54d0461b7528cdb85785",
-    "WitnessShard12.lean": "b9066a3f42659f2ced090d2518c333eeb8544ac030780a304eac78c0406c5eed",
-    "WitnessShard13.lean": "c43141ca54b83ba510e72d308754f8603476351af1a1a2c2ae677db85bbfa733",
-    "WitnessShard14.lean": "65c470bc2178b3c1033a9e1bb089584320c01ce32b36ea395f54b4076eeec81c",
-    "WitnessShard15.lean": "b0611b4b380438672bb245b77f37d4b6e821e8e48bf30aad7e3b370124cc884f",
-    "AllWitnessRows.lean": "85e060027c0a6b9852d0d5543c9d2b71de227b546e20830c8c3cac8b6c0945d5",
-    "StudyClassification.lean": "e35a0c66974cf1d10c066f36f48a1dee4cbea98cba557e2a4a70797c3034ea43"
+    "CandidateCoverage.lean": "d113015ded8a3ccbbb54328ea72d6f0ed434925fe9839da4993125f48e4f3877",
+    "WitnessCore.lean": "56fba27a7d46039575a73104f918f5d70e14475116024fd97f296f57da42f62d",
+    "WitnessShard00.lean": "4a2e8243812ba2ec1c84273d2e78d166bd9ab7385b9b63b433da0c8807336fc9",
+    "WitnessShard01.lean": "a8e74c408f97a99532c7d5c434543fec300f23be2ee737055c287d872bfe58f8",
+    "WitnessShard02.lean": "76c4a8a93d609c9bbebfe94d39640417cc030d80609273df286abdf71e0002e0",
+    "WitnessShard03.lean": "601691f78a9c685b473b6b6b7883c6e81c0e3a9876c2f7950b8185d30d4eebb5",
+    "WitnessShard04.lean": "e7c105c8818e1c2d8efdf7c0fa9a04faacfb18066c26921a65e791267c7cd895",
+    "WitnessShard05.lean": "0987ff4c6e445d8d25cda565cc5e29df87acf4b2ab393949de305fe5e8d8d17f",
+    "WitnessShard06.lean": "507950bd0942f10d9bd6ff2bbfb1fb5f383bf0b6879d10e058ece7fd88f4fed5",
+    "WitnessShard07.lean": "590b872a6988d01b645d160af2dc072851a75883dffb526a7e13b7660a460cb6",
+    "WitnessShard08.lean": "b955006375526f1a604edfecf7292ea6d68e6ff9496c3ee124f582d1ec183f06",
+    "WitnessShard09.lean": "471c6e96e45011d52b3ca3416871873001eaad1e587b75de7f6ab09eaa184e09",
+    "WitnessShard10.lean": "14e5cb13054a6862e52fc46fabadf260674f918af9021b77a6ed8744f3284f18",
+    "WitnessShard11.lean": "aeac77fdb6c1fce267fd77a7e5882e96eacbbafe90320e3485960bf9319a1d5e",
+    "WitnessShard12.lean": "ea5e0e0d488ec9bf11a68adef1769b6a8eb94e6666a382414dd22f2a44a73237",
+    "WitnessShard13.lean": "ae711719ba868bb66dc38b113eb748e46541cde6fb81867d55bbbb54a2ed0e9f",
+    "WitnessShard14.lean": "571dd846505bc5e38a9e0566ac5639a3821c67b3cf1f475ac3b20c64d5735ef1",
+    "WitnessShard15.lean": "bb408f8323f33b27339564d7dd51103ed5b1a207a5ef5cc5b19679141435154b",
+    "AllWitnessRows.lean": "4f8f4ce825820735e923a38e2b033905f788652e5f9703f485b9842b80845e0b",
+    "StudyClassification.lean": "8d57c0b948cc4f4c8ab183e9356c6d6f93ceef56dbecaa55be19c7ee822b5fc6"
   },
   "import_plan": {
     "format": 1,
@@ -3981,7 +4217,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "5a390f5018efd36af8f98600e395026442697336aad1439a81421c306e728508",
+        "body_sha256": "bd562f50437516406a709057edb8e894e5e5e1a0ad54b63d92ab0d3d25d30613",
         "imports": [
           {
             "kind": "public import",
@@ -4369,6 +4605,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ScatteredObstructions"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ScatteredZeroDimensional"
           },
           {
@@ -4476,7 +4716,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "79be1c932a0c755611fc4ac396a2806f4510912ce92b2bb6b3e9ffdbed6f9309",
+        "body_sha256": "ec93da3edf94393e14bdcb723fd9fb53bac5f62f7dcb5f121f74554587e4ca1d",
         "imports": [
           {
             "kind": "public import",
@@ -4916,6 +5156,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ScatteredObstructions"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ScatteredZeroDimensional"
           },
           {
@@ -5051,7 +5295,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "f47c4433fba6b79460cc882c800a65ce4cf0ecc06830bf0ee8be4b9921307f33",
+        "body_sha256": "39f76101265aa1b59c103f94732decf3607aead4fe6aebaa48a6edcf38b59e96",
         "imports": [
           {
             "kind": "public import",
@@ -5123,6 +5367,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -5152,6 +5400,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.CofiniteReal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CofiniteWithDiscreteTail"
           },
           {
             "kind": "public import",
@@ -5244,6 +5496,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.HewittOpenSets"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.IndiscretePair"
           },
           {
             "kind": "public import",
@@ -5738,7 +5994,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d71c7d81e8ee48c1efb9470f268b936561d541e2c48f63a5f007f9bb7667d04d",
+        "body_sha256": "96813d5ec16783d414b39acc6fc22a609f5057f52f9eb6ebf8100b463ead9add",
         "imports": [
           {
             "kind": "public import",
@@ -5807,6 +6063,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -5938,6 +6198,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.NiemytzkiPlane"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.OpcRationals"
           },
           {
@@ -5959,6 +6223,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RealExtensions"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RealsContinuumPower"
           },
           {
             "kind": "public import",
@@ -6314,6 +6582,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.TangentDiscArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
           {
@@ -6323,6 +6595,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.UpperMetacompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UpperPlaneMetacompactExamples"
           },
           {
             "kind": "public import",
@@ -6341,7 +6617,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "f0a987589a3c89a27ede54f2120c2df92bcdbf3c6fc5c9b629be65477ebc29c2",
+        "body_sha256": "53f8825d0e43709174b26019a5a8f60db0178414a5528bd60e1060a796d701fe",
         "imports": [
           {
             "kind": "public import",
@@ -6410,6 +6686,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -6980,7 +7260,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "84672c92c2e48138cc6848620faa564cfb3c05fd8c55fe38e8429010210dab11",
+        "body_sha256": "26a6cfb93766995a22ad847f98be9dc8471dccc35e1efc43324f9309792fc0e9",
         "imports": [
           {
             "kind": "public import",
@@ -7048,6 +7328,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -7072,11 +7356,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.CofiniteWithDiscreteTail"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ConeLexicographicSquare"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DeletedDieudonnePlank"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedRadius"
           },
           {
             "kind": "public import",
@@ -7097,6 +7389,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DivisorTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DoubledDiscreteReals"
           },
           {
             "kind": "public import",
@@ -7137,6 +7433,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.IndiscretePair"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.IntegerBroom"
           },
           {
             "kind": "public import",
@@ -7189,6 +7489,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.NaturalsContinuumPower"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.NiemytzkiPlane"
           },
           {
             "kind": "public import",
@@ -7317,6 +7621,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedDiscArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
           },
           {
             "kind": "public import",
@@ -7552,6 +7864,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.TangentDiscArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
           {
@@ -7561,6 +7877,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.UpperMetacompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UpperPlaneMetacompactExamples"
           },
           {
             "kind": "public import",
@@ -7579,7 +7899,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1ed358afcf928ed338009f9be59c8a6c3fa6fd8d7634a05f5883fda7a0904f3d",
+        "body_sha256": "3df37c20a6f8749d3103c5780f42a8238002b7f648bb340f728bab0c7e6ccdd2",
         "imports": [
           {
             "kind": "public import",
@@ -8122,7 +8442,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e7067df93fa504c1322d9d4db54a9dd6a131dcac15d468cb4caa2bc41936516f",
+        "body_sha256": "c9d349bd85e0aef7e42def2ce984fa38f9981153d805465832d611464e72c1e1",
         "imports": [
           {
             "kind": "public import",
@@ -8182,6 +8502,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -8210,6 +8534,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.CofiniteWithDiscreteTail"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ConeLexicographicSquare"
           },
           {
@@ -8219,6 +8547,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ContinuumCubeProducts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedRadius"
           },
           {
             "kind": "public import",
@@ -8303,6 +8635,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.NaturalsContinuumPower"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.NiemytzkiPlane"
           },
           {
             "kind": "public import",
@@ -8443,6 +8779,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedDiscArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
           },
           {
             "kind": "public import",
@@ -8706,6 +9050,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.TangentDiscArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
           {
@@ -8715,6 +9063,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.UpperMetacompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UpperPlaneMetacompactExamples"
           },
           {
             "kind": "public import",
@@ -8733,7 +9085,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "4fb1f0804a70f9fff8d720d9a307916313c372249c297b95bb88c67834cbb7ad",
+        "body_sha256": "53a6e68b2b303c3223346a6e4c37b925d325d580575034c0724985cf442da12c",
         "imports": [
           {
             "kind": "public import",
@@ -8785,6 +9137,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Brooms"
           },
           {
@@ -8806,6 +9162,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ConeLexicographicSquare"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DiscreteNat"
           },
           {
             "kind": "public import",
@@ -9272,7 +9632,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "723440da40309c105ecb3674851e80ebdf587741113d3cb00f5c72c2bd52a608",
+        "body_sha256": "e6a3b23d9d806ecb36c2a6057a97beac2a40d36fc281bbf15f9d32e3ff7743b8",
         "imports": [
           {
             "kind": "public import",
@@ -9344,6 +9704,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -9377,6 +9741,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ConeLexicographicSquare"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedIntegerContinuum"
           },
           {
             "kind": "public import",
@@ -9457,6 +9825,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.NestedInterval"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.NiemytzkiPlane"
           },
           {
             "kind": "public import",
@@ -9808,6 +10180,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.TangentDiscArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
           {
@@ -9817,6 +10193,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.UpperMetacompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UpperPlaneMetacompactExamples"
           },
           {
             "kind": "public import",
@@ -9835,7 +10215,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "767fdd75a837db462b3a7790c6d665775aed1d7a2cfdc1402c96accd730add6c",
+        "body_sha256": "42a6c9034abb15bc8c943ecb08fe007778d0694b3022b872b6ae3b42443fc696",
         "imports": [
           {
             "kind": "public import",
@@ -9907,6 +10287,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -9924,6 +10308,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.CofiniteReal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CofiniteWithDiscreteTail"
           },
           {
             "kind": "public import",
@@ -9991,6 +10379,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.OverlappingInterval"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.PrimeIdealTopology"
           },
           {
@@ -10012,6 +10404,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RadialPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RealsContinuumPower"
           },
           {
             "kind": "public import",
@@ -10259,6 +10655,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OverlappingIntervalArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.PSpaces"
           },
           {
@@ -10414,7 +10814,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "9ae349256560f405088574842cd54ffa94de8976bae452f0f28706e15de7014d",
+        "body_sha256": "4da01e134d36baf64c0261217d36e9f999471ad1511e0df221602bfcb129cbe6",
         "imports": [
           {
             "kind": "public import",
@@ -10491,6 +10891,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -11057,7 +11461,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "89dc83b6a5c0de6686c01885ca77596d1566e6249e06bef64f6e3a8c54a0ed4a",
+        "body_sha256": "ee2970094825f3353b7644b2740901007ef338dbf1b99b279dccb04284529117",
         "imports": [
           {
             "kind": "public import",
@@ -11130,6 +11534,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -11298,6 +11706,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.PuncturedInterval"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RadialPlane"
           },
           {
             "kind": "public import",
@@ -11513,6 +11925,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.FinalTopologyArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.FortSpaces"
           },
           {
@@ -11629,6 +12045,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.RadialCountablyMetacompact"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Realcompact"
           },
           {
@@ -11740,7 +12160,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "0174c0d18295c0dd1d6ff4cfc5995ce1dc412e7526233a3cb17ad1ca9599fc65",
+        "body_sha256": "053313c886ea2fb50fbde7a8b49328840feb23b425eb39114a66fcf04cb95821",
         "imports": [
           {
             "kind": "public import",
@@ -11808,6 +12228,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
@@ -11849,6 +12273,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ContinuumCube"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedIntegerContinuum"
           },
           {
             "kind": "public import",
@@ -11949,6 +12377,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.NaturalsContinuumPower"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.NiemytzkiPlane"
           },
           {
             "kind": "public import",
@@ -12352,6 +12784,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.TangentDiscArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ThomasMetacompact"
           },
           {
@@ -12365,6 +12801,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.UpperMetacompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UpperPlaneMetacompactExamples"
           },
           {
             "kind": "public import",
@@ -12383,7 +12823,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "f4814e46c35f9549744cb1eda772848fa8b035f1b825977dec436f1c13ca54a9",
+        "body_sha256": "6bcb260044d9ee15df7c1762a7c83dfa526b803988380994543cfdc2ddee72be",
         "imports": [
           {
             "kind": "public import",
@@ -12451,11 +12891,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BucketHandle"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ButterflySpace"
           },
           {
             "kind": "public import",
@@ -12487,6 +12935,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedRadius"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.DiscreteNat"
           },
           {
@@ -12512,6 +12964,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.Gao"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.HalfDisc"
           },
           {
             "kind": "public import",
@@ -12591,6 +13047,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.RealsContinuumPower"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.RefinedErdosInfinity"
           },
           {
@@ -12647,6 +13107,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ButterflyArcs"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CauchySequenceCompletion"
           },
           {
@@ -12692,6 +13156,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedDiscArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
           },
           {
             "kind": "public import",
@@ -12764,6 +13236,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.GridProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.HalfDiscArcs"
           },
           {
             "kind": "public import",
@@ -12982,7 +13458,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e5fdca57b5a2511a5285b057cde752e038ffacf9269b7d8b672dc922e7ab27ab",
+        "body_sha256": "d5fe714ac4c04e4e55bbd82b3c294b61ae0cbf2437d777021b0168f82a864eaa",
         "imports": [
           {
             "kind": "public import",
@@ -13055,6 +13531,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -13605,7 +14085,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "28255e7607783104ff6ab3c35a4265901254f70d181db277ea0e0895d698347e",
+        "body_sha256": "d312033902c7bd30f8787de4686ae54b34dcf4c03909a3321ad50b154446e222",
         "imports": [
           {
             "kind": "public import",
@@ -13673,6 +14153,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Brooms"
           },
           {
@@ -13693,11 +14177,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.ConeLexicographicSquare"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ContinuumCube"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DeletedIntegerContinuum"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedRadius"
           },
           {
             "kind": "public import",
@@ -13906,6 +14398,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedDiscArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
           },
           {
             "kind": "public import",
@@ -14180,7 +14680,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d91783b35f58ded42df8a24f9da5f5dc06519de7ed03bf2ccb2228b5722fc57d",
+        "body_sha256": "f1b11acd71fe240a0b6ff36752bbf830107c62a03f6c0ecee3f825b3ea7a1e1f",
         "imports": [
           {
             "kind": "public import",
@@ -14249,6 +14749,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
             "kind": "public import",
@@ -14763,7 +15267,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "3bef308f26a897802d11fb9c14e76413668dc40b42c97d536b549f29749db517",
+        "body_sha256": "2e9023866c74799a437400d44d04ffe45ea1e26ccce2ae33463dddf0706bbbde",
         "imports": [
           {
             "kind": "public import",
@@ -14850,7 +15354,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "c2295e8feb07f87db6a2b77ae22f7e29bd358fbf19762d095e747fc2c270a5b5",
+        "body_sha256": "9cad57c144fc7348558f02c39ad9a46387ed3bc3e7c3bdb2d4d61e65972b2df7",
         "imports": [
           {
             "kind": "public import",

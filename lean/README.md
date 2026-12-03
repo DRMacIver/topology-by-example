@@ -1789,3 +1789,12 @@ and for ultraconnected biconnected spaces without a dispersion point.
 `Theorems/HasClosedPoint`, `Operators/WedgeAt`, `Operators/Wedge`, and
 `Operators/PointBlowUp` supply the closed-point wedge sum and single-point
 indiscrete tail and loop blow-ups with their transfer libraries.
+
+`Theorems/ScatteredObstructions` proves that every path-connected scattered space
+and every connected, locally connected, scattered space is strongly connected.
+`Spaces/CofiniteWithDiscreteTail` builds a T₁, hyperconnected, arc-connected,
+locally arc-connected, non-countably-metacompact space. `Theorems/DoubleJonesConnected`
+and `Spaces/BernsteinNiemytzkiCorkscrew` build the full and deleted
+Bernstein–Niemytzki corkscrews: regular, arc-connected, locally arc-connected,
+countably metacompact, non-completely-regular spaces (non-functionally-Hausdorff
+and functionally Hausdorff respectively).

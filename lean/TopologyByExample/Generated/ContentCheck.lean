@@ -35,6 +35,7 @@ public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
@@ -86,6 +87,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
@@ -743,6 +745,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DominatingScale
 public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
 public import TopologyByExample.Theorems.DoubleJonesProperties
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
@@ -1027,6 +1030,7 @@ public import TopologyByExample.Theorems.ScaleNonSigmaCompact
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScaleTails
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SelectionBasic
@@ -2419,6 +2423,8 @@ noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := i
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
 -- bernstein-connected-set
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
+-- bernstein-niemytzki-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space := inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
 -- bing-example-h
@@ -2461,6 +2467,8 @@ noncomputable example : TopologicalSpace (CofiniteTopology ℕ) := inferInstance
 noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
 -- cofinite-right-ray-omega-one-plus-one
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne := inferInstance
+-- cofinite-with-discrete-tail
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteWithDiscreteTail := inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
 -- collapsed-erdos-dispersion-space
@@ -2495,6 +2503,8 @@ noncomputable example : TopologicalSpace (Set.Iio ((Ordinal.omega0 * 2 : Ordinal
 noncomputable example : TopologicalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := inferInstance
 -- countable-sum-sierpinski
 noncomputable example : TopologicalSpace (ℕ × Prop) := inferInstance
+-- deleted-bernstein-niemytzki-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted := inferInstance
 -- deleted-diameter
 noncomputable example : TopologicalSpace TopologyByExample.DeletedDiameter := inferInstance
 -- deleted-dieudonne-plank
@@ -6072,6 +6082,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : Cardinal.m
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_preconnected_locallyArcConnected
+-- connected-locally-connected-scattered-implies-strongly-connected: Connected locally connected scattered spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_preconnectedSpace_locallyConnectedSpace_scatteredSpace
 -- connected-locally-path-connected-implies-path-connected: Connected, locally path connected spaces are path connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyPathConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -8107,6 +8121,10 @@ assert_standard_axioms TopologyByExample.dispersion_specialization_dichotomy
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     PreconnectedSpace X :=
     inferInstance
+-- path-connected-scattered-implies-strongly-connected: Path-connected scattered spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_scatteredSpace
 -- path-dispersion-not-locally-path-connected-implies-ultraconnected: Path-connected spaces with dispersion points and no local path connectedness are ultraconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
@@ -12899,6 +12917,27 @@ example : ¬(SigmaCompactSpace TopologyByExample.BernsteinPlane.carrier) :=
 -- bernstein-connected-set: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BernsteinPlane.carrier :=
     TopologyByExample.BernsteinPlane.totally_path_disconnected
+-- bernstein-niemytzki-corkscrew: connected = true
+example : PreconnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.preconnectedSpace
+-- bernstein-niemytzki-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.countablyMetacompactSpace
+-- bernstein-niemytzki-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.not_functionallyHausdorffSpace
+-- bernstein-niemytzki-corkscrew: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.locallyPathConnectedSpace
+-- bernstein-niemytzki-corkscrew: regular = true
+example : RegularSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    inferInstance
+-- bernstein-niemytzki-corkscrew: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.not_stronglyConnectedSpace
+-- bernstein-niemytzki-corkscrew: t2 = true
+example : T2Space TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    inferInstance
 -- bing-example-g: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.BingExampleG.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.BingExampleG.not_cardinality_atMost
@@ -13241,6 +13280,21 @@ example : SeqCompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.totallyPathDisconnected
+-- cofinite-with-discrete-tail: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CofiniteWithDiscreteTail :=
+    TopologyByExample.CofiniteWithDiscreteTail.arcConnectedSpace
+-- cofinite-with-discrete-tail: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CofiniteWithDiscreteTail) :=
+    TopologyByExample.CofiniteWithDiscreteTail.not_countablyMetacompactSpace
+-- cofinite-with-discrete-tail: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteWithDiscreteTail :=
+    TopologyByExample.CofiniteWithDiscreteTail.preirreducibleSpace
+-- cofinite-with-discrete-tail: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CofiniteWithDiscreteTail :=
+    TopologyByExample.CofiniteWithDiscreteTail.locallyArcConnectedSpace
+-- cofinite-with-discrete-tail: t1 = true
+example : T1Space TopologyByExample.CofiniteWithDiscreteTail :=
+    TopologyByExample.CofiniteWithDiscreteTail.t1Space
 -- cohen-modified-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CohenModifiedPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CohenModifiedPlank.cardinalityAtMostTwoToContinuum
@@ -13616,6 +13670,27 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.CountableComple
 -- countable-sum-sierpinski: limit-point-compact = false
 example : ¬(∀ s : Set (ℕ × Prop), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.CountableSumSierpinski.not_limitPointCompact
+-- deleted-bernstein-niemytzki-corkscrew: completely-regular = false
+example : ¬(CompletelyRegularSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted.not_completelyRegularSpace
+-- deleted-bernstein-niemytzki-corkscrew: connected = true
+example : PreconnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted.preconnectedSpace
+-- deleted-bernstein-niemytzki-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted.countablyMetacompactSpace
+-- deleted-bernstein-niemytzki-corkscrew: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted.functionallyHausdorffSpace
+-- deleted-bernstein-niemytzki-corkscrew: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted.locallyPathConnectedSpace
+-- deleted-bernstein-niemytzki-corkscrew: regular = true
+example : RegularSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    inferInstance
+-- deleted-bernstein-niemytzki-corkscrew: t2 = true
+example : T2Space TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    inferInstance
 -- deleted-diameter: baire = true
 example : BaireSpace TopologyByExample.DeletedDiameter :=
     TopologyByExample.DeletedDiameter.baireSpace
@@ -18541,6 +18616,9 @@ assert_standard_axioms TopologyByExample.BernsteinPlane.not_compact_mem_nhds
 -- Result bernstein-connected-set/not-completely-metrizable: No compatible complete metric
 noncomputable example := @TopologyByExample.BernsteinPlane.not_completelyMetrizableSpace
 assert_standard_axioms TopologyByExample.BernsteinPlane.not_completelyMetrizableSpace
+-- Result bernstein-niemytzki-corkscrew/ideal-values: Continuous functions at the ends
+noncomputable example := @TopologyByExample.BernsteinNiemytzkiCorkscrew.ideal_values_eq
+assert_standard_axioms TopologyByExample.BernsteinNiemytzkiCorkscrew.ideal_values_eq
 -- Result bing-example-g/compatible-cylinders: Infinitely many assigned cylinders have a common point
 noncomputable example := @TopologyByExample.BingExampleG.infinite_cylinders
 assert_standard_axioms TopologyByExample.BingExampleG.infinite_cylinders
@@ -20197,6 +20275,12 @@ example : Nonempty (ℕ → ℕ) :=
 -- Condition nonempty of bernstein-connected-set
 example : Nonempty TopologyByExample.BernsteinPlane.carrier :=
     inferInstance
+-- Condition nonempty of bernstein-niemytzki-corkscrew
+example : Nonempty TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of bernstein-niemytzki-corkscrew
+example : Nontrivial TopologyByExample.BernsteinNiemytzkiCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of bing-example-g
 example : Nonempty TopologyByExample.BingExampleG.Space :=
     inferInstance
@@ -20257,6 +20341,12 @@ example : Nonempty TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- Condition nontrivial of cofinite-right-ray-omega-one-plus-one
 example : Nontrivial TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     inferInstance
+-- Condition nonempty of cofinite-with-discrete-tail
+example : Nonempty TopologyByExample.CofiniteWithDiscreteTail :=
+    inferInstance
+-- Condition nontrivial of cofinite-with-discrete-tail
+example : Nontrivial TopologyByExample.CofiniteWithDiscreteTail :=
+    inferInstance
 -- Condition nonempty of cohen-modified-plank
 example : Nonempty TopologyByExample.CohenModifiedPlank :=
     inferInstance
@@ -20307,6 +20397,12 @@ example : Nonempty TopologyByExample.BoxRealPower.Space :=
     inferInstance
 -- Condition nonempty of countable-complement-extension
 example : Nonempty TopologyByExample.CountableComplementExtension :=
+    inferInstance
+-- Condition nonempty of deleted-bernstein-niemytzki-corkscrew
+example : Nonempty TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
+    inferInstance
+-- Condition nontrivial of deleted-bernstein-niemytzki-corkscrew
+example : Nontrivial TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
     inferInstance
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=

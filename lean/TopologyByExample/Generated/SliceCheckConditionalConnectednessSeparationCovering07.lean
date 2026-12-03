@@ -703,7 +703,7 @@ theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : RegularSpace ℕ := h1
     let : RegularSpace (WithTopology (ℝ) ⊤) := h2
     exact («conditional_rule.product-regular.forward» (X := X) (Y := Y) : RegularSpace TopologyByExample.DeletedIntegerContinuum.Space)
-  have h59 : RegularSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic105 (RegularSpace TopologyByExample.DeletedIntegerContinuum.Space) (RegularSpace (WithTopology (ℝ) ⊤)) (RegularSpace ℕ) h71 (fact21 branchAxiom1) (fact24 branchAxiom1)
+  have h59 : RegularSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic106 (RegularSpace TopologyByExample.DeletedIntegerContinuum.Space) (RegularSpace (WithTopology (ℝ) ⊤)) (RegularSpace ℕ) h71 (fact21 branchAxiom1) (fact24 branchAxiom1)
   exact h59
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : NormalSpace (TopologyByExample.GoodManifold.Space branchAxiom1) := by exact TopologyByExample.GoodManifold.normalSpace branchAxiom1
@@ -789,7 +789,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : CompletelyRegularSpace ℕ := h1
     let : CompletelyRegularSpace (WithTopology (ℝ) ⊤) := h2
     exact («conditional_rule.product-completely-regular.forward» (X := X) (Y := Y) : CompletelyRegularSpace TopologyByExample.DeletedIntegerContinuum.Space)
-  have h82 : CompletelyRegularSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic105 (CompletelyRegularSpace TopologyByExample.DeletedIntegerContinuum.Space) (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) (CompletelyRegularSpace ℕ) h87 (fact34 branchAxiom1) (fact23 branchAxiom1)
+  have h82 : CompletelyRegularSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic106 (CompletelyRegularSpace TopologyByExample.DeletedIntegerContinuum.Space) (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) (CompletelyRegularSpace ℕ) h87 (fact34 branchAxiom1) (fact23 branchAxiom1)
   exact h82
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : CompletelyRegularSpace ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.GoodManifold.Space branchAxiom1)) := by
@@ -981,7 +981,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : LocallyConnectedSpace ℕ := h1
     let : LocallyConnectedSpace (WithTopology (ℝ) ⊤) := h2
     exact («conditional_rule.product-locally-connected.forward» (X := X) (Y := Y) : LocallyConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space)
-  have h124 : LocallyConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic105 (LocallyConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (LocallyConnectedSpace (WithTopology (ℝ) ⊤)) (LocallyConnectedSpace ℕ) h131 (fact48 branchAxiom1) (fact51 branchAxiom1)
+  have h124 : LocallyConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic106 (LocallyConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (LocallyConnectedSpace (WithTopology (ℝ) ⊤)) (LocallyConnectedSpace ℕ) h131 (fact48 branchAxiom1) (fact51 branchAxiom1)
   exact h124
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.GoodManifold.Space branchAxiom1) := inferInstance
@@ -1044,7 +1044,7 @@ theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : LocallyPathConnectedSpace ℕ := h1
     let : LocallyPathConnectedSpace (WithTopology (ℝ) ⊤) := h2
     exact («conditional_rule.product-locally-path-connected.forward» (X := X) (Y := Y) : LocallyPathConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space)
-  have h138 : LocallyPathConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic105 (LocallyPathConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (LocallyPathConnectedSpace (WithTopology (ℝ) ⊤)) (LocallyPathConnectedSpace ℕ) h143 (fact58 branchAxiom1) (fact50 branchAxiom1)
+  have h138 : LocallyPathConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic106 (LocallyPathConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (LocallyPathConnectedSpace (WithTopology (ℝ) ⊤)) (LocallyPathConnectedSpace ℕ) h143 (fact58 branchAxiom1) (fact50 branchAxiom1)
   exact h138
 @[nolint unusedArguments]
 theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : LocallyPathConnectedSpace ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.GoodManifold.Space branchAxiom1)) := by
@@ -1065,7 +1065,7 @@ theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : TopologyByExample.LocallyArcConnectedSpace ℕ := h1
     let : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) := h2
     exact («conditional_rule.product-locally-arc-connected» (X := X) (Y := Y) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space)
-  have h146 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic105 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.LocallyArcConnectedSpace ℕ) h147 (fact57 branchAxiom1) (fact49 branchAxiom1)
+  have h146 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space := propLogic106 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedIntegerContinuum.Space) (TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.LocallyArcConnectedSpace ℕ) h147 (fact57 branchAxiom1) (fact49 branchAxiom1)
   exact h146
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.GoodManifold.Space branchAxiom1)) := by
@@ -1857,7 +1857,7 @@ theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let X : Type _ := TopologyByExample.Gao.Space
     let Y : Type _ := WithTopology (ℝ) ⊤
     exact («conditional_rule.product-ultraconnected-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space) → (TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤)) → (TopologyByExample.TotallyPathDisconnectedSpace (WithTopology (ℝ) ⊤)) ∨ (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)))))
-  have h81 : TopologyByExample.ArcConnectedSpace ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)) := propLogic95 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤))) (TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.TotallyPathDisconnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space) h91 (fact38 branchAxiom1) (fact39 branchAxiom1) (fact45 branchAxiom1)
+  have h81 : TopologyByExample.ArcConnectedSpace ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)) := propLogic96 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤))) (TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.TotallyPathDisconnectedSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space) h91 (fact38 branchAxiom1) (fact39 branchAxiom1) (fact45 branchAxiom1)
   exact h81
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.PathPreconnectedSpace TopologyByExample.Gao.Space := by

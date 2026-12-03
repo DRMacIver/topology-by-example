@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BingExampleG
 public import TopologyByExample.Spaces.BoxRealParacompact
@@ -56,6 +57,7 @@ public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CocountableFibreProperties
+public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
@@ -478,9 +480,9 @@ open Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 
-example : Fin 1035 → Fin 28 → Bool := TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates
-example : Fin 573 → Fin 28 → Bool := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows
-example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 573 1035 := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify
+example : Fin 1011 → Fin 28 → Bool := TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates
+example : Fin 625 → Fin 28 → Bool := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows
+example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 625 1011 := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (T0Space X) (Classical.propDecidable _) := rfl
@@ -1210,2579 +1212,2635 @@ example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.ca
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨320, by decide⟩ =
     (fun j : Fin 28 ↦ (134226945 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨321, by decide⟩ =
-    (fun j : Fin 28 ↦ (8397825 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨322, by decide⟩ =
-    (fun j : Fin 28 ↦ (142615553 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨323, by decide⟩ =
     (fun j : Fin 28 ↦ (271361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨324, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨322, by decide⟩ =
     (fun j : Fin 28 ↦ (134489089 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨325, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨323, by decide⟩ =
     (fun j : Fin 28 ↦ (8659969 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨326, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨324, by decide⟩ =
     (fun j : Fin 28 ↦ (142877697 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨327, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨325, by decide⟩ =
     (fun j : Fin 28 ↦ (336897 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨328, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨326, by decide⟩ =
     (fun j : Fin 28 ↦ (134554625 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨329, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨327, by decide⟩ =
     (fun j : Fin 28 ↦ (8725505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨330, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨328, by decide⟩ =
     (fun j : Fin 28 ↦ (142943233 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨331, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨329, by decide⟩ =
     (fun j : Fin 28 ↦ (467969 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨332, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨330, by decide⟩ =
     (fun j : Fin 28 ↦ (134685697 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨333, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨331, by decide⟩ =
     (fun j : Fin 28 ↦ (8856577 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨334, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨332, by decide⟩ =
     (fun j : Fin 28 ↦ (143074305 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨335, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨333, by decide⟩ =
     (fun j : Fin 28 ↦ (3073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨336, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨334, by decide⟩ =
     (fun j : Fin 28 ↦ (134220801 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨337, by decide⟩ =
-    (fun j : Fin 28 ↦ (8391681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨338, by decide⟩ =
-    (fun j : Fin 28 ↦ (142609409 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨339, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨335, by decide⟩ =
     (fun j : Fin 28 ↦ (265217 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨340, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨336, by decide⟩ =
     (fun j : Fin 28 ↦ (134482945 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨341, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨337, by decide⟩ =
     (fun j : Fin 28 ↦ (8653825 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨342, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨338, by decide⟩ =
     (fun j : Fin 28 ↦ (142871553 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨343, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨339, by decide⟩ =
     (fun j : Fin 28 ↦ (330753 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨344, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨340, by decide⟩ =
     (fun j : Fin 28 ↦ (134548481 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨345, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨341, by decide⟩ =
     (fun j : Fin 28 ↦ (8719361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨346, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨342, by decide⟩ =
     (fun j : Fin 28 ↦ (142937089 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨347, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨343, by decide⟩ =
     (fun j : Fin 28 ↦ (11265 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨348, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨344, by decide⟩ =
     (fun j : Fin 28 ↦ (134228993 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨349, by decide⟩ =
-    (fun j : Fin 28 ↦ (8399873 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨350, by decide⟩ =
-    (fun j : Fin 28 ↦ (142617601 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨351, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨345, by decide⟩ =
     (fun j : Fin 28 ↦ (273409 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨352, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨346, by decide⟩ =
     (fun j : Fin 28 ↦ (134491137 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨353, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨347, by decide⟩ =
     (fun j : Fin 28 ↦ (8662017 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨354, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨348, by decide⟩ =
     (fun j : Fin 28 ↦ (142879745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨355, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨349, by decide⟩ =
     (fun j : Fin 28 ↦ (338945 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨356, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨350, by decide⟩ =
     (fun j : Fin 28 ↦ (134556673 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨357, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨351, by decide⟩ =
     (fun j : Fin 28 ↦ (8727553 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨358, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨352, by decide⟩ =
     (fun j : Fin 28 ↦ (142945281 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨359, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨353, by decide⟩ =
     (fun j : Fin 28 ↦ (27649 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨360, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨354, by decide⟩ =
     (fun j : Fin 28 ↦ (134245377 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨361, by decide⟩ =
-    (fun j : Fin 28 ↦ (8416257 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨362, by decide⟩ =
-    (fun j : Fin 28 ↦ (142633985 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨363, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨355, by decide⟩ =
     (fun j : Fin 28 ↦ (289793 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨364, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨356, by decide⟩ =
     (fun j : Fin 28 ↦ (134507521 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨365, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨357, by decide⟩ =
     (fun j : Fin 28 ↦ (8678401 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨366, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨358, by decide⟩ =
     (fun j : Fin 28 ↦ (142896129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨367, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨359, by decide⟩ =
     (fun j : Fin 28 ↦ (355329 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨368, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨360, by decide⟩ =
     (fun j : Fin 28 ↦ (134573057 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨369, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨361, by decide⟩ =
     (fun j : Fin 28 ↦ (8743937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨370, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨362, by decide⟩ =
     (fun j : Fin 28 ↦ (142961665 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨371, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨363, by decide⟩ =
     (fun j : Fin 28 ↦ (486401 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨372, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨364, by decide⟩ =
     (fun j : Fin 28 ↦ (134704129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨373, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨365, by decide⟩ =
     (fun j : Fin 28 ↦ (8875009 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨374, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨366, by decide⟩ =
     (fun j : Fin 28 ↦ (143092737 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨375, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨367, by decide⟩ =
     (fun j : Fin 28 ↦ (60417 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨376, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨368, by decide⟩ =
     (fun j : Fin 28 ↦ (134278145 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨377, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨369, by decide⟩ =
     (fun j : Fin 28 ↦ (322561 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨378, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨370, by decide⟩ =
     (fun j : Fin 28 ↦ (134540289 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨379, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨371, by decide⟩ =
     (fun j : Fin 28 ↦ (7169 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨380, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨372, by decide⟩ =
     (fun j : Fin 28 ↦ (134224897 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨381, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨373, by decide⟩ =
     (fun j : Fin 28 ↦ (269313 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨382, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨374, by decide⟩ =
     (fun j : Fin 28 ↦ (134487041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨383, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨375, by decide⟩ =
     (fun j : Fin 28 ↦ (15361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨384, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨376, by decide⟩ =
     (fun j : Fin 28 ↦ (134233089 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨385, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨377, by decide⟩ =
     (fun j : Fin 28 ↦ (277505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨386, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨378, by decide⟩ =
     (fun j : Fin 28 ↦ (134495233 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨387, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨379, by decide⟩ =
     (fun j : Fin 28 ↦ (31745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨388, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨380, by decide⟩ =
     (fun j : Fin 28 ↦ (134249473 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨389, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨381, by decide⟩ =
     (fun j : Fin 28 ↦ (293889 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨390, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨382, by decide⟩ =
     (fun j : Fin 28 ↦ (134511617 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨391, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨383, by decide⟩ =
     (fun j : Fin 28 ↦ (64513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨392, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨384, by decide⟩ =
     (fun j : Fin 28 ↦ (134282241 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨393, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨385, by decide⟩ =
     (fun j : Fin 28 ↦ (326657 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨394, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨386, by decide⟩ =
     (fun j : Fin 28 ↦ (134544385 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨395, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨387, by decide⟩ =
     (fun j : Fin 28 ↦ (129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨396, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨388, by decide⟩ =
     (fun j : Fin 28 ↦ (134217857 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨397, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨389, by decide⟩ =
     (fun j : Fin 28 ↦ (8388737 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨398, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨390, by decide⟩ =
     (fun j : Fin 28 ↦ (142606465 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨399, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨391, by decide⟩ =
     (fun j : Fin 28 ↦ (8321 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨400, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨392, by decide⟩ =
     (fun j : Fin 28 ↦ (134226049 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨401, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨393, by decide⟩ =
     (fun j : Fin 28 ↦ (8396929 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨402, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨394, by decide⟩ =
     (fun j : Fin 28 ↦ (142614657 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨403, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨395, by decide⟩ =
     (fun j : Fin 28 ↦ (24705 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨404, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨396, by decide⟩ =
     (fun j : Fin 28 ↦ (134242433 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨405, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨397, by decide⟩ =
     (fun j : Fin 28 ↦ (8413313 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨406, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨398, by decide⟩ =
     (fun j : Fin 28 ↦ (142631041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨407, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨399, by decide⟩ =
     (fun j : Fin 28 ↦ (57473 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨408, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨400, by decide⟩ =
     (fun j : Fin 28 ↦ (134275201 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨409, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨401, by decide⟩ =
     (fun j : Fin 28 ↦ (1153 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨410, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨402, by decide⟩ =
     (fun j : Fin 28 ↦ (134218881 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨411, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨403, by decide⟩ =
     (fun j : Fin 28 ↦ (8389761 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨412, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨404, by decide⟩ =
     (fun j : Fin 28 ↦ (142607489 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨413, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨405, by decide⟩ =
     (fun j : Fin 28 ↦ (66689 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨414, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨406, by decide⟩ =
     (fun j : Fin 28 ↦ (134284417 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨415, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨407, by decide⟩ =
     (fun j : Fin 28 ↦ (8455297 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨416, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨408, by decide⟩ =
     (fun j : Fin 28 ↦ (142673025 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨417, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨409, by decide⟩ =
     (fun j : Fin 28 ↦ (197761 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨418, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨410, by decide⟩ =
     (fun j : Fin 28 ↦ (134415489 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨419, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨411, by decide⟩ =
     (fun j : Fin 28 ↦ (8586369 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨420, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨412, by decide⟩ =
     (fun j : Fin 28 ↦ (142804097 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨421, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨413, by decide⟩ =
     (fun j : Fin 28 ↦ (9345 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨422, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨414, by decide⟩ =
     (fun j : Fin 28 ↦ (134227073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨423, by decide⟩ =
-    (fun j : Fin 28 ↦ (8397953 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨424, by decide⟩ =
-    (fun j : Fin 28 ↦ (142615681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨425, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨415, by decide⟩ =
     (fun j : Fin 28 ↦ (3201 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨426, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨416, by decide⟩ =
     (fun j : Fin 28 ↦ (134220929 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨427, by decide⟩ =
-    (fun j : Fin 28 ↦ (8391809 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨428, by decide⟩ =
-    (fun j : Fin 28 ↦ (142609537 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨429, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨417, by decide⟩ =
     (fun j : Fin 28 ↦ (265345 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨430, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨418, by decide⟩ =
     (fun j : Fin 28 ↦ (134483073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨431, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨419, by decide⟩ =
     (fun j : Fin 28 ↦ (8653953 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨432, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨420, by decide⟩ =
     (fun j : Fin 28 ↦ (142871681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨433, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨421, by decide⟩ =
     (fun j : Fin 28 ↦ (134679681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨434, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨422, by decide⟩ =
     (fun j : Fin 28 ↦ (143068289 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨435, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨423, by decide⟩ =
     (fun j : Fin 28 ↦ (11393 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨436, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨424, by decide⟩ =
     (fun j : Fin 28 ↦ (134229121 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨437, by decide⟩ =
-    (fun j : Fin 28 ↦ (8400001 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨438, by decide⟩ =
-    (fun j : Fin 28 ↦ (142617729 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨439, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨425, by decide⟩ =
     (fun j : Fin 28 ↦ (273537 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨440, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨426, by decide⟩ =
     (fun j : Fin 28 ↦ (134491265 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨441, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨427, by decide⟩ =
     (fun j : Fin 28 ↦ (8662145 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨442, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨428, by decide⟩ =
     (fun j : Fin 28 ↦ (142879873 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨443, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨429, by decide⟩ =
     (fun j : Fin 28 ↦ (134687873 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨444, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨430, by decide⟩ =
     (fun j : Fin 28 ↦ (143076481 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨445, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨431, by decide⟩ =
     (fun j : Fin 28 ↦ (27777 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨446, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨432, by decide⟩ =
     (fun j : Fin 28 ↦ (134245505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨447, by decide⟩ =
-    (fun j : Fin 28 ↦ (8416385 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨448, by decide⟩ =
-    (fun j : Fin 28 ↦ (142634113 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨449, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨433, by decide⟩ =
     (fun j : Fin 28 ↦ (289921 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨450, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨434, by decide⟩ =
     (fun j : Fin 28 ↦ (134507649 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨451, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨435, by decide⟩ =
     (fun j : Fin 28 ↦ (8678529 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨452, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨436, by decide⟩ =
     (fun j : Fin 28 ↦ (142896257 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨453, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨437, by decide⟩ =
     (fun j : Fin 28 ↦ (134704257 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨454, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨438, by decide⟩ =
     (fun j : Fin 28 ↦ (143092865 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨455, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨439, by decide⟩ =
     (fun j : Fin 28 ↦ (60545 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨456, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨440, by decide⟩ =
     (fun j : Fin 28 ↦ (134278273 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨457, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨441, by decide⟩ =
     (fun j : Fin 28 ↦ (7297 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨458, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨442, by decide⟩ =
     (fun j : Fin 28 ↦ (134225025 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨459, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨443, by decide⟩ =
     (fun j : Fin 28 ↦ (269441 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨460, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨444, by decide⟩ =
     (fun j : Fin 28 ↦ (134487169 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨461, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨445, by decide⟩ =
     (fun j : Fin 28 ↦ (15489 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨462, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨446, by decide⟩ =
     (fun j : Fin 28 ↦ (134233217 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨463, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨447, by decide⟩ =
     (fun j : Fin 28 ↦ (277633 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨464, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨448, by decide⟩ =
     (fun j : Fin 28 ↦ (134495361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨465, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨449, by decide⟩ =
     (fun j : Fin 28 ↦ (31873 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨466, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨450, by decide⟩ =
     (fun j : Fin 28 ↦ (134249601 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨467, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨451, by decide⟩ =
     (fun j : Fin 28 ↦ (294017 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨468, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨452, by decide⟩ =
     (fun j : Fin 28 ↦ (134511745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨469, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨453, by decide⟩ =
     (fun j : Fin 28 ↦ (64641 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨470, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨454, by decide⟩ =
     (fun j : Fin 28 ↦ (134282369 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨471, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨455, by decide⟩ =
     (fun j : Fin 28 ↦ (326785 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨472, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨456, by decide⟩ =
     (fun j : Fin 28 ↦ (134544513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨473, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨457, by decide⟩ =
     (fun j : Fin 28 ↦ (385 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨474, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨458, by decide⟩ =
     (fun j : Fin 28 ↦ (134218113 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨475, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨459, by decide⟩ =
     (fun j : Fin 28 ↦ (8388993 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨476, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨460, by decide⟩ =
     (fun j : Fin 28 ↦ (142606721 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨477, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨461, by decide⟩ =
     (fun j : Fin 28 ↦ (8577 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨478, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨462, by decide⟩ =
     (fun j : Fin 28 ↦ (134226305 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨479, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨463, by decide⟩ =
     (fun j : Fin 28 ↦ (8397185 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨480, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨464, by decide⟩ =
     (fun j : Fin 28 ↦ (142614913 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨481, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨465, by decide⟩ =
     (fun j : Fin 28 ↦ (24961 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨482, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨466, by decide⟩ =
     (fun j : Fin 28 ↦ (134242689 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨483, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨467, by decide⟩ =
     (fun j : Fin 28 ↦ (8413569 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨484, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨468, by decide⟩ =
     (fun j : Fin 28 ↦ (142631297 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨485, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨469, by decide⟩ =
     (fun j : Fin 28 ↦ (57729 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨486, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨470, by decide⟩ =
     (fun j : Fin 28 ↦ (134275457 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨487, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨471, by decide⟩ =
     (fun j : Fin 28 ↦ (1409 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨488, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨472, by decide⟩ =
     (fun j : Fin 28 ↦ (134219137 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨489, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨473, by decide⟩ =
     (fun j : Fin 28 ↦ (8390017 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨490, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨474, by decide⟩ =
     (fun j : Fin 28 ↦ (142607745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨491, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨475, by decide⟩ =
     (fun j : Fin 28 ↦ (66945 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨492, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨476, by decide⟩ =
     (fun j : Fin 28 ↦ (134284673 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨493, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨477, by decide⟩ =
     (fun j : Fin 28 ↦ (8455553 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨494, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨478, by decide⟩ =
     (fun j : Fin 28 ↦ (142673281 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨495, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨479, by decide⟩ =
     (fun j : Fin 28 ↦ (198017 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨496, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨480, by decide⟩ =
     (fun j : Fin 28 ↦ (134415745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨497, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨481, by decide⟩ =
     (fun j : Fin 28 ↦ (8586625 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨498, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨482, by decide⟩ =
     (fun j : Fin 28 ↦ (142804353 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨499, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨483, by decide⟩ =
     (fun j : Fin 28 ↦ (9601 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨500, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨484, by decide⟩ =
     (fun j : Fin 28 ↦ (134227329 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨501, by decide⟩ =
-    (fun j : Fin 28 ↦ (8398209 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨502, by decide⟩ =
-    (fun j : Fin 28 ↦ (142615937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨503, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨485, by decide⟩ =
     (fun j : Fin 28 ↦ (3457 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨504, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨486, by decide⟩ =
     (fun j : Fin 28 ↦ (134221185 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨505, by decide⟩ =
-    (fun j : Fin 28 ↦ (8392065 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨506, by decide⟩ =
-    (fun j : Fin 28 ↦ (142609793 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨507, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨487, by decide⟩ =
     (fun j : Fin 28 ↦ (265601 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨508, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨488, by decide⟩ =
     (fun j : Fin 28 ↦ (134483329 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨509, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨489, by decide⟩ =
     (fun j : Fin 28 ↦ (8654209 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨510, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨490, by decide⟩ =
     (fun j : Fin 28 ↦ (142871937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨511, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨491, by decide⟩ =
     (fun j : Fin 28 ↦ (134679937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨512, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨492, by decide⟩ =
     (fun j : Fin 28 ↦ (143068545 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨513, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨493, by decide⟩ =
     (fun j : Fin 28 ↦ (11649 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨514, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨494, by decide⟩ =
     (fun j : Fin 28 ↦ (134229377 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨515, by decide⟩ =
-    (fun j : Fin 28 ↦ (8400257 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨516, by decide⟩ =
-    (fun j : Fin 28 ↦ (142617985 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨517, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨495, by decide⟩ =
     (fun j : Fin 28 ↦ (273793 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨518, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨496, by decide⟩ =
     (fun j : Fin 28 ↦ (134491521 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨519, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨497, by decide⟩ =
     (fun j : Fin 28 ↦ (8662401 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨520, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨498, by decide⟩ =
     (fun j : Fin 28 ↦ (142880129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨521, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨499, by decide⟩ =
     (fun j : Fin 28 ↦ (134688129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨522, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨500, by decide⟩ =
     (fun j : Fin 28 ↦ (143076737 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨523, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨501, by decide⟩ =
     (fun j : Fin 28 ↦ (28033 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨524, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨502, by decide⟩ =
     (fun j : Fin 28 ↦ (134245761 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨525, by decide⟩ =
-    (fun j : Fin 28 ↦ (8416641 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨526, by decide⟩ =
-    (fun j : Fin 28 ↦ (142634369 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨527, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨503, by decide⟩ =
     (fun j : Fin 28 ↦ (290177 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨528, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨504, by decide⟩ =
     (fun j : Fin 28 ↦ (134507905 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨529, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨505, by decide⟩ =
     (fun j : Fin 28 ↦ (8678785 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨530, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨506, by decide⟩ =
     (fun j : Fin 28 ↦ (142896513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨531, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨507, by decide⟩ =
     (fun j : Fin 28 ↦ (142962049 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨532, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨508, by decide⟩ =
     (fun j : Fin 28 ↦ (134704513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨533, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨509, by decide⟩ =
     (fun j : Fin 28 ↦ (143093121 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨534, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨510, by decide⟩ =
     (fun j : Fin 28 ↦ (60801 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨535, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨511, by decide⟩ =
     (fun j : Fin 28 ↦ (134278529 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨536, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨512, by decide⟩ =
     (fun j : Fin 28 ↦ (7553 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨537, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨513, by decide⟩ =
     (fun j : Fin 28 ↦ (134225281 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨538, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨514, by decide⟩ =
     (fun j : Fin 28 ↦ (269697 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨539, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨515, by decide⟩ =
     (fun j : Fin 28 ↦ (134487425 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨540, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨516, by decide⟩ =
     (fun j : Fin 28 ↦ (15745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨541, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨517, by decide⟩ =
     (fun j : Fin 28 ↦ (134233473 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨542, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨518, by decide⟩ =
     (fun j : Fin 28 ↦ (277889 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨543, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨519, by decide⟩ =
     (fun j : Fin 28 ↦ (134495617 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨544, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨520, by decide⟩ =
     (fun j : Fin 28 ↦ (32129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨545, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨521, by decide⟩ =
     (fun j : Fin 28 ↦ (134249857 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨546, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨522, by decide⟩ =
     (fun j : Fin 28 ↦ (294273 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨547, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨523, by decide⟩ =
     (fun j : Fin 28 ↦ (134512001 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨548, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨524, by decide⟩ =
     (fun j : Fin 28 ↦ (64897 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨549, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨525, by decide⟩ =
     (fun j : Fin 28 ↦ (134282625 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨550, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨526, by decide⟩ =
     (fun j : Fin 28 ↦ (327041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨551, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨527, by decide⟩ =
     (fun j : Fin 28 ↦ (134544769 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨552, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨528, by decide⟩ =
     (fun j : Fin 28 ↦ (3 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨553, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨529, by decide⟩ =
     (fun j : Fin 28 ↦ (134217731 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨554, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨530, by decide⟩ =
     (fun j : Fin 28 ↦ (524291 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨555, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨531, by decide⟩ =
     (fun j : Fin 28 ↦ (134742019 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨556, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨532, by decide⟩ =
     (fun j : Fin 28 ↦ (1572867 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨557, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨533, by decide⟩ =
     (fun j : Fin 28 ↦ (135790595 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨558, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨534, by decide⟩ =
     (fun j : Fin 28 ↦ (9961475 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨559, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨535, by decide⟩ =
     (fun j : Fin 28 ↦ (144179203 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨560, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨536, by decide⟩ =
     (fun j : Fin 28 ↦ (8195 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨561, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨537, by decide⟩ =
     (fun j : Fin 28 ↦ (134225923 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨562, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨538, by decide⟩ =
     (fun j : Fin 28 ↦ (532483 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨563, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨539, by decide⟩ =
     (fun j : Fin 28 ↦ (134750211 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨564, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨540, by decide⟩ =
     (fun j : Fin 28 ↦ (24579 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨565, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨541, by decide⟩ =
     (fun j : Fin 28 ↦ (134242307 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨566, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨542, by decide⟩ =
     (fun j : Fin 28 ↦ (57347 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨567, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨543, by decide⟩ =
     (fun j : Fin 28 ↦ (134275075 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨568, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨544, by decide⟩ =
     (fun j : Fin 28 ↦ (1027 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨569, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨545, by decide⟩ =
     (fun j : Fin 28 ↦ (134218755 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨570, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨546, by decide⟩ =
     (fun j : Fin 28 ↦ (525315 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨571, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨547, by decide⟩ =
     (fun j : Fin 28 ↦ (134743043 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨572, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨548, by decide⟩ =
     (fun j : Fin 28 ↦ (263171 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨573, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨549, by decide⟩ =
     (fun j : Fin 28 ↦ (134480899 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨574, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨550, by decide⟩ =
     (fun j : Fin 28 ↦ (787459 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨575, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨551, by decide⟩ =
     (fun j : Fin 28 ↦ (135005187 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨576, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨552, by decide⟩ =
     (fun j : Fin 28 ↦ (66563 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨577, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨553, by decide⟩ =
     (fun j : Fin 28 ↦ (134284291 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨578, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨554, by decide⟩ =
     (fun j : Fin 28 ↦ (590851 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨579, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨555, by decide⟩ =
     (fun j : Fin 28 ↦ (134808579 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨580, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨556, by decide⟩ =
     (fun j : Fin 28 ↦ (328707 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨581, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨557, by decide⟩ =
     (fun j : Fin 28 ↦ (134546435 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨582, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨558, by decide⟩ =
     (fun j : Fin 28 ↦ (852995 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨583, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨559, by decide⟩ =
     (fun j : Fin 28 ↦ (135070723 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨584, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨560, by decide⟩ =
     (fun j : Fin 28 ↦ (721923 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨585, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨561, by decide⟩ =
     (fun j : Fin 28 ↦ (134939651 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨586, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨562, by decide⟩ =
     (fun j : Fin 28 ↦ (984067 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨587, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨563, by decide⟩ =
     (fun j : Fin 28 ↦ (135201795 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨588, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨564, by decide⟩ =
     (fun j : Fin 28 ↦ (9219 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨589, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨565, by decide⟩ =
     (fun j : Fin 28 ↦ (134226947 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨590, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨566, by decide⟩ =
     (fun j : Fin 28 ↦ (533507 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨591, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨567, by decide⟩ =
     (fun j : Fin 28 ↦ (134751235 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨592, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨568, by decide⟩ =
     (fun j : Fin 28 ↦ (271363 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨593, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨569, by decide⟩ =
     (fun j : Fin 28 ↦ (134489091 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨594, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨570, by decide⟩ =
     (fun j : Fin 28 ↦ (795651 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨595, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨571, by decide⟩ =
     (fun j : Fin 28 ↦ (135013379 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨596, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨572, by decide⟩ =
     (fun j : Fin 28 ↦ (336899 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨597, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨573, by decide⟩ =
     (fun j : Fin 28 ↦ (134554627 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨598, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨574, by decide⟩ =
     (fun j : Fin 28 ↦ (861187 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨599, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨575, by decide⟩ =
     (fun j : Fin 28 ↦ (135078915 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨600, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨576, by decide⟩ =
     (fun j : Fin 28 ↦ (992259 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨601, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨577, by decide⟩ =
     (fun j : Fin 28 ↦ (135209987 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨602, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨578, by decide⟩ =
     (fun j : Fin 28 ↦ (3075 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨603, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨579, by decide⟩ =
     (fun j : Fin 28 ↦ (134220803 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨604, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨580, by decide⟩ =
     (fun j : Fin 28 ↦ (265219 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨605, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨581, by decide⟩ =
     (fun j : Fin 28 ↦ (134482947 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨606, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨582, by decide⟩ =
     (fun j : Fin 28 ↦ (330755 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨607, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨583, by decide⟩ =
     (fun j : Fin 28 ↦ (134548483 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨608, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨584, by decide⟩ =
     (fun j : Fin 28 ↦ (11267 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨609, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨585, by decide⟩ =
     (fun j : Fin 28 ↦ (134228995 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨610, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨586, by decide⟩ =
     (fun j : Fin 28 ↦ (273411 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨611, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨587, by decide⟩ =
     (fun j : Fin 28 ↦ (134491139 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨612, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨588, by decide⟩ =
     (fun j : Fin 28 ↦ (338947 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨613, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨589, by decide⟩ =
     (fun j : Fin 28 ↦ (134556675 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨614, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨590, by decide⟩ =
     (fun j : Fin 28 ↦ (27651 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨615, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨591, by decide⟩ =
     (fun j : Fin 28 ↦ (134245379 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨616, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨592, by decide⟩ =
     (fun j : Fin 28 ↦ (289795 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨617, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨593, by decide⟩ =
     (fun j : Fin 28 ↦ (134507523 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨618, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨594, by decide⟩ =
     (fun j : Fin 28 ↦ (355331 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨619, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨595, by decide⟩ =
     (fun j : Fin 28 ↦ (134573059 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨620, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨596, by decide⟩ =
     (fun j : Fin 28 ↦ (60419 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨621, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨597, by decide⟩ =
     (fun j : Fin 28 ↦ (134278147 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨622, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨598, by decide⟩ =
     (fun j : Fin 28 ↦ (322563 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨623, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨599, by decide⟩ =
     (fun j : Fin 28 ↦ (134540291 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨624, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨600, by decide⟩ =
     (fun j : Fin 28 ↦ (7171 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨625, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨601, by decide⟩ =
     (fun j : Fin 28 ↦ (134224899 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨626, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨602, by decide⟩ =
     (fun j : Fin 28 ↦ (269315 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨627, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨603, by decide⟩ =
     (fun j : Fin 28 ↦ (134487043 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨628, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨604, by decide⟩ =
     (fun j : Fin 28 ↦ (15363 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨629, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨605, by decide⟩ =
     (fun j : Fin 28 ↦ (134233091 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨630, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨606, by decide⟩ =
     (fun j : Fin 28 ↦ (277507 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨631, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨607, by decide⟩ =
     (fun j : Fin 28 ↦ (134495235 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨632, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨608, by decide⟩ =
     (fun j : Fin 28 ↦ (31747 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨633, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨609, by decide⟩ =
     (fun j : Fin 28 ↦ (134249475 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨634, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨610, by decide⟩ =
     (fun j : Fin 28 ↦ (293891 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨635, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨611, by decide⟩ =
     (fun j : Fin 28 ↦ (134511619 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨636, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨612, by decide⟩ =
     (fun j : Fin 28 ↦ (64515 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨637, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨613, by decide⟩ =
     (fun j : Fin 28 ↦ (134282243 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨638, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨614, by decide⟩ =
     (fun j : Fin 28 ↦ (326659 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨639, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨615, by decide⟩ =
     (fun j : Fin 28 ↦ (134544387 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨640, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨616, by decide⟩ =
     (fun j : Fin 28 ↦ (7 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨641, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨617, by decide⟩ =
     (fun j : Fin 28 ↦ (134217735 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨642, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨618, by decide⟩ =
     (fun j : Fin 28 ↦ (524295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨643, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨619, by decide⟩ =
     (fun j : Fin 28 ↦ (134742023 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨644, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨620, by decide⟩ =
     (fun j : Fin 28 ↦ (1572871 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨645, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨621, by decide⟩ =
     (fun j : Fin 28 ↦ (135790599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨646, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨622, by decide⟩ =
     (fun j : Fin 28 ↦ (9961479 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨647, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨623, by decide⟩ =
     (fun j : Fin 28 ↦ (144179207 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨648, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨624, by decide⟩ =
     (fun j : Fin 28 ↦ (8199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨649, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨625, by decide⟩ =
     (fun j : Fin 28 ↦ (134225927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨650, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨626, by decide⟩ =
     (fun j : Fin 28 ↦ (532487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨651, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨627, by decide⟩ =
     (fun j : Fin 28 ↦ (134750215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨652, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨628, by decide⟩ =
     (fun j : Fin 28 ↦ (57351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨653, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨629, by decide⟩ =
     (fun j : Fin 28 ↦ (134275079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨654, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨630, by decide⟩ =
     (fun j : Fin 28 ↦ (1031 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨655, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨631, by decide⟩ =
     (fun j : Fin 28 ↦ (134218759 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨656, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨632, by decide⟩ =
     (fun j : Fin 28 ↦ (525319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨657, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨633, by decide⟩ =
     (fun j : Fin 28 ↦ (134743047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨658, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨634, by decide⟩ =
     (fun j : Fin 28 ↦ (263175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨659, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨635, by decide⟩ =
     (fun j : Fin 28 ↦ (134480903 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨660, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨636, by decide⟩ =
     (fun j : Fin 28 ↦ (787463 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨661, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨637, by decide⟩ =
     (fun j : Fin 28 ↦ (135005191 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨662, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨638, by decide⟩ =
     (fun j : Fin 28 ↦ (590855 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨663, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨639, by decide⟩ =
     (fun j : Fin 28 ↦ (134808583 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨664, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨640, by decide⟩ =
     (fun j : Fin 28 ↦ (852999 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨665, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨641, by decide⟩ =
     (fun j : Fin 28 ↦ (135070727 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨666, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨642, by decide⟩ =
     (fun j : Fin 28 ↦ (721927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨667, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨643, by decide⟩ =
     (fun j : Fin 28 ↦ (134939655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨668, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨644, by decide⟩ =
     (fun j : Fin 28 ↦ (984071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨669, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨645, by decide⟩ =
     (fun j : Fin 28 ↦ (135201799 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨670, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨646, by decide⟩ =
     (fun j : Fin 28 ↦ (9223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨671, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨647, by decide⟩ =
     (fun j : Fin 28 ↦ (134226951 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨672, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨648, by decide⟩ =
     (fun j : Fin 28 ↦ (533511 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨673, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨649, by decide⟩ =
     (fun j : Fin 28 ↦ (134751239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨674, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨650, by decide⟩ =
     (fun j : Fin 28 ↦ (271367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨675, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨651, by decide⟩ =
     (fun j : Fin 28 ↦ (134489095 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨676, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨652, by decide⟩ =
     (fun j : Fin 28 ↦ (795655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨677, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨653, by decide⟩ =
     (fun j : Fin 28 ↦ (135013383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨678, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨654, by decide⟩ =
     (fun j : Fin 28 ↦ (7175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨679, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨655, by decide⟩ =
     (fun j : Fin 28 ↦ (134224903 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨680, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨656, by decide⟩ =
     (fun j : Fin 28 ↦ (269319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨681, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨657, by decide⟩ =
     (fun j : Fin 28 ↦ (134487047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨682, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨658, by decide⟩ =
     (fun j : Fin 28 ↦ (15367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨683, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨659, by decide⟩ =
     (fun j : Fin 28 ↦ (134233095 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨684, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨660, by decide⟩ =
     (fun j : Fin 28 ↦ (277511 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨685, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨661, by decide⟩ =
     (fun j : Fin 28 ↦ (134495239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨686, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨662, by decide⟩ =
     (fun j : Fin 28 ↦ (64519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨687, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨663, by decide⟩ =
     (fun j : Fin 28 ↦ (134282247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨688, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨664, by decide⟩ =
     (fun j : Fin 28 ↦ (326663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨689, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨665, by decide⟩ =
     (fun j : Fin 28 ↦ (134544391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨690, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨666, by decide⟩ =
     (fun j : Fin 28 ↦ (15 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨691, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨667, by decide⟩ =
     (fun j : Fin 28 ↦ (134217743 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨692, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨668, by decide⟩ =
     (fun j : Fin 28 ↦ (524303 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨693, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨669, by decide⟩ =
     (fun j : Fin 28 ↦ (134742031 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨694, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨670, by decide⟩ =
     (fun j : Fin 28 ↦ (1572879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨695, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨671, by decide⟩ =
     (fun j : Fin 28 ↦ (135790607 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨696, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨672, by decide⟩ =
     (fun j : Fin 28 ↦ (9961487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨697, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨673, by decide⟩ =
     (fun j : Fin 28 ↦ (144179215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨698, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨674, by decide⟩ =
     (fun j : Fin 28 ↦ (8207 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨699, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨675, by decide⟩ =
     (fun j : Fin 28 ↦ (134225935 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨700, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨676, by decide⟩ =
     (fun j : Fin 28 ↦ (532495 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨701, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨677, by decide⟩ =
     (fun j : Fin 28 ↦ (134750223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨702, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨678, by decide⟩ =
     (fun j : Fin 28 ↦ (57359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨703, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨679, by decide⟩ =
     (fun j : Fin 28 ↦ (134275087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨704, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨680, by decide⟩ =
     (fun j : Fin 28 ↦ (1039 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨705, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨681, by decide⟩ =
     (fun j : Fin 28 ↦ (134218767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨706, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨682, by decide⟩ =
     (fun j : Fin 28 ↦ (525327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨707, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨683, by decide⟩ =
     (fun j : Fin 28 ↦ (134743055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨708, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨684, by decide⟩ =
     (fun j : Fin 28 ↦ (263183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨709, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨685, by decide⟩ =
     (fun j : Fin 28 ↦ (134480911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨710, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨686, by decide⟩ =
     (fun j : Fin 28 ↦ (787471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨711, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨687, by decide⟩ =
     (fun j : Fin 28 ↦ (135005199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨712, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨688, by decide⟩ =
     (fun j : Fin 28 ↦ (590863 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨713, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨689, by decide⟩ =
     (fun j : Fin 28 ↦ (134808591 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨714, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨690, by decide⟩ =
     (fun j : Fin 28 ↦ (853007 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨715, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨691, by decide⟩ =
     (fun j : Fin 28 ↦ (135070735 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨716, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨692, by decide⟩ =
     (fun j : Fin 28 ↦ (721935 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨717, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨693, by decide⟩ =
     (fun j : Fin 28 ↦ (134939663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨718, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨694, by decide⟩ =
     (fun j : Fin 28 ↦ (984079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨719, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨695, by decide⟩ =
     (fun j : Fin 28 ↦ (135201807 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨720, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨696, by decide⟩ =
     (fun j : Fin 28 ↦ (9231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨721, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨697, by decide⟩ =
     (fun j : Fin 28 ↦ (134226959 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨722, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨698, by decide⟩ =
     (fun j : Fin 28 ↦ (533519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨723, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨699, by decide⟩ =
     (fun j : Fin 28 ↦ (134751247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨724, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨700, by decide⟩ =
     (fun j : Fin 28 ↦ (271375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨725, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨701, by decide⟩ =
     (fun j : Fin 28 ↦ (134489103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨726, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨702, by decide⟩ =
     (fun j : Fin 28 ↦ (795663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨727, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨703, by decide⟩ =
     (fun j : Fin 28 ↦ (135013391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨728, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨704, by decide⟩ =
     (fun j : Fin 28 ↦ (7183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨729, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨705, by decide⟩ =
     (fun j : Fin 28 ↦ (134224911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨730, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨706, by decide⟩ =
     (fun j : Fin 28 ↦ (269327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨731, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨707, by decide⟩ =
     (fun j : Fin 28 ↦ (134487055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨732, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨708, by decide⟩ =
     (fun j : Fin 28 ↦ (15375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨733, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨709, by decide⟩ =
     (fun j : Fin 28 ↦ (134233103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨734, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨710, by decide⟩ =
     (fun j : Fin 28 ↦ (277519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨735, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨711, by decide⟩ =
     (fun j : Fin 28 ↦ (134495247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨736, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨712, by decide⟩ =
     (fun j : Fin 28 ↦ (64527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨737, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨713, by decide⟩ =
     (fun j : Fin 28 ↦ (134282255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨738, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨714, by decide⟩ =
     (fun j : Fin 28 ↦ (326671 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨739, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨715, by decide⟩ =
     (fun j : Fin 28 ↦ (134544399 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨740, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨716, by decide⟩ =
     (fun j : Fin 28 ↦ (47 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨741, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨717, by decide⟩ =
     (fun j : Fin 28 ↦ (134217775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨742, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨718, by decide⟩ =
     (fun j : Fin 28 ↦ (524335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨743, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨719, by decide⟩ =
     (fun j : Fin 28 ↦ (134742063 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨744, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨720, by decide⟩ =
     (fun j : Fin 28 ↦ (1572911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨745, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨721, by decide⟩ =
     (fun j : Fin 28 ↦ (135790639 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨746, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨722, by decide⟩ =
     (fun j : Fin 28 ↦ (9961519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨747, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨723, by decide⟩ =
     (fun j : Fin 28 ↦ (144179247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨748, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨724, by decide⟩ =
     (fun j : Fin 28 ↦ (8239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨749, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨725, by decide⟩ =
     (fun j : Fin 28 ↦ (134225967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨750, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨726, by decide⟩ =
     (fun j : Fin 28 ↦ (532527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨751, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨727, by decide⟩ =
     (fun j : Fin 28 ↦ (134750255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨752, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨728, by decide⟩ =
     (fun j : Fin 28 ↦ (57391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨753, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨729, by decide⟩ =
     (fun j : Fin 28 ↦ (134275119 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨754, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨730, by decide⟩ =
     (fun j : Fin 28 ↦ (1071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨755, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨731, by decide⟩ =
     (fun j : Fin 28 ↦ (134218799 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨756, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨732, by decide⟩ =
     (fun j : Fin 28 ↦ (525359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨757, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨733, by decide⟩ =
     (fun j : Fin 28 ↦ (134743087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨758, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨734, by decide⟩ =
     (fun j : Fin 28 ↦ (263215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨759, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨735, by decide⟩ =
     (fun j : Fin 28 ↦ (134480943 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨760, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨736, by decide⟩ =
     (fun j : Fin 28 ↦ (787503 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨761, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨737, by decide⟩ =
     (fun j : Fin 28 ↦ (135005231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨762, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨738, by decide⟩ =
     (fun j : Fin 28 ↦ (590895 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨763, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨739, by decide⟩ =
     (fun j : Fin 28 ↦ (134808623 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨764, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨740, by decide⟩ =
     (fun j : Fin 28 ↦ (853039 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨765, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨741, by decide⟩ =
     (fun j : Fin 28 ↦ (135070767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨766, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨742, by decide⟩ =
     (fun j : Fin 28 ↦ (721967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨767, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨743, by decide⟩ =
     (fun j : Fin 28 ↦ (134939695 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨768, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨744, by decide⟩ =
     (fun j : Fin 28 ↦ (984111 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨769, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨745, by decide⟩ =
     (fun j : Fin 28 ↦ (135201839 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨770, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨746, by decide⟩ =
     (fun j : Fin 28 ↦ (9263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨771, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨747, by decide⟩ =
     (fun j : Fin 28 ↦ (134226991 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨772, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨748, by decide⟩ =
     (fun j : Fin 28 ↦ (533551 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨773, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨749, by decide⟩ =
     (fun j : Fin 28 ↦ (134751279 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨774, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨750, by decide⟩ =
     (fun j : Fin 28 ↦ (271407 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨775, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨751, by decide⟩ =
     (fun j : Fin 28 ↦ (134489135 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨776, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨752, by decide⟩ =
     (fun j : Fin 28 ↦ (795695 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨777, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨753, by decide⟩ =
     (fun j : Fin 28 ↦ (135013423 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨778, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨754, by decide⟩ =
     (fun j : Fin 28 ↦ (7215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨779, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨755, by decide⟩ =
     (fun j : Fin 28 ↦ (134224943 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨780, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨756, by decide⟩ =
     (fun j : Fin 28 ↦ (269359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨781, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨757, by decide⟩ =
     (fun j : Fin 28 ↦ (134487087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨782, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨758, by decide⟩ =
     (fun j : Fin 28 ↦ (15407 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨783, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨759, by decide⟩ =
     (fun j : Fin 28 ↦ (134233135 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨784, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨760, by decide⟩ =
     (fun j : Fin 28 ↦ (277551 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨785, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨761, by decide⟩ =
     (fun j : Fin 28 ↦ (134495279 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨786, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨762, by decide⟩ =
     (fun j : Fin 28 ↦ (64559 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨787, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨763, by decide⟩ =
     (fun j : Fin 28 ↦ (134282287 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨788, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨764, by decide⟩ =
     (fun j : Fin 28 ↦ (326703 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨789, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨765, by decide⟩ =
     (fun j : Fin 28 ↦ (134544431 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨790, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨766, by decide⟩ =
     (fun j : Fin 28 ↦ (31 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨791, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨767, by decide⟩ =
     (fun j : Fin 28 ↦ (134217759 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨792, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨768, by decide⟩ =
     (fun j : Fin 28 ↦ (524319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨793, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨769, by decide⟩ =
     (fun j : Fin 28 ↦ (134742047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨794, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨770, by decide⟩ =
     (fun j : Fin 28 ↦ (1572895 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨795, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨771, by decide⟩ =
     (fun j : Fin 28 ↦ (135790623 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨796, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨772, by decide⟩ =
     (fun j : Fin 28 ↦ (9961503 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨797, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨773, by decide⟩ =
     (fun j : Fin 28 ↦ (144179231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨798, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨774, by decide⟩ =
     (fun j : Fin 28 ↦ (3670047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨799, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨775, by decide⟩ =
     (fun j : Fin 28 ↦ (137887775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨800, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨776, by decide⟩ =
     (fun j : Fin 28 ↦ (12058655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨801, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨777, by decide⟩ =
     (fun j : Fin 28 ↦ (146276383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨802, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨778, by decide⟩ =
     (fun j : Fin 28 ↦ (8223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨803, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨779, by decide⟩ =
     (fun j : Fin 28 ↦ (134225951 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨804, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨780, by decide⟩ =
     (fun j : Fin 28 ↦ (532511 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨805, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨781, by decide⟩ =
     (fun j : Fin 28 ↦ (134750239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨806, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨782, by decide⟩ =
     (fun j : Fin 28 ↦ (57375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨807, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨783, by decide⟩ =
     (fun j : Fin 28 ↦ (134275103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨808, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨784, by decide⟩ =
     (fun j : Fin 28 ↦ (1055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨809, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨785, by decide⟩ =
     (fun j : Fin 28 ↦ (134218783 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨810, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨786, by decide⟩ =
     (fun j : Fin 28 ↦ (525343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨811, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨787, by decide⟩ =
     (fun j : Fin 28 ↦ (134743071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨812, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨788, by decide⟩ =
     (fun j : Fin 28 ↦ (590879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨813, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨789, by decide⟩ =
     (fun j : Fin 28 ↦ (134808607 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨814, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨790, by decide⟩ =
     (fun j : Fin 28 ↦ (721951 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨815, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨791, by decide⟩ =
     (fun j : Fin 28 ↦ (134939679 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨816, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨792, by decide⟩ =
     (fun j : Fin 28 ↦ (9247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨817, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨793, by decide⟩ =
     (fun j : Fin 28 ↦ (134226975 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨818, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨794, by decide⟩ =
     (fun j : Fin 28 ↦ (533535 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨819, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨795, by decide⟩ =
     (fun j : Fin 28 ↦ (134751263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨820, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨796, by decide⟩ =
     (fun j : Fin 28 ↦ (7199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨821, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨797, by decide⟩ =
     (fun j : Fin 28 ↦ (134224927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨822, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨798, by decide⟩ =
     (fun j : Fin 28 ↦ (15391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨823, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨799, by decide⟩ =
     (fun j : Fin 28 ↦ (134233119 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨824, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨800, by decide⟩ =
     (fun j : Fin 28 ↦ (64543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨825, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨801, by decide⟩ =
     (fun j : Fin 28 ↦ (134282271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨826, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨802, by decide⟩ =
     (fun j : Fin 28 ↦ (63 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨827, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨803, by decide⟩ =
     (fun j : Fin 28 ↦ (134217791 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨828, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨804, by decide⟩ =
     (fun j : Fin 28 ↦ (524351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨829, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨805, by decide⟩ =
     (fun j : Fin 28 ↦ (134742079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨830, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨806, by decide⟩ =
     (fun j : Fin 28 ↦ (1572927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨831, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨807, by decide⟩ =
     (fun j : Fin 28 ↦ (135790655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨832, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨808, by decide⟩ =
     (fun j : Fin 28 ↦ (9961535 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨833, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨809, by decide⟩ =
     (fun j : Fin 28 ↦ (144179263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨834, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨810, by decide⟩ =
     (fun j : Fin 28 ↦ (3670079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨835, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨811, by decide⟩ =
     (fun j : Fin 28 ↦ (137887807 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨836, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨812, by decide⟩ =
     (fun j : Fin 28 ↦ (12058687 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨837, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨813, by decide⟩ =
     (fun j : Fin 28 ↦ (146276415 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨838, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨814, by decide⟩ =
     (fun j : Fin 28 ↦ (8255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨839, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨815, by decide⟩ =
     (fun j : Fin 28 ↦ (134225983 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨840, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨816, by decide⟩ =
     (fun j : Fin 28 ↦ (532543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨841, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨817, by decide⟩ =
     (fun j : Fin 28 ↦ (134750271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨842, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨818, by decide⟩ =
     (fun j : Fin 28 ↦ (57407 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨843, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨819, by decide⟩ =
     (fun j : Fin 28 ↦ (134275135 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨844, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨820, by decide⟩ =
     (fun j : Fin 28 ↦ (1087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨845, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨821, by decide⟩ =
     (fun j : Fin 28 ↦ (134218815 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨846, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨822, by decide⟩ =
     (fun j : Fin 28 ↦ (525375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨847, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨823, by decide⟩ =
     (fun j : Fin 28 ↦ (134743103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨848, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨824, by decide⟩ =
     (fun j : Fin 28 ↦ (590911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨849, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨825, by decide⟩ =
     (fun j : Fin 28 ↦ (134808639 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨850, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨826, by decide⟩ =
     (fun j : Fin 28 ↦ (721983 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨851, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨827, by decide⟩ =
     (fun j : Fin 28 ↦ (134939711 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨852, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨828, by decide⟩ =
     (fun j : Fin 28 ↦ (9279 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨853, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨829, by decide⟩ =
     (fun j : Fin 28 ↦ (134227007 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨854, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨830, by decide⟩ =
     (fun j : Fin 28 ↦ (533567 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨855, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨831, by decide⟩ =
     (fun j : Fin 28 ↦ (134751295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨856, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨832, by decide⟩ =
     (fun j : Fin 28 ↦ (7231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨857, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨833, by decide⟩ =
     (fun j : Fin 28 ↦ (134224959 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨858, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨834, by decide⟩ =
     (fun j : Fin 28 ↦ (15423 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨859, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨835, by decide⟩ =
     (fun j : Fin 28 ↦ (134233151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨860, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨836, by decide⟩ =
     (fun j : Fin 28 ↦ (64575 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨861, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨837, by decide⟩ =
     (fun j : Fin 28 ↦ (134282303 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨862, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨838, by decide⟩ =
     (fun j : Fin 28 ↦ (127 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨863, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨839, by decide⟩ =
     (fun j : Fin 28 ↦ (134217855 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨864, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨840, by decide⟩ =
     (fun j : Fin 28 ↦ (524415 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨865, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨841, by decide⟩ =
     (fun j : Fin 28 ↦ (134742143 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨866, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨842, by decide⟩ =
     (fun j : Fin 28 ↦ (1572991 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨867, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨843, by decide⟩ =
     (fun j : Fin 28 ↦ (135790719 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨868, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨844, by decide⟩ =
     (fun j : Fin 28 ↦ (9961599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨869, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨845, by decide⟩ =
     (fun j : Fin 28 ↦ (144179327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨870, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨846, by decide⟩ =
     (fun j : Fin 28 ↦ (3670143 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨871, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨847, by decide⟩ =
     (fun j : Fin 28 ↦ (137887871 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨872, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨848, by decide⟩ =
     (fun j : Fin 28 ↦ (12058751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨873, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨849, by decide⟩ =
     (fun j : Fin 28 ↦ (146276479 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨874, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨850, by decide⟩ =
     (fun j : Fin 28 ↦ (7864447 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨875, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨851, by decide⟩ =
     (fun j : Fin 28 ↦ (142082175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨876, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨852, by decide⟩ =
     (fun j : Fin 28 ↦ (16253055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨877, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨853, by decide⟩ =
     (fun j : Fin 28 ↦ (150470783 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨878, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨854, by decide⟩ =
     (fun j : Fin 28 ↦ (8319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨879, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨855, by decide⟩ =
     (fun j : Fin 28 ↦ (134226047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨880, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨856, by decide⟩ =
     (fun j : Fin 28 ↦ (532607 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨881, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨857, by decide⟩ =
     (fun j : Fin 28 ↦ (134750335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨882, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨858, by decide⟩ =
     (fun j : Fin 28 ↦ (57471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨883, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨859, by decide⟩ =
     (fun j : Fin 28 ↦ (134275199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨884, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨860, by decide⟩ =
     (fun j : Fin 28 ↦ (1151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨885, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨861, by decide⟩ =
     (fun j : Fin 28 ↦ (134218879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨886, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨862, by decide⟩ =
     (fun j : Fin 28 ↦ (525439 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨887, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨863, by decide⟩ =
     (fun j : Fin 28 ↦ (134743167 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨888, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨864, by decide⟩ =
     (fun j : Fin 28 ↦ (590975 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨889, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨865, by decide⟩ =
     (fun j : Fin 28 ↦ (134808703 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨890, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨866, by decide⟩ =
     (fun j : Fin 28 ↦ (722047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨891, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨867, by decide⟩ =
     (fun j : Fin 28 ↦ (134939775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨892, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨868, by decide⟩ =
     (fun j : Fin 28 ↦ (9343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨893, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨869, by decide⟩ =
     (fun j : Fin 28 ↦ (134227071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨894, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨870, by decide⟩ =
     (fun j : Fin 28 ↦ (533631 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨895, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨871, by decide⟩ =
     (fun j : Fin 28 ↦ (134751359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨896, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨872, by decide⟩ =
     (fun j : Fin 28 ↦ (7295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨897, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨873, by decide⟩ =
     (fun j : Fin 28 ↦ (134225023 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨898, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨874, by decide⟩ =
     (fun j : Fin 28 ↦ (15487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨899, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨875, by decide⟩ =
     (fun j : Fin 28 ↦ (134233215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨900, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨876, by decide⟩ =
     (fun j : Fin 28 ↦ (64639 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨901, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨877, by decide⟩ =
     (fun j : Fin 28 ↦ (134282367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨902, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨878, by decide⟩ =
     (fun j : Fin 28 ↦ (255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨903, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨879, by decide⟩ =
     (fun j : Fin 28 ↦ (134217983 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨904, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨880, by decide⟩ =
     (fun j : Fin 28 ↦ (524543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨905, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨881, by decide⟩ =
     (fun j : Fin 28 ↦ (134742271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨906, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨882, by decide⟩ =
     (fun j : Fin 28 ↦ (1573119 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨907, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨883, by decide⟩ =
     (fun j : Fin 28 ↦ (135790847 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨908, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨884, by decide⟩ =
     (fun j : Fin 28 ↦ (9961727 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨909, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨885, by decide⟩ =
     (fun j : Fin 28 ↦ (144179455 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨910, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨886, by decide⟩ =
     (fun j : Fin 28 ↦ (3670271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨911, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨887, by decide⟩ =
     (fun j : Fin 28 ↦ (137887999 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨912, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨888, by decide⟩ =
     (fun j : Fin 28 ↦ (12058879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨913, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨889, by decide⟩ =
     (fun j : Fin 28 ↦ (146276607 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨914, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨890, by decide⟩ =
     (fun j : Fin 28 ↦ (7864575 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨915, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨891, by decide⟩ =
     (fun j : Fin 28 ↦ (142082303 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨916, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨892, by decide⟩ =
     (fun j : Fin 28 ↦ (16253183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨917, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨893, by decide⟩ =
     (fun j : Fin 28 ↦ (150470911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨918, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨894, by decide⟩ =
     (fun j : Fin 28 ↦ (8447 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨919, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨895, by decide⟩ =
     (fun j : Fin 28 ↦ (134226175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨920, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨896, by decide⟩ =
     (fun j : Fin 28 ↦ (532735 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨921, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨897, by decide⟩ =
     (fun j : Fin 28 ↦ (134750463 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨922, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨898, by decide⟩ =
     (fun j : Fin 28 ↦ (57599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨923, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨899, by decide⟩ =
     (fun j : Fin 28 ↦ (134275327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨924, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨900, by decide⟩ =
     (fun j : Fin 28 ↦ (1279 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨925, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨901, by decide⟩ =
     (fun j : Fin 28 ↦ (134219007 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨926, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨902, by decide⟩ =
     (fun j : Fin 28 ↦ (525567 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨927, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨903, by decide⟩ =
     (fun j : Fin 28 ↦ (134743295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨928, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨904, by decide⟩ =
     (fun j : Fin 28 ↦ (591103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨929, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨905, by decide⟩ =
     (fun j : Fin 28 ↦ (134808831 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨930, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨906, by decide⟩ =
     (fun j : Fin 28 ↦ (722175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨931, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨907, by decide⟩ =
     (fun j : Fin 28 ↦ (134939903 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨932, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨908, by decide⟩ =
     (fun j : Fin 28 ↦ (9471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨933, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨909, by decide⟩ =
     (fun j : Fin 28 ↦ (134227199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨934, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨910, by decide⟩ =
     (fun j : Fin 28 ↦ (533759 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨935, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨911, by decide⟩ =
     (fun j : Fin 28 ↦ (134751487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨936, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨912, by decide⟩ =
     (fun j : Fin 28 ↦ (7423 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨937, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨913, by decide⟩ =
     (fun j : Fin 28 ↦ (134225151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨938, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨914, by decide⟩ =
     (fun j : Fin 28 ↦ (15615 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨939, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨915, by decide⟩ =
     (fun j : Fin 28 ↦ (134233343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨940, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨916, by decide⟩ =
     (fun j : Fin 28 ↦ (64767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨941, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨917, by decide⟩ =
     (fun j : Fin 28 ↦ (134282495 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨942, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨918, by decide⟩ =
     (fun j : Fin 28 ↦ (511 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨943, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨919, by decide⟩ =
     (fun j : Fin 28 ↦ (134218239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨944, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨920, by decide⟩ =
     (fun j : Fin 28 ↦ (524799 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨945, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨921, by decide⟩ =
     (fun j : Fin 28 ↦ (134742527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨946, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨922, by decide⟩ =
     (fun j : Fin 28 ↦ (1573375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨947, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨923, by decide⟩ =
     (fun j : Fin 28 ↦ (135791103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨948, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨924, by decide⟩ =
     (fun j : Fin 28 ↦ (9961983 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨949, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨925, by decide⟩ =
     (fun j : Fin 28 ↦ (144179711 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨950, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨926, by decide⟩ =
     (fun j : Fin 28 ↦ (3670527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨951, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨927, by decide⟩ =
     (fun j : Fin 28 ↦ (137888255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨952, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨928, by decide⟩ =
     (fun j : Fin 28 ↦ (12059135 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨953, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨929, by decide⟩ =
     (fun j : Fin 28 ↦ (146276863 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨954, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨930, by decide⟩ =
     (fun j : Fin 28 ↦ (7864831 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨955, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨931, by decide⟩ =
     (fun j : Fin 28 ↦ (142082559 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨956, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨932, by decide⟩ =
     (fun j : Fin 28 ↦ (16253439 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨957, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨933, by decide⟩ =
     (fun j : Fin 28 ↦ (150471167 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨958, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨934, by decide⟩ =
     (fun j : Fin 28 ↦ (8703 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨959, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨935, by decide⟩ =
     (fun j : Fin 28 ↦ (134226431 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨960, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨936, by decide⟩ =
     (fun j : Fin 28 ↦ (532991 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨961, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨937, by decide⟩ =
     (fun j : Fin 28 ↦ (134750719 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨962, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨938, by decide⟩ =
     (fun j : Fin 28 ↦ (57855 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨963, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨939, by decide⟩ =
     (fun j : Fin 28 ↦ (134275583 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨964, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨940, by decide⟩ =
     (fun j : Fin 28 ↦ (1535 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨965, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨941, by decide⟩ =
     (fun j : Fin 28 ↦ (134219263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨966, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨942, by decide⟩ =
     (fun j : Fin 28 ↦ (525823 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨967, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨943, by decide⟩ =
     (fun j : Fin 28 ↦ (134743551 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨968, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨944, by decide⟩ =
     (fun j : Fin 28 ↦ (591359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨969, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨945, by decide⟩ =
     (fun j : Fin 28 ↦ (134809087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨970, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨946, by decide⟩ =
     (fun j : Fin 28 ↦ (722431 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨971, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨947, by decide⟩ =
     (fun j : Fin 28 ↦ (134940159 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨972, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨948, by decide⟩ =
     (fun j : Fin 28 ↦ (9727 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨973, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨949, by decide⟩ =
     (fun j : Fin 28 ↦ (134227455 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨974, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨950, by decide⟩ =
     (fun j : Fin 28 ↦ (534015 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨975, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨951, by decide⟩ =
     (fun j : Fin 28 ↦ (134751743 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨976, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨952, by decide⟩ =
     (fun j : Fin 28 ↦ (7679 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨977, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨953, by decide⟩ =
     (fun j : Fin 28 ↦ (134225407 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨978, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨954, by decide⟩ =
     (fun j : Fin 28 ↦ (15871 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨979, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨955, by decide⟩ =
     (fun j : Fin 28 ↦ (134233599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨980, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨956, by decide⟩ =
     (fun j : Fin 28 ↦ (65023 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨981, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨957, by decide⟩ =
     (fun j : Fin 28 ↦ (134282751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨982, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨958, by decide⟩ =
     (fun j : Fin 28 ↦ (134218751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨983, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨959, by decide⟩ =
     (fun j : Fin 28 ↦ (167773183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨984, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨960, by decide⟩ =
     (fun j : Fin 28 ↦ (234882047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨985, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨961, by decide⟩ =
     (fun j : Fin 28 ↦ (134743039 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨986, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨962, by decide⟩ =
     (fun j : Fin 28 ↦ (168297471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨987, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨963, by decide⟩ =
     (fun j : Fin 28 ↦ (235406335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨988, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨964, by decide⟩ =
     (fun j : Fin 28 ↦ (135791615 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨989, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨965, by decide⟩ =
     (fun j : Fin 28 ↦ (169346047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨990, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨966, by decide⟩ =
     (fun j : Fin 28 ↦ (236454911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨991, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨967, by decide⟩ =
     (fun j : Fin 28 ↦ (144180223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨992, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨968, by decide⟩ =
     (fun j : Fin 28 ↦ (137888767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨993, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨969, by decide⟩ =
     (fun j : Fin 28 ↦ (171443199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨994, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨970, by decide⟩ =
     (fun j : Fin 28 ↦ (238552063 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨995, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨971, by decide⟩ =
     (fun j : Fin 28 ↦ (146277375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨996, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨972, by decide⟩ =
     (fun j : Fin 28 ↦ (142083071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨997, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨973, by decide⟩ =
     (fun j : Fin 28 ↦ (175637503 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨998, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨974, by decide⟩ =
     (fun j : Fin 28 ↦ (242746367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨999, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨975, by decide⟩ =
     (fun j : Fin 28 ↦ (150471679 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1000, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨976, by decide⟩ =
     (fun j : Fin 28 ↦ (251134975 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1001, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨977, by decide⟩ =
     (fun j : Fin 28 ↦ (134226943 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1002, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨978, by decide⟩ =
     (fun j : Fin 28 ↦ (167781375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1003, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨979, by decide⟩ =
     (fun j : Fin 28 ↦ (134751231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1004, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨980, by decide⟩ =
     (fun j : Fin 28 ↦ (168305663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1005, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨981, by decide⟩ =
     (fun j : Fin 28 ↦ (134276095 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1006, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨982, by decide⟩ =
     (fun j : Fin 28 ↦ (167830527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1007, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨983, by decide⟩ =
     (fun j : Fin 28 ↦ (234939391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1008, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨984, by decide⟩ =
     (fun j : Fin 28 ↦ (267969535 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1009, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨985, by decide⟩ =
     (fun j : Fin 28 ↦ (134219775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1010, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨986, by decide⟩ =
     (fun j : Fin 28 ↦ (167774207 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1011, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨987, by decide⟩ =
     (fun j : Fin 28 ↦ (234883071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1012, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨988, by decide⟩ =
     (fun j : Fin 28 ↦ (134744063 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1013, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨989, by decide⟩ =
     (fun j : Fin 28 ↦ (168298495 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1014, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨990, by decide⟩ =
     (fun j : Fin 28 ↦ (235407359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1015, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨991, by decide⟩ =
     (fun j : Fin 28 ↦ (134809599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1016, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨992, by decide⟩ =
     (fun j : Fin 28 ↦ (168364031 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1017, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨993, by decide⟩ =
     (fun j : Fin 28 ↦ (235472895 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1018, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨994, by decide⟩ =
     (fun j : Fin 28 ↦ (134940671 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1019, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨995, by decide⟩ =
     (fun j : Fin 28 ↦ (168495103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1020, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨996, by decide⟩ =
     (fun j : Fin 28 ↦ (235603967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1021, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨997, by decide⟩ =
     (fun j : Fin 28 ↦ (134227967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1022, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨998, by decide⟩ =
     (fun j : Fin 28 ↦ (167782399 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1023, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨999, by decide⟩ =
     (fun j : Fin 28 ↦ (134752255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1024, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1000, by decide⟩ =
     (fun j : Fin 28 ↦ (168306687 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1025, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1001, by decide⟩ =
     (fun j : Fin 28 ↦ (134225919 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1026, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1002, by decide⟩ =
     (fun j : Fin 28 ↦ (167780351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1027, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1003, by decide⟩ =
     (fun j : Fin 28 ↦ (234889215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1028, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1004, by decide⟩ =
     (fun j : Fin 28 ↦ (134234111 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1029, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1005, by decide⟩ =
     (fun j : Fin 28 ↦ (167788543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1030, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1006, by decide⟩ =
     (fun j : Fin 28 ↦ (134283263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1031, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1007, by decide⟩ =
     (fun j : Fin 28 ↦ (167837695 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1032, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1008, by decide⟩ =
     (fun j : Fin 28 ↦ (234946559 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1033, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1009, by decide⟩ =
     (fun j : Fin 28 ↦ (268304383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1034, by decide⟩ =
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates ⟨1010, by decide⟩ =
     (fun j : Fin 28 ↦ (268435455 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨0, by decide⟩ = (fun j : Fin 28 ↦ (0 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableFibre.RealSpace) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (0 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises0
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨1, by decide⟩ = (fun j : Fin 28 ↦ (1 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (1 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises187
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (1 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises207
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨2, by decide⟩ = (fun j : Fin 28 ↦ (3 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (3 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises311
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (3 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises332
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨3, by decide⟩ = (fun j : Fin 28 ↦ (7 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises357
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises379
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨4, by decide⟩ = (fun j : Fin 28 ↦ (15 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) ⊕ (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (15 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises385
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) ⊕ (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (15 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises407
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨5, by decide⟩ = (fun j : Fin 28 ↦ (31 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (ℚ × WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (31 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises417
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (ℚ × WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (31 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises459
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨6, by decide⟩ = (fun j : Fin 28 ↦ (32 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower))) = (fun j : Fin 28 ↦ (32 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises100
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower))) = (fun j : Fin 28 ↦ (32 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises102
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨7, by decide⟩ = (fun j : Fin 28 ↦ (47 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (47 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises402
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (47 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises434
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨8, by decide⟩ = (fun j : Fin 28 ↦ (63 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Mysior) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (63 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises446
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Mysior) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (63 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises488
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨9, by decide⟩ = (fun j : Fin 28 ↦ (96 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (96 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises109
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (96 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises129
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨10, by decide⟩ = (fun j : Fin 28 ↦ (127 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ArensFort) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (127 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises462
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ArensFort) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (127 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises514
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨11, by decide⟩ = (fun j : Fin 28 ↦ (128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (128 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises44
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (128 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises46
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨12, by decide⟩ = (fun j : Fin 28 ↦ (129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) ⊕ (ℚ)) = (fun j : Fin 28 ↦ (129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises239
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) ⊕ (ℚ)) = (fun j : Fin 28 ↦ (129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises260
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨13, by decide⟩ = (fun j : Fin 28 ↦ (224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (224 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises137
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (224 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises157
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨14, by decide⟩ = (fun j : Fin 28 ↦ (255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialInterval) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises492
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialInterval) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises544
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨15, by decide⟩ = (fun j : Fin 28 ↦ (384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (384 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises73
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (384 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises75
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨16, by decide⟩ = (fun j : Fin 28 ↦ (385 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (385 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises276
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (385 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises297
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨17, by decide⟩ = (fun j : Fin 28 ↦ (1024 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.PointedIrrationalExtension) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (1024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises8
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨18, by decide⟩ = (fun j : Fin 28 ↦ (1025 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (1025 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises199
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (1025 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises219
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨19, by decide⟩ = (fun j : Fin 28 ↦ (1027 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1027 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises325
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1027 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises346
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨20, by decide⟩ = (fun j : Fin 28 ↦ (1031 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1031 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises370
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1031 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises392
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨21, by decide⟩ = (fun j : Fin 28 ↦ (1039 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (1039 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises393
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (1039 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises419
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨22, by decide⟩ = (fun j : Fin 28 ↦ (1055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1055 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises433
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (1055 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises475
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨23, by decide⟩ = (fun j : Fin 28 ↦ (1056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.HewittCondensedCorkscrew.Space) × (TopologyByExample.RealsContinuumPower))) × (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (1056 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises102
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.HewittCondensedCorkscrew.Space) × (TopologyByExample.RealsContinuumPower))) × (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (1056 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises110
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨24, by decide⟩ = (fun j : Fin 28 ↦ (1071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (1071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises410
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (1071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises446
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨25, by decide⟩ = (fun j : Fin 28 ↦ (1087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.UniformCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) × (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (1087 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises456
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.UniformCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) × (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (1087 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises502
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨26, by decide⟩ = (fun j : Fin 28 ↦ (1120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (1120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises119
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (1120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises139
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨27, by decide⟩ = (fun j : Fin 28 ↦ (1151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (1151 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises479
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (1151 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises531
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨28, by decide⟩ = (fun j : Fin 28 ↦ (3072 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.IntegerBroom) × (TopologyByExample.ClosedExtension ℕ))) = (fun j : Fin 28 ↦ (3072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises16
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨29, by decide⟩ = (fun j : Fin 28 ↦ (3073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension ℕ) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (3073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises209
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension ℕ) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (3073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises229
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨30, by decide⟩ = (fun j : Fin 28 ↦ (3075 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.EverywhereDoubledLine) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (3075 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises344
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.EverywhereDoubledLine) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (3075 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises365
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨31, by decide⟩ = (fun j : Fin 28 ↦ (3104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space))) = (fun j : Fin 28 ↦ (3104 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises105
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space))) = (fun j : Fin 28 ↦ (3104 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises115
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨32, by decide⟩ = (fun j : Fin 28 ↦ (3168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (3168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises123
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (3168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises143
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨33, by decide⟩ = (fun j : Fin 28 ↦ (7168 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (7168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises30
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨34, by decide⟩ = (fun j : Fin 28 ↦ (7169 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises228
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises248
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨35, by decide⟩ = (fun j : Fin 28 ↦ (7171 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.CompactComplement) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (7171 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises350
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.CompactComplement) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (7171 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises371
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨36, by decide⟩ = (fun j : Fin 28 ↦ (7175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (7175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises379
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (7175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises401
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨37, by decide⟩ = (fun j : Fin 28 ↦ (7183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (7183 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises400
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (7183 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises428
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨38, by decide⟩ = (fun j : Fin 28 ↦ (7199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises440
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (7199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises482
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨39, by decide⟩ = (fun j : Fin 28 ↦ (7200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space))) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7200 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises107
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space))) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7200 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises121
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨40, by decide⟩ = (fun j : Fin 28 ↦ (7215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (7215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises415
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RealsContinuumPower) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (7215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises453
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨41, by decide⟩ = (fun j : Fin 28 ↦ (7231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises460
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises508
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨42, by decide⟩ = (fun j : Fin 28 ↦ (7264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7264 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises129
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (7264 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises149
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨43, by decide⟩ = (fun j : Fin 28 ↦ (7295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (7295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises486
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (7295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises538
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨44, by decide⟩ = (fun j : Fin 28 ↦ (8192 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (8192 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises2
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨45, by decide⟩ = (fun j : Fin 28 ↦ (8193 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (8193 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises191
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (8193 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises211
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨46, by decide⟩ = (fun j : Fin 28 ↦ (8195 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (8195 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises319
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (8195 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises340
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨47, by decide⟩ = (fun j : Fin 28 ↦ (8199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KirchSpace) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (8199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises365
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨48, by decide⟩ = (fun j : Fin 28 ↦ (8223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (8223 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises429
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨49, by decide⟩ = (fun j : Fin 28 ↦ (8288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.DoubledDiscreteReals.Space) × (TopologyByExample.RealsContinuumPower)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (8288 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises113
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨50, by decide⟩ = (fun j : Fin 28 ↦ (8319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (8319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises474
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨51, by decide⟩ = (fun j : Fin 28 ↦ (8320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (8320 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises46
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨52, by decide⟩ = (fun j : Fin 28 ↦ (8321 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Gao.Space)) = (fun j : Fin 28 ↦ (8321 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises243
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨53, by decide⟩ = (fun j : Fin 28 ↦ (8576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (8576 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises75
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨54, by decide⟩ = (fun j : Fin 28 ↦ (8577 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (8577 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises280
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨55, by decide⟩ = (fun j : Fin 28 ↦ (9216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KirchSpace) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (8199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises387
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨48, by decide⟩ = (fun j : Fin 28 ↦ (8207 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (8207 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises415
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨49, by decide⟩ = (fun j : Fin 28 ↦ (8223 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (8223 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises471
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨50, by decide⟩ = (fun j : Fin 28 ↦ (8224 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ (((TopologyByExample.DoubledDiscreteReals.Space) × (TopologyByExample.RealsContinuumPower)) × (TopologyByExample.BernsteinPlane.carrier))) = (fun j : Fin 28 ↦ (8224 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises104
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨51, by decide⟩ = (fun j : Fin 28 ↦ (8239 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (8239 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises442
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨52, by decide⟩ = (fun j : Fin 28 ↦ (8255 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (8255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises498
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨53, by decide⟩ = (fun j : Fin 28 ↦ (8288 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.DoubledDiscreteReals.Space) × (TopologyByExample.RealsContinuumPower)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (8288 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises133
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨54, by decide⟩ = (fun j : Fin 28 ↦ (8319 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (8319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises526
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨55, by decide⟩ = (fun j : Fin 28 ↦ (8320 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (8320 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises48
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨56, by decide⟩ = (fun j : Fin 28 ↦ (8321 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Gao.Space)) = (fun j : Fin 28 ↦ (8321 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises264
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨57, by decide⟩ = (fun j : Fin 28 ↦ (8576 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (8576 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises77
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨58, by decide⟩ = (fun j : Fin 28 ↦ (8577 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (8577 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises301
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨59, by decide⟩ = (fun j : Fin 28 ↦ (9216 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (9216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises12
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨56, by decide⟩ = (fun j : Fin 28 ↦ (9217 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (9217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises205
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨57, by decide⟩ = (fun j : Fin 28 ↦ (9219 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (9219 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises335
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨58, by decide⟩ = (fun j : Fin 28 ↦ (9223 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KirchSpace) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (9223 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises375
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨59, by decide⟩ = (fun j : Fin 28 ↦ (9247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (9247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises438
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨60, by decide⟩ = (fun j : Fin 28 ↦ (9312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (9312 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises121
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨61, by decide⟩ = (fun j : Fin 28 ↦ (9343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (9343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises483
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨62, by decide⟩ = (fun j : Fin 28 ↦ (11264 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨60, by decide⟩ = (fun j : Fin 28 ↦ (9217 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (9217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises225
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨61, by decide⟩ = (fun j : Fin 28 ↦ (9219 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (9219 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises356
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨62, by decide⟩ = (fun j : Fin 28 ↦ (9223 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KirchSpace) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (9223 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises397
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨63, by decide⟩ = (fun j : Fin 28 ↦ (9231 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (9231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises426
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨64, by decide⟩ = (fun j : Fin 28 ↦ (9247 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (9247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises480
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨65, by decide⟩ = (fun j : Fin 28 ↦ (9248 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RealsContinuumPower)))) = (fun j : Fin 28 ↦ (9248 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises113
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨66, by decide⟩ = (fun j : Fin 28 ↦ (9263 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (9263 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises451
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨67, by decide⟩ = (fun j : Fin 28 ↦ (9279 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (9279 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises506
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨68, by decide⟩ = (fun j : Fin 28 ↦ (9312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (9312 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises141
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨69, by decide⟩ = (fun j : Fin 28 ↦ (9343 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (9343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises535
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨70, by decide⟩ = (fun j : Fin 28 ↦ (11264 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.CircleTwoOrigins) × ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane)))) = (fun j : Fin 28 ↦ (11264 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises20
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨63, by decide⟩ = (fun j : Fin 28 ↦ (11265 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.BernsteinPlane.carrier)) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval))) = (fun j : Fin 28 ↦ (11265 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises213
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨64, by decide⟩ = (fun j : Fin 28 ↦ (11267 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.EverywhereDoubledLine) ((TopologyByExample.CircleTwoOrigins) × ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane)))) = (fun j : Fin 28 ↦ (11267 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises346
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨65, by decide⟩ = (fun j : Fin 28 ↦ (11360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (11360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises125
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨66, by decide⟩ = (fun j : Fin 28 ↦ (15360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.NestedIntervalContinuum.Space))) = (fun j : Fin 28 ↦ (15360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises33
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨67, by decide⟩ = (fun j : Fin 28 ↦ (15361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (15361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises231
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨68, by decide⟩ = (fun j : Fin 28 ↦ (15363 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (15363 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises352
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨69, by decide⟩ = (fun j : Fin 28 ↦ (15367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (15367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises381
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨70, by decide⟩ = (fun j : Fin 28 ↦ (15391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (15391 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises442
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨71, by decide⟩ = (fun j : Fin 28 ↦ (15456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (15456 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises131
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨72, by decide⟩ = (fun j : Fin 28 ↦ (15487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (15487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises488
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨73, by decide⟩ = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨71, by decide⟩ = (fun j : Fin 28 ↦ (11265 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.BernsteinPlane.carrier)) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval))) = (fun j : Fin 28 ↦ (11265 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises233
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨72, by decide⟩ = (fun j : Fin 28 ↦ (11267 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.EverywhereDoubledLine) ((TopologyByExample.CircleTwoOrigins) × ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane)))) = (fun j : Fin 28 ↦ (11267 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises367
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨73, by decide⟩ = (fun j : Fin 28 ↦ (11296 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)))) = (fun j : Fin 28 ↦ (11296 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises117
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨74, by decide⟩ = (fun j : Fin 28 ↦ (11360 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (11360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises145
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨75, by decide⟩ = (fun j : Fin 28 ↦ (15360 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.NestedIntervalContinuum.Space))) = (fun j : Fin 28 ↦ (15360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises34
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨76, by decide⟩ = (fun j : Fin 28 ↦ (15361 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (15361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises252
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨77, by decide⟩ = (fun j : Fin 28 ↦ (15363 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (15363 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises373
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨78, by decide⟩ = (fun j : Fin 28 ↦ (15367 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (15367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises403
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨79, by decide⟩ = (fun j : Fin 28 ↦ (15375 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (15375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises430
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨80, by decide⟩ = (fun j : Fin 28 ↦ (15391 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (15391 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises484
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨81, by decide⟩ = (fun j : Fin 28 ↦ (15392 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)))) = (fun j : Fin 28 ↦ (15392 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises123
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨82, by decide⟩ = (fun j : Fin 28 ↦ (15407 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (15407 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises455
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨83, by decide⟩ = (fun j : Fin 28 ↦ (15423 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (15423 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises510
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨84, by decide⟩ = (fun j : Fin 28 ↦ (15456 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (15456 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises151
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨85, by decide⟩ = (fun j : Fin 28 ↦ (15487 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (15487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises540
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨86, by decide⟩ = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises4
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨74, by decide⟩ = (fun j : Fin 28 ↦ (24577 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (24577 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises193
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨75, by decide⟩ = (fun j : Fin 28 ↦ (24672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (24672 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises115
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨76, by decide⟩ = (fun j : Fin 28 ↦ (24704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (24704 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises48
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨77, by decide⟩ = (fun j : Fin 28 ↦ (24705 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (24705 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises245
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨78, by decide⟩ = (fun j : Fin 28 ↦ (24960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (24960 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises77
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨79, by decide⟩ = (fun j : Fin 28 ↦ (24961 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (24961 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises282
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨80, by decide⟩ = (fun j : Fin 28 ↦ (27648 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨87, by decide⟩ = (fun j : Fin 28 ↦ (24577 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (24577 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises213
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨88, by decide⟩ = (fun j : Fin 28 ↦ (24608 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (24608 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises106
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨89, by decide⟩ = (fun j : Fin 28 ↦ (24672 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (24672 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises135
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨90, by decide⟩ = (fun j : Fin 28 ↦ (24704 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (24704 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises50
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨91, by decide⟩ = (fun j : Fin 28 ↦ (24705 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (24705 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises266
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨92, by decide⟩ = (fun j : Fin 28 ↦ (24960 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (24960 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises79
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨93, by decide⟩ = (fun j : Fin 28 ↦ (24961 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (24961 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises303
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨94, by decide⟩ = (fun j : Fin 28 ↦ (27648 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (27648 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises24
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨81, by decide⟩ = (fun j : Fin 28 ↦ (27649 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.BernsteinPlane.carrier)) ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly))) = (fun j : Fin 28 ↦ (27649 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises216
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨82, by decide⟩ = (fun j : Fin 28 ↦ (27744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (27744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises127
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨83, by decide⟩ = (fun j : Fin 28 ↦ (31744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (31744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises37
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨84, by decide⟩ = (fun j : Fin 28 ↦ (31840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (31840 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises133
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨85, by decide⟩ = (fun j : Fin 28 ↦ (57344 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨95, by decide⟩ = (fun j : Fin 28 ↦ (27649 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.BernsteinPlane.carrier)) ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly))) = (fun j : Fin 28 ↦ (27649 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises236
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨96, by decide⟩ = (fun j : Fin 28 ↦ (27680 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (27680 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises119
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨97, by decide⟩ = (fun j : Fin 28 ↦ (27744 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (27744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises147
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨98, by decide⟩ = (fun j : Fin 28 ↦ (31744 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (31744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises38
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨99, by decide⟩ = (fun j : Fin 28 ↦ (31776 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (31776 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises125
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨100, by decide⟩ = (fun j : Fin 28 ↦ (31840 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (31840 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises153
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨101, by decide⟩ = (fun j : Fin 28 ↦ (57344 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.InterlockingInterval) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57344 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises6
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨86, by decide⟩ = (fun j : Fin 28 ↦ (57345 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57345 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises197
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨87, by decide⟩ = (fun j : Fin 28 ↦ (57347 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (57347 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises323
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨88, by decide⟩ = (fun j : Fin 28 ↦ (57351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (57351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises368
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨89, by decide⟩ = (fun j : Fin 28 ↦ (57375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (57375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises431
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨90, by decide⟩ = (fun j : Fin 28 ↦ (57440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (57440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises117
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨91, by decide⟩ = (fun j : Fin 28 ↦ (57471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (57471 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises477
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨92, by decide⟩ = (fun j : Fin 28 ↦ (57472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (57472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises50
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨93, by decide⟩ = (fun j : Fin 28 ↦ (57473 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57473 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises249
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨94, by decide⟩ = (fun j : Fin 28 ↦ (57728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (57728 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises79
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨95, by decide⟩ = (fun j : Fin 28 ↦ (57729 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57729 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises286
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨96, by decide⟩ = (fun j : Fin 28 ↦ (60416 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨102, by decide⟩ = (fun j : Fin 28 ↦ (57345 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57345 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises217
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨103, by decide⟩ = (fun j : Fin 28 ↦ (57347 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (57347 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises344
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨104, by decide⟩ = (fun j : Fin 28 ↦ (57351 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) ⊕ (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (57351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises390
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨105, by decide⟩ = (fun j : Fin 28 ↦ (57359 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((ℕ) × (TopologyByExample.RadialPlane))) = (fun j : Fin 28 ↦ (57359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises417
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨106, by decide⟩ = (fun j : Fin 28 ↦ (57375 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (57375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises473
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨107, by decide⟩ = (fun j : Fin 28 ↦ (57376 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (57376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises108
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨108, by decide⟩ = (fun j : Fin 28 ↦ (57391 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((TopologyByExample.Butterfly) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (57391 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises444
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨109, by decide⟩ = (fun j : Fin 28 ↦ (57407 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ⊕ ((TopologyByExample.Butterfly) ⊕ (TopologyByExample.RealsContinuumPower))) = (fun j : Fin 28 ↦ (57407 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises500
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨110, by decide⟩ = (fun j : Fin 28 ↦ (57440 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (57440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises137
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨111, by decide⟩ = (fun j : Fin 28 ↦ (57471 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) ⊕ (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (57471 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises529
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨112, by decide⟩ = (fun j : Fin 28 ↦ (57472 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (57472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises52
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨113, by decide⟩ = (fun j : Fin 28 ↦ (57473 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57473 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises270
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨114, by decide⟩ = (fun j : Fin 28 ↦ (57728 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (57728 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises81
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨115, by decide⟩ = (fun j : Fin 28 ↦ (57729 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (57729 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises307
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨116, by decide⟩ = (fun j : Fin 28 ↦ (60416 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (60416 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises28
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨97, by decide⟩ = (fun j : Fin 28 ↦ (60417 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly)) (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (60417 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises226
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨98, by decide⟩ = (fun j : Fin 28 ↦ (60419 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.EverywhereDoubledLine) = (fun j : Fin 28 ↦ (60419 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises348
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨99, by decide⟩ = (fun j : Fin 28 ↦ (64512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (64512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises40
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨100, by decide⟩ = (fun j : Fin 28 ↦ (64513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (64513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises235
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨101, by decide⟩ = (fun j : Fin 28 ↦ (64515 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (64515 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises354
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨102, by decide⟩ = (fun j : Fin 28 ↦ (64519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (64519 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises383
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨103, by decide⟩ = (fun j : Fin 28 ↦ (64543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RadialPlane) = (fun j : Fin 28 ↦ (64543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises444
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨104, by decide⟩ = (fun j : Fin 28 ↦ (64608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (64608 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises135
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨105, by decide⟩ = (fun j : Fin 28 ↦ (64639 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RealsContinuumPower) = (fun j : Fin 28 ↦ (64639 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises490
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨106, by decide⟩ = (fun j : Fin 28 ↦ (263168 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨117, by decide⟩ = (fun j : Fin 28 ↦ (60417 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly)) (TopologyByExample.EverywhereDoubledLine)) = (fun j : Fin 28 ↦ (60417 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises246
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨118, by decide⟩ = (fun j : Fin 28 ↦ (60419 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.EverywhereDoubledLine) = (fun j : Fin 28 ↦ (60419 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises369
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨119, by decide⟩ = (fun j : Fin 28 ↦ (64512 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (64512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises42
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨120, by decide⟩ = (fun j : Fin 28 ↦ (64513 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RadialPlane) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (64513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises256
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨121, by decide⟩ = (fun j : Fin 28 ↦ (64515 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (64515 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises375
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨122, by decide⟩ = (fun j : Fin 28 ↦ (64519 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) × (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (64519 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises405
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨123, by decide⟩ = (fun j : Fin 28 ↦ (64527 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.RadialPlane)) = (fun j : Fin 28 ↦ (64527 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises432
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨124, by decide⟩ = (fun j : Fin 28 ↦ (64543 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RadialPlane) = (fun j : Fin 28 ↦ (64543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises486
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨125, by decide⟩ = (fun j : Fin 28 ↦ (64544 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.RealsContinuumPower)))) = (fun j : Fin 28 ↦ (64544 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises127
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨126, by decide⟩ = (fun j : Fin 28 ↦ (64559 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (64559 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises457
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨127, by decide⟩ = (fun j : Fin 28 ↦ (64575 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) (TopologyByExample.RealsContinuumPower)) = (fun j : Fin 28 ↦ (64575 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises512
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨128, by decide⟩ = (fun j : Fin 28 ↦ (64608 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RealsContinuumPower) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (64608 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises155
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨129, by decide⟩ = (fun j : Fin 28 ↦ (64639 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RealsContinuumPower) = (fun j : Fin 28 ↦ (64639 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises542
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨130, by decide⟩ = (fun j : Fin 28 ↦ (263168 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (263168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises10
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨107, by decide⟩ = (fun j : Fin 28 ↦ (263169 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (263169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises201
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨108, by decide⟩ = (fun j : Fin 28 ↦ (263171 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × ((CofiniteTopology ℝ) × (TopologyByExample.GolombSpace))) = (fun j : Fin 28 ↦ (263171 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises329
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨109, by decide⟩ = (fun j : Fin 28 ↦ (265216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨131, by decide⟩ = (fun j : Fin 28 ↦ (263169 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (263169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises221
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨132, by decide⟩ = (fun j : Fin 28 ↦ (263171 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × ((CofiniteTopology ℝ) × (TopologyByExample.GolombSpace))) = (fun j : Fin 28 ↦ (263171 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises350
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨133, by decide⟩ = (fun j : Fin 28 ↦ (265216 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × ((TopologyByExample.IntegerBroom) × (TopologyByExample.ClosedExtension ℕ))) = (fun j : Fin 28 ↦ (265216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises18
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨110, by decide⟩ = (fun j : Fin 28 ↦ (265217 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (265217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises211
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨111, by decide⟩ = (fun j : Fin 28 ↦ (265344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (265344 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises55
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨112, by decide⟩ = (fun j : Fin 28 ↦ (265345 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (265345 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises255
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨113, by decide⟩ = (fun j : Fin 28 ↦ (269440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (269440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises64
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨114, by decide⟩ = (fun j : Fin 28 ↦ (269441 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (269441 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises269
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨115, by decide⟩ = (fun j : Fin 28 ↦ (271360 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨134, by decide⟩ = (fun j : Fin 28 ↦ (265217 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (265217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises231
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨135, by decide⟩ = (fun j : Fin 28 ↦ (265344 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (265344 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises57
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨136, by decide⟩ = (fun j : Fin 28 ↦ (265345 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (265345 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises276
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨137, by decide⟩ = (fun j : Fin 28 ↦ (269312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CofiniteWithDiscreteTail) (TopologyByExample.OpenExtension ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤)))) = (fun j : Fin 28 ↦ (269312 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises32
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨138, by decide⟩ = (fun j : Fin 28 ↦ (269313 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CofiniteWithDiscreteTail) ((CofiniteTopology ℝ) × (TopologyByExample.IntegerBroom))) = (fun j : Fin 28 ↦ (269313 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises250
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨139, by decide⟩ = (fun j : Fin 28 ↦ (269440 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.NestedIntervalContinuum.Space)) = (fun j : Fin 28 ↦ (269440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises66
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨140, by decide⟩ = (fun j : Fin 28 ↦ (269441 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (269441 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises290
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨141, by decide⟩ = (fun j : Fin 28 ↦ (271360 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (271360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises14
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨116, by decide⟩ = (fun j : Fin 28 ↦ (271361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (271361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises207
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨117, by decide⟩ = (fun j : Fin 28 ↦ (271363 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (271363 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises339
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨118, by decide⟩ = (fun j : Fin 28 ↦ (273408 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨142, by decide⟩ = (fun j : Fin 28 ↦ (271361 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (271361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises227
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨143, by decide⟩ = (fun j : Fin 28 ↦ (271363 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (271363 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises360
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨144, by decide⟩ = (fun j : Fin 28 ↦ (273408 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.Gao.Space) × (TopologyByExample.KhalimskyLine)) × (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (273408 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises22
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨119, by decide⟩ = (fun j : Fin 28 ↦ (273409 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (273409 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises215
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨120, by decide⟩ = (fun j : Fin 28 ↦ (273536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (273536 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises58
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨121, by decide⟩ = (fun j : Fin 28 ↦ (273537 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Gao.Space) = (fun j : Fin 28 ↦ (273537 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises261
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨122, by decide⟩ = (fun j : Fin 28 ↦ (277504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (277504 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises35
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨123, by decide⟩ = (fun j : Fin 28 ↦ (277505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (TopologyByExample.Gao.Space)) = (fun j : Fin 28 ↦ (277505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises233
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨124, by decide⟩ = (fun j : Fin 28 ↦ (277632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (277632 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises67
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨125, by decide⟩ = (fun j : Fin 28 ↦ (277633 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (277633 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises272
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨126, by decide⟩ = (fun j : Fin 28 ↦ (289792 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨145, by decide⟩ = (fun j : Fin 28 ↦ (273409 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (273409 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises235
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨146, by decide⟩ = (fun j : Fin 28 ↦ (273536 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (273536 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises60
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨147, by decide⟩ = (fun j : Fin 28 ↦ (273537 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Gao.Space) = (fun j : Fin 28 ↦ (273537 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises282
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨148, by decide⟩ = (fun j : Fin 28 ↦ (277504 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (277504 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises36
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨149, by decide⟩ = (fun j : Fin 28 ↦ (277505 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (TopologyByExample.Gao.Space)) = (fun j : Fin 28 ↦ (277505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises254
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨150, by decide⟩ = (fun j : Fin 28 ↦ (277632 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (277632 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises69
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨151, by decide⟩ = (fun j : Fin 28 ↦ (277633 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gao.Space) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (277633 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises293
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨152, by decide⟩ = (fun j : Fin 28 ↦ (289792 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (ℕ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (289792 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises26
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨127, by decide⟩ = (fun j : Fin 28 ↦ (289793 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedExtension ℕ) × (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (289793 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises218
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨128, by decide⟩ = (fun j : Fin 28 ↦ (289920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (289920 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises61
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨129, by decide⟩ = (fun j : Fin 28 ↦ (289921 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (289921 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises264
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨130, by decide⟩ = (fun j : Fin 28 ↦ (290176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (290176 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises88
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨131, by decide⟩ = (fun j : Fin 28 ↦ (290177 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (290177 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises298
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨132, by decide⟩ = (fun j : Fin 28 ↦ (326656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × ((Topology.WithUpper ℝ) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (326656 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises42
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨133, by decide⟩ = (fun j : Fin 28 ↦ (326657 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (326657 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises237
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨134, by decide⟩ = (fun j : Fin 28 ↦ (327040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℝ) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (327040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises98
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨135, by decide⟩ = (fun j : Fin 28 ↦ (327041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℝ) = (fun j : Fin 28 ↦ (327041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises309
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨136, by decide⟩ = (fun j : Fin 28 ↦ (486401 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (ℕ → ℕ)) = (fun j : Fin 28 ↦ (486401 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises222
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨137, by decide⟩ = (fun j : Fin 28 ↦ (524291 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (524291 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises313
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨138, by decide⟩ = (fun j : Fin 28 ↦ (524295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises359
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨139, by decide⟩ = (fun j : Fin 28 ↦ (524303 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524303 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises387
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨140, by decide⟩ = (fun j : Fin 28 ↦ (524319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (524319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises419
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨141, by decide⟩ = (fun j : Fin 28 ↦ (524335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (524335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises404
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨142, by decide⟩ = (fun j : Fin 28 ↦ (524351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower))) = (fun j : Fin 28 ↦ (524351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises448
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨143, by decide⟩ = (fun j : Fin 28 ↦ (524415 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (524415 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises464
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨144, by decide⟩ = (fun j : Fin 28 ↦ (524543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises494
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨145, by decide⟩ = (fun j : Fin 28 ↦ (525315 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (525315 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises327
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨146, by decide⟩ = (fun j : Fin 28 ↦ (525319 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (525319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises372
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨147, by decide⟩ = (fun j : Fin 28 ↦ (525327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.PointedIrrationalExtension) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (525327 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises395
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨148, by decide⟩ = (fun j : Fin 28 ↦ (525343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PointedIrrationalExtension) = (fun j : Fin 28 ↦ (525343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises435
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨149, by decide⟩ = (fun j : Fin 28 ↦ (525359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicDowkerCone) × (TopologyByExample.HewittCondensedCorkscrew.Space)) = (fun j : Fin 28 ↦ (525359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises412
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨150, by decide⟩ = (fun j : Fin 28 ↦ (525375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) = (fun j : Fin 28 ↦ (525375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises458
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨151, by decide⟩ = (fun j : Fin 28 ↦ (525439 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LexicographicDowkerCone) = (fun j : Fin 28 ↦ (525439 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises481
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨152, by decide⟩ = (fun j : Fin 28 ↦ (532483 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (532483 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises321
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨153, by decide⟩ = (fun j : Fin 28 ↦ (533507 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (533507 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises337
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨154, by decide⟩ = (fun j : Fin 28 ↦ (787459 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (787459 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises331
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨155, by decide⟩ = (fun j : Fin 28 ↦ (795651 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CocountableTopology ℝ) = (fun j : Fin 28 ↦ (795651 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises341
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨156, by decide⟩ = (fun j : Fin 28 ↦ (1572867 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → WithDiscreteTopology ℝ) ⊕ (TopologyByExample.CocountableFibre.RealSpace)) = (fun j : Fin 28 ↦ (1572867 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises315
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨157, by decide⟩ = (fun j : Fin 28 ↦ (1572871 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1572871 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises361
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨158, by decide⟩ = (fun j : Fin 28 ↦ (1572879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RudinDowker.Space) ⊕ (TopologyByExample.ScottArensSquare)) = (fun j : Fin 28 ↦ (1572879 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises389
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨159, by decide⟩ = (fun j : Fin 28 ↦ (1572895 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RationalExtensionPlane) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1572895 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises421
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨160, by decide⟩ = (fun j : Fin 28 ↦ (1572911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (1572911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises406
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨161, by decide⟩ = (fun j : Fin 28 ↦ (1572927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Mysior) × ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.PuncturedKnasterKuratowskiFan))) = (fun j : Fin 28 ↦ (1572927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises450
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨162, by decide⟩ = (fun j : Fin 28 ↦ (1572991 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (1572991 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises466
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨163, by decide⟩ = (fun j : Fin 28 ↦ (1573119 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1573119 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises496
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨164, by decide⟩ = (fun j : Fin 28 ↦ (3670047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraSubspace) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (3670047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises425
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨165, by decide⟩ = (fun j : Fin 28 ↦ (3670079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedTychonoffCorkscrew.Space) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (3670079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises452
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨166, by decide⟩ = (fun j : Fin 28 ↦ (3670143 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosSpace) × (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (3670143 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises468
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨167, by decide⟩ = (fun j : Fin 28 ↦ (3670271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (3670271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises498
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨168, by decide⟩ = (fun j : Fin 28 ↦ (4194400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (4194400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises111
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨169, by decide⟩ = (fun j : Fin 28 ↦ (4194528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RudinDowker.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (4194528 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises139
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨170, by decide⟩ = (fun j : Fin 28 ↦ (7864447 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.NaturalsContinuumPower) = (fun j : Fin 28 ↦ (7864447 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises471
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨171, by decide⟩ = (fun j : Fin 28 ↦ (7864575 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RudinDowker.Space) = (fun j : Fin 28 ↦ (7864575 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises500
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨172, by decide⟩ = (fun j : Fin 28 ↦ (8388609 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableFibre.RealSpace) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (8388609 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises189
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨173, by decide⟩ = (fun j : Fin 28 ↦ (8388737 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (8388737 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises241
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨174, by decide⟩ = (fun j : Fin 28 ↦ (8388993 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (8388993 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises278
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨175, by decide⟩ = (fun j : Fin 28 ↦ (8413185 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (8413185 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises195
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨176, by decide⟩ = (fun j : Fin 28 ↦ (8413313 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (8413313 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises247
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨177, by decide⟩ = (fun j : Fin 28 ↦ (8413569 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (8413569 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises284
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨178, by decide⟩ = (fun j : Fin 28 ↦ (8678401 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (8678401 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises220
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨179, by decide⟩ = (fun j : Fin 28 ↦ (8678529 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DivisorTopology) = (fun j : Fin 28 ↦ (8678529 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises266
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨180, by decide⟩ = (fun j : Fin 28 ↦ (8678785 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕᵒᵈ) = (fun j : Fin 28 ↦ (8678785 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises300
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨181, by decide⟩ = (fun j : Fin 28 ↦ (8875009 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension ℕ) = (fun j : Fin 28 ↦ (8875009 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises224
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨182, by decide⟩ = (fun j : Fin 28 ↦ (9961475 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CocountableFibre.RealSpace) = (fun j : Fin 28 ↦ (9961475 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises317
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨183, by decide⟩ = (fun j : Fin 28 ↦ (9961479 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961479 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises363
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨184, by decide⟩ = (fun j : Fin 28 ↦ (9961487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.IrregularLattice) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises391
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨185, by decide⟩ = (fun j : Fin 28 ↦ (9961503 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RationalExtensionPlane) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961503 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises423
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨186, by decide⟩ = (fun j : Fin 28 ↦ (9961519 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.ThomasCorkscrew.Space) ⊕ (TopologyByExample.BingExampleG.Space)) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961519 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises408
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨187, by decide⟩ = (fun j : Fin 28 ↦ (12058655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.FranklinRajagopalanPoint) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (12058655 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises427
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨188, by decide⟩ = (fun j : Fin 28 ↦ (12058687 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedTychonoffCorkscrew.Space) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (12058687 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises454
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨189, by decide⟩ = (fun j : Fin 28 ↦ (12058751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.SolomonScattered) = (fun j : Fin 28 ↦ (12058751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises470
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨190, by decide⟩ = (fun j : Fin 28 ↦ (134217728 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨153, by decide⟩ = (fun j : Fin 28 ↦ (289793 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedExtension ℕ) × (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (289793 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises238
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨154, by decide⟩ = (fun j : Fin 28 ↦ (289920 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (289920 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises63
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨155, by decide⟩ = (fun j : Fin 28 ↦ (289921 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DivisorTopology) × (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (289921 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises285
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨156, by decide⟩ = (fun j : Fin 28 ↦ (290176 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (290176 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises90
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨157, by decide⟩ = (fun j : Fin 28 ↦ (290177 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (290177 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises319
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨158, by decide⟩ = (fun j : Fin 28 ↦ (293888 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CofiniteWithDiscreteTail) (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube))) (TopologyByExample.OverlappingInterval))) = (fun j : Fin 28 ↦ (293888 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises40
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨159, by decide⟩ = (fun j : Fin 28 ↦ (326656 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × ((Topology.WithUpper ℝ) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (326656 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises44
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨160, by decide⟩ = (fun j : Fin 28 ↦ (326657 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (Topology.WithUpper ℝ)) = (fun j : Fin 28 ↦ (326657 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises258
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨161, by decide⟩ = (fun j : Fin 28 ↦ (326659 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CofiniteWithDiscreteTail) = (fun j : Fin 28 ↦ (326659 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises377
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨162, by decide⟩ = (fun j : Fin 28 ↦ (327040 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℝ) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (327040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises100
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨163, by decide⟩ = (fun j : Fin 28 ↦ (327041 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℝ) = (fun j : Fin 28 ↦ (327041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises330
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨164, by decide⟩ = (fun j : Fin 28 ↦ (486401 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (ℕ → ℕ)) = (fun j : Fin 28 ↦ (486401 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises242
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨165, by decide⟩ = (fun j : Fin 28 ↦ (524291 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (524291 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises334
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨166, by decide⟩ = (fun j : Fin 28 ↦ (524295 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises381
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨167, by decide⟩ = (fun j : Fin 28 ↦ (524303 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524303 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises409
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨168, by decide⟩ = (fun j : Fin 28 ↦ (524319 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (524319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises461
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨169, by decide⟩ = (fun j : Fin 28 ↦ (524335 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (524335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises436
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨170, by decide⟩ = (fun j : Fin 28 ↦ (524351 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower))) = (fun j : Fin 28 ↦ (524351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises490
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨171, by decide⟩ = (fun j : Fin 28 ↦ (524415 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (524415 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises516
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨172, by decide⟩ = (fun j : Fin 28 ↦ (524543 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (524543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises546
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨173, by decide⟩ = (fun j : Fin 28 ↦ (525315 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (525315 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises348
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨174, by decide⟩ = (fun j : Fin 28 ↦ (525319 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GolombSpace) × (TopologyByExample.PointedIrrationalExtension)) = (fun j : Fin 28 ↦ (525319 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises394
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨175, by decide⟩ = (fun j : Fin 28 ↦ (525327 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.PointedIrrationalExtension) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (525327 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises421
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨176, by decide⟩ = (fun j : Fin 28 ↦ (525343 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PointedIrrationalExtension) = (fun j : Fin 28 ↦ (525343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises477
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨177, by decide⟩ = (fun j : Fin 28 ↦ (525359 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicDowkerCone) × (TopologyByExample.HewittCondensedCorkscrew.Space)) = (fun j : Fin 28 ↦ (525359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises448
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨178, by decide⟩ = (fun j : Fin 28 ↦ (525375 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone ((TopologyByExample.KnasterKuratowskiFan) × ((TopologyByExample.Mysior) ⊕ (TopologyByExample.NaturalsContinuumPower)))) = (fun j : Fin 28 ↦ (525375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises504
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨179, by decide⟩ = (fun j : Fin 28 ↦ (525439 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LexicographicDowkerCone) = (fun j : Fin 28 ↦ (525439 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises533
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨180, by decide⟩ = (fun j : Fin 28 ↦ (532483 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (532483 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises342
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨181, by decide⟩ = (fun j : Fin 28 ↦ (533507 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.CocountableTopology ℝ)) = (fun j : Fin 28 ↦ (533507 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises358
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨182, by decide⟩ = (fun j : Fin 28 ↦ (787459 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableTopology ℝ) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (787459 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises352
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨183, by decide⟩ = (fun j : Fin 28 ↦ (795651 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CocountableTopology ℝ) = (fun j : Fin 28 ↦ (795651 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises362
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨184, by decide⟩ = (fun j : Fin 28 ↦ (1572867 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → WithDiscreteTopology ℝ) ⊕ (TopologyByExample.CocountableFibre.RealSpace)) = (fun j : Fin 28 ↦ (1572867 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises336
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨185, by decide⟩ = (fun j : Fin 28 ↦ (1572871 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1572871 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises383
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨186, by decide⟩ = (fun j : Fin 28 ↦ (1572879 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RudinDowker.Space) ⊕ (TopologyByExample.ScottArensSquare)) = (fun j : Fin 28 ↦ (1572879 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises411
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨187, by decide⟩ = (fun j : Fin 28 ↦ (1572895 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RationalExtensionPlane) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1572895 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises463
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨188, by decide⟩ = (fun j : Fin 28 ↦ (1572911 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (1572911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises438
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨189, by decide⟩ = (fun j : Fin 28 ↦ (1572927 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Mysior) × ((TopologyByExample.NaturalsContinuumPower) ⊕ (TopologyByExample.PuncturedKnasterKuratowskiFan))) = (fun j : Fin 28 ↦ (1572927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises492
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨190, by decide⟩ = (fun j : Fin 28 ↦ (1572991 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (1572991 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises518
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨191, by decide⟩ = (fun j : Fin 28 ↦ (1573119 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (1573119 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises548
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨192, by decide⟩ = (fun j : Fin 28 ↦ (3670047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraSubspace) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (3670047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises467
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨193, by decide⟩ = (fun j : Fin 28 ↦ (3670079 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedTychonoffCorkscrew.Space) ⊕ (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (3670079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises494
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨194, by decide⟩ = (fun j : Fin 28 ↦ (3670143 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosSpace) × (TopologyByExample.NaturalsContinuumPower)) = (fun j : Fin 28 ↦ (3670143 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises520
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨195, by decide⟩ = (fun j : Fin 28 ↦ (3670271 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.RudinDowker.Space)) = (fun j : Fin 28 ↦ (3670271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises550
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨196, by decide⟩ = (fun j : Fin 28 ↦ (4194400 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.NaturalsContinuumPower) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (4194400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises131
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨197, by decide⟩ = (fun j : Fin 28 ↦ (4194528 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RudinDowker.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (4194528 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises159
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨198, by decide⟩ = (fun j : Fin 28 ↦ (7864447 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.NaturalsContinuumPower) = (fun j : Fin 28 ↦ (7864447 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises523
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨199, by decide⟩ = (fun j : Fin 28 ↦ (7864575 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RudinDowker.Space) = (fun j : Fin 28 ↦ (7864575 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises552
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨200, by decide⟩ = (fun j : Fin 28 ↦ (8388609 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CocountableFibre.RealSpace) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (8388609 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises209
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨201, by decide⟩ = (fun j : Fin 28 ↦ (8388737 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (8388737 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises262
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨202, by decide⟩ = (fun j : Fin 28 ↦ (8388993 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (8388993 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises299
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨203, by decide⟩ = (fun j : Fin 28 ↦ (8413185 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.ClosedExtension ℕ)) = (fun j : Fin 28 ↦ (8413185 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises215
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨204, by decide⟩ = (fun j : Fin 28 ↦ (8413313 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.DivisorTopology)) = (fun j : Fin 28 ↦ (8413313 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises268
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨205, by decide⟩ = (fun j : Fin 28 ↦ (8413569 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (Topology.WithUpper ℕᵒᵈ)) = (fun j : Fin 28 ↦ (8413569 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises305
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨206, by decide⟩ = (fun j : Fin 28 ↦ (8678401 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (8678401 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises240
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨207, by decide⟩ = (fun j : Fin 28 ↦ (8678529 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DivisorTopology) = (fun j : Fin 28 ↦ (8678529 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises287
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨208, by decide⟩ = (fun j : Fin 28 ↦ (8678785 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕᵒᵈ) = (fun j : Fin 28 ↦ (8678785 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises321
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨209, by decide⟩ = (fun j : Fin 28 ↦ (8875009 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension ℕ) = (fun j : Fin 28 ↦ (8875009 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises244
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨210, by decide⟩ = (fun j : Fin 28 ↦ (9961475 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CocountableFibre.RealSpace) = (fun j : Fin 28 ↦ (9961475 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises338
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨211, by decide⟩ = (fun j : Fin 28 ↦ (9961479 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.MisraE0) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961479 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises385
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨212, by decide⟩ = (fun j : Fin 28 ↦ (9961487 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.IrregularLattice) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises413
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨213, by decide⟩ = (fun j : Fin 28 ↦ (9961503 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RationalExtensionPlane) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961503 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises465
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨214, by decide⟩ = (fun j : Fin 28 ↦ (9961519 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.ThomasCorkscrew.Space) ⊕ (TopologyByExample.BingExampleG.Space)) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (9961519 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises440
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨215, by decide⟩ = (fun j : Fin 28 ↦ (12058655 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.FranklinRajagopalanPoint) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (12058655 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises469
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨216, by decide⟩ = (fun j : Fin 28 ↦ (12058687 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedTychonoffCorkscrew.Space) ⊕ (TopologyByExample.SolomonScattered)) = (fun j : Fin 28 ↦ (12058687 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises496
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨217, by decide⟩ = (fun j : Fin 28 ↦ (12058751 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.SolomonScattered) = (fun j : Fin 28 ↦ (12058751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises522
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨218, by decide⟩ = (fun j : Fin 28 ↦ (134217728 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134217728 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises1
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨191, by decide⟩ = (fun j : Fin 28 ↦ (134217729 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134217729 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises188
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨192, by decide⟩ = (fun j : Fin 28 ↦ (134217731 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134217731 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises312
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨193, by decide⟩ = (fun j : Fin 28 ↦ (134217735 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gustin) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134217735 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises358
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨194, by decide⟩ = (fun j : Fin 28 ↦ (134217743 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLine) ⊕ (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134217743 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises386
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨195, by decide⟩ = (fun j : Fin 28 ↦ (134217759 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AlexandroffPlank) = (fun j : Fin 28 ↦ (134217759 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises418
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨196, by decide⟩ = (fun j : Fin 28 ↦ (134217760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134217760 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises101
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨197, by decide⟩ = (fun j : Fin 28 ↦ (134217775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134217775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises403
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨198, by decide⟩ = (fun j : Fin 28 ↦ (134217791 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134217791 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises447
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨199, by decide⟩ = (fun j : Fin 28 ↦ (134217824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (134217824 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises110
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨200, by decide⟩ = (fun j : Fin 28 ↦ (134217855 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134217855 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises463
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨201, by decide⟩ = (fun j : Fin 28 ↦ (134217856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134217856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises45
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨202, by decide⟩ = (fun j : Fin 28 ↦ (134217857 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (134217857 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises240
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨203, by decide⟩ = (fun j : Fin 28 ↦ (134217952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134217952 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises138
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨204, by decide⟩ = (fun j : Fin 28 ↦ (134217983 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (ℚ)) = (fun j : Fin 28 ↦ (134217983 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises493
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨205, by decide⟩ = (fun j : Fin 28 ↦ (134218112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134218112 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises74
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨206, by decide⟩ = (fun j : Fin 28 ↦ (134218113 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) ⊕ (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (134218113 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises277
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨207, by decide⟩ = (fun j : Fin 28 ↦ (134218208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134218208 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises153
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨208, by decide⟩ = (fun j : Fin 28 ↦ (134218239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (134218239 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises513
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨209, by decide⟩ = (fun j : Fin 28 ↦ (134218720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134218720 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises167
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨210, by decide⟩ = (fun j : Fin 28 ↦ (134218751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134218751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises529
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨211, by decide⟩ = (fun j : Fin 28 ↦ (134218752 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨219, by decide⟩ = (fun j : Fin 28 ↦ (134217729 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134217729 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises208
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨220, by decide⟩ = (fun j : Fin 28 ↦ (134217731 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134217731 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises333
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨221, by decide⟩ = (fun j : Fin 28 ↦ (134217735 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Gustin) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134217735 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises380
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨222, by decide⟩ = (fun j : Fin 28 ↦ (134217743 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLine) ⊕ (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134217743 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises408
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨223, by decide⟩ = (fun j : Fin 28 ↦ (134217759 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AlexandroffPlank) = (fun j : Fin 28 ↦ (134217759 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises460
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨224, by decide⟩ = (fun j : Fin 28 ↦ (134217760 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134217760 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises103
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨225, by decide⟩ = (fun j : Fin 28 ↦ (134217775 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134217775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises435
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨226, by decide⟩ = (fun j : Fin 28 ↦ (134217791 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134217791 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises489
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨227, by decide⟩ = (fun j : Fin 28 ↦ (134217824 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (134217824 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises130
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨228, by decide⟩ = (fun j : Fin 28 ↦ (134217855 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134217855 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises515
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨229, by decide⟩ = (fun j : Fin 28 ↦ (134217856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134217856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises47
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨230, by decide⟩ = (fun j : Fin 28 ↦ (134217857 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (134217857 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises261
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨231, by decide⟩ = (fun j : Fin 28 ↦ (134217952 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134217952 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises158
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨232, by decide⟩ = (fun j : Fin 28 ↦ (134217983 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (ℚ)) = (fun j : Fin 28 ↦ (134217983 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises545
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨233, by decide⟩ = (fun j : Fin 28 ↦ (134218112 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134218112 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises76
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨234, by decide⟩ = (fun j : Fin 28 ↦ (134218113 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) ⊕ (Topology.WithUpper ℕ)) = (fun j : Fin 28 ↦ (134218113 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises298
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨235, by decide⟩ = (fun j : Fin 28 ↦ (134218208 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134218208 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises173
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨236, by decide⟩ = (fun j : Fin 28 ↦ (134218239 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (134218239 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises565
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨237, by decide⟩ = (fun j : Fin 28 ↦ (134218720 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134218720 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises187
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨238, by decide⟩ = (fun j : Fin 28 ↦ (134218751 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134218751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises581
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨239, by decide⟩ = (fun j : Fin 28 ↦ (134218752 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℝ × WithTopology Bool ⊤) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134218752 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises9
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨212, by decide⟩ = (fun j : Fin 28 ↦ (134218753 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134218753 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises200
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨213, by decide⟩ = (fun j : Fin 28 ↦ (134218755 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ModifiedTelophase) = (fun j : Fin 28 ↦ (134218755 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises326
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨214, by decide⟩ = (fun j : Fin 28 ↦ (134218759 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (TopologyByExample.GolombSpace)) = (fun j : Fin 28 ↦ (134218759 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises371
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨215, by decide⟩ = (fun j : Fin 28 ↦ (134218767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134218767 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises394
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨216, by decide⟩ = (fun j : Fin 28 ↦ (134218783 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KTopology) = (fun j : Fin 28 ↦ (134218783 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises434
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨217, by decide⟩ = (fun j : Fin 28 ↦ (134218784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.HewittCondensedCorkscrew.Space) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134218784 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises103
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨218, by decide⟩ = (fun j : Fin 28 ↦ (134218799 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134218799 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises411
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨219, by decide⟩ = (fun j : Fin 28 ↦ (134218815 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedPointWedge (TopologyByExample.PathlessCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134218815 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises457
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨220, by decide⟩ = (fun j : Fin 28 ↦ (134218848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GillmanJerisonLambda) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134218848 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises120
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨221, by decide⟩ = (fun j : Fin 28 ↦ (134218879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.GillmanJerisonLambda) = (fun j : Fin 28 ↦ (134218879 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises480
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨222, by decide⟩ = (fun j : Fin 28 ↦ (134218880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.AttachedDispersionFan) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134218880 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises52
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨223, by decide⟩ = (fun j : Fin 28 ↦ (134218881 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134218881 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises251
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨224, by decide⟩ = (fun j : Fin 28 ↦ (134218976 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.InfiniteBroom) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134218976 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises144
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨225, by decide⟩ = (fun j : Fin 28 ↦ (134219007 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (TopologyByExample.InfiniteBroom)) = (fun j : Fin 28 ↦ (134219007 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises506
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨226, by decide⟩ = (fun j : Fin 28 ↦ (134219136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134219136 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises81
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨227, by decide⟩ = (fun j : Fin 28 ↦ (134219137 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.AttachedDispersionFan) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219137 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises288
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨228, by decide⟩ = (fun j : Fin 28 ↦ (134219232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.LongRay)) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises158
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨229, by decide⟩ = (fun j : Fin 28 ↦ (134219263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219263 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises522
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨230, by decide⟩ = (fun j : Fin 28 ↦ (134219744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.InfiniteBroom) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134219744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises174
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨231, by decide⟩ = (fun j : Fin 28 ↦ (134219775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space))) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises553
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨232, by decide⟩ = (fun j : Fin 28 ↦ (134220800 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨240, by decide⟩ = (fun j : Fin 28 ↦ (134218753 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134218753 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises220
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨241, by decide⟩ = (fun j : Fin 28 ↦ (134218755 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ModifiedTelophase) = (fun j : Fin 28 ↦ (134218755 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises347
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨242, by decide⟩ = (fun j : Fin 28 ↦ (134218759 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (TopologyByExample.GolombSpace)) = (fun j : Fin 28 ↦ (134218759 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises393
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨243, by decide⟩ = (fun j : Fin 28 ↦ (134218767 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134218767 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises420
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨244, by decide⟩ = (fun j : Fin 28 ↦ (134218783 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KTopology) = (fun j : Fin 28 ↦ (134218783 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises476
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨245, by decide⟩ = (fun j : Fin 28 ↦ (134218784 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.HewittCondensedCorkscrew.Space) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134218784 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises111
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨246, by decide⟩ = (fun j : Fin 28 ↦ (134218799 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134218799 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises447
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨247, by decide⟩ = (fun j : Fin 28 ↦ (134218815 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedPointWedge (TopologyByExample.PathlessCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) (TopologyByExample.AlexandroffSquare)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134218815 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises503
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨248, by decide⟩ = (fun j : Fin 28 ↦ (134218848 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.GillmanJerisonLambda) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134218848 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises140
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨249, by decide⟩ = (fun j : Fin 28 ↦ (134218879 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.GillmanJerisonLambda) = (fun j : Fin 28 ↦ (134218879 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises532
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨250, by decide⟩ = (fun j : Fin 28 ↦ (134218880 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.AttachedDispersionFan) × (WithTopology (ℕ) ⊤)) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134218880 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises54
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨251, by decide⟩ = (fun j : Fin 28 ↦ (134218881 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134218881 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises272
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨252, by decide⟩ = (fun j : Fin 28 ↦ (134218976 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × ((TopologyByExample.InfiniteBroom) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134218976 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises164
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨253, by decide⟩ = (fun j : Fin 28 ↦ (134219007 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (TopologyByExample.InfiniteBroom)) = (fun j : Fin 28 ↦ (134219007 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises558
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨254, by decide⟩ = (fun j : Fin 28 ↦ (134219136 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AttachedDispersionFan) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134219136 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises83
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨255, by decide⟩ = (fun j : Fin 28 ↦ (134219137 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.AttachedDispersionFan) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219137 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises309
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨256, by decide⟩ = (fun j : Fin 28 ↦ (134219232 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.LongRay)) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises178
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨257, by decide⟩ = (fun j : Fin 28 ↦ (134219263 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219263 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises574
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨258, by decide⟩ = (fun j : Fin 28 ↦ (134219744 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.InfiniteBroom) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134219744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises194
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨259, by decide⟩ = (fun j : Fin 28 ↦ (134219775 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space))) × (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134219775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises605
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨260, by decide⟩ = (fun j : Fin 28 ↦ (134220800 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.IntegerBroom) × (TopologyByExample.KhalimskyLine))) = (fun j : Fin 28 ↦ (134220800 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises17
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨233, by decide⟩ = (fun j : Fin 28 ↦ (134220801 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.KhalimskyLine) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220801 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises210
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨234, by decide⟩ = (fun j : Fin 28 ↦ (134220803 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LineWithOrigins ℕ) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220803 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises345
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨235, by decide⟩ = (fun j : Fin 28 ↦ (134220832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134220832 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises106
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨236, by decide⟩ = (fun j : Fin 28 ↦ (134220896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134220896 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises124
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨237, by decide⟩ = (fun j : Fin 28 ↦ (134220928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134220928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises54
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨238, by decide⟩ = (fun j : Fin 28 ↦ (134220929 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220929 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises254
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨239, by decide⟩ = (fun j : Fin 28 ↦ (134221024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134221024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises146
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨240, by decide⟩ = (fun j : Fin 28 ↦ (134221184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134221184 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises83
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨241, by decide⟩ = (fun j : Fin 28 ↦ (134221185 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134221185 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises291
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨242, by decide⟩ = (fun j : Fin 28 ↦ (134221280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteTailBlowUp (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedInfiniteBroom))) = (fun j : Fin 28 ↦ (134221280 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises160
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨243, by decide⟩ = (fun j : Fin 28 ↦ (134221792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedInfiniteBroom)) = (fun j : Fin 28 ↦ (134221792 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises176
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨244, by decide⟩ = (fun j : Fin 28 ↦ (134224896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨261, by decide⟩ = (fun j : Fin 28 ↦ (134220801 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.KhalimskyLine) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220801 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises230
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨262, by decide⟩ = (fun j : Fin 28 ↦ (134220803 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LineWithOrigins ℕ) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220803 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises366
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨263, by decide⟩ = (fun j : Fin 28 ↦ (134220832 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134220832 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises116
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨264, by decide⟩ = (fun j : Fin 28 ↦ (134220896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134220896 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises144
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨265, by decide⟩ = (fun j : Fin 28 ↦ (134220928 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134220928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises56
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨266, by decide⟩ = (fun j : Fin 28 ↦ (134220929 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134220929 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises275
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨267, by decide⟩ = (fun j : Fin 28 ↦ (134221024 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134221024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises166
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨268, by decide⟩ = (fun j : Fin 28 ↦ (134221184 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134221184 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises85
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨269, by decide⟩ = (fun j : Fin 28 ↦ (134221185 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134221185 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises312
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨270, by decide⟩ = (fun j : Fin 28 ↦ (134221280 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteTailBlowUp (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedInfiniteBroom))) = (fun j : Fin 28 ↦ (134221280 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises180
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨271, by decide⟩ = (fun j : Fin 28 ↦ (134221792 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedInfiniteBroom)) = (fun j : Fin 28 ↦ (134221792 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises196
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨272, by decide⟩ = (fun j : Fin 28 ↦ (134224896 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (134224896 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises31
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨245, by decide⟩ = (fun j : Fin 28 ↦ (134224897 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134224897 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises229
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨246, by decide⟩ = (fun j : Fin 28 ↦ (134224899 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134224899 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises351
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨247, by decide⟩ = (fun j : Fin 28 ↦ (134224903 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.DoubleOriginPlane)) = (fun j : Fin 28 ↦ (134224903 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises380
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨248, by decide⟩ = (fun j : Fin 28 ↦ (134224911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone (TopologyByExample.RoyLattice.Space)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises401
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨249, by decide⟩ = (fun j : Fin 28 ↦ (134224927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134224927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises441
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨250, by decide⟩ = (fun j : Fin 28 ↦ (134224928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134224928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises108
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨251, by decide⟩ = (fun j : Fin 28 ↦ (134224943 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformConeCorkscrew.Space) = (fun j : Fin 28 ↦ (134224943 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises416
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨252, by decide⟩ = (fun j : Fin 28 ↦ (134224959 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224959 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises461
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨253, by decide⟩ = (fun j : Fin 28 ↦ (134224992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((WithTopology (ℝ) ⊤) × (TopologyByExample.Niemytzki)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224992 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises130
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨254, by decide⟩ = (fun j : Fin 28 ↦ (134225023 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134225023 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises487
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨255, by decide⟩ = (fun j : Fin 28 ↦ (134225024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.IntegerBroom) × (Topology.WithUpper (Icc (0 : ℝ) 1)))) = (fun j : Fin 28 ↦ (134225024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises63
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨256, by decide⟩ = (fun j : Fin 28 ↦ (134225025 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpper (Icc (0 : ℝ) 1)) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134225025 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises268
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨257, by decide⟩ = (fun j : Fin 28 ↦ (134225120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134225120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises149
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨258, by decide⟩ = (fun j : Fin 28 ↦ (134225151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AlexandroffSquare) = (fun j : Fin 28 ↦ (134225151 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises510
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨259, by decide⟩ = (fun j : Fin 28 ↦ (134225280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤)))) = (fun j : Fin 28 ↦ (134225280 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises91
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨260, by decide⟩ = (fun j : Fin 28 ↦ (134225281 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.ClosedInfiniteBroom)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134225281 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises304
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨261, by decide⟩ = (fun j : Fin 28 ↦ (134225376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)))) = (fun j : Fin 28 ↦ (134225376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises163
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨262, by decide⟩ = (fun j : Fin 28 ↦ (134225407 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.OpenLongRay) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)))) = (fun j : Fin 28 ↦ (134225407 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises526
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨263, by decide⟩ = (fun j : Fin 28 ↦ (134225888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134225888 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises182
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨264, by decide⟩ = (fun j : Fin 28 ↦ (134225919 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space))) = (fun j : Fin 28 ↦ (134225919 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises564
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨265, by decide⟩ = (fun j : Fin 28 ↦ (134225920 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨273, by decide⟩ = (fun j : Fin 28 ↦ (134224897 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134224897 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises249
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨274, by decide⟩ = (fun j : Fin 28 ↦ (134224899 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134224899 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises372
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨275, by decide⟩ = (fun j : Fin 28 ↦ (134224903 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.DoubleOriginPlane)) = (fun j : Fin 28 ↦ (134224903 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises402
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨276, by decide⟩ = (fun j : Fin 28 ↦ (134224911 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone (TopologyByExample.RoyLattice.Space)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises429
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨277, by decide⟩ = (fun j : Fin 28 ↦ (134224927 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134224927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises483
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨278, by decide⟩ = (fun j : Fin 28 ↦ (134224928 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.UniformConeCorkscrew.Space)) = (fun j : Fin 28 ↦ (134224928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises122
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨279, by decide⟩ = (fun j : Fin 28 ↦ (134224943 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformConeCorkscrew.Space) = (fun j : Fin 28 ↦ (134224943 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises454
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨280, by decide⟩ = (fun j : Fin 28 ↦ (134224959 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.UniformCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224959 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises509
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨281, by decide⟩ = (fun j : Fin 28 ↦ (134224992 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((WithTopology (ℝ) ⊤) × (TopologyByExample.Niemytzki)) × (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134224992 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises150
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨282, by decide⟩ = (fun j : Fin 28 ↦ (134225023 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134225023 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises539
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨283, by decide⟩ = (fun j : Fin 28 ↦ (134225024 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.IntegerBroom) × (Topology.WithUpper (Icc (0 : ℝ) 1)))) = (fun j : Fin 28 ↦ (134225024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises65
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨284, by decide⟩ = (fun j : Fin 28 ↦ (134225025 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpper (Icc (0 : ℝ) 1)) (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134225025 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises289
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨285, by decide⟩ = (fun j : Fin 28 ↦ (134225120 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134225120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises169
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨286, by decide⟩ = (fun j : Fin 28 ↦ (134225151 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AlexandroffSquare) = (fun j : Fin 28 ↦ (134225151 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises562
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨287, by decide⟩ = (fun j : Fin 28 ↦ (134225280 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤)))) = (fun j : Fin 28 ↦ (134225280 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises93
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨288, by decide⟩ = (fun j : Fin 28 ↦ (134225281 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.ClosedInfiniteBroom)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134225281 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises325
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨289, by decide⟩ = (fun j : Fin 28 ↦ (134225376 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)))) = (fun j : Fin 28 ↦ (134225376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises183
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨290, by decide⟩ = (fun j : Fin 28 ↦ (134225407 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.OpenLongRay) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)))) = (fun j : Fin 28 ↦ (134225407 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises578
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨291, by decide⟩ = (fun j : Fin 28 ↦ (134225888 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134225888 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises202
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨292, by decide⟩ = (fun j : Fin 28 ↦ (134225919 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space))) = (fun j : Fin 28 ↦ (134225919 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises616
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨293, by decide⟩ = (fun j : Fin 28 ↦ (134225920 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134225920 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises3
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨266, by decide⟩ = (fun j : Fin 28 ↦ (134225921 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134225921 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises192
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨267, by decide⟩ = (fun j : Fin 28 ↦ (134225923 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134225923 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises320
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨268, by decide⟩ = (fun j : Fin 28 ↦ (134225927 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134225927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises366
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨269, by decide⟩ = (fun j : Fin 28 ↦ (134225951 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134225951 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises430
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨270, by decide⟩ = (fun j : Fin 28 ↦ (134226016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((OnePoint TopologyByExample.LongRay) × (WithTopology (ℕ) ⊤)) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134226016 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises114
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨271, by decide⟩ = (fun j : Fin 28 ↦ (134226047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134226047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises475
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨272, by decide⟩ = (fun j : Fin 28 ↦ (134226048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134226048 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises47
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨273, by decide⟩ = (fun j : Fin 28 ↦ (134226049 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134226049 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises244
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨274, by decide⟩ = (fun j : Fin 28 ↦ (134226144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (Unit ⊕ WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134226144 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises141
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨275, by decide⟩ = (fun j : Fin 28 ↦ (134226175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (ℕ)) = (fun j : Fin 28 ↦ (134226175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises503
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨276, by decide⟩ = (fun j : Fin 28 ↦ (134226304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134226304 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises76
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨277, by decide⟩ = (fun j : Fin 28 ↦ (134226305 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134226305 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises281
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨278, by decide⟩ = (fun j : Fin 28 ↦ (134226400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134226400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises155
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨279, by decide⟩ = (fun j : Fin 28 ↦ (134226431 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (ℕ)) = (fun j : Fin 28 ↦ (134226431 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises519
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨280, by decide⟩ = (fun j : Fin 28 ↦ (134226912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.DoubledDiscreteReals.Space)) = (fun j : Fin 28 ↦ (134226912 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises169
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨281, by decide⟩ = (fun j : Fin 28 ↦ (134226943 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134226943 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises546
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨282, by decide⟩ = (fun j : Fin 28 ↦ (134226944 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨294, by decide⟩ = (fun j : Fin 28 ↦ (134225921 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134225921 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises212
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨295, by decide⟩ = (fun j : Fin 28 ↦ (134225923 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134225923 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises341
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨296, by decide⟩ = (fun j : Fin 28 ↦ (134225927 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134225927 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises388
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨297, by decide⟩ = (fun j : Fin 28 ↦ (134225935 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.DeletedRadius))) = (fun j : Fin 28 ↦ (134225935 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises416
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨298, by decide⟩ = (fun j : Fin 28 ↦ (134225951 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134225951 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises472
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨299, by decide⟩ = (fun j : Fin 28 ↦ (134225952 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ (((OnePoint TopologyByExample.LongRay) × (WithTopology (ℕ) ⊤)) ⊕ (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134225952 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises105
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨300, by decide⟩ = (fun j : Fin 28 ↦ (134225967 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134225967 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises443
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨301, by decide⟩ = (fun j : Fin 28 ↦ (134225983 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134225983 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises499
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨302, by decide⟩ = (fun j : Fin 28 ↦ (134226016 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((OnePoint TopologyByExample.LongRay) × (WithTopology (ℕ) ⊤)) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134226016 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises134
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨303, by decide⟩ = (fun j : Fin 28 ↦ (134226047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134226047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises527
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨304, by decide⟩ = (fun j : Fin 28 ↦ (134226048 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134226048 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises49
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨305, by decide⟩ = (fun j : Fin 28 ↦ (134226049 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134226049 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises265
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨306, by decide⟩ = (fun j : Fin 28 ↦ (134226144 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (Unit ⊕ WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134226144 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises161
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨307, by decide⟩ = (fun j : Fin 28 ↦ (134226175 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (ℕ)) = (fun j : Fin 28 ↦ (134226175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises555
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨308, by decide⟩ = (fun j : Fin 28 ↦ (134226304 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134226304 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises78
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨309, by decide⟩ = (fun j : Fin 28 ↦ (134226305 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134226305 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises302
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨310, by decide⟩ = (fun j : Fin 28 ↦ (134226400 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134226400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises175
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨311, by decide⟩ = (fun j : Fin 28 ↦ (134226431 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (ℕ)) = (fun j : Fin 28 ↦ (134226431 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises571
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨312, by decide⟩ = (fun j : Fin 28 ↦ (134226912 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.DoubledDiscreteReals.Space)) = (fun j : Fin 28 ↦ (134226912 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises189
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨313, by decide⟩ = (fun j : Fin 28 ↦ (134226943 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134226943 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises598
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨314, by decide⟩ = (fun j : Fin 28 ↦ (134226944 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134226944 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises13
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨283, by decide⟩ = (fun j : Fin 28 ↦ (134226945 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (134226945 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises206
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨284, by decide⟩ = (fun j : Fin 28 ↦ (134226947 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134226947 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises336
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨285, by decide⟩ = (fun j : Fin 28 ↦ (134226951 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134226951 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises376
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨286, by decide⟩ = (fun j : Fin 28 ↦ (134226975 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134226975 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises439
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨287, by decide⟩ = (fun j : Fin 28 ↦ (134227040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLexicographicProduct) × (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134227040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises122
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨288, by decide⟩ = (fun j : Fin 28 ↦ (134227071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134227071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises484
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨289, by decide⟩ = (fun j : Fin 28 ↦ (134227072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises53
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨290, by decide⟩ = (fun j : Fin 28 ↦ (134227073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises253
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨291, by decide⟩ = (fun j : Fin 28 ↦ (134227168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134227168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises145
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨292, by decide⟩ = (fun j : Fin 28 ↦ (134227199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134227199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises508
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨293, by decide⟩ = (fun j : Fin 28 ↦ (134227328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227328 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises82
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨294, by decide⟩ = (fun j : Fin 28 ↦ (134227329 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227329 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises290
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨295, by decide⟩ = (fun j : Fin 28 ↦ (134227424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134227424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises159
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨296, by decide⟩ = (fun j : Fin 28 ↦ (134227455 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (134227455 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises524
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨297, by decide⟩ = (fun j : Fin 28 ↦ (134227936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134227936 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises175
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨298, by decide⟩ = (fun j : Fin 28 ↦ (134227967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.Butterfly) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227967 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises561
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨299, by decide⟩ = (fun j : Fin 28 ↦ (134228992 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨315, by decide⟩ = (fun j : Fin 28 ↦ (134226945 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (134226945 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises226
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨316, by decide⟩ = (fun j : Fin 28 ↦ (134226947 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134226947 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises357
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨317, by decide⟩ = (fun j : Fin 28 ↦ (134226951 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) × (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134226951 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises398
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨318, by decide⟩ = (fun j : Fin 28 ↦ (134226959 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.DeletedRadius))) = (fun j : Fin 28 ↦ (134226959 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises427
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨319, by decide⟩ = (fun j : Fin 28 ↦ (134226975 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.DeletedRadius)) = (fun j : Fin 28 ↦ (134226975 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises481
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨320, by decide⟩ = (fun j : Fin 28 ↦ (134226976 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.Niemytzki)))) = (fun j : Fin 28 ↦ (134226976 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises114
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨321, by decide⟩ = (fun j : Fin 28 ↦ (134226991 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134226991 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises452
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨322, by decide⟩ = (fun j : Fin 28 ↦ (134227007 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134227007 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises507
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨323, by decide⟩ = (fun j : Fin 28 ↦ (134227040 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLexicographicProduct) × (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134227040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises142
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨324, by decide⟩ = (fun j : Fin 28 ↦ (134227071 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134227071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises536
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨325, by decide⟩ = (fun j : Fin 28 ↦ (134227072 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises55
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨326, by decide⟩ = (fun j : Fin 28 ↦ (134227073 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises274
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨327, by decide⟩ = (fun j : Fin 28 ↦ (134227168 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134227168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises165
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨328, by decide⟩ = (fun j : Fin 28 ↦ (134227199 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134227199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises560
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨329, by decide⟩ = (fun j : Fin 28 ↦ (134227328 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227328 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises84
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨330, by decide⟩ = (fun j : Fin 28 ↦ (134227329 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227329 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises311
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨331, by decide⟩ = (fun j : Fin 28 ↦ (134227424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.LongRay) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134227424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises179
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨332, by decide⟩ = (fun j : Fin 28 ↦ (134227455 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (134227455 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises576
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨333, by decide⟩ = (fun j : Fin 28 ↦ (134227936 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134227936 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises195
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨334, by decide⟩ = (fun j : Fin 28 ↦ (134227967 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.Butterfly) (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134227967 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises613
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨335, by decide⟩ = (fun j : Fin 28 ↦ (134228992 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((TopologyByExample.CircleTwoOrigins) × (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (134228992 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises21
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨300, by decide⟩ = (fun j : Fin 28 ↦ (134228993 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.AlexandroffSquare)) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval))) = (fun j : Fin 28 ↦ (134228993 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises214
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨301, by decide⟩ = (fun j : Fin 28 ↦ (134228995 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LineWithOrigins ℕ) ((TopologyByExample.CircleTwoOrigins) × (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (134228995 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises347
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨302, by decide⟩ = (fun j : Fin 28 ↦ (134229088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134229088 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises126
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨303, by decide⟩ = (fun j : Fin 28 ↦ (134229120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) = (fun j : Fin 28 ↦ (134229120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises57
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨304, by decide⟩ = (fun j : Fin 28 ↦ (134229121 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134229121 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises260
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨305, by decide⟩ = (fun j : Fin 28 ↦ (134229216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134229216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises147
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨306, by decide⟩ = (fun j : Fin 28 ↦ (134229376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)))) = (fun j : Fin 28 ↦ (134229376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises85
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨307, by decide⟩ = (fun j : Fin 28 ↦ (134229377 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134229377 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises296
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨308, by decide⟩ = (fun j : Fin 28 ↦ (134229472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134229472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises161
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨309, by decide⟩ = (fun j : Fin 28 ↦ (134229984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) = (fun j : Fin 28 ↦ (134229984 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises177
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨310, by decide⟩ = (fun j : Fin 28 ↦ (134233088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.InterlockingInterval) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233088 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises34
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨311, by decide⟩ = (fun j : Fin 28 ↦ (134233089 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134233089 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises232
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨312, by decide⟩ = (fun j : Fin 28 ↦ (134233091 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233091 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises353
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨313, by decide⟩ = (fun j : Fin 28 ↦ (134233095 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233095 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises382
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨314, by decide⟩ = (fun j : Fin 28 ↦ (134233119 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233119 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises443
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨315, by decide⟩ = (fun j : Fin 28 ↦ (134233184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134233184 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises132
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨316, by decide⟩ = (fun j : Fin 28 ↦ (134233215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134233215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises489
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨317, by decide⟩ = (fun j : Fin 28 ↦ (134233216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)))) = (fun j : Fin 28 ↦ (134233216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises66
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨318, by decide⟩ = (fun j : Fin 28 ↦ (134233217 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare)) (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134233217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises271
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨319, by decide⟩ = (fun j : Fin 28 ↦ (134233312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134233312 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises150
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨320, by decide⟩ = (fun j : Fin 28 ↦ (134233343 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ConeLexicographicSquare) = (fun j : Fin 28 ↦ (134233343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises511
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨321, by decide⟩ = (fun j : Fin 28 ↦ (134233472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)))) = (fun j : Fin 28 ↦ (134233472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises93
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨322, by decide⟩ = (fun j : Fin 28 ↦ (134233473 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (OnePoint TopologyByExample.OpenLongRay)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233473 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises306
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨323, by decide⟩ = (fun j : Fin 28 ↦ (134233568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134233568 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises164
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨324, by decide⟩ = (fun j : Fin 28 ↦ (134233599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint TopologyByExample.OpenLongRay) = (fun j : Fin 28 ↦ (134233599 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises527
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨325, by decide⟩ = (fun j : Fin 28 ↦ (134234080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134234080 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises183
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨326, by decide⟩ = (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨336, by decide⟩ = (fun j : Fin 28 ↦ (134228993 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.AlexandroffSquare)) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval))) = (fun j : Fin 28 ↦ (134228993 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises234
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨337, by decide⟩ = (fun j : Fin 28 ↦ (134228995 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LineWithOrigins ℕ) ((TopologyByExample.CircleTwoOrigins) × (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (134228995 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises368
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨338, by decide⟩ = (fun j : Fin 28 ↦ (134229024 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteTailBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki)))) = (fun j : Fin 28 ↦ (134229024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises118
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨339, by decide⟩ = (fun j : Fin 28 ↦ (134229088 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134229088 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises146
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨340, by decide⟩ = (fun j : Fin 28 ↦ (134229120 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) = (fun j : Fin 28 ↦ (134229120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises59
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨341, by decide⟩ = (fun j : Fin 28 ↦ (134229121 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134229121 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises281
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨342, by decide⟩ = (fun j : Fin 28 ↦ (134229216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134229216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises167
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨343, by decide⟩ = (fun j : Fin 28 ↦ (134229376 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)))) = (fun j : Fin 28 ↦ (134229376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises87
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨344, by decide⟩ = (fun j : Fin 28 ↦ (134229377 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134229377 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises317
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨345, by decide⟩ = (fun j : Fin 28 ↦ (134229472 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134229472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises181
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨346, by decide⟩ = (fun j : Fin 28 ↦ (134229984 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) = (fun j : Fin 28 ↦ (134229984 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises197
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨347, by decide⟩ = (fun j : Fin 28 ↦ (134233088 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.InterlockingInterval) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233088 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises35
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨348, by decide⟩ = (fun j : Fin 28 ↦ (134233089 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134233089 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises253
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨349, by decide⟩ = (fun j : Fin 28 ↦ (134233091 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CircleTwoOrigins) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233091 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises374
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨350, by decide⟩ = (fun j : Fin 28 ↦ (134233095 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DoubleOriginPlane) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233095 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises404
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨351, by decide⟩ = (fun j : Fin 28 ↦ (134233103 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (134233103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises431
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨352, by decide⟩ = (fun j : Fin 28 ↦ (134233119 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233119 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises485
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨353, by decide⟩ = (fun j : Fin 28 ↦ (134233120 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.IndiscreteLoopBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki)))) = (fun j : Fin 28 ↦ (134233120 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises124
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨354, by decide⟩ = (fun j : Fin 28 ↦ (134233135 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134233135 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises456
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨355, by decide⟩ = (fun j : Fin 28 ↦ (134233151 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134233151 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises511
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨356, by decide⟩ = (fun j : Fin 28 ↦ (134233184 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134233184 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises152
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨357, by decide⟩ = (fun j : Fin 28 ↦ (134233215 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134233215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises541
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨358, by decide⟩ = (fun j : Fin 28 ↦ (134233216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤)))) = (fun j : Fin 28 ↦ (134233216 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises68
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨359, by decide⟩ = (fun j : Fin 28 ↦ (134233217 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare)) (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134233217 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises292
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨360, by decide⟩ = (fun j : Fin 28 ↦ (134233312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134233312 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises170
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨361, by decide⟩ = (fun j : Fin 28 ↦ (134233343 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ConeLexicographicSquare) = (fun j : Fin 28 ↦ (134233343 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises563
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨362, by decide⟩ = (fun j : Fin 28 ↦ (134233472 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)))) = (fun j : Fin 28 ↦ (134233472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises95
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨363, by decide⟩ = (fun j : Fin 28 ↦ (134233473 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (OnePoint TopologyByExample.OpenLongRay)) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134233473 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises327
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨364, by decide⟩ = (fun j : Fin 28 ↦ (134233568 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134233568 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises184
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨365, by decide⟩ = (fun j : Fin 28 ↦ (134233599 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint TopologyByExample.OpenLongRay) = (fun j : Fin 28 ↦ (134233599 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises579
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨366, by decide⟩ = (fun j : Fin 28 ↦ (134234080 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134234080 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises203
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨367, by decide⟩ = (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises5
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨327, by decide⟩ = (fun j : Fin 28 ↦ (134242305 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (PrimeSpectrum ℤ)) = (fun j : Fin 28 ↦ (134242305 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises194
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨328, by decide⟩ = (fun j : Fin 28 ↦ (134242400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134242400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises116
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨329, by decide⟩ = (fun j : Fin 28 ↦ (134242432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134242432 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises49
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨330, by decide⟩ = (fun j : Fin 28 ↦ (134242433 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134242433 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises246
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨331, by decide⟩ = (fun j : Fin 28 ↦ (134242528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134242528 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises142
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨332, by decide⟩ = (fun j : Fin 28 ↦ (134242688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134242688 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises78
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨333, by decide⟩ = (fun j : Fin 28 ↦ (134242689 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134242689 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises283
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨334, by decide⟩ = (fun j : Fin 28 ↦ (134242784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134242784 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises156
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨335, by decide⟩ = (fun j : Fin 28 ↦ (134243296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134243296 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises170
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨336, by decide⟩ = (fun j : Fin 28 ↦ (134245376 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨368, by decide⟩ = (fun j : Fin 28 ↦ (134242305 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (PrimeSpectrum ℤ)) = (fun j : Fin 28 ↦ (134242305 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises214
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨369, by decide⟩ = (fun j : Fin 28 ↦ (134242336 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134242336 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises107
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨370, by decide⟩ = (fun j : Fin 28 ↦ (134242400 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134242400 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises136
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨371, by decide⟩ = (fun j : Fin 28 ↦ (134242432 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134242432 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises51
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨372, by decide⟩ = (fun j : Fin 28 ↦ (134242433 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134242433 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises267
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨373, by decide⟩ = (fun j : Fin 28 ↦ (134242528 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134242528 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises162
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨374, by decide⟩ = (fun j : Fin 28 ↦ (134242688 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134242688 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises80
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨375, by decide⟩ = (fun j : Fin 28 ↦ (134242689 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (ℕ × Prop)) = (fun j : Fin 28 ↦ (134242689 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises304
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨376, by decide⟩ = (fun j : Fin 28 ↦ (134242784 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134242784 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises176
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨377, by decide⟩ = (fun j : Fin 28 ↦ (134243296 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134243296 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises190
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨378, by decide⟩ = (fun j : Fin 28 ↦ (134245376 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (134245376 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises25
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨337, by decide⟩ = (fun j : Fin 28 ↦ (134245377 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.AlexandroffSquare)) ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly))) = (fun j : Fin 28 ↦ (134245377 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises217
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨338, by decide⟩ = (fun j : Fin 28 ↦ (134245472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises128
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨339, by decide⟩ = (fun j : Fin 28 ↦ (134245504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134245504 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises60
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨340, by decide⟩ = (fun j : Fin 28 ↦ (134245505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.IntegerBroom)) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises263
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨341, by decide⟩ = (fun j : Fin 28 ↦ (134245600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises148
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨342, by decide⟩ = (fun j : Fin 28 ↦ (134245760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) = (fun j : Fin 28 ↦ (134245760 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises87
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨343, by decide⟩ = (fun j : Fin 28 ↦ (134245761 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134245761 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises297
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨344, by decide⟩ = (fun j : Fin 28 ↦ (134245856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134245856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises162
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨345, by decide⟩ = (fun j : Fin 28 ↦ (134246368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134246368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises178
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨346, by decide⟩ = (fun j : Fin 28 ↦ (134249472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.CircleTwoOrigins)) = (fun j : Fin 28 ↦ (134249472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises38
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨347, by decide⟩ = (fun j : Fin 28 ↦ (134249568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134249568 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises134
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨348, by decide⟩ = (fun j : Fin 28 ↦ (134249600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension (TopologyByExample.InterlockingInterval))) = (fun j : Fin 28 ↦ (134249600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises69
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨349, by decide⟩ = (fun j : Fin 28 ↦ (134249696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134249696 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises151
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨350, by decide⟩ = (fun j : Fin 28 ↦ (134249856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134249856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises95
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨351, by decide⟩ = (fun j : Fin 28 ↦ (134249952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134249952 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises165
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨352, by decide⟩ = (fun j : Fin 28 ↦ (134250464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134250464 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises184
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨353, by decide⟩ = (fun j : Fin 28 ↦ (134275072 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨379, by decide⟩ = (fun j : Fin 28 ↦ (134245377 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.AlexandroffSquare)) ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly))) = (fun j : Fin 28 ↦ (134245377 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises237
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨380, by decide⟩ = (fun j : Fin 28 ↦ (134245408 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space)) = (fun j : Fin 28 ↦ (134245408 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises120
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨381, by decide⟩ = (fun j : Fin 28 ↦ (134245472 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises148
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨382, by decide⟩ = (fun j : Fin 28 ↦ (134245504 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134245504 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises62
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨383, by decide⟩ = (fun j : Fin 28 ↦ (134245505 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (TopologyByExample.IntegerBroom)) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises284
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨384, by decide⟩ = (fun j : Fin 28 ↦ (134245600 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134245600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises168
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨385, by decide⟩ = (fun j : Fin 28 ↦ (134245760 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) = (fun j : Fin 28 ↦ (134245760 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises89
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨386, by decide⟩ = (fun j : Fin 28 ↦ (134245761 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134245761 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises318
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨387, by decide⟩ = (fun j : Fin 28 ↦ (134245856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134245856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises182
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨388, by decide⟩ = (fun j : Fin 28 ↦ (134246368 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134246368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises198
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨389, by decide⟩ = (fun j : Fin 28 ↦ (134249472 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.CircleTwoOrigins)) = (fun j : Fin 28 ↦ (134249472 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises39
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨390, by decide⟩ = (fun j : Fin 28 ↦ (134249504 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space)) = (fun j : Fin 28 ↦ (134249504 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises126
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨391, by decide⟩ = (fun j : Fin 28 ↦ (134249568 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134249568 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises154
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨392, by decide⟩ = (fun j : Fin 28 ↦ (134249600 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension (TopologyByExample.InterlockingInterval))) = (fun j : Fin 28 ↦ (134249600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises71
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨393, by decide⟩ = (fun j : Fin 28 ↦ (134249696 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134249696 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises171
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨394, by decide⟩ = (fun j : Fin 28 ↦ (134249856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134249856 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises97
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨395, by decide⟩ = (fun j : Fin 28 ↦ (134249952 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134249952 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises185
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨396, by decide⟩ = (fun j : Fin 28 ↦ (134250464 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.Butterfly)) = (fun j : Fin 28 ↦ (134250464 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises204
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨397, by decide⟩ = (fun j : Fin 28 ↦ (134275072 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134275072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises7
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨354, by decide⟩ = (fun j : Fin 28 ↦ (134275073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134275073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises198
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨355, by decide⟩ = (fun j : Fin 28 ↦ (134275075 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (134275075 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises324
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨356, by decide⟩ = (fun j : Fin 28 ↦ (134275079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.DoubleOriginPlane)) = (fun j : Fin 28 ↦ (134275079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises369
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨357, by decide⟩ = (fun j : Fin 28 ↦ (134275103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (Bool)) = (fun j : Fin 28 ↦ (134275103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises432
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨358, by decide⟩ = (fun j : Fin 28 ↦ (134275168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134275168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises118
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨359, by decide⟩ = (fun j : Fin 28 ↦ (134275199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134275199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises478
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨360, by decide⟩ = (fun j : Fin 28 ↦ (134275200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.ContinuumCube) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134275200 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises51
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨361, by decide⟩ = (fun j : Fin 28 ↦ (134275201 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275201 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises250
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨362, by decide⟩ = (fun j : Fin 28 ↦ (134275296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134275296 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises143
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨363, by decide⟩ = (fun j : Fin 28 ↦ (134275327 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134275327 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises505
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨364, by decide⟩ = (fun j : Fin 28 ↦ (134275456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275456 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises80
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨365, by decide⟩ = (fun j : Fin 28 ↦ (134275457 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275457 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises287
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨366, by decide⟩ = (fun j : Fin 28 ↦ (134275552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134275552 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises157
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨367, by decide⟩ = (fun j : Fin 28 ↦ (134275583 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134275583 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises521
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨368, by decide⟩ = (fun j : Fin 28 ↦ (134276064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithDiscreteTopology ℝ) ⊕ (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134276064 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises172
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨369, by decide⟩ = (fun j : Fin 28 ↦ (134276095 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (ℕ)) = (fun j : Fin 28 ↦ (134276095 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises549
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨370, by decide⟩ = (fun j : Fin 28 ↦ (134278144 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨398, by decide⟩ = (fun j : Fin 28 ↦ (134275073 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134275073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises218
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨399, by decide⟩ = (fun j : Fin 28 ↦ (134275075 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (134275075 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises345
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨400, by decide⟩ = (fun j : Fin 28 ↦ (134275079 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.DoubleOriginPlane)) = (fun j : Fin 28 ↦ (134275079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises391
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨401, by decide⟩ = (fun j : Fin 28 ↦ (134275087 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((TopologyByExample.DeletedRadius) × (Bool))) = (fun j : Fin 28 ↦ (134275087 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises418
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨402, by decide⟩ = (fun j : Fin 28 ↦ (134275103 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedRadius) × (Bool)) = (fun j : Fin 28 ↦ (134275103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises474
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨403, by decide⟩ = (fun j : Fin 28 ↦ (134275104 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134275104 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises109
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨404, by decide⟩ = (fun j : Fin 28 ↦ (134275119 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) ⊕ ((Bool) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134275119 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises445
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨405, by decide⟩ = (fun j : Fin 28 ↦ (134275135 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) ⊕ ((Bool) × (TopologyByExample.Niemytzki))) = (fun j : Fin 28 ↦ (134275135 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises501
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨406, by decide⟩ = (fun j : Fin 28 ↦ (134275168 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.DeletedIntegerContinuum.Space) ⊕ (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134275168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises138
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨407, by decide⟩ = (fun j : Fin 28 ↦ (134275199 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134275199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises530
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨408, by decide⟩ = (fun j : Fin 28 ↦ (134275200 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.ContinuumCube) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134275200 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises53
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨409, by decide⟩ = (fun j : Fin 28 ↦ (134275201 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275201 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises271
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨410, by decide⟩ = (fun j : Fin 28 ↦ (134275296 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134275296 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises163
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨411, by decide⟩ = (fun j : Fin 28 ↦ (134275327 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134275327 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises557
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨412, by decide⟩ = (fun j : Fin 28 ↦ (134275456 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275456 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises82
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨413, by decide⟩ = (fun j : Fin 28 ↦ (134275457 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (Topology.WithUpper (Icc (0 : ℝ) 1))) = (fun j : Fin 28 ↦ (134275457 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises308
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨414, by decide⟩ = (fun j : Fin 28 ↦ (134275552 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134275552 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises177
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨415, by decide⟩ = (fun j : Fin 28 ↦ (134275583 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134275583 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises573
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨416, by decide⟩ = (fun j : Fin 28 ↦ (134276064 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithDiscreteTopology ℝ) ⊕ (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134276064 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises192
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨417, by decide⟩ = (fun j : Fin 28 ↦ (134276095 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Butterfly) × (ℕ)) = (fun j : Fin 28 ↦ (134276095 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises601
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨418, by decide⟩ = (fun j : Fin 28 ↦ (134278144 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.LineWithOrigins ℕ)) = (fun j : Fin 28 ↦ (134278144 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises29
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨371, by decide⟩ = (fun j : Fin 28 ↦ (134278145 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly)) (TopologyByExample.LineWithOrigins ℕ)) = (fun j : Fin 28 ↦ (134278145 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises227
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨372, by decide⟩ = (fun j : Fin 28 ↦ (134278147 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Telophase) = (fun j : Fin 28 ↦ (134278147 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises349
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨373, by decide⟩ = (fun j : Fin 28 ↦ (134282240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134282240 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises41
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨374, by decide⟩ = (fun j : Fin 28 ↦ (134282241 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OverlappingInterval) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (134282241 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises236
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨375, by decide⟩ = (fun j : Fin 28 ↦ (134282243 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (134282243 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises355
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨376, by decide⟩ = (fun j : Fin 28 ↦ (134282247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DoubleOriginPlane) = (fun j : Fin 28 ↦ (134282247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises384
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨377, by decide⟩ = (fun j : Fin 28 ↦ (134282271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.HalfDisc) = (fun j : Fin 28 ↦ (134282271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises445
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨378, by decide⟩ = (fun j : Fin 28 ↦ (134282336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134282336 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises136
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨379, by decide⟩ = (fun j : Fin 28 ↦ (134282367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Niemytzki) = (fun j : Fin 28 ↦ (134282367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises491
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨380, by decide⟩ = (fun j : Fin 28 ↦ (134282368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134282368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises71
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨381, by decide⟩ = (fun j : Fin 28 ↦ (134282369 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.CircleTwoOrigins)) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134282369 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises274
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨382, by decide⟩ = (fun j : Fin 28 ↦ (134282464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134282464 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises152
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨383, by decide⟩ = (fun j : Fin 28 ↦ (134282495 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Helly.Space) = (fun j : Fin 28 ↦ (134282495 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises512
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨384, by decide⟩ = (fun j : Fin 28 ↦ (134282624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (ℝ × WithTopology Bool ⊤))) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134282624 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises97
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨385, by decide⟩ = (fun j : Fin 28 ↦ (134282625 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134282625 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises308
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨386, by decide⟩ = (fun j : Fin 28 ↦ (134282720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLine) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134282720 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises166
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨387, by decide⟩ = (fun j : Fin 28 ↦ (134282751 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (134282751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises528
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨388, by decide⟩ = (fun j : Fin 28 ↦ (134283232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (134283232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises185
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨389, by decide⟩ = (fun j : Fin 28 ↦ (134283263 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Butterfly) = (fun j : Fin 28 ↦ (134283263 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises568
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨390, by decide⟩ = (fun j : Fin 28 ↦ (134415361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134415361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises203
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨391, by decide⟩ = (fun j : Fin 28 ↦ (134415489 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (TopologyByExample.CollapsedErdosInfinity)) = (fun j : Fin 28 ↦ (134415489 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises252
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨392, by decide⟩ = (fun j : Fin 28 ↦ (134415745 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AttachedDispersionFan) = (fun j : Fin 28 ↦ (134415745 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises289
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨393, by decide⟩ = (fun j : Fin 28 ↦ (134480896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨419, by decide⟩ = (fun j : Fin 28 ↦ (134278145 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge ((TopologyByExample.OverlappingInterval) × (TopologyByExample.Butterfly)) (TopologyByExample.LineWithOrigins ℕ)) = (fun j : Fin 28 ↦ (134278145 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises247
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨420, by decide⟩ = (fun j : Fin 28 ↦ (134278147 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Telophase) = (fun j : Fin 28 ↦ (134278147 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises370
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨421, by decide⟩ = (fun j : Fin 28 ↦ (134282240 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (ℝ × WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134282240 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises43
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨422, by decide⟩ = (fun j : Fin 28 ↦ (134282241 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OverlappingInterval) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (134282241 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises257
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨423, by decide⟩ = (fun j : Fin 28 ↦ (134282243 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (134282243 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises376
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨424, by decide⟩ = (fun j : Fin 28 ↦ (134282247 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DoubleOriginPlane) = (fun j : Fin 28 ↦ (134282247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises406
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨425, by decide⟩ = (fun j : Fin 28 ↦ (134282255 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) (TopologyByExample.HalfDisc)) = (fun j : Fin 28 ↦ (134282255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises433
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨426, by decide⟩ = (fun j : Fin 28 ↦ (134282271 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.HalfDisc) = (fun j : Fin 28 ↦ (134282271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises487
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨427, by decide⟩ = (fun j : Fin 28 ↦ (134282272 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) × (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134282272 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises128
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨428, by decide⟩ = (fun j : Fin 28 ↦ (134282287 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.BernsteinNiemytzkiCorkscrew.Space) = (fun j : Fin 28 ↦ (134282287 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises458
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨429, by decide⟩ = (fun j : Fin 28 ↦ (134282303 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) = (fun j : Fin 28 ↦ (134282303 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises513
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨430, by decide⟩ = (fun j : Fin 28 ↦ (134282336 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) × (TopologyByExample.Niemytzki)) = (fun j : Fin 28 ↦ (134282336 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises156
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨431, by decide⟩ = (fun j : Fin 28 ↦ (134282367 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Niemytzki) = (fun j : Fin 28 ↦ (134282367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises543
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨432, by decide⟩ = (fun j : Fin 28 ↦ (134282368 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134282368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises73
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨433, by decide⟩ = (fun j : Fin 28 ↦ (134282369 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.CircleTwoOrigins)) (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134282369 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises295
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨434, by decide⟩ = (fun j : Fin 28 ↦ (134282464 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134282464 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises172
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨435, by decide⟩ = (fun j : Fin 28 ↦ (134282495 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Helly.Space) = (fun j : Fin 28 ↦ (134282495 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises564
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨436, by decide⟩ = (fun j : Fin 28 ↦ (134282624 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (ℕ → (ℝ × WithTopology Bool ⊤))) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134282624 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises99
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨437, by decide⟩ = (fun j : Fin 28 ↦ (134282625 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) (TopologyByExample.LongLine)) = (fun j : Fin 28 ↦ (134282625 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises329
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨438, by decide⟩ = (fun j : Fin 28 ↦ (134282720 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLine) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134282720 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises186
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨439, by decide⟩ = (fun j : Fin 28 ↦ (134282751 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (134282751 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises580
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨440, by decide⟩ = (fun j : Fin 28 ↦ (134283232 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (134283232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises205
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨441, by decide⟩ = (fun j : Fin 28 ↦ (134283263 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Butterfly) = (fun j : Fin 28 ↦ (134283263 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises620
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨442, by decide⟩ = (fun j : Fin 28 ↦ (134415361 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134415361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises223
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨443, by decide⟩ = (fun j : Fin 28 ↦ (134415489 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (TopologyByExample.CollapsedErdosInfinity)) = (fun j : Fin 28 ↦ (134415489 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises273
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨444, by decide⟩ = (fun j : Fin 28 ↦ (134415745 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.AttachedDispersionFan) = (fun j : Fin 28 ↦ (134415745 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises310
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨445, by decide⟩ = (fun j : Fin 28 ↦ (134480896 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134480896 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises11
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨394, by decide⟩ = (fun j : Fin 28 ↦ (134480897 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LeftRay) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134480897 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises202
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨395, by decide⟩ = (fun j : Fin 28 ↦ (134480899 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134480899 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises330
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨396, by decide⟩ = (fun j : Fin 28 ↦ (134480928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134480928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises104
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨397, by decide⟩ = (fun j : Fin 28 ↦ (134482944 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨446, by decide⟩ = (fun j : Fin 28 ↦ (134480897 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LeftRay) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134480897 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises222
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨447, by decide⟩ = (fun j : Fin 28 ↦ (134480899 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134480899 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises351
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨448, by decide⟩ = (fun j : Fin 28 ↦ (134480928 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.HewittCondensedCorkscrew.Space) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134480928 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises112
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨449, by decide⟩ = (fun j : Fin 28 ↦ (134482944 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.KhalimskyLine) × ((WithTopology (ℕ) ⊤) × (TopologyByExample.IntegerBroom))) = (fun j : Fin 28 ↦ (134482944 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises19
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨398, by decide⟩ = (fun j : Fin 28 ↦ (134482945 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (134482945 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises212
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨399, by decide⟩ = (fun j : Fin 28 ↦ (134483072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134483072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises56
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨400, by decide⟩ = (fun j : Fin 28 ↦ (134483073 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IntegerBroom) = (fun j : Fin 28 ↦ (134483073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises256
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨401, by decide⟩ = (fun j : Fin 28 ↦ (134483328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((ℚ) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134483328 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises84
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨402, by decide⟩ = (fun j : Fin 28 ↦ (134483329 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134483329 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises292
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨403, by decide⟩ = (fun j : Fin 28 ↦ (134487040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (134487040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises32
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨404, by decide⟩ = (fun j : Fin 28 ↦ (134487041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134487041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises230
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨405, by decide⟩ = (fun j : Fin 28 ↦ (134487168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134487168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises65
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨406, by decide⟩ = (fun j : Fin 28 ↦ (134487169 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134487169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises270
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨407, by decide⟩ = (fun j : Fin 28 ↦ (134487424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (134487424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises92
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨408, by decide⟩ = (fun j : Fin 28 ↦ (134487425 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.ClosedInfiniteBroom)) = (fun j : Fin 28 ↦ (134487425 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises305
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨409, by decide⟩ = (fun j : Fin 28 ↦ (134489088 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨450, by decide⟩ = (fun j : Fin 28 ↦ (134482945 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.KhalimskyLine)) = (fun j : Fin 28 ↦ (134482945 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises232
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨451, by decide⟩ = (fun j : Fin 28 ↦ (134483072 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134483072 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises58
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨452, by decide⟩ = (fun j : Fin 28 ↦ (134483073 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.IntegerBroom) = (fun j : Fin 28 ↦ (134483073 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises277
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨453, by decide⟩ = (fun j : Fin 28 ↦ (134483328 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((ℚ) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134483328 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises86
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨454, by decide⟩ = (fun j : Fin 28 ↦ (134483329 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ)) = (fun j : Fin 28 ↦ (134483329 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises313
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨455, by decide⟩ = (fun j : Fin 28 ↦ (134487040 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IntegerBroom) × (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (134487040 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises33
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨456, by decide⟩ = (fun j : Fin 28 ↦ (134487041 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℝ) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134487041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises251
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨457, by decide⟩ = (fun j : Fin 28 ↦ (134487168 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℝ) ⊤) × (TopologyByExample.IntegerBroom)) = (fun j : Fin 28 ↦ (134487168 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises67
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨458, by decide⟩ = (fun j : Fin 28 ↦ (134487169 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.AlexandroffSquare)) = (fun j : Fin 28 ↦ (134487169 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises291
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨459, by decide⟩ = (fun j : Fin 28 ↦ (134487424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.ClosedInfiniteBroom) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (134487424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises94
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨460, by decide⟩ = (fun j : Fin 28 ↦ (134487425 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.ClosedInfiniteBroom)) = (fun j : Fin 28 ↦ (134487425 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises326
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨461, by decide⟩ = (fun j : Fin 28 ↦ (134489088 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134489088 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises15
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨410, by decide⟩ = (fun j : Fin 28 ↦ (134489089 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (TopologyByExample.LeftRay)) = (fun j : Fin 28 ↦ (134489089 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises208
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨411, by decide⟩ = (fun j : Fin 28 ↦ (134489091 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RealsCocountablePoint) = (fun j : Fin 28 ↦ (134489091 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises340
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨412, by decide⟩ = (fun j : Fin 28 ↦ (134491136 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨462, by decide⟩ = (fun j : Fin 28 ↦ (134489089 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) × (TopologyByExample.LeftRay)) = (fun j : Fin 28 ↦ (134489089 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises228
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨463, by decide⟩ = (fun j : Fin 28 ↦ (134489091 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RealsCocountablePoint) = (fun j : Fin 28 ↦ (134489091 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises361
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨464, by decide⟩ = (fun j : Fin 28 ↦ (134491136 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.ClosedExtension (Unit ⊕ WithTopology Bool ⊤)) (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℕ) ⊤)))) = (fun j : Fin 28 ↦ (134491136 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises23
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨413, by decide⟩ = (fun j : Fin 28 ↦ (134491264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134491264 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises59
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨414, by decide⟩ = (fun j : Fin 28 ↦ (134491265 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134491265 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises262
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨415, by decide⟩ = (fun j : Fin 28 ↦ (134491520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤))) (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)))) = (fun j : Fin 28 ↦ (134491520 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises86
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨416, by decide⟩ = (fun j : Fin 28 ↦ (134495232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℝ) ⊤))) (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134495232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises36
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨417, by decide⟩ = (fun j : Fin 28 ↦ (134495233 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OverlappingInterval) (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare))) = (fun j : Fin 28 ↦ (134495233 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises234
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨418, by decide⟩ = (fun j : Fin 28 ↦ (134495360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (134495360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises68
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨419, by decide⟩ = (fun j : Fin 28 ↦ (134495361 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134495361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises273
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨420, by decide⟩ = (fun j : Fin 28 ↦ (134495616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134495616 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises94
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨421, by decide⟩ = (fun j : Fin 28 ↦ (134495617 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134495617 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises307
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨422, by decide⟩ = (fun j : Fin 28 ↦ (134507520 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨465, by decide⟩ = (fun j : Fin 28 ↦ (134491264 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134491264 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises61
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨466, by decide⟩ = (fun j : Fin 28 ↦ (134491265 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134491265 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises283
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨467, by decide⟩ = (fun j : Fin 28 ↦ (134491520 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤))) (TopologyByExample.ClosedExtension (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)))) = (fun j : Fin 28 ↦ (134491520 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises88
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨468, by decide⟩ = (fun j : Fin 28 ↦ (134495232 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension ((TopologyByExample.ConeLexicographicSquare) × (WithTopology (ℝ) ⊤))) (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134495232 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises37
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨469, by decide⟩ = (fun j : Fin 28 ↦ (134495233 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OverlappingInterval) (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare))) = (fun j : Fin 28 ↦ (134495233 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises255
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨470, by decide⟩ = (fun j : Fin 28 ↦ (134495360 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((TopologyByExample.Gao.Space) × (WithTopology (ℝ) ⊤))) = (fun j : Fin 28 ↦ (134495360 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises70
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨471, by decide⟩ = (fun j : Fin 28 ↦ (134495361 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134495361 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises294
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨472, by decide⟩ = (fun j : Fin 28 ↦ (134495616 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ((OnePoint TopologyByExample.OpenLongRay) × (WithTopology (ℕ) ⊤))) = (fun j : Fin 28 ↦ (134495616 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises96
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨473, by decide⟩ = (fun j : Fin 28 ↦ (134495617 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134495617 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises328
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨474, by decide⟩ = (fun j : Fin 28 ↦ (134507520 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.Pseudocircle)) = (fun j : Fin 28 ↦ (134507520 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises27
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨423, by decide⟩ = (fun j : Fin 28 ↦ (134507521 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (PrimeSpectrum ℤ) = (fun j : Fin 28 ↦ (134507521 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises219
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨424, by decide⟩ = (fun j : Fin 28 ↦ (134507648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134507648 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises62
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨425, by decide⟩ = (fun j : Fin 28 ↦ (134507649 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (PrimeSpectrum ℤ)) = (fun j : Fin 28 ↦ (134507649 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises265
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨426, by decide⟩ = (fun j : Fin 28 ↦ (134507904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕ) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134507904 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises89
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨427, by decide⟩ = (fun j : Fin 28 ↦ (134507905 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕ) = (fun j : Fin 28 ↦ (134507905 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises299
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨428, by decide⟩ = (fun j : Fin 28 ↦ (134511616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube))) (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134511616 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises39
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨429, by decide⟩ = (fun j : Fin 28 ↦ (134511744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube))) = (fun j : Fin 28 ↦ (134511744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises70
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨430, by decide⟩ = (fun j : Fin 28 ↦ (134512000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongLine))) = (fun j : Fin 28 ↦ (134512000 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises96
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨431, by decide⟩ = (fun j : Fin 28 ↦ (134544384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.InterlockingInterval) = (fun j : Fin 28 ↦ (134544384 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises43
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨432, by decide⟩ = (fun j : Fin 28 ↦ (134544385 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OverlappingInterval) = (fun j : Fin 28 ↦ (134544385 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises238
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨433, by decide⟩ = (fun j : Fin 28 ↦ (134544387 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (CofiniteTopology ℝ) = (fun j : Fin 28 ↦ (134544387 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises356
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨434, by decide⟩ = (fun j : Fin 28 ↦ (134544512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (134544512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises72
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨435, by decide⟩ = (fun j : Fin 28 ↦ (134544513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134544513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises275
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨436, by decide⟩ = (fun j : Fin 28 ↦ (134544768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper (Icc (0 : ℝ) 1)) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134544768 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises99
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨437, by decide⟩ = (fun j : Fin 28 ↦ (134544769 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper (Icc (0 : ℝ) 1)) = (fun j : Fin 28 ↦ (134544769 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises310
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨438, by decide⟩ = (fun j : Fin 28 ↦ (134573440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134573440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises90
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨439, by decide⟩ = (fun j : Fin 28 ↦ (134677505 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134677505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises204
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨440, by decide⟩ = (fun j : Fin 28 ↦ (134679681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) = (fun j : Fin 28 ↦ (134679681 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises258
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨441, by decide⟩ = (fun j : Fin 28 ↦ (134679937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ℚ) = (fun j : Fin 28 ↦ (134679937 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises294
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨442, by decide⟩ = (fun j : Fin 28 ↦ (134704129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (ℕ → Bool)) = (fun j : Fin 28 ↦ (134704129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises223
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨443, by decide⟩ = (fun j : Fin 28 ↦ (134742019 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) ⊕ (ℚ)) = (fun j : Fin 28 ↦ (134742019 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises314
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨444, by decide⟩ = (fun j : Fin 28 ↦ (134742023 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Gustin)) = (fun j : Fin 28 ↦ (134742023 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises360
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨445, by decide⟩ = (fun j : Fin 28 ↦ (134742031 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134742031 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises388
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨446, by decide⟩ = (fun j : Fin 28 ↦ (134742047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (134742047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises420
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨447, by decide⟩ = (fun j : Fin 28 ↦ (134742063 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.HewittCondensedCorkscrew.Space)) = (fun j : Fin 28 ↦ (134742063 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises405
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨448, by decide⟩ = (fun j : Fin 28 ↦ (134742079 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134742079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises449
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨449, by decide⟩ = (fun j : Fin 28 ↦ (134742143 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (134742143 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises465
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨450, by decide⟩ = (fun j : Fin 28 ↦ (134742271 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134742271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises495
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨451, by decide⟩ = (fun j : Fin 28 ↦ (134742527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.LexicographicHilbertCube)) = (fun j : Fin 28 ↦ (134742527 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises514
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨452, by decide⟩ = (fun j : Fin 28 ↦ (134743039 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CollapsedErdosInfinity) × (ℕ)) = (fun j : Fin 28 ↦ (134743039 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises532
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨453, by decide⟩ = (fun j : Fin 28 ↦ (134743043 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (134743043 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises328
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨454, by decide⟩ = (fun j : Fin 28 ↦ (134743047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.MisraE0)) = (fun j : Fin 28 ↦ (134743047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises373
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨455, by decide⟩ = (fun j : Fin 28 ↦ (134743055 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134743055 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises396
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨456, by decide⟩ = (fun j : Fin 28 ↦ (134743071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Tangora) = (fun j : Fin 28 ↦ (134743071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises436
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨457, by decide⟩ = (fun j : Fin 28 ↦ (134743087 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (134743087 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises413
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨458, by decide⟩ = (fun j : Fin 28 ↦ (134743103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) = (fun j : Fin 28 ↦ (134743103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises459
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨459, by decide⟩ = (fun j : Fin 28 ↦ (134743167 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank)) = (fun j : Fin 28 ↦ (134743167 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises482
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨460, by decide⟩ = (fun j : Fin 28 ↦ (134743295 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.PseudoArcConstruction.Space)) = (fun j : Fin 28 ↦ (134743295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises507
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨461, by decide⟩ = (fun j : Fin 28 ↦ (134743551 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LexicographicHilbertCube) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134743551 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises523
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨462, by decide⟩ = (fun j : Fin 28 ↦ (134750211 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (134750211 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises322
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨463, by decide⟩ = (fun j : Fin 28 ↦ (134750215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134750215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises367
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨464, by decide⟩ = (fun j : Fin 28 ↦ (134750335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLexicographicProduct) ⊕ (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (134750335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises476
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨465, by decide⟩ = (fun j : Fin 28 ↦ (134750463 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) ⊕ (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (134750463 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises504
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨466, by decide⟩ = (fun j : Fin 28 ↦ (134750719 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.LexicographicHilbertCube)) = (fun j : Fin 28 ↦ (134750719 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises520
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨467, by decide⟩ = (fun j : Fin 28 ↦ (134751235 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134751235 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises338
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨468, by decide⟩ = (fun j : Fin 28 ↦ (134751239 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone ((ℕ) ⊕ (TopologyByExample.KirchSpace))) = (fun j : Fin 28 ↦ (134751239 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises377
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨469, by decide⟩ = (fun j : Fin 28 ↦ (134751359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LongLexicographicProduct) = (fun j : Fin 28 ↦ (134751359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises485
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨470, by decide⟩ = (fun j : Fin 28 ↦ (134751487 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134751487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises509
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨471, by decide⟩ = (fun j : Fin 28 ↦ (134751743 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LexicographicHilbertCube) = (fun j : Fin 28 ↦ (134751743 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises525
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨472, by decide⟩ = (fun j : Fin 28 ↦ (134939651 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134939651 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises333
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨473, by decide⟩ = (fun j : Fin 28 ↦ (134939663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.RoyLattice.Space) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134939663 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises398
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨474, by decide⟩ = (fun j : Fin 28 ↦ (134939679 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RefinedErdosInfinity) = (fun j : Fin 28 ↦ (134939679 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises437
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨475, by decide⟩ = (fun j : Fin 28 ↦ (134940671 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CollapsedErdosInfinity) = (fun j : Fin 28 ↦ (134940671 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises558
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨476, by decide⟩ = (fun j : Fin 28 ↦ (135005187 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint ℚ × OnePoint ℚ) = (fun j : Fin 28 ↦ (135005187 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises332
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨477, by decide⟩ = (fun j : Fin 28 ↦ (135005191 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Gustin) = (fun j : Fin 28 ↦ (135005191 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises374
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨478, by decide⟩ = (fun j : Fin 28 ↦ (135005199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (135005199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises397
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨479, by decide⟩ = (fun j : Fin 28 ↦ (135005231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.HewittCondensedCorkscrew.Space) = (fun j : Fin 28 ↦ (135005231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises414
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨480, by decide⟩ = (fun j : Fin 28 ↦ (135013379 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (CofiniteTopology ℕ) = (fun j : Fin 28 ↦ (135013379 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises342
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨481, by decide⟩ = (fun j : Fin 28 ↦ (135013383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KirchSpace) = (fun j : Fin 28 ↦ (135013383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises378
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨482, by decide⟩ = (fun j : Fin 28 ↦ (135078915 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) = (fun j : Fin 28 ↦ (135078915 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises343
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨483, by decide⟩ = (fun j : Fin 28 ↦ (135201795 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint ℚ) = (fun j : Fin 28 ↦ (135201795 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises334
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨484, by decide⟩ = (fun j : Fin 28 ↦ (135201807 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RoyLattice.Space) = (fun j : Fin 28 ↦ (135201807 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises399
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨485, by decide⟩ = (fun j : Fin 28 ↦ (135790595 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ → (TopologyByExample.ModifiedFort ℝ)) = (fun j : Fin 28 ↦ (135790595 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises316
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨486, by decide⟩ = (fun j : Fin 28 ↦ (135790599 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ArensSquare) = (fun j : Fin 28 ↦ (135790599 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises362
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨487, by decide⟩ = (fun j : Fin 28 ↦ (135790607 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ScottArensSquare) = (fun j : Fin 28 ↦ (135790607 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises390
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨488, by decide⟩ = (fun j : Fin 28 ↦ (135790623 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.RationalExtensionPlane)) = (fun j : Fin 28 ↦ (135790623 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises422
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨489, by decide⟩ = (fun j : Fin 28 ↦ (135790639 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (135790639 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises407
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨490, by decide⟩ = (fun j : Fin 28 ↦ (135790655 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (135790655 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises451
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨491, by decide⟩ = (fun j : Fin 28 ↦ (135790719 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (135790719 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises467
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨492, by decide⟩ = (fun j : Fin 28 ↦ (135790847 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (135790847 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises497
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨493, by decide⟩ = (fun j : Fin 28 ↦ (135791103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (135791103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises515
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨494, by decide⟩ = (fun j : Fin 28 ↦ (135791615 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.ErdosNormExtension)) = (fun j : Fin 28 ↦ (135791615 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises535
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨495, by decide⟩ = (fun j : Fin 28 ↦ (137887775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RoyLattice.Point) = (fun j : Fin 28 ↦ (137887775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises426
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨496, by decide⟩ = (fun j : Fin 28 ↦ (137887807 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (137887807 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises453
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨497, by decide⟩ = (fun j : Fin 28 ↦ (137887871 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (137887871 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises469
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨498, by decide⟩ = (fun j : Fin 28 ↦ (137887999 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (137887999 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises499
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨499, by decide⟩ = (fun j : Fin 28 ↦ (137888255 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (137888255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises516
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨500, by decide⟩ = (fun j : Fin 28 ↦ (137888767 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.CompleteErdos)) = (fun j : Fin 28 ↦ (137888767 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises538
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨501, by decide⟩ = (fun j : Fin 28 ↦ (138412128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.MADPsiSpace)) = (fun j : Fin 28 ↦ (138412128 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises112
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨502, by decide⟩ = (fun j : Fin 28 ↦ (138412256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (138412256 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises140
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨503, by decide⟩ = (fun j : Fin 28 ↦ (138412512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OmegaOne) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (138412512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises154
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨504, by decide⟩ = (fun j : Fin 28 ↦ (138413024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (138413024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises168
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨505, by decide⟩ = (fun j : Fin 28 ↦ (138437600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (138437600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises171
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨506, by decide⟩ = (fun j : Fin 28 ↦ (138470368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (138470368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises173
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨507, by decide⟩ = (fun j : Fin 28 ↦ (138702816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (ℕ) ⊤) = (fun j : Fin 28 ↦ (138702816 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises179
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨508, by decide⟩ = (fun j : Fin 28 ↦ (138739680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (ℝ) ⊤) = (fun j : Fin 28 ↦ (138739680 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises186
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨509, by decide⟩ = (fun j : Fin 28 ↦ (138768352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (Fin 3) ⊤) = (fun j : Fin 28 ↦ (138768352 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises180
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨510, by decide⟩ = (fun j : Fin 28 ↦ (138899424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (138899424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises181
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨511, by decide⟩ = (fun j : Fin 28 ↦ (142082175 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.NovakSpace.Carrier) = (fun j : Fin 28 ↦ (142082175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises472
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨512, by decide⟩ = (fun j : Fin 28 ↦ (142082303 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (142082303 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises501
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨513, by decide⟩ = (fun j : Fin 28 ↦ (142082559 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MichaelLine) = (fun j : Fin 28 ↦ (142082559 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises517
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨514, by decide⟩ = (fun j : Fin 28 ↦ (142083071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (142083071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises541
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨515, by decide⟩ = (fun j : Fin 28 ↦ (142606337 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (142606337 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises190
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨516, by decide⟩ = (fun j : Fin 28 ↦ (142606465 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (142606465 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises242
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨517, by decide⟩ = (fun j : Fin 28 ↦ (142606721 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.FortissimoSierpinski) = (fun j : Fin 28 ↦ (142606721 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises279
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨518, by decide⟩ = (fun j : Fin 28 ↦ (142630913 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Pseudocircle)) = (fun j : Fin 28 ↦ (142630913 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises196
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨519, by decide⟩ = (fun j : Fin 28 ↦ (142631041 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (142631041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises248
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨520, by decide⟩ = (fun j : Fin 28 ↦ (142631297 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ × Prop) = (fun j : Fin 28 ↦ (142631297 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises285
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨521, by decide⟩ = (fun j : Fin 28 ↦ (142871681 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice))) = (fun j : Fin 28 ↦ (142871681 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises257
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨522, by decide⟩ = (fun j : Fin 28 ↦ (142871937 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.Appert))) = (fun j : Fin 28 ↦ (142871937 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises293
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨523, by decide⟩ = (fun j : Fin 28 ↦ (142896129 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Pseudocircle) = (fun j : Fin 28 ↦ (142896129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises221
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨524, by decide⟩ = (fun j : Fin 28 ↦ (142896257 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Prop × Prop) = (fun j : Fin 28 ↦ (142896257 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises267
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨525, by decide⟩ = (fun j : Fin 28 ↦ (142896513 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LeftRay) = (fun j : Fin 28 ↦ (142896513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises301
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨526, by decide⟩ = (fun j : Fin 28 ↦ (142962049 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper (Fin 3)) = (fun j : Fin 28 ↦ (142962049 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises302
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨527, by decide⟩ = (fun j : Fin 28 ↦ (143068289 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.MysiorPlane)) = (fun j : Fin 28 ↦ (143068289 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises259
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨528, by decide⟩ = (fun j : Fin 28 ↦ (143068545 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.Appert)) = (fun j : Fin 28 ↦ (143068545 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises295
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨529, by decide⟩ = (fun j : Fin 28 ↦ (143092737 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension Bool) = (fun j : Fin 28 ↦ (143092737 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises225
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨530, by decide⟩ = (fun j : Fin 28 ↦ (143093121 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Prop) = (fun j : Fin 28 ↦ (143093121 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises303
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨531, by decide⟩ = (fun j : Fin 28 ↦ (144179203 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ModifiedFort ℝ) = (fun j : Fin 28 ↦ (144179203 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises318
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨532, by decide⟩ = (fun j : Fin 28 ↦ (144179207 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MisraE0) = (fun j : Fin 28 ↦ (144179207 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises364
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨533, by decide⟩ = (fun j : Fin 28 ↦ (144179215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IrregularLattice) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (144179215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises392
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨534, by decide⟩ = (fun j : Fin 28 ↦ (144179231 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RationalExtensionPlane) = (fun j : Fin 28 ↦ (144179231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises424
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨535, by decide⟩ = (fun j : Fin 28 ↦ (144179247 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ThomasCorkscrew.Space) = (fun j : Fin 28 ↦ (144179247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises409
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨536, by decide⟩ = (fun j : Fin 28 ↦ (146276383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MisraSubspace) = (fun j : Fin 28 ↦ (146276383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises428
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨537, by decide⟩ = (fun j : Fin 28 ↦ (146276415 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Mysior) = (fun j : Fin 28 ↦ (146276415 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises455
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨538, by decide⟩ = (fun j : Fin 28 ↦ (150470783 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MysiorPlane) = (fun j : Fin 28 ↦ (150470783 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises473
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨539, by decide⟩ = (fun j : Fin 28 ↦ (150470911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (150470911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises502
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨540, by decide⟩ = (fun j : Fin 28 ↦ (150471167 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (150471167 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises518
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨541, by decide⟩ = (fun j : Fin 28 ↦ (150471679 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Appert) = (fun j : Fin 28 ↦ (150471679 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises544
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨542, by decide⟩ = (fun j : Fin 28 ↦ (167773183 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (ℚ)) = (fun j : Fin 28 ↦ (167773183 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises530
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨543, by decide⟩ = (fun j : Fin 28 ↦ (167774207 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.WheelDetachedSpokes) = (fun j : Fin 28 ↦ (167774207 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises554
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨544, by decide⟩ = (fun j : Fin 28 ↦ (167780351 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (TopologyByExample.FiniteSupportSequences)) = (fun j : Fin 28 ↦ (167780351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises565
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨545, by decide⟩ = (fun j : Fin 28 ↦ (167781375 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (Circle)) = (fun j : Fin 28 ↦ (167781375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises547
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨546, by decide⟩ = (fun j : Fin 28 ↦ (167782399 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (Circle)) = (fun j : Fin 28 ↦ (167782399 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises562
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨547, by decide⟩ = (fun j : Fin 28 ↦ (167788543 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (167788543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises567
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨548, by decide⟩ = (fun j : Fin 28 ↦ (167830527 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.FiniteSupportSequences)) = (fun j : Fin 28 ↦ (167830527 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises550
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨549, by decide⟩ = (fun j : Fin 28 ↦ (167837695 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.FiniteSupportSequences) = (fun j : Fin 28 ↦ (167837695 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises569
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨550, by decide⟩ = (fun j : Fin 28 ↦ (168297471 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (168297471 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises533
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨551, by decide⟩ = (fun j : Fin 28 ↦ (168298495 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.CompleteErdosInfinity)) = (fun j : Fin 28 ↦ (168298495 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises556
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨552, by decide⟩ = (fun j : Fin 28 ↦ (168305663 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (168305663 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises548
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨553, by decide⟩ = (fun j : Fin 28 ↦ (168306687 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.BernsteinPlane.carrier) = (fun j : Fin 28 ↦ (168306687 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises563
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨554, by decide⟩ = (fun j : Fin 28 ↦ (168495103 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KnasterKuratowskiFan) = (fun j : Fin 28 ↦ (168495103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises559
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨555, by decide⟩ = (fun j : Fin 28 ↦ (169346047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PuncturedKnasterKuratowskiFan) = (fun j : Fin 28 ↦ (169346047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises536
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨556, by decide⟩ = (fun j : Fin 28 ↦ (171443199 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ErdosSpace) = (fun j : Fin 28 ↦ (171443199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises539
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨557, by decide⟩ = (fun j : Fin 28 ↦ (175637503 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℚ) = (fun j : Fin 28 ↦ (175637503 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises542
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨558, by decide⟩ = (fun j : Fin 28 ↦ (234882047 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (234882047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises531
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨559, by decide⟩ = (fun j : Fin 28 ↦ (234883071 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.InfiniteCage) = (fun j : Fin 28 ↦ (234883071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises555
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨560, by decide⟩ = (fun j : Fin 28 ↦ (234889215 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CombSpace) = (fun j : Fin 28 ↦ (234889215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises566
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨561, by decide⟩ = (fun j : Fin 28 ↦ (234939391 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ ⊕ ℝ) = (fun j : Fin 28 ↦ (234939391 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises551
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨562, by decide⟩ = (fun j : Fin 28 ↦ (234946559 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ) = (fun j : Fin 28 ↦ (234946559 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises570
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨563, by decide⟩ = (fun j : Fin 28 ↦ (235406335 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) × (TopologyByExample.CompleteErdosInfinity)) = (fun j : Fin 28 ↦ (235406335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises534
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨564, by decide⟩ = (fun j : Fin 28 ↦ (235407359 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PseudoArcConstruction.Space) = (fun j : Fin 28 ↦ (235407359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises557
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨565, by decide⟩ = (fun j : Fin 28 ↦ (235603967 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CompleteErdosInfinity) = (fun j : Fin 28 ↦ (235603967 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises560
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨566, by decide⟩ = (fun j : Fin 28 ↦ (236454911 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ErdosNormExtension) = (fun j : Fin 28 ↦ (236454911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises537
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨567, by decide⟩ = (fun j : Fin 28 ↦ (238552063 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CompleteErdos) = (fun j : Fin 28 ↦ (238552063 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises540
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨568, by decide⟩ = (fun j : Fin 28 ↦ (242746367 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ → ℕ) = (fun j : Fin 28 ↦ (242746367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises543
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨569, by decide⟩ = (fun j : Fin 28 ↦ (251134975 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MetricFan) = (fun j : Fin 28 ↦ (251134975 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises545
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨570, by decide⟩ = (fun j : Fin 28 ↦ (267969535 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ) = (fun j : Fin 28 ↦ (267969535 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises552
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨571, by decide⟩ = (fun j : Fin 28 ↦ (268304383 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Empty) = (fun j : Fin 28 ↦ (268304383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises571
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨572, by decide⟩ = (fun j : Fin 28 ↦ (268435455 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268435455 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises572
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨475, by decide⟩ = (fun j : Fin 28 ↦ (134507521 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (PrimeSpectrum ℤ) = (fun j : Fin 28 ↦ (134507521 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises239
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨476, by decide⟩ = (fun j : Fin 28 ↦ (134507648 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) × (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (134507648 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises64
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨477, by decide⟩ = (fun j : Fin 28 ↦ (134507649 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (PrimeSpectrum ℤ)) = (fun j : Fin 28 ↦ (134507649 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises286
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨478, by decide⟩ = (fun j : Fin 28 ↦ (134507904 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper ℕ) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (134507904 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises91
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨479, by decide⟩ = (fun j : Fin 28 ↦ (134507905 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper ℕ) = (fun j : Fin 28 ↦ (134507905 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises320
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨480, by decide⟩ = (fun j : Fin 28 ↦ (134511616 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube))) (TopologyByExample.OverlappingInterval)) = (fun j : Fin 28 ↦ (134511616 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises41
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨481, by decide⟩ = (fun j : Fin 28 ↦ (134511744 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ContinuumCube))) = (fun j : Fin 28 ↦ (134511744 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises72
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨482, by decide⟩ = (fun j : Fin 28 ↦ (134512000 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.LongLine))) = (fun j : Fin 28 ↦ (134512000 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises98
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨483, by decide⟩ = (fun j : Fin 28 ↦ (134544384 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.InterlockingInterval) = (fun j : Fin 28 ↦ (134544384 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises45
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨484, by decide⟩ = (fun j : Fin 28 ↦ (134544385 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OverlappingInterval) = (fun j : Fin 28 ↦ (134544385 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises259
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨485, by decide⟩ = (fun j : Fin 28 ↦ (134544387 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (CofiniteTopology ℝ) = (fun j : Fin 28 ↦ (134544387 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises378
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨486, by decide⟩ = (fun j : Fin 28 ↦ (134544512 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.InterlockingInterval)) = (fun j : Fin 28 ↦ (134544512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises74
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨487, by decide⟩ = (fun j : Fin 28 ↦ (134544513 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (CofiniteTopology ℝ)) = (fun j : Fin 28 ↦ (134544513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises296
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨488, by decide⟩ = (fun j : Fin 28 ↦ (134544768 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Topology.WithUpper (Icc (0 : ℝ) 1)) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (134544768 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises101
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨489, by decide⟩ = (fun j : Fin 28 ↦ (134544769 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper (Icc (0 : ℝ) 1)) = (fun j : Fin 28 ↦ (134544769 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises331
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨490, by decide⟩ = (fun j : Fin 28 ↦ (134573440 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (fun j : Fin 28 ↦ (134573440 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises92
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨491, by decide⟩ = (fun j : Fin 28 ↦ (134677505 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) (OnePoint ℚ)) = (fun j : Fin 28 ↦ (134677505 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises224
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨492, by decide⟩ = (fun j : Fin 28 ↦ (134679681 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.Ellentuck)) = (fun j : Fin 28 ↦ (134679681 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises279
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨493, by decide⟩ = (fun j : Fin 28 ↦ (134679937 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension ℚ) = (fun j : Fin 28 ↦ (134679937 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises315
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨494, by decide⟩ = (fun j : Fin 28 ↦ (134704129 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension (ℕ → Bool)) = (fun j : Fin 28 ↦ (134704129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises243
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨495, by decide⟩ = (fun j : Fin 28 ↦ (134742019 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) ⊕ (ℚ)) = (fun j : Fin 28 ↦ (134742019 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises335
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨496, by decide⟩ = (fun j : Fin 28 ↦ (134742023 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Gustin)) = (fun j : Fin 28 ↦ (134742023 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises382
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨497, by decide⟩ = (fun j : Fin 28 ↦ (134742031 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134742031 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises410
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨498, by decide⟩ = (fun j : Fin 28 ↦ (134742047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (134742047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises462
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨499, by decide⟩ = (fun j : Fin 28 ↦ (134742063 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (TopologyByExample.HewittCondensedCorkscrew.Space)) = (fun j : Fin 28 ↦ (134742063 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises437
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨500, by decide⟩ = (fun j : Fin 28 ↦ (134742079 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (134742079 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises491
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨501, by decide⟩ = (fun j : Fin 28 ↦ (134742143 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (134742143 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises517
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨502, by decide⟩ = (fun j : Fin 28 ↦ (134742271 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (134742271 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises547
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨503, by decide⟩ = (fun j : Fin 28 ↦ (134742527 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.LexicographicHilbertCube)) = (fun j : Fin 28 ↦ (134742527 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises566
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨504, by decide⟩ = (fun j : Fin 28 ↦ (134743039 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CollapsedErdosInfinity) × (ℕ)) = (fun j : Fin 28 ↦ (134743039 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises584
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨505, by decide⟩ = (fun j : Fin 28 ↦ (134743043 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((OnePoint ℚ) × (TopologyByExample.Tangora)) = (fun j : Fin 28 ↦ (134743043 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises349
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨506, by decide⟩ = (fun j : Fin 28 ↦ (134743047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.MisraE0)) = (fun j : Fin 28 ↦ (134743047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises395
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨507, by decide⟩ = (fun j : Fin 28 ↦ (134743055 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (134743055 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises422
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨508, by decide⟩ = (fun j : Fin 28 ↦ (134743071 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Tangora) = (fun j : Fin 28 ↦ (134743071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises478
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨509, by decide⟩ = (fun j : Fin 28 ↦ (134743087 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (134743087 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises449
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨510, by decide⟩ = (fun j : Fin 28 ↦ (134743103 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.DeletedTychonoffCorkscrew.Space)) = (fun j : Fin 28 ↦ (134743103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises505
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨511, by decide⟩ = (fun j : Fin 28 ↦ (134743167 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank)) = (fun j : Fin 28 ↦ (134743167 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises534
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨512, by decide⟩ = (fun j : Fin 28 ↦ (134743295 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.PseudoArcConstruction.Space)) = (fun j : Fin 28 ↦ (134743295 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises559
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨513, by decide⟩ = (fun j : Fin 28 ↦ (134743551 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.LexicographicHilbertCube) (TopologyByExample.SineInsertionConstruction.Space)) = (fun j : Fin 28 ↦ (134743551 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises575
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨514, by decide⟩ = (fun j : Fin 28 ↦ (134750211 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((CofiniteTopology ℕ) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (134750211 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises343
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨515, by decide⟩ = (fun j : Fin 28 ↦ (134750215 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) ⊕ (TopologyByExample.KirchSpace)) = (fun j : Fin 28 ↦ (134750215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises389
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨516, by decide⟩ = (fun j : Fin 28 ↦ (134750335 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LongLexicographicProduct) ⊕ (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (134750335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises528
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨517, by decide⟩ = (fun j : Fin 28 ↦ (134750463 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) ⊕ (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (134750463 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises556
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨518, by decide⟩ = (fun j : Fin 28 ↦ (134750719 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.LexicographicHilbertCube)) = (fun j : Fin 28 ↦ (134750719 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises572
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨519, by decide⟩ = (fun j : Fin 28 ↦ (134751235 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (CofiniteTopology ℕ)) = (fun j : Fin 28 ↦ (134751235 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises359
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨520, by decide⟩ = (fun j : Fin 28 ↦ (134751239 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PathlessCone ((ℕ) ⊕ (TopologyByExample.KirchSpace))) = (fun j : Fin 28 ↦ (134751239 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises399
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨521, by decide⟩ = (fun j : Fin 28 ↦ (134751359 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LongLexicographicProduct) = (fun j : Fin 28 ↦ (134751359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises537
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨522, by decide⟩ = (fun j : Fin 28 ↦ (134751487 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (134751487 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises561
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨523, by decide⟩ = (fun j : Fin 28 ↦ (134751743 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LexicographicHilbertCube) = (fun j : Fin 28 ↦ (134751743 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises577
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨524, by decide⟩ = (fun j : Fin 28 ↦ (134939651 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134939651 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises354
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨525, by decide⟩ = (fun j : Fin 28 ↦ (134939663 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.RoyLattice.Space) (TopologyByExample.RefinedErdosInfinity)) = (fun j : Fin 28 ↦ (134939663 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises424
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨526, by decide⟩ = (fun j : Fin 28 ↦ (134939679 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RefinedErdosInfinity) = (fun j : Fin 28 ↦ (134939679 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises479
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨527, by decide⟩ = (fun j : Fin 28 ↦ (134940671 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CollapsedErdosInfinity) = (fun j : Fin 28 ↦ (134940671 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises610
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨528, by decide⟩ = (fun j : Fin 28 ↦ (135005187 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint ℚ × OnePoint ℚ) = (fun j : Fin 28 ↦ (135005187 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises353
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨529, by decide⟩ = (fun j : Fin 28 ↦ (135005191 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Gustin) = (fun j : Fin 28 ↦ (135005191 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises396
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨530, by decide⟩ = (fun j : Fin 28 ↦ (135005199 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) = (fun j : Fin 28 ↦ (135005199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises423
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨531, by decide⟩ = (fun j : Fin 28 ↦ (135005231 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.HewittCondensedCorkscrew.Space) = (fun j : Fin 28 ↦ (135005231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises450
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨532, by decide⟩ = (fun j : Fin 28 ↦ (135013379 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (CofiniteTopology ℕ) = (fun j : Fin 28 ↦ (135013379 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises363
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨533, by decide⟩ = (fun j : Fin 28 ↦ (135013383 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KirchSpace) = (fun j : Fin 28 ↦ (135013383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises400
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨534, by decide⟩ = (fun j : Fin 28 ↦ (135078915 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) = (fun j : Fin 28 ↦ (135078915 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises364
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨535, by decide⟩ = (fun j : Fin 28 ↦ (135201795 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint ℚ) = (fun j : Fin 28 ↦ (135201795 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises355
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨536, by decide⟩ = (fun j : Fin 28 ↦ (135201807 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RoyLattice.Space) = (fun j : Fin 28 ↦ (135201807 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises425
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨537, by decide⟩ = (fun j : Fin 28 ↦ (135790595 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ → (TopologyByExample.ModifiedFort ℝ)) = (fun j : Fin 28 ↦ (135790595 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises337
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨538, by decide⟩ = (fun j : Fin 28 ↦ (135790599 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ArensSquare) = (fun j : Fin 28 ↦ (135790599 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises384
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨539, by decide⟩ = (fun j : Fin 28 ↦ (135790607 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ScottArensSquare) = (fun j : Fin 28 ↦ (135790607 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises412
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨540, by decide⟩ = (fun j : Fin 28 ↦ (135790623 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.RationalExtensionPlane)) = (fun j : Fin 28 ↦ (135790623 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises464
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨541, by decide⟩ = (fun j : Fin 28 ↦ (135790639 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (135790639 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises439
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨542, by decide⟩ = (fun j : Fin 28 ↦ (135790655 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (135790655 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises493
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨543, by decide⟩ = (fun j : Fin 28 ↦ (135790719 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (135790719 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises519
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨544, by decide⟩ = (fun j : Fin 28 ↦ (135790847 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (135790847 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises549
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨545, by decide⟩ = (fun j : Fin 28 ↦ (135791103 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ErdosNormExtension) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (135791103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises567
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨546, by decide⟩ = (fun j : Fin 28 ↦ (135791615 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.ErdosNormExtension)) = (fun j : Fin 28 ↦ (135791615 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises587
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨547, by decide⟩ = (fun j : Fin 28 ↦ (137887775 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RoyLattice.Point) = (fun j : Fin 28 ↦ (137887775 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises468
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨548, by decide⟩ = (fun j : Fin 28 ↦ (137887807 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (137887807 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises495
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨549, by decide⟩ = (fun j : Fin 28 ↦ (137887871 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (137887871 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises521
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨550, by decide⟩ = (fun j : Fin 28 ↦ (137887999 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (ℕ → TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (137887999 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises551
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨551, by decide⟩ = (fun j : Fin 28 ↦ (137888255 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.CompleteErdos) ⊕ (TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (137888255 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises568
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨552, by decide⟩ = (fun j : Fin 28 ↦ (137888767 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.CompleteErdos)) = (fun j : Fin 28 ↦ (137888767 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises590
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨553, by decide⟩ = (fun j : Fin 28 ↦ (138412128 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.MADPsiSpace)) = (fun j : Fin 28 ↦ (138412128 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises132
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨554, by decide⟩ = (fun j : Fin 28 ↦ (138412256 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (138412256 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises160
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨555, by decide⟩ = (fun j : Fin 28 ↦ (138412512 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.OmegaOne) × (WithTopology (ℕ) ⊤)) = (fun j : Fin 28 ↦ (138412512 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises174
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨556, by decide⟩ = (fun j : Fin 28 ↦ (138413024 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℚ) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (138413024 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises188
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨557, by decide⟩ = (fun j : Fin 28 ↦ (138437600 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ × WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (138437600 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises191
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨558, by decide⟩ = (fun j : Fin 28 ↦ (138470368 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Bool) × (WithTopology (ℝ) ⊤)) = (fun j : Fin 28 ↦ (138470368 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises193
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨559, by decide⟩ = (fun j : Fin 28 ↦ (138702816 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (ℕ) ⊤) = (fun j : Fin 28 ↦ (138702816 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises199
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨560, by decide⟩ = (fun j : Fin 28 ↦ (138739680 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (ℝ) ⊤) = (fun j : Fin 28 ↦ (138739680 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises206
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨561, by decide⟩ = (fun j : Fin 28 ↦ (138768352 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology (Fin 3) ⊤) = (fun j : Fin 28 ↦ (138768352 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises200
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨562, by decide⟩ = (fun j : Fin 28 ↦ (138899424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (WithTopology Bool ⊤) = (fun j : Fin 28 ↦ (138899424 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises201
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨563, by decide⟩ = (fun j : Fin 28 ↦ (142082175 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.NovakSpace.Carrier) = (fun j : Fin 28 ↦ (142082175 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises524
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨564, by decide⟩ = (fun j : Fin 28 ↦ (142082303 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (142082303 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises553
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨565, by decide⟩ = (fun j : Fin 28 ↦ (142082559 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MichaelLine) = (fun j : Fin 28 ↦ (142082559 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises569
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨566, by decide⟩ = (fun j : Fin 28 ↦ (142083071 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (142083071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises593
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨567, by decide⟩ = (fun j : Fin 28 ↦ (142606337 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ × Prop) ⊕ (TopologyByExample.Mysior)) = (fun j : Fin 28 ↦ (142606337 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises210
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨568, by decide⟩ = (fun j : Fin 28 ↦ (142606465 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.Appert) ⊕ (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (142606465 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises263
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨569, by decide⟩ = (fun j : Fin 28 ↦ (142606721 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.FortissimoSierpinski) = (fun j : Fin 28 ↦ (142606721 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises300
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨570, by decide⟩ = (fun j : Fin 28 ↦ (142630913 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.Pseudocircle)) = (fun j : Fin 28 ↦ (142630913 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises216
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨571, by decide⟩ = (fun j : Fin 28 ↦ (142631041 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ) × (TopologyByExample.PosetTwoZeros)) = (fun j : Fin 28 ↦ (142631041 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises269
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨572, by decide⟩ = (fun j : Fin 28 ↦ (142631297 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ × Prop) = (fun j : Fin 28 ↦ (142631297 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises306
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨573, by decide⟩ = (fun j : Fin 28 ↦ (142871681 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice))) = (fun j : Fin 28 ↦ (142871681 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises278
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨574, by decide⟩ = (fun j : Fin 28 ↦ (142871937 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.Appert))) = (fun j : Fin 28 ↦ (142871937 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises314
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨575, by decide⟩ = (fun j : Fin 28 ↦ (142896129 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Pseudocircle) = (fun j : Fin 28 ↦ (142896129 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises241
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨576, by decide⟩ = (fun j : Fin 28 ↦ (142896257 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Prop × Prop) = (fun j : Fin 28 ↦ (142896257 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises288
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨577, by decide⟩ = (fun j : Fin 28 ↦ (142896513 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.LeftRay) = (fun j : Fin 28 ↦ (142896513 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises322
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨578, by decide⟩ = (fun j : Fin 28 ↦ (142962049 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Topology.WithUpper (Fin 3)) = (fun j : Fin 28 ↦ (142962049 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises323
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨579, by decide⟩ = (fun j : Fin 28 ↦ (143068289 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.MysiorPlane)) = (fun j : Fin 28 ↦ (143068289 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises280
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨580, by decide⟩ = (fun j : Fin 28 ↦ (143068545 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OpenExtension (TopologyByExample.Appert)) = (fun j : Fin 28 ↦ (143068545 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises316
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨581, by decide⟩ = (fun j : Fin 28 ↦ (143092737 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ClosedExtension Bool) = (fun j : Fin 28 ↦ (143092737 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises245
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨582, by decide⟩ = (fun j : Fin 28 ↦ (143093121 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Prop) = (fun j : Fin 28 ↦ (143093121 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises324
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨583, by decide⟩ = (fun j : Fin 28 ↦ (144179203 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ModifiedFort ℝ) = (fun j : Fin 28 ↦ (144179203 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises339
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨584, by decide⟩ = (fun j : Fin 28 ↦ (144179207 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MisraE0) = (fun j : Fin 28 ↦ (144179207 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises386
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨585, by decide⟩ = (fun j : Fin 28 ↦ (144179215 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.IrregularLattice) ⊕ (TopologyByExample.ThomasCorkscrew.Space)) = (fun j : Fin 28 ↦ (144179215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises414
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨586, by decide⟩ = (fun j : Fin 28 ↦ (144179231 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.RationalExtensionPlane) = (fun j : Fin 28 ↦ (144179231 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises466
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨587, by decide⟩ = (fun j : Fin 28 ↦ (144179247 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ThomasCorkscrew.Space) = (fun j : Fin 28 ↦ (144179247 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises441
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨588, by decide⟩ = (fun j : Fin 28 ↦ (146276383 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MisraSubspace) = (fun j : Fin 28 ↦ (146276383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises470
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨589, by decide⟩ = (fun j : Fin 28 ↦ (146276415 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Mysior) = (fun j : Fin 28 ↦ (146276415 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises497
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨590, by decide⟩ = (fun j : Fin 28 ↦ (150470783 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MysiorPlane) = (fun j : Fin 28 ↦ (150470783 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises525
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨591, by decide⟩ = (fun j : Fin 28 ↦ (150470911 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (OnePoint (TopologyByExample.ThomasPlank)) = (fun j : Fin 28 ↦ (150470911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises554
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨592, by decide⟩ = (fun j : Fin 28 ↦ (150471167 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (150471167 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises570
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨593, by decide⟩ = (fun j : Fin 28 ↦ (150471679 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.Appert) = (fun j : Fin 28 ↦ (150471679 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises596
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨594, by decide⟩ = (fun j : Fin 28 ↦ (167773183 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (ℚ)) = (fun j : Fin 28 ↦ (167773183 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises582
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨595, by decide⟩ = (fun j : Fin 28 ↦ (167774207 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.WheelDetachedSpokes) = (fun j : Fin 28 ↦ (167774207 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises606
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨596, by decide⟩ = (fun j : Fin 28 ↦ (167780351 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.ClosedInfiniteBroom) × (TopologyByExample.FiniteSupportSequences)) = (fun j : Fin 28 ↦ (167780351 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises617
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨597, by decide⟩ = (fun j : Fin 28 ↦ (167781375 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (Circle)) = (fun j : Fin 28 ↦ (167781375 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises599
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨598, by decide⟩ = (fun j : Fin 28 ↦ (167782399 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (Circle)) = (fun j : Fin 28 ↦ (167782399 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises614
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨599, by decide⟩ = (fun j : Fin 28 ↦ (167788543 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (167788543 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises619
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨600, by decide⟩ = (fun j : Fin 28 ↦ (167830527 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.FiniteSupportSequences)) = (fun j : Fin 28 ↦ (167830527 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises602
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨601, by decide⟩ = (fun j : Fin 28 ↦ (167837695 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.FiniteSupportSequences) = (fun j : Fin 28 ↦ (167837695 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises621
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨602, by decide⟩ = (fun j : Fin 28 ↦ (168297471 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) ⊕ (TopologyByExample.BernsteinPlane.carrier)) = (fun j : Fin 28 ↦ (168297471 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises585
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨603, by decide⟩ = (fun j : Fin 28 ↦ (168298495 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) × (TopologyByExample.CompleteErdosInfinity)) = (fun j : Fin 28 ↦ (168298495 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises608
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨604, by decide⟩ = (fun j : Fin 28 ↦ (168305663 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((TopologyByExample.BernsteinPlane.carrier) ⊕ (ℕ)) = (fun j : Fin 28 ↦ (168305663 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises600
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨605, by decide⟩ = (fun j : Fin 28 ↦ (168306687 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.BernsteinPlane.carrier) = (fun j : Fin 28 ↦ (168306687 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises615
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨606, by decide⟩ = (fun j : Fin 28 ↦ (168495103 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.KnasterKuratowskiFan) = (fun j : Fin 28 ↦ (168495103 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises611
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨607, by decide⟩ = (fun j : Fin 28 ↦ (169346047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PuncturedKnasterKuratowskiFan) = (fun j : Fin 28 ↦ (169346047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises588
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨608, by decide⟩ = (fun j : Fin 28 ↦ (171443199 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ErdosSpace) = (fun j : Fin 28 ↦ (171443199 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises591
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨609, by decide⟩ = (fun j : Fin 28 ↦ (175637503 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℚ) = (fun j : Fin 28 ↦ (175637503 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises594
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨610, by decide⟩ = (fun j : Fin 28 ↦ (234882047 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → Bool) × (ℝ × ℝ)) = (fun j : Fin 28 ↦ (234882047 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises583
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨611, by decide⟩ = (fun j : Fin 28 ↦ (234883071 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.InfiniteCage) = (fun j : Fin 28 ↦ (234883071 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises607
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨612, by decide⟩ = (fun j : Fin 28 ↦ (234889215 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CombSpace) = (fun j : Fin 28 ↦ (234889215 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises618
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨613, by decide⟩ = (fun j : Fin 28 ↦ (234939391 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ ⊕ ℝ) = (fun j : Fin 28 ↦ (234939391 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises603
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨614, by decide⟩ = (fun j : Fin 28 ↦ (234946559 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℝ) = (fun j : Fin 28 ↦ (234946559 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises622
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨615, by decide⟩ = (fun j : Fin 28 ↦ (235406335 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow ((ℕ → ℕ) × (TopologyByExample.CompleteErdosInfinity)) = (fun j : Fin 28 ↦ (235406335 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises586
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨616, by decide⟩ = (fun j : Fin 28 ↦ (235407359 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.PseudoArcConstruction.Space) = (fun j : Fin 28 ↦ (235407359 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises609
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨617, by decide⟩ = (fun j : Fin 28 ↦ (235603967 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CompleteErdosInfinity) = (fun j : Fin 28 ↦ (235603967 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises612
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨618, by decide⟩ = (fun j : Fin 28 ↦ (236454911 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.ErdosNormExtension) = (fun j : Fin 28 ↦ (236454911 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises589
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨619, by decide⟩ = (fun j : Fin 28 ↦ (238552063 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.CompleteErdos) = (fun j : Fin 28 ↦ (238552063 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises592
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨620, by decide⟩ = (fun j : Fin 28 ↦ (242746367 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ → ℕ) = (fun j : Fin 28 ↦ (242746367 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises595
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨621, by decide⟩ = (fun j : Fin 28 ↦ (251134975 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (TopologyByExample.MetricFan) = (fun j : Fin 28 ↦ (251134975 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises597
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨622, by decide⟩ = (fun j : Fin 28 ↦ (267969535 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (ℕ) = (fun j : Fin 28 ↦ (267969535 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises604
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨623, by decide⟩ = (fun j : Fin 28 ↦ (268304383 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Empty) = (fun j : Fin 28 ↦ (268304383 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises623
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows ⟨624, by decide⟩ = (fun j : Fin 28 ↦ (268435455 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268435455 : Nat).testBit j.val) := TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises624
 example (r : Fin 28 → Bool) : TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify r =
     TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates r := rfl
 example (r : Fin 28 → Bool) :
@@ -3790,7 +3848,7 @@ example (r : Fin 28 → Bool) :
       TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates r (TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify r) := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] :
     ∃ i, TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X = TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates i := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.topology_cover X
-example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ∈ Set.Icc 573 1035 := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+example : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ∈ Set.Icc 625 1011 := TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds

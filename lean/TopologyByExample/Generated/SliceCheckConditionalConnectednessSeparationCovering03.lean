@@ -648,7 +648,7 @@ theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T1Space (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h2
     let : NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h3
     exact («conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))
-  have h98 : PerfectlyNormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := propLogic85 (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (PerfectlyNormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (T1Space (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h103 (fact51 branchAxiom1) (fact16 branchAxiom1) (fact54 branchAxiom1)
+  have h98 : PerfectlyNormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := propLogic86 (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (PerfectlyNormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (T1Space (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h103 (fact51 branchAxiom1) (fact16 branchAxiom1) (fact54 branchAxiom1)
   exact h98
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : FirstCountableTopology (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := by
@@ -679,7 +679,7 @@ theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.Fortissimo ℝ
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     exact («conditional_rule.product-normal-compact-regular-second-countable» (X := X) (Y := Y) : ((NormalSpace (TopologyByExample.Fortissimo ℝ)) → (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Fortissimo ℝ)) → (CompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (RegularSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (SecondCountableTopology (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})))) ∧ ((CompactSpace (TopologyByExample.Fortissimo ℝ)) → (RegularSpace (TopologyByExample.Fortissimo ℝ)) → (SecondCountableTopology (TopologyByExample.Fortissimo ℝ)) → (NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (TopologyByExample.CountablyParacompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})))))
-  have h80 : NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := propLogic86 (CompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (CompactSpace (TopologyByExample.Fortissimo ℝ)) (TopologyByExample.CountablyParacompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Fortissimo ℝ)) (NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (NormalSpace (TopologyByExample.Fortissimo ℝ)) (NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) (RegularSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (RegularSpace (TopologyByExample.Fortissimo ℝ)) (SecondCountableTopology (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (SecondCountableTopology (TopologyByExample.Fortissimo ℝ)) h106 (fact46 branchAxiom1) (fact49 branchAxiom1) (fact50 branchAxiom1) (fact26 branchAxiom1) (fact57 branchAxiom1)
+  have h80 : NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := propLogic87 (CompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (CompactSpace (TopologyByExample.Fortissimo ℝ)) (TopologyByExample.CountablyParacompactSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Fortissimo ℝ)) (NormalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (NormalSpace (TopologyByExample.Fortissimo ℝ)) (NormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) (RegularSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (RegularSpace (TopologyByExample.Fortissimo ℝ)) (SecondCountableTopology (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) (SecondCountableTopology (TopologyByExample.Fortissimo ℝ)) h106 (fact46 branchAxiom1) (fact49 branchAxiom1) (fact50 branchAxiom1) (fact26 branchAxiom1) (fact57 branchAxiom1)
   exact h80
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosDowker.Space branchAxiom1) := inferInstance
@@ -1191,7 +1191,7 @@ theorem fact104 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) 
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h215
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) → (DiscreteTopology (TopologyByExample.Fortissimo ℝ))))
-  have h210 : ¬(DiscreteTopology (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) := propLogic87 (DiscreteTopology (TopologyByExample.Fortissimo ℝ)) (DiscreteTopology (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) h217 (fact103 branchAxiom1)
+  have h210 : ¬(DiscreteTopology (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) := propLogic88 (DiscreteTopology (TopologyByExample.Fortissimo ℝ)) (DiscreteTopology (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) h217 (fact103 branchAxiom1)
   exact h210
 @[nolint unusedArguments]
 theorem fact105 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology ((TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) ⊕ (TopologyByExample.NyikosDowker.Space branchAxiom1))) := by
@@ -1734,7 +1734,7 @@ theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.ErdosNormExtension
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.ErdosNormExtension < Cardinal.continuum))
-  have h85 : ¬(Cardinal.mk TopologyByExample.ErdosNormExtension < Cardinal.continuum) := propLogic88 (Cardinal.mk TopologyByExample.ErdosNormExtension = Cardinal.continuum) (Cardinal.mk TopologyByExample.ErdosNormExtension < Cardinal.continuum) h86 (fact47 branchAxiom1)
+  have h85 : ¬(Cardinal.mk TopologyByExample.ErdosNormExtension < Cardinal.continuum) := propLogic89 (Cardinal.mk TopologyByExample.ErdosNormExtension = Cardinal.continuum) (Cardinal.mk TopologyByExample.ErdosNormExtension < Cardinal.continuum) h86 (fact47 branchAxiom1)
   exact h85
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Countable TopologyByExample.ErdosNormExtension) := by
@@ -2557,7 +2557,7 @@ theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : T2Space TopologyByExample.BernsteinPlane.carrier := h2
     let : LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier := h3
     exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.BernsteinPlane.carrier)
-  have h107 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic89 (TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier) (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (Subsingleton TopologyByExample.BernsteinPlane.carrier) (T2Space TopologyByExample.BernsteinPlane.carrier) h108 (fact11 branchAxiom1) (fact52 branchAxiom1) (fact44 branchAxiom1)
+  have h107 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic90 (TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier) (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (Subsingleton TopologyByExample.BernsteinPlane.carrier) (T2Space TopologyByExample.BernsteinPlane.carrier) h108 (fact11 branchAxiom1) (fact52 branchAxiom1) (fact44 branchAxiom1)
   exact h107
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier) := by
@@ -2934,7 +2934,7 @@ theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessi
     let : T1Space TopologyByExample.IntegerBroom := h2
     let : NormalSpace TopologyByExample.IntegerBroom := h3
     exact («conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.IntegerBroom)
-  have h14 : ¬(T1Space TopologyByExample.IntegerBroom) := propLogic90 (Countable TopologyByExample.IntegerBroom) (NormalSpace TopologyByExample.IntegerBroom) (PerfectlyNormalSpace TopologyByExample.IntegerBroom) (T1Space TopologyByExample.IntegerBroom) h19 (fact8 branchAxiom1) (fact10 branchAxiom1) (fact12 branchAxiom1)
+  have h14 : ¬(T1Space TopologyByExample.IntegerBroom) := propLogic91 (Countable TopologyByExample.IntegerBroom) (NormalSpace TopologyByExample.IntegerBroom) (PerfectlyNormalSpace TopologyByExample.IntegerBroom) (T1Space TopologyByExample.IntegerBroom) h19 (fact8 branchAxiom1) (fact10 branchAxiom1) (fact12 branchAxiom1)
   exact h14
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.GoodManifold.Space branchAxiom1) (TopologyByExample.IntegerBroom))) := by
