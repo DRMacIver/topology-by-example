@@ -11,7 +11,7 @@ import hashlib
 import re
 from typing import Any
 
-from .conditional_lean import ConditionalProof, render_rules
+from .conditional_lean import ConditionalProof, render_logic_pool, render_rules
 from .construction_knowledge import lean_only_content
 from .construction_queries import parse_recipe
 from .content import (
@@ -19,7 +19,7 @@ from .content import (
     space_requirements, space_row,
 )
 from .content_lean import (
-    _induced, _lit, axiom_statement, hand_written_modules, required_axiom_name,
+    _induced, _lit, _proof, axiom_statement, hand_written_modules, required_axiom_name,
 )
 from .recipe_validation import validate_recipe
 from .sparse_studies import register_recipe, recipe_type
@@ -48,8 +48,12 @@ class SharedProof(ConditionalProof):
     hypothesis; recursively shared premises receive the same explicit binders.
     """
 
-    def __init__(self, content, axioms=()):
-        super().__init__(content, tuple(axioms))
+    def __init__(self, content, axioms=(), *, logic_pool=None):
+        super().__init__(
+            content, tuple(axioms),
+            logic_pool={} if logic_pool is None else logic_pool,
+            initial_lines=[],
+        )
         self.declarations = []
         self._base_axioms = dict(self.ax)
 
@@ -57,23 +61,43 @@ class SharedProof(ConditionalProof):
         key = sid, pid
         if key in self.done:
             return self.done[key]
+        d = space_row(self.c, sid, self.axioms).derivations[pid]
+        sp = self.c.spaces[sid]
+        target = _lit(self.c, pid, d.value, sp.lean['type'])
+        if d.asserted and not d.family and sp.values[pid].value != 'independent':
+            v = sp.values[pid]
+            term = _proof(v.lean, v.lean_proof)
+            name = 'fact' + str(len(self.declarations))
+            self.declarations.append(
+                f'theorem {name}{_binders(self.c, self.axioms)} : {target} := {term}'
+            )
+            self.done[key] = _application(name, self.axioms)
+            return self.done[key]
         outer_lines, outer_axioms = self.lines, self.ax
-        self.lines, self.ax = ['classical'], dict(self._base_axioms)
+        self.lines, self.ax = [], dict(self._base_axioms)
         try:
             result = super().prove(sid, pid)
             name = 'fact' + str(len(self.declarations))
-            value = space_row(self.c, sid, self.axioms).derivations[pid].value
-            target = _lit(self.c, pid, value, self.c.spaces[sid].lean['type'])
-            order_witness = (
-                '  | exact ⟨inferInstance, inferInstance⟩\n'
-                if pid in ('linearly-orderable', 'complete-linearly-orderable') else ''
+            order_props = ('linearly-orderable', 'complete-linearly-orderable')
+            uses_order = d.value and (
+                pid in order_props or any(p in order_props for _, p, _ in d.premises)
             )
-            self.declarations.append(
-                f'theorem {name}{_binders(self.c, self.axioms)} : {target} := by\n'
-                '  first\n  | infer_instance\n' + order_witness + '  |\n'
-                + '\n'.join('    ' + line for block in self.lines for line in block.splitlines())
-                + '\n    exact ' + result
-            )
+            if uses_order:
+                order_witness = (
+                    '  | exact ⟨inferInstance, inferInstance⟩\n' if pid in order_props else ''
+                )
+                self.declarations.append(
+                    f'theorem {name}{_binders(self.c, self.axioms)} : {target} := by\n'
+                    '  first\n  | infer_instance\n' + order_witness + '  |\n'
+                    + '\n'.join('    ' + line for block in self.lines for line in block.splitlines())
+                    + '\n    exact ' + result
+                )
+            else:
+                self.declarations.append(
+                    f'theorem {name}{_binders(self.c, self.axioms)} : {target} := by\n'
+                    + '\n'.join('  ' + line for block in self.lines for line in block.splitlines())
+                    + '\n  exact ' + result
+                )
             self.done[key] = _application(name, self.axioms)
             return self.done[key]
         finally:
@@ -325,6 +349,7 @@ set_option Elab.async false
 '''
     source = header + f'namespace {NAMESPACE}\n\n'
     source += '\n\n'.join(induced + context + render_rules(view, prover.rules)
+                          + render_logic_pool(prover.logic_pool)
                           + prover.declarations + bodies)
     source += f'\nend {NAMESPACE}\n'
     manifest = {

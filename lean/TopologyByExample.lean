@@ -11,9 +11,12 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Horn
@@ -438,6 +441,7 @@ public import TopologyByExample.Theorems.ArcAttachmentPorts
 public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcObstructions
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.ArcJoining
@@ -636,6 +640,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
+public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditarilyDecomposable
@@ -765,6 +770,7 @@ public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
@@ -788,6 +794,7 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferAttachment
 public import TopologyByExample.Theorems.PrueferAttachmentBlowdown
 public import TopologyByExample.Theorems.PrueferAttachmentCharts
@@ -942,6 +949,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPiecePunctures
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
+public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
@@ -950,6 +958,7 @@ public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
 public import TopologyByExample.Theorems.UniformConeProduct
+public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UpperMetacompactness

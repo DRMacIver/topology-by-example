@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 
 /-!
@@ -119,6 +120,13 @@ theorem semiregularSpace : SemiregularSpace AttachedDispersionFan := by
       he.symm ▸ mem_univ y
     exact (show x = _ from hx).trans (show y = _ from hy).symm⟩
   exact KnasterKuratowskiFan.not_locallyConnectedSpace inferInstance
+
+/-- The image of the original apex is a closed point of the attachment. -/
+theorem hasClosedPoint : HasClosedPoint AttachedDispersionFan := by
+  refine ⟨PointAttachment.base KnasterKuratowski.apexPt KnasterKuratowski.apexPt, ?_⟩
+  simpa only [image_singleton] using
+    (PointAttachment.isClosedEmbedding_base KnasterKuratowski.apexPt).isClosedMap
+      _ isClosed_singleton
 
 end AttachedDispersionFan
 end TopologyByExample

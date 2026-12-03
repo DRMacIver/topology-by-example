@@ -34,69 +34,161 @@ sparse:
   certificate: certificates/connectedness-separation-covering/manifest.json
   allow_unresolved: true
   conditional_recipes:
+  - recipe: nyikos-diamond-dowker
+    axioms:
+    - diamond
+  - recipe: sum(dieudonne-plank, nyikos-diamond-dowker)
+    axioms:
+    - diamond
   - recipe: sum(double-pointed-reals, nyikos-diamond-dowker)
-    axioms: &id001
+    axioms:
+    - diamond
+  - recipe: sum(erdos-norm-extension, nyikos-diamond-dowker)
+    axioms:
+    - diamond
+  - recipe: sum(erdos-space, nyikos-diamond-dowker)
+    axioms:
+    - diamond
+  - recipe: sum(mysior-plane, nyikos-diamond-dowker)
+    axioms:
     - diamond
   - recipe: sum(nyikos-diamond-dowker, odd-even)
-    axioms: *id001
-  - recipe: sum(misra-e0, nyikos-diamond-dowker)
-    axioms: *id001
-  - recipe: sum(nyikos-diamond-dowker, thomas-corkscrew)
-    axioms: *id001
-  - recipe: sum(nyikos-diamond-dowker, rational-extension-plane)
-    axioms: *id001
-  - recipe: sum(misra-subspace, nyikos-diamond-dowker)
-    axioms: *id001
-  - recipe: sum(mysior-space, nyikos-diamond-dowker)
-    axioms: *id001
-  - recipe: sum(mysior-plane, nyikos-diamond-dowker)
-    axioms: *id001
-  - recipe: sum(dieudonne-plank, nyikos-diamond-dowker)
-    axioms: *id001
+    axioms:
+    - diamond
   - recipe: sum(nyikos-diamond-dowker, plane)
-    axioms: *id001
+    axioms:
+    - diamond
   - recipe: sum(nyikos-diamond-dowker, pseudo-arc)
-    axioms: *id001
-  - recipe: sum(erdos-norm-extension, nyikos-diamond-dowker)
-    axioms: *id001
-  - recipe: sum(erdos-space, nyikos-diamond-dowker)
-    axioms: *id001
+    axioms:
+    - diamond
   - recipe: sum(nyikos-diamond-dowker, rationals)
-    axioms: *id001
-  - recipe: nyikos-diamond-dowker
-    axioms: *id001
+    axioms:
+    - diamond
+  - recipe: compact-suslin-interval
+    axioms:
+    - binary-souslin-tree
   - recipe: sum(suslin-line, suslin-line)
-    axioms: &id002
+    axioms:
     - binary-souslin-tree
   - recipe: suslin-cantor-cone
-    axioms: *id002
-  - recipe: suslin-line
-    axioms: *id002
-  - recipe: sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)
-    axioms: &id003
+    axioms:
+    - binary-souslin-tree
+  - recipe: uniform-cone(compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+  - recipe: good-dowker-manifold
+    axioms:
+    - club-guessing-star
+  - recipe: indiscrete-loop-blowup(good-dowker-manifold)
+    axioms:
+    - club-guessing-star
+  - recipe: indiscrete-tail-blowup(good-dowker-manifold)
+    axioms:
+    - club-guessing-star
+  - recipe: product(good-dowker-manifold, indiscrete-pair)
+    axioms:
+    - club-guessing-star
+  - recipe: sum(deleted-integer, good-dowker-manifold)
+    axioms:
+    - club-guessing-star
+  - recipe: sum(good-dowker-manifold, long-circle)
+    axioms:
     - club-guessing-star
   - recipe: sum(good-dowker-manifold, odd-even)
-    axioms: *id003
-  - recipe: sum(deleted-integer, good-dowker-manifold)
-    axioms: *id003
-  - recipe: product(good-dowker-manifold, indiscrete-pair)
-    axioms: *id003
-  - recipe: sum(good-dowker-manifold, long-circle)
-    axioms: *id003
+    axioms:
+    - club-guessing-star
   - recipe: sum(good-dowker-manifold, plane)
-    axioms: *id003
-  - recipe: good-dowker-manifold
-    axioms: *id003
-  - recipe: product(compact-suslin-interval, unit-interval)
-    axioms: [binary-souslin-tree]
-  - recipe: product(compact-suslin-interval, closed-topologists-sine-curve)
-    axioms: [binary-souslin-tree]
-  - recipe: uniform-cone(compact-suslin-interval)
-    axioms: [binary-souslin-tree]
-  - recipe: uniform-cone(suslin-cantor-cone)
-    axioms: [binary-souslin-tree]
-  - recipe: product(uniform-cone(compact-suslin-interval), indiscrete-pair)
-    axioms: [binary-souslin-tree]
+    axioms:
+    - club-guessing-star
+  - recipe: sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, alexandroff-square)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, attached-dispersion-fan)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, bernstein-connected-set)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, closed-extension(closed-ray-bounded-rationals))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, closed-extension(open-extension(doubled-discrete-reals)))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, cone-lexicographic-square)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(attached-dispersion-fan))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(closed-long-ray))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(integer-broom))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(long-circle))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(interlocking-interval)))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(product(closed-infinite-broom,
+      indiscrete-reals))))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(product(gao-space,
+      indiscrete-reals))))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(sum(open-extension(kirch-space),
+      odd-even))))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-tail-blowup(alexandroff-square))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, indiscrete-tail-blowup(cone-lexicographic-square))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, integer-broom)
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, open-extension(alexandroff-square))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, open-extension(butterfly-space))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, open-extension(cofinite-naturals))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, open-extension(cone-lexicographic-square))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, open-extension(countable-power(double-pointed-reals)))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, wedge(closed-ray-bounded-rationals, bernstein-connected-set))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-loop-blowup(closed-long-ray),
+      arcless-hereditarily-decomposable-continuum))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-loop-blowup(long-circle),
+      uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum))))
+    axioms:
+    - club-guessing-star
+  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-pair-open-extension, bernstein-connected-set))
+    axioms:
+    - club-guessing-star
 lean:
   module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
   correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
@@ -163,9 +255,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,379 of the 268,435,456
-combinations, leaving a cover of 1077 candidate combinations. Every topological space has one of
-these 1077 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,421 of the 268,435,456
+combinations, leaving a cover of 1035 candidate combinations. Every topological space has one of
+these 1035 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -178,36 +270,40 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [binary products](../operators/product.md), [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md),
 [countable powers](../operators/countable-power.md),
-[one-point compactifications](../operators/one-point-compactification.md) and
-[uniform-height cones](../operators/uniform-cone.md). Each example realises its indicated
+[one-point compactifications](../operators/one-point-compactification.md),
+[uniform-height cones](../operators/uniform-cone.md),
+[pathless cones](../operators/pathless-cone.md),
+[closed-point wedge sums](../operators/wedge.md),
+[indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md) and
+[indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 454 of the 1077 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 454 and 1077.
+In ZFC, 573 of the 1035 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 573 and 1035.
 
-Thirty further candidate combinations are realised under additional set-theoretic assumptions:
+Fifty further candidate combinations are realised under additional set-theoretic assumptions:
 
-- fifteen under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- ten under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact) and its disjoint sums
   with ZFC spaces;
-- eight under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
-  built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md),
-  [a compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
+- four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
-  perfectly normal, connected and totally path disconnected), together with disjoint sums, binary
-  products and uniform-height cones formed from them;
-- seven under [club guessing with cofinal intersections](../axioms/club-guessing-star.md)
+  perfectly normal, connected and totally path disconnected), together with disjoint sums and
+  uniform-height cones formed from them;
+- thirty-six under [club guessing with cofinal intersections](../axioms/club-guessing-star.md)
   $\clubsuit^*$, built from [Good's Dowker manifold](../spaces/good-dowker-manifold/index.md)
   (which is normal, arc connected and locally arc connected, yet neither completely normal nor
-  countably metacompact) and its disjoint sums and binary products with ZFC spaces.
+  countably metacompact) together with disjoint sums, binary products, closed-point wedge sums
+  and indiscrete blow-ups formed with ZFC spaces.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 454 combinations realised in ZFC and the 30
-realised conditionally, 593 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 573 combinations realised in ZFC and the 50
+realised conditionally, 412 candidate combinations have neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.

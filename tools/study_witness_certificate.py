@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import replace
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -21,12 +22,15 @@ from topology_by_example.content import (
     Space,
     load_content,
     parse_expr,
+    expr_spaces,
     expr_str,
     space_row,
     evaluate,
 )
-from topology_by_example.content_lean import _lit, _expr, hand_written_modules
-from topology_by_example.conditional_lean import render_rules
+from topology_by_example.content_lean import (
+    _lit, _expr, hand_written_modules, needed_hand_written_modules,
+)
+from topology_by_example.conditional_lean import render_logic_pool, render_rules
 from topology_by_example.construction_lean import SharedProof
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
@@ -92,25 +96,66 @@ Authors: David R. MacIver
 _REQUIRED_IMPORTS = (
     "Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
 )
+_CORE_REQUIRED_IMPORTS = ("Mathlib",)
 
 
-def render_parts(content, inventory, *, include_rows=False):
-    """Reconstruct witnesses and return source with an explicit structural import block."""
+def _balanced(values, offset=0):
+    if len(values) == 1:
+        return values[0]
+    half = len(values) // 2
+    return (
+        f"(if i.val < {offset + half} then {_balanced(values[:half], offset)} "
+        f"else {_balanced(values[half:], offset + half)})"
+    )
+
+
+def _study_row_defs(content, properties):
+    n = len(properties)
+    return [
+        "universe u",
+        "/-- The topological proposition at each coordinate of the ordered study. -/",
+        f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if n > 1 else '_i'} : Fin {n}) : Prop := "
+        + _balanced([f"({_expr(content, pid, 'X')})" for pid in properties]),
+        "/-- The truth values of the ordered study properties on a topological space. -/",
+        f"noncomputable def studyRow (X : Type u) [TopologicalSpace X] : Fin {n} → Bool := "
+        "fun i ↦ @decide (studyProperty X i) (Classical.propDecidable _)",
+    ]
+
+
+def _mk_realises_helpers(content, properties, *, private=True):
+    vis = "private " if private else ""
+    n = len(properties)
+    hyps = " ".join(
+        f"(h{i} : @decide ({_expr(content, pid, 'X')}) (Classical.propDecidable _) = w.testBit {i})"
+        for i, pid in enumerate(properties)
+    )
+    return [
+        f"{vis}theorem dec_true {{p : Prop}} (h : p) : @decide p (Classical.propDecidable _) = true :=",
+        "  (@decide_eq_true_eq p (Classical.propDecidable _)).mpr h",
+        f"{vis}theorem dec_false {{p : Prop}} (h : ¬p) : @decide p (Classical.propDecidable _) = false :=",
+        "  (@decide_eq_false_iff_not p (Classical.propDecidable _)).mpr h",
+        f"{vis}theorem mk_realises {{X : Type u}} [TopologicalSpace X] (w : Nat) {hyps} :",
+        f"    studyRow X = (fun i : Fin {n} ↦ w.testBit i.val) := by",
+        "  funext i",
+        "  fin_cases i <;> assumption",
+    ]
+
+
+def _select_witnesses(content, inventory):
     properties = inventory["properties"]
     if not properties or len(set(properties)) != len(properties):
         raise ValueError("study properties must be nonempty and distinct")
     if any(p not in content.properties for p in properties):
         raise ValueError("unknown study property")
     # Anonymous construction nodes and proof caches belong to this rendering only.
-    content = replace(content, spaces=dict(content.spaces))
-    prover = SharedProof(content)
-    bodies, witnesses, seen = [], [], set()
+    scratch = replace(content, spaces=dict(content.spaces))
+    selected, seen = [], set()
     for row in inventory["rows"]:
 
         def proof_cost(recipe):
             expression = parse_expr(recipe)
-            validate_unconditional_recipe(content, expression)
-            return len(recipe_type(content, expression)), len(recipe), recipe
+            validate_unconditional_recipe(scratch, expression)
+            return len(recipe_type(scratch, expression)), len(recipe), recipe
 
         recipes = sorted(row["verified_witnesses"], key=proof_cost)
         if not recipes:
@@ -124,8 +169,8 @@ def render_parts(content, inventory, *, include_rows=False):
         # A failed suggestion aborts, rather than silently dropping a claimed witness.
         recipe = recipes[0]
         expression = parse_expr(recipe)
-        validate_unconditional_recipe(content, expression)
-        raw_row = evaluate(content, expression, ())
+        validate_unconditional_recipe(scratch, expression)
+        raw_row = evaluate(scratch, expression, ())
         if raw_row.contradictions:
             raise ValueError(f"contradictory witness recipe: {recipe}")
         for pid, bit in zip(properties, pattern):
@@ -133,48 +178,51 @@ def render_parts(content, inventory, *, include_rows=False):
             if value is None or value.status != "lean" or value.value != (bit == "1"):
                 raise ValueError(f"inventory value is not verified: {recipe}/{pid}")
         recipe = expr_str(expression)
-        sid = register_recipe(content, expression)
-        current = space_row(content, sid)
+        sid = register_recipe(scratch, expression)
+        current = space_row(scratch, sid)
         for pid, bit in zip(properties, pattern):
             value = current.derivations.get(pid)
             if value is None or value.status != "lean" or value.value != (bit == "1"):
                 raise ValueError(f"inventory value is not verified: {recipe}/{pid}")
+        selected.append((len(selected), pattern, recipe, expression, sid))
+    return scratch, properties, selected
+
+
+def _realises_args(pattern, names):
+    return " ".join(
+        f"(dec_true {name})" if bit == "1" else f"(dec_false {name})"
+        for bit, name in zip(pattern, names)
+    )
+
+
+def render_parts(content, inventory, *, include_rows=False):
+    """Reconstruct witnesses and return source with an explicit structural import block."""
+    scratch, properties, selected = _select_witnesses(content, inventory)
+    prover = SharedProof(scratch)
+    bodies, witnesses = [], []
+    for index, pattern, recipe, _, sid in selected:
         names = [prover.prove(sid, pid) for pid in properties]
+        typ = scratch.spaces[sid].lean["type"]
         terms = [
-            _lit(content, pid, bit == "1", content.spaces[sid].lean["type"])
+            _lit(scratch, pid, bit == "1", typ)
             for pid, bit in zip(properties, pattern)
         ]
-        index = len(witnesses)
         conjunction = " ∧ ".join("(" + term + ")" for term in terms)
         proof = names[0] if len(names) == 1 else "⟨" + ", ".join(names) + "⟩"
         bodies += [
             f"-- {pattern}: {recipe}",
             f"theorem witness{index} : {conjunction} := {proof}",
-            f"assert_standard_axioms witness{index}",
         ]
+        if not include_rows:
+            bodies.append(f"assert_standard_axioms witness{index}")
         if include_rows:
-            typ = content.spaces[sid].lean["type"]
             word = sum((bit == "1") << i for i, bit in enumerate(pattern))
             encoded = f"fun i ↦ ({word} : Nat).testBit i.val"
             bodies += [
-                f"theorem realises{index} : studyRow ({typ}) = ({encoded}) := by",
-                "  classical",
-                "  funext i",
-                "  fin_cases i",
-            ]
-            for pid, bit, name in zip(properties, pattern, names):
-                value = "true" if bit == "1" else "false"
-                simp_lemma = (
-                    "decide_eq_true_eq" if bit == "1" else "decide_eq_false_iff_not"
-                )
-                bodies += [
-                    f"  · change decide ({_expr(content, pid, typ)}) = {value}",
-                    f"    simpa only [{simp_lemma}] using {name}",
-                ]
-            bodies += [
+                f"theorem realises{index} : studyRow ({typ}) = ({encoded}) :=",
+                f"  mk_realises {word} {_realises_args(pattern, names)}",
                 f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) :=",
                 f"  ⟨({typ}), inferInstance, realises{index}⟩",
-                f"assert_standard_axioms existsRow{index}",
             ]
         witnesses.append(dict(pattern=pattern, recipe=recipe))
     modules = [*_REQUIRED_IMPORTS, *hand_written_modules()]
@@ -188,35 +236,18 @@ of David R. MacIver, who reviews it and is responsible for it.
 set_option maxRecDepth 20000
 -- The shared proof engine clears local hypotheses also in cases where none remain.
 set_option linter.unusedTactic false
--- Direct instances can make the reconstructed fallback unnecessary.
 set_option linter.unreachableTactic false
 set_option Elab.async false
 namespace StudyWitnessCertificate
 """
     if include_rows:
-
-        def balanced(values, offset=0):
-            if len(values) == 1:
-                return values[0]
-            half = len(values) // 2
-            return (
-                f"(if i.val < {offset + half} then {balanced(values[:half], offset)} "
-                f"else {balanced(values[half:], offset + half)})"
-            )
-
-        header += "universe u\n"
-        header += "/-- The topological proposition at each coordinate of the ordered study. -/\n"
-        header += f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if len(properties) > 1 else '_i'} : Fin {len(properties)}) : Prop := "
-        header += (
-            balanced([f"({_expr(content, pid, 'X')})" for pid in properties]) + "\n"
-        )
-        header += "/-- The truth values of the ordered study properties on a topological space. -/\n"
-        header += f"noncomputable def studyRow (X : Type u) [TopologicalSpace X] : Fin {len(properties)} → Bool := "
-        header += "fun i ↦ @decide (studyProperty X i) (Classical.propDecidable _)\n"
-    if include_rows:
+        header += "\n".join(_study_row_defs(scratch, properties) + _mk_realises_helpers(scratch, properties)) + "\n"
         bodies += counting_declarations(witnesses, len(properties))
     source = header + "\n".join(
-        render_rules(content, prover.rules) + prover.declarations + bodies
+        render_rules(scratch, prover.rules)
+        + render_logic_pool(prover.logic_pool)
+        + prover.declarations
+        + bodies
     )
     parts = SourceParts(
         _PREAMBLE,
@@ -224,6 +255,160 @@ namespace StudyWitnessCertificate
         scoped_heartbeats(source + "\nend StudyWitnessCertificate\n"),
     )
     return parts, witnesses
+
+
+def _shard_for_pattern(pattern: str, shard_count: int) -> int:
+    return int(hashlib.sha256(pattern.encode("utf-8")).hexdigest(), 16) % shard_count
+
+
+def render_sharded_parts(content, inventory, *, shard_count: int = 16):
+    """Reconstruct witnesses across parallel, stably partitioned shard modules.
+
+    ``WitnessCore.lean`` holds the shared study definitions, deduplicated propositional
+    schemas, and theorem templates; ``WitnessShardNN.lean`` holds each bucket's witness
+    proofs with minimal per-shard imports; ``AllWitnessRows.lean`` re-exports the exact
+    public declarations and proves the cardinality lower bound.
+    """
+    scratch, properties, selected = _select_witnesses(content, inventory)
+    buckets: dict[int, list] = {}
+    for item in selected:
+        _, pattern, _, _, _ = item
+        buckets.setdefault(_shard_for_pattern(pattern, shard_count), []).append(item)
+
+    shared_logic_pool: dict[tuple[int, str], str] = {}
+    shared_rules: set[str] = set()
+    shard_parts: dict[str, SourceParts] = {}
+    witness_shard: dict[int, int] = {}
+
+    for shard_idx in sorted(buckets):
+        prover = SharedProof(scratch, logic_pool=shared_logic_pool)
+        shard_bodies = []
+        extra_space_mods: set[str] = set()
+        for index, pattern, recipe, expression, sid in buckets[shard_idx]:
+            witness_shard[index] = shard_idx
+            for s in expr_spaces(expression):
+                sp = scratch.spaces[s]
+                if sp.lean and sp.lean.get("module"):
+                    extra_space_mods.add(sp.lean["module"])
+            names = [prover.prove(sid, pid) for pid in properties]
+            typ = scratch.spaces[sid].lean["type"]
+            terms = [_lit(scratch, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
+            conjunction = " ∧ ".join("(" + term + ")" for term in terms)
+            proof = names[0] if len(names) == 1 else "⟨" + ", ".join(names) + "⟩"
+            word = sum((bit == "1") << i for i, bit in enumerate(pattern))
+            encoded = f"fun i ↦ ({word} : Nat).testBit i.val"
+            shard_bodies += [
+                f"-- {pattern}: {recipe}",
+                f"theorem witness{index} : {conjunction} := {proof}",
+                f"theorem realises{index} : Core.studyRow ({typ}) = ({encoded}) :=",
+                f"  Core.mk_realises {word} {_realises_args(pattern, names)}",
+                f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = ({encoded}) :=",
+                f"  ⟨({typ}), inferInstance, realises{index}⟩",
+            ]
+        shared_rules.update(prover.rules)
+        shard_ns = f"Shard{shard_idx:02d}"
+        shard_body = (
+            f"/-!\nGenerated witness proof shard {shard_idx:02d} for explicit study spaces.\n\n"
+            "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
+            "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+            "-/\n"
+            + GENERATED_STYLE
+            + "open Set Filter Topology Cardinal\n"
+            + "set_option maxRecDepth 20000\n"
+            + "-- The shared proof engine clears local hypotheses also in cases where none remain.\n"
+            + "set_option linter.unusedTactic false\n"
+            + "set_option linter.unreachableTactic false\n"
+            + f"namespace StudyWitnessCertificate.{shard_ns}\n"
+            + "open StudyWitnessCertificate.Core\n"
+            + "\n".join(prover.declarations + shard_bodies)
+            + f"\nend StudyWitnessCertificate.{shard_ns}\n"
+        )
+        shard_mods = [
+            "Mathlib",
+            "WitnessCore",
+            *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
+        ]
+        shard_parts[f"Witness{shard_ns}.lean"] = SourceParts(
+            _PREAMBLE,
+            tuple(ImportSpec("import", m) for m in dict.fromkeys(shard_mods)),
+            scoped_heartbeats(shard_body),
+        )
+
+    core_body = (
+        "/-!\nGenerated shared definitions, propositional schemas and deduction templates for study witnesses.\n\n"
+        "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
+        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+        "-/\n"
+        + GENERATED_STYLE
+        + "open Set Filter Topology Cardinal\n"
+        + "set_option maxRecDepth 20000\n"
+        + "namespace StudyWitnessCertificate.Core\n"
+        + "\n".join(
+            _study_row_defs(scratch, properties)
+            + _mk_realises_helpers(scratch, properties, private=False)
+            + render_logic_pool(shared_logic_pool, private=False)
+            + render_rules(scratch, shared_rules, private=False)
+        )
+        + "\nend StudyWitnessCertificate.Core\n"
+    )
+    core_mods = ["Mathlib", *needed_hand_written_modules(core_body)]
+    core_part = SourceParts(
+        _PREAMBLE,
+        tuple(ImportSpec("import", m) for m in dict.fromkeys(core_mods)),
+        scoped_heartbeats(core_body),
+    )
+
+    witnesses = []
+    facade_bodies = []
+    n = len(properties)
+    facade_defs = [
+        "universe u",
+        "/-- The topological proposition at each coordinate of the ordered study. -/",
+        f"abbrev studyProperty (X : Type u) [TopologicalSpace X] ({'i' if n > 1 else '_i'} : Fin {n}) : Prop := "
+        f"Core.studyProperty X {'i' if n > 1 else '_i'}",
+        "/-- The truth values of the ordered study properties on a topological space. -/",
+        f"noncomputable abbrev studyRow (X : Type u) [TopologicalSpace X] : Fin {n} → Bool := Core.studyRow X",
+    ]
+    for index, pattern, recipe, _, sid in selected:
+        typ = scratch.spaces[sid].lean["type"]
+        terms = [_lit(scratch, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
+        conjunction = " ∧ ".join("(" + term + ")" for term in terms)
+        word = sum((bit == "1") << i for i, bit in enumerate(pattern))
+        encoded = f"fun i ↦ ({word} : Nat).testBit i.val"
+        shard_ns = f"Shard{witness_shard[index]:02d}"
+        facade_bodies += [
+            f"-- {pattern}: {recipe}",
+            f"theorem witness{index} : {conjunction} := {shard_ns}.witness{index}",
+            f"theorem realises{index} : studyRow ({typ}) = ({encoded}) := {shard_ns}.realises{index}",
+            f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) := {shard_ns}.existsRow{index}",
+        ]
+        witnesses.append(dict(pattern=pattern, recipe=recipe))
+    facade_bodies += counting_declarations(witnesses, n)
+    facade_body = (
+        "/-!\nGenerated proofs of the signed study properties for explicit witness spaces.\n\n"
+        "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
+        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+        "-/\n"
+        + GENERATED_STYLE
+        + "open Set Filter Topology Cardinal\n"
+        + "set_option maxRecDepth 20000\n"
+        + "set_option Elab.async false\n"
+        + "namespace StudyWitnessCertificate\n"
+        + "\n".join(facade_defs + facade_bodies)
+        + "\nend StudyWitnessCertificate\n"
+    )
+    shard_module_names = [Path(name).stem for name in sorted(shard_parts)]
+    facade_mods = [*_REQUIRED_IMPORTS, "WitnessCore", *shard_module_names]
+    facade_part = SourceParts(
+        _PREAMBLE,
+        tuple(ImportSpec("import", m) for m in dict.fromkeys(facade_mods)),
+        scoped_heartbeats(facade_body),
+    )
+
+    parts_by_name: dict[str, SourceParts] = {"WitnessCore.lean": core_part}
+    parts_by_name.update(shard_parts)
+    parts_by_name["AllWitnessRows.lean"] = facade_part
+    return parts_by_name, witnesses
 
 
 def render(content, inventory, *, include_rows=False, imports=None):

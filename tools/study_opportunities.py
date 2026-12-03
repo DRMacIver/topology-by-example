@@ -27,7 +27,7 @@ from topology_by_example.content import evaluate, established_conditions, expr_s
 from topology_by_example.frontier import Theory
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import validate_recipe
-from topology_by_example.sparse_studies import SOURCE_NAMES, input_digest, json_digest
+from topology_by_example.sparse_studies import SOURCE_NAMES, bundle_source_names, input_digest, json_digest
 
 FORMAT = "topology-by-example.study-opportunities.v1"
 CONSISTENCY_SCOPE = (
@@ -415,12 +415,13 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
         raise ValueError("saved run counts disagree with its inventory")
     if "bundle_manifest" in required:
         manifest = study_update._read(run_dir / "bundle/manifest.json")
+        bundle_names = bundle_source_names(manifest)
         if (manifest.get("input_sha256") != run.get("canonical_input_sha256")
                 or manifest.get("properties") != properties or manifest.get("module_prefix") != context["module_prefix"]
                 or manifest.get("candidate_patterns") != patterns
                 or {w["pattern"] for w in manifest.get("witnesses", [])} != witnessed
                 or run.get("generation", {}).get("manifest_sha256") != json_digest(manifest)
-                or any(manifest.get("source_sha256", {}).get(n) != artifacts[n]["sha256"] for n in SOURCE_NAMES)):
+                or any(manifest.get("source_sha256", {}).get(n) != artifacts.get(n, {}).get("sha256") for n in bundle_names)):
             raise ValueError("certificate bundle disagrees with the current inventory")
         if run["status"] == "lean-verified":
             if (artifacts.get("verification", {}).get("path") != "bundle/verification.json"
@@ -431,7 +432,7 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
             from study_interface_check import render as render_interface
             current_content = content if content is not None else load_content(content_dir)
             interface = render_interface(current_content, manifest)
-            sources = {name: (run_dir / "bundle" / name).read_text(encoding="utf-8") for name in SOURCE_NAMES}
+            sources = {name: (run_dir / "bundle" / name).read_text(encoding="utf-8") for name in bundle_names}
             checked = validate_evidence(sources, manifest, run_dir / "bundle", interface, lean_dir=lean_dir)
             if checked != evidence or run.get("verification") != evidence:
                 raise ValueError("checked bundle artifacts or verification identity are stale or tampered")

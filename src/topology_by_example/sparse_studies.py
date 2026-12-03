@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,32 @@ FORMAT = "topology-by-example.sparse-study.v1"
 LEAN_KEYS = frozenset({"module", "correctness", "coverage", "bounds"})
 DECLARATION_KEYS = frozenset({"row", "realised", "candidates", "witness_rows", "classify"})
 SOURCE_NAMES = ("CandidateCoverage.lean", "AllWitnessRows.lean", "StudyClassification.lean")
+_SHARD_RE = re.compile(r"WitnessShard\d{2}\.lean")
+
+
+def is_bundle_source_name(name: str) -> bool:
+    return name in SOURCE_NAMES or name == "WitnessCore.lean" or bool(_SHARD_RE.fullmatch(name))
+
+
+def bundle_source_names(sources_or_manifest) -> tuple[str, ...]:
+    """Return bundle source filenames in compilation dependency order."""
+    keys = (
+        sources_or_manifest["source_sha256"].keys()
+        if isinstance(sources_or_manifest, dict) and "source_sha256" in sources_or_manifest
+        else sources_or_manifest
+    )
+    key_set = set(keys)
+    ordered = []
+    if "CandidateCoverage.lean" in key_set:
+        ordered.append("CandidateCoverage.lean")
+    if "WitnessCore.lean" in key_set:
+        ordered.append("WitnessCore.lean")
+    ordered.extend(sorted(k for k in key_set if _SHARD_RE.fullmatch(k)))
+    if "AllWitnessRows.lean" in key_set:
+        ordered.append("AllWitnessRows.lean")
+    if "StudyClassification.lean" in key_set:
+        ordered.append("StudyClassification.lean")
+    return tuple(ordered)
 # These fields only affect presentation or provenance, not generated proof statements.
 _PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cross_ids", "sources",
                           "forms", "role", "example", "example_name", "hypothesis_phrase", "order", "notes",
@@ -167,7 +194,10 @@ def validate_manifest(m: dict, properties) -> None:
     if not isinstance(digest, str) or len(digest) != 64 or set(digest) - set("0123456789abcdef"):
         raise ValueError("sparse certificate needs a canonical input digest")
     hashes = m.get("source_sha256")
-    if (not isinstance(hashes, dict) or set(hashes) != set(SOURCE_NAMES)
+    if (not isinstance(hashes, dict)
+            or not set(SOURCE_NAMES) <= set(hashes)
+            or any(not isinstance(k, str) or not is_bundle_source_name(k) for k in hashes)
+            or (any(_SHARD_RE.fullmatch(k) for k in hashes) and "WitnessCore.lean" not in hashes)
             or any(not isinstance(h, str) or len(h) != 64 or set(h) - set("0123456789abcdef")
                    for h in hashes.values())):
         raise ValueError("sparse certificate needs exact generated-source digests")
@@ -500,7 +530,149 @@ def recipe_type(content, expression):
 
 
 
-def render_check(c, s) -> list[str]:
+CONDITIONAL_SHARD_THRESHOLD = 8
+CONDITIONAL_SHARD_COUNT = 8
+
+
+def _cond_shard_index(entry: ConditionalRecipe, shard_count: int) -> int:
+    key = f"{entry.recipe}|{','.join(entry.axioms)}"
+    return int(hashlib.sha256(key.encode("utf-8")).hexdigest(), 16) % shard_count
+
+
+def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUNT) -> tuple[dict[str, str], dict[int, str]]:
+    """Render sparse conditional witnesses as parallel Lean shard modules.
+
+    Returns ``(module_sources_by_name, witness_index_to_module_name)`` when the study has
+    at least ``CONDITIONAL_SHARD_THRESHOLD`` conditional recipes, or ``({}, {})`` otherwise
+    so small synthetic studies stay inline in ``SliceCheck.lean``.
+    """
+    if len(s.sparse.conditional_recipes) < CONDITIONAL_SHARD_THRESHOLD:
+        return {}, {}
+    from copy import deepcopy
+    from .content import expr_spaces
+    from .content_lean import (
+        _lit, axiom_statement, needed_hand_written_modules, slice_lean_name,
+    )
+    from .conditional_lean import render_logic_pool, render_rules
+    from .construction_lean import SharedProof, _required_context
+
+    prefix = f"TopologyByExample.Generated.SliceCheckConditional{slice_lean_name(s)}"
+    core_mod = prefix + "Core"
+    buckets: dict[int, list[tuple[int, ConditionalRecipe]]] = {}
+    for i, entry in enumerate(s.sparse.conditional_recipes):
+        buckets.setdefault(_cond_shard_index(entry, shard_count), []).append((i, entry))
+
+    shared_logic_pool: dict[tuple[int, str], str] = {}
+    shared_rules: set[str] = set()
+    shard_bodies: dict[int, tuple[str, set[str]]] = {}
+    index_to_info: dict[int, tuple[str, str]] = {}
+
+    for shard_idx in sorted(buckets):
+        shard_mod = f"{prefix}{shard_idx:02d}"
+        lines = []
+        extra_space_mods: set[str] = set()
+        for i, entry in buckets[shard_idx]:
+            scratch = deepcopy(c)
+            row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+            for sp_id in expr_spaces(expr):
+                sp = c.spaces[sp_id]
+                if sp.lean and sp.lean.get("module"):
+                    extra_space_mods.add(sp.lean["module"])
+            sid = register_recipe(scratch, expr)
+            ctx_decls = _required_context(scratch, [sid], entry.axioms, name_prefix=f'conditional{i}_')
+            lines += ctx_decls
+            typ = scratch.spaces[sid].lean['type']
+            qualified_typ = re.sub(
+                rf'\b(conditional{i}_contextAxiom\d+)\b',
+                rf'{shard_mod}.\1',
+                typ,
+            )
+            index_to_info[i] = (shard_mod, qualified_typ)
+            pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool)
+            names = [pr.prove(sid, pid) for pid in s.properties]
+            shared_rules.update(pr.rules)
+            hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
+            terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
+            conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
+            result = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
+            lines += [f'namespace conditionalProof{i}']
+            for declaration in pr.declarations:
+                lines += ['@[nolint unusedArguments]', *[ln.rstrip() for ln in declaration.splitlines()]]
+            lines += [
+                f'end conditionalProof{i}',
+                f'open conditionalProof{i} in',
+                f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
+                f'  {result}',
+                '',
+            ]
+        shard_bodies[shard_idx] = ("\n".join(lines), extra_space_mods)
+
+    header_tpl = """/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+{imports}
+
+/-!
+# {title}
+
+GENERATED by `tools/gen_content_check.py` from `content/`. Do not edit by hand.
+
+The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+set_option linter.style.longLine false
+set_option linter.longDeclaration false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option maxRecDepth 20000
+set_option Elab.async false
+
+@[expose] public section
+
+open Set Filter Topology Cardinal
+
+namespace {ns}
+"""
+    core_decls = "\n".join(
+        render_logic_pool(shared_logic_pool, private=False)
+        + render_rules(c, shared_rules, private=False)
+    )
+    core_imports = ["public import Mathlib", *[f"public import {m}" for m in needed_hand_written_modules(core_decls)]]
+    sources: dict[str, str] = {
+        core_mod: header_tpl.format(
+            imports="\n".join(dict.fromkeys(core_imports)),
+            title=f"Shared conditional proof templates for `{s.id}`",
+            ns=core_mod,
+        ) + core_decls + f"\nend {core_mod}\n"
+    }
+    for shard_idx, (body, extra_space_mods) in shard_bodies.items():
+        shard_mod = f"{prefix}{shard_idx:02d}"
+        shard_imports = [
+            "public import Mathlib",
+            "public meta import TopologyByExample.Crosswalk.AssertDecl",
+            f"public import {core_mod}",
+            *[f"public import {m}" for m in needed_hand_written_modules(body, extra_modules=extra_space_mods)],
+        ]
+        sources[shard_mod] = (
+            header_tpl.format(
+                imports="\n".join(dict.fromkeys(shard_imports)),
+                title=f"Conditional witness shard {shard_idx:02d} for `{s.id}`",
+                ns=shard_mod,
+            )
+            + f"open {core_mod}\n\n"
+            + body
+            + f"\nend {shard_mod}\n"
+        )
+    return sources, index_to_info
+
+
+def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | None = None) -> list[str]:
     """Bind the generated sparse interface to the current record, with no cube scan.
 
     These kernel-checked equalities, not the manifest's status or claimed digests,
@@ -509,7 +681,7 @@ def render_check(c, s) -> list[str]:
     from copy import deepcopy
     from .content import parse_expr
     from .content_lean import _expr, _lit, axiom_statement
-    from .conditional_lean import render_rules
+    from .conditional_lean import render_logic_pool, render_rules
     from .construction_lean import SharedProof, _required_context
     m = s.sparse.manifest
     n, k, w = len(s.properties), m['candidate_count'], m['witness_count']
@@ -535,8 +707,7 @@ def render_check(c, s) -> list[str]:
         typ = recipe_type(c, parse_expr(entry['recipe']))
         decl = m['module_prefix'] + '.Witnesses.realises' + str(entry['proof_index'])
         lines += [f'example : {d["witness_rows"]} ⟨{i}, by decide⟩ = {encoded} := rfl',
-                  f'example : {d["row"]} ({typ}) = {encoded} := {decl}',
-                  f'assert_standard_axioms {decl}']
+                  f'example : {d["row"]} ({typ}) = {encoded} := {decl}']
     lines += [f'example (r : Fin {n} → Bool) : {d["classify"]} r =',
               f'    TopologyByExample.Slices.Sparse.classify {d["witness_rows"]} {d["candidates"]} r := rfl',
               f'example (r : Fin {n} → Bool) :',
@@ -546,7 +717,22 @@ def render_check(c, s) -> list[str]:
               f'    ∃ i, {d["row"]} X = {d["candidates"]} i := {proof["coverage"]} X',
               f'example : {d["realised"]}.ncard ∈ Set.Icc {w} {k} := {proof["bounds"]}']
     lines += [f'assert_standard_axioms {proof[key]}' for key in ('correctness', 'coverage', 'bounds')]
-    conditional, rules = [], set()
+    if conditional_shard_map:
+        for i, entry in enumerate(s.sparse.conditional_recipes):
+            row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+            shard_mod, typ = conditional_shard_map[i]
+            hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
+            args = ' '.join(f'branchAxiom{j}' for j in range(1, len(entry.axioms) + 1))
+            terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
+            conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
+            lines += [
+                f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
+                f'  {shard_mod}.conditionalWitness{i} {args}',
+                f'assert_standard_axioms conditionalWitness{i}',
+                '',
+            ]
+        return lines + [f'end «sparse.{s.id}»', '']
+    conditional, rules, logic_pool = [], set(), {}
     for i, entry in enumerate(s.sparse.conditional_recipes):
         scratch = deepcopy(c)
         row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
@@ -554,28 +740,25 @@ def render_check(c, s) -> list[str]:
         conditional += _required_context(scratch, [sid], entry.axioms,
                                          name_prefix=f'conditional{i}_')
         typ = scratch.spaces[sid].lean['type']
-        pr = SharedProof(scratch, entry.axioms)
+        pr = SharedProof(scratch, entry.axioms, logic_pool=logic_pool)
         names = [pr.prove(sid, pid) for pid in s.properties]
         rules.update(pr.rules)
         hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
         terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
         conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
         result = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
-        # Reuse the exporter's short, explicitly parameterised lemmas. A single
-        # large tactic context repeats expensive elaboration for every coordinate.
         conditional += [f'namespace conditionalProof{i}']
         for declaration in pr.declarations:
             conditional += ['set_option maxHeartbeats 800000 in',
                             '-- Shared conditional proof reconstruction may exceed the default budget.',
                             'set_option linter.unusedTactic false in',
                             'set_option linter.unusedVariables false in',
-                            '-- The instance shortcut deliberately bypasses the fallback proof when available.',
-                            'set_option linter.unreachableTactic false in',
                             '-- Shared facts retain a uniform explicit axiom context, even when unused.',
                             '@[nolint unusedArguments]']
             conditional += [line.rstrip() for line in declaration.splitlines()]
         conditional += [f'end conditionalProof{i}', f'open conditionalProof{i} in',
-                        f'theorem conditionalWitness{i} {hyps} : {conjunction} := by']
-        conditional += [f'  exact {result}', f'assert_standard_axioms conditionalWitness{i}', '']
-    lines += render_rules(c, rules) + conditional
+                        f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
+                        f'  {result}',
+                        f'assert_standard_axioms conditionalWitness{i}', '']
+    lines += render_rules(c, rules) + render_logic_pool(logic_pool) + conditional
     return lines + [f'end «sparse.{s.id}»', '']

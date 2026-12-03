@@ -29,6 +29,7 @@ from topology_by_example.content_lean import (
     _induced,
     _expr,
     hand_written_modules,
+    needed_hand_written_modules,
 )
 from topology_by_example.frontier import Theory
 
@@ -369,13 +370,18 @@ def render_topology(c, d):
     return s
 
 
-def render_complete_parts(content, data, *, topology=False):
+def render_complete_parts(content, data, *, topology=False, minimal_imports=False):
     """Return structured source before imports are joined to generated declarations."""
-    modules = [*_TOPOLOGY_IMPORTS, *hand_written_modules(), _FRAMEWORK] if topology else [_FRAMEWORK]
+    body = _render_body(data, topology_body=render_topology(content, data) if topology else None)
+    if topology:
+        hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
+        modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK]
+    else:
+        modules = [_FRAMEWORK]
     return SourceParts(
         _PREAMBLE,
         tuple(ImportSpec("import", module) for module in modules),
-        _render_body(data, topology_body=render_topology(content, data) if topology else None),
+        body,
     )
 
 

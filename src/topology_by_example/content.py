@@ -2257,6 +2257,9 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
     (NONEMPTY, "uniform-cone"): "always",
+    (NONEMPTY, "wedge"): "always",
+    (NONEMPTY, "indiscrete-tail-blowup"): "always",
+    (NONEMPTY, "indiscrete-loop-blowup"): "always",
 }
 
 #: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).

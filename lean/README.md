@@ -1132,6 +1132,11 @@ arc connectedness of indiscrete locally arc-connected spaces.
   applications.
 
 `Theorems/UltraconnectedDispersion.lean` proves compactness of ultraconnected spaces with a dispersion point.
+- `TopologyByExample/Theorems/ArcObstructions.lean`: regular path-connected locally arc-connected spaces and ultraconnected locally arc-connected spaces are arc connected.
+- `TopologyByExample/Theorems/UltraconnectedBiconnected.lean`: ultraconnected biconnected spaces without a dispersion point have at most three points and are therefore finite and completely normal.
+- `TopologyByExample/Theorems/UniformConeTransfers.lean`: closed-base reflections, separation, unconditional arc connectedness, local path and arc connectedness, and non-biconnectedness for the uniform-height cone.
+- `TopologyByExample/Theorems/PathlessConeTransfers.lean`: closed-base reflections, separation, local connectedness, and countable metacompactness for the uniform cone with lexicographic height.
+- `TopologyByExample/Theorems/ProductTransfersExtra.lean`: symmetric compact-metric product normality and local arc connectedness of products of nontrivial connected T₁ locally arc-connected spaces with indiscrete spaces.
 - `TopologyByExample/Theorems/SpecializingArcEndpoints.lean`: changing endpoints
   by specialization, applied to the interlocking and nested interval topologies.
 - `TopologyByExample/Theorems/SimplifiedArensArcs.lean` and
@@ -1775,3 +1780,12 @@ uses the general locally finite closed-cover lemma in `NormalRealProduct.lean`.
 bounded uniform cone, and reflection of local connectedness and metrizability.
 `Spaces/CompactSuslinInterval` supplies the compact nonseparable interval used
 in five additional conditional study constructions.
+
+`Theorems/ArcObstructions` and `Theorems/UltraconnectedBiconnected` prove ZFC
+study obstructions for locally arc-connected regular or ultraconnected spaces
+and for ultraconnected biconnected spaces without a dispersion point.
+`Theorems/UniformConeTransfers`, `Theorems/PathlessConeTransfers`, and
+`Theorems/ProductTransfersExtra` complete transfer rules on existing operators.
+`Theorems/HasClosedPoint`, `Operators/WedgeAt`, `Operators/Wedge`, and
+`Operators/PointBlowUp` supply the closed-point wedge sum and single-point
+indiscrete tail and loop blow-ups with their transfer libraries.

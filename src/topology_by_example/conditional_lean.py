@@ -8,10 +8,11 @@ from .content_lean import (_expr, _lit, _proof, _family_value_proof, axiom_state
 class ConditionalProof:
     """Reconstruct an existing branch, retaining every premise and transfer theorem."""
 
-    def __init__(self, c, axioms):
+    def __init__(self, c, axioms, *, logic_pool=None, initial_lines=None):
         self.c = c
         self.axioms = axioms
-        self.lines = ['classical']
+        self.logic_pool = logic_pool
+        self.lines = ['classical'] if initial_lines is None else list(initial_lines)
         self.done = {}
         self.serial = 0
         self.rules = set()
@@ -47,7 +48,8 @@ class ConditionalProof:
                     rule = self.fresh()
                     self.lines.append(f'have {rule} : ({axiom_statement(self.c,left)}) → '
                                       f'({axiom_statement(self.c,right)}) := {t.lean}')
-                    self.lines.append(f'have {name} : {axiom_statement(self.c,target)} := by tauto')
+                    tactic = 'by tauto' if 'classical' in self.lines else 'by\n  classical\n  tauto'
+                    self.lines.append(f'have {name} : {axiom_statement(self.c,target)} := {tactic}')
                     self.ax[target] = name
                 return self.ax[lit]
         raise ValueError(f'Cannot reconstruct axiom implication to {lit}')
@@ -220,15 +222,24 @@ class ConditionalProof:
             exprs = [_expr(c,p,ty) for p,ty in keys]
             abstract = lambda p,ty: atom_names[p,ty]
             premise_types = [literal(abstract,p,v,c.spaces[subj].lean['type']) for subj,p,v in d.premises]
-            logic = self.fresh()
             abstract_statement, _ = statement_parts(abstract)
             abstract_target = literal(abstract,pid,d.value,sp.lean['type'])
             logical_type = ' → '.join(f'({e})' for e in [abstract_statement]+premise_types+[abstract_target])
-            self.lines.append(f'have {logic} : ∀ ('+' '.join(f'P{i}' for i in range(1,len(exprs)+1))+
-                              f' : Prop), {logical_type} := by')
-            self.lines += ['  clear * -', '  tauto']
-            self.lines.append(f'have {name} : {target} := {logic} '+
-                              ' '.join(f'({e})' for e in exprs)+' '+ ' '.join([rule]+premises))
+            if self.logic_pool is not None:
+                logic_key = (len(exprs), logical_type)
+                logic_name = self.logic_pool.get(logic_key)
+                if logic_name is None:
+                    logic_name = f'propLogic{len(self.logic_pool)}'
+                    self.logic_pool[logic_key] = logic_name
+                self.lines.append(f'have {name} : {target} := {logic_name} ' +
+                                  ' '.join(f'({e})' for e in exprs) + ' ' + ' '.join([rule] + premises))
+            else:
+                logic = self.fresh()
+                self.lines.append(f'have {logic} : ∀ ('+' '.join(f'P{i}' for i in range(1,len(exprs)+1))+
+                                  f' : Prop), {logical_type} := by')
+                self.lines += ['  clear * -', '  classical', '  tauto']
+                self.lines.append(f'have {name} : {target} := {logic} '+
+                                  ' '.join(f'({e})' for e in exprs)+' '+ ' '.join([rule]+premises))
         self.done[key] = name
         return name
 
@@ -237,7 +248,20 @@ def rule_name(tid, forward=False):
     return '«conditional_rule.' + tid + ('.forward' if forward else '') + '»'
 
 
-def render_rules(c, ids):
+def render_logic_pool(logic_pool, *, private=True):
+    """Emit each distinct propositional deduction schema once."""
+    if not logic_pool:
+        return []
+    vis = 'private ' if private else ''
+    out = []
+    for (arity, logical_type), name in logic_pool.items():
+        vars_ = ' '.join(f'P{i}' for i in range(1, arity + 1))
+        out.append(f'{vis}theorem {name} ({vars_} : Prop) : {logical_type} := by\n  classical\n  tauto')
+    out.append('')
+    return out
+
+
+def render_rules(c, ids, *, private=True):
     """Check templates once at abstract carriers, avoiding concrete instance-search pollution."""
     from .content_lean import _implication, _transfer
     import re
@@ -255,10 +279,17 @@ def render_rules(c, ids):
                              lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
             conclusion = lines[offset+1].strip().removesuffix(' :=')
             proof = lines[offset+2].strip()
-            out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
-                    '@[nolint unusedArguments]',
-                    f'private abbrev {rule_name(tid,index > 0)} :=',
-                    f'  fun {binders} ↦ ({proof} : {conclusion})']
+            if private:
+                out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
+                        '@[nolint unusedArguments]',
+                        f'private abbrev {rule_name(tid,index > 0)} :=',
+                        f'  fun {binders} ↦ ({proof} : {conclusion})']
+            else:
+                out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
+                        '@[nolint unusedArguments]',
+                        f'theorem {rule_name(tid,index > 0)} {binders} :',
+                        f'    {conclusion} :=',
+                        f'  {proof}']
             index += 1
         out.append('')
     return out
@@ -270,6 +301,7 @@ def render_derived_cases(c):
     lines = ['', '/-! ## Derived independent cases -/', '']
     done = set()
     rules = set()
+    logic_pool = {}
     for view in (c, lean_only(c)):
         for sid, sp in view.spaces.items():
             for pid in view.properties:
@@ -278,7 +310,7 @@ def render_derived_cases(c):
                     if cs.status != 'lean' or key in done:
                         continue
                     done.add(key)
-                    pr = ConditionalProof(view,cs.axioms)
+                    pr = ConditionalProof(view,cs.axioms,logic_pool=logic_pool)
                     result = pr.prove(sid,pid)
                     rules.update(pr.rules)
                     hyps = ' '.join(f'(branchAxiom{i} : {axiom_statement(view,a)})'
@@ -289,4 +321,4 @@ def render_derived_cases(c):
                               f'example {hyps} : {_lit(view,pid,cs.value,sp.lean["type"])} := by']
                     lines += ['  '+line for line in pr.lines]
                     lines += [f'  exact {result}', '']
-    return render_rules(c, rules) + lines
+    return render_rules(c, rules) + render_logic_pool(logic_pool) + lines

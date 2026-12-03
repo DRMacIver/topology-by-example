@@ -130,6 +130,138 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
     return out
 
 
+_DECL_INDEX_CACHE: dict[tuple[Path, tuple[str, ...]], tuple[dict[str, set[str]], set[str], dict[str, set[str]], dict[str, set[str]]]] = {}
+
+_DECL_LINE_RE = re.compile(
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|scoped|local|unsafe)\s+)*"
+    r"(def|abbrev|theorem|lemma|structure|inductive|class|opaque)\s+([A-Za-z0-9_.']+)"
+)
+_INST_LINE_RE = re.compile(
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|scoped|local)\s+)*"
+    r"instance\b(.*)$"
+)
+_IMPORT_LINE_RE = re.compile(
+    r"^(?:public )?(?:meta )?import(?: all)? (TopologyByExample\.[A-Za-z0-9_.]+)"
+)
+_TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
+
+
+def _hand_written_index(lean_dir: Path = LEAN_DIR):
+    """Index declared symbols and global instance modules across hand-written Lean files."""
+    modules = tuple(hand_written_modules(lean_dir))
+    key = (lean_dir.resolve(), modules)
+    cached = _DECL_INDEX_CACHE.get(key)
+    if cached is not None:
+        return cached
+    decl_to_mods: dict[str, set[str]] = {}
+    mod_imports: dict[str, set[str]] = {}
+    has_instance: set[str] = set()
+    for mod in modules:
+        path = lean_dir.joinpath(*mod.split(".")).with_suffix(".lean")
+        text = path.read_text(encoding="utf-8")
+        imps: set[str] = set()
+        stack: list[tuple[str, str | None]] = []
+        for line in text.splitlines():
+            s = line.strip()
+            mi = _IMPORT_LINE_RE.match(s)
+            if mi:
+                imps.add(mi.group(1))
+                continue
+            m = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
+            if m:
+                stack.append(("ns", m.group(1)))
+                continue
+            m = re.match(r"^section(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+            if m:
+                stack.append(("sec", m.group(1)))
+                continue
+            m = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+            if m and stack:
+                target_end = m.group(1)
+                if target_end is None:
+                    stack.pop()
+                else:
+                    while stack:
+                        _, nm = stack.pop()
+                        if nm == target_end:
+                            break
+                continue
+            ns = [nm for kind, nm in stack if kind == "ns" and nm is not None]
+            md = _DECL_LINE_RE.match(s)
+            if md:
+                name = md.group(2)
+                full = ".".join(ns + [name]) if ns else name
+                decl_to_mods.setdefault(full, set()).add(mod)
+                continue
+            minst = _INST_LINE_RE.match(s)
+            if minst:
+                has_instance.add(mod)
+                rest = minst.group(1).strip()
+                nm_m = re.match(r"^([A-Za-z_][A-Za-z0-9_.']*)\b", rest)
+                if nm_m and nm_m.group(1) not in ("where", "by"):
+                    iname = nm_m.group(1)
+                    full = ".".join(ns + [iname]) if ns else iname
+                    decl_to_mods.setdefault(full, set()).add(mod)
+        mod_imports[mod] = imps
+
+    def imports_any_space(mod: str) -> bool:
+        seen: set[str] = set()
+        queue = list(mod_imports.get(mod, ()))
+        while queue:
+            cur = queue.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            if cur.startswith("TopologyByExample.Spaces."):
+                return True
+            queue.extend(mod_imports.get(cur, ()))
+        return False
+
+    # Core instance modules (in Axioms/Operators/Theorems) that do not depend on any Spaces.* file
+    # are always safe to include for global/operator/Mathlib typeclass synthesis without coupling
+    # generated files to unrelated space definitions.
+    core_instance_mods = {
+        mod for mod in has_instance
+        if not mod.startswith("TopologyByExample.Spaces.") and not imports_any_space(mod)
+    }
+    # If a Spaces.* module M defines instances and directly imports another Spaces.* module S
+    # from the same space family (same prefix), or is a companion instance module, we still catch
+    # all explicit references via decl_to_mods; also record direct space->instance importers if needed.
+    space_ext_instances: dict[str, set[str]] = {}
+    for mod in has_instance:
+        if mod.startswith("TopologyByExample.Spaces."):
+            for imp in mod_imports.get(mod, ()):
+                if imp.startswith("TopologyByExample.Spaces."):
+                    # Same-stem family companion (e.g. Spaces.FooBasic -> Spaces.FooExtra)?
+                    # Only include if the companion doesn't introduce its own distinct unrelated space.
+                    pass
+    result = (decl_to_mods, core_instance_mods, mod_imports, space_ext_instances)
+    _DECL_INDEX_CACHE[key] = result
+    return result
+
+
+def needed_hand_written_modules(text: str, lean_dir: Path = LEAN_DIR, *, extra_modules=()) -> list[str]:
+    """Return a minimal deterministic subset of hand-written modules needed by ``text``.
+
+    Resolves every ``TopologyByExample.*`` identifier referenced in ``text`` to its defining
+    module, plus core non-space instance providers so typeclass synthesis on Mathlib and
+    operator types always succeeds without coupling the file to unrelated ``Spaces.*`` modules.
+    """
+    modules = hand_written_modules(lean_dir)
+    if not modules:
+        return []
+    decl_to_mods, core_instance_mods, _, _ = _hand_written_index(lean_dir)
+    selected: set[str] = set(core_instance_mods) | set(extra_modules)
+    for ref in _TBE_REF_RE.findall(text):
+        parts = ref.split(".")
+        for k in range(len(parts), 1, -1):
+            pref = ".".join(parts[:k])
+            if pref in decl_to_mods:
+                selected.update(decl_to_mods[pref])
+                break
+    return [m for m in modules if m in selected]
+
+
 def _expr(c: Content, prop: str, term: str) -> str:
     e = c.properties[prop].lean
     assert e is not None
@@ -1067,15 +1199,25 @@ def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False,
     return lines
 
 
-def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
-    """The Lean check of the slices for (valid, slice-checked) content. Deterministic."""
+def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict[str, str]]:
+    """The Lean check of the slices plus any sharded sparse conditional modules. Deterministic."""
     formalised = [s for s in c.slices.values() if
                   (s.lean is not None if s.sparse is not None else slice_module_path(s, lean_dir).is_file())]
     imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised if s.sparse is None]
+    conditional_sources: dict[str, str] = {}
+    conditional_maps: dict[str, dict[int, tuple[str, str]]] = {}
     for s in formalised:
         if s.lean is not None and f"public import {s.lean['module']}" not in imports:
             imports.append(f"public import {s.lean['module']}")
         if s.sparse is not None:
+            from .sparse_studies import render_conditional_shards
+            shard_sources, shard_map = render_conditional_shards(c, s)
+            if shard_sources:
+                conditional_sources.update(shard_sources)
+                conditional_maps[s.id] = shard_map
+                for mod in sorted(shard_sources):
+                    if not mod.endswith("Core") and f"public import {mod}" not in imports:
+                        imports.append(f"public import {mod}")
             continue
         sub = slice_module_path(s, lean_dir).with_suffix("")
         if sub.is_dir():
@@ -1083,35 +1225,42 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
                 mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
                 if mod not in imports:
                     imports.append(mod)
-    if any(pr.lean for pr in c.open_problems.values()):
-        # a problem's Lean results may live in any hand-written module
-        for m in hand_written_modules(lean_dir):
+    problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
+    body_lines: list[str] = [""]
+    for s in c.slices.values():
+        if s not in formalised:
+            body_lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
+            continue
+        if s.sparse is not None:
+            from .sparse_studies import render_check
+            body_lines += render_check(c, s, conditional_shard_map=conditional_maps.get(s.id))
+        else:
+            body_lines += _render_slice(c, s)
+    if problem_decls:
+        body_lines += ["/-! ## Open problems: the Lean results each problem's page relies on exist and use only the "
+                       "standard axioms -/", ""]
+        for pid, x in problem_decls:
+            body_lines.append(f"-- problem {pid}: {x.declaration}")
+            body_lines.append(f"noncomputable example := @{x.declaration}")
+            body_lines += _guard_axioms(x.declaration)
+        body_lines.append("")
+    body_lines += ["end TopologyByExample.Generated.SliceCheck", ""]
+    if problem_decls:
+        # Import only the hand-written modules needed by the open problems and slice checks.
+        body_text = "\n".join(body_lines)
+        for m in needed_hand_written_modules(body_text, lean_dir):
             if f"public import {m}" not in imports:
                 imports.append(f"public import {m}")
     if not imports:
         imports = ["public import TopologyByExample.Slices.Horn"]
-    lines = _SLICE_HEADER.format(imports="\n".join(imports), generator=GENERATOR).splitlines()
-    lines.append("")
-    for s in c.slices.values():
-        if s not in formalised:
-            lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
-            continue
-        if s.sparse is not None:
-            from .sparse_studies import render_check
-            lines += render_check(c, s)
-        else:
-            lines += _render_slice(c, s)
-    problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
-    if problem_decls:
-        lines += ["/-! ## Open problems: the Lean results each problem's page relies on exist and use only the "
-                  "standard axioms -/", ""]
-        for pid, x in problem_decls:
-            lines.append(f"-- problem {pid}: {x.declaration}")
-            lines.append(f"noncomputable example := @{x.declaration}")
-            lines += _guard_axioms(x.declaration)
-        lines.append("")
-    lines += ["end TopologyByExample.Generated.SliceCheck", ""]
-    return "\n".join(lines)
+    lines = _SLICE_HEADER.format(imports="\n".join(imports), generator=GENERATOR).splitlines() + body_lines
+    return "\n".join(lines), conditional_sources
+
+
+def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
+    """The Lean check of the slices for (valid, slice-checked) content. Deterministic."""
+    text, _ = render_slice_files(c, lean_dir)
+    return text
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1134,8 +1283,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(problems)} problem(s); not generating.")
         return 1
     outputs = [(args.output, render(c, refs.mathlib_crosswalk))]
+    expected_cond_paths: set[Path] = set()
     if args.slice_output is not None:
-        outputs.append((args.slice_output, render_slices(c)))
+        slice_text, cond_sources = render_slice_files(c)
+        outputs.append((args.slice_output, slice_text))
+        for mod, text in sorted(cond_sources.items()):
+            path = args.slice_output.parent / (mod.rsplit(".", 1)[-1] + ".lean")
+            expected_cond_paths.add(path)
+            outputs.append((path, text))
     status = 0
     for path, text in outputs:
         rel = path.relative_to(REPO_ROOT) if path.is_relative_to(REPO_ROOT) else path
@@ -1150,6 +1305,16 @@ def main(argv: list[str] | None = None) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         print(f"wrote {rel}")
+    if args.slice_output is not None and args.slice_output.parent.is_dir():
+        for stale in sorted(args.slice_output.parent.glob("SliceCheckConditional*.lean")):
+            if stale not in expected_cond_paths:
+                rel = stale.relative_to(REPO_ROOT) if stale.is_relative_to(REPO_ROOT) else stale
+                if args.check:
+                    print(f"{rel} is stale; run `uv run {GENERATOR}`.")
+                    status = 1
+                else:
+                    stale.unlink()
+                    print(f"removed stale {rel}")
     return status
 
 

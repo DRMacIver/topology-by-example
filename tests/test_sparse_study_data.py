@@ -14,7 +14,9 @@ import yaml
 
 from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
-from topology_by_example.sparse_studies import SOURCE_NAMES, regenerate_bundle, selected_inventory, word
+from topology_by_example.sparse_studies import (
+    SOURCE_NAMES, bundle_source_names, regenerate_bundle, selected_inventory, word,
+)
 
 
 pytestmark = pytest.mark.integration
@@ -43,7 +45,8 @@ def test_canonical_sparse_bundle_is_current(sparse_content, regenerated):
     assert manifest == sparse.manifest
     assert manifest['import_plan'] == sparse.manifest['import_plan']
     directory = LEAN_DIR.joinpath(*manifest['module_prefix'].split('.'))
-    assert set(sources) == set(SOURCE_NAMES)
+    assert set(SOURCE_NAMES) <= set(sources)
+    assert set(sources) == set(bundle_source_names(manifest))
     for name, source in sources.items():
         expected = source.encode('utf-8')
         assert (directory / name).read_bytes() == expected, name
@@ -60,14 +63,14 @@ def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     assert list(study.properties) == manifest['properties'] == spec['properties']
     assert len(study.properties) == 28
     assert manifest['module_prefix'] == 'TopologyByExample.Slices.ConnectednessSeparationCovering'
-    assert manifest['candidate_count'] == 1077
-    assert manifest['witness_count'] == 454
-    assert manifest['unresolved_candidate_count'] == 623  # conditional examples stay separate
-    assert len(study.sparse.conditional_recipes) == 30
+    assert manifest['candidate_count'] == 1035
+    assert manifest['witness_count'] == 573
+    assert manifest['unresolved_candidate_count'] == 462  # conditional examples stay separate
+    assert len(study.sparse.conditional_recipes) == 50
     inventory = selected_inventory(manifest)
     assert inventory['properties'] == list(study.properties)
     witnesses = sorted(manifest['witnesses'], key=lambda w: w['proof_index'])
-    assert [w['proof_index'] for w in witnesses] == list(range(454))
+    assert [w['proof_index'] for w in witnesses] == list(range(573))
     assert inventory['rows'] == [{'pattern': w['pattern'], 'verified_witnesses': [w['recipe']]}
                                  for w in witnesses]
     # The Lean row table is sorted by word value; the proof-index order remains

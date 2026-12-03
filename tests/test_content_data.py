@@ -105,7 +105,8 @@ def test_families_and_their_members(content):
      'cofinite-reals': ['cardinality-c'],
      'excluded-point-uncountable': ['cardinality-c'],
      'fort-uncountable': ['cardinality-c'],
-     'particular-point-uncountable': ['cardinality-c'],
+     'particular-point-countable': ['has-closed-point'],
+     'particular-point-uncountable': ['cardinality-c', 'has-closed-point'],
      'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c',
                                            'cardinality-c',
                                            'cardinality-less-than-c'],
@@ -150,7 +151,7 @@ def test_families_and_their_members(content):
         "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
                                            "cardinality-less-than-c"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
-                                'has-dispersion-point', 'locally-arc-connected', 'sequentially-discrete',
+                                'has-dispersion-point', 'sequentially-discrete',
                                 't1', 'totally-disconnected', 'totally-path-disconnected'],
      'closed-ray-omega-one': [
          'realcompact',
@@ -184,7 +185,8 @@ def test_families_and_their_members(content):
      'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'countable', 'countable-chain-condition', 'separable'],
-     'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'particular-point-countable': ['has-closed-point'],
+     'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'has-closed-point'],
      'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
      'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
                                   'cardinality-c',
@@ -314,7 +316,7 @@ def test_families_and_their_members(content):
          'zero-dimensional',
      ],
      'right-order-reverse-well-ordered': ['alexandrov', 'locally-compact', 'biconnected', 'connected', 'discrete', 'finite',
-                                          'fully-normal', 'has-dispersion-point', 'locally-arc-connected',
+                                          'fully-normal', 'has-dispersion-point',
                                           'sequentially-discrete', 't1', 'totally-disconnected',
                                           'totally-path-disconnected', 'zero-dimensional'],
      'right-order-unit-interval': ['cardinality-at-most-2-to-c', 'locally-connected', 'locally-path-connected', 'sequentially-discrete', 'totally-disconnected', 'totally-path-disconnected',
@@ -409,10 +411,24 @@ def test_lean_root_imports_generated_check():
 
 
 def test_generated_slice_check_up_to_date(content):
-    expected = render_slices(content)
+    from topology_by_example.content_lean import render_slice_files
+
+    expected, cond_sources = render_slice_files(content)
     assert SLICE_GENERATED.is_file(), f"{SLICE_GENERATED} is missing; run `uv run {GENERATOR}`"
     assert SLICE_GENERATED.read_text(encoding="utf-8") == expected, (
         f"{SLICE_GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+    )
+    expected_cond_paths = set()
+    for mod, text in sorted(cond_sources.items()):
+        path = SLICE_GENERATED.parent / (mod.rsplit(".", 1)[-1] + ".lean")
+        expected_cond_paths.add(path)
+        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
+        assert path.read_text(encoding="utf-8") == text, (
+            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+        )
+    actual_cond_paths = set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean"))
+    assert actual_cond_paths == expected_cond_paths, (
+        f"stale conditional slice check files; run `uv run {GENERATOR}`"
     )
 
 

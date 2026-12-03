@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.AlexandrovSpaces
 
@@ -278,6 +279,17 @@ theorem not_isPreconnected_compl_singleton (x : KhalimskyLine) :
     ⟨_, hne 1 (by norm_num), show x.toInt - x.toInt % 2 < x.toInt + 1 by omega⟩
   have : z.toInt ≠ x.toInt := fun he ↦ hz (KhalimskyLine.ext he)
   simp only [mem_ofPred_eq] at hzu hzv
+  omega
+
+/-- The even integer `0` is a closed point of the Khalimsky line. -/
+theorem hasClosedPoint : HasClosedPoint KhalimskyLine := by
+  refine ⟨⟨0⟩, Topology.IsUpperSet.isClosed_iff_isLower.2 fun a b hab ha ↦ ?_⟩
+  rw [mem_singleton_iff] at ha ⊢
+  subst ha
+  rw [le_def] at hab
+  dsimp only at hab
+  ext
+  change b.toInt = 0
   omega
 
 end KhalimskyLine

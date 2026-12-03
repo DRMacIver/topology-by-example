@@ -37,7 +37,7 @@ from topology_by_example.construction_queries import _load_study_inventory, load
 from topology_by_example.content import CONTENT_DIR, evaluate, expr_str, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import validate_recipe
-from topology_by_example.sparse_studies import SOURCE_NAMES, input_digest, json_digest
+from topology_by_example.sparse_studies import SOURCE_NAMES, bundle_source_names, input_digest, json_digest
 
 FORMAT = "topology-by-example.study-update.v1"
 FILES = ("run.json", "candidates.json", "inventory.json", "recipes.json", "search.json", "summary.txt")
@@ -190,8 +190,9 @@ def _summary(run):
             "Publication is a separate coordinator action; no canonical records were written.\n")
 
 
-def _bundle_sources(output):
-    return {name: (output / "bundle" / name).read_text(encoding="utf-8") for name in SOURCE_NAMES}
+def _bundle_sources(output, manifest=None):
+    names = bundle_source_names(manifest) if manifest is not None else SOURCE_NAMES
+    return {name: (output / "bundle" / name).read_text(encoding="utf-8") for name in names}
 
 
 def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
@@ -494,29 +495,34 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                                       "sources": inputs["source_files"],
                                       "witnesses": {p: names for p, names in witnesses.items() if names}})
             bundle_stage = stage_cache.get("bundle", {})
-            bundle_files = ["bundle_manifest", *SOURCE_NAMES]
+            prior_manifest_path = output / "bundle" / "manifest.json"
+            prior_manifest_data = _read(prior_manifest_path) if prior_manifest_path.is_file() else None
+            prior_names = bundle_source_names(prior_manifest_data) if isinstance(prior_manifest_data, dict) and "source_sha256" in prior_manifest_data else SOURCE_NAMES
+            bundle_files = ["bundle_manifest", *prior_names]
             if (bundle_stage.get("key") == bundle_key
+                    and prior_manifest_data is not None
                     and all(_matches(output, artifacts.get(key)) for key in bundle_files)):
-                manifest = _read(output / "bundle" / "manifest.json")
-                sources = _bundle_sources(output) if verify else None
+                manifest = prior_manifest_data
+                sources = _bundle_sources(output, manifest) if verify else None
+                bundle_names = prior_names
                 bundle_reused = True
             else:
                 prior_plan = None
-                prior_manifest = output / "bundle/manifest.json"
-                if prior_manifest.is_file() and _matches(output, artifacts.get("bundle_manifest")):
-                    prior_plan = _read(prior_manifest).get("import_plan")
+                if prior_manifest_data is not None and _matches(output, artifacts.get("bundle_manifest")):
+                    prior_plan = prior_manifest_data.get("import_plan")
                 sources, manifest = generate(original, properties, inventory, module_prefix=prefix,
                                              stable_imports=True, import_plan=prior_plan)
+                bundle_names = bundle_source_names(sources)
                 if manifest["candidate_patterns"] != patterns:
                     raise ValueError("bundle projection disagrees with current Lean-only candidate projection")
                 # Extra recipes can leave every selected witness unchanged.
                 # Keep exact prior evidence in that case; verify_bundle still
                 # checks environment, dependency readiness and compiled hashes.
                 bundle_reused = (
-                    all(_matches(output, artifacts.get(key)) for key in bundle_files)
-                    and _read(output / "bundle" / "manifest.json") == manifest
+                    all(_matches(output, artifacts.get(key)) for key in ("bundle_manifest", *bundle_names))
+                    and prior_manifest_data == manifest
                     and all((output / "bundle" / name).read_bytes() == sources[name].encode("utf-8")
-                            for name in SOURCE_NAMES))
+                            for name in bundle_names))
                 if not bundle_reused:
                     # Keep historical evidence only as a cache candidate. It is
                     # never current until verify_bundle validates dependencies,
@@ -527,9 +533,15 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                         (output / "bundle").mkdir(exist_ok=True)
                         # The manifest is installed last; an interrupted write can
                         # never match the full bundle's recorded hashes.
-                        for name in (*SOURCE_NAMES, "manifest.json"):
+                        for name in (*bundle_names, "manifest.json"):
                             (temporary / name).replace(output / "bundle" / name)
-            for name in SOURCE_NAMES:
+                        for stale in list((output / "bundle").glob("WitnessShard*.lean")) + [output / "bundle" / "WitnessCore.lean"]:
+                            if stale.is_file() and stale.name not in bundle_names:
+                                stale.unlink()
+            for key in list(artifacts):
+                if (key == "WitnessCore.lean" or key.startswith("WitnessShard")) and key not in bundle_names:
+                    artifacts.pop(key, None)
+            for name in bundle_names:
                 artifacts[name] = _artifact(output, "bundle/" + name)
             artifacts["bundle_manifest"] = _artifact(output, "bundle/manifest.json")
             artifacts.pop("verification", None)

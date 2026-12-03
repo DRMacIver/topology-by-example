@@ -2043,6 +2043,9 @@ class Site:
                 *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
             certificates[base + 'StudyClassification.lean'] = {
                 d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
+            for extra in m['source_sha256']:
+                if base + extra not in certificates:
+                    certificates[base + extra] = set()
         self.lean_modules = load_library(self.lean_dir, self.repo_root, certificates=certificates)
         for m in self.lean_modules:
             self.lean_module[m.name] = m
