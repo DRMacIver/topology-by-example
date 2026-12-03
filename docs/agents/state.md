@@ -179,4 +179,5 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). A record of wh
   sum with the countably infinite discrete space are completely normal
   (`franklin-rajagopalan-complete-normality`), and whether the countable power of the Franklin–Rajagopalan
   space, and that power's sum with the one-point compactification of the rational sequence topology, are
-  normal (`franklin-rajagopalan-power-normality`). These cells decide no combination of any study.
+  normal (`franklin-rajagopalan-power-normality`, since solved: both are normal in ZFC). These cells decide
+  no combination of any study.

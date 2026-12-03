@@ -524,12 +524,17 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/FranklinRajagopalanPower.lean`: its countable power
   `ℕ → FranklinRajagopalan`: Hausdorff, separable, sequentially compact (instances), not compact,
   not weakly locally compact; first countable exactly when `𝔱 = ℵ₁` (both directions); completely
-  regular, not completely normal, not perfectly normal (whether it is normal is open here).
+  regular, not completely normal, not perfectly normal.
 - `TopologyByExample/Spaces/FranklinRajagopalanSums.lean`: the sums of the Franklin–Rajagopalan
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
   is completely or perfectly normal, and the second is normal iff the power is; and the sum
   `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
   separable, not Lindelöf and not countably compact in ZFC.
+- `TopologyByExample/Spaces/FranklinRajagopalanPowerNormal.lean`: the countable power
+  `ℕ → FranklinRajagopalan` is normal in ZFC (`FranklinRajagopalanPower.instNormalSpace`), and so
+  is its sum with `OnePoint RationalSequence`: disjoint closed sets have disjoint closures in the
+  power of the one-point compactification, by pressing down on stationary sets of indices and a
+  compactness lemma from the tower.
 - `TopologyByExample/Spaces/FranklinRajagopalanInitial.lean`: the first `ω₁` levels `FR₁` of the
   Franklin–Rajagopalan space, in ZFC a separable, first countable, normal, zero-dimensional space
   that is not Lindelöf; countably (and sequentially) compact iff `𝔱 = ℵ₁`; not completely normal
@@ -1475,7 +1480,11 @@ producing a second-countable, completely metrizable, totally disconnected space
 that is not totally separated and has cardinality continuum.
 - `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
   Novak construction, countable compactness and its failure in the square,
-  finite compact subsets, the main properties, and nonnormality under CH.
+  finite compact subsets, the main properties, and nonnormality under CH
+  (`NovakNormalCH.lean`); `NovakNotNormal.lean` proves nonnormality in ZFC
+  (`NovakSpace.not_normalSpace`): the traces on the space of the closure of countably many
+  selected points and of the ultrafilters with a prescribed image under the first unpairing
+  coordinate are disjoint closed sets that no continuous function separates.
 - `Theorems/NovakRecursion.lean`, `NovakUltrafilterEmbedding.lean` and
   `NovakDisjointSupports.lean`: cardinal-safe fresh selection, ultrafilter
   extensions and the cardinality of infinite closed subsets of beta N.

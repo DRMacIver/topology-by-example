@@ -170,6 +170,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
@@ -339,6 +340,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.NovakNormalCH
 public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
@@ -13919,6 +13921,9 @@ example : Cardinal.mk (ℕ → TopologyByExample.FranklinRajagopalan) = Cardinal
 -- franklin-rajagopalan-power: completely-normal = false
 example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+-- franklin-rajagopalan-power: normal = true
+example : NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalanPower.instNormalSpace
 -- franklin-rajagopalan-space: compact = false
 example : ¬(CompactSpace TopologyByExample.FranklinRajagopalan) :=
     TopologyByExample.FranklinRajagopalan.not_compactSpace
@@ -15631,6 +15636,9 @@ example : ExtremallyDisconnected TopologyByExample.NovakSpace.Carrier :=
 -- novak-space: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint TopologyByExample.NovakSpace.Carrier :=
     TopologyByExample.NovakSpace.hasIsolatedPoint
+-- novak-space: normal = false
+example : ¬(NormalSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_normalSpace
 -- novak-space: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.NovakSpace.Carrier) :=
     TopologyByExample.NovakSpace.not_scatteredSpace
@@ -18484,6 +18492,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.not_exists_isC
 -- Result franklin-rajagopalan-point/cardinality: Cardinality
 noncomputable example := @TopologyByExample.TowerCardinalityCases.point
 assert_standard_axioms TopologyByExample.TowerCardinalityCases.point
+-- Result franklin-rajagopalan-power/closures-in-compactification-power: Points outside the closure of a closed set in the power of the one-point compactification
+noncomputable example := @TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
 -- Result franklin-rajagopalan-space/naturals-open-dense-discrete: The natural numbers are open, dense and discrete
 noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
@@ -18517,6 +18528,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber
 -- Result franklin-rajagopalan-space/compact-sets-bounded-indices: Compact sets have bounded indices
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
+-- Result franklin-rajagopalan-space/coordinates-avoiding-compact-set: Coordinates outside a compact set lie in one basic set
+noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
 -- Result gao-space/point-closures: Closures of individual words
 noncomputable example := @TopologyByExample.Gao.closure_singleton
 assert_standard_axioms TopologyByExample.Gao.closure_singleton
@@ -18970,9 +18984,6 @@ assert_standard_axioms TopologyByExample.NovakSpace.finite_of_isCompact
 -- Result novak-space/discrete-subspace: A discrete subspace of cardinality continuum
 noncomputable example := @TopologyByExample.NovakSpace.exists_discrete_continuum
 assert_standard_axioms TopologyByExample.NovakSpace.exists_discrete_continuum
--- Result novak-space/not-normal-under-ch: Nonnormality under the continuum hypothesis
-noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace_of_ch
-assert_standard_axioms TopologyByExample.NovakSpace.not_normalSpace_of_ch
 -- Result novak-space/novak-terasaka-pair: The Novák–Terasaka pair
 noncomputable example := @TopologyByExample.NovakSpace.exists_countablyCompact_pair
 assert_standard_axioms TopologyByExample.NovakSpace.exists_countablyCompact_pair

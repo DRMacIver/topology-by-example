@@ -40,5 +40,4 @@ for $X$. If $\mathfrak{t} = \aleph_1$, in particular under the
 countably compact Hausdorff space that is neither compact nor weakly locally
 compact.
 
-It is [not completely normal](completely-normal.md). Whether it is normal is
-[an open question](normal.md).
+It is [normal](normal.md) but [not completely normal](completely-normal.md).
