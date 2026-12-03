@@ -524,12 +524,17 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/FranklinRajagopalanPower.lean`: its countable power
   `ℕ → FranklinRajagopalan`: Hausdorff, separable, sequentially compact (instances), not compact,
   not weakly locally compact; first countable exactly when `𝔱 = ℵ₁` (both directions); completely
-  regular, not completely normal, not perfectly normal (whether it is normal is open here).
+  regular, not completely normal, not perfectly normal.
 - `TopologyByExample/Spaces/FranklinRajagopalanSums.lean`: the sums of the Franklin–Rajagopalan
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
   is completely or perfectly normal, and the second is normal iff the power is; and the sum
   `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
   separable, not Lindelöf and not countably compact in ZFC.
+- `TopologyByExample/Spaces/FranklinRajagopalanPowerNormal.lean`: the countable power
+  `ℕ → FranklinRajagopalan` is normal in ZFC (`FranklinRajagopalanPower.instNormalSpace`), and so
+  is its sum with `OnePoint RationalSequence`: disjoint closed sets have disjoint closures in the
+  power of the one-point compactification, by pressing down on stationary sets of indices and a
+  compactness lemma from the tower.
 - `TopologyByExample/Spaces/FranklinRajagopalanInitial.lean`: the first `ω₁` levels `FR₁` of the
   Franklin–Rajagopalan space, in ZFC a separable, first countable, normal, zero-dimensional space
   that is not Lindelöf; countably (and sequentially) compact iff `𝔱 = ℵ₁`; not completely normal
@@ -1208,7 +1213,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Spaces/DuncanSpace.lean`, `DuncanFiniteChanges.lean`,
   `DuncanSparse.lean`, `DuncanInsertions.lean`, `DuncanSourceMetric.lean`,
   `DuncanCategory.lean` and `DuncanProperties.lean`: density sequences with the
-  exact source-metric neighbourhoods, cardinality and category properties.
+  exact source-metric neighbourhoods, cardinality and category properties
+  (`DuncanFiniteChanges.lean` also holds counting and asymptotic density for sets).
+- `TopologyByExample/Theorems/GreedyAverage.lean` and `Spaces/DuncanClopen.lean`:
+  running averages of greedy zero-one sequences converge to the targets' limit; points
+  of Duncan's space described by their sets of values, and every nonempty clopen set
+  contains a point of density one, so the space is not zero-dimensional.
 - `TopologyByExample/Spaces/FiniteSupportOrdinalPower.lean`: compact stages,
   ordinal retracts, category and aleph-one cardinality of the finite-support power.
 
@@ -1470,7 +1480,11 @@ producing a second-countable, completely metrizable, totally disconnected space
 that is not totally separated and has cardinality continuum.
 - `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
   Novak construction, countable compactness and its failure in the square,
-  finite compact subsets, the main properties, and nonnormality under CH.
+  finite compact subsets, the main properties, and nonnormality under CH
+  (`NovakNormalCH.lean`); `NovakNotNormal.lean` proves nonnormality in ZFC
+  (`NovakSpace.not_normalSpace`): the traces on the space of the closure of countably many
+  selected points and of the ultrafilters with a prescribed image under the first unpairing
+  coordinate are disjoint closed sets that no continuous function separates.
 - `Theorems/NovakRecursion.lean`, `NovakUltrafilterEmbedding.lean` and
   `NovakDisjointSupports.lean`: cardinal-safe fresh selection, ultrafilter
   extensions and the cardinality of infinite closed subsets of beta N.
@@ -1699,12 +1713,22 @@ omega covers and proves Rothberger selection in every finite power.
 the long sum of lexicographic Hilbert-cube blocks and its compact endpoint
 extension. Their product is connected, locally connected, totally path
 disconnected, countably compact and nonnormal. Closed block-minimum embeddings
-reduce nonnormality to the ordinal product.
+reduce nonnormality to the ordinal product. The factor files also prove that
+the long sum is weakly locally compact, countably and sequentially compact and
+fails the countable chain condition (the intervals between consecutive block
+minima), and that the extension is sequentially compact and not first countable
+at its final point; the product file transfers these to the product, which is
+ω-bounded, and computes that every one of these spaces has cardinality continuum.
 
 `Theorems/PathlessCone.lean` and its `Regular`, `Connected` and `Dowker`
 companions construct the uniform cone with lexicographic Hilbert cube height,
 including the empty-base case. They prove separation, connectedness,
 pathlessness and reflection of local connectedness and covering properties.
+The `Local` companion proves that height fibres are closed copies of the base,
+reflects first countability, pseudocompactness and (to compactness of the base)
+weak local compactness, refutes the countable chain condition over a nonempty
+base, proves second category over a base with an isolated point, and computes
+the cardinality over a base of at least continuum size.
 `Spaces/LexicographicDowkerCone.lean` specializes it to Rudin’s space.
 
 `Spaces/SolomonTopology.lean` and its `Families`, `Maximality`, `ZeroDimension`

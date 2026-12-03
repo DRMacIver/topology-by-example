@@ -141,6 +141,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanClopen
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
 public import TopologyByExample.Spaces.DuncanProperties
@@ -183,6 +184,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
@@ -352,6 +354,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.NovakNormalCH
 public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
@@ -788,6 +791,7 @@ public import TopologyByExample.Theorems.GammaImplications
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
+public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -946,6 +950,7 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeDowker
+public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeRegular
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
@@ -63746,6 +63751,16 @@ end S4
 
 /-! ## Open problems: the Lean results each problem's page relies on exist and use only the standard axioms -/
 
+-- problem duncan-zero-dimensionality: TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+noncomputable example := @TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+/-- info: 'TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+-- problem duncan-zero-dimensionality: TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
+noncomputable example := @TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
+/-- info: 'TopologyByExample.DuncanSpace.not_zeroDimensionalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
 -- problem ellentuck-countable-metacompactness: TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 /-- info: 'TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -63811,26 +63826,26 @@ noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.completel
 /-- info: 'TopologyByExample.FranklinRajagopalanInitial.completelyNormalSpace_sum_nat_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.FranklinRajagopalanInitial.completelyNormalSpace_sum_nat_iff
--- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
-noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
-/-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.instNormalSpace
+noncomputable example := @TopologyByExample.FranklinRajagopalanPower.instNormalSpace
+/-- info: 'TopologyByExample.FranklinRajagopalanPower.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologyByExample.FranklinRajagopalan.instNormalSpace
+#print axioms TopologyByExample.FranklinRajagopalanPower.instNormalSpace
+-- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint
+noncomputable example := @TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint
+/-- info: 'TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint
 -- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
 noncomputable example := @TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
 /-- info: 'TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
--- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
-noncomputable example := @TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
-/-- info: 'TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- problem novak-normality: TopologyByExample.NovakSpace.not_normalSpace
+noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace
+/-- info: 'TopologyByExample.NovakSpace.not_normalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
--- problem novak-normality: TopologyByExample.NovakSpace.not_normalSpace_of_ch
-noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace_of_ch
-/-- info: 'TopologyByExample.NovakSpace.not_normalSpace_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologyByExample.NovakSpace.not_normalSpace_of_ch
+#print axioms TopologyByExample.NovakSpace.not_normalSpace
 -- problem nyikos-problem-1: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 noncomputable example := @TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 /-- info: 'TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/

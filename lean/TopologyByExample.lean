@@ -139,6 +139,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanClopen
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
 public import TopologyByExample.Spaces.DuncanProperties
@@ -174,6 +175,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GolombSpace
@@ -292,6 +294,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.NovakNormalCH
 public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
@@ -628,6 +631,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
+public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs

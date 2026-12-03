@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Order.MonotoneContinuity
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LongRay
-public import Mathlib.Topology.Order.MonotoneContinuity
+public import TopologyByExample.Theorems.OrderSeqCompact
 
 /-!
 # A long lexicographic sum of pathless continua
@@ -156,6 +157,18 @@ instance : ConnectedSpace LongLexicographicRay where
 
 instance : LocallyConnectedSpace LongLexicographicRay := locallyConnectedSpace_of_orderTopology
 
+/-- The long sum is weakly locally compact: its closed intervals are compact. -/
+instance instWeaklyLocallyCompactSpace : WeaklyLocallyCompactSpace LongLexicographicRay :=
+  weaklyLocallyCompactSpace_of_compactIccSpace
+
+/-- The long sum is countably compact, since the closure of each countable set is compact. -/
+instance instCountablyCompactSpace : CountablyCompactSpace LongLexicographicRay :=
+  countablyCompactSpace_of_omegaBounded omegaBounded
+
+/-- The long sum is sequentially compact, being countably compact and linearly ordered. -/
+instance instSeqCompactSpace : SeqCompactSpace LongLexicographicRay :=
+  seqCompactSpace_of_exists_linearOrder ⟨inferInstance, inferInstance⟩
+
 end LongLexicographicRay
 
 /-- The long sum with a final endpoint adjoined. -/
@@ -180,6 +193,31 @@ instance : ConnectedSpace LongLexicographicClosedRay where
 
 instance : LocallyConnectedSpace LongLexicographicClosedRay :=
   locallyConnectedSpace_of_orderTopology
+
+/-- The extended sum is sequentially compact, being compact and linearly ordered. -/
+instance instSeqCompactSpace : SeqCompactSpace LongLexicographicClosedRay :=
+  seqCompactSpace_of_exists_linearOrder ⟨inferInstance, inferInstance⟩
+
+/-- The final point `⊤` of the extended sum has no countable neighbourhood base. Otherwise some
+sequence would tend to `⊤` from below, so it would eventually lie in the long sum. The countably
+many terms in the long sum have an upper bound `b` there, yet the sequence would eventually enter
+the neighbourhood `(b, ⊤]` of `⊤`. -/
+theorem not_firstCountableTopology : ¬FirstCountableTopology LongLexicographicClosedRay := by
+  intro _
+  have : (𝓝[<] (⊤ : LongLexicographicClosedRay)).NeBot :=
+    nhdsLT_neBot_of_exists_lt ⟨((⊥ : LongLexicographicRay) : WithTop _), WithTop.coe_lt_top _⟩
+  obtain ⟨x, hx⟩ := exists_seq_tendsto (𝓝[<] (⊤ : LongLexicographicClosedRay))
+  obtain ⟨b, hb⟩ := LongLexicographicRay.bddAbove_of_countable
+    ((countable_range x).preimage (WithTop.coe_injective (α := LongLexicographicRay)))
+  have hb' : Ioi ((b : WithTop LongLexicographicRay) : LongLexicographicClosedRay) ∈
+      𝓝[<] (⊤ : LongLexicographicClosedRay) :=
+    mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (WithTop.coe_lt_top b))
+  obtain ⟨n, h₁, h₂⟩ :=
+    ((hx.eventually_mem hb').and (hx.eventually_mem self_mem_nhdsWithin)).exists
+  obtain ⟨p, hp⟩ := WithTop.ne_top_iff_exists.1 (ne_of_lt (mem_Iio.1 h₂))
+  have hpb : p ≤ b := hb (show (p : WithTop LongLexicographicRay) ∈ range x from ⟨n, hp.symm⟩)
+  have hbp : (b : WithTop LongLexicographicRay) < p := hp ▸ h₁
+  exact (WithTop.coe_lt_coe.1 hbp).not_ge hpb
 
 end LongLexicographicClosedRay
 end TopologyByExample

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "62da05664c7df3a9056dc01c0c8a46f32704dc50f9c4c24b47879e1907d0a7a2",
+  "input_sha256": "59703fae20c9d1b9134a0de2726c37d85294b062bebb701d0d26fae7fa737978",
   "properties": [
     "t0",
     "t1",
@@ -3402,7 +3402,7 @@
   },
   "source_sha256": {
     "CandidateCoverage.lean": "113abc706016fab6d88746322c2a2945fa181cf2848dc7f2e788652ccab02d06",
-    "AllWitnessRows.lean": "bae1d5e25d715a5041270ac17fb4eb6014d1b975fb54dfa4ecfda6d93f147628",
+    "AllWitnessRows.lean": "a25b94efe6c3fb005ddc86988c458cdd282ceae19eec4b6a77d74fb30a5801c5",
     "StudyClassification.lean": "ed5b856dabf119a45af8cf98728cb486ce50914a496dc21d4776e8a0134563a5"
   },
   "import_plan": {
@@ -8030,7 +8030,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e422954de693373a3644faf565418d3b6318fc51e98643d7bc717cefbbc9ef6f",
+        "body_sha256": "bd90fd482b3cba9b97f375e4603d6f5a6e8588d8e0553adea40b336435779b62",
         "imports": [
           {
             "kind": "public import",
@@ -8527,6 +8527,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DuncanCategory"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DuncanClopen"
           },
           {
             "kind": "public import",
@@ -11118,6 +11122,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.GreedyAverage"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.GridProperties"
           },
           {
@@ -11747,6 +11755,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PathlessConeDowker"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PathlessConeLocal"
           },
           {
             "kind": "public import",

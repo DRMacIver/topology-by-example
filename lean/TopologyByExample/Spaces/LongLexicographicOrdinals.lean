@@ -28,6 +28,30 @@ noncomputable def ofOmegaOne (α : OmegaOne) : LongLexicographicRay := toLex (α
 /-- The map `α ↦ (α, 0)` is strictly monotone. -/
 theorem strictMono_ofOmegaOne : StrictMono ofOmegaOne := fun _ _ h ↦ toLex_lt_toLex.2 (Or.inl h)
 
+/-- A point lies below the minimum of the block `α` exactly when its block precedes `α`. -/
+theorem lt_ofOmegaOne_iff {p : LongLexicographicRay} {α : OmegaOne} :
+    p < ofOmegaOne α ↔ (ofLex p).1 < α := by
+  obtain ⟨⟨β, t⟩, rfl⟩ := toLex.surjective p
+  change (toLex (β, t) : OmegaOne ×ₗ LongLexicographicBlock) < toLex (α, blockMin) ↔ β < α
+  rw [toLex_lt_toLex]
+  exact ⟨fun h ↦ h.resolve_right fun h' ↦ (blockMin_le t).not_gt h'.2, Or.inl⟩
+
+/-- A point strictly between the minima of the blocks `α` and `α + 1` lies in the block `α`. -/
+theorem fst_eq_of_mem_Ioo {α : OmegaOne} {p : LongLexicographicRay}
+    (hp : p ∈ Ioo (ofOmegaOne α) (ofOmegaOne (Order.succ α))) : (ofLex p).1 = α :=
+  le_antisymm (Order.le_of_lt_succ (lt_ofOmegaOne_iff.1 hp.2)) (monotone_fst _ _ hp.1.le)
+
+/-- The long sum fails the countable chain condition: the open intervals between consecutive
+block minima are uncountably many pairwise disjoint nonempty open sets. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set LongLexicographicRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable :=
+  not_countableChainCondition_of_pairwise_disjoint
+    (U := fun α : OmegaOne ↦ Ioo (ofOmegaOne α) (ofOmegaOne (Order.succ α)))
+    (fun _ ↦ isOpen_Ioo) (fun α ↦ nonempty_Ioo.2 (strictMono_ofOmegaOne (Order.lt_succ α)))
+    fun _ _ hαβ ↦ Set.disjoint_left.2 fun _ h₁ h₂ ↦
+      hαβ ((fst_eq_of_mem_Ioo h₁).symm.trans (fst_eq_of_mem_Ioo h₂))
+
 /-- The map `α ↦ (α, 0)` is continuous: the preimage of the ray above `(β, t)` is the ray above
 `β`, and the preimage of the ray below `(β, t)` is `[0, β)` if `t = 0` and `[0, β]` otherwise. -/
 theorem continuous_ofOmegaOne : Continuous ofOmegaOne := by
@@ -36,9 +60,7 @@ theorem continuous_ofOmegaOne : Continuous ofOmegaOne := by
   rintro s ⟨p, rfl | rfl⟩ <;> obtain ⟨⟨β, t⟩, rfl⟩ := toLex.surjective p
   · convert isOpen_Ioi (a := β) using 1
     ext α
-    change (toLex (β, t) : OmegaOne ×ₗ LongLexicographicBlock) < toLex (α, blockMin) ↔ β < α
-    rw [toLex_lt_toLex]
-    exact ⟨fun h ↦ h.resolve_right fun h' ↦ (blockMin_le t).not_gt h'.2, Or.inl⟩
+    exact lt_ofOmegaOne_iff
   · by_cases ht : blockMin < t
     · convert OmegaOne.isOpen_Iic β using 1
       ext α

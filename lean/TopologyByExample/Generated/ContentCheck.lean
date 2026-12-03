@@ -127,6 +127,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanClopen
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
 public import TopologyByExample.Spaces.DuncanProperties
@@ -169,6 +170,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
@@ -338,6 +340,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.NovakNormalCH
 public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
@@ -774,6 +777,7 @@ public import TopologyByExample.Theorems.GammaImplications
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
+public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -932,6 +936,7 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeDowker
+public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeRegular
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
@@ -6779,6 +6784,9 @@ assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- greedy-running-average: Running averages of greedy zero-one sequences
+noncomputable example := @TopologyByExample.GreedyAverage.tendsto_div
+assert_standard_axioms TopologyByExample.GreedyAverage.tendsto_div
 -- hahn-mazurkiewicz: Hahn–Mazurkiewicz theorem
 noncomputable example := @TopologyByExample.Peano.hahn_mazurkiewicz
 assert_standard_axioms TopologyByExample.Peano.hahn_mazurkiewicz
@@ -7911,6 +7919,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
+-- pathless-cone-cardinality: A lexicographic cone over a space of at least continuum cardinality has the cardinality of the space
+noncomputable example := @TopologyByExample.PathlessCone.cardinal_eq_of_continuum_le
+assert_standard_axioms TopologyByExample.PathlessCone.cardinal_eq_of_continuum_le
 -- pathless-cone-completely-regular: Uniform cones with lexicographic height preserve complete regularity
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
     CompletelyRegularSpace (TopologyByExample.PathlessCone X) :=
@@ -7923,6 +7934,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.PathlessCone.countablyMetacompactSpace_of
+-- pathless-cone-first-countable-reflection: First countability of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (TopologyByExample.PathlessCone X)) → (FirstCountableTopology X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.firstCountableTopology_of
+-- pathless-cone-isolated-point-second-category: A lexicographic cone over a space with an isolated point is of second category
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasIsolatedPoint X) → (¬ IsMeagre (Set.univ : Set (TopologyByExample.PathlessCone X)))) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.not_isMeagre_univ_of_hasIsolatedPoint
 -- pathless-cone-locally-connected-reflection: Local connectedness of a lexicographic cone passes to its original space
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyConnectedSpace (TopologyByExample.PathlessCone X)) → (LocallyConnectedSpace X)) :=
@@ -7935,14 +7954,26 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T2Space X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.PathlessCone X)) → False) :=
     fun h hb ↦ by let := h; exact TopologyByExample.PathlessCone.not_biconnectedSpace hb
+-- pathless-cone-not-countable-chain-condition: A lexicographic cone over a nonempty space fails the countable chain condition
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((∀ S : Set (Set (TopologyByExample.PathlessCone X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → False) :=
+    TopologyByExample.PathlessCone.not_countableChainCondition
 -- pathless-cone-paths: Uniform cones with lexicographic height preserve total path disconnectedness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone X) :=
     inferInstance
+-- pathless-cone-pseudocompact-reflection: Pseudocompactness of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PseudocompactSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.PseudocompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.pseudocompactSpace_of
 -- pathless-cone-t2: Uniform cones with lexicographic height preserve the Hausdorff property
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     T2Space (TopologyByExample.PathlessCone X) :=
     inferInstance
+-- pathless-cone-weakly-locally-compact-reflection: A weakly locally compact lexicographic cone has a compact original space
+example (X : Type u) [TopologicalSpace X] :
+    ((WeaklyLocallyCompactSpace (TopologyByExample.PathlessCone X)) → (CompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.compactSpace_of_weaklyLocallyCompactSpace
 -- peano-continua-arc-connected: Peano continua are arc connected
 noncomputable example := @TopologyByExample.Peano.arcConnectedSpace
 assert_standard_axioms TopologyByExample.Peano.arcConnectedSpace
@@ -13494,6 +13525,9 @@ example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
 -- duncan-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
+-- duncan-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.DuncanSpace) :=
+    TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
 -- dyadic-solenoid: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.DyadicSolenoid.not_biconnected
@@ -13887,6 +13921,9 @@ example : Cardinal.mk (ℕ → TopologyByExample.FranklinRajagopalan) = Cardinal
 -- franklin-rajagopalan-power: completely-normal = false
 example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+-- franklin-rajagopalan-power: normal = true
+example : NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalanPower.instNormalSpace
 -- franklin-rajagopalan-space: compact = false
 example : ¬(CompactSpace TopologyByExample.FranklinRajagopalan) :=
     TopologyByExample.FranklinRajagopalan.not_compactSpace
@@ -14874,24 +14911,39 @@ example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
 -- long-lexicographic-product: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_biconnectedSpace
+-- long-lexicographic-product: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LongLexicographicProduct = Cardinal.continuum :=
+    TopologyByExample.LongLexicographicProduct.cardinality_continuum
 -- long-lexicographic-product: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
 -- long-lexicographic-product: connected = true
 example : PreconnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
--- long-lexicographic-product: countably-compact = true
-example : CountablyCompactSpace TopologyByExample.LongLexicographicProduct :=
-    inferInstance
+-- long-lexicographic-product: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.LongLexicographicProduct), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LongLexicographicProduct.not_countableChainCondition
+-- long-lexicographic-product: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.LongLexicographicProduct) :=
+    TopologyByExample.LongLexicographicProduct.not_firstCountableTopology
 -- long-lexicographic-product: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
 -- long-lexicographic-product: normal = false
 example : ¬(NormalSpace TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_normalSpace
+-- long-lexicographic-product: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongLexicographicProduct, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongLexicographicProduct.omegaBounded
+-- long-lexicographic-product: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.LongLexicographicProduct :=
+    TopologyByExample.LongLexicographicProduct.instSeqCompactSpace
 -- long-lexicographic-product: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
+-- long-lexicographic-product: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.LongLexicographicProduct :=
+    TopologyByExample.LongLexicographicProduct.instWeaklyLocallyCompactSpace
 -- long-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LongLine = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.longLine
@@ -15584,6 +15636,9 @@ example : ExtremallyDisconnected TopologyByExample.NovakSpace.Carrier :=
 -- novak-space: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint TopologyByExample.NovakSpace.Carrier :=
     TopologyByExample.NovakSpace.hasIsolatedPoint
+-- novak-space: normal = false
+example : ¬(NormalSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_normalSpace
 -- novak-space: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.NovakSpace.Carrier) :=
     TopologyByExample.NovakSpace.not_scatteredSpace
@@ -17732,6 +17787,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of left-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay
+-- Case 1 of lexicographic-dowker-cone/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.LexicographicDowkerCone.cardinalityAtMostPowerContinuum_of_alephOmega_le
+-- Case 2 of lexicographic-dowker-cone/cardinality-at-most-2-to-c: ~power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.LexicographicDowkerCone.not_cardinalityAtMostPowerContinuum_of_not_alephOmega_le
+-- Case 1 of lexicographic-dowker-cone/cardinality-c: continuum-at-least-aleph-omega → cardinality-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) :=
+    TopologyByExample.LexicographicDowkerCone.cardinalityContinuum_of_alephOmega_le
+-- Case 2 of lexicographic-dowker-cone/cardinality-c: ~continuum-at-least-aleph-omega → cardinality-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum)) :=
+    TopologyByExample.LexicographicDowkerCone.not_cardinalityContinuum_of_not_alephOmega_le
 -- Case 1 of lexicographic-integer-omega-one/cardinality-c: continuum-power-aleph-one → cardinality-c = true
 example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) :=
     TopologyByExample.CardinalArithmeticCases.lexicographic_continuum
@@ -18302,6 +18369,9 @@ assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_
 -- Result double-origin-plane/closures-of-neighbourhoods-meet: The closures of neighbourhoods of the two origins meet
 noncomputable example := @TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
 assert_standard_axioms TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
+-- Result duncan-space/clopen-density-one: Nonempty clopen sets contain a point of density one
+noncomputable example := @TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+assert_standard_axioms TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
 -- Result duncan-space/finite-changes: Finite changes preserve density
 noncomputable example := @TopologyByExample.DuncanSpace.density_of_agree_above
 assert_standard_axioms TopologyByExample.DuncanSpace.density_of_agree_above
@@ -18422,6 +18492,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.not_exists_isC
 -- Result franklin-rajagopalan-point/cardinality: Cardinality
 noncomputable example := @TopologyByExample.TowerCardinalityCases.point
 assert_standard_axioms TopologyByExample.TowerCardinalityCases.point
+-- Result franklin-rajagopalan-power/closures-in-compactification-power: Points outside the closure of a closed set in the power of the one-point compactification
+noncomputable example := @TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
 -- Result franklin-rajagopalan-space/naturals-open-dense-discrete: The natural numbers are open, dense and discrete
 noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
@@ -18455,6 +18528,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber
 -- Result franklin-rajagopalan-space/compact-sets-bounded-indices: Compact sets have bounded indices
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
+-- Result franklin-rajagopalan-space/coordinates-avoiding-compact-set: Coordinates outside a compact set lie in one basic set
+noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
 -- Result gao-space/point-closures: Closures of individual words
 noncomputable example := @TopologyByExample.Gao.closure_singleton
 assert_standard_axioms TopologyByExample.Gao.closure_singleton
@@ -18710,6 +18786,9 @@ assert_standard_axioms TopologyByExample.LeftRay.tendsto_nhds_iff
 -- Result left-ray-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.leftRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.leftRay
+-- Result lexicographic-dowker-cone/cardinality: Same cardinality as Rudin’s space
+noncomputable example := @TopologyByExample.LexicographicDowkerCone.cardinality
+assert_standard_axioms TopologyByExample.LexicographicDowkerCone.cardinality
 -- Result lexicographic-integer-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
 assert_standard_axioms TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
@@ -18725,6 +18804,9 @@ assert_standard_axioms TopologyByExample.ManyOriginsCardinality.cardinal
 -- Result long-circle/closed-long-ray-quotient: The closed long ray with its end points identified
 noncomputable example := @TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
 assert_standard_axioms TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
+-- Result long-lexicographic-product/conditionally-complete: Bounded sets have least upper bounds
+noncomputable example := @TopologyByExample.LongLexicographicRay.exists_isLUB
+assert_standard_axioms TopologyByExample.LongLexicographicRay.exists_isLUB
 -- Result long-line/conditionally-complete: Bounded sets have least upper bounds
 noncomputable example := @TopologyByExample.LongLine.exists_isLUB
 assert_standard_axioms TopologyByExample.LongLine.exists_isLUB
@@ -18902,9 +18984,6 @@ assert_standard_axioms TopologyByExample.NovakSpace.finite_of_isCompact
 -- Result novak-space/discrete-subspace: A discrete subspace of cardinality continuum
 noncomputable example := @TopologyByExample.NovakSpace.exists_discrete_continuum
 assert_standard_axioms TopologyByExample.NovakSpace.exists_discrete_continuum
--- Result novak-space/not-normal-under-ch: Nonnormality under the continuum hypothesis
-noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace_of_ch
-assert_standard_axioms TopologyByExample.NovakSpace.not_normalSpace_of_ch
 -- Result novak-space/novak-terasaka-pair: The Novák–Terasaka pair
 noncomputable example := @TopologyByExample.NovakSpace.exists_countablyCompact_pair
 assert_standard_axioms TopologyByExample.NovakSpace.exists_countablyCompact_pair

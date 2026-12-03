@@ -7,20 +7,63 @@ module
 
 public import TopologyByExample.Spaces.LongLexicographicOrdinals
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # The product of a long lexicographic sum and its compact extension
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+Let `L` be the long lexicographic sum of half-open lexicographic Hilbert cube blocks indexed by
+`ω₁`, and `L*` its extension by a final point. The product `L × L*` is connected, locally
+connected, completely regular, countably compact and totally path disconnected, but neither
+normal nor biconnected.
+
+It is weakly locally compact (`L` has compact closed intervals and `L*` is compact) and
+sequentially compact (both factors are countably compact linearly ordered spaces). It is not
+first countable, since countable subsets of `L` are bounded, so the final point of `L*` has no
+countable neighbourhood base; and it fails the countable chain condition, since the open
+intervals between consecutive block minima of `L` are uncountably many disjoint open sets. It has
+cardinality `𝔠`.
+
+This file was written by Codex (OpenAI's AI model) and extended by Claude (Anthropic's AI model),
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
 
-open Set Topology TopologicalSpace
+open Set Topology TopologicalSpace Cardinal
 
 namespace TopologyByExample
+
+namespace LongLexicographicBlock
+
+/-- A block, the lexicographic Hilbert cube without its greatest point, has `𝔠` points. -/
+theorem cardinality_continuum : CardinalityContinuum LongLexicographicBlock := by
+  change #(Iio (⊤ : LexicographicHilbertCube)) = 𝔠
+  have : Infinite LexicographicHilbertCube := by
+    rw [Cardinal.infinite_iff, LexicographicHilbertCube.cardinality_continuum]
+    exact aleph0_le_continuum
+  rw [Iio_top, mk_compl_of_infinite, LexicographicHilbertCube.cardinality_continuum]
+  rw [mk_singleton, LexicographicHilbertCube.cardinality_continuum]
+  exact one_lt_aleph0.trans_le aleph0_le_continuum
+
+end LongLexicographicBlock
+
+/-- The long sum has `𝔠` points: it is the product of `ω₁`, which has at most `𝔠` points, and
+a block, which has `𝔠` points. -/
+theorem LongLexicographicRay.cardinality_continuum :
+    CardinalityContinuum LongLexicographicRay := by
+  have h := ExactCardinalityTransfers.prod_left (Y := OmegaOne)
+    LongLexicographicBlock.cardinality_continuum omegaOne_cardinal_le_continuum
+  unfold CardinalityContinuum at h ⊢
+  exact (mk_congr (Equiv.prodComm OmegaOne LongLexicographicBlock)).trans h
+
+/-- Adding a final point to the long sum leaves `𝔠` points. -/
+theorem LongLexicographicClosedRay.cardinality_continuum :
+    CardinalityContinuum LongLexicographicClosedRay :=
+  ExactCardinalityTransfers.option LongLexicographicRay.cardinality_continuum
 
 /-- The product of the long lexicographic sum and the same sum with its final endpoint. -/
 def LongLexicographicProduct := LongLexicographicRay × LongLexicographicClosedRay
@@ -92,6 +135,36 @@ theorem not_biconnectedSpace : ¬ BiconnectedSpace LongLexicographicProduct := b
     (X := LongLexicographicRay) (Y := LongLexicographicClosedRay) with h | h
   · exact not_subsingleton LongLexicographicRay h
   · exact not_subsingleton LongLexicographicClosedRay h
+
+/-- The product is weakly locally compact: `L` has compact closed intervals and `L*` is compact. -/
+instance instWeaklyLocallyCompactSpace : WeaklyLocallyCompactSpace LongLexicographicProduct :=
+  inferInstanceAs (WeaklyLocallyCompactSpace (LongLexicographicRay × LongLexicographicClosedRay))
+
+/-- The product is sequentially compact, as a product of two sequentially compact spaces. -/
+instance instSeqCompactSpace : SeqCompactSpace LongLexicographicProduct :=
+  inferInstanceAs (SeqCompactSpace (LongLexicographicRay × LongLexicographicClosedRay))
+
+/-- The product is not first countable: it contains `{0} × L*` as a subspace, and `L*` is not
+first countable at its final point. -/
+theorem not_firstCountableTopology : ¬FirstCountableTopology LongLexicographicProduct := by
+  intro h
+  have : FirstCountableTopology (LongLexicographicRay × LongLexicographicClosedRay) := h
+  exact LongLexicographicClosedRay.not_firstCountableTopology
+    (isInducing_prodMkRight (⊥ : LongLexicographicRay)).firstCountableTopology
+
+/-- The product fails the countable chain condition, since it maps continuously onto `L`. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set LongLexicographicProduct), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable :=
+  not_countableChainCondition_of_surjective
+    (continuous_fst : Continuous (Prod.fst :
+      LongLexicographicRay × LongLexicographicClosedRay → LongLexicographicRay))
+    Prod.fst_surjective LongLexicographicRay.not_countableChainCondition
+
+/-- The product has `𝔠 · 𝔠 = 𝔠` points. -/
+theorem cardinality_continuum : CardinalityContinuum LongLexicographicProduct :=
+  ExactCardinalityTransfers.prod LongLexicographicRay.cardinality_continuum
+    LongLexicographicClosedRay.cardinality_continuum
 
 end LongLexicographicProduct
 end TopologyByExample

@@ -36,3 +36,9 @@ metrizable. Whether $X^{\mathbb{N}}$ is first countable depends on the tower
 number, but the sum has all these values in ZFC: it is a separable, countably
 compact, sequentially compact Hausdorff space that is neither compact, weakly
 locally compact nor first countable.
+
+The space $X^{\mathbb{N}}$ is [normal](../franklin-rajagopalan-power/normal.md), and
+$Y$ is [compact and Hausdorff](../rational-sequence-compactification/index.md), so normal, since
+[compact Hausdorff spaces are normal](../../theorems/compact-t2-implies-normal.md).
+So the sum is normal, since
+[a disjoint sum is normal iff both summands are](../../theorems/sum-normal.md).

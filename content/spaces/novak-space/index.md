@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NovakSpace.Carrier
-  module: TopologyByExample.Spaces.NovakNormalCH
+  module: TopologyByExample.Spaces.NovakNotNormal
 references:
   - {source: steen-seebach-2e, locator: 'Example 112, pp. 134–135'}
   - {source: gillman-jerison, locator: 'Example 9.15, pp. 135–136'}
@@ -42,4 +42,5 @@ Together with its involution image, it gives a
 It is [separable](separable.md) and
 [extremally disconnected](extremally-disconnected.md).
 Every [compact subset is finite](results/compact-subsets.md), and the space is
-[not weakly locally compact](weakly-locally-compact.md).
+[not weakly locally compact](weakly-locally-compact.md). It is
+[completely regular](completely-regular.md) but [not normal](normal.md).
