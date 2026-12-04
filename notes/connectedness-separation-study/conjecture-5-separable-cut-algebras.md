@@ -229,5 +229,116 @@ whose full preimage is that complement. These projections need not be
 quotient maps. Polishness of the amalgam alone therefore gives no
 metrizability or Hausdorffness of the reflection quotient.
 
+## 6. The norm condition excludes clopen-separated ports
+
+The larger subgroup K also has an obstruction for the standard port model.
+Suppose Z is second countable, its labelled ports meet every nonempty
+clopen, and clopens separate every two distinct port labels. If its full
+clopen trace algebra is contained in K, that algebra is countable.
+
+Otherwise §3 supplies an infinite partition of Z into nonempty clopen
+cells. Every cell has infinitely many ports: its nonempty trace belongs
+to K, which has no nonzero finite supports. Enumerate all finite-dimensional
+subspaces W_j of V. At step j choose a fresh partition cell avoiding all
+previous finite witness sets and all ports labelled by W_j∖{0}. Pick a
+port a_j in it. The finite coset F_j=a_j+W_j avoids zero. Finite clopen
+separation supplies a clopen neighborhood U_j of a_j, inside that cell,
+which misses every other port of F_j.
+
+The previously chosen clopen pieces already assign values at the other
+ports of F_j. Either include U_j or leave it out so that the resulting
+parity on F_j is one. Require every later cell to avoid F_j. The union
+of the included U_j is clopen, because the partition cells form a locally
+finite family. Its trace has nonzero norm on a coset of every W_j. Since
+these witness cosets all avoid zero, neither extension at zero can belong
+to K_full. This contradicts the trace-algebra hypothesis.
+
+Consequently a cut realization containing H and contained in K is
+impossible if the two endpoint halves of an all-ones potential have
+clopen-separated port labels. Their trace maps are injective by the
+zero-cut kernel hypothesis, so both trace algebras would be countable.
+This applies to the usual thin- and unthinned-seed reflections with
+distinct port coordinates. It does not apply when several labels are
+indistinguishable by clopens on one endpoint half. The coset-union
+algebras in §4 evade exactly this point-separation condition.
+
+A simpler subgroup retains the same unresolved possibility. In the
+standard basis of V put W_{j,n}=⟨e_j,…,e_n⟩, and define
+
+    K₀_full = ⋂_j ⋃_{n≥j} kernel N_{W_{j,n}}.
+
+For fixed j the kernels increase with n, so this is an Fσδ subgroup.
+Every infinite-dimensional subspace meets the finite-codimensional tail
+⟨e_j,e_{j+1},…⟩ nontrivially; finitely many generators are therefore
+annihilated by one sufficiently long block. Thus K₀_full contains the
+full-vector H. It has no nonzero finite supports: choose j beyond every
+basis coordinate occurring in that support, and a coset of W_{j,n}
+meets the support in at most one point. Its restricted image K₀ is
+contained in K, since sufficiently late blocks avoid any prescribed
+finite set of nonzero vectors. This simplifies the algebraic candidate
+but does not remove the separated-port obstruction.
+
+## 7. An abstract Boolean lift under CH
+
+The purely Boolean lifting problem has a positive answer under CH.
+There is a Boolean algebra B of binary functions on I×{0,1} such that
+its endpoint cut map has only constants in its kernel, its image C
+contains H, and C has no nonzero finite supports. Hence C is
+unsplittable. This assertion gives an abstract lift, not a
+second-countable or Polish realization.
+
+Here is the extension argument. Suppose B is countable, its zero-cut
+functions are constant, and δ(B)+H has no nonzero finite supports.
+Take h∈H∖δ(B). Write a prospective potential as
+
+    f(n,0)=t_n,       f(n,1)=t_n+h(n),
+
+with t∈2^I to be chosen. Every element of the Boolean algebra generated
+by B and f has the form a+fb with a,b∈B. Its cut is
+
+    δ(a+fb)(n) = δa(n)+t_n δb(n)+h(n)b(n,1).
+
+If δb=0, then b is constant. The resulting cut is either an old cut
+or δa+h, and the hypotheses already give the required conclusion.
+In the latter case it is nonzero because h∉δ(B).
+
+If δb≠0, its support S is infinite. Outside S the displayed cut is
+fixed; on S its values are a coordinatewise translate of the free
+parameter t|S. The set of parameters for which this cut lies in
+H+Fin is meager. Indeed, for each finite correction u, the section
+of H+u with the prescribed outside values is analytic in 2^S and
+contains no two distinct functions differing at finitely many
+coordinates. Such an analytic set is meager: if it were comeager
+in a basic cylinder, flipping a coordinate outside that cylinder's
+finite specification would give two such functions. Taking the
+countable union over u preserves meagerness. Pulling back from
+2^S to 2^I also preserves meagerness.
+
+There are only countably many pairs a,b. Choose t outside all their
+bad sets. For δb≠0 every new cut then avoids H+Fin altogether.
+For δb=0 the preceding constant cases apply. Thus the enlarged
+algebra still has only constant zero-cut functions, and its cut
+image plus H still has no nonzero finite supports.
+
+Under CH enumerate H in length ω₁ and repeatedly apply this extension,
+skipping cuts already present. At every intermediate stage the algebra
+is countable. At the end H⊂δ(B), so the maintained invariant gives
+the claimed properties of C=δ(B).
+
+The construction may also separate all distinct labelled endpoints.
+Handle the countably many pairs during the first countably many
+stages. For endpoints from different labels, impose one nonempty
+finite-coordinate condition on t when choosing it outside the
+meager bad sets. For the two endpoints of label n, choose a missing
+h with h(n)=1; uncountably many such elements are available.
+
+The Stone space of B is compact, Hausdorff and zero-dimensional.
+Its countable set of endpoint evaluations is dense, and the extra
+separation requirements make those evaluations distinct. Its clopen
+cut algebra is exactly C. Since C contains the uncountable H, this
+Stone space is nonmetrizable. The argument supplies no Polish
+space with the same full clopen traces. Arranging that additional
+topological structure remains essential to the conjecture.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -247,6 +247,17 @@ sufficient families, so it does not supply the required unsplittability or
 a biconnected counterexample. These two follow-ups received independent
 mathematical review and are not Lean-formalized.
 
+Further tests in §§6–7 of the cut analysis exclude the explicit norm
+subgroup K for the usual port model when clopens separate distinct port
+labels on each endpoint half. A locally finite parity construction
+produces a clopen trace violating every finite norm condition. This does
+not exclude models with clopen-indistinguishable ports. In the other
+direction, a CH recursion now supplies an abstract Boolean cut algebra
+containing H, with no nonzero finite supports and only constant zero-cut
+functions. Its Stone space is separable compact and nonmetrizable. No
+Polish realization of that algebra has been obtained. These paper proofs
+also passed independent mathematical review.
+
 The remaining construction question is whether a more restricted Polish
 family of attachment rules can force connectedness while preventing such
 disjoint connected subspaces. A separate possible obstruction would show that
