@@ -157,7 +157,7 @@ none is planned.
 - Any upstream contribution (Mathlib, π-Base), and when to talk to those communities.
 - When to invite contributions, and the contributions policy.
 - Rows whose independence has no clean consistency result in the literature, when one arises.
-- Any change to the Mathlib pin, and any move to branches or pull requests.
+- Any change to the Mathlib pin, and any change to how `main` is protected (pull requests are required since 2026-12-04).
 
 Public authorship wording was delegated to the contributing agent on 2026-11-30, with the
 requirement to acknowledge both Claude's original work and Codex's contributions. The README,
