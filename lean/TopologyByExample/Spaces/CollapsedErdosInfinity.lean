@@ -88,6 +88,12 @@ theorem not_metrizableSpace : ¬ MetrizableSpace CollapsedErdosInfinity := by
   let := h
   exact not_firstCountableTopology inferInstance
 
+/-- The collapsed space has more than one point. -/
+theorem nontrivial : Nontrivial CollapsedErdosInfinity := by
+  rcases subsingleton_or_nontrivial CollapsedErdosInfinity with h | h
+  · exact False.elim (not_firstCountableTopology inferInstance)
+  · exact h
+
 /-- Sigma-compactness of the quotient would imply sigma-compactness before collapsing. -/
 theorem not_sigmaCompactSpace : ¬ SigmaCompactSpace CollapsedErdosInfinity := by
   intro h
