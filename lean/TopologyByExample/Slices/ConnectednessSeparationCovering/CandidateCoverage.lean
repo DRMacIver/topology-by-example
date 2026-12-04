@@ -146,13 +146,24 @@ public import TopologyByExample.Slices.Sparse
 Generated candidate coverage for every topological space, using canonical
 implication proofs. Candidate realizability is not asserted.
 
-The generator was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+The generator was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 -- Generated expressions and proof tables are not manually line-wrapped.
 set_option linter.style.longLine false
 -- Exhaustive finite tables and case proofs can exceed the hand-written declaration limit.
 set_option linter.longDeclaration false
+-- Per-command style linters for hand-written source are a large share of this module's cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 open TopologyByExample.Slices TopologyByExample.Slices.Sparse
 set_option maxRecDepth 20000
 set_option maxErrors 1

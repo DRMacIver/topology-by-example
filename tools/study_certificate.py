@@ -28,10 +28,14 @@ from topology_by_example.content_lean import (
     _implication,
     _induced,
     _expr,
+    generated_linter_options,
     hand_written_modules,
     needed_hand_written_modules,
 )
 from topology_by_example.frontier import Theory
+
+_GENERATED_LINTERS = generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.")
 
 
 _PREAMBLE = """/-
@@ -75,10 +79,10 @@ def _render_body(d, *, topology_body=None):
     )
     s = "\n/-!\n" + description + """
 
-The generator was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+The generator was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
-""" + GENERATED_STYLE + """open TopologyByExample.Slices TopologyByExample.Slices.Sparse
+""" + GENERATED_STYLE + _GENERATED_LINTERS + """open TopologyByExample.Slices TopologyByExample.Slices.Sparse
 set_option maxRecDepth 20000
 set_option maxErrors 1
 namespace SparseStudyCertificate
@@ -269,8 +273,12 @@ def canonical_certificate(content, properties, *, node_limit=300000, candidate_l
 def _satisfies_term(clause, proof):
     """A direct proof term of clause satisfaction from the proof of its disjunction."""
     if not clause:
+        # Unreachable for canonical theories (no implication proves `False`); kept for totality.
         return f"({proof}).elim"
-    lit = lambda kind, l: f"Satisfies.{kind}_{'true' if l > 0 else 'false'} (P := proposition X)"
+
+    def lit(kind, l):
+        return f"Satisfies.{kind}_{'true' if l > 0 else 'false'} (P := proposition X)"
+
     rest = lit("singleton", clause[-1])
     for l in reversed(clause[1:-1]):
         rest = f"fun h ↦ {lit('cons', l)} (Or.imp_right ({rest}) h)"

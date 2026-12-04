@@ -74,6 +74,21 @@ SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lea
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
 #: Hand-written Lean the content may name: every module under these directories is imported.
 HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems")
+#: Mathlib's per-command style linters for hand-written source, switched off in large generated
+#: modules: over thousands of generated declarations they are a large share of elaboration
+#: (``dupNamespace`` rescans every declaration range in the file, so it is quadratic). Generated
+#: names repeat no namespace, carry no instance hypotheses, and are not prose. Only style
+#: linters belong here, never one that catches a real defect (unused variables, deprecations).
+GENERATED_STYLE_LINTERS = (
+    "dupNamespace", "unnecessarySeqFocus", "style.docString", "style.nameCheck",
+    "internalConstructors", "tacticAnalysis", "overlappingInstances", "concreteInstances",
+    "unusedDecidableInType", "unusedFintypeInType",
+)
+
+
+def generated_linter_options(comment: str) -> str:
+    """The Lean commands switching off :data:`GENERATED_STYLE_LINTERS`, after a ``--`` comment."""
+    return f"-- {comment}\n" + "".join(f"set_option linter.{name} false\n" for name in GENERATED_STYLE_LINTERS)
 
 _HEADER = """\
 /-
@@ -109,7 +124,8 @@ set_option linter.style.longLine false
 set_option linter.unusedVariables false
 -- This validation-only module intentionally exports no named declarations.
 set_option linter.privateModule false
-
+""" + generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.") + """
 universe u v
 
 open Set Filter Topology Cardinal

@@ -29,7 +29,7 @@ from topology_by_example.content import (
     evaluate,
 )
 from topology_by_example.content_lean import (
-    _lit, _expr, hand_written_modules, needed_hand_written_modules,
+    _lit, _expr, generated_linter_options, hand_written_modules, needed_hand_written_modules,
 )
 from topology_by_example.conditional_lean import render_logic_pool, render_rules
 from topology_by_example.construction_lean import SharedProof
@@ -423,19 +423,10 @@ namespace StudyWitnessCertificate
     return parts, witnesses
 
 
-# Style linters for hand-written source run once per command. Over the thousands of
-# generated declarations in a witness module they cost about a third of its elaboration
-# (`dupNamespace` rescans every declaration range in the file, so it is quadratic). The
-# generated names repeat no namespace, carry no instance hypotheses, and are not prose.
-_STYLE_LINTERS = (
-    "dupNamespace", "unnecessarySeqFocus", "style.docString", "style.nameCheck",
-    "internalConstructors", "tacticAnalysis", "overlappingInstances", "concreteInstances",
-    "unusedDecidableInType", "unusedFintypeInType",
-)
-_GENERATED_LINTERS = (
-    "-- Per-command style linters for hand-written source are a large share of these modules' cost.\n"
-    + "".join(f"set_option linter.{name} false\n" for name in _STYLE_LINTERS)
-)
+# Over the thousands of generated declarations in a witness module the style linters cost
+# about a third of its elaboration.
+_GENERATED_LINTERS = generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of these modules' cost.")
 
 
 def _shard_for_pattern(pattern: str, shard_count: int) -> int:
@@ -490,8 +481,9 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         shard_ns = f"Shard{shard_idx:02d}"
         shard_body = (
             f"/-!\nGenerated witness proof shard {shard_idx:02d} for explicit study spaces.\n\n"
-            "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
-            "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+            "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+            "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+            "and is responsible for it.\n"
             "-/\n"
             + GENERATED_STYLE
             + "open Set Filter Topology Cardinal\n"
@@ -568,8 +560,9 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
     facade_bodies += counting_declarations(witnesses, n)
     facade_body = (
         "/-!\nGenerated proofs of the signed study properties for explicit witness spaces.\n\n"
-        "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
-        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+        "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+        "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+        "and is responsible for it.\n"
         "-/\n"
         + GENERATED_STYLE
         + "open Set Filter Topology Cardinal\n"

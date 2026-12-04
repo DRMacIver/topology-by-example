@@ -45,20 +45,26 @@ variable {n : ℕ} {P : Fin n → Prop} {i : Fin n} {rest : List (Literal n)}
 /-! The following lemmas turn a disjunction of propositions into the satisfaction of the clause
 recording it, for the row of truth values of the propositions. -/
 
+/-- A proof of `P i` satisfies the one-literal clause asserting coordinate `i`. -/
 theorem singleton_true (h : P i) :
     Satisfies [(i, true)] fun j ↦ @decide (P j) (Classical.propDecidable _) :=
   ⟨(i, true), List.mem_singleton_self _, @decide_eq_true _ (Classical.propDecidable _) h⟩
 
+/-- A proof of `¬P i` satisfies the one-literal clause denying coordinate `i`. -/
 theorem singleton_false (h : ¬P i) :
     Satisfies [(i, false)] fun j ↦ @decide (P j) (Classical.propDecidable _) :=
   ⟨(i, false), List.mem_singleton_self _, @decide_eq_false _ (Classical.propDecidable _) h⟩
 
+/-- If `P i` holds or the rest of the clause is satisfied, then so is the clause with the literal
+asserting coordinate `i` prepended. -/
 theorem cons_true (h : P i ∨ Satisfies rest fun j ↦ @decide (P j) (Classical.propDecidable _)) :
     Satisfies ((i, true) :: rest) fun j ↦ @decide (P j) (Classical.propDecidable _) := by
   rcases h with h | ⟨l, hl, he⟩
   · exact ⟨(i, true), List.mem_cons_self .., @decide_eq_true _ (Classical.propDecidable _) h⟩
   · exact ⟨l, List.mem_cons_of_mem _ hl, he⟩
 
+/-- If `¬P i` holds or the rest of the clause is satisfied, then so is the clause with the literal
+denying coordinate `i` prepended. -/
 theorem cons_false
     (h : ¬P i ∨ Satisfies rest fun j ↦ @decide (P j) (Classical.propDecidable _)) :
     Satisfies ((i, false) :: rest) fun j ↦ @decide (P j) (Classical.propDecidable _) := by
@@ -129,7 +135,8 @@ theorem check_sound (projection : Fin p → Fin n) (rows : Fin m → Row p)
 theorem covers (projection : Fin p → Fin n) (rows : Fin m → Row p)
     (clauses : Fin k → List (Literal n))
     (cert : Certificate n m k) (h : check projection rows clauses [] cert = true)
-    (r : Row n) (hr : ∀ j, Satisfies (clauses j) r) : ∃ j, (fun i ↦ r (projection i)) = rows j :=
+    (r : Row n) (hr : ∀ j, Satisfies (clauses j) r) :
+    ∃ j, (fun i ↦ r (projection i)) = rows j :=
   check_sound projection rows clauses cert [] h r (by simp [Agrees]) hr
 
 /-- `allBelow f k` checks `f` at every index below `k`. -/
@@ -138,7 +145,7 @@ def allBelow (f : Fin p → Bool) : ℕ → Bool
   | k + 1 => (if h : k < p then f ⟨k, h⟩ else true) && allBelow f k
 
 /-- `allBelow f k` holds only if `f` holds at every index below `k`. -/
-theorem allBelow_sound (f : Fin p → Bool) :
+private theorem allBelow_sound (f : Fin p → Bool) :
     ∀ k, allBelow f k = true → ∀ i : Fin p, i.val < k → f i = true := by
   intro k
   induction k with
@@ -167,7 +174,7 @@ def checkMask (projection : Fin p → Fin n) (rows : Fin m → Row p)
       checkMask projection rows clauses (pos ||| 1 <<< i.val) neg yes
 
 /-- Setting bit `i` of a mask sets exactly that bit. -/
-theorem testBit_or_one_shiftLeft (a i j : ℕ) :
+private theorem testBit_or_one_shiftLeft (a i j : ℕ) :
     (a ||| 1 <<< i).testBit j = true ↔ a.testBit j = true ∨ i = j := by
   simp [Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow]
 

@@ -27,8 +27,9 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessSh
 /-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
-The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)
-working under the direction of David R. MacIver, who reviews it and is responsible for it.
+The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and
+Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
+and is responsible for it.
 -/
 -- Generated expressions and proof tables are not manually line-wrapped.
 set_option linter.style.longLine false
