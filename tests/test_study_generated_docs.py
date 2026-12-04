@@ -57,7 +57,6 @@ def test_all_bundle_public_definitions_have_local_docstrings(toy_content):
     docs = {name: public_definition_docs(source) for name, source in sources.items()}
     candidates = docs['CandidateCoverage.lean']
     assert {'rowValue', 'candidates', 'projection', 'clauses', 'proposition', 'topologyRow'} <= set(candidates)
-    assert any(name.startswith('cube') for name in candidates)
     assert any(name.startswith('cert') for name in candidates)
     assert set(docs['AllWitnessRows.lean']) == {
         'studyProperty', 'studyRow', 'realisedRows', 'witnessWord', 'witnessRows',
@@ -81,12 +80,12 @@ def test_recursive_certificate_chunks_are_documented():
     data = build_certificate([f'p{i}' for i in range(7)], list(range(7)), [[1, -1]], ['tautology'])
     source = render(data)
     docs = public_definition_docs(source)
-    cubes = {n.removeprefix('cube') for n in docs if n.startswith('cube')}
     certificates = {n.removeprefix('cert') for n in docs if n.startswith('cert')}
-    assert cubes == certificates and len(cubes) > 1  # exercise emit's recursive branch too
-    for index in cubes:
-        assert f'node {index}' in docs[f'cube{index}']
-        assert f'`cube{index}`' in docs[f'cert{index}']
+    assert len(certificates) > 1  # exercise emit's recursive branch too
+    for index in certificates:
+        assert f'node {index}' in docs[f'cert{index}']
+        assert f'`checked{index}`' in docs[f'cert{index}']
+        assert f'theorem checked{index} : Certificate.checkMask ' in source
 
 
 @pytest.mark.parametrize('witnesses', [[], [{'pattern': '1'}]])

@@ -140,6 +140,9 @@ and condition implications, enumerates their study projections with SAT, and
 emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
 tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
+its root written as two numeric bit masks (coordinates fixed true, fixed false);
+clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
 Run the generated file with `lake env lean` from `lean/`.
 
 The default coverage theorem assumes the encoded clauses. `--topology` additionally
