@@ -161,6 +161,62 @@ definition of an evaluation fiber. The fiber is therefore connected,
 contradicting total disconnectedness. Every fiber is a singleton, and
 the transversal must be the whole space.
 
+### Removing compact countable separators
+
+The compact-transversal argument now gives a reduction of the full separable
+question. If a nontrivial Polish biconnected space without a dispersion point
+exists, removing at most one point produces another such space with **no
+compact countable separator**. The stronger metric theorem eliminates every
+compact countable dispersion set, where a dispersion set is a set whose
+complement is totally disconnected. This reduction does not eliminate
+noncompact countable closed separators or settle the separable question.
+
+The proof first collapses finitely many disjoint compact countable sets.
+A nondegenerate connected subset of the quotient has a preimage that is not
+totally disconnected: otherwise finitely many fibers, adding an ordinary
+singleton fiber when necessary, would provide a proper compact countable
+clopen transversal. Consequently the quotient is
+biconnected, and total disconnectedness transfers in both directions on
+saturated subspaces. Every compact countable separator is then a dispersion
+set, since its image in the quotient is a cut point and hence a dispersion
+point.
+
+Two disjoint compact countable dispersion sets would give two dispersion
+points in one nontrivial connected T₁ quotient, which is impossible. Moreover, a finite
+clopen partition of a compact countable dispersion set selects exactly one
+cell which is itself a dispersion set. Compactness of these selected cells
+gives a point p in every compact countable dispersion set. It cannot be
+isolated in any such set: the partition into its singleton and the remainder
+would make p a dispersion point. Deleting p therefore eliminates all compact
+countable dispersion sets. Finite removal preserves connectedness,
+biconnectedness and the absence of dispersion points, and the open subspace
+is Polish. If no compact countable dispersion set existed initially, no
+deletion is needed.
+
+The two endpoints are
+`exists_compl_atMostOne_no_compact_countable_dispersion_set` and
+`exists_compl_atMostOne_no_compact_countable_separator` in
+[`Conj5CompactSeparatorReduction.lean`](../../lean/TopologyByExample/Wip/Conj5CompactSeparatorReduction.lean).
+Its four supporting modules have suffixes `Maps`, `Quotient`, `Compact`,
+and `Point`. All five passed targeted warning-free build and environment
+lint. An independent scratch assertion restated the Polish conclusion as
+an open subspace with at most one omitted point and compiled successfully.
+The two endpoints and the common-point theorem use only `propext`,
+`Classical.choice`, and `Quot.sound`. The five source fingerprints are:
+
+| Module suffix | SHA-256 |
+| --- | --- |
+| (endpoint) | `c8d2a179be0c55fa8d145a317c6e4576d87bec5b3092d41f32b0db9fcdfcc179` |
+| `Compact` | `4d4a2e10d5758586060be1b9856c4654baf74272e3b74a0b1603f47ab4723b59` |
+| `Maps` | `928fded8b243e9f410716db173fccce07d039299b937792ba667ba342da313fa` |
+| `Point` | `e2be6a814f5f70a2ee18a85899bed1ff3fa4fe3779132513cf300aac59310058` |
+| `Quotient` | `76cdf11124f3ffa9875db5676009d6138b9953b3e30a70d2e7acdb4192dda6bf` |
+
+Existing dependencies are unchanged from `d7dcfd88`. Validation follows
+the isolated-Wip row of the validation matrix. Further exploration is
+informal, following the owner's request to defer additional formalization
+until a result materially advances the main question.
+
 ### An unsplittable subgroup
 
 [`Conj5PolishCutSubgroup`](../../lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean)
