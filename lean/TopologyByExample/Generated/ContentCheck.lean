@@ -470,6 +470,7 @@ public import TopologyByExample.Spaces.PseudoArcProperties
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -585,6 +586,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -1351,6 +1353,7 @@ public import TopologyByExample.Theorems.TwoPiecePunctures
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
+public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
@@ -3343,6 +3346,10 @@ noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Sp
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace := inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPower := inferInstance
+-- ultrafilter-attachment-punctured-fan-point
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPoint := inferInstance
 -- ultrafilter-corkscrew-tree-irregular-lattice
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice := inferInstance
 -- ultrafilter-corkscrew-tree-irregular-lattice-rudin
@@ -20063,6 +20070,42 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Tycho
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
+-- ultrafilter-attachment-punctured-fan-naturals-power: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_countablyMetacompact_power_summand
+-- ultrafilter-attachment-punctured-fan-naturals-power: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-naturals-power: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-naturals-power: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-attachment-punctured-fan-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.UltrafilterCap.countablyMetacompact_fan
+-- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-point: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-point: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_t2
 -- ultrafilter-corkscrew-tree-irregular-lattice: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice.biconnectedSpace
@@ -23888,6 +23931,18 @@ example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omeg
 -- Condition nontrivial of tychonoff-plank
 example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nonempty TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-point
+example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
 -- Condition nonempty of ultrafilter-corkscrew-tree-irregular-lattice
 example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     inferInstance
