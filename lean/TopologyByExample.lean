@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
@@ -440,6 +441,7 @@ public import TopologyByExample.Spaces.RudinRealcompactStatements
 public import TopologyByExample.Spaces.RudinRealcompactTopology
 public import TopologyByExample.Spaces.RudinRealcompactification
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
@@ -456,6 +458,7 @@ public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
 public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
+public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane

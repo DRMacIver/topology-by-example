@@ -831,6 +831,24 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: balogh-1996-dowker
+  kind: reference
+  authors: [Zoltán T. Balogh]
+  title: A small Dowker space in ZFC
+  year: 1996
+  journal: Proceedings of the American Mathematical Society
+  volume: 124
+  pages: 2555–2560
+  doi: 10.1090/S0002-9939-96-03610-6
+
+- id: hart-balogh-dowker
+  kind: reference
+  authors: [Klaas Pieter Hart]
+  title: Set-Theoretic Methods in General Topology
+  year: 2005
+  url: https://fa.ewi.tudelft.nl/~hart/onderwijs/old-courses/settop.pdf
+  notes: Chapter 5 discusses Balogh's Dowker space.
+
 - id: nyikos-1999-dowker
   kind: reference
   authors:
