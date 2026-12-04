@@ -1,10 +1,11 @@
-# Checks on every push and pull request. The two jobs are independent, so the Python job reports
+# Checks on every push to main and on every pull request. The two jobs are independent, so the Python job reports
 # quickly while the Lean job builds.
 
 name: Checks
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
