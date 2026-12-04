@@ -619,6 +619,7 @@ public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
+public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BaireRealEmbedding
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
@@ -644,6 +645,7 @@ public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
 public import TopologyByExample.Theorems.CantorAvoidance
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorSupport
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalClosingOff
@@ -1231,6 +1233,7 @@ public import TopologyByExample.Theorems.UniformConeProduct
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeakPPoints
@@ -1406,6 +1409,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- extremally-disconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ExtremallyDisconnected X
+-- finite-cantor-bendixson-rank
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FiniteCantorBendixsonRankSpace X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
@@ -1445,6 +1451,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- indiscrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     IndiscreteTopology X
+-- kc-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.KCSpace X
 -- limit-point-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)
@@ -1568,6 +1577,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- ultraconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.UltraconnectedSpace X
+-- unique-sequential-limits
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.UniqueSequentialLimitsSpace X
 -- urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T25Space X
@@ -1676,6 +1688,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (ExtremallyDisconnected X) ↔ (ExtremallyDisconnected Y) :=
     TopologyByExample.Homeomorph.extremallyDisconnected_iff e
+-- finite-cantor-bendixson-rank
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace X) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace Y) :=
+    TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff e
 -- finite
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Finite X) ↔ (Finite Y) :=
@@ -1728,6 +1744,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (IndiscreteTopology X) ↔ (IndiscreteTopology Y) :=
     TopologyByExample.Homeomorph.indiscreteTopology_iff e
+-- kc-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.KCSpace X) ↔ (TopologyByExample.KCSpace Y) :=
+    TopologyByExample.Homeomorph.kcSpace_iff e
 -- limit-point-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
@@ -1892,6 +1912,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.UltraconnectedSpace X) ↔ (TopologyByExample.UltraconnectedSpace Y) :=
     TopologyByExample.Homeomorph.ultraconnectedSpace_iff e
+-- unique-sequential-limits
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.UniqueSequentialLimitsSpace X) ↔ (TopologyByExample.UniqueSequentialLimitsSpace Y) :=
+    TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff e
 -- urysohn
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T25Space X) ↔ (T25Space Y) :=
@@ -5766,6 +5790,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
+-- biconnected-unique-sequential-limits-implies-totally-path-disconnected: Biconnected spaces with unique sequential limits are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.totallyPathDisconnectedSpace_of_biconnectedSpace_of_uniqueSequentialLimitsSpace
 -- binary-souslin-tree-line: A normal binary Souslin tree gives a complete Suslin line
 noncomputable example := @TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
 assert_standard_axioms TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
@@ -6807,6 +6835,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
     inferInstance
+-- discrete-implies-finite-cantor-bendixson-rank: Discrete spaces have finite Cantor-Bendixson rank
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.FiniteCantorBendixsonRankSpace X :=
+    TopologyByExample.finiteCantorBendixsonRankSpace_of_discreteTopology
 -- discrete-implies-fully-t4: Discrete spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.FullyT4Space X :=
@@ -6922,6 +6954,10 @@ assert_standard_axioms TopologyByExample.DendriteTheory.HasFiniteArcCover.finite
 -- finite-arc-hull-approximation: Finite arc hulls approximate a dendrite uniformly
 noncomputable example := @TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
 assert_standard_axioms TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
+-- finite-cantor-bendixson-rank-implies-scattered: Spaces of finite Cantor-Bendixson rank are scattered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
+    TopologyByExample.ScatteredSpace X :=
+    TopologyByExample.scatteredSpace_of_finiteCantorBendixsonRankSpace
 -- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
@@ -6947,6 +6983,10 @@ assert_standard_axioms TopologyByExample.SorgenfreyPower.isGδ_closed_fin
 -- finite-support-kernel: A finite kernel for an uncountable family of finite sets
 noncomputable example := @TopologyByExample.finiteSupportKernel
 assert_standard_axioms TopologyByExample.finiteSupportKernel
+-- finite-t0-implies-finite-cantor-bendixson-rank: Finite T₀ spaces have finite Cantor-Bendixson rank
+example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
+    TopologyByExample.FiniteCantorBendixsonRankSpace X :=
+    TopologyByExample.finiteCantorBendixsonRankSpace_of_finite_of_t0Space
 -- finite-t0-implies-scattered: Finite T₀ spaces are scattered
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
@@ -7441,6 +7481,10 @@ assert_standard_axioms TopologyByExample.not_completelyNormalSpace_prod
 -- katetov-theorem: Katětov's theorem on completely normal products
 noncomputable example := @TopologyByExample.isGδ_of_completelyNormalSpace_prod
 assert_standard_axioms TopologyByExample.isGδ_of_completelyNormalSpace_prod
+-- kc-implies-unique-sequential-limits: KC spaces have unique sequential limits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
+    TopologyByExample.UniqueSequentialLimitsSpace X :=
+    TopologyByExample.uniqueSequentialLimitsSpace_of_kcSpace
 -- kolmogorov-quotient-normal: A space is normal if and only if its Kolmogorov quotient is
 noncomputable example := @SeparationQuotient.normalSpace_iff
 assert_standard_axioms SeparationQuotient.normalSpace_iff
@@ -9171,6 +9215,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+-- regular-normal-finite-cantor-bendixson-rank-implies-zero-dimensional: Regular normal spaces of finite Cantor-Bendixson rank are zero dimensional
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_regularSpace_of_normalSpace_of_finiteCBRank
 -- regular-normal-sigma-locally-finite-base-implies-perfectly-normal: Regular normal spaces with a σ-locally finite base are perfectly normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     PerfectlyNormalSpace X :=
@@ -9813,6 +9861,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ∀ s : Set X, s.Inf
 example (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_t1Space
+-- t2-implies-kc: Hausdorff spaces are KC
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.kcSpace_of_t2Space
 -- t2-implies-t1: Hausdorff spaces are T₁
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     T1Space X :=
@@ -9900,6 +9952,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
+-- ultraconnected-has-closed-point-implies-compact: Ultraconnected spaces with a closed point are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasClosedPoint
 -- ultraconnected-implies-limit-point-compact: Ultraconnected spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
@@ -10058,6 +10114,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
 noncomputable example := @IsSeqCompact.union
 assert_standard_axioms IsSeqCompact.union
+-- unique-sequential-limits-implies-t1: Spaces with unique sequential limits are T₁
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    T1Space X :=
+    TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
 -- urysohn-implies-t2: Urysohn spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] [T25Space X] :
     T2Space X :=
@@ -10968,6 +11028,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ finite-cantor-bendixson-rank
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.FiniteCantorBendixsonRankSpace X := by
+  have s1 : TopologyByExample.FiniteCantorBendixsonRankSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.FiniteCantorBendixsonRankSpace Empty := by
+      intro h1
+      exact (TopologyByExample.finiteCantorBendixsonRankSpace_of_discreteTopology : TopologyByExample.FiniteCantorBendixsonRankSpace Empty)
+    have v_finite_cantor_bendixson_rank : TopologyByExample.FiniteCantorBendixsonRankSpace Empty := (i_2 v_discrete)
+    exact v_finite_cantor_bendixson_rank
+  have s2 : TopologyByExample.FiniteCantorBendixsonRankSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.FiniteCantorBendixsonRankSpace Unit := by
+      intro h1
+      exact (TopologyByExample.finiteCantorBendixsonRankSpace_of_discreteTopology : TopologyByExample.FiniteCantorBendixsonRankSpace Unit)
+    have v_finite_cantor_bendixson_rank : TopologyByExample.FiniteCantorBendixsonRankSpace Unit := (i_2 v_discrete)
+    exact v_finite_cantor_bendixson_rank
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ finite
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Finite X := by
@@ -11352,6 +11440,50 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ kc-space
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.KCSpace X := by
+  have s1 : TopologyByExample.KCSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    have i_4 : (T2Space Empty) → TopologyByExample.KCSpace Empty := by
+      intro h1
+      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Empty)
+    have v_kc_space : TopologyByExample.KCSpace Empty := (i_4 v_t2)
+    exact v_kc_space
+  have s2 : TopologyByExample.KCSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    have i_4 : (T2Space Unit) → TopologyByExample.KCSpace Unit := by
+      intro h1
+      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Unit)
+    have v_kc_space : TopologyByExample.KCSpace Unit := (i_4 v_t2)
+    exact v_kc_space
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.kcSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.kcSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ limit-point-compact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
@@ -12756,6 +12888,58 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.ultraconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.ultraconnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ unique-sequential-limits
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.UniqueSequentialLimitsSpace X := by
+  have s1 : TopologyByExample.UniqueSequentialLimitsSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    have i_4 : (T2Space Empty) → TopologyByExample.KCSpace Empty := by
+      intro h1
+      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Empty)
+    have v_kc_space : TopologyByExample.KCSpace Empty := (i_4 v_t2)
+    have i_5 : (TopologyByExample.KCSpace Empty) → TopologyByExample.UniqueSequentialLimitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.uniqueSequentialLimitsSpace_of_kcSpace : TopologyByExample.UniqueSequentialLimitsSpace Empty)
+    have v_unique_sequential_limits : TopologyByExample.UniqueSequentialLimitsSpace Empty := (i_5 v_kc_space)
+    exact v_unique_sequential_limits
+  have s2 : TopologyByExample.UniqueSequentialLimitsSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    have i_4 : (T2Space Unit) → TopologyByExample.KCSpace Unit := by
+      intro h1
+      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Unit)
+    have v_kc_space : TopologyByExample.KCSpace Unit := (i_4 v_t2)
+    have i_5 : (TopologyByExample.KCSpace Unit) → TopologyByExample.UniqueSequentialLimitsSpace Unit := by
+      intro h1
+      exact (TopologyByExample.uniqueSequentialLimitsSpace_of_kcSpace : TopologyByExample.UniqueSequentialLimitsSpace Unit)
+    have v_unique_sequential_limits : TopologyByExample.UniqueSequentialLimitsSpace Unit := (i_5 v_kc_space)
+    exact v_unique_sequential_limits
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ urysohn
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     T25Space X := by

@@ -515,6 +515,7 @@ public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
+public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
@@ -538,6 +539,7 @@ public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalClosingOff
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -1034,6 +1036,7 @@ public import TopologyByExample.Theorems.UniformConeProduct
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeightConstructions

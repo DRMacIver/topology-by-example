@@ -99,3 +99,46 @@ def test_stub_operator_and_named_cycle_rejected():
     c.spaces["top"].args = ("top", "s001")
     with pytest.raises(ValueError, match="cyclic construction"):
         module.search(c, ["alpha"], rounds=0)
+
+
+def test_auxiliary_properties_retain_distinct_representatives_and_unlock_construction():
+    c = fixture()
+    value = copy.deepcopy(next(iter(c.spaces["s001"].values.values())))
+    c.spaces = {k: c.spaces[k] for k in ["s001", "s011"]}
+    sum_alpha = copy.deepcopy(c.theorems["sum-alpha"])
+    sum_beta = copy.deepcopy(c.theorems["sum-beta"])
+    c.conditions.clear()
+    for s in c.spaces.values():
+        s.values.clear()
+    # Both spaces share alpha=False, while s011 has beta=True and s001 has beta=False.
+    for sid, beta_val in [("s001", "false"), ("s011", "true")]:
+        va = copy.deepcopy(value)
+        va.space, va.property, va.value = sid, "alpha", "false"
+        vb = copy.deepcopy(value)
+        vb.space, vb.property, vb.value = sid, "beta", beta_val
+        c.spaces[sid].values = {"alpha": va, "beta": vb}
+    # Add a transfer rule: sum(X, Y) has gamma=True when both arguments have beta=True.
+    rule = copy.deepcopy(sum_alpha)
+    rule.id = "sum-beta-to-gamma"
+    rule.rule_property = None
+    rule.rule = None
+    rule.clauses = ((("arg1", "beta", False), ("arg2", "beta", False), ("result", "gamma", True)),)
+    c.theorems = {"sum-alpha": sum_alpha, "sum-beta": sum_beta, "sum-beta-to-gamma": rule}
+
+    plain = module.search(c, ["alpha", "gamma"], rounds=1)
+    assert plain["auxiliary_properties"] == []
+    assert plain["retained"] == 1
+    assert plain["recipes"] == []
+
+    augmented = module.search(c, ["alpha", "gamma"], auxiliary_properties=["beta"], rounds=1)
+    assert augmented["auxiliary_properties"] == ["beta"]
+    assert augmented["retained"] == 3
+    assert augmented["recipes"] == ["sum(s011, s011)"]
+    row = evaluate(c, parse_expr("sum(s011, s011)"), ())
+    assert row.derivations["gamma"].value is True
+
+
+@pytest.mark.parametrize("auxiliary", [["alpha", "alpha"], ["missing"]])
+def test_invalid_auxiliary_properties_rejected(auxiliary):
+    with pytest.raises(ValueError, match="auxiliary_properties"):
+        module.search(fixture(), ["alpha"], auxiliary_properties=auxiliary)

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "4d7e9fa1a1fbe640091c0b2a84d087ada820253c9972aeceda7576f18d6bbd17",
+  "input_sha256": "33ffba5a30b95300394b83552d87625239babc7701239282c3cf751910110ba3",
   "properties": [
     "t0",
     "t1",
@@ -5140,24 +5140,24 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "ba6a1bf71ff636a12a48be16fb4b025ddd4c771025a06793918919af9f1d440c",
-    "WitnessCore.lean": "caa7ea2903aaff0f9fe974718c3a0c4a76f8fa165b3e0fe0d5b98a9701a60cf9",
-    "WitnessShard00.lean": "11da47152f11e47119672739507286907f8ba41622f0b3ad6f81e3adf29325b7",
-    "WitnessShard01.lean": "a998c24b5dfa8d608cf2aedbc1743bd6c95291dc8c6dd3e82026d91d4d4969f6",
+    "CandidateCoverage.lean": "961f208cc740f4c3503e2c0fdb2a6934b014814d1dc9466baf61a77bea62b40c",
+    "WitnessCore.lean": "f15c1b755f858b0a922172a7efd1d8b6f20aa380e82e9dd0450449b30e74daf6",
+    "WitnessShard00.lean": "5513cab4970ac9c59700f6c442a6be918aa3d5527a6d047b7d5c8e16d8e4727a",
+    "WitnessShard01.lean": "613caf3333f405f6f81b04a06a3401a864acbe8c33c3d104b426a421025296b0",
     "WitnessShard02.lean": "0f75407404cfa022e9665ce12e02aa5df79af0e697313be9b85a1620ef74a8fc",
-    "WitnessShard03.lean": "15a8844bcae6f1df091b81680378e831b1985519f08f2d93732d0f6d5b7d2b70",
-    "WitnessShard04.lean": "f9c94d181199c11f66e6bff4a67cb6cef6469eb0fa01adae09e0b67cce33870e",
-    "WitnessShard05.lean": "094bdc27445240b511b578158704948fdda5d8a7a8c9fce7d847961496bacc39",
+    "WitnessShard03.lean": "7b998e855810c58bb525ccb7ae90b072deeabc15c7658e5b1ae07bd842d2706a",
+    "WitnessShard04.lean": "eab4799083ee1003b5e14b99fb13f8b3b3a4bd231246d1e32716200250579a4e",
+    "WitnessShard05.lean": "3af0a0c635284d1d318e902e4b23530f6f353fbd9941b54abe8168eb30d38e96",
     "WitnessShard06.lean": "f8d4e3aacb412cf59b9c2d3dfb4f5557345ad5b3f001144f4f42916695ad1092",
-    "WitnessShard07.lean": "1ae41b9822662efc49c0d473b6e5751fd3b70e6e8197c0a7cca9524020282d76",
-    "WitnessShard08.lean": "6d2284a3f92c65691aac269bbecf70987e512fdb4a8ad55c637d6bc873951cba",
+    "WitnessShard07.lean": "cdb2ca7cdc8c6b4bddf712d5f77f894ebfe72420bbc6d0b2144681ad0c6422be",
+    "WitnessShard08.lean": "6f1641d4d1b36631b5fe0cbb48d1318808ca13cc801db8fcfb6beccba5e557ad",
     "WitnessShard09.lean": "91e370e44781f5e6f4f9179e233e1fdcefbbf07fc5f5035e409ba581a7e232b8",
     "WitnessShard10.lean": "d5e4d711973b966b6edcf0905d9ac333789daf4547500bc28f5297228deacabc",
-    "WitnessShard11.lean": "e31e50ed35504ffefa1abc0cdd5f639dcc4476fa852a9df7f42539d36a83c883",
-    "WitnessShard12.lean": "4dec3b191162e4b595c3a718b63e768975d80e6f24c131bc9964b21ec29c9f68",
-    "WitnessShard13.lean": "bd423f8e4b60507074b0b9da8c101062cd96658292f6ff0943eededb689ccef7",
+    "WitnessShard11.lean": "c8ab26d31c3ee836e59c2521176ddd22ae2e5e4ff9eac705a47d6dbbf2ee5c78",
+    "WitnessShard12.lean": "2657cdf2e5fb6d02419ad5c8002949c385384d2d0e31c68a777fb66f2bf5abc5",
+    "WitnessShard13.lean": "1896685caf74452fea2ef6f20bab11f4feb5bab43ca853ab06741df4fe3c4bfc",
     "WitnessShard14.lean": "ba1e5958634058e0125260bbd901c81a22e94c0b55826128e054f69208e9c24e",
-    "WitnessShard15.lean": "e4f2931719a4807b7ca8c132fdd244e1bb5054b2d16dd9c5b173823c65d4eb5b",
+    "WitnessShard15.lean": "179bfcc268f887cea7f21e9405c08cfbe04e7c5eae39a9a8c23cca2626ad9e2e",
     "AllWitnessRows.lean": "e56dcb79f13690160f70eaa066575d5e51bbf801d14f4ed2d00066eac5a4f435",
     "StudyClassification.lean": "78c8c88292eccb33c0498bacaaf33928ccd292e0015e9036b4defbadbab434f5"
   },
@@ -5167,7 +5167,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "36871035971c5e9c349e4abeb5e0ef42a7e5e537b9677c9483a049dd61f5e0cf",
+        "body_sha256": "3b8e2378b276743c5f377713b3ae65723c10fd3466e474dd67040ffc17de45b5",
         "imports": [
           {
             "kind": "public import",
@@ -5243,6 +5243,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.AuxiliaryStudyTheorems"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.BiconnectedObstructions"
           },
           {
@@ -5260,6 +5264,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CantorBendixsonRank"
           },
           {
             "kind": "public import",
@@ -5671,6 +5679,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -5690,7 +5702,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "fd44225632c6236d084fa3487a9d949d85aa4fc15a111115941c15898be21a5d",
+        "body_sha256": "06ce8d4a7f4a807ea85849deea0372726c99285690462bed746e525da22041e6",
         "imports": [
           {
             "kind": "public import",
@@ -5767,6 +5779,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ArcTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.AuxiliaryStudyTheorems"
           },
           {
             "kind": "public import",
@@ -6301,7 +6317,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "de5f6396d388b1aa46580e95141fdaa12f5bbf2dd3f234dd4fa12f89b13e98f7",
+        "body_sha256": "1e8528794336ee92eccfdb36cd63618c6a23d514f8f96537e58f376adaffc236",
         "imports": [
           {
             "kind": "public import",
@@ -7080,7 +7096,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "cd10fc120b47531aebc362ba68a2288920ce331ddad2ffac22b9fb068ce86030",
+        "body_sha256": "6b178ff0f1a2e85a7bd47ab46b5d073d70137a319da48d8caa7f9483c631727e",
         "imports": [
           {
             "kind": "public import",
@@ -8518,7 +8534,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1236794e92b1bc5772a668404f13247f28e32bd9c5c37d3b41e214974aac0cb2",
+        "body_sha256": "fddfcdffb712501762ddaa3c2fc5c2968952218a2688664fe95b72e81685efb2",
         "imports": [
           {
             "kind": "public import",
@@ -9221,7 +9237,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "5e1e6250e13c819a0a85bcb8389c66118385a75a003dcc43cc367b1c2b8ec217",
+        "body_sha256": "45c3d762f209948699c36d6a4939d2fad3bc4bfa57c6aa41d5445bbbd5c97751",
         "imports": [
           {
             "kind": "public import",
@@ -9848,7 +9864,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "2568e5fa3dab299b6b5c8fdbf551006e0d86becc507c0a5219a67b805c9f2fbd",
+        "body_sha256": "da1328d955ebb549d8eceb093529eda33e3ac61a7fdd5ea3a7c25f0a79268cd0",
         "imports": [
           {
             "kind": "public import",
@@ -11162,7 +11178,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "0672d6c783dffe9eb768ab4147f6b07b7035f7bfed0090c53b10069d8befde4c",
+        "body_sha256": "28424abcacb8a5570ed40a9caad2e2016cc079bee8bceaf8f9c398aac1c4b3fc",
         "imports": [
           {
             "kind": "public import",
@@ -11813,7 +11829,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "31a668a51fc8fd15c46dcf90c5a22d9e6ad2356b1b6491df4efc79e535b32956",
+        "body_sha256": "689a189d7c8b6e4043a6f8119c99889cb517428aa23743c2d2df5ca72be8271b",
         "imports": [
           {
             "kind": "public import",
@@ -14058,7 +14074,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "7e60d6bdfe861eeaabccf07adb83c34249d0b9040badb04948963f2c96c1e0a2",
+        "body_sha256": "5ab64d10a86c2a962f81d47c4ac95717436d8d9e9c9f01598fa35bc0af04c790",
         "imports": [
           {
             "kind": "public import",
@@ -14753,7 +14769,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "cfa10007a4a64c8a5ce6a2aa550d37e2e5a675d2c4705a592b57988bfd39acdb",
+        "body_sha256": "7d0459fafbbf8b55909120e563478b0ef4805d4668a30bee10fa2fb63c429c74",
         "imports": [
           {
             "kind": "public import",
@@ -15484,7 +15500,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "3c8592954daa412dbaff493aaa103d6f1f4f1134daab62f5489753e1982d7819",
+        "body_sha256": "0256d65bdc1eab4f789879b98aa39cb46df976d7d19f6270d43d7d93c027dded",
         "imports": [
           {
             "kind": "public import",
@@ -16874,7 +16890,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6c88abe750d0fb4c308a0b244737703863d33eb6b16d3c8ee5d53ed78e6cca34",
+        "body_sha256": "217f51acbcd0e7658eb8fa71ba160e3c88f094fb90e9fa62e6e25bf6bae58d7b",
         "imports": [
           {
             "kind": "public import",

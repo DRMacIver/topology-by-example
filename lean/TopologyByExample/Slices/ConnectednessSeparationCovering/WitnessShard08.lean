@@ -38044,123 +38044,136 @@ theorem fact3407 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.Ber
   exact h7473
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3408 : ¬(IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
-  have h7484 : (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) → (CompactSpace TopologyByExample.BernsteinPlane.carrier) := by
-    clear * - 
+theorem fact3408 : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier := by
+  have h7484 : Nonempty TopologyByExample.BernsteinPlane.carrier := inferInstance
+  have h7485 : (T1Space TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) := by
+    clear * - h7484
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
+    let : Nonempty TopologyByExample.BernsteinPlane.carrier := h7484
     intro h1
-    let : IndiscreteTopology TopologyByExample.BernsteinPlane.carrier := h1
-    exact («conditional_rule.indiscrete-implies-compact» (X := X) : CompactSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7483 : ¬(IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := propLogic3 (CompactSpace TopologyByExample.BernsteinPlane.carrier) (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) h7484 fact3397
+    let : T1Space TopologyByExample.BernsteinPlane.carrier := h1
+    exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier)
+  have h7483 : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier := propLogic6 (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) (T1Space TopologyByExample.BernsteinPlane.carrier) h7485 fact1258
   exact h7483
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3409 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7485 : (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (R0Space TopologyByExample.BernsteinPlane.carrier) → (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
+  have h7486 : (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) → (CompactSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier := h1
-    let : R0Space TopologyByExample.BernsteinPlane.carrier := h2
-    exact («conditional_rule.ultraconnected-r0-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.BernsteinPlane.carrier)
-  have h7482 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic15 (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) (R0Space TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7485 fact1259 fact3408
+    let : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier := h2
+    exact («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := X) : CompactSpace TopologyByExample.BernsteinPlane.carrier)
+  have h7482 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic15 (CompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7486 fact3408 fact3397
   exact h7482
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3410 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7486 : (NormalSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
+  have h7487 : (NormalSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1 h2
     let : NormalSpace TopologyByExample.BernsteinPlane.carrier := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7481 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic14 (NormalSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7486 fact1256 fact3409
+  have h7481 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic14 (NormalSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7487 fact1256 fact3409
   exact h7481
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3411 : ¬(TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7488 : (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (DiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
+  have h7489 : (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (DiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.BernsteinPlane.carrier := h1
     let : TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier := h2
     exact («conditional_rule.connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.BernsteinPlane.carrier)
-  have h7487 : ¬(TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic0 (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) (DiscreteTopology TopologyByExample.BernsteinPlane.carrier) (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7488 fact3396 fact1287
-  exact h7487
+  have h7488 : ¬(TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic0 (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) (DiscreteTopology TopologyByExample.BernsteinPlane.carrier) (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) h7489 fact3396 fact1287
+  exact h7488
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3412 : ¬(TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7490 : (TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) → (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
+  have h7491 : (TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) → (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1
     let : TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier := h1
     exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7489 : ¬(TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic3 (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) (TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) h7490 fact3411
-  exact h7489
+  have h7490 : ¬(TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic3 (TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) (TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier) h7491 fact3411
+  exact h7490
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3413 : ¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7492 : (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) → (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
+theorem fact3413 : ¬(IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
+  have h7494 : (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) → (CompactSpace TopologyByExample.BernsteinPlane.carrier) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.BernsteinPlane.carrier
+    intro h1
+    let : IndiscreteTopology TopologyByExample.BernsteinPlane.carrier := h1
+    exact («conditional_rule.indiscrete-implies-compact» (X := X) : CompactSpace TopologyByExample.BernsteinPlane.carrier)
+  have h7493 : ¬(IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := propLogic3 (CompactSpace TopologyByExample.BernsteinPlane.carrier) (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) h7494 fact3397
+  exact h7493
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3414 : ¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) := by
+  have h7495 : (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) → (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.BernsteinPlane.carrier := h1
     let : ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier := h2
     exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.BernsteinPlane.carrier)
-  have h7491 : ¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) := propLogic0 (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) (ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) h7492 fact3396 fact3408
-  exact h7491
+  have h7492 : ¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) := propLogic0 (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) (ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier) h7495 fact3396 fact3413
+  exact h7492
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3414 : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) := TopologyByExample.BernsteinPlane.not_secondCategory
+theorem fact3415 : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) := TopologyByExample.BernsteinPlane.not_secondCategory
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3415 : ¬(BaireSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7495 : Nonempty TopologyByExample.BernsteinPlane.carrier := inferInstance
-  have h7496 : (BaireSpace TopologyByExample.BernsteinPlane.carrier) → (¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) := by
-    clear * - h7495
+theorem fact3416 : ¬(BaireSpace TopologyByExample.BernsteinPlane.carrier) := by
+  have h7498 : Nonempty TopologyByExample.BernsteinPlane.carrier := inferInstance
+  have h7499 : (BaireSpace TopologyByExample.BernsteinPlane.carrier) → (¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) := by
+    clear * - h7498
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
-    let : Nonempty TopologyByExample.BernsteinPlane.carrier := h7495
+    let : Nonempty TopologyByExample.BernsteinPlane.carrier := h7498
     intro h1
     let : BaireSpace TopologyByExample.BernsteinPlane.carrier := h1
     exact («conditional_rule.baire-nonempty-implies-second-category» (X := X) : ¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier))
-  have h7494 : ¬(BaireSpace TopologyByExample.BernsteinPlane.carrier) := propLogic5 (BaireSpace TopologyByExample.BernsteinPlane.carrier) (¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) h7496 fact3414
-  exact h7494
+  have h7497 : ¬(BaireSpace TopologyByExample.BernsteinPlane.carrier) := propLogic5 (BaireSpace TopologyByExample.BernsteinPlane.carrier) (¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) h7499 fact3415
+  exact h7497
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3416 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h7497 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) → (BaireSpace TopologyByExample.BernsteinPlane.carrier) := by
+theorem fact3417 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) := by
+  have h7500 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) → (BaireSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7493 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) := propLogic3 (BaireSpace TopologyByExample.BernsteinPlane.carrier) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) h7497 fact3415
-  exact h7493
+  have h7496 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) := propLogic3 (BaireSpace TopologyByExample.BernsteinPlane.carrier) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier) h7500 fact3416
+  exact h7496
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3417 : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier := by
-  have h7500 : (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) := by
+theorem fact3418 : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier := by
+  have h7503 : (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7499 : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier := propLogic6 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) h7500 fact3394
-  exact h7499
+  have h7502 : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier := propLogic6 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) h7503 fact3394
+  exact h7502
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact3418 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier := by
-  have h7501 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) := by
+theorem fact3419 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier := by
+  have h7504 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1
     let : TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier)
-  have h7498 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier := propLogic6 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) h7501 fact3417
-  exact h7498
+  have h7501 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier := propLogic6 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) h7504 fact3418
+  exact h7501
 -- 0000000000110110001000000001: product(indiscrete-naturals, pseudocircle)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -38788,11 +38801,11 @@ theorem existsRow778 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 1111111111100100000100000101: bernstein-connected-set
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness816 : (T0Space TopologyByExample.BernsteinPlane.carrier) ∧ (T1Space TopologyByExample.BernsteinPlane.carrier) ∧ (T2Space TopologyByExample.BernsteinPlane.carrier) ∧ (T25Space TopologyByExample.BernsteinPlane.carrier) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BernsteinPlane.carrier) ∧ (RegularSpace TopologyByExample.BernsteinPlane.carrier) ∧ (CompletelyRegularSpace TopologyByExample.BernsteinPlane.carrier) ∧ (NormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (CompletelyNormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(DiscreteTopology TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) := ⟨fact3390, fact1258, fact1255, fact3393, fact3392, fact1250, fact1260, fact1256, fact3395, fact3394, fact3396, fact3400, fact3401, fact1280, fact1288, fact3402, fact3403, fact3407, fact3410, fact1257, fact3411, fact3412, fact3413, fact3406, fact1287, fact1249, fact3416, fact3418⟩
+theorem witness816 : (T0Space TopologyByExample.BernsteinPlane.carrier) ∧ (T1Space TopologyByExample.BernsteinPlane.carrier) ∧ (T2Space TopologyByExample.BernsteinPlane.carrier) ∧ (T25Space TopologyByExample.BernsteinPlane.carrier) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BernsteinPlane.carrier) ∧ (RegularSpace TopologyByExample.BernsteinPlane.carrier) ∧ (CompletelyRegularSpace TopologyByExample.BernsteinPlane.carrier) ∧ (NormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (CompletelyNormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (PerfectlyNormalSpace TopologyByExample.BernsteinPlane.carrier) ∧ (PreconnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TotallySeparatedSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (¬(DiscreteTopology TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.BernsteinPlane.carrier) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BernsteinPlane.carrier)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BernsteinPlane.carrier) := ⟨fact3390, fact1258, fact1255, fact3393, fact3392, fact1250, fact1260, fact1256, fact3395, fact3394, fact3396, fact3400, fact3401, fact1280, fact1288, fact3402, fact3403, fact3407, fact3410, fact1257, fact3411, fact3412, fact3414, fact3406, fact1287, fact1249, fact3417, fact3419⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises816 : Core.studyRow (TopologyByExample.BernsteinPlane.carrier) = (fun i ↦ (168306687 : Nat).testBit i.val) :=
-  Core.mk_realises 168306687 (dec_true fact3390) (dec_true fact1258) (dec_true fact1255) (dec_true fact3393) (dec_true fact3392) (dec_true fact1250) (dec_true fact1260) (dec_true fact1256) (dec_true fact3395) (dec_true fact3394) (dec_true fact3396) (dec_false fact3400) (dec_false fact3401) (dec_true fact1280) (dec_false fact1288) (dec_false fact3402) (dec_false fact3403) (dec_false fact3407) (dec_false fact3410) (dec_true fact1257) (dec_false fact3411) (dec_false fact3412) (dec_false fact3413) (dec_false fact3406) (dec_false fact1287) (dec_true fact1249) (dec_false fact3416) (dec_true fact3418)
+  Core.mk_realises 168306687 (dec_true fact3390) (dec_true fact1258) (dec_true fact1255) (dec_true fact3393) (dec_true fact3392) (dec_true fact1250) (dec_true fact1260) (dec_true fact1256) (dec_true fact3395) (dec_true fact3394) (dec_true fact3396) (dec_false fact3400) (dec_false fact3401) (dec_true fact1280) (dec_false fact1288) (dec_false fact3402) (dec_false fact3403) (dec_false fact3407) (dec_false fact3410) (dec_true fact1257) (dec_false fact3411) (dec_false fact3412) (dec_false fact3414) (dec_false fact3406) (dec_false fact1287) (dec_true fact1249) (dec_false fact3417) (dec_true fact3419)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow816 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (168306687 : Nat).testBit i.val) :=

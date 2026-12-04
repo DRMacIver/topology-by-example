@@ -1861,3 +1861,12 @@ and `Spaces/HewittTPDRudinBernstein` build a regular, strongly connected, locall
 totally path-disconnected, non-countably-metacompact space. `Theorems/DispersionTail` and
 `Spaces/DispersionTailOnePointNat`, `Spaces/DispersionTailSolomonScattered`, and
 `Spaces/DispersionTailRudinDowker` supply non-T₁, strongly connected, dispersion-point examples.
+
+`Theorems/UniqueSequentialLimits` defines the separation properties `UniqueSequentialLimitsSpace`
+(US) and `KCSpace` (KC), proves the chain `T₂ → KC → US → T₁`, and proves that every biconnected
+US space is totally path disconnected. `Theorems/CantorBendixsonRank` defines the iterated
+Cantor–Bendixson derived sets and `FiniteCantorBendixsonRankSpace`, proves that discrete spaces
+and finite T₀ spaces have finite Cantor–Bendixson rank, that finite Cantor–Bendixson rank implies
+scatteredness, and that every regular normal space of finite Cantor–Bendixson rank is zero
+dimensional. `Theorems/AuxiliaryStudyTheorems` proves that every ultraconnected space with a
+closed point is compact.

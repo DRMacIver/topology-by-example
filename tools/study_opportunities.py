@@ -44,6 +44,77 @@ def _literal(prop, value):
     return prop if value else "~" + prop
 
 
+def parse_property_list(text):
+    """Parse a comma-separated list of canonical property identifiers."""
+    if not text:
+        return ()
+    return tuple(token.strip() for token in text.split(",") if token.strip())
+
+
+def forced_auxiliary_properties(consistent, properties, patterns, auxiliary_properties, *, study):
+    """Compute background property literals forced by each selected unresolved row.
+
+    ``consistent`` tests a tuple of signed property facts against the recorded
+    canonical implication theory. For each selected row and each auxiliary
+    property outside ``properties``, records whether the property is forced
+    true, forced false, or left free by the recorded implications.
+    """
+    properties = list(properties)
+    patterns = list(patterns)
+    auxiliary_properties = list(auxiliary_properties)
+    if (len(set(auxiliary_properties)) != len(auxiliary_properties)
+            or any(not isinstance(p, str) or not p for p in auxiliary_properties)):
+        raise ValueError("auxiliary_properties must be distinct nonempty identifiers")
+    overlap = set(auxiliary_properties) & set(properties)
+    if overlap:
+        raise ValueError(f"auxiliary_properties must be outside study properties: {sorted(overlap)}")
+    forced_true = {aux: [] for aux in auxiliary_properties}
+    forced_false = {aux: [] for aux in auxiliary_properties}
+    by_row = {}
+    for pattern in patterns:
+        row_id = study + ":" + pattern
+        row_lits = tuple((p, bit == "1") for p, bit in zip(properties, pattern))
+        row_forced = []
+        for aux in auxiliary_properties:
+            can_true = bool(consistent(row_lits + ((aux, True),)))
+            can_false = bool(consistent(row_lits + ((aux, False),)))
+            if not can_true and not can_false:
+                raise ValueError(f"selected candidate row {row_id} is inconsistent with {aux}")
+            if can_true and not can_false:
+                forced_true[aux].append(row_id)
+                row_forced.append(aux)
+            elif can_false and not can_true:
+                forced_false[aux].append(row_id)
+                row_forced.append("~" + aux)
+        by_row[row_id] = row_forced
+    by_property = []
+    for aux in auxiliary_properties:
+        true_ids = forced_true[aux]
+        false_ids = forced_false[aux]
+        forced_count = len(true_ids) + len(false_ids)
+        by_property.append({
+            "property": aux,
+            "forced_true_count": len(true_ids),
+            "forced_false_count": len(false_ids),
+            "free_count": len(patterns) - forced_count,
+            "forced_count": forced_count,
+            "forced_true_row_ids": true_ids,
+            "forced_false_row_ids": false_ids,
+        })
+    by_property.sort(key=lambda item: (-item["forced_count"], item["property"]))
+    return {
+        "auxiliary_properties": auxiliary_properties,
+        "row_count": len(patterns),
+        "scope": (
+            "Forced signed literals under the recorded Lean-verified implication theory "
+            "over all selected unresolved rows; free means neither sign is ruled out by "
+            "recorded implications alone."
+        ),
+        "by_property": by_property,
+        "by_row": by_row,
+    }
+
+
 def parse_query(properties, text):
     """A conjunction over study coordinates, in their canonical order."""
     values = {}
@@ -440,7 +511,8 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
 
 
 def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
-           max_missing_facts=3, top=50, query=None, task=None, conditional_run=None):
+           max_missing_facts=3, top=50, query=None, task=None, conditional_run=None,
+           include_auxiliary=False, auxiliary_properties=None):
     """Read one locked current run, replay its partial recipes, and rank missing facts."""
     started = time.monotonic()
     _validate_bounds(frontier_size, max_missing_facts, top)
@@ -485,6 +557,18 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
                 study=inventory["study"], consistent=theory.consistent, frontier_size=frontier_size,
                 max_missing_facts=max_missing_facts, top=top, query=query_literals, task=task,
                 conditional_patterns=conditional['checked_patterns'] if conditional else ())
+            if include_auxiliary or auxiliary_properties is not None:
+                if auxiliary_properties is None:
+                    aux_list = sorted(p for p in view.properties if p not in set(props))
+                else:
+                    aux_list = list(auxiliary_properties)
+                    unknown = sorted(set(aux_list) - set(view.properties))
+                    if unknown:
+                        raise ValueError(f"unknown auxiliary properties: {unknown}")
+                selected_patterns = [rid.split(":", 1)[1] for rid in result["selected_row_ids"]]
+                result["auxiliary_constraints"] = forced_auxiliary_properties(
+                    theory.consistent, props, selected_patterns, aux_list, study=inventory["study"],
+                )
         finally:
             theory.close()
         timings["ranking"] = time.monotonic() - moment
@@ -542,12 +626,19 @@ def main(argv=None):
     parser.add_argument("--top", type=int, default=50, help="maximum entries in each ranked list")
     parser.add_argument("--query", help="select unresolved target rows by signed study literals")
     parser.add_argument("--task", help="select one exact statement/bundle/obstruction id, ignoring --top")
+    parser.add_argument("--auxiliary-summary", action="store_true",
+                        help="report background properties forced on each selected unresolved row")
+    parser.add_argument("--auxiliary-properties",
+                        help="comma-separated background canonical property ids to analyse (implies --auxiliary-summary)")
     parser.add_argument("--lean-dir", type=Path, default=LEAN_DIR)
     args = parser.parse_args(argv)
+    aux_props = parse_property_list(args.auxiliary_properties) if args.auxiliary_properties else None
     try:
         result = report(args.run_dir, lean_dir=args.lean_dir, frontier_size=args.frontier_size,
                         max_missing_facts=args.max_missing_facts, top=args.top, query=args.query, task=args.task,
-                        conditional_run=args.conditional_run)
+                        conditional_run=args.conditional_run,
+                        include_auxiliary=args.auxiliary_summary or aux_props is not None,
+                        auxiliary_properties=aux_props)
         if args.output:
             _write_report(args.output, result, args.lean_dir)
             print(json.dumps({"counts": result["counts"], "timings": result["timings"], "output": str(args.output)}))

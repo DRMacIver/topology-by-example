@@ -528,3 +528,60 @@ def test_lean_pin_changes_invalidate_run(saved_run):
     (lean / 'lean-toolchain').write_text('a different pin')
     with pytest.raises(ValueError, match='stale'):
         module.report(out, content=c, lean_dir=lean)
+
+
+def test_forced_auxiliary_properties_pure_helper():
+    # Toy theory: alpha => aux_a, aux_b => ~beta, and aux_c is unconstrained.
+    def consistent(facts):
+        d = dict(facts)
+        if d.get('alpha') is True and d.get('aux_a') is False:
+            return False
+        if d.get('beta') is True and d.get('aux_b') is True:
+            return False
+        return True
+
+    summary = module.forced_auxiliary_properties(
+        consistent, PROPS, ['010', '100', '110'], ['aux_a', 'aux_b', 'aux_c'], study='toy',
+    )
+    assert summary['row_count'] == 3
+    assert summary['by_row'] == {
+        'toy:010': ['~aux_b'],
+        'toy:100': ['aux_a'],
+        'toy:110': ['aux_a', '~aux_b'],
+    }
+    by_prop = {entry['property']: entry for entry in summary['by_property']}
+    assert by_prop['aux_a']['forced_true_count'] == 2
+    assert by_prop['aux_a']['forced_false_count'] == 0
+    assert by_prop['aux_a']['free_count'] == 1
+    assert by_prop['aux_b']['forced_true_count'] == 0
+    assert by_prop['aux_b']['forced_false_count'] == 2
+    assert by_prop['aux_c']['forced_count'] == 0
+    assert [e['property'] for e in summary['by_property']] == ['aux_a', 'aux_b', 'aux_c']
+
+    with pytest.raises(ValueError, match='outside study properties'):
+        module.forced_auxiliary_properties(consistent, PROPS, ['100'], ['alpha'], study='toy')
+
+
+def test_report_auxiliary_summary_from_recorded_implications(saved_run):
+    out, c, lean, spec = saved_run
+    c.properties['hidden'] = replace(c.properties['alpha'], id='hidden', name='Hidden', role='secondary')
+    base = load_content(Path(__file__).parent / 'fixtures/content').theorems['alpha-implies-beta']
+    # hidden and beta => gamma, so any row with beta=True and gamma=False forces ~hidden.
+    c.theorems['hidden-rule'] = replace(base, id='hidden-rule', hypotheses=(('hidden', True), ('beta', True)),
+                                       conclusion=('gamma', True), status='lean')
+    study_update.update(spec, out, content=c, lean_dir=lean)
+
+    plain = module.report(out, content=c, lean_dir=lean)
+    assert 'auxiliary_constraints' not in plain
+
+    with_aux = module.report(out, content=c, lean_dir=lean, include_auxiliary=True)
+    aux = with_aux['auxiliary_constraints']
+    assert aux['auxiliary_properties'] == ['hidden']
+    assert aux['by_row']['toy:010'] == ['~hidden']
+    assert aux['by_row']['toy:110'] == ['~hidden']
+    assert aux['by_row']['toy:100'] == []
+    assert aux['by_property'][0]['property'] == 'hidden'
+    assert aux['by_property'][0]['forced_false_count'] == 2
+
+    with pytest.raises(ValueError, match='unknown auxiliary'):
+        module.report(out, content=c, lean_dir=lean, auxiliary_properties=['missing'])

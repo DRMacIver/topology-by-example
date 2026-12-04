@@ -24,20 +24,49 @@ from topology_by_example.frontier import (
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 
 
-def search(content, properties, recipes=(), *, rounds=3, max_nodes=2000, progress=None):
+DEFAULT_AUXILIARY_PROPERTIES = (
+    "has-closed-point",
+    "compact",
+    "hyperconnected",
+    "alexandrov",
+    "ultraconnected",
+    "unique-sequential-limits",
+    "kc-space",
+    "finite-cantor-bendixson-rank",
+)
+
+
+def parse_property_list(text):
+    """Parse a comma-separated list of canonical property identifiers."""
+    if not text:
+        return ()
+    return tuple(token.strip() for token in text.split(",") if token.strip())
+
+
+def search(content, properties, recipes=(), *, auxiliary_properties=(), rounds=3,
+           max_nodes=2000, progress=None):
     """Keep the first witness for each signed partial signature and condition set.
 
 Unknown, true and false are distinct. Full rows (including unselected properties)
 are used in every construction, even though the retention key projects them.
-Seeds may already be deep constructions; rounds count expansion steps from seeds,
-not expression depth. Only unconditional canonical results are used.
+Passing ``auxiliary_properties`` extends the retention key beyond the study
+coordinates so representatives that differ on key background properties (for
+instance ``has-closed-point``, ``compact``, or ``hyperconnected``) are both kept
+for downstream operator expansion. Seeds may already be deep constructions;
+rounds count expansion steps from seeds, not expression depth. Only unconditional
+canonical results are used.
 """
     if rounds < 0 or max_nodes < 1:
         raise ValueError("rounds must be nonnegative and max_nodes positive")
     if len(set(properties)) != len(properties) or not set(properties) <= content.properties.keys():
         raise ValueError("properties must be distinct canonical ids")
+    auxiliary_properties = tuple(auxiliary_properties)
+    if (len(set(auxiliary_properties)) != len(auxiliary_properties)
+            or not set(auxiliary_properties) <= content.properties.keys()):
+        raise ValueError("auxiliary_properties must be distinct canonical ids")
+    retention_properties = tuple(dict.fromkeys((*properties, *auxiliary_properties)))
     bits = _Bits(content)
-    mask = sum(3 << (2 * bits.prop[p]) for p in properties)
+    mask = sum(3 << (2 * bits.prop[p]) for p in retention_properties)
     mask |= sum(1 << b for b in bits.cond.values())
     evaluator = _CandidateEvaluator(content, (), "lean", bits)
     kept = {}
@@ -104,6 +133,7 @@ not expression depth. Only unconditional canonical results are used.
             break
     nodes = list(kept.values())
     return {"heuristic": True, "exhaustive": False, "capped": capped,
+            "auxiliary_properties": list(auxiliary_properties),
             "levels": levels, "evaluations": evaluations,
             "retained": len(nodes),
             "recipes": sorted(n.text for n in nodes if not isinstance(n.expr, str))}
@@ -115,14 +145,30 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--max-nodes", type=int, default=2000)
+    parser.add_argument(
+        "--auxiliary-properties",
+        help="comma-separated extra canonical property ids included in the retention mask",
+    )
+    parser.add_argument(
+        "--with-default-auxiliary",
+        action="store_true",
+        help="include the standard background pivot properties in the retention mask",
+    )
     args = parser.parse_args()
     spec = yaml.safe_load(args.spec.read_text())
+    content = load_content()
+    aux = list(parse_property_list(args.auxiliary_properties))
+    if args.with_default_auxiliary:
+        for prop in DEFAULT_AUXILIARY_PROPERTIES:
+            if prop in content.properties and prop not in aux:
+                aux.append(prop)
     recipes = []
     if spec.get("witness_file"):
         recipes = [s.strip() for s in (args.spec.parent / spec["witness_file"]).read_text().splitlines()
                    if s.strip() and not s.lstrip().startswith("#")]
-    report = search(load_content(), spec["properties"], recipes, rounds=args.rounds,
-                    max_nodes=args.max_nodes, progress=lambda x: print(json.dumps(x), flush=True))
+    report = search(content, spec["properties"], recipes, auxiliary_properties=aux,
+                    rounds=args.rounds, max_nodes=args.max_nodes,
+                    progress=lambda x: print(json.dumps(x), flush=True))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "recipes"}))

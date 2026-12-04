@@ -28558,14 +28558,14 @@ theorem fact2653 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Cl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact2654 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := by
-  have h5607 : (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (R0Space TopologyByExample.BernsteinPlane.carrier) → (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) := by
+  have h5607 : (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) → (CompactSpace TopologyByExample.BernsteinPlane.carrier) := by
     clear * - 
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier := h1
-    let : R0Space TopologyByExample.BernsteinPlane.carrier := h2
-    exact («conditional_rule.ultraconnected-r0-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.BernsteinPlane.carrier)
-  have h5606 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic15 (IndiscreteTopology TopologyByExample.BernsteinPlane.carrier) (R0Space TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h5607 fact2623 fact2274
+    let : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier := h2
+    exact («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := X) : CompactSpace TopologyByExample.BernsteinPlane.carrier)
+  have h5606 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) := propLogic15 (CompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.UltraconnectedSpace TopologyByExample.BernsteinPlane.carrier) h5607 fact2607 fact2273
   exact h5606
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
