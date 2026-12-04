@@ -1,0 +1,26 @@
+---
+name: Tychonoff corkscrew dispersion tree
+aliases: []
+construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
+lean:
+  type: TopologyByExample.CorkscrewDispersionTreeUnit
+  module: TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+forms:
+  subject: the Tychonoff corkscrew dispersion tree
+---
+## Definition
+
+Let $T$ be the [Tychonoff corkscrew](../tychonoff-corkscrew/index.md), with ideal ends $a^-$ and $a^+$ and ordinary points $\mathbb{Z} \times P$ where $P$ is the [deleted Tychonoff plank](../deleted-tychonoff-plank/index.md).
+
+Define the set of *nodes* $N$ recursively in stages: stage $0$ consists of a single root node $r$, and for each already-constructed node $w \in N$ and each ordinary point $(k, y) \in \mathbb{Z} \times P$, we adjoin a fresh child node $(w, k, y)$ at the next stage. Every node $w \in N$ has a well-defined finite *depth* $d(w) \in \mathbb{N}$, with $d(r) = 0$ and $d(w, k, y) = d(w) + 1$.
+
+The underlying set of the **Tychonoff corkscrew dispersion tree** is $X = \{a\} \sqcup N$, where $a$ is a single additional point called the *apex*. For each node $w \in N$, define the *corkscrew map* $c_w : T \to X$ by $c_w(a^-) = w$, $c_w(a^+) = a$, and $c_w(k, y) = (w, k, y)$ for $(k, y) \in \mathbb{Z} \times P$. Equip $X$ with the final topology induced by the family $\{c_w : w \in N\}$: a subset $U \subseteq X$ is open if and only if $c_w^{-1}(U)$ is open in $T$ for every $w \in N$. Equivalently, a subset $F \subseteq X$ is closed if and only if $c_w^{-1}(F)$ is closed in $T$ for every $w \in N$.
+
+## Description
+
+The Tychonoff corkscrew dispersion tree is [T₁](t1.md), [regular](regular.md), [strongly connected](strongly-connected.md), [countably metacompact](countably-metacompact.md), [nontrivial](subsingleton.md), and [has a dispersion point](has-dispersion-point.md) at the apex $a$. Because it is regular and T₁, it is Hausdorff and [Urysohn](../../theorems/t0-regular-implies-urysohn.md).
+
+Being nontrivial and strongly connected, it is connected (as [strongly connected spaces are connected](../../theorems/strongly-connected-implies-connected.md)) and not functionally Hausdorff (since [strongly connected functionally Hausdorff spaces have at most one point](../../theorems/strongly-connected-functionally-hausdorff-implies-subsingleton.md)), hence not completely regular (as [completely regular T₀ spaces are functionally Hausdorff](../../theorems/completely-regular-t0-implies-functionally-hausdorff.md)). Having a dispersion point, it is biconnected (since [a dispersion point implies biconnectedness](../../theorems/dispersion-point-implies-biconnected.md)), totally path disconnected (since [T₁ spaces with a dispersion point are totally path disconnected](../../theorems/t1-dispersion-point-implies-totally-path-disconnected.md)), not path connected (since [totally path disconnected path connected spaces have at most one point](../../theorems/totally-path-disconnected-path-connected-implies-subsingleton.md)), and not locally connected (since [biconnected Hausdorff locally connected spaces have at most one point](../../theorems/biconnected-t2-locally-connected-implies-subsingleton.md)).

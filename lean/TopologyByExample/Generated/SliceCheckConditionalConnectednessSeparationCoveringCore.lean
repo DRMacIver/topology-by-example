@@ -36,6 +36,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -44,6 +45,8 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -77,6 +80,8 @@ public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcObstruction
@@ -94,6 +99,7 @@ public import TopologyByExample.Theorems.PrueferAttachment
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RetractMetacompactness
+public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
@@ -114,6 +120,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UniformCone
@@ -307,67 +314,67 @@ theorem propLogic51 (P1 P2 P3 : Prop) : ((P3) → (P1) → (P2)) → (P3) → (P
 theorem propLogic52 (P1 P2 P3 : Prop) : ((P2) → (¬(P1)) → (P3)) → (¬(P1)) → (¬(P3)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic53 (P1 P2 : Prop) : (((P2) ↔ (P1))) → (P1) → (P2) := by
+theorem propLogic53 (P1 P2 : Prop) : (((P1) ↔ (P2) ∧ (P2))) → (P2) → (P2) → (P1) := by
   classical
   tauto
-theorem propLogic54 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (P4) → (P3) → (P5) := by
+theorem propLogic54 (P1 P2 P3 : Prop) : ((P3) → (P1) → (P2)) → (P3) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic55 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (¬(P4)) → (¬(P5)) := by
+theorem propLogic55 (P1 P2 : Prop) : (((P1) ↔ (P2) ∧ (P2))) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic56 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P2) → (P1) → (P3)) ∧ ((P5) → (P4) → (P3) → (P2)) ∧ ((P5) → (P4) → (P3) → (P1)))) → (P5) → (P4) → (¬(P2)) → (¬(P3)) := by
+theorem propLogic56 (P1 P2 : Prop) : (((P2) ↔ (P1))) → (P1) → (P2) := by
   classical
   tauto
-theorem propLogic57 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P1) → (P2)) ∧ ((P5) → (P4) → (P2) → (P3)) ∧ ((P5) → (P4) → (P2) → (P1)))) → (P5) → (P4) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic57 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (P4) → (P3) → (P5) := by
   classical
   tauto
-theorem propLogic58 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P2) → (P1) → (P3)) ∧ ((P5) → (P4) → (P3) → (P2)) ∧ ((P5) → (P4) → (P3) → (P1)))) → (P5) → (P4) → (P2) → (P1) → (P3) := by
+theorem propLogic58 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (¬(P4)) → (¬(P5)) := by
   classical
   tauto
-theorem propLogic59 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (P2) → (P1) → (¬(P5)) → (¬(P4)) := by
+theorem propLogic59 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P2) → (P1) → (P3)) ∧ ((P5) → (P4) → (P3) → (P2)) ∧ ((P5) → (P4) → (P3) → (P1)))) → (P5) → (P4) → (¬(P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic60 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (¬(P3)) → (¬(P5)) := by
+theorem propLogic60 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P1) → (P2)) ∧ ((P5) → (P4) → (P2) → (P3)) ∧ ((P5) → (P4) → (P2) → (P1)))) → (P5) → (P4) → (¬(P1)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic61 (P1 P2 : Prop) : ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic61 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P2) → (P1) → (P3)) ∧ ((P5) → (P4) → (P3) → (P2)) ∧ ((P5) → (P4) → (P3) → (P1)))) → (P5) → (P4) → (P2) → (P1) → (P3) := by
   classical
   tauto
-theorem propLogic62 (P1 P2 P3 P4 P5 P6 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1) → (P6)))) → (P5) → (P4) → (P3) → (P2) → (¬(P6)) → (¬(P1)) := by
+theorem propLogic62 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (P2) → (P1) → (¬(P5)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic63 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (P5) → (P4) → (P3) := by
+theorem propLogic63 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P4) → (P3) → (P5)) ∧ ((P2) → (P1) → (P5) → (P4)) ∧ ((P2) → (P1) → (P5) → (P3)))) → (P2) → (P1) → (¬(P3)) → (¬(P5)) := by
   classical
   tauto
-theorem propLogic64 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (¬(P4)) → (¬(P3)) := by
+theorem propLogic64 (P1 P2 : Prop) : ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic65 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic65 (P1 P2 P3 P4 P5 P6 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1) → (P6)))) → (P5) → (P4) → (P3) → (P2) → (¬(P6)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic66 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (P3) → (P2) → (P1) := by
+theorem propLogic66 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (P5) → (P4) → (P3) := by
   classical
   tauto
-theorem propLogic67 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (¬(P5)) → (¬(P3)) := by
+theorem propLogic67 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (¬(P4)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic68 (P1 P2 P3 : Prop) : ((((P1) → (P3) ∨ (P2)))) → (P1) → (¬(P3)) → (P2) := by
+theorem propLogic68 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic69 (P1 P2 : Prop) : (((P2) ↔ (P1))) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic69 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (P3) → (P2) → (P1) := by
   classical
   tauto
-theorem propLogic70 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic70 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P2) → (P1) → (¬(P5)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic71 (P1 P2 : Prop) : (((P1) ↔ (P2) ∧ (P2))) → (P2) → (P2) → (P1) := by
+theorem propLogic71 (P1 P2 P3 : Prop) : ((((P1) → (P3) ∨ (P2)))) → (P1) → (¬(P3)) → (P2) := by
   classical
   tauto
-theorem propLogic72 (P1 P2 P3 : Prop) : ((P3) → (P1) → (P2)) → (P3) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic72 (P1 P2 : Prop) : (((P2) ↔ (P1))) → (¬(P1)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic73 (P1 P2 : Prop) : (((P1) ↔ (P2) ∧ (P2))) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic73 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
 theorem propLogic74 (P1 P2 P3 : Prop) : ((((P1) → (P3) → (P2)) ∧ ((P1) → (P2) → (P3)))) → (P1) → (P3) → (P2) := by
@@ -379,154 +386,169 @@ theorem propLogic75 (P1 P2 P3 : Prop) : ((((P3) → (P2) → (P1)) ∧ ((P3) →
 theorem propLogic76 (P1 P2 P3 : Prop) : ((((P1) → (P2) ∨ (P3)))) → (¬(P2)) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic77 (P1 P2 P3 : Prop) : (((P3) ↔ (P2) ∧ (P1))) → (¬(P1)) → (¬(P3)) := by
+theorem propLogic77 (P1 P2 P3 P4 : Prop) : ((P1) → (P2) → (P3) → (P4)) → (P1) → (P2) → (P3) → (P4) := by
   classical
   tauto
-theorem propLogic78 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (P4) → (P5) → (P3) := by
+theorem propLogic78 (P1 P2 P3 : Prop) : (((P3) ↔ (P2) ∧ (P1))) → (¬(P1)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic79 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (¬(P5)) → (¬(P3)) := by
+theorem propLogic79 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (P4) → (P5) → (P3) := by
   classical
   tauto
-theorem propLogic80 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic80 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (¬(P5)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic81 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (P2) → (P3) → (P1) := by
+theorem propLogic81 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic82 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (¬(P4)) → (¬(P3)) := by
+theorem propLogic82 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (P2) → (P3) → (P1) := by
   classical
   tauto
-theorem propLogic83 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic83 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P1) → (P2) → (¬(P4)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic84 (P1 P2 P3 P4 P5 : Prop) : ((P5) → (P4) → (P2) → (P3) → (P1)) → (P5) → (P4) → (P2) → (¬(P1)) → (¬(P3)) := by
+theorem propLogic84 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic85 (P1 P2 : Prop) : ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P2) → (P1) := by
+theorem propLogic85 (P1 P2 P3 P4 P5 : Prop) : ((P5) → (P4) → (P2) → (P3) → (P1)) → (P5) → (P4) → (P2) → (¬(P1)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic86 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P1) → (P2) → (P6) → (P7) → (P4) → (P5) → (P3)))) → (P1) → (P2) → (P6) → (P7) → (P4) → (P5) → (P3) := by
+theorem propLogic86 (P1 P2 : Prop) : ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P2) → (P1) := by
   classical
   tauto
-theorem propLogic87 (P1 P2 P3 : Prop) : ((((P1) → (P3) → (P2)) ∧ ((P1) → (P2) → (P3)))) → (P1) → (¬(P3)) → (¬(P2)) := by
+theorem propLogic87 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P1) → (P2) → (P6) → (P7) → (P4) → (P5) → (P3)))) → (P1) → (P2) → (P6) → (P7) → (P4) → (P5) → (P3) := by
   classical
   tauto
-theorem propLogic88 (P1 P2 P3 : Prop) : ((((P3) → (P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P3) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic88 (P1 P2 P3 : Prop) : ((((P1) → (P3) → (P2)) ∧ ((P1) → (P2) → (P3)))) → (P1) → (¬(P3)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic89 (P1 P2 P3 P4 : Prop) : ((P4) → (P3) → (P2) → (P1)) → (P4) → (P3) → (P2) → (P1) := by
+theorem propLogic89 (P1 P2 P3 : Prop) : ((((P3) → (P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P3) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic90 (P1 P2 P3 : Prop) : ((((P2) → (P1) → (P3)) ∧ ((P3) → (P2)) ∧ ((P3) → (P1)))) → (P2) → (P1) → (P3) := by
+theorem propLogic90 (P1 P2 P3 P4 : Prop) : ((P4) → (P3) → (P2) → (P1)) → (P4) → (P3) → (P2) → (P1) := by
   classical
   tauto
-theorem propLogic91 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (P3) → (P5) → (P4) := by
+theorem propLogic91 (P1 P2 P3 : Prop) : ((((P2) → (P1) → (P3)) ∧ ((P3) → (P2)) ∧ ((P3) → (P1)))) → (P2) → (P1) → (P3) := by
   classical
   tauto
-theorem propLogic92 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (¬(P3)) → (¬(P4)) := by
+theorem propLogic92 (P1 P2 P3 P4 : Prop) : ((P1) → (P2) → (P3) → (P4)) → (P1) → (P2) → (¬(P4)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic93 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic93 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (P3) → (P5) → (P4) := by
   classical
   tauto
-theorem propLogic94 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (P1) → (P3) → (P2) := by
+theorem propLogic94 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (¬(P3)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic95 (P1 P2 P3 P4 P5 P6 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1) → (P6)))) → (P4) → (P5) → (P2) → (P3) → (¬(P6)) → (¬(P1)) := by
+theorem propLogic95 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (¬(P1)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic96 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (P3) → (P4) → (P5) := by
+theorem propLogic96 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (P1) → (P3) → (P2) := by
   classical
   tauto
-theorem propLogic97 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (¬(P3)) → (¬(P5)) := by
+theorem propLogic97 (P1 P2 P3 P4 P5 P6 : Prop) : ((((P4) → (P5) → (P2) → (P3) → (P1) → (P6)))) → (P4) → (P5) → (P2) → (P3) → (¬(P6)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic98 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (¬(P1)) → (¬(P3)) := by
+theorem propLogic98 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (P3) → (P4) → (P5) := by
   classical
   tauto
-theorem propLogic99 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (P1) → (P2) → (P3) := by
+theorem propLogic99 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (¬(P3)) → (¬(P5)) := by
   classical
   tauto
-theorem propLogic100 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (¬(P4)) → (¬(P5)) := by
+theorem propLogic100 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (¬(P1)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic101 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (¬(P2)) → (¬(P3)) := by
+theorem propLogic101 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (P1) → (P2) → (P3) := by
   classical
   tauto
-theorem propLogic102 (P1 P2 : Prop) : ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (P1) → (P2) := by
+theorem propLogic102 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P4) → (P5)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P5) → (P4)))) → (P1) → (P2) → (¬(P4)) → (¬(P5)) := by
   classical
   tauto
-theorem propLogic103 (P1 P2 P3 : Prop) : ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
+theorem propLogic103 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2) → (P3)) ∧ ((P4) → (P5) → (P3) → (P1)) ∧ ((P4) → (P5) → (P3) → (P2)))) → (P4) → (P5) → (¬(P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic104 (P1 P2 P3 P4 : Prop) : ((((P1) → (P4) → (P2) → (P3)))) → (P1) → (P4) → (P2) → (P3) := by
+theorem propLogic104 (P1 P2 : Prop) : ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (P1) → (P2) := by
   classical
   tauto
-theorem propLogic105 (P1 P2 : Prop) : ((((P2) → (P1)))) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic105 (P1 P2 P3 : Prop) : ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
   classical
   tauto
-theorem propLogic106 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (¬(P5)) → (¬(P4)) := by
+theorem propLogic106 (P1 P2 P3 P4 : Prop) : ((((P1) → (P4) → (P2) → (P3)))) → (P1) → (P4) → (P2) → (P3) := by
   classical
   tauto
-theorem propLogic107 (P1 P2 P3 P4 : Prop) : ((P1) → (P2) → (P3) → (P4)) → (P1) → (P2) → (¬(P4)) → (¬(P3)) := by
+theorem propLogic107 (P1 P2 : Prop) : ((((P2) → (P1)))) → (¬(P1)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic108 (P1 P2 P3 P4 P5 : Prop) : ((P5) → (P4) → (P2) → (P3) → (P1)) → (P5) → (P4) → (P3) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic108 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P3) → (P5) → (P4)) ∧ ((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P4) → (P5)))) → (P1) → (P2) → (¬(P5)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic109 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P1) → (P4) → (P2) → (P3) := by
+theorem propLogic109 (P1 P2 P3 P4 P5 : Prop) : ((P5) → (P4) → (P2) → (P3) → (P1)) → (P5) → (P4) → (P3) → (¬(P1)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic110 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : ((((P6) → (P4) → (P1) → (P8) → (P10) → (P7)) ∧ ((P2) → (P9) → (P11) → (P5) → (P3) → (P7)))) → (P6) → (P4) → (P1) → (P8) → (P10) → (P7) := by
+theorem propLogic110 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P1) → (P4) → (P2) → (P3) := by
   classical
   tauto
-theorem propLogic111 (P1 P2 P3 P4 : Prop) : ((P1) → (P2) → (P4) → (P3)) → (P1) → (P4) → (¬(P3)) → (¬(P2)) := by
+theorem propLogic111 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : ((((P5) → (P3) → (P2) → (P9) → (P11) → (P6)) ∧ ((P1) → (P8) → (P10) → (P7) → (P4) → (P6)))) → (P5) → (P3) → (P2) → (P9) → (P11) → (P6) := by
   classical
   tauto
-theorem propLogic112 (P1 P2 P3 : Prop) : (((P3) ↔ (P2) ∧ (P1))) → (¬(P2)) → (¬(P3)) := by
+theorem propLogic112 (P1 P2 P3 : Prop) : ((((P3) → (P1) → (P2)))) → (P3) → (P1) → (P2) := by
   classical
   tauto
-theorem propLogic113 (P1 P2 : Prop) : ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
+theorem propLogic113 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : ((((P6) → (P4) → (P1) → (P8) → (P10) → (P7)) ∧ ((P2) → (P9) → (P11) → (P5) → (P3) → (P7)))) → (P6) → (P4) → (P1) → (P8) → (P10) → (P7) := by
   classical
   tauto
-theorem propLogic114 (P1 P2 P3 P4 : Prop) : ((((P4) → (P2) → (P3) ∨ (P1)))) → (P4) → (P2) → (¬(P3)) → (P1) := by
+theorem propLogic114 (P1 P2 P3 P4 : Prop) : ((P1) → (P2) → (P4) → (P3)) → (P1) → (P4) → (¬(P3)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic115 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (¬(P3)) → (¬(P2)) := by
+theorem propLogic115 (P1 P2 P3 : Prop) : (((P3) ↔ (P2) ∧ (P1))) → (¬(P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic116 (P1 P2 P3 P4 : Prop) : ((P3) → (P1) → (¬(P2)) → (P4)) → (P3) → (¬(P2)) → (¬(P4)) → (¬(P1)) := by
+theorem propLogic116 (P1 P2 : Prop) : ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic117 (P1 P2 P3 P4 : Prop) : ((P4) → (P1) → (P3) → (P2)) → (P4) → (P1) → (P3) → (P2) := by
+theorem propLogic117 (P1 P2 P3 P4 : Prop) : ((((P4) → (P2) → (P3) ∨ (P1)))) → (P4) → (P2) → (¬(P3)) → (P1) := by
   classical
   tauto
-theorem propLogic118 (P1 P2 : Prop) : (((P1) ↔ (P2))) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic118 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P3) → (P2)) ∧ ((P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P2) → (P3)))) → (P4) → (P5) → (¬(P3)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic119 (P1 P2 : Prop) : ((((P1) → (P2)))) → (P1) → (P2) := by
+theorem propLogic119 (P1 P2 P3 P4 : Prop) : ((P3) → (P1) → (¬(P2)) → (P4)) → (P3) → (¬(P2)) → (¬(P4)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic120 (P1 P2 P3 : Prop) : ((((P3) → (P1) → (P2)))) → (P3) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic120 (P1 P2 P3 P4 : Prop) : ((P4) → (P1) → (P3) → (P2)) → (P4) → (P1) → (P3) → (P2) := by
   classical
   tauto
-theorem propLogic121 (P1 P2 P3 : Prop) : ((((P2) → (P3) ∨ (P1)))) → (P2) → (¬(P3)) → (P1) := by
+theorem propLogic121 (P1 P2 : Prop) : (((P1) ↔ (P2))) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic122 (P1 P2 P3 : Prop) : ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P3) → (P1) → (P2) := by
+theorem propLogic122 (P1 P2 : Prop) : ((((P1) → (P2)))) → (P1) → (P2) := by
   classical
   tauto
-theorem propLogic123 (P1 P2 P3 : Prop) : ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
+theorem propLogic123 (P1 P2 P3 P4 P5 : Prop) : ((((P3) → (P2) → (P4)) ∧ ((P1) → (P5) → (P4)))) → (P1) → (P5) → (P4) := by
   classical
   tauto
-theorem propLogic124 (P1 P2 P3 : Prop) : ((((P3) → (P1) → (P2)) ∧ ((P2) → (P3)) ∧ ((P2) → (P1)))) → (P3) → (P1) → (P2) := by
+theorem propLogic124 (P1 P2 P3 : Prop) : ((((P3) → (P1) → (P2)))) → (P3) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic125 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P4) → (P2) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic125 (P1 P2 P3 : Prop) : ((((P2) → (P3) ∨ (P1)))) → (P2) → (¬(P3)) → (P1) := by
   classical
   tauto
-theorem propLogic126 (P1 P2 : Prop) : ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) → (¬(P2)) := by
+theorem propLogic126 (P1 P2 P3 : Prop) : ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P3) → (P1) → (P2) := by
+  classical
+  tauto
+theorem propLogic127 (P1 P2 P3 : Prop) : ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
+  classical
+  tauto
+theorem propLogic128 (P1 P2 P3 : Prop) : ((((P3) → (P1) → (P2)) ∧ ((P2) → (P3)) ∧ ((P2) → (P1)))) → (P3) → (P1) → (P2) := by
+  classical
+  tauto
+theorem propLogic129 (P1 P2 P3 P4 : Prop) : ((P2) → (P4) → (P1) → (P3)) → (P2) → (P4) → (¬(P3)) → (¬(P1)) := by
+  classical
+  tauto
+theorem propLogic130 (P1 P2 : Prop) : ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) → (¬(P2)) := by
+  classical
+  tauto
+theorem propLogic131 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P1) → (P4) → (¬(P3)) → (¬(P2)) := by
   classical
   tauto
 
@@ -613,6 +635,12 @@ theorem «conditional_rule.biconnected-path-connected-implies-strongly-connected
 theorem «conditional_rule.biconnected-product-has-subsingleton-factor» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
   fun _ ↦ TopologyByExample.subsingleton_or_subsingleton_of_biconnected_prod
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+  TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -727,6 +755,12 @@ theorem «conditional_rule.compact-implies-weakly-locally-compact» (X : Type _)
 theorem «conditional_rule.compact-t0-nonempty-implies-has-closed-point» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
   TopologyByExample.hasClosedPoint_of_compactSpace_t0Space
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.compact-t2-biconnected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+  TopologyByExample.subsingleton_of_compactSpace_of_t2Space_of_biconnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -946,6 +980,12 @@ theorem «conditional_rule.countable-t1-normal-implies-perfectly-normal» (X : T
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.countably-compact-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] [CountablyCompactSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X : Type _) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
   TopologyByExample.firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
@@ -967,6 +1007,12 @@ theorem «conditional_rule.countably-paracompact-implies-countably-metacompact»
 theorem «conditional_rule.discrete-connected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [PreconnectedSpace X] :
     Subsingleton X :=
   TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-completely-metrizable» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+  TopologyByExample.isCompletelyMetrizableSpace_of_discreteTopology
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1045,6 +1091,12 @@ theorem «conditional_rule.dispersion-point-locally-connected-implies-path-conne
 theorem «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X : Type _) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
   TopologyByExample.stronglyConnectedSpace_of_hasDispersionPoint_locallyConnected
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X : Type _) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
+    TotallySeparatedSpace X :=
+  TopologyByExample.ExtremallyDisconnected.totallySeparatedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1486,6 +1538,12 @@ theorem «conditional_rule.locally-path-connected-implies-locally-connected» (X
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.metacompact-implies-countably-metacompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.metrizable-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
   TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
@@ -1522,6 +1580,18 @@ theorem «conditional_rule.metrizable-implies-t2» (X : Type _) [TopologicalSpac
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X : Type _) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    TopologyByExample.HasDispersionPoint X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+  TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.normal-r0-implies-completely-regular» (X : Type _) [TopologicalSpace X] [NormalSpace X] [R0Space X] :
     CompletelyRegularSpace X :=
   inferInstance
@@ -1531,6 +1601,18 @@ theorem «conditional_rule.normal-r0-implies-completely-regular» (X : Type _) [
 theorem «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X : Type _) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
   TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.omega-bounded-implies-countably-compact» (X : Type _) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    CountablyCompactSpace X :=
+  TopologyByExample.countablyCompactSpace_of_omegaBounded h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.one-point-compactification-compact» (X : Type _) [TopologicalSpace X] :
+    ((CompactSpace (OnePoint X))) :=
+  inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1621,6 +1703,12 @@ theorem «conditional_rule.one-point-compactification-urysohn» (X : Type _) [To
 theorem «conditional_rule.one-point-compactification-zero-dimensional» (X : Type _) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
   fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X : Type _) [TopologicalSpace X] :
+    ((ZeroDimensionalSpace X) → (WeaklyLocallyCompactSpace X) → (ZeroDimensionalSpace (OnePoint X))) :=
+  fun _ _ ↦ TopologyByExample.zeroDimensionalSpace_onePoint
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1891,6 +1979,12 @@ theorem «conditional_rule.product-connected» (X : Type _) (Y : Type _) [Topolo
 theorem «conditional_rule.product-connected.forward» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [PreconnectedSpace X] [PreconnectedSpace Y] :
     PreconnectedSpace (X × Y) :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.product-countably-metacompact-compact-factor» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.CountablyMetacompactSpace X) → (CompactSpace Y) → (TopologyByExample.CountablyMetacompactSpace (X × Y))) ∧ ((CompactSpace X) → (TopologyByExample.CountablyMetacompactSpace Y) → (TopologyByExample.CountablyMetacompactSpace (X × Y))) :=
+  ⟨fun _ _ ↦ TopologyByExample.countablyMetacompactSpace_prod_compact, fun _ _ ↦ TopologyByExample.countablyMetacompactSpace_compact_prod⟩
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2242,6 +2336,12 @@ theorem «conditional_rule.scattered-implies-t0» (X : Type _) [TopologicalSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.scattered-metrizable-implies-completely-metrizable» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+  TopologyByExample.isCompletelyMetrizableSpace_of_scatteredSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
     ZeroDimensionalSpace X :=
   TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
@@ -2533,6 +2633,12 @@ theorem «conditional_rule.t0-normal-dispersion-point-locally-connected-implies-
 theorem «conditional_rule.t0-regular-implies-urysohn» (X : Type _) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
     T25Space X :=
   TopologyByExample.t25Space_of_t0Space_of_regularSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+  TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

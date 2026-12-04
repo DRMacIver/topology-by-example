@@ -1870,3 +1870,18 @@ and finite T₀ spaces have finite Cantor–Bendixson rank, that finite Cantor�
 scatteredness, and that every regular normal space of finite Cantor–Bendixson rank is zero
 dimensional. `Theorems/AuxiliaryStudyTheorems` proves that every ultraconnected space with a
 closed point is compact.
+
+`Theorems/T1BiconnectedTPD` proves that every T₁ biconnected space is totally path disconnected,
+and `Theorems/NotT1BiconnectedNoDispersion` proves that every non-T₁ biconnected space without a
+dispersion point has exactly three points (hence is finite and completely normal).
+`Theorems/CompactBiconnectedObstructions` proves that every compact Hausdorff, weakly locally
+compact Hausdorff, or σ-compact normal Hausdorff biconnected space has at most one point, along
+with Miller's finite-removal theorem and the Polish countable-separator obstruction.
+`Theorems/CorkscrewDispersionTree`, `Spaces/CorkscrewDispersionTreeUnit`, and
+`Spaces/CorkscrewDispersionTreeRudin` construct regular, strongly connected dispersion-point
+spaces (both countably metacompact and non-countably-metacompact) in ZFC.
+`Theorems/DiamondScatteredQuotient`, `Theorems/DiamondScatteredConstruction`,
+`Theorems/DiamondScatteredProperties`, and `Spaces/DiamondScatteredInterval` construct
+perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totally separated and
+non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
+complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.

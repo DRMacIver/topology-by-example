@@ -34,6 +34,15 @@ sparse:
   certificate: certificates/connectedness-separation-covering/manifest.json
   allow_unresolved: true
   conditional_recipes:
+  - recipe: compact-suslin-interval
+    axioms:
+    - binary-souslin-tree
+  - recipe: diamond-scattered-interval-double-quotient
+    axioms:
+    - diamond
+  - recipe: diamond-scattered-interval-quotient
+    axioms:
+    - diamond
   - recipe: indiscrete-loop-blowup(nyikos-arc-space)
     axioms:
     - diamond
@@ -50,6 +59,9 @@ sparse:
   - recipe: knaster-nyikos-bouquet
     axioms:
     - diamond
+  - recipe: miller-biconnected-set
+    axioms:
+    - ch
   - recipe: nyikos-arc-space
     axioms:
     - diamond
@@ -66,6 +78,46 @@ sparse:
     axioms:
     - diamond
   - recipe: product(nyikos-bernstein-space, discrete-naturals)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, deleted-tychonoff-plank)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, mysior-space)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, nyikos-diamond-dowker)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, omega-one)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, sum(deleted-tychonoff-plank,
+      nyikos-diamond-dowker))
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, sum(mysior-space, nyikos-diamond-dowker))
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, sum(tychonoff-plank, nyikos-diamond-dowker))
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-double-quotient, tychonoff-plank)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-quotient, deleted-tychonoff-plank)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-quotient, nyikos-diamond-dowker)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-quotient, omega-one)
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-quotient, sum(tychonoff-plank, nyikos-diamond-dowker))
+    axioms:
+    - diamond
+  - recipe: sum(diamond-scattered-interval-quotient, tychonoff-plank)
     axioms:
     - diamond
   - recipe: sum(dieudonne-plank, nyikos-diamond-dowker)
@@ -107,6 +159,15 @@ sparse:
   - recipe: sum(nyikos-diamond-dowker, rationals)
     axioms:
     - diamond
+  - recipe: sum(suslin-line, suslin-line)
+    axioms:
+    - binary-souslin-tree
+  - recipe: suslin-cantor-cone
+    axioms:
+    - binary-souslin-tree
+  - recipe: uniform-cone(compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
   - recipe: wedge(knaster-nyikos-bouquet, rationals-open-extension)
     axioms:
     - diamond
@@ -202,18 +263,6 @@ sparse:
   - recipe: wedge(sierpinski-circle, nyikos-arc-space)
     axioms:
     - diamond
-  - recipe: compact-suslin-interval
-    axioms:
-    - binary-souslin-tree
-  - recipe: sum(suslin-line, suslin-line)
-    axioms:
-    - binary-souslin-tree
-  - recipe: suslin-cantor-cone
-    axioms:
-    - binary-souslin-tree
-  - recipe: uniform-cone(compact-suslin-interval)
-    axioms:
-    - binary-souslin-tree
 lean:
   module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
   correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
@@ -256,7 +305,8 @@ Beyond the hierarchies within each group, many theorems link properties across g
 Separation axioms sharpen connectedness and constrain biconnected spaces:
 [Hausdorff path connected spaces are arc connected](../theorems/hausdorff-path-connected-implies-arc-connected.md),
 [Hausdorff locally path connected spaces are locally arc connected](../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md),
-[Hausdorff biconnected spaces are totally path disconnected](../theorems/biconnected-t2-implies-totally-path-disconnected.md)
+[T₁ biconnected spaces are totally path disconnected](../theorems/t1-biconnected-implies-totally-path-disconnected.md),
+[non-T₁ dispersion-free biconnected spaces are finite](../theorems/not-t1-biconnected-not-dispersion-implies-finite.md)
 and
 [T₁ spaces with a dispersion point are totally path disconnected](../theorems/t1-dispersion-point-implies-totally-path-disconnected.md).
 Local structure also interacts strongly with biconnectedness and disconnectedness:
@@ -280,9 +330,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,500 of the 268,435,456
-combinations, leaving a cover of 956 candidate combinations. Every topological space has one of
-these 956 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,520 of the 268,435,456
+combinations, leaving a cover of 936 candidate combinations. Every topological space has one of
+these 936 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -303,34 +353,42 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 826 of the 956 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 826 and 956.
+In ZFC, 828 of the 936 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 828 and 936.
 
-Fifty-six further candidate combinations are realised under additional set-theoretic assumptions:
+Seventy-two further candidate combinations are realised under additional set-theoretic assumptions:
 
-- fifty-two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- sixty-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
   arc connected and locally arc connected, yet neither perfectly normal nor countably
   metacompact), [Nyikos's Bernstein space](../spaces/nyikos-bernstein-space/index.md) (which is
   completely normal, connected, locally connected and totally path disconnected, yet not
-  countably metacompact) and
+  countably metacompact),
   [the Knaster–Nyikos bouquet](../spaces/knaster-nyikos-bouquet/index.md) (which is completely
-  normal and has a dispersion point, yet is not countably metacompact), together with disjoint
-  sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC spaces;
+  normal and has a dispersion point, yet is not countably metacompact), and the
+  [diamond scattered interval single-fibre](../spaces/diamond-scattered-interval-quotient/index.md)
+  and [double-fibre](../spaces/diamond-scattered-interval-double-quotient/index.md) quotients
+  (which are perfectly normal, Hausdorff and scattered, yet not zero-dimensional), together with
+  disjoint sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC
+  spaces;
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
   perfectly normal, connected and totally path disconnected), together with disjoint sums and
-  uniform-height cones formed from them.
+  uniform-height cones formed from them;
+- one under [the continuum hypothesis](../axioms/ch.md), namely
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
+  biconnected and totally path disconnected, yet has no dispersion point and is not completely
+  metrizable).
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 826 combinations realised in ZFC and the 56
-realised conditionally, 74 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 828 combinations realised in ZFC and the 72
+realised conditionally, 36 candidate combinations have neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.

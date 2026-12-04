@@ -109,6 +109,8 @@ public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
@@ -124,6 +126,7 @@ public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteNat
@@ -320,6 +323,7 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.MisraAllPairs
 public import TopologyByExample.Spaces.MisraAttachment
@@ -691,6 +695,7 @@ public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
+public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactCharacter
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactCountablyCompact
@@ -727,6 +732,7 @@ public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenEnvelopes
 public import TopologyByExample.Theorems.CountableClopenExtension
@@ -784,6 +790,9 @@ public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.DiamondEnumerations
 public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.DiamondScatteredConstruction
+public import TopologyByExample.Theorems.DiamondScatteredProperties
+public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionComponents
@@ -932,6 +941,40 @@ public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
+public import TopologyByExample.Theorems.MillerAvoidingCurves
+public import TopologyByExample.Theorems.MillerAvoidingExtensions
+public import TopologyByExample.Theorems.MillerBaireSections
+public import TopologyByExample.Theorems.MillerBoundaries
+public import TopologyByExample.Theorems.MillerCHRecursion
+public import TopologyByExample.Theorems.MillerCantorCenters
+public import TopologyByExample.Theorems.MillerCantorCoordinates
+public import TopologyByExample.Theorems.MillerCantorStrip
+public import TopologyByExample.Theorems.MillerCantorWindows
+public import TopologyByExample.Theorems.MillerComposantProjections
+public import TopologyByExample.Theorems.MillerComposants
+public import TopologyByExample.Theorems.MillerCurveTraces
+public import TopologyByExample.Theorems.MillerDenseGraphs
+public import TopologyByExample.Theorems.MillerEndpointCodes
+public import TopologyByExample.Theorems.MillerFreshPoints
+public import TopologyByExample.Theorems.MillerGlobalSeparator
+public import TopologyByExample.Theorems.MillerGraphCircles
+public import TopologyByExample.Theorems.MillerGraphFusion
+public import TopologyByExample.Theorems.MillerGraphPerturbations
+public import TopologyByExample.Theorems.MillerGraphRectangles
+public import TopologyByExample.Theorems.MillerGraphStages
+public import TopologyByExample.Theorems.MillerLocalCurves
+public import TopologyByExample.Theorems.MillerLocalSubcontinua
+public import TopologyByExample.Theorems.MillerNoncomplete
+public import TopologyByExample.Theorems.MillerPlaneArches
+public import TopologyByExample.Theorems.MillerPlaneCarrier
+public import TopologyByExample.Theorems.MillerPlaneContinuum
+public import TopologyByExample.Theorems.MillerPlaneKernel
+public import TopologyByExample.Theorems.MillerPlaneQuotient
+public import TopologyByExample.Theorems.MillerReflections
+public import TopologyByExample.Theorems.MillerStageCurves
+public import TopologyByExample.Theorems.MillerStripGraphs
+public import TopologyByExample.Theorems.MillerVerticalFibres
+public import TopologyByExample.Theorems.MillerWideConnected
 public import TopologyByExample.Theorems.MonotoneImages
 public import TopologyByExample.Theorems.MonotoneInverseLimits
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
@@ -945,6 +988,7 @@ public import TopologyByExample.Theorems.NormInfinityEmbedding
 public import TopologyByExample.Theorems.NormalArcObstruction
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalRealProduct
+public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
 public import TopologyByExample.Theorems.NovakDisjointSupports
 public import TopologyByExample.Theorems.NovakRecursion
 public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
@@ -1184,6 +1228,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TaggedCantor
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection
@@ -2582,6 +2627,10 @@ noncomputable example : TopologicalSpace TopologyByExample.ConeLexicographicSqua
 noncomputable example : TopologicalSpace TopologyByExample.ContinuumCube := inferInstance
 -- converging-sequence-non-hausdorff
 noncomputable example : TopologicalSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) := inferInstance
+-- corkscrew-dispersion-tree
+noncomputable example : TopologicalSpace TopologyByExample.CorkscrewDispersionTreeUnit := inferInstance
+-- corkscrew-dispersion-tree-rudin
+noncomputable example : TopologicalSpace TopologyByExample.CorkscrewDispersionTreeRudin := inferInstance
 -- countable-bouquet-of-circles
 noncomputable example : TopologicalSpace TopologyByExample.CountableBouquet := inferInstance
 -- countable-box-product-reals
@@ -2614,6 +2663,10 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedSequenceOfInte
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space := inferInstance
 -- deleted-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank := inferInstance
+-- diamond-scattered-interval-double-quotient
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) := inferInstance
+-- diamond-scattered-interval-quotient
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) := inferInstance
 -- dieudonne-plank
 noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
 -- dieudonne-plank-aleph-one
@@ -2862,6 +2915,8 @@ noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael 
 noncomputable example : TopologicalSpace TopologyByExample.MichaelLine := inferInstance
 -- michael-line-times-irrationals
 noncomputable example : TopologicalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) := inferInstance
+-- miller-biconnected-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.MillerBiconnectedSet := inferInstance
 -- misra-all-pairs-limit
 noncomputable example : TopologicalSpace TopologyByExample.MisraAllPairs.Limit := inferInstance
 -- misra-e0
@@ -6213,6 +6268,10 @@ assert_standard_axioms TopologyByExample.ScaleSets.exists_bound_of_compact_disjo
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_compactSpace_t0Space
+-- compact-t2-biconnected-implies-subsingleton: Compact Hausdorff biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_compactSpace_of_t2Space_of_biconnectedSpace
 -- compact-t2-component-quasi-component: In a compact Hausdorff space the component of a point is the intersection of the clopen sets containing it
 noncomputable example := @connectedComponent_eq_iInter_isClopen
 assert_standard_axioms connectedComponent_eq_iInter_isClopen
@@ -7797,6 +7856,14 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Str
 -- normality-countable-clopen-envelopes: Normality from countable clopen envelopes
 noncomputable example := @TopologyByExample.normalSpace_of_countable_clopen_envelopes
 assert_standard_axioms TopologyByExample.normalSpace_of_countable_clopen_envelopes
+-- not-t1-biconnected-not-dispersion-implies-completely-normal: Non-T₁ dispersion-free biconnected spaces are completely normal
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_not_t1_biconnected_not_dispersion h1 h3
+-- not-t1-biconnected-not-dispersion-implies-finite: Non-T₁ dispersion-free biconnected spaces are finite
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
+    Finite X :=
+    TopologyByExample.finite_of_not_t1_biconnected_not_dispersion h1 h3
 -- not-t1-biconnected-not-dispersion-locally-connected-implies-completely-normal: Non-T₁ biconnected locally connected spaces without a dispersion point are completely normal
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) [LocallyConnectedSpace X] :
     CompletelyNormalSpace X :=
@@ -9434,6 +9501,10 @@ assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaC
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
     TopologyByExample.MetacompactSpace X :=
     TopologyByExample.metacompactSpace_of_sigmaCompactSpace_of_t2Space
+-- sigma-compact-t2-normal-biconnected-implies-subsingleton: σ-compact normal Hausdorff biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace
 -- sigma-compact-weakly-locally-compact-implies-sigma-locally-compact: σ-compact weakly locally compact spaces are σ-locally compact
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
@@ -9837,6 +9908,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyB
 example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
     T25Space X :=
     TopologyByExample.t25Space_of_t0Space_of_regularSpace
+-- t1-biconnected-implies-totally-path-disconnected: T₁ biconnected spaces are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
 -- t1-dispersion-point-implies-totally-path-disconnected: T₁ spaces with a dispersion point are totally path disconnected
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
@@ -10135,6 +10210,10 @@ example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Perfect
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
+-- weakly-locally-compact-t2-biconnected-implies-subsingleton: Weakly locally compact Hausdorff biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace
 -- wedge-arc-connected: Closed-point wedges and arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace Y)) :=
@@ -13983,6 +14062,42 @@ example : TopologyByExample.SemiregularSpace (OnePoint (OnePoint TopologyByExamp
 -- converging-sequence-non-hausdorff: t1 = true
 example : T1Space (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
     TopologyByExample.ConvergingSequenceNonHausdorff.t1Space
+-- corkscrew-dispersion-tree: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.countablyMetacompactSpace
+-- corkscrew-dispersion-tree: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CorkscrewDispersionTreeUnit :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.hasDispersionPoint
+-- corkscrew-dispersion-tree: regular = true
+example : RegularSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.regularSpace
+-- corkscrew-dispersion-tree: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.stronglyConnectedSpace
+-- corkscrew-dispersion-tree: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.CorkscrewDispersionTreeUnit) :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.not_subsingleton
+-- corkscrew-dispersion-tree: t1 = true
+example : T1Space TopologyByExample.CorkscrewDispersionTreeUnit :=
+    TopologyByExample.CorkscrewDispersionTreeUnit.t1Space
+-- corkscrew-dispersion-tree-rudin: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CorkscrewDispersionTreeRudin) :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.not_countablyMetacompactSpace
+-- corkscrew-dispersion-tree-rudin: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CorkscrewDispersionTreeRudin :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.hasDispersionPoint
+-- corkscrew-dispersion-tree-rudin: regular = true
+example : RegularSpace TopologyByExample.CorkscrewDispersionTreeRudin :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.regularSpace
+-- corkscrew-dispersion-tree-rudin: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CorkscrewDispersionTreeRudin :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.stronglyConnectedSpace
+-- corkscrew-dispersion-tree-rudin: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.CorkscrewDispersionTreeRudin) :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.not_subsingleton
+-- corkscrew-dispersion-tree-rudin: t1 = true
+example : T1Space TopologyByExample.CorkscrewDispersionTreeRudin :=
+    TopologyByExample.CorkscrewDispersionTreeRudin.t1Space
 -- countable-bouquet-of-circles: baire = true
 example : BaireSpace TopologyByExample.CountableBouquet :=
     inferInstance
@@ -14373,6 +14488,33 @@ example : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank :=
 -- deleted-tychonoff-plank: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.weaklyLocallyCompactSpace
+-- diamond-scattered-interval-double-quotient: perfectly-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-double-quotient: scattered = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-double-quotient: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-double-quotient: totally-separated = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond)) :=
+    TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS.not_totallySeparatedSpace required_pos_diamond
+-- diamond-scattered-interval-quotient: perfectly-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-quotient: scattered = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-quotient: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-quotient: totally-separated = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
+    inferInstance
+-- diamond-scattered-interval-quotient: zero-dimensional = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond)) :=
+    TopologyByExample.Conj3ScatteredNormalZD.SpaceTS.not_zeroDimensionalSpace required_pos_diamond
 -- dieudonne-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.DieudonnePlank.not_completelyNormalSpace
@@ -16623,6 +16765,21 @@ example : TopologyByExample.MetacompactSpace (TopologyByExample.MichaelLine × (
 -- michael-line-times-irrationals: normal = false
 example : ¬(NormalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace
+-- miller-biconnected-set: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.biconnectedSpace required_pos_ch
+-- miller-biconnected-set: completely-metrizable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) :=
+    TopologyByExample.MillerBiconnectedSet.not_isCompletelyMetrizableSpace required_pos_ch
+-- miller-biconnected-set: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) :=
+    TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint required_pos_ch
+-- miller-biconnected-set: metrizable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.metrizableSpace
+-- miller-biconnected-set: second-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.secondCountableTopology
 -- misra-all-pairs-limit: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.MisraAllPairs.Limit) :=
     TopologyByExample.MisraAllPairs.not_biconnectedSpace
@@ -21842,6 +21999,18 @@ example : Nontrivial TopologyByExample.ContinuumCube :=
 -- Condition nonempty of converging-sequence-non-hausdorff
 example : Nonempty (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
     inferInstance
+-- Condition nonempty of corkscrew-dispersion-tree
+example : Nonempty TopologyByExample.CorkscrewDispersionTreeUnit :=
+    inferInstance
+-- Condition nontrivial of corkscrew-dispersion-tree
+example : Nontrivial TopologyByExample.CorkscrewDispersionTreeUnit :=
+    inferInstance
+-- Condition nonempty of corkscrew-dispersion-tree-rudin
+example : Nonempty TopologyByExample.CorkscrewDispersionTreeRudin :=
+    inferInstance
+-- Condition nontrivial of corkscrew-dispersion-tree-rudin
+example : Nontrivial TopologyByExample.CorkscrewDispersionTreeRudin :=
+    inferInstance
 -- Condition nonempty of countable-bouquet-of-circles
 example : Nonempty TopologyByExample.CountableBouquet :=
     inferInstance
@@ -21892,6 +22061,18 @@ example : Nonempty TopologyByExample.DeletedTychonoffPlank :=
     inferInstance
 -- Condition nontrivial of deleted-tychonoff-plank
 example : Nontrivial TopologyByExample.DeletedTychonoffPlank :=
+    inferInstance
+-- Condition nonempty of diamond-scattered-interval-double-quotient
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of diamond-scattered-interval-double-quotient
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) :=
+    inferInstance
+-- Condition nonempty of diamond-scattered-interval-quotient
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of diamond-scattered-interval-quotient
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond) :=
     inferInstance
 -- Condition nonempty of discrete-rational-extension
 example : Nonempty TopologyByExample.DiscreteRationalExtension :=
@@ -22292,6 +22473,12 @@ example : Nontrivial TopologyByExample.BingExampleG.Michael :=
 -- Condition nonempty of michael-line
 example : Nonempty TopologyByExample.MichaelLine :=
     inferInstance
+-- Condition nonempty of miller-biconnected-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.nonempty required_pos_ch
+-- Condition nontrivial of miller-biconnected-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.nontrivial required_pos_ch
 -- Condition nonempty of misra-all-pairs-limit
 example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
     inferInstance
