@@ -138,6 +138,109 @@ theorem eval_inf {c : Clause n} {r s : Row n} (hr : c.eval r = true) (hs : c.eva
 
 end Clause
 
+/-! ### Rows as bit masks
+
+Kernel evaluation decides a statement about every row much faster when a row is held as a natural
+number, the bits of which are its values, than as a function: the kernel evaluates bit operations
+on numerals natively. -/
+
+/-- `allBelowNat k f` checks `f` at every natural number below `k`. -/
+def allBelowNat (k : ℕ) (f : ℕ → Bool) : Bool :=
+  match k with
+  | 0 => true
+  | k + 1 => f k && allBelowNat k f
+
+/-- `allBelowNat k f` holds exactly when `f` holds at every natural number below `k`. -/
+theorem allBelowNat_eq_true {k : ℕ} {f : ℕ → Bool} :
+    allBelowNat k f = true ↔ ∀ s < k, f s = true := by
+  induction k with
+  | zero => simp [allBelowNat]
+  | succ k ih =>
+    simp only [allBelowNat, Bool.and_eq_true, ih]
+    exact ⟨fun h s hs ↦ (Nat.lt_succ_iff_lt_or_eq.mp hs).elim (h.2 s) (· ▸ h.1),
+      fun h ↦ ⟨h k k.lt_succ_self, fun s hs ↦ h s (Nat.lt_succ_of_lt hs)⟩⟩
+
+namespace Row
+
+/-- The row whose values are the binary digits of `s`, least significant first. -/
+def ofNat (n s : ℕ) : Row n := fun i ↦ s.testBit i
+
+/-- The number whose binary digits, least significant first, are the given values. -/
+def ofBits : List Bool → ℕ
+  | [] => 0
+  | b :: bs => Nat.bit b (ofBits bs)
+
+/-- The binary digits of `ofBits l` are the entries of `l`, then zeros. -/
+theorem testBit_ofBits : ∀ (l : List Bool) (i : ℕ), (ofBits l).testBit i = l.getD i false
+  | [], i => by simp [ofBits]
+  | b :: bs, 0 => by simp [ofBits]
+  | b :: bs, i + 1 => by simp [ofBits, Nat.testBit_bit_succ, testBit_ofBits bs i]
+
+/-- `ofBits l` has at most as many binary digits as `l` has entries. -/
+theorem ofBits_lt : ∀ l : List Bool, ofBits l < 2 ^ l.length
+  | [] => by simp [ofBits]
+  | b :: bs => by simpa [ofBits] using ofBits_lt bs
+
+/-- Every row over `n` properties is the row of the binary digits of a number below `2 ^ n`. -/
+theorem exists_lt_ofNat_eq (r : Row n) : ∃ s < 2 ^ n, ofNat n s = r :=
+  ⟨ofBits (List.ofFn r), by simpa using ofBits_lt (List.ofFn r),
+    funext fun i ↦ by simp [ofNat, testBit_ofBits]⟩
+
+/-- The mask of a list of properties: its bit `i` is set when `i` is in the list. -/
+def mask (l : List (Fin n)) : ℕ := l.foldr (fun i acc ↦ acc ||| 1 <<< i.val) 0
+
+/-- The bits set in `mask l` are those of the properties in `l`. -/
+theorem testBit_mask (l : List (Fin n)) (j : ℕ) :
+    (mask l).testBit j = true ↔ ∃ i ∈ l, i.val = j := by
+  induction l with
+  | nil => simp [mask]
+  | cons a l ih =>
+    simp only [mask, List.foldr_cons] at ih ⊢
+    rw [Nat.testBit_or, Bool.or_eq_true, ih, Nat.one_shiftLeft, Nat.testBit_two_pow,
+      decide_eq_true_eq]
+    simp [or_comm]
+
+/-- `s` has every bit of `mask l` set exactly when it has the bits of the properties in `l`. -/
+theorem and_mask_eq_mask_iff {s : ℕ} {l : List (Fin n)} :
+    s &&& mask l = mask l ↔ ∀ i ∈ l, s.testBit i = true := by
+  refine ⟨fun h i hi ↦ ?_, fun h ↦ Nat.eq_of_testBit_eq fun j ↦ ?_⟩
+  · have := congrArg (Nat.testBit · i) h
+    simp only [Nat.testBit_and, (testBit_mask l i).2 ⟨i, hi, rfl⟩, Bool.and_true] at this
+    exact this
+  · rw [Nat.testBit_and]
+    cases hm : (mask l).testBit j
+    · simp
+    · obtain ⟨i, hi, rfl⟩ := (testBit_mask l j).1 hm
+      simp [h i hi]
+
+/-- `s` has no bit of `mask l` set exactly when it has none of the bits of the properties
+in `l`. -/
+theorem and_mask_eq_zero_iff {s : ℕ} {l : List (Fin n)} :
+    s &&& mask l = 0 ↔ ∀ i ∈ l, s.testBit i = false := by
+  refine ⟨fun h i hi ↦ ?_, fun h ↦ Nat.eq_of_testBit_eq fun j ↦ ?_⟩
+  · have := congrArg (Nat.testBit · i) h
+    simpa [Nat.testBit_and, (testBit_mask l i).2 ⟨i, hi, rfl⟩] using this
+  · rw [Nat.testBit_and, Nat.zero_testBit]
+    cases hm : (mask l).testBit j
+    · simp
+    · obtain ⟨i, hi, rfl⟩ := (testBit_mask l j).1 hm
+      simp [h i hi]
+
+end Row
+
+/-- `Clause.eval` on the row of the binary digits of `s`, with the hypotheses checked against
+their mask. -/
+def Clause.evalNat (c : Clause n) (s : ℕ) : Bool :=
+  s &&& Row.mask c.hyps != Row.mask c.hyps || c.concl.elim false fun j ↦ s.testBit j
+
+/-- `Clause.evalNat` agrees with `Clause.eval` on the row of the binary digits. -/
+theorem Clause.evalNat_eq (c : Clause n) (s : ℕ) : c.evalNat s = c.eval (Row.ofNat n s) := by
+  have : (s &&& Row.mask c.hyps == Row.mask c.hyps) = c.hyps.all (Row.ofNat n s) := by
+    rw [Bool.eq_iff_iff, List.all_eq_true, beq_iff_eq, Row.and_mask_eq_mask_iff]
+    rfl
+  simp only [evalNat, eval, bne, this]
+  rfl
+
 /-- The combinatorial data of a slice with `n` properties and `m` base spaces. -/
 structure SliceData (n m : ℕ) : Type where
   /-- The theory of the slice, in priority order: a refutation cites the first clause the row
@@ -395,30 +498,43 @@ def Determines (cells : List (Fin n × Bool)) (r : Row n) : Prop :=
   ∀ s : Row n, D.Consistent s → (∀ l ∈ cells, s l.1 = l.2) → s = r
 
 variable (D) in
-/-- A boolean check of `D.Determines cells r`, by enumerating every row. -/
+/-- A boolean check of `D.Determines cells r`, by enumerating every row. Rows are enumerated as
+the numbers below `2 ^ n`, read as bit masks (`Row.ofNat`), and the values `cells` and the
+hypotheses of each clause are checked against masks, so that kernel evaluation is fast. -/
 def determinesB (cells : List (Fin n × Bool)) (r : Row n) : Bool :=
-  (Row.all n).all fun s ↦
-    !(decide (D.Consistent s) && cells.all fun l ↦ s l.1 == l.2) || s.toList == r.toList
+  let pos := Row.mask ((cells.filter (·.2)).map (·.1))
+  let neg := Row.mask ((cells.filter (!·.2)).map (·.1))
+  allBelowNat (2 ^ n) fun s ↦
+    !(s &&& pos == pos && s &&& neg == 0 && D.clauses.all (·.evalNat s)) ||
+      (List.finRange n).all fun i ↦ s.testBit i == r i
 
 theorem determinesB_eq_true_iff {cells : List (Fin n × Bool)} {r : Row n} :
     D.determinesB cells r = true ↔ D.Determines cells r := by
-  simp only [determinesB, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not,
-    Bool.not_true, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_iff_eq, Row.toList_inj,
-    Determines]
-  refine ⟨fun h s hs hc ↦ ?_, fun h s _ ↦ ?_⟩
-  · rcases h s (Row.mem_all s) with (h | h) | h
-    · exact absurd hs h
-    · simp only [List.all_eq_false] at h
-      obtain ⟨l, hl, hne⟩ := h
-      exact absurd (hc l hl) (by simpa using hne)
-    · exact h
-  · by_cases hs : D.Consistent s
-    · by_cases hc : ∀ l ∈ cells, s l.1 = l.2
-      · exact .inr (h s hs hc)
-      · simp only [not_forall, exists_prop] at hc
-        obtain ⟨l, hl, hne⟩ := hc
-        exact .inl (.inr (List.all_eq_false.2 ⟨l, hl, by simpa using hne⟩))
-    · exact .inl (.inl hs)
+  have key (s : ℕ) : (s &&& Row.mask ((cells.filter (·.2)).map (·.1)) ==
+      Row.mask ((cells.filter (·.2)).map (·.1)) &&
+      s &&& Row.mask ((cells.filter (!·.2)).map (·.1)) == 0 &&
+      D.clauses.all (·.evalNat s)) = true ↔
+      D.Consistent (Row.ofNat n s) ∧ ∀ l ∈ cells, Row.ofNat n s l.1 = l.2 := by
+    simp only [Bool.and_eq_true, beq_iff_eq, Row.and_mask_eq_mask_iff,
+      Row.and_mask_eq_zero_iff, List.all_eq_true, Clause.evalNat_eq, List.forall_mem_map,
+      List.mem_filter, and_imp]
+    rw [and_comm]
+    refine and_congr Iff.rfl ⟨fun ⟨hp, hn⟩ ⟨i, b⟩ hl ↦ ?_, fun h ↦ ⟨fun l hl hb ↦ ?_,
+      fun l hl hb ↦ ?_⟩⟩
+    · cases b
+      · exact hn _ hl rfl
+      · exact hp _ hl rfl
+    · simpa [hb, Row.ofNat] using h l hl
+    · simpa [Row.ofNat] using (h l hl).trans (by simpa using hb)
+  have imp (a b : Bool) : (!a || b) = true ↔ (a = true → b = true) := by
+    cases a <;> cases b <;> decide
+  simp only [determinesB, allBelowNat_eq_true, imp, key]
+  constructor
+  · intro h t ht hl
+    obtain ⟨s, hs, rfl⟩ := Row.exists_lt_ofNat_eq t
+    simpa [List.all_eq_true, funext_iff, Row.ofNat] using h s hs ⟨ht, hl⟩
+  · intro h s _ hs
+    simpa [List.all_eq_true, funext_iff, Row.ofNat] using h _ hs.1 hs.2
 
 instance (cells : List (Fin n × Bool)) (r : Row n) : Decidable (D.Determines cells r) :=
   decidable_of_iff _ determinesB_eq_true_iff
