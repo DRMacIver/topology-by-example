@@ -413,12 +413,18 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 842 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 842 and 934.
+In ZFC, 844 of the 934 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 844 and 934.
 
-Ninety-two further candidate combinations are realised under additional set-theoretic assumptions:
+Two of these combinations differ only in countable metacompactness. The ultrafilter
+attachment of the punctured Knaster–Kuratowski fan
+[with a point](../spaces/ultrafilter-attachment-punctured-fan-point/index.md) is countably
+metacompact. The attachment [with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
+fails countable metacompactness.
 
-- seventy-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+Ninety further candidate combinations are realised under additional set-theoretic assumptions:
+
+- seventy-six under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
@@ -436,11 +442,11 @@ Ninety-two further candidate combinations are realised under additional set-theo
   biconnected spaces across the separation ladder, both countably metacompact and non-countably
   metacompact), together with disjoint sums, binary products, closed-point wedge sums and
   indiscrete blow-ups formed with ZFC spaces;
-- eleven under [the continuum hypothesis](../axioms/ch.md), namely
+- ten under [the continuum hypothesis](../axioms/ch.md), namely
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
   biconnected and totally path disconnected, yet has no dispersion point and is not completely
   metrizable), its [K-modification](../spaces/k-modified-miller-biconnected-set/index.md),
-  eight separable-fibre point attachments realising countably metacompact non-metrizable
+  seven separable-fibre point attachments realising countably metacompact non-metrizable
   dispersion-free biconnected spaces across the separation hierarchy, and the
   [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
   (which is completely metrizable, non-separable, biconnected and has no dispersion point);
@@ -455,7 +461,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 934 candidate combinations is realised either in ZFC (842 combinations) or under
-an explicit set-theoretic assumption beyond ZFC (92 combinations). No candidate combination remains
-unresolved, though removing the additional set-theoretic assumptions for the 92 conditional
+Every one of the 934 candidate combinations is realised either in ZFC (844 combinations) or under
+an explicit set-theoretic assumption beyond ZFC (90 combinations). No candidate combination remains
+unresolved, though removing the additional set-theoretic assumptions for the 90 conditional
 combinations — or establishing their independence from ZFC — remains open.
