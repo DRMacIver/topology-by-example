@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "de04cbce6a56d2f31107344c0459041ae201c7e443fff5ec8d3b238fa936df61",
+  "input_sha256": "dfbf1b384c7f93068c4ec080ebce0626ef4fb1256c54c67226c90460843ea3e4",
   "properties": [
     "t0",
     "t1",
@@ -2641,6 +2641,21 @@
       "proof_index": 842
     },
     {
+      "pattern": "1110000000100000100100000000",
+      "recipe": "swingle-arens-local",
+      "proof_index": 905
+    },
+    {
+      "pattern": "1111000000100000100100000000",
+      "recipe": "swingle-scott-local",
+      "proof_index": 907
+    },
+    {
+      "pattern": "1111100000100000100100000000",
+      "recipe": "swingle-power-local",
+      "proof_index": 909
+    },
+    {
       "pattern": "1100000000100000110100000000",
       "recipe": "wedge(knaster-rudin-bouquet, wedge(opc-rationals, refined-erdos-infinity))",
       "proof_index": 458
@@ -3016,6 +3031,11 @@
       "proof_index": 879
     },
     {
+      "pattern": "1111111100000000000110010000",
+      "recipe": "sum(stationary-graph-double-quotient, sum(one-point-compactification(thomas-plank), balogh-dowker))",
+      "proof_index": 911
+    },
+    {
       "pattern": "1111100000000000000111010000",
       "recipe": "sum(franklin-rajagopalan-point, solomon-scattered)",
       "proof_index": 658
@@ -3029,6 +3049,11 @@
       "pattern": "1111111000000000000111010000",
       "recipe": "solomon-scattered",
       "proof_index": 722
+    },
+    {
+      "pattern": "1111111100000000000111010000",
+      "recipe": "sum(stationary-graph-single-quotient, sum(one-point-compactification(thomas-plank), balogh-dowker))",
+      "proof_index": 913
     },
     {
       "pattern": "1111111000000000000111110000",
@@ -4856,6 +4881,21 @@
       "proof_index": 843
     },
     {
+      "pattern": "1110000000100000100100000001",
+      "recipe": "swingle-arens-global",
+      "proof_index": 906
+    },
+    {
+      "pattern": "1111000000100000100100000001",
+      "recipe": "swingle-scott-global",
+      "proof_index": 908
+    },
+    {
+      "pattern": "1111100000100000100100000001",
+      "recipe": "swingle-power-global",
+      "proof_index": 910
+    },
+    {
       "pattern": "1100000000100000110100000001",
       "recipe": "wedge(opc-rationals, refined-erdos-infinity)",
       "proof_index": 459
@@ -5306,6 +5346,11 @@
       "proof_index": 880
     },
     {
+      "pattern": "1111111100000000000110010001",
+      "recipe": "sum(stationary-graph-double-quotient, one-point-compactification(thomas-plank))",
+      "proof_index": 912
+    },
+    {
       "pattern": "1111100000000000000111010001",
       "recipe": "misra-subspace",
       "proof_index": 659
@@ -5319,6 +5364,11 @@
       "pattern": "1111111000000000000111010001",
       "recipe": "sum(deleted-tychonoff-plank, solomon-repeated-isolated-levels)",
       "proof_index": 881
+    },
+    {
+      "pattern": "1111111100000000000111010001",
+      "recipe": "sum(stationary-graph-single-quotient, one-point-compactification(thomas-plank))",
+      "proof_index": 914
     },
     {
       "pattern": "1111111000000000000111110001",
@@ -5497,8 +5547,8 @@
     }
   ],
   "candidate_count": 934,
-  "witness_count": 905,
-  "unresolved_candidate_count": 29,
+  "witness_count": 915,
+  "unresolved_candidate_count": 19,
   "lean": {
     "module": "TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification",
     "correctness": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct",
@@ -5517,22 +5567,22 @@
     "WitnessCore.lean": "de6a3124dcd6e145cf122c54c6a71be42b7ba50385496a02a9ac5a1de94eef67",
     "WitnessShard00.lean": "1a9b74c7bf8600c8913cd119b08e90cc2154f6f9df43d852ca904c69a2b0ab96",
     "WitnessShard01.lean": "7cbf6a57141369f06798404fb010270abbf93996ec57e8a4ce4579e1f947f382",
-    "WitnessShard02.lean": "84cd48d0ea5b7821044befd78a8f32fbd19b063c18398115a756a504cd8eb0d3",
-    "WitnessShard03.lean": "eeeab9837bd5fa6cd861327692476dd08355e953dabff1d750a8ce41dbf4fb9a",
+    "WitnessShard02.lean": "d2ec383706944373d95cc715d25b09fdc623e922888f02b54be495fa54159445",
+    "WitnessShard03.lean": "0a81050ed94cdab376600aa49bd4b10d14280ee34b953ada245f5d958d465466",
     "WitnessShard04.lean": "2f5ee8e9188cd1fc0b025950d31eba51e4b98b203d45afc54b508a9bf1e536c0",
-    "WitnessShard05.lean": "f0dff62fd58e23e33ffe3083d911ac8f7e216cee1419e73f5ba7e0d38e8b298d",
-    "WitnessShard06.lean": "5da962dfb287479709e342ab814d8c60e01c218fc8e50adb4fc1c60df05afafd",
+    "WitnessShard05.lean": "b73ae124d0d16bb0f5b60014313024d4e9f385b2ecc3ffa3a5b2208be11ca628",
+    "WitnessShard06.lean": "ca77483471fde911b5ae3e41021e03f4b46aebfe26e4a85124b5d25c4f6fc91f",
     "WitnessShard07.lean": "eb6c3403d0ad260a2ba82b82efa8246a203d3e3b99de499961dc880b7b4aee35",
-    "WitnessShard08.lean": "dfcfc0dfd87b43297301124075b20d4c1b1413cac2428cdcda6d6bd4f83d8d2c",
+    "WitnessShard08.lean": "5f2a72e173d14076ff21786448f80f06e5c9778e59f6dad3ae59d6039fae3f99",
     "WitnessShard09.lean": "a1c9191372a0426fd3ce231a3e00c590b55bedd14f20fe21e49ac41571105a44",
     "WitnessShard10.lean": "5e378ccffd229e282bf04fe19eb2c90963f1c29208e8869123dfb53a80ef5a2b",
     "WitnessShard11.lean": "ad68d637a36ec329efc08a27f85ee4a82c67659a9ef1a09edbfa392ee1a06c76",
     "WitnessShard12.lean": "ca78b273968ec4dabd2d67b2c60028da3156e189f81aa33e31e6268bbe12a5bd",
-    "WitnessShard13.lean": "2da03ba8e91b638c631779510b66e3ef7a7ecda2b9209bb374dda92ec0e7e613",
-    "WitnessShard14.lean": "38d962750171bc8e46cdd165bbd37cc82f21c9e470a4940e370176cf9c314a17",
-    "WitnessShard15.lean": "08514a2aba608a6b4df1ac1885377868d17c6535cf8315b9f71f427036bfc32e",
-    "AllWitnessRows.lean": "ee423d876efbf6b1b0b828d0f926b61d189033ebe87ea84e41aa0c0d1079173d",
-    "StudyClassification.lean": "bea6bd8deb22653f276e78919cc6d6d84c84c01a9b80ff3cb07821ec086c65f4"
+    "WitnessShard13.lean": "da4c343d8d963dbbc0da6b8652593c49a03ed1fee33b04aa6d39ffcb38d9e573",
+    "WitnessShard14.lean": "9c0318c381e19b634560a51e8ecee17911fb00e28b1b6bcbb2cca13195d876d4",
+    "WitnessShard15.lean": "410e5850da8b9b848c1782b9edd8df7dbee7288009b42ebc962b0852d6e931ed",
+    "AllWitnessRows.lean": "38673c640a68b57d01ac3e0128bbb8d50241103dd2bfecac925319de0c2b83ae",
+    "StudyClassification.lean": "849ea7cd478d552e51b2469db70c2d7e3b632c9a6ea86c56fcd91f92aedcef3e"
   },
   "import_plan": {
     "format": 1,
@@ -8324,7 +8374,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "bc49bd3ef39eaa1f96cb7306e2f7cd6e273c8078fdba88c8a97b05c6aa3b5d59",
+        "body_sha256": "3e5496df5c0c539e11445720c8de9dc9552c020c213d926d1658ad902b0a71d2",
         "imports": [
           {
             "kind": "public import",
@@ -8696,6 +8746,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
@@ -8805,6 +8859,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -9036,6 +9094,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -9095,7 +9165,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "04bae6e8a2a7b95955b8204fe962e718f0ba6c777a9375a3905ea77599c66711",
+        "body_sha256": "888e7ac3e8fe38b5d17f5b29cf46b737b239dba31940d928aa178bbadf6e9148",
         "imports": [
           {
             "kind": "public import",
@@ -9435,6 +9505,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Tangora"
           },
           {
@@ -9556,6 +9630,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -9788,6 +9866,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SquareConeArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
           },
           {
             "kind": "public import",
@@ -10517,7 +10607,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "03ae8ba9339c7b5b6eb4afbc7f8467401d981e8516813b55e581bc8b07e508f2",
+        "body_sha256": "6185562097ee09dacbdc483a0ab75a650417349bbbd67b508c55435b3caa2372",
         "imports": [
           {
             "kind": "public import",
@@ -10857,6 +10947,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
           },
           {
@@ -10962,6 +11056,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -11217,6 +11315,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -11272,7 +11382,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "3abae1b65187249c28c4d7a2b1dd604bac973ab08db8d0af48dfb31fe878157d",
+        "body_sha256": "75c99a03413995209367797d8b1511171eb6038cc54dac6297386335d27eb0c6",
         "imports": [
           {
             "kind": "public import",
@@ -11576,6 +11686,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Tangora"
           },
           {
@@ -11585,6 +11703,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.TangoraProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -11681,6 +11803,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -11909,6 +12035,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SquareConeArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
           },
           {
             "kind": "public import",
@@ -12662,7 +12800,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "f6bff3fe056a25ad779ef9854a3fe430a86885d341dfde4b9833b43f1aa93d59",
+        "body_sha256": "68e4c283f4bdda2f59fdf90f3d41b9833c39522660468460524e28b107f0dd58",
         "imports": [
           {
             "kind": "public import",
@@ -12974,6 +13112,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Tangora"
           },
           {
@@ -13091,6 +13233,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -13351,6 +13497,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SquareConeArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
           },
           {
             "kind": "public import",
@@ -16533,7 +16691,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e4c9738fbc9e3026cb754c5780ebb9c80ca9f2d5f68c9de2a0fdd07562276fb6",
+        "body_sha256": "04723d1b9aa18e014f5f2eb8ef47f6a16fe7d7b77d48b0ff05b79d490a322b03",
         "imports": [
           {
             "kind": "public import",
@@ -16905,6 +17063,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.UniformCorkscrewCone"
           },
           {
@@ -17002,6 +17164,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -17249,6 +17415,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -17304,7 +17482,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d480bd0c8fd72143a6b5a8603f2648d242e261518f7435bd9e5c634ba227a5e9",
+        "body_sha256": "d9d7e268abd9943f12322eccb49892ff7937f3dfdd8b825b8b9c636b95a82394",
         "imports": [
           {
             "kind": "public import",
@@ -17608,6 +17786,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.StoneCechNaturals"
           },
           {
@@ -17617,6 +17799,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -17721,6 +17907,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -17956,6 +18146,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -18015,7 +18217,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "396f9018133666e3c689a5c2a83212d1fdb2d1e0654ae531c2df07e8b7830716",
+        "body_sha256": "4545fbad9a4c119b7b02248103b8c56c1512d8b6f607fe7ee513a9f6c543bbd7",
         "imports": [
           {
             "kind": "public import",
@@ -18327,11 +18529,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -18428,6 +18638,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -18663,6 +18877,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -18710,7 +18936,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "07fd949385de8f217753c300bce2ae1b6b43981d4195ab5df52cfc822fe046eb",
+        "body_sha256": "be82b532fbb59e31745da532294971e07eb7f75a927a09409f36185d8d0fbc85",
         "imports": [
           {
             "kind": "public import",
@@ -18797,7 +19023,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "a58ea995a835081f513cde9c782042a831d1c1c08fa9d0e0e9ca6d488645418d",
+        "body_sha256": "a98f1fd9543c9bdc3e57b8a7ff336e27a07beac949457e8117b8daf389a80658",
         "imports": [
           {
             "kind": "public import",

@@ -96,6 +96,7 @@ public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
@@ -124,6 +125,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
+public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -181,6 +183,9 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTopology
+public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
@@ -40737,6 +40742,920 @@ theorem fact3671 : TopologyByExample.CountablyMetacompactSpace (TopologyByExampl
     exact («conditional_rule.wedge-countably-metacompact» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.CountableBouquet) → (TopologyByExample.HasClosedPoint (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableBouquet) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.CountableBouquet) → (TopologyByExample.HasClosedPoint (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableBouquet)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.CountableBouquet) → (TopologyByExample.HasClosedPoint (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))))
   have h7936 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) := propLogic143 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableBouquet) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (TopologyByExample.HasClosedPoint TopologyByExample.CountableBouquet) (TopologyByExample.HasClosedPoint (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) h7943 fact3589 fact3590 fact3669 fact3670
   exact h7936
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3672 : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3673 : T0Space TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7946 : (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7945 : T0Space TopologyByExample.StationaryGraph.SpaceNotTS := propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) h7946 fact3672
+  exact h7945
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3674 : T0Space (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7949 : ((T0Space (OnePoint (TopologyByExample.ThomasPlank))) ↔ (T0Space TopologyByExample.ThomasPlank)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-t0» (X := X) : (T0Space (OnePoint (TopologyByExample.ThomasPlank))) ↔ (T0Space TopologyByExample.ThomasPlank))
+  have h7948 : T0Space (OnePoint (TopologyByExample.ThomasPlank)) := propLogic75 (T0Space (OnePoint (TopologyByExample.ThomasPlank))) (T0Space TopologyByExample.ThomasPlank) h7949 fact2903
+  exact h7948
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3675 : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3676 : T0Space TopologyByExample.Balogh.Space := by
+  have h7951 : (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space) → (T0Space TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space TopologyByExample.Balogh.Space)
+  have h7950 : T0Space TopologyByExample.Balogh.Space := propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space) (T0Space TopologyByExample.Balogh.Space) h7951 fact3675
+  exact h7950
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3677 : T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h7952 : ((T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T0Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T0Space TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T0Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T0Space TopologyByExample.Balogh.Space))
+  have h7947 : T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T0Space (OnePoint (TopologyByExample.ThomasPlank))) (T0Space TopologyByExample.Balogh.Space) h7952 fact3674 fact3676
+  exact h7947
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3678 : T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h7953 : ((T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h7944 : T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (T0Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) h7953 fact3673 fact3677
+  exact h7944
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3679 : T2Space TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3680 : T1Space TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7956 : (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) → (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : T2Space TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7955 : T1Space TopologyByExample.StationaryGraph.SpaceNotTS := propLogic6 (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) h7956 fact3679
+  exact h7955
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3681 : T1Space (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7959 : ((T1Space (OnePoint (TopologyByExample.ThomasPlank))) ↔ (T1Space TopologyByExample.ThomasPlank)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-t1» (X := X) : (T1Space (OnePoint (TopologyByExample.ThomasPlank))) ↔ (T1Space TopologyByExample.ThomasPlank))
+  have h7958 : T1Space (OnePoint (TopologyByExample.ThomasPlank)) := propLogic75 (T1Space (OnePoint (TopologyByExample.ThomasPlank))) (T1Space TopologyByExample.ThomasPlank) h7959 fact2907
+  exact h7958
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3682 : T2Space TopologyByExample.Balogh.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3683 : T1Space TopologyByExample.Balogh.Space := by
+  have h7961 : (T2Space TopologyByExample.Balogh.Space) → (T1Space TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : T2Space TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.Balogh.Space)
+  have h7960 : T1Space TopologyByExample.Balogh.Space := propLogic6 (T1Space TopologyByExample.Balogh.Space) (T2Space TopologyByExample.Balogh.Space) h7961 fact3682
+  exact h7960
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3684 : T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h7962 : ((T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T1Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T1Space TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T1Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T1Space TopologyByExample.Balogh.Space))
+  have h7957 : T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T1Space (OnePoint (TopologyByExample.ThomasPlank))) (T1Space TopologyByExample.Balogh.Space) h7962 fact3681 fact3683
+  exact h7957
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3685 : T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h7963 : ((T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h7954 : T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (T1Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) h7963 fact3680 fact3684
+  exact h7954
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3686 : T2Space (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7967 : (((T2Space (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T2Space (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (T2Space (OnePoint (TopologyByExample.ThomasPlank))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-t2» (X := X) : ((T2Space (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T2Space (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (T2Space (OnePoint (TopologyByExample.ThomasPlank)))))
+  have h7966 : T2Space (OnePoint (TopologyByExample.ThomasPlank)) := propLogic36 (T2Space (OnePoint (TopologyByExample.ThomasPlank))) (T2Space TopologyByExample.ThomasPlank) (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) h7967 fact2906 fact2921
+  exact h7966
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3687 : T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h7968 : ((T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T2Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T2Space TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T2Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T2Space TopologyByExample.Balogh.Space))
+  have h7965 : T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T2Space (OnePoint (TopologyByExample.ThomasPlank))) (T2Space TopologyByExample.Balogh.Space) h7968 fact3686 fact3682
+  exact h7965
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3688 : T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h7969 : ((T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h7964 : T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (T2Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) h7969 fact3679 fact3687
+  exact h7964
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3689 : NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3690 : R0Space TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7975 : (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) → (R0Space TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : T1Space TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7974 : R0Space TopologyByExample.StationaryGraph.SpaceNotTS := propLogic6 (R0Space TopologyByExample.StationaryGraph.SpaceNotTS) (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) h7975 fact3680
+  exact h7974
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3691 : CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7976 : (NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (R0Space TopologyByExample.StationaryGraph.SpaceNotTS) → (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : R0Space TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7973 : CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := propLogic21 (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) (NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) (R0Space TopologyByExample.StationaryGraph.SpaceNotTS) h7976 fact3689 fact3690
+  exact h7973
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3692 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7977 : (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : T0Space TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7972 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS := propLogic12 (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) h7977 fact3691 fact3673
+  exact h7972
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3693 : T25Space TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h7978 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (T25Space TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h7971 : T25Space TopologyByExample.StationaryGraph.SpaceNotTS := propLogic8 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) (T25Space TopologyByExample.StationaryGraph.SpaceNotTS) h7978 fact3692
+  exact h7971
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3694 : T25Space (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7981 : (((T25Space (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T25Space (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (T25Space (OnePoint (TopologyByExample.ThomasPlank))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-urysohn» (X := X) : ((T25Space (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T25Space (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (T25Space (OnePoint (TopologyByExample.ThomasPlank)))))
+  have h7980 : T25Space (OnePoint (TopologyByExample.ThomasPlank)) := propLogic104 (T2Space TopologyByExample.ThomasPlank) (T25Space (OnePoint (TopologyByExample.ThomasPlank))) (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) h7981 fact2906 fact2921
+  exact h7980
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3695 : ZeroDimensionalSpace TopologyByExample.Balogh.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3696 : TotallySeparatedSpace TopologyByExample.Balogh.Space := by
+  have h7984 : (ZeroDimensionalSpace TopologyByExample.Balogh.Space) → (T0Space TopologyByExample.Balogh.Space) → (TotallySeparatedSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1 h2
+    let : ZeroDimensionalSpace TopologyByExample.Balogh.Space := h1
+    let : T0Space TopologyByExample.Balogh.Space := h2
+    exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.Balogh.Space)
+  have h7983 : TotallySeparatedSpace TopologyByExample.Balogh.Space := propLogic26 (T0Space TopologyByExample.Balogh.Space) (TotallySeparatedSpace TopologyByExample.Balogh.Space) (ZeroDimensionalSpace TopologyByExample.Balogh.Space) h7984 fact3695 fact3676
+  exact h7983
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3697 : T25Space TopologyByExample.Balogh.Space := by
+  have h7985 : (TotallySeparatedSpace TopologyByExample.Balogh.Space) → (T25Space TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.totally-separated-implies-urysohn» (X := X) : T25Space TopologyByExample.Balogh.Space)
+  have h7982 : T25Space TopologyByExample.Balogh.Space := propLogic8 (TotallySeparatedSpace TopologyByExample.Balogh.Space) (T25Space TopologyByExample.Balogh.Space) h7985 fact3696
+  exact h7982
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3698 : T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h7986 : ((T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T25Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T25Space TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (T25Space (OnePoint (TopologyByExample.ThomasPlank))) ∧ (T25Space TopologyByExample.Balogh.Space))
+  have h7979 : T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T25Space (OnePoint (TopologyByExample.ThomasPlank))) (T25Space TopologyByExample.Balogh.Space) h7986 fact3694 fact3697
+  exact h7979
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3699 : T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h7987 : ((T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T25Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (T25Space TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h7970 : T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (T25Space ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (T25Space TopologyByExample.StationaryGraph.SpaceNotTS) h7987 fact3693 fact3698
+  exact h7970
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3700 : CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7992 : (((T1Space TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-completely-regular-iff» (X := X) : ((T1Space TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank)))))
+  have h7991 : CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic31 (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) (T1Space TopologyByExample.ThomasPlank) (T2Space TopologyByExample.ThomasPlank) (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) h7992 fact2906 fact2921
+  exact h7991
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3701 : TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h7993 : (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T0Space (OnePoint (TopologyByExample.ThomasPlank))) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank))) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    intro h1 h2
+    let : CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank)) := h1
+    let : T0Space (OnePoint (TopologyByExample.ThomasPlank)) := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank)))
+  have h7990 : TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic12 (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank))) (T0Space (OnePoint (TopologyByExample.ThomasPlank))) h7993 fact3700 fact3674
+  exact h7990
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3702 : CompletelyRegularSpace TopologyByExample.Balogh.Space := by
+  have h7996 : (ZeroDimensionalSpace TopologyByExample.Balogh.Space) → (CompletelyRegularSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : ZeroDimensionalSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.Balogh.Space)
+  have h7995 : CompletelyRegularSpace TopologyByExample.Balogh.Space := propLogic6 (CompletelyRegularSpace TopologyByExample.Balogh.Space) (ZeroDimensionalSpace TopologyByExample.Balogh.Space) h7996 fact3695
+  exact h7995
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3703 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space := by
+  have h7997 : (CompletelyRegularSpace TopologyByExample.Balogh.Space) → (T0Space TopologyByExample.Balogh.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.Balogh.Space := h1
+    let : T0Space TopologyByExample.Balogh.Space := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space)
+  have h7994 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space := propLogic12 (CompletelyRegularSpace TopologyByExample.Balogh.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space) (T0Space TopologyByExample.Balogh.Space) h7997 fact3702 fact3676
+  exact h7994
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3704 : TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h7998 : ((TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space))
+  have h7989 : TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.FunctionallyHausdorffSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Space) h7998 fact3701 fact3703
+  exact h7989
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3705 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h7999 : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h7988 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.StationaryGraph.SpaceNotTS) h7999 fact3692 fact3704
+  exact h7988
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3706 : RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h8002 : (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8001 : RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS := propLogic8 (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) (RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8002 fact3691
+  exact h8001
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3707 : RegularSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h8005 : (((T1Space TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-regular-iff» (X := X) : ((T1Space TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (RegularSpace (OnePoint (TopologyByExample.ThomasPlank)))))
+  have h8004 : RegularSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic31 (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) (T1Space TopologyByExample.ThomasPlank) (T2Space TopologyByExample.ThomasPlank) (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) h8005 fact2906 fact2921
+  exact h8004
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3708 : RegularSpace TopologyByExample.Balogh.Space := by
+  have h8007 : (CompletelyRegularSpace TopologyByExample.Balogh.Space) → (RegularSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.Balogh.Space)
+  have h8006 : RegularSpace TopologyByExample.Balogh.Space := propLogic8 (CompletelyRegularSpace TopologyByExample.Balogh.Space) (RegularSpace TopologyByExample.Balogh.Space) h8007 fact3702
+  exact h8006
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3709 : RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8008 : ((RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (RegularSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (RegularSpace TopologyByExample.Balogh.Space))
+  have h8003 : RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (RegularSpace (OnePoint (TopologyByExample.ThomasPlank))) (RegularSpace TopologyByExample.Balogh.Space) h8008 fact3707 fact3708
+  exact h8003
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3710 : RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8009 : ((RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8000 : RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (RegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (RegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8009 fact3706 fact3709
+  exact h8000
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3711 : CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8012 : ((CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (CompletelyRegularSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (CompletelyRegularSpace TopologyByExample.Balogh.Space))
+  have h8011 : CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (CompletelyRegularSpace (OnePoint (TopologyByExample.ThomasPlank))) (CompletelyRegularSpace TopologyByExample.Balogh.Space) h8012 fact3700 fact3702
+  exact h8011
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3712 : CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8013 : ((CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8010 : CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (CompletelyRegularSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (CompletelyRegularSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8013 fact3691 fact3711
+  exact h8010
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3713 : NormalSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h8017 : (((T1Space TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-normal» (X := X) : ((T1Space TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T2Space TopologyByExample.ThomasPlank)) ∧ ((T1Space TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank)) ∧ ((T2Space TopologyByExample.ThomasPlank) → (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) → (NormalSpace (OnePoint (TopologyByExample.ThomasPlank)))))
+  have h8016 : NormalSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic31 (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) (T1Space TopologyByExample.ThomasPlank) (T2Space TopologyByExample.ThomasPlank) (WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank) h8017 fact2906 fact2921
+  exact h8016
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3714 : CompletelyNormalSpace TopologyByExample.Balogh.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3715 : NormalSpace TopologyByExample.Balogh.Space := by
+  have h8019 : (CompletelyNormalSpace TopologyByExample.Balogh.Space) → (NormalSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.Balogh.Space)
+  have h8018 : NormalSpace TopologyByExample.Balogh.Space := propLogic8 (CompletelyNormalSpace TopologyByExample.Balogh.Space) (NormalSpace TopologyByExample.Balogh.Space) h8019 fact3714
+  exact h8018
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3716 : NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8020 : ((NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (NormalSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (NormalSpace TopologyByExample.Balogh.Space))
+  have h8015 : NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (NormalSpace (OnePoint (TopologyByExample.ThomasPlank))) (NormalSpace TopologyByExample.Balogh.Space) h8020 fact3713 fact3715
+  exact h8015
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3717 : NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8021 : ((NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8014 : NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (NormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8021 fact3689 fact3716
+  exact h8014
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3718 : ¬(CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) := by
+  have h8025 : (((CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (NormalSpace TopologyByExample.ThomasPlank))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-not-completely-normal» (X := X) : ((CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) → (NormalSpace TopologyByExample.ThomasPlank)))
+  have h8024 : ¬(CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) := propLogic20 (CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) (NormalSpace TopologyByExample.ThomasPlank) h8025 fact2932
+  exact h8024
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3719 : ¬(CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8026 : ((CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (CompletelyNormalSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (CompletelyNormalSpace TopologyByExample.Balogh.Space))
+  have h8023 : ¬(CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic4 (CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (CompletelyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) (CompletelyNormalSpace TopologyByExample.Balogh.Space) h8026 fact3718
+  exact h8023
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3720 : ¬(CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8027 : ((CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (CompletelyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (CompletelyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8022 : ¬(CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic23 (CompletelyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (CompletelyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8027 fact3719
+  exact h8022
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3721 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) := TopologyByExample.Balogh.not_countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3722 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) := by
+  have h8032 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space)
+  have h8031 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) h8032 fact3721
+  exact h8031
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3723 : ¬(PerfectlyNormalSpace TopologyByExample.Balogh.Space) := by
+  have h8033 : (PerfectlyNormalSpace TopologyByExample.Balogh.Space) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space)
+  have h8030 : ¬(PerfectlyNormalSpace TopologyByExample.Balogh.Space) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Space) (PerfectlyNormalSpace TopologyByExample.Balogh.Space) h8033 fact3722
+  exact h8030
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3724 : ¬(PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8034 : ((PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (PerfectlyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (PerfectlyNormalSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (PerfectlyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (PerfectlyNormalSpace TopologyByExample.Balogh.Space))
+  have h8029 : ¬(PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic2 (PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (PerfectlyNormalSpace (OnePoint (TopologyByExample.ThomasPlank))) (PerfectlyNormalSpace TopologyByExample.Balogh.Space) h8034 fact3723
+  exact h8029
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3725 : ¬(PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8035 : ((PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (PerfectlyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (PerfectlyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8028 : ¬(PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic23 (PerfectlyNormalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (PerfectlyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8035 fact3724
+  exact h8028
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3726 : ¬(PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8037 : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+  have h8039 : Nonempty TopologyByExample.Balogh.Space := inferInstance
+  let : Nonempty TopologyByExample.Balogh.Space := h8039
+  have h8038 : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := inferInstance
+  have h8040 : (((PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False)) := by
+    clear * - h8037 h8038
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    let : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := h8037
+    let : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := h8038
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False))
+  have h8036 : ¬(PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic11 (PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8040
+  exact h8036
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3727 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8042 : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+  have h8044 : Nonempty TopologyByExample.Balogh.Space := inferInstance
+  let : Nonempty TopologyByExample.Balogh.Space := h8044
+  have h8043 : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := inferInstance
+  have h8045 : (((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False)) := by
+    clear * - h8042 h8043
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    let : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := h8042
+    let : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := h8043
+    exact («conditional_rule.sum-not-path-connected» (X := X) (Y := Y) : ((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False))
+  have h8041 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic11 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8045
+  exact h8041
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3728 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8047 : (TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8046 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic5 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8047 fact3727
+  exact h8046
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3729 : TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h8051 : (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) → (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : T1Space TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8050 : TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := propLogic44 (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) (T1Space TopologyByExample.StationaryGraph.SpaceNotTS) (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8051 fact3672 fact3680
+  exact h8050
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3730 : ¬(TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := TopologyByExample.StationaryGraph.SpaceNotTS.not_totallySeparatedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3731 : ¬(ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8054 : (ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) → (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) → (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : T2Space TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8053 : ¬(ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic10 (ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) (T2Space TopologyByExample.StationaryGraph.SpaceNotTS) (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8054 fact3679 fact3730
+  exact h8053
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3732 : ¬(DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8055 : (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) → (ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.discrete-implies-extremally-disconnected» (X := X) : ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8052 : ¬(DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic5 (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) (ExtremallyDisconnected TopologyByExample.StationaryGraph.SpaceNotTS) h8055 fact3731
+  exact h8052
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3733 : ¬(LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8056 : (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8049 : ¬(LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic19 (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8056 fact3729 fact3732
+  exact h8049
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3734 : ¬(LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8057 : ((LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (LocallyConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (LocallyConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8048 : ¬(LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (LocallyConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8057 fact3733
+  exact h8048
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3735 : ¬(LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8060 : (LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8059 : ¬(LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic3 (LocallyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) (LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8060 fact3733
+  exact h8059
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3736 : ¬(LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8061 : ((LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (LocallyPathConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (LocallyPathConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8058 : ¬(LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (LocallyPathConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (LocallyPathConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8061 fact3735
+  exact h8058
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3737 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8064 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8063 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic19 (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8064 fact3672 fact3732
+  exact h8063
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3738 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8065 : ((TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.LocallyArcConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.LocallyArcConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8062 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (TopologyByExample.LocallyArcConnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8065 fact3737
+  exact h8062
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3739 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8067 : (TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → (PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))
+    intro h1
+    let : TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8066 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic5 (TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8067 fact3726
+  exact h8066
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3740 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8069 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))
+    intro h1
+    let : TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := h1
+    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8068 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic3 (TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8069 fact3739
+  exact h8068
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3741 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8071 : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+  have h8073 : Nonempty TopologyByExample.Balogh.Space := inferInstance
+  let : Nonempty TopologyByExample.Balogh.Space := h8073
+  have h8072 : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := inferInstance
+  have h8074 : (((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False)) := by
+    clear * - h8071 h8072
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    let : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS := h8071
+    let : Nonempty ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := h8072
+    exact («conditional_rule.sum-not-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) → False))
+  have h8070 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic11 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) h8074
+  exact h8070
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3742 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := by
+  have h8077 : (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8076 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS := propLogic8 (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8077 fact3729
+  exact h8076
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3743 : TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h8082 : ((TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.ThomasPlank)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ThomasPlank
+    exact («conditional_rule.one-point-compactification-scattered» (X := X) : (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.ThomasPlank))
+  have h8081 : TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic75 (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.ScatteredSpace TopologyByExample.ThomasPlank) h8082 fact2902
+  exact h8081
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3744 : TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h8083 : (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) → (T1Space (OnePoint (TopologyByExample.ThomasPlank))) → (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank)) := h1
+    let : T1Space (OnePoint (TopologyByExample.ThomasPlank)) := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)))
+  have h8080 : TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic44 (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) (T1Space (OnePoint (TopologyByExample.ThomasPlank))) (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) h8083 fact3743 fact3681
+  exact h8080
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3745 : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)) := by
+  have h8084 : (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) → (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    intro h1
+    let : TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)) := h1
+    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)))
+  have h8079 : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank)) := propLogic8 (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) h8084 fact3744
+  exact h8079
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3746 : TotallyDisconnectedSpace TopologyByExample.Balogh.Space := by
+  have h8087 : (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space) → (T1Space TopologyByExample.Balogh.Space) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space := h1
+    let : T1Space TopologyByExample.Balogh.Space := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.Balogh.Space)
+  have h8086 : TotallyDisconnectedSpace TopologyByExample.Balogh.Space := propLogic44 (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space) (T1Space TopologyByExample.Balogh.Space) (TotallyDisconnectedSpace TopologyByExample.Balogh.Space) h8087 fact3675 fact3683
+  exact h8086
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3747 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space := by
+  have h8088 : (TotallyDisconnectedSpace TopologyByExample.Balogh.Space) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Space
+    intro h1
+    let : TotallyDisconnectedSpace TopologyByExample.Balogh.Space := h1
+    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space)
+  have h8085 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space := propLogic8 (TotallyDisconnectedSpace TopologyByExample.Balogh.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space) h8088 fact3746
+  exact h8085
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3748 : TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8089 : ((TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space))
+  have h8078 : TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Space) h8089 fact3745 fact3747
+  exact h8078
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3749 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8090 : ((TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8075 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8090 fact3742 fact3748
+  exact h8075
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3750 : TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8093 : ((TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TotallyDisconnectedSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TotallyDisconnectedSpace TopologyByExample.Balogh.Space))
+  have h8092 : TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TotallyDisconnectedSpace (OnePoint (TopologyByExample.ThomasPlank))) (TotallyDisconnectedSpace TopologyByExample.Balogh.Space) h8093 fact3744 fact3746
+  exact h8092
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3751 : TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8094 : ((TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8091 : TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (TotallyDisconnectedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TotallyDisconnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8094 fact3729 fact3750
+  exact h8091
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3752 : ¬(TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8096 : ((TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TotallySeparatedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TotallySeparatedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8095 : ¬(TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (TotallySeparatedSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8096 fact3730
+  exact h8095
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3753 : ¬(ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8099 : (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) → (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : T0Space TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8098 : ¬(ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic16 (T0Space TopologyByExample.StationaryGraph.SpaceNotTS) (TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8099 fact3673 fact3730
+  exact h8098
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3754 : ¬(ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8100 : ((ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (ZeroDimensionalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (ZeroDimensionalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8097 : ¬(ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (ZeroDimensionalSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8100 fact3753
+  exact h8097
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3755 : TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := by
+  have h8103 : ((TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space))
+  have h8102 : TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)) := propLogic13 (TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.ScatteredSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space) h8103 fact3743 fact3675
+  exact h8102
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3756 : TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8104 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8101 : TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic103 (TopologyByExample.ScatteredSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8104 fact3672 fact3755
+  exact h8101
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3757 : ¬(DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8106 : ((DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (DiscreteTopology ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-discrete» (X := X) (Y := Y) : (DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (DiscreteTopology ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8105 : ¬(DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (DiscreteTopology ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (DiscreteTopology TopologyByExample.StationaryGraph.SpaceNotTS) h8106 fact3732
+  exact h8105
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3758 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8109 : (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS := h2
+    exact («conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8108 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic7 (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS) (ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8109 fact3672 fact3753
+  exact h8108
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3759 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8110 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologicalSpace.MetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologicalSpace.MetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8107 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (TopologicalSpace.MetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8110 fact3758
+  exact h8107
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3760 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+  have h8113 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) → (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS)
+  have h8112 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) (TopologicalSpace.MetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8113 fact3758
+  exact h8112
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3761 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8114 : ((TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8111 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic24 (TopologicalSpace.IsCompletelyMetrizableSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8114 fact3760
+  exact h8111
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3762 : ¬(TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := by
+  have h8117 : ((TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space)) := by
+    clear * - 
+    let X : Type _ := OnePoint (TopologyByExample.ThomasPlank)
+    let Y : Type _ := TopologyByExample.Balogh.Space
+    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace (OnePoint (TopologyByExample.ThomasPlank))) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space))
+  have h8116 : ¬(TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) := propLogic2 (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.CountablyMetacompactSpace (OnePoint (TopologyByExample.ThomasPlank))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) h8117 fact3721
+  exact h8116
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3763 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+  have h8118 : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.StationaryGraph.SpaceNotTS
+    let Y : Type _ := (OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)
+    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))
+  have h8115 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) := propLogic23 (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) h8118 fact3762
+  exact h8115
 -- 0000000000100100000000000001: product(cofinite-naturals, double-pointed-reals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -41493,4 +42412,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow904 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134234111 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.CountableBouquet) (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))), inferInstance, realises904⟩
+-- 1111111100000000000110010000: sum(stationary-graph-double-quotient, sum(one-point-compactification(thomas-plank), balogh-dowker))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness911 : (T0Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (T1Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (T2Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (T25Space ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (RegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (CompletelyRegularSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (NormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (TotallyDisconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ∧ (¬(DiscreteTopology ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) := ⟨fact3678, fact3685, fact3688, fact3699, fact3705, fact3710, fact3712, fact3717, fact3720, fact3725, fact3726, fact3727, fact3728, fact3734, fact3736, fact3738, fact3739, fact3740, fact3741, fact3749, fact3751, fact3752, fact3754, fact3756, fact3757, fact3759, fact3761, fact3763⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises911 : Core.studyRow ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) = (fun i ↦ (9961727 : Nat).testBit i.val) :=
+  Core.mk_realises 9961727 (dec_true fact3678) (dec_true fact3685) (dec_true fact3688) (dec_true fact3699) (dec_true fact3705) (dec_true fact3710) (dec_true fact3712) (dec_true fact3717) (dec_false fact3720) (dec_false fact3725) (dec_false fact3726) (dec_false fact3727) (dec_false fact3728) (dec_false fact3734) (dec_false fact3736) (dec_false fact3738) (dec_false fact3739) (dec_false fact3740) (dec_false fact3741) (dec_true fact3749) (dec_true fact3751) (dec_false fact3752) (dec_false fact3754) (dec_true fact3756) (dec_false fact3757) (dec_false fact3759) (dec_false fact3761) (dec_false fact3763)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow911 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (9961727 : Nat).testBit i.val) :=
+  ⟨((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))), inferInstance, realises911⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard02

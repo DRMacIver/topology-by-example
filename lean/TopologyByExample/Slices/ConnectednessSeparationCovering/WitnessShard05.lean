@@ -88,6 +88,7 @@ public import TopologyByExample.Spaces.RudinStatements
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonScattered
+public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -115,6 +116,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
+public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -178,6 +180,9 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTopology
+public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
@@ -39099,6 +39104,288 @@ theorem fact3547 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByEx
     exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Space) ⊕ (ℝ × ℝ))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) ∧ (TopologyByExample.CountablyMetacompactSpace (ℝ × ℝ)))
   have h7690 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Space) ⊕ (ℝ × ℝ))) := propLogic4 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Space) ⊕ (ℝ × ℝ))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) (TopologyByExample.CountablyMetacompactSpace (ℝ × ℝ)) h7691 fact3438
   exact h7690
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3548 : T25Space TopologyByExample.SwingleScottGlobal := TopologyByExample.SwingleScottGlobal.t25Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3549 : T2Space TopologyByExample.SwingleScottGlobal := by
+  have h7695 : (T25Space TopologyByExample.SwingleScottGlobal) → (T2Space TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : T25Space TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.SwingleScottGlobal)
+  have h7694 : T2Space TopologyByExample.SwingleScottGlobal := propLogic6 (T2Space TopologyByExample.SwingleScottGlobal) (T25Space TopologyByExample.SwingleScottGlobal) h7695 fact3548
+  exact h7694
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3550 : T1Space TopologyByExample.SwingleScottGlobal := by
+  have h7696 : (T2Space TopologyByExample.SwingleScottGlobal) → (T1Space TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : T2Space TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.SwingleScottGlobal)
+  have h7693 : T1Space TopologyByExample.SwingleScottGlobal := propLogic6 (T1Space TopologyByExample.SwingleScottGlobal) (T2Space TopologyByExample.SwingleScottGlobal) h7696 fact3549
+  exact h7693
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3551 : T0Space TopologyByExample.SwingleScottGlobal := by
+  have h7697 : (T1Space TopologyByExample.SwingleScottGlobal) → (T0Space TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : T1Space TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.SwingleScottGlobal)
+  have h7692 : T0Space TopologyByExample.SwingleScottGlobal := propLogic6 (T0Space TopologyByExample.SwingleScottGlobal) (T1Space TopologyByExample.SwingleScottGlobal) h7697 fact3550
+  exact h7692
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3552 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal) := TopologyByExample.SwingleScottGlobal.not_functionallyHausdorffSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3553 : ¬(RegularSpace TopologyByExample.SwingleScottGlobal) := TopologyByExample.SwingleScottGlobal.not_regularSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3554 : ¬(CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7699 : (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) → (RegularSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.SwingleScottGlobal)
+  have h7698 : ¬(CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) (RegularSpace TopologyByExample.SwingleScottGlobal) h7699 fact3553
+  exact h7698
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3555 : R0Space TopologyByExample.SwingleScottGlobal := by
+  have h7702 : (T1Space TopologyByExample.SwingleScottGlobal) → (R0Space TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : T1Space TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.SwingleScottGlobal)
+  have h7701 : R0Space TopologyByExample.SwingleScottGlobal := propLogic6 (R0Space TopologyByExample.SwingleScottGlobal) (T1Space TopologyByExample.SwingleScottGlobal) h7702 fact3550
+  exact h7701
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3556 : ¬(NormalSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7703 : (NormalSpace TopologyByExample.SwingleScottGlobal) → (R0Space TopologyByExample.SwingleScottGlobal) → (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : NormalSpace TopologyByExample.SwingleScottGlobal := h1
+    let : R0Space TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.SwingleScottGlobal)
+  have h7700 : ¬(NormalSpace TopologyByExample.SwingleScottGlobal) := propLogic19 (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) (NormalSpace TopologyByExample.SwingleScottGlobal) (R0Space TopologyByExample.SwingleScottGlobal) h7703 fact3555 fact3554
+  exact h7700
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3557 : ¬(CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7705 : (CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) → (NormalSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.SwingleScottGlobal)
+  have h7704 : ¬(CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) (NormalSpace TopologyByExample.SwingleScottGlobal) h7705 fact3556
+  exact h7704
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3558 : ¬(PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7707 : (PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal) → (CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.SwingleScottGlobal)
+  have h7706 : ¬(PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal) := propLogic3 (CompletelyNormalSpace TopologyByExample.SwingleScottGlobal) (PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal) h7707 fact3557
+  exact h7706
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3559 : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := TopologyByExample.SwingleScottGlobal.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3560 : PreconnectedSpace TopologyByExample.SwingleScottGlobal := by
+  have h7709 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) → (PreconnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7708 : PreconnectedSpace TopologyByExample.SwingleScottGlobal := propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) (PreconnectedSpace TopologyByExample.SwingleScottGlobal) h7709 fact3559
+  exact h7708
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3561 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) := TopologyByExample.SwingleScottGlobal.not_stronglyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3562 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7711 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7710 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) h7711 fact3559 fact3561
+  exact h7710
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3563 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7713 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7712 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal) h7713 fact3562
+  exact h7712
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3564 : ¬(LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7715 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) → (LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    let : LocallyConnectedSpace TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7714 : ¬(LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) (LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) h7715 fact3559 fact3561
+  exact h7714
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3565 : ¬(LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7717 : (LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) → (LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7716 : ¬(LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic3 (LocallyConnectedSpace TopologyByExample.SwingleScottGlobal) (LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) h7717 fact3564
+  exact h7716
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3566 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7719 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal) → (LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7718 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal) (LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal) h7719 fact3565
+  exact h7718
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3567 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal) := TopologyByExample.SwingleScottGlobal.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3568 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal := by
+  have h7721 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) → (T2Space TopologyByExample.SwingleScottGlobal) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    let : T2Space TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7720 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal := propLogic44 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) (T2Space TopologyByExample.SwingleScottGlobal) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal) h7721 fact3559 fact3549
+  exact h7720
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3569 : ¬(Subsingleton TopologyByExample.SwingleScottGlobal) := by
+  have h7724 : Nonempty TopologyByExample.SwingleScottGlobal := TopologyByExample.SwingleScottGlobal.nonempty
+  have h7725 : (Subsingleton TopologyByExample.SwingleScottGlobal) → (TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal) := by
+    clear * - h7724
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    let : Nonempty TopologyByExample.SwingleScottGlobal := h7724
+    intro h1
+    let : Subsingleton TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal)
+  have h7723 : ¬(Subsingleton TopologyByExample.SwingleScottGlobal) := propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal) (Subsingleton TopologyByExample.SwingleScottGlobal) h7725 fact3567
+  exact h7723
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3570 : ¬(TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7726 : (PreconnectedSpace TopologyByExample.SwingleScottGlobal) → (TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal) → (Subsingleton TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    let : TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.SwingleScottGlobal)
+  have h7722 : ¬(TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal) := propLogic0 (PreconnectedSpace TopologyByExample.SwingleScottGlobal) (Subsingleton TopologyByExample.SwingleScottGlobal) (TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal) h7726 fact3560 fact3569
+  exact h7722
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3571 : ¬(TotallySeparatedSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7728 : (TotallySeparatedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.totally-separated-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal)
+  have h7727 : ¬(TotallySeparatedSpace TopologyByExample.SwingleScottGlobal) := propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal) (TotallySeparatedSpace TopologyByExample.SwingleScottGlobal) h7728 fact3552
+  exact h7727
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3572 : ¬(ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7730 : (ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal) → (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.SwingleScottGlobal)
+  have h7729 : ¬(ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal) := propLogic3 (CompletelyRegularSpace TopologyByExample.SwingleScottGlobal) (ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal) h7730 fact3554
+  exact h7729
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3573 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7732 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal := h2
+    exact («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal)
+  have h7731 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) h7732 fact3559 fact3561
+  exact h7731
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3574 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7735 : (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) → (RegularSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.SwingleScottGlobal)
+  have h7734 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) (RegularSpace TopologyByExample.SwingleScottGlobal) h7735 fact3553
+  exact h7734
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3575 : ¬(DiscreteTopology TopologyByExample.SwingleScottGlobal) := by
+  have h7736 : (DiscreteTopology TopologyByExample.SwingleScottGlobal) → (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : DiscreteTopology TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal)
+  have h7733 : ¬(DiscreteTopology TopologyByExample.SwingleScottGlobal) := propLogic5 (DiscreteTopology TopologyByExample.SwingleScottGlobal) (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) h7736 fact3574
+  exact h7733
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3576 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal) := by
+  have h7738 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal) → (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleScottGlobal
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal)
+  have h7737 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal) (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal) h7738 fact3574
+  exact h7737
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3577 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleScottGlobal := TopologyByExample.SwingleScottGlobal.countablyMetacompactSpace
 -- 0000000000110110001000000000: closed-extension(odd-even)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -39783,4 +40070,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow884 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (511 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.Balogh.Space) ⊕ (ℝ × ℝ)), inferInstance, realises884⟩
+-- 1111000000100000100100000001: swingle-scott-global
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness908 : (T0Space TopologyByExample.SwingleScottGlobal) ∧ (T1Space TopologyByExample.SwingleScottGlobal) ∧ (T2Space TopologyByExample.SwingleScottGlobal) ∧ (T25Space TopologyByExample.SwingleScottGlobal) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(RegularSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(CompletelyRegularSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(NormalSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(CompletelyNormalSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.SwingleScottGlobal)) ∧ (PreconnectedSpace TopologyByExample.SwingleScottGlobal) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(LocallyConnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleScottGlobal) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(TotallySeparatedSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(DiscreteTopology TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleScottGlobal)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleScottGlobal)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleScottGlobal) := ⟨fact3551, fact3550, fact3549, fact3548, fact3552, fact3553, fact3554, fact3556, fact3557, fact3558, fact3560, fact3562, fact3563, fact3564, fact3565, fact3566, fact3559, fact3567, fact3561, fact3568, fact3570, fact3571, fact3572, fact3573, fact3575, fact3574, fact3576, fact3577⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises908 : Core.studyRow (TopologyByExample.SwingleScottGlobal) = (fun i ↦ (134808591 : Nat).testBit i.val) :=
+  Core.mk_realises 134808591 (dec_true fact3551) (dec_true fact3550) (dec_true fact3549) (dec_true fact3548) (dec_false fact3552) (dec_false fact3553) (dec_false fact3554) (dec_false fact3556) (dec_false fact3557) (dec_false fact3558) (dec_true fact3560) (dec_false fact3562) (dec_false fact3563) (dec_false fact3564) (dec_false fact3565) (dec_false fact3566) (dec_true fact3559) (dec_false fact3567) (dec_false fact3561) (dec_true fact3568) (dec_false fact3570) (dec_false fact3571) (dec_false fact3572) (dec_false fact3573) (dec_false fact3575) (dec_false fact3574) (dec_false fact3576) (dec_true fact3577)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow908 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134808591 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.SwingleScottGlobal), inferInstance, realises908⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard05

@@ -88,6 +88,7 @@ public import TopologyByExample.Spaces.RudinBernsteinSpace
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SolomonVariantDouble
+public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -119,6 +120,7 @@ public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -177,6 +179,9 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTopology
+public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
@@ -36619,6 +36624,310 @@ theorem fact3215 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExamp
     exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space))
   have h7354 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) h7359 fact3214 fact3214
   exact h7354
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3216 : T2Space TopologyByExample.SwingleArensLocal := TopologyByExample.SwingleArensLocal.t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3217 : T1Space TopologyByExample.SwingleArensLocal := by
+  have h7362 : (T2Space TopologyByExample.SwingleArensLocal) → (T1Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : T2Space TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.SwingleArensLocal)
+  have h7361 : T1Space TopologyByExample.SwingleArensLocal := propLogic6 (T1Space TopologyByExample.SwingleArensLocal) (T2Space TopologyByExample.SwingleArensLocal) h7362 fact3216
+  exact h7361
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3218 : T0Space TopologyByExample.SwingleArensLocal := by
+  have h7363 : (T1Space TopologyByExample.SwingleArensLocal) → (T0Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : T1Space TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.SwingleArensLocal)
+  have h7360 : T0Space TopologyByExample.SwingleArensLocal := propLogic6 (T0Space TopologyByExample.SwingleArensLocal) (T1Space TopologyByExample.SwingleArensLocal) h7363 fact3217
+  exact h7360
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3219 : ¬(T25Space TopologyByExample.SwingleArensLocal) := TopologyByExample.SwingleArensLocal.not_t25Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3220 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) := by
+  have h7365 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) → (T25Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.SwingleArensLocal)
+  have h7364 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) (T25Space TopologyByExample.SwingleArensLocal) h7365 fact3219
+  exact h7364
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3221 : ¬(RegularSpace TopologyByExample.SwingleArensLocal) := by
+  have h7367 : (T0Space TopologyByExample.SwingleArensLocal) → (RegularSpace TopologyByExample.SwingleArensLocal) → (T25Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : T0Space TopologyByExample.SwingleArensLocal := h1
+    let : RegularSpace TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.SwingleArensLocal)
+  have h7366 : ¬(RegularSpace TopologyByExample.SwingleArensLocal) := propLogic7 (RegularSpace TopologyByExample.SwingleArensLocal) (T0Space TopologyByExample.SwingleArensLocal) (T25Space TopologyByExample.SwingleArensLocal) h7367 fact3218 fact3219
+  exact h7366
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3222 : ¬(CompletelyRegularSpace TopologyByExample.SwingleArensLocal) := by
+  have h7369 : (CompletelyRegularSpace TopologyByExample.SwingleArensLocal) → (T0Space TopologyByExample.SwingleArensLocal) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.SwingleArensLocal := h1
+    let : T0Space TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal)
+  have h7368 : ¬(CompletelyRegularSpace TopologyByExample.SwingleArensLocal) := propLogic29 (CompletelyRegularSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal) (T0Space TopologyByExample.SwingleArensLocal) h7369 fact3218 fact3220
+  exact h7368
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3223 : R0Space TopologyByExample.SwingleArensLocal := by
+  have h7372 : (T1Space TopologyByExample.SwingleArensLocal) → (R0Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : T1Space TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.SwingleArensLocal)
+  have h7371 : R0Space TopologyByExample.SwingleArensLocal := propLogic6 (R0Space TopologyByExample.SwingleArensLocal) (T1Space TopologyByExample.SwingleArensLocal) h7372 fact3217
+  exact h7371
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3224 : ¬(NormalSpace TopologyByExample.SwingleArensLocal) := by
+  have h7373 : (NormalSpace TopologyByExample.SwingleArensLocal) → (R0Space TopologyByExample.SwingleArensLocal) → (CompletelyRegularSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : NormalSpace TopologyByExample.SwingleArensLocal := h1
+    let : R0Space TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.SwingleArensLocal)
+  have h7370 : ¬(NormalSpace TopologyByExample.SwingleArensLocal) := propLogic19 (CompletelyRegularSpace TopologyByExample.SwingleArensLocal) (NormalSpace TopologyByExample.SwingleArensLocal) (R0Space TopologyByExample.SwingleArensLocal) h7373 fact3223 fact3222
+  exact h7370
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3225 : ¬(CompletelyNormalSpace TopologyByExample.SwingleArensLocal) := by
+  have h7375 : (CompletelyNormalSpace TopologyByExample.SwingleArensLocal) → (NormalSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.SwingleArensLocal)
+  have h7374 : ¬(CompletelyNormalSpace TopologyByExample.SwingleArensLocal) := propLogic5 (CompletelyNormalSpace TopologyByExample.SwingleArensLocal) (NormalSpace TopologyByExample.SwingleArensLocal) h7375 fact3224
+  exact h7374
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3226 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal) := TopologyByExample.SwingleArensLocal.not_countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3227 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) := by
+  have h7378 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal)
+  have h7377 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) h7378 fact3226
+  exact h7377
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3228 : ¬(PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) := by
+  have h7379 : (PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal)
+  have h7376 : ¬(PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.SwingleArensLocal) (PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) h7379 fact3227
+  exact h7376
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3229 : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := TopologyByExample.SwingleArensLocal.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3230 : PreconnectedSpace TopologyByExample.SwingleArensLocal := by
+  have h7381 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) → (PreconnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7380 : PreconnectedSpace TopologyByExample.SwingleArensLocal := propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) (PreconnectedSpace TopologyByExample.SwingleArensLocal) h7381 fact3229
+  exact h7380
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3231 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) := TopologyByExample.SwingleArensLocal.not_stronglyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3232 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7383 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7382 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) h7383 fact3229 fact3231
+  exact h7382
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3233 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7385 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7384 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal) h7385 fact3232
+  exact h7384
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3234 : ¬(LocallyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7387 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) → (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    let : LocallyConnectedSpace TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7386 : ¬(LocallyConnectedSpace TopologyByExample.SwingleArensLocal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) h7387 fact3229 fact3231
+  exact h7386
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3235 : ¬(LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7389 : (LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) → (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7388 : ¬(LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) := propLogic3 (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) (LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) h7389 fact3234
+  exact h7388
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3236 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7391 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal) → (LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7390 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal) (LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal) h7391 fact3235
+  exact h7390
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3237 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal) := TopologyByExample.SwingleArensLocal.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3238 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal := by
+  have h7393 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) → (T2Space TopologyByExample.SwingleArensLocal) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    let : T2Space TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7392 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal := propLogic44 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) (T2Space TopologyByExample.SwingleArensLocal) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal) h7393 fact3229 fact3216
+  exact h7392
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3239 : ¬(Subsingleton TopologyByExample.SwingleArensLocal) := by
+  have h7396 : Nonempty TopologyByExample.SwingleArensLocal := TopologyByExample.SwingleArensLocal.nonempty
+  have h7397 : (Subsingleton TopologyByExample.SwingleArensLocal) → (TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal) := by
+    clear * - h7396
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    let : Nonempty TopologyByExample.SwingleArensLocal := h7396
+    intro h1
+    let : Subsingleton TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal)
+  have h7395 : ¬(Subsingleton TopologyByExample.SwingleArensLocal) := propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal) (Subsingleton TopologyByExample.SwingleArensLocal) h7397 fact3237
+  exact h7395
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3240 : ¬(TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7398 : (PreconnectedSpace TopologyByExample.SwingleArensLocal) → (TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal) → (Subsingleton TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    let : TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.SwingleArensLocal)
+  have h7394 : ¬(TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal) := propLogic0 (PreconnectedSpace TopologyByExample.SwingleArensLocal) (Subsingleton TopologyByExample.SwingleArensLocal) (TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal) h7398 fact3230 fact3239
+  exact h7394
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3241 : ¬(TotallySeparatedSpace TopologyByExample.SwingleArensLocal) := by
+  have h7400 : (TotallySeparatedSpace TopologyByExample.SwingleArensLocal) → (T25Space TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.totally-separated-implies-urysohn» (X := X) : T25Space TopologyByExample.SwingleArensLocal)
+  have h7399 : ¬(TotallySeparatedSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TotallySeparatedSpace TopologyByExample.SwingleArensLocal) (T25Space TopologyByExample.SwingleArensLocal) h7400 fact3219
+  exact h7399
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3242 : ¬(ZeroDimensionalSpace TopologyByExample.SwingleArensLocal) := by
+  have h7402 : (ZeroDimensionalSpace TopologyByExample.SwingleArensLocal) → (T0Space TopologyByExample.SwingleArensLocal) → (TotallySeparatedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : ZeroDimensionalSpace TopologyByExample.SwingleArensLocal := h1
+    let : T0Space TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.SwingleArensLocal)
+  have h7401 : ¬(ZeroDimensionalSpace TopologyByExample.SwingleArensLocal) := propLogic16 (T0Space TopologyByExample.SwingleArensLocal) (TotallySeparatedSpace TopologyByExample.SwingleArensLocal) (ZeroDimensionalSpace TopologyByExample.SwingleArensLocal) h7402 fact3218 fact3241
+  exact h7401
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3243 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal) := by
+  have h7404 : (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal := h2
+    exact («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7403 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) h7404 fact3229 fact3231
+  exact h7403
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3244 : ¬(DiscreteTopology TopologyByExample.SwingleArensLocal) := by
+  have h7406 : (DiscreteTopology TopologyByExample.SwingleArensLocal) → (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : DiscreteTopology TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.discrete-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.SwingleArensLocal)
+  have h7405 : ¬(DiscreteTopology TopologyByExample.SwingleArensLocal) := propLogic5 (DiscreteTopology TopologyByExample.SwingleArensLocal) (LocallyConnectedSpace TopologyByExample.SwingleArensLocal) h7406 fact3234
+  exact h7405
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3245 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) := by
+  have h7408 : (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) → (PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.SwingleArensLocal)
+  have h7407 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) (PerfectlyNormalSpace TopologyByExample.SwingleArensLocal) h7408 fact3228
+  exact h7407
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3246 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal) := by
+  have h7410 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal) → (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SwingleArensLocal
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal)
+  have h7409 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal) (TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal) h7410 fact3245
+  exact h7409
 -- 0000000000000000000000000001: product(odd-even, opc-rationals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -37267,4 +37576,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow901 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134751231 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)), inferInstance, realises901⟩
+-- 1110000000100000100100000000: swingle-arens-local
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness905 : (T0Space TopologyByExample.SwingleArensLocal) ∧ (T1Space TopologyByExample.SwingleArensLocal) ∧ (T2Space TopologyByExample.SwingleArensLocal) ∧ (¬(T25Space TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(RegularSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(CompletelyRegularSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(NormalSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(CompletelyNormalSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.SwingleArensLocal)) ∧ (PreconnectedSpace TopologyByExample.SwingleArensLocal) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(LocallyConnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SwingleArensLocal) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TotallySeparatedSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(DiscreteTopology TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SwingleArensLocal)) ∧ (¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal)) := ⟨fact3218, fact3217, fact3216, fact3219, fact3220, fact3221, fact3222, fact3224, fact3225, fact3228, fact3230, fact3232, fact3233, fact3234, fact3235, fact3236, fact3229, fact3237, fact3231, fact3238, fact3240, fact3241, fact3242, fact3243, fact3244, fact3245, fact3246, fact3226⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises905 : Core.studyRow (TopologyByExample.SwingleArensLocal) = (fun i ↦ (590855 : Nat).testBit i.val) :=
+  Core.mk_realises 590855 (dec_true fact3218) (dec_true fact3217) (dec_true fact3216) (dec_false fact3219) (dec_false fact3220) (dec_false fact3221) (dec_false fact3222) (dec_false fact3224) (dec_false fact3225) (dec_false fact3228) (dec_true fact3230) (dec_false fact3232) (dec_false fact3233) (dec_false fact3234) (dec_false fact3235) (dec_false fact3236) (dec_true fact3229) (dec_false fact3237) (dec_false fact3231) (dec_true fact3238) (dec_false fact3240) (dec_false fact3241) (dec_false fact3242) (dec_false fact3243) (dec_false fact3244) (dec_false fact3245) (dec_false fact3246) (dec_false fact3226)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow905 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (590855 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.SwingleArensLocal), inferInstance, realises905⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard03

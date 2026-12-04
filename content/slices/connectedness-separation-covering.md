@@ -92,21 +92,21 @@ sparse:
   - recipe: miller-nyikos-cantor-blowup
     axioms:
     - diamond
-  - recipe: miller-nyikos-corkscrew-blowup
+  - recipe: miller-power-corkscrew-blowup
     axioms:
-    - diamond
-  - recipe: miller-nyikos-deleted-corkscrew-blowup
+    - ch
+  - recipe: miller-power-deleted-corkscrew-blowup
     axioms:
-    - diamond
+    - ch
   - recipe: miller-nyikos-non-urysohn-blowup
     axioms:
     - diamond
   - recipe: miller-nyikos-rational-k-blowup
     axioms:
     - diamond
-  - recipe: miller-nyikos-sorgenfrey-blowup
+  - recipe: miller-power-sorgenfrey-blowup
     axioms:
-    - diamond
+    - ch
   - recipe: miller-nyikos-two-limit-blowup
     axioms:
     - diamond
@@ -413,8 +413,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 905 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 905 and 934.
+In ZFC, 915 of the 934 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 915 and 934.
 
 Two of these combinations differ only in countable metacompactness. The ultrafilter
 attachment of the punctured Knaster–Kuratowski fan
@@ -436,21 +436,33 @@ countable metacompactness holds despite the failure of a clopen base. Its
 [double](../spaces/double-solomon-repeated-isolated-levels/index.md) has two points that no
 clopen set separates.
 
-Twenty-nine further candidate combinations have conditional examples.
-Under [the diamond principle](../axioms/diamond.md), nineteen are realised by
-normal scattered spaces without a clopen base and by dispersion-free biconnected spaces.
-Under [the continuum hypothesis](../axioms/ch.md), ten are realised by dispersion-free
+The [local](../spaces/swingle-power-local/index.md) and
+[global](../spaces/swingle-power-global/index.md) refinements of the Swingle graph with a power fibre
+are both biconnected and have no dispersion point. The global refinement is countably metacompact,
+and the local refinement contains a closed copy of the continuum power of the discrete naturals.
+For scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
+of a stationary graph preserves total separation, while collapsing
+[both fibres to distinct points](../spaces/stationary-graph-double-quotient/index.md)
+produces two points that no clopen set separates. The disjoint sum of either quotient with the
+one-point compactification of the [Thomas plank](../spaces/thomas-plank/index.md) is normal,
+scattered and countably metacompact, and fails hereditary normality. Adding
+[Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
+examples that fail countable metacompactness.
+
+Nineteen further candidate combinations have conditional examples.
+For nine of them, the weakest assumption used here is [the diamond principle](../axioms/diamond.md).
+Their examples are normal scattered spaces without a clopen base or dispersion-free biconnected spaces.
+Ten have examples under [the continuum hypothesis](../axioms/ch.md), all dispersion-free
 biconnected spaces, including a [completely metrizable example](../spaces/complete-metric-biconnected-space/index.md).
 The four combinations realised by the [normal binary Souslin tree](../axioms/binary-souslin-tree.md)
 constructions also have examples in ZFC. A combination with both kinds of example
-is counted once, among the 905 realised in ZFC.
+is counted once, among the 915 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 934 candidate combinations is realised either in ZFC (905 combinations) or under
-an explicit set-theoretic assumption beyond ZFC (29 combinations). No candidate combination remains
-unresolved, though removing the additional set-theoretic assumptions for the 29 conditional
-combinations — or establishing their independence from ZFC — remains open.
+Of the 934 candidate combinations, 915 have examples in ZFC. The other 19 have conditional
+examples. For these 19, the classification leaves open whether ZFC settles the existence of
+a witness.
