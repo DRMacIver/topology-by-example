@@ -340,5 +340,30 @@ Stone space is nonmetrizable. The argument supplies no Polish
 space with the same full clopen traces. Arranging that additional
 topological structure remains essential to the conjecture.
 
+## 8. A further obstruction for forest diagrams
+
+The [null-path analysis](conjecture-5-null-paths.md) now rules out another
+class of metrizable realizations. Suppose the actual endpoint points are
+dense, the labelled graph is a forest, all cuts from H have continuous
+potentials, and only constant continuous functions have zero cut. If a
+finite collection of graph components already has dense endpoint union,
+there is a nonzero continuous cut supported on at most two original edges.
+Thus such a realization cannot have a Fin-free cut image. Distinct endpoint
+points may represent the same clopen-quasicomponent vertex; the vertex
+quotient need not be metrizable.
+
+The proof studies coordinatewise limits of finite edge supports whose
+pairings with every member of H eventually vanish. Their finite Boolean
+patterns repeat on infinite affine subspaces, so their Boolean algebra
+has no nonzero finite member. In a finite collection of trees, corrected
+path limits have finitely many ends. A Boolean ring argument supplies two
+edges that every such limit treats alike, and the corresponding finite cut
+extends continuously to the source. Corrections for all remaining edges
+ensure that none acquires an unintended cut.
+
+This is an independently reviewed paper argument, with no new Lean
+formalization. It leaves countably many components with no finite dense
+subfamily, as well as non-dense clopen transversals, outside its scope.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
