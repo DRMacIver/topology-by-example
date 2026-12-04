@@ -104,6 +104,7 @@ public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
@@ -233,8 +234,12 @@ public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.HewittBiconnected
 public import TopologyByExample.Spaces.HewittCompactSets
+public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
+public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.HewittCondensedCorkscrew
+public import TopologyByExample.Spaces.HewittCondensedLongPlank
+public import TopologyByExample.Spaces.HewittCondensedRudinArc
 public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HilbertCube
@@ -749,6 +754,7 @@ public import TopologyByExample.Theorems.DiscreteOpenPartition
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DominatingScale
@@ -804,6 +810,7 @@ public import TopologyByExample.Theorems.HereditarilyDecomposable
 public import TopologyByExample.Theorems.HereditarilyDecomposableInverseLimits
 public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
 public import TopologyByExample.Theorems.HereditaryUnicoherence
+public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HilbertNormGraph
 public import TopologyByExample.Theorems.HomeomorphInvariance
@@ -887,6 +894,7 @@ public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NonPPointClopenSequence
 public import TopologyByExample.Theorems.NormInfinityEmbedding
+public import TopologyByExample.Theorems.NormalArcObstruction
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalRealProduct
 public import TopologyByExample.Theorems.NovakDisjointSupports
@@ -2639,10 +2647,18 @@ noncomputable example : TopologicalSpace TopologyByExample.HartModifiedCocountab
 noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := inferInstance
 -- helly-space
 noncomputable example : TopologicalSpace TopologyByExample.Helly.Space := inferInstance
+-- hewitt-condensed-bernstein-cone
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedBernsteinCone := inferInstance
 -- hewitt-condensed-bernstein-niemytzki
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space := inferInstance
+-- hewitt-condensed-comb
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedComb := inferInstance
 -- hewitt-condensed-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedCorkscrew.Space := inferInstance
+-- hewitt-condensed-long-plank
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedLongPlank.Space := inferInstance
+-- hewitt-condensed-rudin-arc
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedRudinArc := inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- hyperbolic-region
@@ -6707,6 +6723,18 @@ assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_t
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
     inferInstance
+-- dispersion-point-locally-connected-implies-locally-path-connected: Locally connected spaces with a dispersion point are locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.locallyPathConnectedSpace_of_hasDispersionPoint_locallyConnected
+-- dispersion-point-locally-connected-implies-path-connected: Locally connected spaces with a dispersion point are path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.pathConnectedSpace_of_hasDispersionPoint_locallyConnected
+-- dispersion-point-locally-connected-implies-strongly-connected: Locally connected spaces with a dispersion point are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_hasDispersionPoint_locallyConnected
 -- dispersion-point-not-t0-implies-indiscrete: A space with a dispersion point that is not T₀ is indiscrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : ¬(T0Space X)) :
     IndiscreteTopology X :=
@@ -7533,6 +7561,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) [PreirreducibleSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyMetacompact_of_nonmeagre h1
+-- normal-connected-locally-arc-connected-implies-arc-connected: Normal connected locally arc-connected spaces are arc connected
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected
 -- normal-countably-metacompact-implies-countably-paracompact: Normal countably metacompact spaces are countably paracompact
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
@@ -9572,6 +9604,18 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
     Countable X :=
     TopologyByExample.countable_of_alexandrovDiscrete_of_secondCountableTopology
+-- t0-normal-dispersion-point-locally-connected-implies-completely-normal: T₀ normal locally connected spaces with a dispersion point are completely normal
+example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_t0_normal_hasDispersionPoint_locallyConnected
+-- t0-normal-dispersion-point-locally-connected-implies-countably-metacompact: T₀ normal locally connected spaces with a dispersion point are countably metacompact
+example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    TopologyByExample.countablyMetacompactSpace_of_t0_normal_hasDispersionPoint_locallyConnected
+-- t0-normal-dispersion-point-locally-connected-implies-scattered: T₀ normal locally connected spaces with a dispersion point are scattered
+example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    TopologyByExample.ScatteredSpace X :=
+    TopologyByExample.scatteredSpace_of_t0_normal_hasDispersionPoint_locallyConnected
 -- t0-regular-implies-urysohn: Regular T₀ spaces are Urysohn
 example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
     T25Space X :=
@@ -14846,6 +14890,30 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space :=
 -- helly-space: t2 = true
 example : T2Space TopologyByExample.Helly.Space :=
     inferInstance
+-- hewitt-condensed-bernstein-cone: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.countablyMetacompactSpace
+-- hewitt-condensed-bernstein-cone: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.locallyConnectedSpace
+-- hewitt-condensed-bernstein-cone: locally-path-connected = false
+example : ¬(LocallyPathConnectedSpace TopologyByExample.HewittCondensedBernsteinCone) :=
+    TopologyByExample.HewittCondensedBernsteinCone.not_locallyPathConnectedSpace
+-- hewitt-condensed-bernstein-cone: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.pathPreconnectedSpace
+-- hewitt-condensed-bernstein-cone: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.regularSpace
+-- hewitt-condensed-bernstein-cone: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.stronglyConnectedSpace
+-- hewitt-condensed-bernstein-cone: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittCondensedBernsteinCone) :=
+    TopologyByExample.HewittCondensedBernsteinCone.not_subsingleton
+-- hewitt-condensed-bernstein-cone: t2 = true
+example : T2Space TopologyByExample.HewittCondensedBernsteinCone :=
+    TopologyByExample.HewittCondensedBernsteinCone.t2Space
 -- hewitt-condensed-bernstein-niemytzki: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
     TopologyByExample.HewittCondensedBernsteinNiemytzki.countablyMetacompactSpace
@@ -14864,6 +14932,27 @@ example : ¬(Subsingleton TopologyByExample.HewittCondensedBernsteinNiemytzki.Sp
 -- hewitt-condensed-bernstein-niemytzki: t2 = true
 example : T2Space TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
     TopologyByExample.HewittCondensedBernsteinNiemytzki.t2Space
+-- hewitt-condensed-comb: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittCondensedComb.countablyMetacompactSpace
+-- hewitt-condensed-comb: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.HewittCondensedComb) :=
+    TopologyByExample.HewittCondensedComb.not_locallyConnectedSpace
+-- hewitt-condensed-comb: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittCondensedComb.pathPreconnectedSpace
+-- hewitt-condensed-comb: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittCondensedComb.regularSpace
+-- hewitt-condensed-comb: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittCondensedComb.stronglyConnectedSpace
+-- hewitt-condensed-comb: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittCondensedComb) :=
+    TopologyByExample.HewittCondensedComb.not_subsingleton
+-- hewitt-condensed-comb: t2 = true
+example : T2Space TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittCondensedComb.t2Space
 -- hewitt-condensed-corkscrew: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
     TopologyByExample.HewittCondensedCorkscrew.not_biconnectedSpace
@@ -14900,6 +14989,48 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittConde
 -- hewitt-condensed-corkscrew: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
     TopologyByExample.HewittCondensedCorkscrew.totallyPathDisconnectedSpace
+-- hewitt-condensed-long-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedLongPlank.Space :=
+    TopologyByExample.HewittCondensedLongPlank.countablyMetacompactSpace
+-- hewitt-condensed-long-plank: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.HewittCondensedLongPlank.Space :=
+    TopologyByExample.HewittCondensedLongPlank.locallyConnectedSpace
+-- hewitt-condensed-long-plank: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittCondensedLongPlank.Space) :=
+    TopologyByExample.HewittCondensedLongPlank.not_pathPreconnectedSpace
+-- hewitt-condensed-long-plank: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedLongPlank.Space :=
+    TopologyByExample.HewittCondensedLongPlank.regularSpace
+-- hewitt-condensed-long-plank: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedLongPlank.Space :=
+    TopologyByExample.HewittCondensedLongPlank.stronglyConnectedSpace
+-- hewitt-condensed-long-plank: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittCondensedLongPlank.Space) :=
+    TopologyByExample.HewittCondensedLongPlank.not_subsingleton
+-- hewitt-condensed-long-plank: t2 = true
+example : T2Space TopologyByExample.HewittCondensedLongPlank.Space :=
+    TopologyByExample.HewittCondensedLongPlank.t2Space
+-- hewitt-condensed-long-plank: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HewittCondensedLongPlank.Space) :=
+    TopologyByExample.HewittCondensedLongPlank.not_totallyPathDisconnectedSpace
+-- hewitt-condensed-rudin-arc: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedRudinArc) :=
+    TopologyByExample.HewittCondensedRudinArc.not_countablyMetacompactSpace
+-- hewitt-condensed-rudin-arc: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.HewittCondensedRudinArc :=
+    TopologyByExample.HewittCondensedRudinArc.locallyPathConnectedSpace
+-- hewitt-condensed-rudin-arc: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedRudinArc :=
+    TopologyByExample.HewittCondensedRudinArc.regularSpace
+-- hewitt-condensed-rudin-arc: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedRudinArc :=
+    TopologyByExample.HewittCondensedRudinArc.stronglyConnectedSpace
+-- hewitt-condensed-rudin-arc: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittCondensedRudinArc) :=
+    TopologyByExample.HewittCondensedRudinArc.not_subsingleton
+-- hewitt-condensed-rudin-arc: t2 = true
+example : T2Space TopologyByExample.HewittCondensedRudinArc :=
+    TopologyByExample.HewittCondensedRudinArc.t2Space
 -- hyperbolic-region: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HyperbolicRegion = Cardinal.continuum :=
     TopologyByExample.HyperbolicRegion.cardinalityContinuum
@@ -20716,17 +20847,41 @@ example : Nonempty TopologyByExample.Helly.Space :=
 -- Condition nontrivial of helly-space
 example : Nontrivial TopologyByExample.Helly.Space :=
     inferInstance
+-- Condition nonempty of hewitt-condensed-bernstein-cone
+example : Nonempty TopologyByExample.HewittCondensedBernsteinCone :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-bernstein-cone
+example : Nontrivial TopologyByExample.HewittCondensedBernsteinCone :=
+    inferInstance
 -- Condition nonempty of hewitt-condensed-bernstein-niemytzki
 example : Nonempty TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
     inferInstance
 -- Condition nontrivial of hewitt-condensed-bernstein-niemytzki
 example : Nontrivial TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
     inferInstance
+-- Condition nonempty of hewitt-condensed-comb
+example : Nonempty TopologyByExample.HewittCondensedComb :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-comb
+example : Nontrivial TopologyByExample.HewittCondensedComb :=
+    inferInstance
 -- Condition nonempty of hewitt-condensed-corkscrew
 example : Nonempty TopologyByExample.HewittCondensedCorkscrew.Space :=
     inferInstance
 -- Condition nontrivial of hewitt-condensed-corkscrew
 example : Nontrivial TopologyByExample.HewittCondensedCorkscrew.Space :=
+    inferInstance
+-- Condition nonempty of hewitt-condensed-long-plank
+example : Nonempty TopologyByExample.HewittCondensedLongPlank.Space :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-long-plank
+example : Nontrivial TopologyByExample.HewittCondensedLongPlank.Space :=
+    inferInstance
+-- Condition nonempty of hewitt-condensed-rudin-arc
+example : Nonempty TopologyByExample.HewittCondensedRudinArc :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-rudin-arc
+example : Nontrivial TopologyByExample.HewittCondensedRudinArc :=
     inferInstance
 -- Condition nonempty of hilbert-cube
 example : Nonempty (ℕ → unitInterval) :=

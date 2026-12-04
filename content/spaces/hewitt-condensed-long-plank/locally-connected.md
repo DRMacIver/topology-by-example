@@ -1,0 +1,8 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.HewittCondensedLongPlank.locallyConnectedSpace
+---
+We first observe that the connected long-plank corkscrew $T$ is locally connected. The closed long ray $L^*$ carries the order topology of a complete linear order and is therefore locally connected, and $I$ is locally connected, so the open subspace $P \subseteq L^* \times I$ is locally connected. Moreover, $L \times I$ is a connected dense subspace of $P$, so $P$ is connected. Since adjacent levels $q_n(P)$ and $q_{n+1}(P)$ intersect along the nonempty edges $H$ or $K$, every upper tail $\{a^+\} \cup \bigcup_{n \ge N} q_n(P)$ and lower tail $\{a^-\} \cup \bigcup_{n \le N} q_n(P)$ is connected. For any open set $W \subseteq T$ and any $z \in W$, let $C$ be the connected component of $z$ in $W$: for each $n \in \mathbb{Z}$, $q_n^{-1}(C)$ is a union of connected components of the open set $q_n^{-1}(W)$ in the locally connected space $P$, hence open in $P$; and if $a^+ \in C$ (respectively $a^- \in C$), then $W$ contains an upper tail (respectively lower tail) around that end, which is connected and therefore contained in $C$. Thus $C$ is open in $T$, proving that $T$ is locally connected.
+
+Now let $U \subseteq X$ be open and let $x \in U$, and write $C_U(x)$ for the connected component of $x$ in $U$. For every $i \in \mathbb{R}$, continuity of $c_i : T \to X$ implies that $c_i^{-1}(C_U(x))$ is the union of the connected components of its points in the open set $c_i^{-1}(U) \subseteq T$. Because $T$ is locally connected, each such component is open in $T$, so $c_i^{-1}(C_U(x))$ is open in $T$ for every $i \in \mathbb{R}$. By definition of the final topology, $C_U(x)$ is open in $X$. Hence $X$ is locally connected. $\blacksquare$

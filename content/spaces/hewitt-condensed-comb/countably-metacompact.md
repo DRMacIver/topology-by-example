@@ -1,0 +1,12 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.HewittCondensedComb.countablyMetacompactSpace
+---
+We cover $X$ by countably many closed countably metacompact subspaces.
+
+*The copy of $B$.* The map $\iota : B \to X$ is continuous and injective. For any closed subset $F \subseteq B$, we have $\iota^{-1}(\iota(F)) = F$ (closed in $B$), and for every $i \in \Lambda$ the preimage $c_i^{-1}(\iota(F))$ lies in the finite set $\{a^-, a^+\}$ and is therefore closed in the [Hausdorff Bernstein–Niemytzki corkscrew](../bernstein-niemytzki-corkscrew/t2.md). Thus $\iota$ is a closed embedding, so $\iota(B)$ is a closed subspace homeomorphic to $B$. Because $B$ is [metrizable](../comb-space/metrizable.md), it is paracompact (by [metrizable spaces are paracompact](../../theorems/metrizable-implies-paracompact.md)), hence metacompact (by [paracompact spaces are metacompact](../../theorems/paracompact-implies-metacompact.md)) and countably metacompact (by [metacompact spaces are countably metacompact](../../theorems/metacompact-implies-countably-metacompact.md)).
+
+*The integer bands.* For each $n \in \mathbb{Z}$, define $\beta_n : \bigsqcup_{i \in \Lambda} N \to X$ by $\beta_n(i, y) = c_i(q_n(y))$, where the domain carries the topological disjoint sum topology. This map is continuous on each summand and injective because $i$ and $y$ are recovered from $\beta_n(i, y) = (i, k, y)$. For any closed set $F \subseteq \bigsqcup_{i \in \Lambda} N$, we have $\iota^{-1}(\beta_n(F)) = \emptyset$ (closed in $B$); for each $j \in \Lambda$, writing $F_j = \{y \in N : (j, y) \in F\}$, the preimage $c_j^{-1}(\beta_n(F))$ contains the closed set $q_n(F_j)$ and any remaining point lies in the finite set $\{a^-, a^+\}$, so $c_j^{-1}(\beta_n(F))$ is closed in $T$. Thus $\beta_n$ is a closed embedding, and its image $B_n$ is a closed subspace homeomorphic to $\bigsqcup_{i \in \Lambda} N$. Since the Niemytzki plane is [countably metacompact](../niemytzki-plane/countably-metacompact.md), each $B_n$ is countably metacompact as [a disjoint sum of countably metacompact spaces is countably metacompact](../../theorems/disjoint-sum-countably-metacompact.md).
+
+Every ordinary point of $T$ lies in $q_n(N)$ for some $n \in \mathbb{Z}$, so the countably many closed subspaces $\iota(B)$ and $B_n$ ($n \in \mathbb{Z}$) cover $X$. By the [countable closed cover theorem for countable metacompactness](../../theorems/countably-metacompact-countable-closed-cover.md), $X$ is countably metacompact. $\blacksquare$

@@ -262,9 +262,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,421 of the 268,435,456
-combinations, leaving a cover of 1035 candidate combinations. Every topological space has one of
-these 1035 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,466 of the 268,435,456
+combinations, leaving a cover of 990 candidate combinations. Every topological space has one of
+these 990 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -285,32 +285,30 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 573 of the 1035 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 573 and 1035.
+In ZFC, 708 of the 990 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 708 and 990.
 
 Fifty further candidate combinations are realised under additional set-theoretic assumptions:
 
-- ten under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- forty-six under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
-  normal, zero-dimensional and scattered, yet not countably metacompact) and its disjoint sums
-  with ZFC spaces;
+  normal, zero-dimensional and scattered, yet not countably metacompact) and
+  [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
+  arc connected and locally arc connected, yet neither perfectly normal nor countably
+  metacompact), together with disjoint sums, binary products, closed-point wedge sums and
+  indiscrete blow-ups formed with ZFC spaces;
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
   perfectly normal, connected and totally path disconnected), together with disjoint sums and
-  uniform-height cones formed from them;
-- thirty-six under [club guessing with cofinal intersections](../axioms/club-guessing-star.md)
-  $\clubsuit^*$, built from [Good's Dowker manifold](../spaces/good-dowker-manifold/index.md)
-  (which is normal, arc connected and locally arc connected, yet neither completely normal nor
-  countably metacompact) together with disjoint sums, binary products, closed-point wedge sums
-  and indiscrete blow-ups formed with ZFC spaces.
+  uniform-height cones formed from them.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 573 combinations realised in ZFC and the 50
-realised conditionally, 412 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 708 combinations realised in ZFC and the 50
+realised conditionally, 232 candidate combinations have neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.

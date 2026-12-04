@@ -1415,13 +1415,14 @@ theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   exact h144
 @[nolint unusedArguments]
 theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := by
-  have h147 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := by
+  have h147 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) → (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := by
     clear * -
     let X : Type _ := (TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤))
-    intro h1
+    intro h1 h2
     let : TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤))) := h1
-    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤))))
-  have h146 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) h147 (fact80 branchAxiom1)
+    let : LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤))) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤))))
+  have h146 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := propLogic21 (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) h147 (fact70 branchAxiom1) (fact57 branchAxiom1)
   exact h146
 @[nolint unusedArguments]
 theorem fact82 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((OnePoint TopologyByExample.LongRay) ⊕ (WithTopology (ℕ) ⊤)))) := by
@@ -2302,13 +2303,14 @@ theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   exact h136
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
-  have h139 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h139 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
     clear * -
     let X : Type _ := (TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine))
-    intro h1
+    intro h1 h2
     let : TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine))) := h1
-    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine))))
-  have h138 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) h139 (fact72 branchAxiom1)
+    let : LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine))) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h138 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic21 (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) h139 (fact66 branchAxiom1) (fact56 branchAxiom1)
   exact h138
 @[nolint unusedArguments]
 theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
@@ -3173,13 +3175,14 @@ theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   exact h132
 @[nolint unusedArguments]
 theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
-  have h135 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h135 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
     clear * -
     let X : Type _ := (TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))
-    intro h1
+    intro h1 h2
     let : TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h1
-    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
-  have h134 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h135 (fact70 branchAxiom1)
+    let : LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h134 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic21 (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (LocallyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h135 (fact64 branchAxiom1) (fact53 branchAxiom1)
   exact h134
 @[nolint unusedArguments]
 theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosArcSpace branchAxiom1) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
@@ -7515,13 +7518,14 @@ theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   exact h67
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := by
-  have h70 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := by
+  have h70 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) → (LocallyConnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := by
     clear * -
     let X : Type _ := (TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1)
-    intro h1
+    intro h1 h2
     let : TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1)) := h1
-    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1)))
-  have h69 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) h70 (fact37 branchAxiom1)
+    let : LocallyConnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1)) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1)))
+  have h69 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := propLogic21 (TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) (LocallyConnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) h70 (fact28 branchAxiom1) (fact24 branchAxiom1)
   exact h69
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.SuslinLine.Space branchAxiom1) ⊕ (TopologyByExample.SuslinLine.Space branchAxiom1))) := by

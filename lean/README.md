@@ -1811,3 +1811,15 @@ non-normal/countably compact, and non-normal/non-countably-metacompact).
 `Spaces/SplitOriginHewittCorkscrew` supply strongly connected, locally arc-connected,
 countably metacompact examples that are regular, Urysohn non-regular, and Hausdorff
 non-Urysohn respectively.
+
+`Theorems/NormalArcObstruction` proves that every normal, connected, locally arc-connected
+space is arc connected. `Theorems/DispersionLocallyConnectedObstructions` proves that every
+locally connected space with a dispersion point is path connected, locally path connected,
+and strongly connected, and when T₀ and normal is also completely normal, scattered, and
+countably metacompact. `Theorems/HewittBaseCondensation` builds a generic Hewitt condensation
+over any nonempty base space $B$ with a closed embedding of $B$ and open retractions reflecting
+local connectedness and local path connectedness; `Spaces/HewittCondensedRudinArc`,
+`Spaces/HewittCondensedComb`, and `Spaces/HewittCondensedBernsteinCone` instantiate it on
+`RudinArcSpace`, `CombSpace`, and the uniform cone of the Bernstein plane.
+`Spaces/ConnectedLongPlankCorkscrew` and `Spaces/HewittCondensedLongPlank` build a regular,
+strongly connected, locally connected, non-path-connected, countably metacompact space.

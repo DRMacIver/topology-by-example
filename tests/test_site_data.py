@@ -215,9 +215,9 @@ def test_front_page_lists(built, content):
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if s.sparse is not None:
-            assert "673 combinations have examples in ZFC" in block
+            assert "708 combinations have examples in ZFC" in block
             assert "50 further combinations have conditional examples" in block
-            assert "288 candidates remain unresolved" in block
+            assert "232 candidates remain unresolved" in block
             assert "Incomplete classification" in block
             assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
             assert 'class="decide' in page and "decide-data" in page
@@ -275,10 +275,10 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built, dr
                 outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                            if r not in candidates][:3]
                 codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
-                assert len(codes) == 1014 and outside
+                assert len(codes) == 993 and outside
                 got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
                 assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
-                assert len(lookup['answers']) == 1011 and lookup['mode'] == 'sparse'
+                assert len(lookup['answers']) == 990 and lookup['mode'] == 'sparse'
                 for r, outcome in site._results[sid].items():
                     actual = got[candidates[r]]['kind']
                     if outcome.kind == 'unresolved':
@@ -311,11 +311,11 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'checked_resolved', 'without_checked_resolution', 'unresolved',
         'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
     )} == {
-        'n': 28, 'total': 2 ** 28, 'candidates': 1011, 'outside': 2 ** 28 - 1011,
-        'occurring': 673, 'conditional_only': 50, 'checked_resolved': 723,
-        'without_checked_resolution': 288, 'unresolved': 338,
+        'n': 28, 'total': 2 ** 28, 'candidates': 990, 'outside': 2 ** 28 - 990,
+        'occurring': 708, 'conditional_only': 50, 'checked_resolved': 758,
+        'without_checked_resolution': 232, 'unresolved': 282,
         'researched_open': 0, 'independent': 0, 'coverage_verified': True,
-        'incomplete': True, 'realised': {'min': 673, 'max': 1011},
+        'incomplete': True, 'realised': {'min': 708, 'max': 990},
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
@@ -325,12 +325,12 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
-    assert len(conditional) == 50 and len(unresolved) == 288
+    assert len(conditional) == 50 and len(unresolved) == 232
     assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
     assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
     assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
     assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
-    assert 'occurring in ZFC lies between 673 and 1011' in page
+    assert 'occurring in ZFC lies between 708 and 990' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' in page
 
