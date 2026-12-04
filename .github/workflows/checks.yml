@@ -89,4 +89,4 @@ jobs:
       # cache) are checked against those sources.
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Mathlib Counterexamples declarations
-        run: uv run pytest tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+        run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations

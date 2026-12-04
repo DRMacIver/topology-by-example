@@ -185,7 +185,10 @@ script has the engine's usual shape is rewritten as an equivalent term (other fa
 the tactic proof), and the per-command style linters for hand-written source are off;
 the facade proves `witnessRows_realised` by a balanced split on the index instead of
 `fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
-time; the statements are unchanged.
+time; the statements are unchanged. The list of style linters switched off is
+`GENERATED_STYLE_LINTERS` in `content_lean.py`; `CandidateCoverage` and
+`Generated/ContentCheck.lean` switch them off too, which saves 13–18% of their CPU time.
+In the other generated files they cost under 10% and stay on.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving
@@ -264,8 +267,11 @@ data, real frontier/report checks, certificate integration and real site builds.
 and then the full suite. Use `--durations=20` when investigating iteration speed.
 
 pytest runs in parallel by default: `addopts` in `pyproject.toml` passes
-`-n auto --dist loadgroup` to pytest-xdist (one worker per CPU core). Add `-n 0` to run
-serially in one process (for `--pdb`, or to rule out parallelism). `tests/conftest.py`
+`-n auto --dist loadgroup` to pytest-xdist (one worker per CPU core), so pytest-xdist must be
+installed (it is a dev dependency). Add `-n 0` to run serially in one process (for `--pdb`, to
+rule out parallelism, or to run a single test or a small file without starting a worker per
+core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts="-ra"` (or
+other options without `-n`/`--dist`). `tests/conftest.py`
 supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
 a module-scoped fixture is built once), except that the published-build and drafts-build tests
 of `test_site_data.py` form two groups (so the two builds run in parallel) and a few single

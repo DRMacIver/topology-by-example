@@ -1,4 +1,5 @@
 import shutil
+import warnings
 from pathlib import Path
 
 import pytest
@@ -58,6 +59,17 @@ def _group(nodeid: str) -> str:
     return local if local in _SOLO else file
 
 
+def pytest_configure(config):
+    """Check that every name in the drafts-build list above is still a test (in the main process,
+    where an error is reported plainly)."""
+    if hasattr(config, "workerinput"):
+        return
+    source = Path(__file__).with_name("test_site_data.py").read_text(encoding="utf-8")
+    if stale := sorted(n for n in _SITE_DATA_DRAFTS if f"def {n}(" not in source):
+        raise pytest.UsageError("_SITE_DATA_DRAFTS in tests/conftest.py names no test of "
+                                f"test_site_data.py: {', '.join(stale)}")
+
+
 def pytest_collection_modifyitems(config, items):
     """Check the drafts-build list above; in an xdist worker, put the heavy groups first."""
     for item in items:
@@ -71,12 +83,25 @@ def pytest_collection_modifyitems(config, items):
         items.sort(key=lambda item: rank.get(_group(item.nodeid), len(rank)))
 
 
-@pytest.hookimpl(tryfirst=True)
+@pytest.hookimpl(tryfirst=True, optionalhook=True)
 def pytest_xdist_make_scheduler(config, log):
-    """With ``--dist loadgroup``: schedule by :func:`_group`, in collection order."""
+    """With ``--dist loadgroup``: schedule by :func:`_group`, in collection order.
+
+    (A hook of pytest-xdist, called only when it is loaded. It overrides the private
+    ``LoadScopeScheduling._split_scope``; if a later xdist lacks it, stock scheduling is used, with
+    a warning.)
+    """
     if config.getvalue("dist") != "loadgroup":
         return None
     from xdist.scheduler import LoadScopeScheduling
+
+    if not hasattr(LoadScopeScheduling, "_split_scope"):
+        message = ("tests/conftest.py: pytest-xdist has no LoadScopeScheduling._split_scope; "
+                   "using its stock --dist loadgroup scheduling")
+        warnings.warn(message, stacklevel=1)
+        if reporter := config.pluginmanager.get_plugin("terminalreporter"):
+            reporter.write_line(f"WARNING: {message}", yellow=True)
+        return None
 
     class GroupScheduling(LoadScopeScheduling):
         def _split_scope(self, nodeid: str) -> str:

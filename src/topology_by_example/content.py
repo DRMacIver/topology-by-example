@@ -916,7 +916,7 @@ class Content:
         ``deepcopy`` of a content whose rows have been computed.
         """
         recorded = {f.name: getattr(self, f.name) for f in fields(self) if f.init}
-        return Content(**deepcopy(recorded))
+        return type(self)(**deepcopy(recorded))
 
 
 # ---------------------------------------------------------------------------
