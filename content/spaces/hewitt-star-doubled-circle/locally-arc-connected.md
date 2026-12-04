@@ -1,0 +1,22 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.HewittStarDoubledCircle.not_locallyArcConnectedSpace
+---
+Because $T$ is Hausdorff, fix disjoint open neighbourhoods $E^-$ of $a^-$ and $E^+$ of $a^+$ in $T$. For any subset $S \subseteq B$, define $G(S) \subseteq X$ inductively as the smallest subset of $X$ containing $\iota(S)$ such that whenever $c_i(a^+) \in G(S)$ (respectively $c_i(a^-) \in G(S)$), all ordinary points $(i, k, u)$ with $(k, u) \in E^+$ (respectively $E^-$) belong to $G(S)$.
+
+By induction, $\iota^{-1}(G(S)) = S$, $G(S) = \bigcup_{b \in S} G(\{b\})$, and the sets $G(\{b\})$ ($b \in B$) are pairwise disjoint (since $E^-$ and $E^+$ are disjoint). Moreover, whenever $S \subseteq B$ is open, $G(S)$ is open in $X$: $\iota^{-1}(G(S)) = S$ is open in $B$, and for each $i \in J$ the preimage $c_i^{-1}(G(S))$ is the union of those $E^{\pm}$ whose corresponding attached end lies in $G(S)$.
+
+*Claim 1: For every $b_0 \in B \setminus \{z_0\}$, the set $G(\{b_0\}) \setminus \{\iota(b_0)\}$ is open in $X$.* Its preimage under $\iota$ is empty. For every $i \in J$, we have $c_i(a^-) = \iota(z_0) \notin G(\{b_0\})$ because $\iota^{-1}(G(\{b_0\})) = \{b_0\}$ and $z_0 \ne b_0$. Thus $c_i^{-1}(G(\{b_0\}))$ is either $\emptyset$ (if $c_i(a^+) \notin G(\{b_0\})$) or $E^+$ (if $c_i(a^+) \in G(\{b_0\})$). Removing $\iota(b_0)$ removes nothing from $c_i^{-1}(G(\{b_0\}))$ unless $c_i(a^+) = \iota(b_0)$, in which case it removes the single point $a^+$. Since $T$ is Hausdorff, $E^+ \setminus \{a^+\}$ is open in $T$, proving Claim 1.
+
+Now let $U_0 = \{b \in B : \operatorname{Re} \pi(b) > 0\}$, which is an open neighbourhood of $1 \in S^1 \subseteq B$, and set $W_0 = G(U_0)$. Then $W_0$ is an open neighbourhood of $\iota(1)$ in $X$. Suppose for contradiction that $X$ is locally arc connected. Then there is an open arc-connected neighbourhood $V \subseteq W_0$ of $\iota(1)$ in $X$.
+
+Because $\iota^{-1}(V)$ is an open neighbourhood of $1$ in $B$ and $q_n \to 1$ in $S^1$, there is $N \in \mathbb{N}$ such that both $\iota(q_N)$ and $\iota(t_N)$ belong to $V$. Since $V$ is arc connected and $\iota(q_N) \ne \iota(t_N)$, there is an injective path $\gamma : I \to V$ with $\gamma(0) = \iota(q_N)$ and $\gamma(1) = \iota(t_N)$. For each $t \in I$, since $\gamma(t) \in W_0 = G(U_0)$, there is a unique $r(t) \in U_0$ such that $\gamma(t) \in G(\{r(t)\})$. For every open $S \subseteq B$, $r^{-1}(S) = \gamma^{-1}(G(S))$ is open in $I$. Define $g(t) = \operatorname{Im} \pi(r(t)) \in (-1, 1)$; then $g(0) = g(1) = \operatorname{Im} q_N$.
+
+*Claim 2: $g$ is not constant.* Suppose $g(t) = \operatorname{Im} q_N$ for all $t \in I$. Since every point of $U_0$ has $\operatorname{Re} \pi(b) > 0$, a point of $S^1$ in the open right semicircle is uniquely determined by its imaginary part; hence $\pi(r(t)) = q_N$, so $r(t) \in \{q_N, t_N\}$ for all $t \in I$. Because $B$ is T₁, the sets $r^{-1}(B \setminus \{t_N\})$ and $r^{-1}(B \setminus \{q_N\})$ are disjoint open subsets of $I$ covering $I$ and containing $0$ and $1$ respectively, contradicting connectedness of $I$.
+
+Choose $t^* \in I$ with $g(t^*) \ne \operatorname{Im} q_N$. Since the open interval between $g(t^*)$ and $\operatorname{Im} q_N$ is uncountable while $\{\operatorname{Im} q_n : n \in \mathbb{N}\}$ is countable, pick $s$ strictly between $g(t^*)$ and $\operatorname{Im} q_N$ with $s \ne \operatorname{Im} q_n$ for all $n \in \mathbb{N}$. Let $p_s = e^{i \arcsin s} \in S^1$, so $\operatorname{Re} p_s > 0$, $\operatorname{Im} p_s = s$, $p_s \ne z_0$, and $p_s$ is the unique point of $U_0$ with $\operatorname{Im} \pi(b) = s$.
+
+Set $L = \{b \in U_0 : \operatorname{Im} \pi(b) < s\}$ and $R = \{b \in U_0 : \operatorname{Im} \pi(b) > s\}$, both open in $B$. Then $O_L = G(L)$, $O_R = G(R)$, and $O_C = G(\{p_s\}) \setminus \{\iota(p_s)\}$ are pairwise disjoint open subsets of $X$ (by Claim 1) whose union is $W_0 \setminus \{\iota(p_s)\}$. For any subinterval $[a, b] \subseteq I$ on which $g(a)$ and $g(b)$ lie on opposite sides of $s$, if $\gamma(t) \ne \iota(p_s)$ for all $t \in [a, b]$ then $\gamma^{-1}(O_L)$ and $\gamma^{-1}(O_R \cup O_C)$ would partition $[a, b]$ into two disjoint nonempty open sets, contradicting connectedness of $[a, b]$.
+
+Applying this to $[0, t^*]$ and to $[t^*, 1]$ produces $t_1 \in (0, t^*)$ and $t_2 \in (t^*, 1)$ with $\gamma(t_1) = \iota(p_s) = \gamma(t_2)$. Since $t_1 < t^* < t_2$, this contradicts injectivity of $\gamma$. Therefore $X$ is not locally arc connected. $\blacksquare$

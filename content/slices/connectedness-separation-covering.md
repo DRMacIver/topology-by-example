@@ -47,7 +47,13 @@ sparse:
       arcless-hereditarily-decomposable-continuum)))
     axioms:
     - diamond
+  - recipe: knaster-nyikos-bouquet
+    axioms:
+    - diamond
   - recipe: nyikos-arc-space
+    axioms:
+    - diamond
+  - recipe: nyikos-bernstein-space
     axioms:
     - diamond
   - recipe: nyikos-diamond-dowker
@@ -57,6 +63,9 @@ sparse:
     axioms:
     - diamond
   - recipe: product(nyikos-arc-space, indiscrete-pair)
+    axioms:
+    - diamond
+  - recipe: product(nyikos-bernstein-space, discrete-naturals)
     axioms:
     - diamond
   - recipe: sum(dieudonne-plank, nyikos-diamond-dowker)
@@ -96,6 +105,9 @@ sparse:
     axioms:
     - diamond
   - recipe: sum(nyikos-diamond-dowker, rationals)
+    axioms:
+    - diamond
+  - recipe: wedge(knaster-nyikos-bouquet, rationals-open-extension)
     axioms:
     - diamond
   - recipe: wedge(nyikos-arc-space, closed-long-ray)
@@ -184,6 +196,9 @@ sparse:
       long-circle))
     axioms:
     - diamond
+  - recipe: wedge(nyikos-bernstein-space, wedge(lexicographic-hilbert-cube, arcless-hereditarily-decomposable-continuum))
+    axioms:
+    - diamond
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
@@ -262,9 +277,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,466 of the 268,435,456
-combinations, leaving a cover of 990 candidate combinations. Every topological space has one of
-these 990 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,482 of the 268,435,456
+combinations, leaving a cover of 974 candidate combinations. Every topological space has one of
+these 974 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -285,18 +300,22 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 708 of the 990 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 708 and 990.
+In ZFC, 806 of the 974 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 806 and 974.
 
-Fifty further candidate combinations are realised under additional set-theoretic assumptions:
+Fifty-five further candidate combinations are realised under additional set-theoretic assumptions:
 
-- forty-six under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- fifty-one under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
-  normal, zero-dimensional and scattered, yet not countably metacompact) and
+  normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
   arc connected and locally arc connected, yet neither perfectly normal nor countably
-  metacompact), together with disjoint sums, binary products, closed-point wedge sums and
-  indiscrete blow-ups formed with ZFC spaces;
+  metacompact), [Nyikos's Bernstein space](../spaces/nyikos-bernstein-space/index.md) (which is
+  completely normal, connected, locally connected and totally path disconnected, yet not
+  countably metacompact) and
+  [the Knaster–Nyikos bouquet](../spaces/knaster-nyikos-bouquet/index.md) (which is completely
+  normal and has a dispersion point, yet is not countably metacompact), together with disjoint
+  sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC spaces;
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
@@ -308,7 +327,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 708 combinations realised in ZFC and the 50
-realised conditionally, 232 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 806 combinations realised in ZFC and the 55
+realised conditionally, 113 candidate combinations have neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.

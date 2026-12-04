@@ -1,0 +1,8 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.HewittStarIndiscreteTail.locallyPathConnectedSpace
+---
+We first observe that $H$ is locally path connected. Both the [unit interval](../unit-interval/index.md) $I$ and the [Bernstein–Niemytzki corkscrew](../bernstein-niemytzki-corkscrew/index.md) $T$ are locally path connected (for $T$, see [local path connectedness of the Bernstein–Niemytzki corkscrew](../bernstein-niemytzki-corkscrew/locally-path-connected.md)). Given any open set $V \subseteq H$ and $y \in V$, let $C$ be the path component of $y$ in $V$. Then $\iota^{-1}(C)$ is open in $I$ and $c_i^{-1}(C)$ is open in $T$ for every $i \in J$ (around any point in the preimage, a path-connected open neighbourhood inside the preimage of $V$ maps into $C$). By definition of the final topology on $H$, $C$ is open in $H$. Hence $H$ is locally path connected.
+
+Now let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of $x$. By definition of the initial topology, $U = p^{-1}(W)$ for an open neighbourhood $W \subseteq H$ of $p(x)$. By local path connectedness of $H$, there is a path-connected open neighbourhood $V \subseteq W$ of $p(x)$ in $H$. Then $p^{-1}(V)$ is an open neighbourhood of $x$ contained in $U$. Moreover, $p^{-1}(V)$ is path connected: for any $y, z \in p^{-1}(V)$, take a continuous path $\alpha : [0, 1] \to V$ from $p(y)$ to $p(z)$, and lift $\alpha$ to $\tilde{\alpha} : [0, 1] \to p^{-1}(V)$ by setting $\tilde{\alpha}(0) = y$, $\tilde{\alpha}(1) = z$, and $\tilde{\alpha}(t) = \alpha(t) \in H \subseteq X$ for $t \in (0, 1)$ (so $p \circ \tilde{\alpha} = \alpha$ is continuous, hence $\tilde{\alpha}$ is continuous in the initial topology). Thus $X$ is locally path connected. $\blacksquare$

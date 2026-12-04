@@ -1823,3 +1823,27 @@ local connectedness and local path connectedness; `Spaces/HewittCondensedRudinAr
 `RudinArcSpace`, `CombSpace`, and the uniform cone of the Bernstein plane.
 `Spaces/ConnectedLongPlankCorkscrew` and `Spaces/HewittCondensedLongPlank` build a regular,
 strongly connected, locally connected, non-path-connected, countably metacompact space.
+
+`Theorems/T0BiconnectedNoDispersionObstructions` proves that every non-T₁, biconnected,
+dispersion-free space that is locally connected or path connected is finite and completely normal.
+`Theorems/KnasterDowkerBouquet` constructs a dispersion-point bouquet over any totally
+disconnected base space, instantiated in `Spaces/KnasterRudinBouquet`,
+`Spaces/KnasterNyikosBouquet` ($\diamondsuit$), `Spaces/KnasterOmegaOneBouquet`,
+`Spaces/KnasterTychonoffPlankBouquet`, `Spaces/KnasterDeletedPlankBouquet`,
+`Spaces/KnasterDeletedCorkscrewBouquet`, `Spaces/KnasterTychonoffCorkscrewBouquet`, and
+`Spaces/KnasterNonUrysohnBouquet`. `Theorems/CompleteBernsteinSpace` constructs a connected,
+locally connected, totally path-disconnected, non-strongly-connected space over any base space,
+instantiated in `Spaces/RudinBernsteinSpace`, `Spaces/NyikosBernsteinSpace` ($\diamondsuit$),
+`Spaces/ScottArensBernsteinSpace`, `Spaces/IrregularLatticeBernsteinSpace`,
+`Spaces/TychonoffCorkscrewBernsteinSpace`, and `Spaces/DeletedCorkscrewBernsteinSpace`.
+`Spaces/HewittStarDoubledCircle`, `Spaces/KhalimskyOmegaOne`, `Spaces/HewittTelophase`,
+`Spaces/HewittStarIndiscreteLoop`, and `Spaces/HewittStarIndiscreteTail` supply non-Hausdorff
+strongly connected examples. `Theorems/RayExtensions` builds the ray extension and reverse
+natural-number extension, instantiated in `Spaces/RayExtensionComb`,
+`Spaces/RayExtensionBernsteinCone`, `Spaces/RayExtensionRudinArc`,
+`Spaces/ReverseNatExtensionCantor`, `Spaces/ReverseNatExtensionBernstein`, and
+`Spaces/ReverseNatExtensionOmegaOne`. `Spaces/BernsteinTPDCorkscrew`,
+`Spaces/HewittBernsteinTPD`, `Spaces/KModifiedHewittBernsteinTPD`, and
+`Spaces/SplitOriginHewittBernsteinTPD` construct strongly connected, locally connected, totally
+path-disconnected, countably metacompact regular, Urysohn non-regular, and Hausdorff non-Urysohn
+examples.
