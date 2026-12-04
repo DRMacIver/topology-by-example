@@ -465,6 +465,7 @@ public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SuslinProperties
+public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -479,6 +480,8 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
@@ -1085,6 +1088,8 @@ public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
+public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact

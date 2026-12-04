@@ -104,6 +104,9 @@ sparse:
   - recipe: miller-nyikos-sorgenfrey-blowup
     axioms:
     - diamond
+  - recipe: miller-nyikos-two-limit-blowup
+    axioms:
+    - diamond
   - recipe: miller-nyikos-urysohn-blowup
     axioms:
     - diamond
@@ -111,6 +114,9 @@ sparse:
     axioms:
     - ch
   - recipe: miller-scott-arens-attachment
+    axioms:
+    - ch
+  - recipe: miller-two-limit-attachment
     axioms:
     - ch
   - recipe: nyikos-arc-space
@@ -404,12 +410,12 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 833 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 833 and 934.
+In ZFC, 842 of the 934 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 842 and 934.
 
-Eighty-nine further candidate combinations are realised under additional set-theoretic assumptions:
+Ninety-one further candidate combinations are realised under additional set-theoretic assumptions:
 
-- seventy-six under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- seventy-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
@@ -427,12 +433,12 @@ Eighty-nine further candidate combinations are realised under additional set-the
   biconnected spaces across the separation ladder, both countably metacompact and non-countably
   metacompact), together with disjoint sums, binary products, closed-point wedge sums and
   indiscrete blow-ups formed with ZFC spaces;
-- nine under [the continuum hypothesis](../axioms/ch.md), namely
+- ten under [the continuum hypothesis](../axioms/ch.md), namely
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
   biconnected and totally path disconnected, yet has no dispersion point and is not completely
   metrizable), its [K-modification](../spaces/k-modified-miller-biconnected-set/index.md), and
-  seven separable-fibre point attachments realising countably metacompact non-metrizable
-  dispersion-free biconnected spaces across the Hausdorff separation hierarchy;
+  eight separable-fibre point attachments realising countably metacompact non-metrizable
+  dispersion-free biconnected spaces across the separation hierarchy;
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
@@ -444,7 +450,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 833 combinations realised in ZFC and the 89
-realised conditionally, 12 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 842 combinations realised in ZFC and the 91
+realised conditionally, one candidate combination has neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.
