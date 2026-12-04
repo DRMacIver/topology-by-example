@@ -79,5 +79,73 @@ Mathlib remains pinned at `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`, with
 Lean `v4.37.0-rc1`. No canonical content or generated assertions were changed.
 No publication or updated study certificate is claimed by this formalization.
 
+## Separable continuation
+
+The owner's next objective is to decide whether a nontrivial Polish
+biconnected space without a dispersion point exists. This objective is still
+unresolved.
+
+The additional module
+[`Conj5CompleteNonseparablyConnected`](../../lean/TopologyByExample/Wip/Conj5CompleteNonseparablyConnected.lean)
+proves `Conj5Complete.isNonseparablyConnected hCH` and the direct corollary
+`Conj5Complete.isTotallyDisconnected_of_isSeparable hCH`: every separable
+subspace of the existing complete example is totally disconnected. A separable
+subspace meets only countably many disjoint open bulk pieces. Its carrier image
+lies in the countable core together with countably many compact Cantor images,
+a sigma-compact subset of the biconnected carrier. Each component of that hull
+is closed and sigma-compact, hence a singleton by the existing obstruction.
+The coordinate map's totally disconnected fibers give the conclusion upstairs.
+This rules out all nontrivial separable connected extractions from this example.
+
+The new endpoint passes `lake build --wfail`, endpoint environment lint, and
+an independently restated separable-subset assertion. Its three principal
+theorem axiom reports contain exactly `propext`, `Classical.choice`, and
+`Quot.sound`. The module's SHA-256 is
+`e9e9a193fd5f2656b61d180f6387da1e99c870583af15c25bae99be9518f1a33`;
+its pre-existing dependencies are unchanged from checkpoint `915774a5`.
+
+A direct countable gluing attempt also has a definite obstruction. Let Z be
+a crowded totally disconnected space with a countable closed discrete set D
+meeting every nonempty clopen subset. Glue a copy of Z for every finitely
+supported permutation of D, using the permutation to label its ports. This
+amalgam is connected: a nonconstant core coloring and its pullback under a
+transposition would give two clopens of Z whose port traces differ by a
+nonempty finite set. Their symmetric difference is a nonempty clopen with a
+finite clopen transversal, which would be finite, contradicting crowdedness.
+
+It is nevertheless not biconnected. Choose disjoint nonempty clopens H₀,H₁
+of Z, with infinite port sets A₀,A₁. For each i retain the Hᵢ parts of copies
+indexed by permutations supported within Aᵢ, together with the core Aᵢ.
+The same transposition argument makes this subspace connected. The two core
+sets are disjoint; the permutation groups intersect only at the identity,
+where H₀ and H₁ are disjoint. Hence the two subspaces are disjoint and
+nontrivial. This argument needs only continuity of the slice inclusions and
+also applies when these slices occur in a larger parameterized construction.
+It received an independent mathematical check; it is not yet a Lean theorem.
+
+The nonseparable example also excludes an attempted ideal argument without
+the separability hypothesis. In one bulk piece, take the midpoint set S of
+an internal row wholly above the boundary row. It is closed discrete and its
+deletion separates the region above that row. Split S into two sets A,B whose
+coordinates are both dense in the row. The crossing proof survives deletion
+of either half: the other half supplies a midpoint in each required open
+window. The modified piece retains its port-transversal property, and the
+untouched obstruction copies make both X∖A and X∖B connected. Thus X∖(A∪B)
+is disconnected although both separate deletions preserve connectedness.
+Adding S to the original core gives a countable closed discrete dispersion
+set K containing A and B. Hence even for a complete biconnected space without
+a dispersion point, the subsets of K with connected complement need not form
+an ideal. This argument received an independent mathematical check and is
+not yet Lean-formalized; it uses the nonseparable CH example and does not
+settle the corresponding Polish question.
+
+The remaining construction question is whether a more restricted Polish
+family of attachment rules can force connectedness while preventing such
+disjoint connected subspaces. A separate possible obstruction would show that
+a closed discrete countable set in a connected Polish space with no finite
+separator always has an infinite subset whose deletion preserves connectedness.
+Neither statement has been established, and neither is being substituted for
+the full separable question.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

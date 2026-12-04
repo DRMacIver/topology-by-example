@@ -14,6 +14,16 @@ CH is its sole hypothesis; the theorem uses only the standard Lean axioms
 construction. No canonical study resolution has been registered. It does not
 settle the separable question.
 
+**Separable continuation, 4 December 2026:** the owner has now requested a
+resolution of the separable question itself. It remains unresolved. A further
+verified theorem in
+[`Conj5CompleteNonseparablyConnected.lean`](../../lean/TopologyByExample/Wip/Conj5CompleteNonseparablyConnected.lean)
+shows that every separable subspace of the existing CH example is totally
+disconnected. Thus this example contains no nontrivial separable connected
+subspace, even without requiring the subspace to be closed or complete.
+The [formalization record](conjecture-5-formalization.md#separable-continuation)
+records this boundary and a checked obstruction to a countable gluing approach.
+
 The earlier handoff and audit below are retained as research history; their
 statements that the main problem remains unresolved describe the earlier stage.
 
