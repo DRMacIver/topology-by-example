@@ -122,7 +122,11 @@ public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -277,6 +281,7 @@ public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
 public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
+public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyLine
@@ -307,7 +312,11 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
+public import TopologyByExample.Spaces.MillerCorkscrewAttachments
+public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
+public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.MisraEnumeratedLimit
 public import TopologyByExample.Spaces.MisraLimitMetacompactness
@@ -427,6 +436,7 @@ public import TopologyByExample.Spaces.RudinRealcompactTopology
 public import TopologyByExample.Spaces.RudinRealcompactification
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
@@ -597,6 +607,7 @@ public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedMetricExamples
 public import TopologyByExample.Theorems.CompressedRealMetric
@@ -610,6 +621,7 @@ public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenExtension
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
@@ -794,6 +806,8 @@ public import TopologyByExample.Theorems.MillerCantorStrip
 public import TopologyByExample.Theorems.MillerCantorWindows
 public import TopologyByExample.Theorems.MillerComposantProjections
 public import TopologyByExample.Theorems.MillerComposants
+public import TopologyByExample.Theorems.MillerConeBlowUp
+public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 public import TopologyByExample.Theorems.MillerCurveTraces
 public import TopologyByExample.Theorems.MillerDenseGraphs
 public import TopologyByExample.Theorems.MillerEndpointCodes

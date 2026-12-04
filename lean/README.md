@@ -1885,3 +1885,19 @@ spaces (both countably metacompact and non-countably-metacompact) in ZFC.
 perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totally separated and
 non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
 complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.
+
+`Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
+`Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in
+`Spaces/CorkscrewDispersionTreeTwoLimitRudin`, `Spaces/CorkscrewDispersionTreeNonUrysohn`,
+`Spaces/CorkscrewDispersionTreeNonUrysohnRudin`, and
+`Spaces/CorkscrewDispersionTreeIrregularLatticeRudin`.
+`Theorems/CompletelyNormalConnectedScattered` proves that every completely normal, connected,
+scattered space is strongly connected, while `Spaces/ScatteredOmegaOneNatTail` adds a normal,
+non-completely-normal, connected, scattered, non-strongly-connected, non-countably-metacompact
+example. `Theorems/MillerConeBlowUp`, `Theorems/MillerConeBlowUpBlocks`, and
+`Spaces/MillerNyikosBlowUpSpaces` build the separable-fibre `MillerConeBlowUp` functor and eight
+non-countably-metacompact dispersion-free biconnected spaces under $\diamondsuit$;
+`Spaces/KModifiedMiller`, `Spaces/MillerAttachmentSpaces`, `Spaces/MillerCorkscrewAttachments`,
+and `Spaces/MillerDiamondCompactAttachment` build the `K`-modified Miller space and eight
+separable-fibre `MillerAttach` dispersion-free biconnected spaces across the countably
+metacompact separation ladder.

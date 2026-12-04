@@ -1017,6 +1017,7 @@
   - '0000011000111110001000100000'
   - '0000011000110111001000100000'
   - '0000011000111111001000100000'
+  - '1000000110100000000000010000'
   - '1000000000110000000000010000'
   - '1000000100110000000000010000'
   - '1000000110110000000000010000'
@@ -1249,6 +1250,7 @@
   - '0000011000111110001000100001'
   - '0000011000110111001000100001'
   - '0000011000111111001000100001'
+  - '1000000110100000000000010001'
   - '1000000000110000000000010001'
   - '1000000100110000000000010001'
   - '1000000110110000000000010001'
@@ -1342,9 +1344,9 @@
   - '1111111111100100100100000111'
   - '1111111111100100110100000111'
   note: The signed projection of the pinned pi-Base theory admits 1,388 combinations
-    on these 28 properties. The Lean-checked candidate cover admits 936, all within
-    that projection; these 452 further combinations are excluded by the canonical
+    on these 28 properties. The Lean-checked candidate cover admits 934, all within
+    that projection; these 454 further combinations are excluded by the canonical
     theory. This records additional proved restrictions, not a claim that pi-Base
     asserts examples for them. The sparse coverage theorem rules out their occurrence;
-    the 36 unresolved canonical candidates are a separate set. No imported source
+    the 12 unresolved canonical candidates are a separate set. No imported source
     claims are changed.
