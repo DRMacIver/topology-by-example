@@ -233,6 +233,7 @@ public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.HewittBiconnected
 public import TopologyByExample.Spaces.HewittCompactSets
+public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
 public import TopologyByExample.Spaces.HewittCondensedCorkscrew
 public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittOpenSets
@@ -252,6 +253,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrregularLattice
+public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyLine
@@ -352,6 +354,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.NyikosArcSpace
 public import TopologyByExample.Spaces.NyikosAttachment
 public import TopologyByExample.Spaces.NyikosBlockCarriers
 public import TopologyByExample.Spaces.NyikosBlockHistory
@@ -435,6 +438,7 @@ public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RoyLattice
+public import TopologyByExample.Spaces.RudinArcSpace
 public import TopologyByExample.Spaces.RudinCardinalCases
 public import TopologyByExample.Spaces.RudinCardinalEncoding
 public import TopologyByExample.Spaces.RudinCardinality
@@ -477,6 +481,8 @@ public import TopologyByExample.Spaces.RudinStationary
 public import TopologyByExample.Spaces.RudinStrata
 public import TopologyByExample.Spaces.RudinTopology
 public import TopologyByExample.Spaces.RudinTwoCoordinates
+public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sierpinski
@@ -494,6 +500,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
+public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
@@ -649,6 +656,7 @@ public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementEscape
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Composants
@@ -2631,6 +2639,8 @@ noncomputable example : TopologicalSpace TopologyByExample.HartModifiedCocountab
 noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := inferInstance
 -- helly-space
 noncomputable example : TopologicalSpace TopologyByExample.Helly.Space := inferInstance
+-- hewitt-condensed-bernstein-niemytzki
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space := inferInstance
 -- hewitt-condensed-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedCorkscrew.Space := inferInstance
 -- hilbert-cube
@@ -2667,6 +2677,8 @@ noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinateP
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalSlope := inferInstance
 -- irregular-lattice
 noncomputable example : TopologicalSpace TopologyByExample.IrregularLattice := inferInstance
+-- k-modified-hewitt-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.KModifiedHewittCorkscrew.Space := inferInstance
 -- k-topology
 noncomputable example : TopologicalSpace TopologyByExample.KTopology := inferInstance
 -- katetov-subspace
@@ -2751,6 +2763,8 @@ noncomputable example : TopologicalSpace TopologyByExample.Niemytzki := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.NonUrysohn := inferInstance
 -- novak-space
 noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
+-- nyikos-arc-space
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.NyikosArcSpace required_pos_diamond) := inferInstance
 -- nyikos-diamond-dowker
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) := inferInstance
 -- odd-even
@@ -2881,10 +2895,18 @@ noncomputable example : TopologicalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) 
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Space := inferInstance
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
+-- rudin-arc-space
+noncomputable example : TopologicalSpace TopologyByExample.RudinArcSpace := inferInstance
 -- rudin-dowker-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinDowker.Space := inferInstance
 -- rudin-realcompactification
 noncomputable example : TopologicalSpace TopologyByExample.RudinRealcompactification.Space := inferInstance
+-- scattered-double-interval
+noncomputable example : TopologicalSpace TopologyByExample.ScatteredDoubleInterval := inferInstance
+-- scattered-omega-one-double-top
+noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneDoubleTop := inferInstance
+-- scattered-omega-one-interval
+noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneInterval := inferInstance
 -- scott-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensSquare := inferInstance
 -- sequential-fan
@@ -2907,6 +2929,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × To
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.SpecialLuzinSpace := inferInstance
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
+-- split-origin-hewitt-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittCorkscrew.Space := inferInstance
 -- stone-cech-naturals
 noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 -- stone-cech-remainder
@@ -14822,6 +14846,24 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space :=
 -- helly-space: t2 = true
 example : T2Space TopologyByExample.Helly.Space :=
     inferInstance
+-- hewitt-condensed-bernstein-niemytzki: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.countablyMetacompactSpace
+-- hewitt-condensed-bernstein-niemytzki: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.locallyPathConnectedSpace
+-- hewitt-condensed-bernstein-niemytzki: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.regularSpace
+-- hewitt-condensed-bernstein-niemytzki: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.stronglyConnectedSpace
+-- hewitt-condensed-bernstein-niemytzki: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittCondensedBernsteinNiemytzki.Space) :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.not_subsingleton
+-- hewitt-condensed-bernstein-niemytzki: t2 = true
+example : T2Space TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    TopologyByExample.HewittCondensedBernsteinNiemytzki.t2Space
 -- hewitt-condensed-corkscrew: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
     TopologyByExample.HewittCondensedCorkscrew.not_biconnectedSpace
@@ -15170,6 +15212,21 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.IrregularLatti
 -- irregular-lattice: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.IrregularLattice :=
     inferInstance
+-- k-modified-hewitt-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    TopologyByExample.KModifiedHewittCorkscrew.countablyMetacompactSpace
+-- k-modified-hewitt-corkscrew: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    TopologyByExample.KModifiedHewittCorkscrew.locallyPathConnectedSpace
+-- k-modified-hewitt-corkscrew: regular = false
+example : ¬(RegularSpace TopologyByExample.KModifiedHewittCorkscrew.Space) :=
+    TopologyByExample.KModifiedHewittCorkscrew.not_regularSpace
+-- k-modified-hewitt-corkscrew: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    TopologyByExample.KModifiedHewittCorkscrew.stronglyConnectedSpace
+-- k-modified-hewitt-corkscrew: urysohn = true
+example : T25Space TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    TopologyByExample.KModifiedHewittCorkscrew.t25Space
 -- k-topology: baire = true
 example : BaireSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.baireSpace
@@ -16222,6 +16279,21 @@ example : T2Space TopologyByExample.NovakSpace.Carrier :=
 -- novak-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NovakSpace.Carrier) :=
     TopologyByExample.NovakSpace.not_weaklyLocallyCompactSpace
+-- nyikos-arc-space: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
+    inferInstance
+-- nyikos-arc-space: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
+    inferInstance
+-- nyikos-arc-space: countably-metacompact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace required_pos_diamond)) :=
+    by exact TopologyByExample.NyikosArcSpace.not_countablyMetacompactSpace required_pos_diamond
+-- nyikos-arc-space: locally-path-connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
+    inferInstance
+-- nyikos-arc-space: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
+    inferInstance
 -- nyikos-diamond-dowker: cardinality-c = true
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.NyikosDowker.Space required_pos_diamond) = Cardinal.continuum :=
     by exact TopologyByExample.NyikosDowker.cardinal_space_continuum required_pos_diamond
@@ -17098,6 +17170,24 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.RoyLattice.Poin
 -- roy-lattice-subspace: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.RoyLattice.Point :=
     inferInstance
+-- rudin-arc-space: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.RudinArcSpace) :=
+    TopologyByExample.RudinArcSpace.not_completelyNormalSpace
+-- rudin-arc-space: connected = true
+example : PreconnectedSpace TopologyByExample.RudinArcSpace :=
+    inferInstance
+-- rudin-arc-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RudinArcSpace) :=
+    TopologyByExample.RudinArcSpace.not_countablyMetacompactSpace
+-- rudin-arc-space: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace :=
+    inferInstance
+-- rudin-arc-space: normal = true
+example : NormalSpace TopologyByExample.RudinArcSpace :=
+    inferInstance
+-- rudin-arc-space: t2 = true
+example : T2Space TopologyByExample.RudinArcSpace :=
+    inferInstance
 -- rudin-dowker-space: cardinality-less-than-c = false
 example : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum) :=
     TopologyByExample.RudinDowker.not_cardinality_less_than_continuum
@@ -17164,6 +17254,63 @@ example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RudinRealcompact
 -- rudin-realcompactification: t2 = true
 example : T2Space TopologyByExample.RudinRealcompactification.Space :=
     inferInstance
+-- scattered-double-interval: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ScatteredDoubleInterval) :=
+    TopologyByExample.ScatteredDoubleInterval.not_biconnectedSpace
+-- scattered-double-interval: connected = true
+example : PreconnectedSpace TopologyByExample.ScatteredDoubleInterval :=
+    TopologyByExample.ScatteredDoubleInterval.preconnectedSpace
+-- scattered-double-interval: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ScatteredDoubleInterval) :=
+    TopologyByExample.ScatteredDoubleInterval.not_countablyMetacompactSpace
+-- scattered-double-interval: normal = false
+example : ¬(NormalSpace TopologyByExample.ScatteredDoubleInterval) :=
+    TopologyByExample.ScatteredDoubleInterval.not_normalSpace
+-- scattered-double-interval: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredDoubleInterval :=
+    TopologyByExample.ScatteredDoubleInterval.scatteredSpace
+-- scattered-double-interval: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredDoubleInterval) :=
+    TopologyByExample.ScatteredDoubleInterval.not_stronglyConnectedSpace
+-- scattered-omega-one-double-top: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.not_biconnectedSpace
+-- scattered-omega-one-double-top: connected = true
+example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.preconnectedSpace
+-- scattered-omega-one-double-top: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.countablyCompactSpace
+-- scattered-omega-one-double-top: normal = false
+example : ¬(NormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.not_normalSpace
+-- scattered-omega-one-double-top: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.scatteredSpace
+-- scattered-omega-one-double-top: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.not_stronglyConnectedSpace
+-- scattered-omega-one-interval: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+    TopologyByExample.ScatteredOmegaOneInterval.not_biconnectedSpace
+-- scattered-omega-one-interval: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+    TopologyByExample.ScatteredOmegaOneInterval.not_completelyNormalSpace
+-- scattered-omega-one-interval: connected = true
+example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval :=
+    TopologyByExample.ScatteredOmegaOneInterval.preconnectedSpace
+-- scattered-omega-one-interval: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneInterval :=
+    TopologyByExample.ScatteredOmegaOneInterval.countablyCompactSpace
+-- scattered-omega-one-interval: normal = true
+example : NormalSpace TopologyByExample.ScatteredOmegaOneInterval :=
+    TopologyByExample.ScatteredOmegaOneInterval.normalSpace
+-- scattered-omega-one-interval: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneInterval :=
+    TopologyByExample.ScatteredOmegaOneInterval.scatteredSpace
+-- scattered-omega-one-interval: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+    TopologyByExample.ScatteredOmegaOneInterval.not_stronglyConnectedSpace
 -- scott-arens-square: countable = true
 example : Countable TopologyByExample.ScottArensSquare :=
     inferInstance
@@ -17374,6 +17521,21 @@ example : TopologicalSpace.MetrizableSpace (Metric.sphere (0 : EuclideanSpace �
 -- sphere: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.pathPreconnectedSpace
+-- split-origin-hewitt-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    TopologyByExample.SplitOriginHewittCorkscrew.countablyMetacompactSpace
+-- split-origin-hewitt-corkscrew: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    TopologyByExample.SplitOriginHewittCorkscrew.locallyPathConnectedSpace
+-- split-origin-hewitt-corkscrew: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    TopologyByExample.SplitOriginHewittCorkscrew.stronglyConnectedSpace
+-- split-origin-hewitt-corkscrew: t2 = true
+example : T2Space TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    TopologyByExample.SplitOriginHewittCorkscrew.t2Space
+-- split-origin-hewitt-corkscrew: urysohn = false
+example : ¬(T25Space TopologyByExample.SplitOriginHewittCorkscrew.Space) :=
+    TopologyByExample.SplitOriginHewittCorkscrew.not_urysohnSpace
 -- stone-cech-naturals: cardinality-c = false
 example : ¬(Cardinal.mk (Ultrafilter ℕ) = Cardinal.continuum) :=
     TopologyByExample.UltrafilterCardinalities.stoneCech_not_continuum
@@ -20554,6 +20716,12 @@ example : Nonempty TopologyByExample.Helly.Space :=
 -- Condition nontrivial of helly-space
 example : Nontrivial TopologyByExample.Helly.Space :=
     inferInstance
+-- Condition nonempty of hewitt-condensed-bernstein-niemytzki
+example : Nonempty TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-bernstein-niemytzki
+example : Nontrivial TopologyByExample.HewittCondensedBernsteinNiemytzki.Space :=
+    inferInstance
 -- Condition nonempty of hewitt-condensed-corkscrew
 example : Nonempty TopologyByExample.HewittCondensedCorkscrew.Space :=
     inferInstance
@@ -20599,6 +20767,12 @@ example : Nonempty TopologyByExample.IrrationalSlope :=
 -- Condition nonempty of irregular-lattice
 example : Nonempty TopologyByExample.IrregularLattice :=
     ⟨TopologyByExample.IrregularLattice.corner⟩
+-- Condition nonempty of k-modified-hewitt-corkscrew
+example : Nonempty TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of k-modified-hewitt-corkscrew
+example : Nontrivial TopologyByExample.KModifiedHewittCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of katetov-subspace
 example : Nonempty (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
     inferInstance
@@ -20727,6 +20901,12 @@ example : Nonempty TopologyByExample.NonUrysohn :=
     ⟨TopologyByExample.NonUrysohn.pole false⟩
 -- Condition nonempty of novak-space
 example : Nonempty TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
+-- Condition nonempty of nyikos-arc-space
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of nyikos-arc-space
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.NyikosArcSpace required_pos_diamond) :=
     inferInstance
 -- Condition nonempty of nyikos-diamond-dowker
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
@@ -20872,6 +21052,12 @@ example : Nonempty TopologyByExample.RoyLattice.Point :=
 -- Condition nontrivial of roy-lattice-subspace
 example : Nontrivial TopologyByExample.RoyLattice.Point :=
     inferInstance
+-- Condition nonempty of rudin-arc-space
+example : Nonempty TopologyByExample.RudinArcSpace :=
+    inferInstance
+-- Condition nontrivial of rudin-arc-space
+example : Nontrivial TopologyByExample.RudinArcSpace :=
+    inferInstance
 -- Condition nonempty of rudin-dowker-space
 example : Nonempty TopologyByExample.RudinDowker.Space :=
     inferInstance
@@ -20883,6 +21069,24 @@ example : Nonempty TopologyByExample.RudinRealcompactification.Space :=
     inferInstance
 -- Condition nontrivial of rudin-realcompactification
 example : Nontrivial TopologyByExample.RudinRealcompactification.Space :=
+    inferInstance
+-- Condition nonempty of scattered-double-interval
+example : Nonempty TopologyByExample.ScatteredDoubleInterval :=
+    inferInstance
+-- Condition nontrivial of scattered-double-interval
+example : Nontrivial TopologyByExample.ScatteredDoubleInterval :=
+    inferInstance
+-- Condition nonempty of scattered-omega-one-double-top
+example : Nonempty TopologyByExample.ScatteredOmegaOneDoubleTop :=
+    inferInstance
+-- Condition nontrivial of scattered-omega-one-double-top
+example : Nontrivial TopologyByExample.ScatteredOmegaOneDoubleTop :=
+    inferInstance
+-- Condition nonempty of scattered-omega-one-interval
+example : Nonempty TopologyByExample.ScatteredOmegaOneInterval :=
+    inferInstance
+-- Condition nontrivial of scattered-omega-one-interval
+example : Nontrivial TopologyByExample.ScatteredOmegaOneInterval :=
     inferInstance
 -- Condition nonempty of scott-arens-square
 example : Nonempty TopologyByExample.ScottArensSquare :=
@@ -20917,6 +21121,12 @@ example : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- Condition nontrivial of sphere
 example : Nontrivial (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nontrivial
+-- Condition nonempty of split-origin-hewitt-corkscrew
+example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of split-origin-hewitt-corkscrew
+example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of stone-cech-remainder
 example : Nonempty TopologyByExample.StoneCechRemainder :=
     inferInstance

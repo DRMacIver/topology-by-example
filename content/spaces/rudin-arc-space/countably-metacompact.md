@@ -1,0 +1,14 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.RudinArcSpace.not_countablyMetacompactSpace
+---
+## Proof
+
+[Rudin’s Dowker space](../rudin-dowker-space/index.md) is [normal](../rudin-dowker-space/normal.md)
+and [not countably paracompact](../rudin-dowker-space/countably-paracompact.md), so it is not
+countably metacompact by the theorem that
+[normal countably metacompact spaces are countably paracompact](../../theorems/normal-countably-metacompact-implies-countably-paracompact.md).
+Because $v : X \to A(X)$ embeds $X$ as a closed subspace of $A(X)$ and
+[countable metacompactness passes to closed subspaces](../../theorems/closed-subspace-countably-metacompact.md),
+$A(X)$ is not countably metacompact. $\blacksquare$

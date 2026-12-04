@@ -1,0 +1,18 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.KModifiedHewittCorkscrew.locallyPathConnectedSpace
+---
+We show that every point $x \in X$ has a $\tau_K$-neighbourhood base of path-connected sets.
+
+*Points $x \ne p_0$.* Because $\{(0, 2)\} \cup \{(1/(n + 2), 2) : n \in \mathbb{N}\}$ is compact in the Hausdorff Niemytzki plane $N$ and $\varphi : N \to (X, \tau_0)$ is a closed embedding, the set $\{p_0\} \cup A$ is $\tau_0$-closed. For any $\tau_K$-open set $U = V \cup (W \setminus A)$, its trace on $X \setminus \{p_0\}$ equals the trace of the $\tau_0$-open set $V \cup (W \setminus (\{p_0\} \cup A))$. Thus the subspace topologies of $\tau_K$ and $\tau_0$ coincide on the open set $X \setminus \{p_0\}$. Since $(X, \tau_0)$ is locally path connected by the same argument as for [Hewitt's condensed Bernstein–Niemytzki corkscrew](../hewitt-condensed-bernstein-niemytzki/locally-path-connected.md), its open subspace $X \setminus \{p_0\}$ is locally path connected, giving a path-connected $\tau_K$-neighbourhood base at every $x \ne p_0$.
+
+*At $p_0$.* Let $O = V_1 \cup (V_2 \setminus A)$ be a $\tau_K$-open neighbourhood of $p_0$, with $V_1, V_2$ both $\tau_0$-open. Set $W = V_1 \cup V_2$, so $W$ is $\tau_0$-open, $p_0 \in W$, and $W \setminus A \subseteq O$. Because $\varphi^{-1}(W)$ is an open neighbourhood of $(0, 2)$ in $N$, choose $r \in (0, 1/2]$ such that the open square $B = \{q \in N : \|q - (0, 2)\|_\infty < r\}$ lies in $\varphi^{-1}(W)$ and in the open upper half-plane $y > 0$ (hence disjoint from $H \cup K$). Then $q_0(B)$ is open in $T$.
+
+Let $C \subseteq W \setminus A$ be the set of points joined to $p_0$ by a $\tau_0$-path inside $W \setminus A$. Every $\tau_0$-path inside $W \setminus A$ avoids $A$, so it is also continuous into $(X, \tau_K)$: for any $\tau_K$-open $S = A_1 \cup (A_2 \setminus A)$, its preimage equals the preimage of $A_1 \cup A_2$. By truncating paths, $C$ is $\tau_K$-path connected and contains $p_0$.
+
+Set $A_r = \{y \in A : y = \varphi(q) \text{ with } q \in B\}$ and $W_0 = C \cup A_r$. We verify that $W_0$ is $\tau_0$-open, that is, $c_i^{-1}(W_0)$ is open in $T$ for every $i \in \mathbb{R}$.
+- *Case $i \ne 0$.* Here $c_i^{-1}(A) = \emptyset$, so $c_i^{-1}(W_0) = c_i^{-1}(C)$. Given $w \in c_i^{-1}(C)$, the [local path connectedness of $T$](../bernstein-niemytzki-corkscrew/locally-path-connected.md) gives a path-connected neighbourhood $V \subseteq c_i^{-1}(W)$ of $w$; its image under $c_i$ lies in $W \setminus A$, so $V \subseteq c_i^{-1}(C)$.
+- *Case $i = 0$.* Every point $q = (a, b) \in B \setminus \varphi^{-1}(A)$ joins to $(0, 2)$ inside $B \setminus \varphi^{-1}(A)$ by a polygonal path: if $b \ne 2$ or $a \le 0$, the straight segment from $(0, 2)$ to $(a, b)$ avoids $\varphi^{-1}(A)$; if $b = 2$ and $a > 0$, the two-segment path from $(0, 2)$ to $(0, 2 + r/2)$ and then to $(a, 2)$ avoids $\varphi^{-1}(A)$. Mapping by $\varphi$ shows that $q_0(B) \subseteq c_0^{-1}(W_0)$. Since $q_0(B)$ is open in $T$, every $w \in q_0(B)$ is an interior point of $c_0^{-1}(W_0)$. If instead $w \in c_0^{-1}(W_0) \setminus q_0(B)$, then $c_0(w) \notin A_r$, so $c_0(w) \in C \subseteq W \setminus A$, and $w$ avoids the closed set $E_T = q_0(\{(0, 2)\} \cup \varphi^{-1}(A))$ containing $c_0^{-1}(A)$. A path-connected neighbourhood $V \subseteq c_0^{-1}(W) \setminus E_T$ of $w$ in $T$ maps under $c_0$ into $W \setminus A$, giving $V \subseteq c_0^{-1}(C) \subseteq c_0^{-1}(W_0)$.
+
+Thus $W_0$ is $\tau_0$-open. Because $C$ is disjoint from $A$ and $A_r \subseteq A$, we have $C = W_0 \setminus A$, which is $\tau_K$-open. Hence $C$ is a $\tau_K$-open path-connected neighbourhood of $p_0$ contained in $O$. $\blacksquare$

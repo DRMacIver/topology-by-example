@@ -34,7 +34,29 @@ sparse:
   certificate: certificates/connectedness-separation-covering/manifest.json
   allow_unresolved: true
   conditional_recipes:
+  - recipe: indiscrete-loop-blowup(nyikos-arc-space)
+    axioms:
+    - diamond
+  - recipe: indiscrete-tail-blowup(nyikos-arc-space)
+    axioms:
+    - diamond
+  - recipe: indiscrete-tail-blowup(wedge(nyikos-arc-space, closed-long-ray))
+    axioms:
+    - diamond
+  - recipe: indiscrete-tail-blowup(wedge(nyikos-arc-space, wedge(attached-dispersion-fan,
+      arcless-hereditarily-decomposable-continuum)))
+    axioms:
+    - diamond
+  - recipe: nyikos-arc-space
+    axioms:
+    - diamond
   - recipe: nyikos-diamond-dowker
+    axioms:
+    - diamond
+  - recipe: product(nyikos-arc-space, discrete-naturals)
+    axioms:
+    - diamond
+  - recipe: product(nyikos-arc-space, indiscrete-pair)
     axioms:
     - diamond
   - recipe: sum(dieudonne-plank, nyikos-diamond-dowker)
@@ -52,6 +74,18 @@ sparse:
   - recipe: sum(mysior-plane, nyikos-diamond-dowker)
     axioms:
     - diamond
+  - recipe: sum(nyikos-arc-space, product(closed-long-ray, discrete-naturals))
+    axioms:
+    - diamond
+  - recipe: sum(nyikos-arc-space, sum(closed-long-ray, indiscrete-naturals))
+    axioms:
+    - diamond
+  - recipe: sum(nyikos-arc-space, sum(indiscrete-naturals, long-line))
+    axioms:
+    - diamond
+  - recipe: sum(nyikos-arc-space, sum(indiscrete-reals, long-line))
+    axioms:
+    - diamond
   - recipe: sum(nyikos-diamond-dowker, odd-even)
     axioms:
     - diamond
@@ -62,6 +96,92 @@ sparse:
     axioms:
     - diamond
   - recipe: sum(nyikos-diamond-dowker, rationals)
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, closed-long-ray)
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-loop-blowup(closed-ray-bounded-rationals))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-loop-blowup(open-extension(product(closed-infinite-broom,
+      indiscrete-reals))))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-loop-blowup(open-extension(product(long-circle,
+      indiscrete-naturals))))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-loop-blowup(rationals-open-extension))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-loop-blowup(right-order-unit-interval))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-tail-blowup(long-circle))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, indiscrete-tail-blowup(open-extension(product(long-circle,
+      indiscrete-naturals))))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, long-circle)
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, uniform-cone(product(bernstein-connected-set,
+      indiscrete-naturals)))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(attached-dispersion-fan, arcless-hereditarily-decomposable-continuum))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(closed-extension(closed-ray-bounded-rationals),
+      long-circle))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(closed-extension(closed-ray-bounded-rationals),
+      long-line))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(closed-long-ray, arcless-hereditarily-decomposable-continuum))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(closed-ray-bounded-rationals, bernstein-connected-set))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(indiscrete-loop-blowup(closed-long-ray),
+      arcless-hereditarily-decomposable-continuum))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(double-arrow,
+      arcless-hereditarily-decomposable-continuum))))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(indiscrete-pair-open-extension, bernstein-connected-set))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(indiscrete-tail-blowup(long-circle), indiscrete-tail-blowup(closed-infinite-broom)))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(long-circle, uniform-cone(sum(double-arrow,
+      arcless-hereditarily-decomposable-continuum))))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(open-extension(butterfly-space), long-line))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(open-extension(closed-infinite-broom), long-circle))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(open-extension(countable-power(double-pointed-reals)),
+      long-line))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(open-extension(long-circle), long-circle))
+    axioms:
+    - diamond
+  - recipe: wedge(nyikos-arc-space, wedge(open-extension(rationals-open-extension),
+      long-circle))
     axioms:
     - diamond
   - recipe: compact-suslin-interval
@@ -76,119 +196,6 @@ sparse:
   - recipe: uniform-cone(compact-suslin-interval)
     axioms:
     - binary-souslin-tree
-  - recipe: good-dowker-manifold
-    axioms:
-    - club-guessing-star
-  - recipe: indiscrete-loop-blowup(good-dowker-manifold)
-    axioms:
-    - club-guessing-star
-  - recipe: indiscrete-tail-blowup(good-dowker-manifold)
-    axioms:
-    - club-guessing-star
-  - recipe: product(good-dowker-manifold, indiscrete-pair)
-    axioms:
-    - club-guessing-star
-  - recipe: sum(deleted-integer, good-dowker-manifold)
-    axioms:
-    - club-guessing-star
-  - recipe: sum(good-dowker-manifold, long-circle)
-    axioms:
-    - club-guessing-star
-  - recipe: sum(good-dowker-manifold, odd-even)
-    axioms:
-    - club-guessing-star
-  - recipe: sum(good-dowker-manifold, plane)
-    axioms:
-    - club-guessing-star
-  - recipe: sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, alexandroff-square)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, arcless-hereditarily-decomposable-continuum)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, attached-dispersion-fan)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, bernstein-connected-set)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, closed-extension(closed-ray-bounded-rationals))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, closed-extension(open-extension(doubled-discrete-reals)))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, cone-lexicographic-square)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(attached-dispersion-fan))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(closed-long-ray))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(integer-broom))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(long-circle))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(interlocking-interval)))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(product(closed-infinite-broom,
-      indiscrete-reals))))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(product(gao-space,
-      indiscrete-reals))))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-loop-blowup(open-extension(sum(open-extension(kirch-space),
-      odd-even))))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-tail-blowup(alexandroff-square))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, indiscrete-tail-blowup(cone-lexicographic-square))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, integer-broom)
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, open-extension(alexandroff-square))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, open-extension(butterfly-space))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, open-extension(cofinite-naturals))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, open-extension(cone-lexicographic-square))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, open-extension(countable-power(double-pointed-reals)))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, wedge(closed-ray-bounded-rationals, bernstein-connected-set))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-loop-blowup(closed-long-ray),
-      arcless-hereditarily-decomposable-continuum))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-loop-blowup(long-circle),
-      uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum))))
-    axioms:
-    - club-guessing-star
-  - recipe: wedge(good-dowker-manifold, wedge(indiscrete-pair-open-extension, bernstein-connected-set))
-    axioms:
-    - club-guessing-star
 lean:
   module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
   correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct

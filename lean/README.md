@@ -1798,3 +1798,16 @@ and `Spaces/BernsteinNiemytzkiCorkscrew` build the full and deleted
 Bernstein–Niemytzki corkscrews: regular, arc-connected, locally arc-connected,
 countably metacompact, non-completely-regular spaces (non-functionally-Hausdorff
 and functionally Hausdorff respectively).
+
+`Theorems/CompleteArcSpace` builds the complete arc space $A(X)$ over any space
+$X$, preserving Hausdorffness, normality, and complete normality while embedding
+$X$ as a closed subspace and achieving arc connectedness and local arc
+connectedness; `Spaces/RudinArcSpace` (ZFC) and `Spaces/NyikosArcSpace` ($\diamondsuit$)
+instantiate it on Rudin's and Nyikos's Dowker spaces. `Spaces/ScatteredOmegaOneInterval`
+(with `ScatteredOmegaOneDoubleTop`) and `Spaces/ScatteredDoubleInterval` provide
+connected, scattered, non-strongly-connected ZFC examples (normal/countably compact,
+non-normal/countably compact, and non-normal/non-countably-metacompact).
+`Spaces/HewittCondensedBernsteinNiemytzki`, `Spaces/KModifiedHewittCorkscrew`, and
+`Spaces/SplitOriginHewittCorkscrew` supply strongly connected, locally arc-connected,
+countably metacompact examples that are regular, Urysohn non-regular, and Hausdorff
+non-Urysohn respectively.
