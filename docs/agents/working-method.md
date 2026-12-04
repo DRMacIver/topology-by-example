@@ -96,8 +96,7 @@ already integrated space must not remain an apparent unfinished work item.
    Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
 9. **Land and continue:** after local verification, push the branch, open a pull request
    (`gh pr create`) and set it to merge (`gh pr merge --squash --auto`; `main` is protected and
-   accepts changes only this way, once both Checks jobs pass on a branch up to date with `main`,
-   via `gh pr update-branch` if needed), record the pull request and
+   accepts changes only this way, once both Checks jobs pass), record the pull request and
    Checks/Pages run links, release the freeze and continue the next ready parcel immediately.
    Check CI at natural coordinator checkpoints, never with a blocking watch or an idle polling
    loop. Investigate failures while unrelated work continues; pause only dependent integration.

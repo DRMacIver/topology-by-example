@@ -215,8 +215,7 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 - `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
   pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --squash --auto`,
   which squash-merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
-  "Lean (lake build --wfail, lake lint)") pass. The branch must be up to date with `main`: if it falls
-  behind, run `gh pr update-branch`.
+  "Lean (lake build --wfail, lake lint)") pass.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
