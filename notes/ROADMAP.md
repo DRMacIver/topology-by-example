@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
+Maintained 4 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
@@ -42,6 +42,14 @@ Baire-section/non-completeness theorem. The global connected-separator criterion
 and final CH recursion remain. The completely metrizable twin is separate.
 A next-parcel audit compares this one-pattern route with broader constructions;
 no forecast is credited as a new resolution.
+
+The separate [Conjecture 5 formalization](connectedness-separation-study/conjecture-5-formalization.md)
+constructs, under CH, a nontrivial nonseparable complete metric biconnected
+space with no dispersion point and connected complements of every finite set.
+`Conj5Complete.exists_counterexample` has CH as its sole hypothesis and uses
+only the standard Lean axioms. The construction remains in `Wip/`; canonical
+publication and study counts have not been changed. The separable question
+remains outside this result.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need

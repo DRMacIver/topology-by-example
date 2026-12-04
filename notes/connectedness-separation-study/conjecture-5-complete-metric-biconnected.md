@@ -1,10 +1,41 @@
 # Conjecture 5 Handoff: Completely Metrizable Biconnected Spaces Without a Dispersion Point
 
+**Lean-verified resolution, 4 December 2026:** the unrestricted conjecture is
+false under CH. The complete construction and proofs are in
+[A CH counterexample to the complete-metric biconnected conjecture](conjecture-5-ch-counterexample.md).
+The example is nonseparable, completely metrizable and biconnected, and remains
+connected after every finite deletion, so it has no dispersion point. The
+construction is formalized in
+[`Conj5Complete.lean`](../../lean/TopologyByExample/Wip/Conj5Complete.lean),
+with `TopologyByExample.Conj5Complete.exists_counterexample` as its final theorem.
+CH is its sole hypothesis; the theorem uses only the standard Lean axioms
+`propext`, `Classical.choice`, and `Quot.sound`. The
+[formalization record](conjecture-5-formalization.md) describes the checked
+construction. No canonical study resolution has been registered. It does not
+settle the separable question.
+
+The earlier handoff and audit below are retained as research history; their
+statements that the main problem remains unresolved describe the earlier stage.
+
+**Earlier audit, 4 December 2026:** at this stage the main conjecture was unresolved.
+P1, including its parenthetical connected Polish decomposition, has a positive
+answer from Lipham's later paper *Dispersion points and rational curves* (Examples
+1 and 2). Thus P1 is not an impossibility obstruction. The dichotomies below give
+necessary alternatives, not a converse construction of a biconnected space.
+The deductions from the later examples are explained in §3; their generic
+boundary lemmas are verified in `Wip/Conj5P1Boundary.lean`. The examples themselves
+have not been formalised there, and no study row is resolved by this audit.
+
 ## 1. Problem Statement and Study Context
 
-**Conjecture 5 (Lipham 2018, *Fund. Math.* 240, Section 5):**
+**Conjecture 5 (the local study label):**
 > Every completely metrizable, biconnected space without a dispersion point has at most one point:
 > $$\text{IsCompletelyMetrizableSpace}\ X \land \text{BiconnectedSpace}\ X \land \neg\text{HasDispersionPoint}\ X \implies \text{Subsingleton}\ X.$$
+
+Lipham's numbered question is **Question 1 in §7**, p. 13 of
+[arXiv:1608.00292v8](https://arxiv.org/pdf/1608.00292), and explicitly assumes
+separability. The statement above also asks about nonseparable completely
+metrizable spaces. It is not a conjecture numbered 5 in that paper.
 
 - **Target row in the 28-property study** (`content/slices/connectedness-separation-covering.md`, currently at `900 / 936`, `36` remaining):
   - Pattern: `1111111111100000100100000111`
@@ -15,7 +46,7 @@
   - `content/spaces/complete-erdos-dispersion-space/` (`Spaces/CompleteErdosDispersionSpace.lean`): **completely metrizable**, **biconnected**, **has a dispersion point** (in ZFC). So dropping `¬HasDispersionPoint` makes the conjecture false in ZFC.
   - `content/spaces/miller-biconnected-set/` (`Spaces/MillerBiconnectedSet.lean`): **metrizable** (planar), **biconnected**, **no dispersion point**, **not completely metrizable** (under `ch`, `Cardinal.continuum = Cardinal.aleph 1`). Its failure of completeness is proved in `Theorems/MillerNoncomplete.lean` (a dense subset of the bucket-handle continuum meeting every composant countably is not $G_\delta$).
 - **Literature status:**
-  - David S. Lipham, *"Widely-connected sets in the bucket-handle continuum"*, *Fundamenta Mathematicae* 240 (2018), pp. 161–174 (arXiv:1608.00292), Section 5 constructs a Polish (completely metrizable) widely-connected subset $W$ of the bucket-handle continuum, proves that $W$ is not biconnected, and explicitly leaves open *"whether there is a completely metrizable biconnected space without a dispersion point."*
+  - David S. Lipham, *"Widely-connected sets in the bucket-handle continuum"*, *Fundamenta Mathematicae* 240 (2018), pp. 161–174 ([arXiv:1608.00292v8](https://arxiv.org/pdf/1608.00292)), §6 constructs a Polish widely-connected subset $W$ of the bucket-handle continuum and proves that $W$ is not biconnected; §7 asks whether every separable completely metrizable biconnected space has a dispersion point. Searches in this audit did not locate a later resolution; this is not a proof of the current literature status.
   - **Both directions (ZFC or under a standard set-theoretic axiom in `content/axioms/`) are valuable:** a proof settles the row as impossible (eliminating it in ZFC, or conditionally), and a counterexample space (separable Polish OR non-separable completely metrizable, ZFC or CH/$\diamondsuit$/etc.) settles the row as realised.
 
 ---
@@ -79,23 +110,78 @@ All three modules below compile with `lake build --wfail` (zero warnings, zero `
 
 ---
 
-## 3. Exact Open Barriers Remaining
+## 3. Necessary Alternatives and the P1 Correction
 
-Combining the two formalised dichotomies splits Conjecture 5 into **three precise sub-problems**:
+The two formalised dichotomies give three necessary alternatives for a
+counterexample. They do not prove equivalence to three existence problems.
+In particular, P1 already occurs without resolving the conjecture.
 
-### Sub-problem P1 (Polish Branch 1 — "Question Q")
+### P1 (Polish Branch 1 — "Question Q"): positive examples
 > Does there exist a totally disconnected Polish space $Z$ containing a countably infinite closed proper subset $F \subsetneq Z$ such that every nonempty clopen subset of $Z$ meets $F$?
-> *(Stronger biconnected form: can a connected Polish space be written as $X = A \cup B$ with $A, B$ closed totally disconnected and $A \cap B$ countably infinite?)*
+> Can a connected Polish space be written as $X = A \cup B$ with $A, B$ closed totally disconnected and $A \cap B$ countably infinite?
 
-- **What is known:**
-  - Impossible for finite $F$ (formalised).
-  - For **compact countable** $F$, reduces via `eq_biUnion_quasiComponent_of_compact_hits_clopen` to whether every totally disconnected Polish space with at most countably many quasi-components must be countable (note that `exists_shell_not_clopen_separable_of_disconnected_iInter_clopen` constrains how non-zero-dimensional clopen shells must pile up).
-  - For $Z = \mathfrak{E}_c$ (complete Erdős space), no nonempty bounded open set has countable boundary (by $\mathfrak{E}_c \cong \mathfrak{E}_c^{\mathrm{even}} \times \mathfrak{E}_c^{\mathrm{odd}}$), so $\mathfrak{E}_c \cup \{\infty\}$ cannot be split as $A \cup B$ with countable intersection; and closed discrete sequences in $\mathfrak{E}_c$ with $\|f_n\|_2 \to \infty$ always admit a disjoint nonempty clopen set (locally finite cylinders avoiding $0$). Arbitrary bounded countable closed discrete $F \subset \mathfrak{E}_c$ spreading mass across wide coordinate ranges remains open.
+**Both questions have positive answers.** The second formulation, as written,
+does not assume biconnectedness.
+
+In [*Dispersion points and rational curves*, arXiv:1904.04463v8](https://arxiv.org/pdf/1904.04463),
+Example 1 (pp. 3–7, Claims 1, 2 and 4 and the final paragraph) supplies a connected
+Polish space $L$ with dispersion point $p$ and a base of open sets with discrete
+boundaries. Choose a nonempty such $U$ with $p\notin\overline U$, using regularity,
+and put $Z=\overline U$ and $F=\partial_L U$.
+
+The closed subspace $Z$ is Polish and totally disconnected. The boundary $F$ of $U$ is
+closed discrete, hence countable, and is proper because $U$ is nonempty. If a
+nonempty relatively clopen $H\subseteq Z$ misses $F$, then $H\subseteq U$ makes
+$H$ open in $L$, while closedness of $Z$ makes it closed in $L$. Connectedness
+would force $H=L$, contradicting $p\notin Z$. Thus $F$ meets every nonempty
+clopen subset of $Z$. The finite-transversal theorem already proved in
+`Conj5Proof.lean` forces $F$ to be infinite.
+
+Example 2 of the same paper (pp. 7–8) supplies a rim-discrete widely-connected
+Polish space $M$. Choose nonempty open $U$ with discrete boundary and proper
+closure. Then $A=\overline U$ and $B=M\setminus U$ are proper closed subsets,
+so wide connectedness makes both totally disconnected. They cover $M$ and
+meet in the countable boundary of $U$, which is infinite by the same argument.
+This does not establish biconnectedness of $M$.
+
+A further candidate audit gives an independently reviewed argument that this
+particular $M$ is not biconnected. Split the construction's countable midpoint
+bridges into two colours, each dense in the Cantor-coordinate cylinder of every
+placed jump graph. Adapting the crossing argument shows that each colour meets
+every countable closed separator; the paired Bernstein argument then obstructs
+biconnectedness. Deleting diagonal points needs a separate check: even exceptional
+fibres retain uncountably many residual points arbitrarily near each endpoint,
+by Sierpiński's countable closed-partition theorem. This extension of the source
+argument is **not Lean-verified**, and is not a theorem asserted by Lipham in the
+cited passage. It yields no resolution of the main conjecture.
+
+The generic deductions have been checked in `Wip/Conj5P1Boundary.lean`:
+
+- `frontier_inter_nonempty_of_isClopen_closure`;
+- `infinite_frontier_of_totallyDisconnected_closure`;
+- `exists_polish_totallyDisconnected_countable_clopen_transversal`;
+- `exists_closed_totallyDisconnected_union_of_widelyConnected_countable_frontier`.
+
+These declarations assume the ambient space and suitable open set. They do not
+formalise Lipham's constructions or introduce their existence as an axiom.
+The endpoint build and lint pass; all four declarations use only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The **compact countable** transversal variant is not settled by these examples:
+their boundaries are infinite closed discrete sets. Also, bounded $F$ in the
+standard complete Erdős space is not an unresolved case: if $\|f\|\le R$ for
+all $f\in F$, choose an integer $k>R^2$. The nonempty clopen cylinder requiring
+the first $k$ coordinates to equal $1$ misses $F$.
 
 ### Sub-problem P2 (Polish Branch 2 — Countable Closed Dispersion Set)
 > Does there exist a nontrivial Polish dispersion-free biconnected space $Y$ with a countably infinite closed subset $K \subseteq Y$ such that $Y \setminus K$ is totally disconnected?
 
-- **Link to P1:** If P1 is impossible, then for every clopen partition $Y \setminus K = U \sqcup V$, **both** $U \cup K$ and $V \cup K$ must contain closed nontrivial Polish **dispersion-free** biconnected subspaces $C_A, C_B$ whose intersection $C_A \cap C_B \subseteq K$ is **infinite** (by `exists_common_dispersionPoint_of_inter_finite_biconnected` and the Branch-1 elimination). This suggests a Baire-category / Cantor-scheme / Cantor–Bendixson-on-$K$ attack on P2 once P1 is understood—or conversely, constructing a Polish space with a countable closed dispersion set $K$ if P2 is false.
+- **Remaining issue:** P1 cannot be eliminated in general, so the earlier proposed
+  reduction using its impossibility is unavailable. A countable closed $K$ is
+  scattered, but deleting an isolated point of $K$ does not by itself give a
+  smaller closed dispersion set. A Cantor–Bendixson argument needs an additional
+  lemma preserving the required connectedness and biconnectedness. No such
+  lemma or P2 example is supplied by this audit.
 
 ### Sub-problem N (Nonseparably Connected Complete Metric Spaces)
 > Does there exist a nontrivial completely metrizable, biconnected, dispersion-free space $X$ that is **nonseparably connected** (every separable preconnected subset is a subsingleton)?
@@ -130,15 +216,27 @@ Do **not** waste time re-testing these dead ends:
 
 ## 5. Promising Directions for the Parallel Agent
 
-1. **Polish proof direction (attacking P1 & P2):**
+1. **Polish proof direction:**
    - Look closely at **dimension theory / almost zero-dimensional Polish spaces** (Dijkstra & van Mill, *Erdős space and homeomorphism groups of manifolds*; Oversteegen–Tymchatyn; Lipham 2018 & later Lipham papers on widely-connected / biconnected / punctiform / almost zero-dimensional spaces).
-   - Specifically investigate whether **every** completely metrizable totally disconnected space $Z$ with a countable closed set $F$ meeting every nonempty clopen subset must fail to exist (Question Q / P1): e.g., using **complete Erdős / Sierpiński / Janiszewski / Lelek / Hausdorff-gap / Suslin-scheme** techniques, or checking whether a **compactification** $\overline{Z}$ (or Stone–Čech / Freudenthal / metric compactification) forces a nondegenerate continuum avoiding $F$ or forces a clopen separation avoiding $F$!
-   - Alternatively, in **P2**, exploit the fact that $K$ is countable Polish, hence **scattered** (every nonempty closed subset of $K$ has an isolated point!): if $Y \setminus K$ is totally disconnected and every clopen split of $Y \setminus K$ produces two closed Polish dispersion-free biconnected subspaces meeting in an infinite closed subset of $K$, check whether an isolated point of $K$ (or Cantor–Bendixson induction on $K$ / diagonalising against isolated points of $K$) yields a contradiction!
+   - P1 itself cannot be an impossibility lemma; see §3. Any replacement obstruction
+     must use further consequences of biconnectedness. The compact countable
+     transversal variant is a separate question.
+   - In **P2**, $K$ is countable Polish, hence scattered. A Cantor–Bendixson
+     approach would need an additional, unproved splitting lemma: that suitable
+     clopen splits of $Y\setminus K$ yield two closed nontrivial Polish
+     dispersion-free biconnected subspaces meeting in an infinite closed subset
+     of $K$. The former argument for that lemma depended on eliminating P1 and
+     is unavailable.
 2. **Non-separable proof or construction direction (attacking N):**
-   - **Proof side:** Can a **nonseparably connected** completely metrizable space $X$ even be **biconnected**? Every non-separable complete metric space has a $\sigma$-discrete base $\mathcal{B} = \bigcup_n \mathcal{B}_n$ (Bing metrization) and admits a continuous injection or map to $B(\kappa)^\omega$, or a closed discrete subset of size $\aleph_1$. Test whether Bing's $\sigma$-discrete base + biconnectedness forces a separable connected subspace (contradicting `IsNonseparablyConnected`), OR whether a nonseparably connected complete metric space can be split into two disjoint nondegenerate connected sets by a transfinite Bernstein / $\sigma$-discrete separation argument!
+   - **Proof side:** Can a **nonseparably connected** completely metrizable space $X$ even be **biconnected**? Investigate whether a metric $\sigma$-discrete base together with biconnectedness forces a separable nondegenerate connected subspace, or permits two disjoint nondegenerate connected subsets. The earlier suggested continuous injection into a product of discrete spaces is impossible for a nontrivial connected space: every continuous map to such a product is constant.
    - **Construction side:** Look closely at Banakh–Vovk–Wójcik (2009) and Dijkstra–van Mill's non-separable almost-zero-dimensional spaces — is there a **non-separable** complete metric space (in ZFC or under $\diamondsuit$/CH) where every closed separator has size $\ge \aleph_1$ (no countable separator!), every separable connected subset is a singleton, AND yet every two nondegenerate connected subsets must intersect?
-3. **Polish construction direction (refuting P1 or P2):**
-   - Check whether **Question Q (P1)** actually has a *counterexample*: e.g., can you modify the **Lelek fan / complete Erdős space** (or Lipham's $G_\delta$ subset of the bucket-handle continuum) so that a **countably infinite** closed subset $F$ meets every nonempty clopen subset of a totally disconnected Polish space $Z$? Even settling P1 alone (either way!) immediately tells us which side of Conjecture 5 is true.
+3. **Polish construction direction:**
+   - Lipham's later Example 2 meets the parenthetical decomposition requirement;
+     the candidate audit above gives an obstruction to its biconnectedness,
+     still awaiting formalisation. A different candidate must exclude every pair
+     of disjoint nondegenerate connected subsets. The positive answer to P1
+     supplies no converse to the structural dichotomy and therefore decides
+     neither direction of Conjecture 5.
 
 ---
 
@@ -153,4 +251,6 @@ To stay completely collision-free with parallel study work on the other 35 rows:
 - **Targeted Lean checks only:** `cd lean && lake build --wfail TopologyByExample.Wip.<YourModule>` and `cd lean && lake exe runLinter TopologyByExample.Wip.<YourModule>`. Never build Mathlib from source or run `lake update`.
 - **Lean hygiene:** standard Mathlib copyright header (`Authors: David R. MacIver` only; AI disclosure in module docstring), zero `sorry`, zero warnings, zero `{{` or `}}` without spaces, and `#print axioms` checked to confirm only `[propext, Classical.choice, Quot.sound]`.
 
-This note was written by Gemini (Google's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This note was written by Gemini (Google's AI model) and updated by Codex
+(OpenAI's AI model), working under the direction of David R. MacIver, who reviews
+it and is responsible for it.
