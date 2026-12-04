@@ -72,6 +72,7 @@ public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
@@ -1351,7 +1352,7 @@ theorem fact89 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty ℝ := h197
     let : Nonempty (WithTopology Bool ⊤) := h198
     exact («conditional_rule.product-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace (ℝ × WithTopology Bool ⊤)) ↔ (ZeroDimensionalSpace ℝ) ∧ (ZeroDimensionalSpace (WithTopology Bool ⊤)))
-  have h190 : ¬(ZeroDimensionalSpace (ℝ × WithTopology Bool ⊤)) := propLogic111 (ZeroDimensionalSpace (WithTopology Bool ⊤)) (ZeroDimensionalSpace ℝ) (ZeroDimensionalSpace (ℝ × WithTopology Bool ⊤)) h200 (fact88 branchAxiom1)
+  have h190 : ¬(ZeroDimensionalSpace (ℝ × WithTopology Bool ⊤)) := propLogic112 (ZeroDimensionalSpace (WithTopology Bool ⊤)) (ZeroDimensionalSpace ℝ) (ZeroDimensionalSpace (ℝ × WithTopology Bool ⊤)) h200 (fact88 branchAxiom1)
   exact h190
 @[nolint unusedArguments]
 theorem fact90 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace ((ℝ × WithTopology Bool ⊤) ⊕ (TopologyByExample.NyikosDowker.Space branchAxiom1))) := by
@@ -2876,7 +2877,7 @@ theorem fact83 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.LongRay
     exact («conditional_rule.one-point-compactification-scattered» (X := X) : (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.LongRay))
-  have h143 : ¬(TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)) := propLogic117 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.ScatteredSpace TopologyByExample.LongRay) h146 (fact82 branchAxiom1)
+  have h143 : ¬(TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)) := propLogic118 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.ScatteredSpace TopologyByExample.LongRay) h146 (fact82 branchAxiom1)
   exact h143
 @[nolint unusedArguments]
 theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (OnePoint TopologyByExample.LongRay))) := by
@@ -3668,7 +3669,7 @@ theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.OpenLongRay
     exact («conditional_rule.one-point-compactification-scattered» (X := X) : (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OpenLongRay)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.OpenLongRay))
-  have h143 : ¬(TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OpenLongRay)) := propLogic117 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.ScatteredSpace TopologyByExample.OpenLongRay) h146 (fact84 branchAxiom1)
+  have h143 : ¬(TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OpenLongRay)) := propLogic118 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.ScatteredSpace TopologyByExample.OpenLongRay) h146 (fact84 branchAxiom1)
   exact h143
 @[nolint unusedArguments]
 theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (OnePoint TopologyByExample.OpenLongRay))) := by
@@ -3834,7 +3835,7 @@ theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     clear * -
     let X : Type _ := (TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)
     exact («conditional_rule.uniform-cone-t0» (X := X) : ((T0Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) → (T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) ∧ ((T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) → (T0Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))))
-  have h9 : ¬(T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic125 (T0Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h20 (fact7 branchAxiom1)
+  have h9 : ¬(T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic126 (T0Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T0Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h20 (fact7 branchAxiom1)
   exact h9
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) := by
@@ -3879,7 +3880,7 @@ theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := (TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)
     exact («conditional_rule.uniform-cone-t1» (X := X) : ((T1Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) → (T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) ∧ ((T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) → (T1Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))))
-  have h23 : ¬(T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic125 (T1Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h31 (fact11 branchAxiom1)
+  have h23 : ¬(T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic126 (T1Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T1Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h31 (fact11 branchAxiom1)
   exact h23
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) := by
@@ -3993,7 +3994,7 @@ theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := (TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)
     exact («conditional_rule.uniform-cone-urysohn» (X := X) : ((T25Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) → (T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) ∧ ((T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) → (T25Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))))
-  have h49 : ¬(T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic125 (T25Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h57 (fact22 branchAxiom1)
+  have h49 : ¬(T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic126 (T25Space ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (T25Space (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h57 (fact22 branchAxiom1)
   exact h49
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) := by
@@ -4059,7 +4060,7 @@ theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := (TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)
     exact («conditional_rule.uniform-cone-functionally-hausdorff» (X := X) : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) ∧ ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) → (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))))
-  have h60 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic125 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h72 (fact28 branchAxiom1)
+  have h60 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) := propLogic126 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤)))) h72 (fact28 branchAxiom1)
   exact h60
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.UniformCone ((TopologyByExample.BernsteinPlane.carrier) × (WithTopology (ℕ) ⊤))))) := by
@@ -5160,7 +5161,7 @@ theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := ℚ
     exact («conditional_rule.open-extension-locally-path-connected» (X := X) : (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) ↔ (LocallyPathConnectedSpace ℚ))
-  have h47 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) := propLogic117 (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) (LocallyPathConnectedSpace ℚ) h56 (fact27 branchAxiom1)
+  have h47 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) := propLogic118 (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) (LocallyPathConnectedSpace ℚ) h56 (fact27 branchAxiom1)
   exact h47
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := by
@@ -5168,7 +5169,7 @@ theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.OpenExtension ℚ
     exact («conditional_rule.open-extension-locally-path-connected» (X := X) : (LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) ↔ (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)))
-  have h46 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := propLogic117 (LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) h57 (fact28 branchAxiom1)
+  have h46 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := propLogic118 (LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) (LocallyPathConnectedSpace (TopologyByExample.OpenExtension ℚ)) h57 (fact28 branchAxiom1)
   exact h46
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(IndiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := by
@@ -5363,7 +5364,7 @@ theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := ℚ
     exact («conditional_rule.open-extension-locally-connected» (X := X) : (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) ↔ (LocallyConnectedSpace ℚ))
-  have h83 : ¬(LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) := propLogic117 (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (LocallyConnectedSpace ℚ) h98 (fact48 branchAxiom1)
+  have h83 : ¬(LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) := propLogic118 (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (LocallyConnectedSpace ℚ) h98 (fact48 branchAxiom1)
   exact h83
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := by
@@ -5371,7 +5372,7 @@ theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.OpenExtension ℚ
     exact («conditional_rule.open-extension-locally-connected» (X := X) : (LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) ↔ (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)))
-  have h82 : ¬(LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := propLogic117 (LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) h99 (fact49 branchAxiom1)
+  have h82 : ¬(LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := propLogic118 (LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension ℚ)) h99 (fact49 branchAxiom1)
   exact h82
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension ℚ))) := by

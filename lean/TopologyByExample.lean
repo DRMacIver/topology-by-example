@@ -142,6 +142,9 @@ public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionTailOnePointNat
+public import TopologyByExample.Spaces.DispersionTailRudinDowker
+public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
@@ -250,6 +253,7 @@ public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.HewittStarIndiscreteTail
+public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HyperbolicRegion
@@ -346,6 +350,14 @@ public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.OpenNatHewittStar
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
+public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
+public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PosetTwoZeros
@@ -415,6 +427,7 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
@@ -650,6 +663,7 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.DispersionTail
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
@@ -697,6 +711,7 @@ public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
 public import TopologyByExample.Theorems.HereditaryUnicoherence
 public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HewittTPDCondensation
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.IndecomposableContinua
@@ -778,9 +793,11 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionArcObstruction
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
+public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
@@ -896,6 +913,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
+public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SelectiveDiagonal

@@ -129,6 +129,9 @@ public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionTailOnePointNat
+public import TopologyByExample.Spaces.DispersionTailRudinDowker
+public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
@@ -248,6 +251,7 @@ public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.HewittStarIndiscreteTail
+public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HyperbolicRegion
@@ -419,6 +423,14 @@ public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.OpenNatHewittStar
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
+public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
+public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PosetTwoZeros
@@ -518,6 +530,7 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
@@ -787,6 +800,7 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.DispersionTail
 public import TopologyByExample.Theorems.DominatingScale
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesConnected
@@ -842,6 +856,7 @@ public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
 public import TopologyByExample.Theorems.HereditaryUnicoherence
 public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HewittTPDCondensation
 public import TopologyByExample.Theorems.HilbertNormGraph
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
@@ -943,9 +958,11 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionArcObstruction
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
+public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
@@ -1079,6 +1096,7 @@ public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScaleTails
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
+public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SelectionBasic
@@ -2586,6 +2604,12 @@ noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardina
 noncomputable example : TopologicalSpace TopologyByExample.DiscreteRationalExtension := inferInstance
 -- discrete-reals
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
+-- dispersion-tail-one-point-nat
+noncomputable example : TopologicalSpace TopologyByExample.DispersionTailOnePointNat := inferInstance
+-- dispersion-tail-rudin-dowker
+noncomputable example : TopologicalSpace TopologyByExample.DispersionTailRudinDowker := inferInstance
+-- dispersion-tail-solomon-scattered
+noncomputable example : TopologicalSpace TopologyByExample.DispersionTailSolomonScattered := inferInstance
 -- divisor-topology
 noncomputable example : TopologicalSpace TopologyByExample.DivisorTopology := inferInstance
 -- double-arrow
@@ -2704,6 +2728,8 @@ noncomputable example : TopologicalSpace TopologyByExample.HewittStarIndiscreteL
 noncomputable example : TopologicalSpace TopologyByExample.HewittStarIndiscreteTail := inferInstance
 -- hewitt-telophase
 noncomputable example : TopologicalSpace TopologyByExample.HewittTelophase := inferInstance
+-- hewitt-tpd-rudin-bernstein
+noncomputable example : TopologicalSpace TopologyByExample.HewittTPDRudinBernstein.Space := inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- hyperbolic-region
@@ -2884,6 +2910,22 @@ noncomputable example : TopologicalSpace (OnePoint ℚ × OnePoint ℚ) := infer
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.SequentialFan) := inferInstance
 -- open-long-ray
 noncomputable example : TopologicalSpace TopologyByExample.OpenLongRay := inferInstance
+-- open-nat-bernstein-indiscrete
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatBernsteinIndiscrete := inferInstance
+-- open-nat-cantor-indiscrete
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatCantorIndiscrete := inferInstance
+-- open-nat-hewitt-star
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatHewittStar := inferInstance
+-- open-nat-indiscrete-loop-circle
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatIndiscreteLoopCircle := inferInstance
+-- open-nat-indiscrete-loop-cube
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatIndiscreteLoopCube := inferInstance
+-- open-nat-khalimsky-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatKhalimskyOmegaOne := inferInstance
+-- open-nat-sierpinski-circle
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatSierpinskiCircle := inferInstance
+-- open-nat-tychonoff-plank
+noncomputable example : TopologicalSpace TopologyByExample.OpenNatTychonoffPlank := inferInstance
 -- overlapping-interval
 noncomputable example : TopologicalSpace TopologyByExample.OverlappingInterval := inferInstance
 -- particular-point-countable
@@ -3012,6 +3054,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ScottArensBernsteinSp
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensSquare := inferInstance
 -- sequential-fan
 noncomputable example : TopologicalSpace TopologyByExample.SequentialFan := inferInstance
+-- sierpinski-circle
+noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCircle := inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance
 -- sierpinski-square
@@ -5683,6 +5727,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace
+-- biconnected-not-dispersion-scattered-implies-finite: Dispersion-free biconnected scattered spaces are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(TopologyByExample.HasDispersionPoint X)) [TopologyByExample.ScatteredSpace X] :
+    Finite X :=
+    TopologyByExample.finite_of_biconnectedSpace_of_not_hasDispersionPoint_of_scatteredSpace h2
+-- biconnected-not-dispersion-scattered-implies-locally-connected: Dispersion-free biconnected scattered spaces are locally connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(TopologyByExample.HasDispersionPoint X)) [TopologyByExample.ScatteredSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.locallyConnectedSpace_of_biconnectedSpace_of_not_hasDispersionPoint_of_scatteredSpace h2
 -- biconnected-not-t0-implies-completely-normal: Biconnected spaces that are not T₀ are completely normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
     CompletelyNormalSpace X :=
@@ -5702,6 +5754,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
     fun _ ↦ TopologyByExample.subsingleton_or_subsingleton_of_biconnected_prod
+-- biconnected-scattered-implies-strongly-connected: Biconnected scattered spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_biconnectedSpace_of_scatteredSpace
 -- biconnected-t2-implies-totally-path-disconnected: Hausdorff biconnected spaces are totally path disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
@@ -6173,6 +6229,10 @@ assert_standard_axioms TopologyByExample.isCompletelyMetrizableSpace_of_union_eq
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
     NormalSpace X :=
     inferInstance
+-- completely-normal-locally-connected-scattered-implies-locally-path-connected: Completely normal locally connected scattered spaces are locally path connected
+example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [LocallyConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.locallyPathConnectedSpace_of_completelyNormal_locallyConnected_scattered
 -- completely-regular-implies-regular: Completely regular spaces are regular
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
     RegularSpace X :=
@@ -7996,6 +8056,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((NormalSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.normalSpace
+-- open-extension-not-arc-connected-of-totally-path-disconnected: The open extension of a totally path-disconnected space is not arc connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X)) → False) :=
+    fun _ ↦ TopologyByExample.OpenExtension.not_arcConnectedSpace_of_totallyPathDisconnectedSpace
 -- open-extension-not-completely-metrizable: The open extension of a nonempty space is not completely metrizable
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension X)) → False) :=
@@ -14161,6 +14225,60 @@ example : ZeroDimensionalSpace TopologyByExample.DiscreteRationalExtension :=
 -- discrete-reals: cardinality-c = true
 example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.discreteReals_cardinalityContinuum
+-- dispersion-tail-one-point-nat: compact = true
+example : CompactSpace TopologyByExample.DispersionTailOnePointNat :=
+    TopologyByExample.DispersionTailOnePointNat.compactSpace
+-- dispersion-tail-one-point-nat: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionTailOnePointNat :=
+    TopologyByExample.DispersionTailOnePointNat.hasDispersionPoint
+-- dispersion-tail-one-point-nat: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DispersionTailOnePointNat) :=
+    TopologyByExample.DispersionTailOnePointNat.not_pathPreconnectedSpace
+-- dispersion-tail-one-point-nat: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.DispersionTailOnePointNat :=
+    TopologyByExample.DispersionTailOnePointNat.scatteredSpace
+-- dispersion-tail-one-point-nat: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.DispersionTailOnePointNat :=
+    TopologyByExample.DispersionTailOnePointNat.stronglyConnectedSpace
+-- dispersion-tail-rudin-dowker: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailRudinDowker) :=
+    TopologyByExample.DispersionTailRudinDowker.not_countablyMetacompactSpace
+-- dispersion-tail-rudin-dowker: has-closed-point = true
+example : TopologyByExample.HasClosedPoint TopologyByExample.DispersionTailRudinDowker :=
+    TopologyByExample.DispersionTailRudinDowker.hasClosedPoint
+-- dispersion-tail-rudin-dowker: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionTailRudinDowker :=
+    TopologyByExample.DispersionTailRudinDowker.hasDispersionPoint
+-- dispersion-tail-rudin-dowker: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DispersionTailRudinDowker) :=
+    TopologyByExample.DispersionTailRudinDowker.not_pathPreconnectedSpace
+-- dispersion-tail-rudin-dowker: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.DispersionTailRudinDowker) :=
+    TopologyByExample.DispersionTailRudinDowker.not_scatteredSpace
+-- dispersion-tail-rudin-dowker: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.DispersionTailRudinDowker :=
+    TopologyByExample.DispersionTailRudinDowker.stronglyConnectedSpace
+-- dispersion-tail-rudin-dowker: t1 = false
+example : ¬(T1Space TopologyByExample.DispersionTailRudinDowker) :=
+    TopologyByExample.DispersionTailRudinDowker.not_t1Space
+-- dispersion-tail-solomon-scattered: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailSolomonScattered) :=
+    TopologyByExample.DispersionTailSolomonScattered.not_countablyMetacompactSpace
+-- dispersion-tail-solomon-scattered: has-closed-point = true
+example : TopologyByExample.HasClosedPoint TopologyByExample.DispersionTailSolomonScattered :=
+    TopologyByExample.DispersionTailSolomonScattered.hasClosedPoint
+-- dispersion-tail-solomon-scattered: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionTailSolomonScattered :=
+    TopologyByExample.DispersionTailSolomonScattered.hasDispersionPoint
+-- dispersion-tail-solomon-scattered: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DispersionTailSolomonScattered) :=
+    TopologyByExample.DispersionTailSolomonScattered.not_pathPreconnectedSpace
+-- dispersion-tail-solomon-scattered: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.DispersionTailSolomonScattered :=
+    TopologyByExample.DispersionTailSolomonScattered.scatteredSpace
+-- dispersion-tail-solomon-scattered: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.DispersionTailSolomonScattered :=
+    TopologyByExample.DispersionTailSolomonScattered.stronglyConnectedSpace
 -- divisor-topology: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.DivisorTopology :=
     inferInstance
@@ -15253,6 +15371,24 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittTelop
 -- hewitt-telophase: t1 = true
 example : T1Space TopologyByExample.HewittTelophase :=
     TopologyByExample.HewittTelophase.t1Space
+-- hewitt-tpd-rudin-bernstein: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittTPDRudinBernstein.Space) :=
+    TopologyByExample.HewittTPDRudinBernstein.not_countablyMetacompactSpace
+-- hewitt-tpd-rudin-bernstein: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.HewittTPDRudinBernstein.Space :=
+    TopologyByExample.HewittTPDRudinBernstein.locallyConnectedSpace
+-- hewitt-tpd-rudin-bernstein: regular = true
+example : RegularSpace TopologyByExample.HewittTPDRudinBernstein.Space :=
+    TopologyByExample.HewittTPDRudinBernstein.regularSpace
+-- hewitt-tpd-rudin-bernstein: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittTPDRudinBernstein.Space :=
+    TopologyByExample.HewittTPDRudinBernstein.stronglyConnectedSpace
+-- hewitt-tpd-rudin-bernstein: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.HewittTPDRudinBernstein.Space) :=
+    TopologyByExample.HewittTPDRudinBernstein.not_subsingleton
+-- hewitt-tpd-rudin-bernstein: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HewittTPDRudinBernstein.Space :=
+    TopologyByExample.HewittTPDRudinBernstein.totallyPathDisconnectedSpace
 -- hyperbolic-region: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HyperbolicRegion = Cardinal.continuum :=
     TopologyByExample.HyperbolicRegion.cardinalityContinuum
@@ -17052,6 +17188,174 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.OpenLongRay) :=
 -- open-long-ray: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenLongRay.instWeaklyLocallyCompactSpace
+-- open-nat-bernstein-indiscrete: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_arcConnectedSpace
+-- open-nat-bernstein-indiscrete: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_biconnectedSpace
+-- open-nat-bernstein-indiscrete: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.OpenNatBernsteinIndiscrete :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.completelyNormalSpace
+-- open-nat-bernstein-indiscrete: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_countablyMetacompactSpace
+-- open-nat-bernstein-indiscrete: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.locallyConnectedSpace
+-- open-nat-bernstein-indiscrete: locally-path-connected = false
+example : ¬(LocallyPathConnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_locallyPathConnectedSpace
+-- open-nat-bernstein-indiscrete: t0 = false
+example : ¬(T0Space TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_t0Space
+-- open-nat-bernstein-indiscrete: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.ultraconnectedSpace
+-- open-nat-cantor-indiscrete: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_arcConnectedSpace
+-- open-nat-cantor-indiscrete: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_biconnectedSpace
+-- open-nat-cantor-indiscrete: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatCantorIndiscrete.completelyNormalSpace
+-- open-nat-cantor-indiscrete: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_countablyMetacompactSpace
+-- open-nat-cantor-indiscrete: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_locallyConnectedSpace
+-- open-nat-cantor-indiscrete: t0 = false
+example : ¬(T0Space TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_t0Space
+-- open-nat-cantor-indiscrete: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatCantorIndiscrete.ultraconnectedSpace
+-- open-nat-hewitt-star: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.arcConnectedSpace
+-- open-nat-hewitt-star: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatHewittStar) :=
+    TopologyByExample.OpenNatHewittStar.not_completelyNormalSpace
+-- open-nat-hewitt-star: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatHewittStar) :=
+    TopologyByExample.OpenNatHewittStar.not_countablyMetacompactSpace
+-- open-nat-hewitt-star: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatHewittStar) :=
+    TopologyByExample.OpenNatHewittStar.not_locallyArcConnectedSpace
+-- open-nat-hewitt-star: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.locallyPathConnectedSpace
+-- open-nat-hewitt-star: t0 = true
+example : T0Space TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.t0Space
+-- open-nat-hewitt-star: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.ultraconnectedSpace
+-- open-nat-indiscrete-loop-circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.arcConnectedSpace
+-- open-nat-indiscrete-loop-circle: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.completelyNormalSpace
+-- open-nat-indiscrete-loop-circle: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.not_countablyMetacompactSpace
+-- open-nat-indiscrete-loop-circle: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyArcConnectedSpace
+-- open-nat-indiscrete-loop-circle: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.locallyPathConnectedSpace
+-- open-nat-indiscrete-loop-circle: t0 = false
+example : ¬(T0Space TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.not_t0Space
+-- open-nat-indiscrete-loop-circle: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.ultraconnectedSpace
+-- open-nat-indiscrete-loop-cube: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCube :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.arcConnectedSpace
+-- open-nat-indiscrete-loop-cube: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatIndiscreteLoopCube) :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.not_completelyNormalSpace
+-- open-nat-indiscrete-loop-cube: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatIndiscreteLoopCube) :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.not_countablyMetacompactSpace
+-- open-nat-indiscrete-loop-cube: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCube) :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.not_locallyArcConnectedSpace
+-- open-nat-indiscrete-loop-cube: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCube :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.locallyPathConnectedSpace
+-- open-nat-indiscrete-loop-cube: t0 = false
+example : ¬(T0Space TopologyByExample.OpenNatIndiscreteLoopCube) :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.not_t0Space
+-- open-nat-indiscrete-loop-cube: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatIndiscreteLoopCube :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.ultraconnectedSpace
+-- open-nat-khalimsky-omega-one: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.not_biconnectedSpace
+-- open-nat-khalimsky-omega-one: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.not_completelyNormalSpace
+-- open-nat-khalimsky-omega-one: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.not_countablyMetacompactSpace
+-- open-nat-khalimsky-omega-one: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.locallyConnectedSpace
+-- open-nat-khalimsky-omega-one: locally-path-connected = false
+example : ¬(LocallyPathConnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.not_locallyPathConnectedSpace
+-- open-nat-khalimsky-omega-one: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.scatteredSpace
+-- open-nat-khalimsky-omega-one: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.ultraconnectedSpace
+-- open-nat-sierpinski-circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.arcConnectedSpace
+-- open-nat-sierpinski-circle: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.completelyNormalSpace
+-- open-nat-sierpinski-circle: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatSierpinskiCircle) :=
+    TopologyByExample.OpenNatSierpinskiCircle.not_countablyMetacompactSpace
+-- open-nat-sierpinski-circle: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) :=
+    TopologyByExample.OpenNatSierpinskiCircle.not_locallyArcConnectedSpace
+-- open-nat-sierpinski-circle: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.locallyPathConnectedSpace
+-- open-nat-sierpinski-circle: t0 = true
+example : T0Space TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.t0Space
+-- open-nat-sierpinski-circle: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.ultraconnectedSpace
+-- open-nat-tychonoff-plank: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatTychonoffPlank) :=
+    TopologyByExample.OpenNatTychonoffPlank.not_biconnectedSpace
+-- open-nat-tychonoff-plank: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatTychonoffPlank) :=
+    TopologyByExample.OpenNatTychonoffPlank.not_completelyNormalSpace
+-- open-nat-tychonoff-plank: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatTychonoffPlank) :=
+    TopologyByExample.OpenNatTychonoffPlank.not_countablyMetacompactSpace
+-- open-nat-tychonoff-plank: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.OpenNatTychonoffPlank) :=
+    TopologyByExample.OpenNatTychonoffPlank.not_locallyConnectedSpace
+-- open-nat-tychonoff-plank: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatTychonoffPlank.scatteredSpace
+-- open-nat-tychonoff-plank: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatTychonoffPlank.ultraconnectedSpace
 -- overlapping-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.arcConnectedSpace
@@ -18084,6 +18388,33 @@ example : FrechetUrysohnSpace TopologyByExample.SequentialFan :=
 -- sequential-fan: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.SequentialFan :=
     TopologyByExample.SequentialFan.instZeroDimensionalSpace
+-- sierpinski-circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.arcConnectedSpace
+-- sierpinski-circle: compact = true
+example : CompactSpace TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.compactSpace
+-- sierpinski-circle: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.completelyNormalSpace
+-- sierpinski-circle: has-closed-point = true
+example : TopologyByExample.HasClosedPoint TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.hasClosedPoint
+-- sierpinski-circle: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SierpinskiCircle) :=
+    TopologyByExample.SierpinskiCircle.not_locallyArcConnectedSpace
+-- sierpinski-circle: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.locallyPathConnectedSpace
+-- sierpinski-circle: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SierpinskiCircle) :=
+    TopologyByExample.SierpinskiCircle.not_stronglyConnectedSpace
+-- sierpinski-circle: t0 = true
+example : T0Space TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.t0Space
+-- sierpinski-circle: t1 = false
+example : ¬(T1Space TopologyByExample.SierpinskiCircle) :=
+    TopologyByExample.SierpinskiCircle.not_t1Space
 -- sierpinski-space: completely-normal = true
 example : CompletelyNormalSpace Prop :=
     inferInstance
@@ -21381,6 +21712,24 @@ example : Nontrivial TopologyByExample.DeletedTychonoffPlank :=
 -- Condition nonempty of discrete-rational-extension
 example : Nonempty TopologyByExample.DiscreteRationalExtension :=
     inferInstance
+-- Condition nonempty of dispersion-tail-one-point-nat
+example : Nonempty TopologyByExample.DispersionTailOnePointNat :=
+    inferInstance
+-- Condition nontrivial of dispersion-tail-one-point-nat
+example : Nontrivial TopologyByExample.DispersionTailOnePointNat :=
+    inferInstance
+-- Condition nonempty of dispersion-tail-rudin-dowker
+example : Nonempty TopologyByExample.DispersionTailRudinDowker :=
+    inferInstance
+-- Condition nontrivial of dispersion-tail-rudin-dowker
+example : Nontrivial TopologyByExample.DispersionTailRudinDowker :=
+    inferInstance
+-- Condition nonempty of dispersion-tail-solomon-scattered
+example : Nonempty TopologyByExample.DispersionTailSolomonScattered :=
+    inferInstance
+-- Condition nontrivial of dispersion-tail-solomon-scattered
+example : Nontrivial TopologyByExample.DispersionTailSolomonScattered :=
+    inferInstance
 -- Condition nonempty of divisor-topology
 example : Nonempty TopologyByExample.DivisorTopology :=
     inferInstance
@@ -21563,6 +21912,12 @@ example : Nonempty TopologyByExample.HewittTelophase :=
     inferInstance
 -- Condition nontrivial of hewitt-telophase
 example : Nontrivial TopologyByExample.HewittTelophase :=
+    inferInstance
+-- Condition nonempty of hewitt-tpd-rudin-bernstein
+example : Nonempty TopologyByExample.HewittTPDRudinBernstein.Space :=
+    inferInstance
+-- Condition nontrivial of hewitt-tpd-rudin-bernstein
+example : Nontrivial TopologyByExample.HewittTPDRudinBernstein.Space :=
     inferInstance
 -- Condition nonempty of hilbert-cube
 example : Nonempty (ℕ → unitInterval) :=
@@ -21876,6 +22231,54 @@ example : Nonempty TopologyByExample.OpenLongRay :=
 -- Condition nontrivial of open-long-ray
 example : Nontrivial TopologyByExample.OpenLongRay :=
     inferInstance
+-- Condition nonempty of open-nat-bernstein-indiscrete
+example : Nonempty TopologyByExample.OpenNatBernsteinIndiscrete :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.nonempty
+-- Condition nontrivial of open-nat-bernstein-indiscrete
+example : Nontrivial TopologyByExample.OpenNatBernsteinIndiscrete :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.nontrivial
+-- Condition nonempty of open-nat-cantor-indiscrete
+example : Nonempty TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatCantorIndiscrete.nonempty
+-- Condition nontrivial of open-nat-cantor-indiscrete
+example : Nontrivial TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatCantorIndiscrete.nontrivial
+-- Condition nonempty of open-nat-hewitt-star
+example : Nonempty TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.nonempty
+-- Condition nontrivial of open-nat-hewitt-star
+example : Nontrivial TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.nontrivial
+-- Condition nonempty of open-nat-indiscrete-loop-circle
+example : Nonempty TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.nonempty
+-- Condition nontrivial of open-nat-indiscrete-loop-circle
+example : Nontrivial TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.nontrivial
+-- Condition nonempty of open-nat-indiscrete-loop-cube
+example : Nonempty TopologyByExample.OpenNatIndiscreteLoopCube :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.nonempty
+-- Condition nontrivial of open-nat-indiscrete-loop-cube
+example : Nontrivial TopologyByExample.OpenNatIndiscreteLoopCube :=
+    TopologyByExample.OpenNatIndiscreteLoopCube.nontrivial
+-- Condition nonempty of open-nat-khalimsky-omega-one
+example : Nonempty TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.nonempty
+-- Condition nontrivial of open-nat-khalimsky-omega-one
+example : Nontrivial TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatKhalimskyOmegaOne.nontrivial
+-- Condition nonempty of open-nat-sierpinski-circle
+example : Nonempty TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.nonempty
+-- Condition nontrivial of open-nat-sierpinski-circle
+example : Nontrivial TopologyByExample.OpenNatSierpinskiCircle :=
+    TopologyByExample.OpenNatSierpinskiCircle.nontrivial
+-- Condition nonempty of open-nat-tychonoff-plank
+example : Nonempty TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatTychonoffPlank.nonempty
+-- Condition nontrivial of open-nat-tychonoff-plank
+example : Nontrivial TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatTychonoffPlank.nontrivial
 -- Condition nonempty of overlapping-interval
 example : Nonempty TopologyByExample.OverlappingInterval :=
     inferInstance
@@ -22050,6 +22453,12 @@ example : Nonempty TopologyByExample.ScottArensSquare :=
 -- Condition nonempty of sequential-fan
 example : Nonempty TopologyByExample.SequentialFan :=
     inferInstance
+-- Condition nonempty of sierpinski-circle
+example : Nonempty TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.nonempty
+-- Condition nontrivial of sierpinski-circle
+example : Nontrivial TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.nontrivial
 -- Condition nonempty of sierpinski-space
 example : Nonempty Prop :=
     inferInstance

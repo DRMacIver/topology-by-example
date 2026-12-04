@@ -49,18 +49,18 @@ theorem cover (r : Fin 28 → Bool) (hr : r ∈ TopologyByExample.Slices.Connect
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem upper_bound : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ≤ 974 :=
+theorem upper_bound : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ≤ 956 :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates cover
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ∈ Set.Icc 806 974 :=
+theorem bounds : TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realisedRows.ncard ∈ Set.Icc 826 956 :=
   ⟨TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 806 974 :=
+def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 826 956 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.witnessRows TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

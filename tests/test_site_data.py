@@ -215,9 +215,9 @@ def test_front_page_lists(built, content):
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if s.sparse is not None:
-            assert "806 combinations have examples in ZFC" in block
-            assert "55 further combinations have conditional examples" in block
-            assert "113 candidates remain unresolved" in block
+            assert "826 combinations have examples in ZFC" in block
+            assert "56 further combinations have conditional examples" in block
+            assert "74 candidates remain unresolved" in block
             assert "Incomplete classification" in block
             assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
             assert 'class="decide' in page and "decide-data" in page
@@ -275,10 +275,10 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built, dr
                 outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                            if r not in candidates][:3]
                 codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
-                assert len(codes) == 977 and outside
+                assert len(codes) == 959 and outside
                 got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
                 assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
-                assert len(lookup['answers']) == 974 and lookup['mode'] == 'sparse'
+                assert len(lookup['answers']) == 956 and lookup['mode'] == 'sparse'
                 for r, outcome in site._results[sid].items():
                     actual = got[candidates[r]]['kind']
                     if outcome.kind == 'unresolved':
@@ -311,26 +311,26 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'checked_resolved', 'without_checked_resolution', 'unresolved',
         'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
     )} == {
-        'n': 28, 'total': 2 ** 28, 'candidates': 974, 'outside': 2 ** 28 - 974,
-        'occurring': 806, 'conditional_only': 55, 'checked_resolved': 861,
-        'without_checked_resolution': 113, 'unresolved': 168,
+        'n': 28, 'total': 2 ** 28, 'candidates': 956, 'outside': 2 ** 28 - 956,
+        'occurring': 826, 'conditional_only': 56, 'checked_resolved': 882,
+        'without_checked_resolution': 74, 'unresolved': 130,
         'researched_open': 0, 'independent': 0, 'coverage_verified': True,
-        'incomplete': True, 'realised': {'min': 806, 'max': 974},
+        'incomplete': True, 'realised': {'min': 826, 'max': 956},
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
-        ('diamond',): (51, 51), ('binary-souslin-tree',): (4, 4),
+        ('diamond',): (52, 52), ('binary-souslin-tree',): (4, 4),
     }
     page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
-    assert len(conditional) == 55 and len(unresolved) == 113
+    assert len(conditional) == 56 and len(unresolved) == 74
     assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
     assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
     assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
     assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
-    assert 'occurring in ZFC lies between 806 and 974' in page
+    assert 'occurring in ZFC lies between 826 and 956' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' in page
 

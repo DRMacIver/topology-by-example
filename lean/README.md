@@ -1847,3 +1847,17 @@ natural-number extension, instantiated in `Spaces/RayExtensionComb`,
 `Spaces/SplitOriginHewittBernsteinTPD` construct strongly connected, locally connected, totally
 path-disconnected, countably metacompact regular, Urysohn non-regular, and Hausdorff non-Urysohn
 examples.
+
+`Theorems/ScatteredStudyObstructions` proves that every completely normal, locally connected,
+scattered space is locally path connected, every biconnected scattered space is strongly connected,
+and every dispersion-free biconnected scattered space is finite and locally connected.
+`Theorems/OpenExtensionArcObstruction` proves that the open extension of a nonempty totally
+path-disconnected space is not arc connected. `Theorems/OpenNatExtension` builds the open
+natural-number extension on `B ⊕ ℕ`, paired with `Spaces/SierpinskiCircle` and eight
+instantiations (`OpenNatSierpinskiCircle`, `OpenNatHewittStar`, `OpenNatIndiscreteLoopCircle`,
+`OpenNatIndiscreteLoopCube`, `OpenNatKhalimskyOmegaOne`, `OpenNatTychonoffPlank`,
+`OpenNatCantorIndiscrete`, and `OpenNatBernsteinIndiscrete`). `Theorems/HewittTPDCondensation`
+and `Spaces/HewittTPDRudinBernstein` build a regular, strongly connected, locally connected,
+totally path-disconnected, non-countably-metacompact space. `Theorems/DispersionTail` and
+`Spaces/DispersionTailOnePointNat`, `Spaces/DispersionTailSolomonScattered`, and
+`Spaces/DispersionTailRudinDowker` supply non-T₁, strongly connected, dispersion-point examples.

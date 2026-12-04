@@ -199,6 +199,9 @@ sparse:
   - recipe: wedge(nyikos-bernstein-space, wedge(lexicographic-hilbert-cube, arcless-hereditarily-decomposable-continuum))
     axioms:
     - diamond
+  - recipe: wedge(sierpinski-circle, nyikos-arc-space)
+    axioms:
+    - diamond
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
@@ -277,9 +280,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,482 of the 268,435,456
-combinations, leaving a cover of 974 candidate combinations. Every topological space has one of
-these 974 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,500 of the 268,435,456
+combinations, leaving a cover of 956 candidate combinations. Every topological space has one of
+these 956 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -300,12 +303,12 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 806 of the 974 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 806 and 974.
+In ZFC, 826 of the 956 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 826 and 956.
 
-Fifty-five further candidate combinations are realised under additional set-theoretic assumptions:
+Fifty-six further candidate combinations are realised under additional set-theoretic assumptions:
 
-- fifty-one under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- fifty-two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
@@ -327,7 +330,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 806 combinations realised in ZFC and the 55
-realised conditionally, 113 candidate combinations have neither an example nor an impossibility
+This classification is incomplete. Apart from the 826 combinations realised in ZFC and the 56
+realised conditionally, 74 candidate combinations have neither an example nor an impossibility
 proof here. A remaining candidate combination records a gap in this collection; it does not assert
 that the combination is impossible or that the question is open in the literature.
