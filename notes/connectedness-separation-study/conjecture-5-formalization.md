@@ -314,6 +314,17 @@ functions. Its Stone space is separable compact and nonmetrizable. No
 Polish realization of that algebra has been obtained. These paper proofs
 also passed independent mathematical review.
 
+Sections 9–10 of the cut analysis give two further informal exclusions.
+No subgroup between H and the norm hull K has a separable Baire group
+topology with continuous coordinates: the finite norm kernels form a
+countable closed cover, but each has uncountable index. For zero-dimensional
+locally compact second-countable endpoint spaces, any closed discrete
+matching realizes every binary cut, by extension along compact clopen
+exhaustions. Since realizing H forces the matching to be closed discrete,
+such an endpoint model necessarily has singleton cuts. This second
+exclusion needs no norm upper bound. The non-locally-compact Polish case
+remains outside these arguments.
+
 The remaining construction question is whether a more restricted Polish
 family of attachment rules can force connectedness while preventing such
 disjoint connected subspaces. A separate possible obstruction would show that

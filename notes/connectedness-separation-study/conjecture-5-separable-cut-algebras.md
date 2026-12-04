@@ -365,5 +365,93 @@ This is an independently reviewed paper argument, with no new Lean
 formalization. It leaves countably many components with no finite dense
 subfamily, as well as non-dense clopen transversals, outside its scope.
 
+## 9. The norm hull admits no compatible Polish group topology
+
+There is a further obstruction to the hull K from §4. No subgroup G with
+H⊂G⊂K admits a separable Baire group topology in which every coordinate
+evaluation is continuous. In particular, neither K nor K₀ is Polishable.
+Here Polishable means admitting a Polish group topology with the same Borel
+sets as the inherited Borel structure.
+
+For a finite-dimensional T⊂V, define the restricted norm N_T* on 2^I by
+summing over the T-cosets other than T itself. These cosets avoid zero, so
+the definition needs no choice of a value at zero. This is a continuous
+homomorphism. Its image on H has cardinality continuum: choose an
+infinite-dimensional complement U to T and vary the infinite-dimensional
+subspace L⊂U. Each nonzero T-coset meets L in either zero or one point, and
+N_T*χ_(L∖{0}) records exactly the nonzero cosets in L+T. Distinct L give
+distinct records. For example, with a basis (q_n) of U, the spaces spanned
+by q_(2n)+a_n q_(2n+1), for a∈2^ℕ, are pairwise distinct.
+
+More generally, suppose P is a separable Baire topological group and
+φ:P→2^I is a continuous homomorphism whose image contains H and lies in
+the union of the kernels of these finite norms. The countably many closed
+subgroups ker(N_T*∘φ) cover P. One has nonempty interior by the Baire
+theorem and is therefore open. Its pairwise disjoint open cosets meet a
+countable dense set, so there are only countably many of them. This makes
+N_T*(φ(P)) countable, contradicting its continuum-sized subset N_T*(H).
+
+Taking the forbidden set D empty in the definition of K_full shows that K
+lies in this norm-kernel cover. The conclusion therefore applies to every
+intermediate G. It applies to K₀ as well; even a single fixed starting block
+already gives a countable kernel cover. Under the stated Polishability
+convention, coordinate evaluations would be Borel homomorphisms to the
+two-point group and hence continuous. Indeed, such a kernel has finite
+index and the Baire property, so it is nonmeager and therefore open by the
+usual intersection-of-translates argument. Thus that convention gives the
+same contradiction.
+
+One consequence concerns endpoint spaces. If E is locally compact,
+second-countable and Hausdorff, C(E,{0,1}) is a Polish group in its
+compact-open topology. To see this, exhaust E by increasing compact K_n
+whose interiors cover E. Each C(K_n,{0,1}) is countable and discrete in the
+uniform topology. Compatible sequences form a closed subspace of their
+countable product, and glue to exactly the continuous functions on E.
+Point evaluations are continuous. Hence the cut map for any endpoint
+pairs is a continuous homomorphism from a Polish group and cannot have
+image between H and K. This argument needs neither distinct endpoints,
+zero-dimensionality, density, nor a constant zero-cut kernel.
+
+The result does not settle whether every Polishable subgroup of 2^I
+without nonzero finite supports has splittable supports. Nor does it apply
+automatically to the compact-open function group of an arbitrary Polish
+endpoint space.
+
+## 10. Locally compact matching diagrams realize every cut
+
+For matching diagrams there is a stronger direct argument, with no norm
+upper bound. Let E₀ and E₁ be zero-dimensional locally compact
+second-countable Hausdorff spaces. Suppose the labelled pairs (a_i,b_i)
+form a closed discrete subset of E₀×E₁, and each endpoint occurs in at most
+one pair. Then every h∈2^I is the cut of a continuous binary function on
+E₀⊔E₁.
+
+Choose increasing compact clopen sets K_n exhausting this disjoint union.
+Only finitely many matching edges have both endpoints in K_n, by closed
+discreteness and compactness. Inductively color K_n continuously, realizing
+the prescribed cuts on all such internal edges. When extending to K_(n+1),
+an edge with one old endpoint prescribes the value at its new endpoint.
+For an edge with both endpoints new, choose one value and then prescribe
+the other using h. Matching ensures that these finitely many prescriptions
+never conflict. Any assignment on finitely many points of the
+zero-dimensional clopen layer K_(n+1)∖K_n extends to a continuous binary
+function there. The union of the compatible colorings is continuous because
+each K_n is open, and every edge is eventually internal. Its cut is h.
+
+Realizing all the generators of H already forces the labelled pair set
+to be closed discrete in a metrizable endpoint product. Otherwise a
+sequence of distinct labelled pairs would converge. Its labels contain a
+linearly independent subsequence. The span of its alternate members is
+infinite-dimensional, and its indicator alternates on that subsequence.
+This contradicts continuity of a potential for that generator at the
+limiting endpoint pair.
+
+Consequently a locally compact matching realization containing H has
+every binary cut, including singleton cuts. It cannot have a Fin-free cut
+image, independently of K or any assumption about zero-cut functions.
+This still leaves the non-locally-compact Polish endpoint case. Both this
+argument and §9 received independent mathematical review and remain
+informal proofs.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
