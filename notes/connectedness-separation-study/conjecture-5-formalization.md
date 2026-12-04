@@ -322,5 +322,16 @@ separator always has an infinite subset whose deletion preserves connectedness.
 Neither statement has been established, and neither is being substituted for
 the full separable question.
 
+The subsequent [countable-carrier analysis](conjecture-5-countable-carriers.md)
+constructs a connected Polish light resolution of every nontrivial countable
+first-countable connected T1 space. It also proves that this particular
+resolution always has two disjoint nondegenerate connected subspaces, so
+biconnectedness does not transfer by this construction. A separate compact
+Cantor section of the unthinned seed is a proper compact clopen transversal;
+thus countability cannot be dropped from the compact-countable transversal
+theorem, even for a Polish ambient space. These are independently reviewed
+paper proofs; no additional Lean claims or resolution of the separable
+question is asserted.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
