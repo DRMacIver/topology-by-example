@@ -37,6 +37,9 @@ sparse:
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
+  - recipe: complete-metric-biconnected-space
+    axioms:
+    - ch
   - recipe: diamond-scattered-interval-double-quotient
     axioms:
     - diamond
@@ -413,7 +416,7 @@ combination exactly, including every stated failure.
 In ZFC, 842 of the 934 candidate combinations are realised by the examples listed below. The
 number of combinations occurring in ZFC therefore lies between 842 and 934.
 
-Ninety-one further candidate combinations are realised under additional set-theoretic assumptions:
+Ninety-two further candidate combinations are realised under additional set-theoretic assumptions:
 
 - seventy-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
@@ -433,12 +436,14 @@ Ninety-one further candidate combinations are realised under additional set-theo
   biconnected spaces across the separation ladder, both countably metacompact and non-countably
   metacompact), together with disjoint sums, binary products, closed-point wedge sums and
   indiscrete blow-ups formed with ZFC spaces;
-- ten under [the continuum hypothesis](../axioms/ch.md), namely
+- eleven under [the continuum hypothesis](../axioms/ch.md), namely
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
   biconnected and totally path disconnected, yet has no dispersion point and is not completely
-  metrizable), its [K-modification](../spaces/k-modified-miller-biconnected-set/index.md), and
+  metrizable), its [K-modification](../spaces/k-modified-miller-biconnected-set/index.md),
   eight separable-fibre point attachments realising countably metacompact non-metrizable
-  dispersion-free biconnected spaces across the separation hierarchy;
+  dispersion-free biconnected spaces across the separation hierarchy, and the
+  [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
+  (which is completely metrizable, non-separable, biconnected and has no dispersion point);
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
@@ -450,7 +455,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 842 combinations realised in ZFC and the 91
-realised conditionally, one candidate combination has neither an example nor an impossibility
-proof here. A remaining candidate combination records a gap in this collection; it does not assert
-that the combination is impossible or that the question is open in the literature.
+Every one of the 934 candidate combinations is realised either in ZFC (842 combinations) or under
+an explicit set-theoretic assumption beyond ZFC (92 combinations). No candidate combination remains
+unresolved, though removing the additional set-theoretic assumptions for the 92 conditional
+combinations — or establishing their independence from ZFC — remains open.

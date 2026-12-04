@@ -103,6 +103,8 @@ public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.CompleteErdosProperties
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.CompleteErdosTruncation
+public import TopologyByExample.Spaces.CompleteMetricBiconnected
+public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
@@ -725,6 +727,71 @@ public import TopologyByExample.Theorems.ComplementEscape
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrier
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierConnected
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierEnumeration
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierGeometry
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierRecursion
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierStage
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierStep
+public import TopologyByExample.Theorems.CompleteBiconnectedCHCarrierTools
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorCenters
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorCentersSequences
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorExtension
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorFusion
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorFusionLimit
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorFusionStep
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorFusionTools
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorph
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphAtoms
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphBackAndForth
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphClopens
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphSequences
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphState
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorHomeomorphTools
+public import TopologyByExample.Theorems.CompleteBiconnectedCantorRelations
+public import TopologyByExample.Theorems.CompleteBiconnectedCarrierTransfer
+public import TopologyByExample.Theorems.CompleteBiconnectedCompactGraphCurves
+public import TopologyByExample.Theorems.CompleteBiconnectedCompactGraphDense
+public import TopologyByExample.Theorems.CompleteBiconnectedCompactGraphFusion
+public import TopologyByExample.Theorems.CompleteBiconnectedCompactGraphPerturbations
+public import TopologyByExample.Theorems.CompleteBiconnectedCompactGraphStages
+public import TopologyByExample.Theorems.CompleteBiconnectedCompleteMetricTools
+public import TopologyByExample.Theorems.CompleteBiconnectedCompleteObstructions
+public import TopologyByExample.Theorems.CompleteBiconnectedCompletePieces
+public import TopologyByExample.Theorems.CompleteBiconnectedFreshResidual
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamConnected
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamMaps
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNonseparable
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossing
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossingBridge
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossingInterface
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossingLocal
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossingRays
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedData
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormula
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaActual
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaCompletion
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaDensity
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaJumps
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaKernel
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaRows
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaSeries
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaTangents
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormulaTilt
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedGeneric
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedNontrivial
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedParametrization
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedParametrizationPorts
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedParametrizationTools
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedParametrizationTrace
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedParametrizationTraceTools
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolishTools
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
@@ -2638,6 +2705,8 @@ noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExampl
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdos := inferInstance
+-- complete-metric-biconnected-space
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) := inferInstance
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- cone-lexicographic-square
@@ -14052,6 +14121,18 @@ example : TotallySeparatedSpace TopologyByExample.CompleteErdos :=
 -- complete-erdos-space: zero-dimensional = false
 example : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdos) :=
     TopologyByExample.CompleteErdos.not_zeroDimensionalSpace
+-- complete-metric-biconnected-space: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.CompleteMetricBiconnected.biconnectedSpace required_pos_ch
+-- complete-metric-biconnected-space: completely-metrizable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.CompleteMetricBiconnected.isCompletelyMetrizableSpace required_pos_ch
+-- complete-metric-biconnected-space: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
+    TopologyByExample.CompleteMetricBiconnected.not_hasDispersionPoint required_pos_ch
+-- complete-metric-biconnected-space: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
+    TopologyByExample.CompleteMetricBiconnected.not_separableSpace required_pos_ch
 -- concentric-circles: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConcentricCircles = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.concentricCircles
@@ -22697,6 +22778,12 @@ example : Nonempty TopologyByExample.CompleteErdosInfinity :=
 -- Condition nonempty of complete-erdos-space
 example : Nonempty TopologyByExample.CompleteErdos :=
     inferInstance
+-- Condition nonempty of complete-metric-biconnected-space
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.CompleteMetricBiconnected.nonempty required_pos_ch
+-- Condition nontrivial of complete-metric-biconnected-space
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.CompleteMetricBiconnected.nontrivial required_pos_ch
 -- Condition nonempty of concentric-circles
 example : Nonempty TopologyByExample.ConcentricCircles :=
     inferInstance
