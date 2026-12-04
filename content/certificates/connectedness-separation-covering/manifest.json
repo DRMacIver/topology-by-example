@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "8b8c8cb58bbfbf090d4c6554cb614c558e32bafe51733666df12ba194da8eb5b",
+  "input_sha256": "6c898c647fd626c43980b8202d3f2aaa2bc205eeb031748fe16c7b4b44ccfe98",
   "properties": [
     "t0",
     "t1",
@@ -2416,6 +2416,11 @@
       "proof_index": 773
     },
     {
+      "pattern": "1100000000100000100100000000",
+      "recipe": "ultrafilter-attachment-punctured-fan-naturals-power",
+      "proof_index": 842
+    },
+    {
       "pattern": "1100000000100000110100000000",
       "recipe": "wedge(knaster-rudin-bouquet, wedge(opc-rationals, refined-erdos-infinity))",
       "proof_index": 458
@@ -4556,6 +4561,11 @@
       "proof_index": 794
     },
     {
+      "pattern": "1100000000100000100100000001",
+      "recipe": "ultrafilter-attachment-punctured-fan-point",
+      "proof_index": 843
+    },
+    {
       "pattern": "1100000000100000110100000001",
       "recipe": "wedge(opc-rationals, refined-erdos-infinity)",
       "proof_index": 459
@@ -5182,8 +5192,8 @@
     }
   ],
   "candidate_count": 934,
-  "witness_count": 842,
-  "unresolved_candidate_count": 92,
+  "witness_count": 844,
+  "unresolved_candidate_count": 90,
   "lean": {
     "module": "TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification",
     "correctness": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct",
@@ -5198,26 +5208,26 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "c278509307a4d83483a29822a8f43b9cc19ddbe1fa0b74f1c3bb3ca1c3794221",
+    "CandidateCoverage.lean": "34fdf7676a588b955293fc6781eb8896b1bd9769571d2aa03c7565623abc3ded",
     "WitnessCore.lean": "b40ac82b13f3e34473b8861b32dbbea2c86060698fadc337439cf99847c8bbce",
-    "WitnessShard00.lean": "b2e69e317578a591dd2423677659f903d28177e1e60c9bdd006e9eeff552c91a",
-    "WitnessShard01.lean": "520a7ee966577985dd2e2508876daef09a90203fae82a7523f31e6787fec2b49",
-    "WitnessShard02.lean": "9a1308c2aa7de23bebb1aba7afff0cfce22e607122d4a59a1f4860d122863b42",
-    "WitnessShard03.lean": "2adf7272657cd830033abd484ffc2147c2dfbafee7d653954f21fd36c8a6dcec",
-    "WitnessShard04.lean": "09f415cb1c40f9ecb4a13804e5e4b96631b645520760bc0ee6cfa3c1a1775699",
-    "WitnessShard05.lean": "f7ab46ec449506677aec98ea579d428e834dbda3e4d7bc01ca8c3473f2fee60b",
-    "WitnessShard06.lean": "79dd7b3d7bf63e4a379cebd627a7e478e2106d41f18a3ab1321ad8cdb95d1dcc",
-    "WitnessShard07.lean": "f9a5828684d3ac869bc2eb7acb0bbd5a55c349ae44263a1327208c8e627df767",
-    "WitnessShard08.lean": "e1a9738fb714ac501130e2f277e390af57c9f0c19dd47f7d0ac8f18657b0805f",
-    "WitnessShard09.lean": "371fa757be50b249ea0822ff731e4687ee338de250d103687875fb102055eb67",
-    "WitnessShard10.lean": "db06462b8b99daf7e7e94ffbd092b0267d90f9a9e3051ad078e433a7a706e938",
-    "WitnessShard11.lean": "816b95d2d64829192aa0daea9f6ee2d705508950e83239f2f7a49b843b7ecf49",
-    "WitnessShard12.lean": "f5373e31d53bde8a2cfbbd53f4793dc2644b743e8423cc237a2391b14205dfc9",
-    "WitnessShard13.lean": "250881d194efcfd25e64e69ed17ac2bd6e3e9f69006e3e9c380f08b724e23fcf",
-    "WitnessShard14.lean": "7eba544a5c88fbced164e38a53fa3ac9922d14bf5ed70baa39a238b8fc03d8ed",
-    "WitnessShard15.lean": "679e322cbeb79f982d09898dce6475aa6f02a38af4a9565506066c6b66c5dc51",
-    "AllWitnessRows.lean": "482f16810b5c732fca1074b3ac5ef2816d612101586a7807e37925476bf9bdf2",
-    "StudyClassification.lean": "485e2ddb78bad8c8ce2f1ce798ef2f082251248aac940a525b438d66c25213ef"
+    "WitnessShard00.lean": "bad37bb0e38f9f858934b504acd1a85df33db71d3d24bef2fd9f3426fa29546e",
+    "WitnessShard01.lean": "438d1ce67b1bd235a6c63f70bcdfee9d47243e0a2380dadc68516978aa50dac7",
+    "WitnessShard02.lean": "fbb684f42d2ac878400a2897ca9180a0b360ccd6850bd59bd8e9be9f7c57d22c",
+    "WitnessShard03.lean": "62e73aa6fe9c701cd4169dae086f9dbdcff397fe814e3a534c1cf72c9962a3fd",
+    "WitnessShard04.lean": "a726aaa9312bd5f9b007e71f17e07b95e7f3bd6e85386835818eb22cb6b35acc",
+    "WitnessShard05.lean": "98ca191940241d236b678ca7288437d97b6e72b3695f9e6372cc18ab76a9d930",
+    "WitnessShard06.lean": "f76fd0d3d70c9a142bed57c1a54ecf8a98b017988dcd0b3fd29a82e1b5388f62",
+    "WitnessShard07.lean": "86e3f32a5d22756812ff5df73669491601a0fd91f177c8be0ab5bca40dcd9db9",
+    "WitnessShard08.lean": "9ff910006294d03a1e87a4fa8a7178cc7ce7091e90fe63a660df72162cea5c86",
+    "WitnessShard09.lean": "e7093de2737b2d208519dbd9341965ca01ba5b2aeff04c6286712b584b37d6d2",
+    "WitnessShard10.lean": "0dffcb72ad5d7b069c9e3b17b2e3b3d35e040a5f155a1ea5aefea3ba3a619719",
+    "WitnessShard11.lean": "69600512c323abd50416c197de3132c434daf6dadcbda1c260e482e7547b8a74",
+    "WitnessShard12.lean": "749ad0c342fcc047c3b7138d17e78590ff4bc946afee2909b95fb32f7bb855ef",
+    "WitnessShard13.lean": "5379550ddeb38adadbff6038aeaa268f2090c6a13c615dd625c046939bf16fe7",
+    "WitnessShard14.lean": "8d4ff47dc045bb88711842f1d35ca148f9cc1c9e30e7df4f37e35859ace35ba9",
+    "WitnessShard15.lean": "b0c638d05cf07fa4b469669bcba5863ab4f6efc76aca94567315168dddc74622",
+    "AllWitnessRows.lean": "4594958fce2b412c807fea2755391bb011abc2e51a94d69a69b14354483abaeb",
+    "StudyClassification.lean": "95c0997ec97a325155aa92ffd619e40257974ddf8b9bb7c1b9b6ea023757711a"
   },
   "import_plan": {
     "format": 1,
@@ -5386,6 +5396,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactnessVariants"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -6891,6 +6921,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -7615,6 +7665,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -8349,6 +8419,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -9056,6 +9146,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -9723,6 +9833,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -10383,6 +10513,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -11057,6 +11207,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -11705,6 +11875,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -12392,6 +12582,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -13131,6 +13341,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -13949,6 +14179,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -14648,6 +14898,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -14963,7 +15233,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "97d80c8b581f11f0845d51d9e1b2d593dd504176ba0f2470702d4225a1ef3627",
+        "body_sha256": "8caf96b198c13adeb51612ae28a0f9a05afabcdc4f9dc067fbb136b06337c89e",
         "imports": [
           {
             "kind": "public import",
@@ -15227,6 +15497,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.RadialPlane"
           },
           {
@@ -15299,6 +15573,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
@@ -15364,6 +15642,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -15668,6 +15966,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
           },
           {
             "kind": "public import",
@@ -16130,6 +16432,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -16437,7 +16759,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "5c0f7992eb24a30f3deb89374f655982b32e7de15a0c01f72a711fe78582fc96",
+        "body_sha256": "077f678204c3551f91eb1b1af8b7c90cddee3bb8d52e03896326a05873598d97",
         "imports": [
           {
             "kind": "public import",
@@ -16669,6 +16991,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Rationals"
           },
           {
@@ -16737,6 +17063,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
@@ -16798,6 +17128,26 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
           },
           {
             "kind": "public import",
@@ -17070,6 +17420,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.TwinPoints"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
           },
           {
             "kind": "public import",
@@ -17472,6 +17826,26 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -17759,7 +18133,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b3a09ac06c991b94ba04ac457a1717ec9b21a81d5a7fecab5b532c482139a453",
+        "body_sha256": "91ec35ec92f8bbc156a1ff3daf4500daed98f51a8889a3d43e4f3ca647dcc9bb",
         "imports": [
           {
             "kind": "public import",
@@ -17846,7 +18220,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b45568fc698858a66d50820227887c18a91edb4779f298fa409f9c6acf091277",
+        "body_sha256": "9d43f6b26471d586a80eb8e23faf2bfc88a7f23e09893cb946093017e690836c",
         "imports": [
           {
             "kind": "public import",

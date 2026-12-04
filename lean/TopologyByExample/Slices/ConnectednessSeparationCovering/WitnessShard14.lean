@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcEndpoints
 public import TopologyByExample.Spaces.PseudoArcProperties
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealsContinuumPower
@@ -78,6 +79,7 @@ public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
+public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -94,6 +96,11 @@ public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DeletedDiscArcs
@@ -162,6 +169,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
@@ -13613,6 +13621,121 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact2993 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedErdosInfinity :=
   propLogic6 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedErdosInfinity) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedErdosInfinity) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CollapsedErdosInfinity)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedErdosInfinity)) fact2992
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2994 : T1Space TopologyByExample.UltrafilterCap.fanPoint := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2995 : T0Space TopologyByExample.UltrafilterCap.fanPoint :=
+  propLogic6 (T0Space TopologyByExample.UltrafilterCap.fanPoint) (T1Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T0Space TopologyByExample.UltrafilterCap.fanPoint)) fact2994
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2996 : ¬(T2Space TopologyByExample.UltrafilterCap.fanPoint) := TopologyByExample.UltrafilterCap.not_t2
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2997 : ¬(T25Space TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic3 (T2Space TopologyByExample.UltrafilterCap.fanPoint) (T25Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T2Space TopologyByExample.UltrafilterCap.fanPoint)) fact2996
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2998 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCap.fanPoint) (T25Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T25Space TopologyByExample.UltrafilterCap.fanPoint)) fact2997
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2999 : ¬(RegularSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic7 (RegularSpace TopologyByExample.UltrafilterCap.fanPoint) (T0Space TopologyByExample.UltrafilterCap.fanPoint) (T25Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T25Space TopologyByExample.UltrafilterCap.fanPoint)) fact2995 fact2997
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3000 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (CompletelyRegularSpace TopologyByExample.UltrafilterCap.fanPoint) (RegularSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : RegularSpace TopologyByExample.UltrafilterCap.fanPoint)) fact2999
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3001 : R0Space TopologyByExample.UltrafilterCap.fanPoint :=
+  propLogic6 (R0Space TopologyByExample.UltrafilterCap.fanPoint) (T1Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : R0Space TopologyByExample.UltrafilterCap.fanPoint)) fact2994
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3002 : ¬(NormalSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic19 (CompletelyRegularSpace TopologyByExample.UltrafilterCap.fanPoint) (NormalSpace TopologyByExample.UltrafilterCap.fanPoint) (R0Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : CompletelyRegularSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3001 fact3000
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3003 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (CompletelyNormalSpace TopologyByExample.UltrafilterCap.fanPoint) (NormalSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : NormalSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3002
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3004 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.UltrafilterCap.fanPoint) (PerfectlyNormalSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : CompletelyNormalSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3003
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3005 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3006 : PreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
+  propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (PreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : PreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3005
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3007 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) := TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3008 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3005 fact3007
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3009 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3008
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3010 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (LocallyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3005 fact3007
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3011 : ¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic3 (LocallyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (LocallyPathConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : LocallyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3010
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3012 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (LocallyPathConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : LocallyPathConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3011
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3013 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) := TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3014 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
+  propLogic35 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (T1Space TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact2994 fact3005
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3015 : ¬(Subsingleton TopologyByExample.UltrafilterCap.fanPoint) :=
+  have _h6038 : Nonempty TopologyByExample.UltrafilterCap.fanPoint := inferInstance
+  propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) (Subsingleton TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint)) fact3013
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3016 : ¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic0 (PreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (Subsingleton TopologyByExample.UltrafilterCap.fanPoint) (TotallyDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : Subsingleton TopologyByExample.UltrafilterCap.fanPoint)) fact3006 fact3015
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3017 : ¬(TotallySeparatedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic3 (T2Space TopologyByExample.UltrafilterCap.fanPoint) (TotallySeparatedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T2Space TopologyByExample.UltrafilterCap.fanPoint)) fact2996
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3018 : ¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic16 (T0Space TopologyByExample.UltrafilterCap.fanPoint) (TotallySeparatedSpace TopologyByExample.UltrafilterCap.fanPoint) (ZeroDimensionalSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TotallySeparatedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact2995 fact3017
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3019 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ _ ↦ («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3005 fact3007
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3020 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) (T2Space TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : T2Space TopologyByExample.UltrafilterCap.fanPoint)) fact2996
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3021 : ¬(DiscreteTopology TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (DiscreteTopology TopologyByExample.UltrafilterCap.fanPoint) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3020
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3022 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+  propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.UltrafilterCap.fanPoint)) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint)) fact3020
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3023 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint := TopologyByExample.UltrafilterCap.countablyMetacompact_fan
 -- 0000000000000111000000000001: sum(cofinite-reals, indiscrete-reals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -14189,4 +14312,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow827 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134940671 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.CollapsedErdosInfinity), inferInstance, realises827⟩
+-- 1100000000100000100100000001: ultrafilter-attachment-punctured-fan-point
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness843 : (T0Space TopologyByExample.UltrafilterCap.fanPoint) ∧ (T1Space TopologyByExample.UltrafilterCap.fanPoint) ∧ (¬(T2Space TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(T25Space TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(CompletelyNormalSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (PreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(LocallyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TotallySeparatedSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(DiscreteTopology TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCap.fanPoint)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint) := ⟨fact2995, fact2994, fact2996, fact2997, fact2998, fact2999, fact3000, fact3002, fact3003, fact3004, fact3006, fact3008, fact3009, fact3010, fact3011, fact3012, fact3005, fact3013, fact3007, fact3014, fact3016, fact3017, fact3018, fact3019, fact3021, fact3020, fact3022, fact3023⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises843 : Core.studyRow (TopologyByExample.UltrafilterCap.fanPoint) = (fun i ↦ (134808579 : Nat).testBit i.val) :=
+  Core.mk_realises 134808579 (dec_true fact2995) (dec_true fact2994) (dec_false fact2996) (dec_false fact2997) (dec_false fact2998) (dec_false fact2999) (dec_false fact3000) (dec_false fact3002) (dec_false fact3003) (dec_false fact3004) (dec_true fact3006) (dec_false fact3008) (dec_false fact3009) (dec_false fact3010) (dec_false fact3011) (dec_false fact3012) (dec_true fact3005) (dec_false fact3013) (dec_false fact3007) (dec_true fact3014) (dec_false fact3016) (dec_false fact3017) (dec_false fact3018) (dec_false fact3019) (dec_false fact3021) (dec_false fact3020) (dec_false fact3022) (dec_true fact3023)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow843 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134808579 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.UltrafilterCap.fanPoint), inferInstance, realises843⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard14
