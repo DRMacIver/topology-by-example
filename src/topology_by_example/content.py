@@ -23,7 +23,8 @@ The slice algorithm (``decide``), the slice check, the status roll-up and the CL
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from copy import deepcopy
+from dataclasses import dataclass, field, fields
 from functools import cached_property
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -31,6 +32,7 @@ from typing import Any, Iterable, Mapping, Sequence
 import yaml
 
 from . import REPO_ROOT, SOURCES_DIR
+from .yaml_load import safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -905,6 +907,17 @@ class Content:
     def _rows(self) -> dict:
         return {}
 
+    def scratch_copy(self) -> Content:
+        """An independent deep copy of the recorded content, with empty memo caches.
+
+        Every initialisable field is deep-copied; the caches derived from them (``_rows``,
+        ``_induced`` and ``_derived_case_cache``) start empty on the copy and are recomputed on
+        demand. Edits to either content are isolated from the other. This is much cheaper than
+        ``deepcopy`` of a content whose rows have been computed.
+        """
+        recorded = {f.name: getattr(self, f.name) for f in fields(self) if f.init}
+        return Content(**deepcopy(recorded))
+
 
 # ---------------------------------------------------------------------------
 # Loading
@@ -922,7 +935,7 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     if end < 0:
         raise _Bad("front matter is not closed by a '---' line")
     try:
-        meta = yaml.safe_load(text[4:end]) or {}
+        meta = safe_load_yaml(text[4:end]) or {}
     except yaml.YAMLError as exc:
         raise _Bad(f"front matter is not valid YAML: {exc}") from None
     if not isinstance(meta, dict):
@@ -1618,7 +1631,7 @@ def _load_conditions(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{CONDITIONS_FILE}: not valid YAML: {exc}")
         return
@@ -1664,7 +1677,7 @@ def _load_property_order(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{PROPERTY_ORDER_FILE}: not valid YAML: {exc}")
         return
@@ -1700,7 +1713,7 @@ def _load_property_groups(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{PROPERTY_GROUPS_FILE}: not valid YAML: {exc}")
         return
@@ -1757,7 +1770,7 @@ def _load_space_groups(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{SPACE_GROUPS_FILE}: not valid YAML: {exc}")
         return
@@ -1808,7 +1821,7 @@ def _load_consistency(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{CONSISTENCY_FILE}: not valid YAML: {exc}")
         return
@@ -2666,7 +2679,7 @@ def load_references() -> References:
     from .sources import load_source
 
     books = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
-    index = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    index = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     return References(
         book_properties={b: {p.id for p in s.properties} for b, s in books.items()},
         book_spaces={b: {sp.number for sp in s.spaces} for b, s in books.items()},

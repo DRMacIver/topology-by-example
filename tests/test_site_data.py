@@ -16,7 +16,7 @@ from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
-from topology_by_example.site.check import check_site, external_resources
+from topology_by_example.site.check import check_site_and_resources
 from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
@@ -32,18 +32,21 @@ def content():
 
 @pytest.fixture(scope="module")
 def checked_build(tmp_path_factory):
-    """Keep the builder's real link-check result instead of scanning the same output twice."""
+    """Keep the builder's real link-check result instead of scanning the same output twice, and
+    the external-resource scan of that output, made from the same parse of each page."""
     checks = []
+    resources = []
 
     def record_check(out):
-        problems = check_site(out)
+        problems, external = check_site_and_resources(out)
         checks.append((out, tuple(problems)))
+        resources.append((out, tuple(external)))
         return problems
 
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(site_build, "check_site", record_check)
         result = build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True))
-    return result, checks
+    return result, checks, resources
 
 
 @pytest.fixture(scope="module")
@@ -79,9 +82,10 @@ def test_links_resolve(built, checked_build):
 
 
 @pytest.mark.integration
-def test_self_contained(built):
-    """Viewing the real site loads nothing from another host (MathJax and its font are vendored)."""
-    assert external_resources(built.out) == []
+def test_self_contained(built, checked_build):
+    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
+    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
+    assert checked_build[2] == [(built.out, ())]
 
 
 @pytest.mark.integration
@@ -257,49 +261,61 @@ def test_front_page_lists(built, content):
             assert len(re.findall(r'<ol class="chain">', imp + hier)) == 3  # three refutations are chains
 
 
+def _check_browser_decisions(site):
+    """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
+    answer on every dense combination and sparse candidate, plus complement probes, in the
+    built site; the embedded answers agree with the checked results."""
+    for sid in site.studies:
+        s = site.full.slices[sid]
+        lookup = site.decide_model(sid, "", "lookup")
+        if s.sparse is not None:
+            # Every explicit candidate plus three complement probes. Reuse the
+            # site's checked result table instead of rehashing 25 MB of source
+            # and revalidating the complete manifest for each query.
+            candidates = s.sparse.candidates
+            outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
+                       if r not in candidates][:3]
+            codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
+            assert len(codes) == 937 and outside
+            got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
+            assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
+            assert len(lookup['answers']) == 934 and lookup['mode'] == 'sparse'
+            for r, outcome in site._results[sid].items():
+                actual = got[candidates[r]]['kind']
+                if outcome.kind == 'unresolved':
+                    conditional = any(cd.witness_kind == 'witness' for cd in
+                                      site.studies[sid].sparse_conditionals.get(candidates[r], []))
+                    assert actual == ('conditional' if conditional else 'unresolved')
+                else:
+                    assert actual == outcome.kind
+            assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
+            continue
+        got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
+        assert got == lookup["answers"], sid
+        for r in range(2 ** len(s.properties)):
+            res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
+            if isinstance(res, Witness):
+                # a sum reads "a + b", a product (a study combined by products) "a × b"
+                assert [lookup["bases"][i]["id"] for i in d["bases"]] == re.split(r" [+×] ", pretty(res.expression))
+            elif res.kind == "refuted":
+                assert lookup["impossible"][d["imp"]]["key"] == res.theorem
+            else:
+                assert d["kind"] in ("open", "independent", "expected")
+
+
 @pytest.mark.skipif(node() is None, reason="node is not installed")
 @pytest.mark.integration
-def test_browser_decision_procedure_matches_decide_on_every_real_study(built, drafts_built):
-    """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
-    answer on every dense combination and sparse candidate, plus complement probes, in
-    both publishing and drafts builds; the embedded answers agree with the checked results."""
-    for site in (built.site, drafts_built.site):
-        for sid in site.studies:
-            s = site.full.slices[sid]
-            lookup = site.decide_model(sid, "", "lookup")
-            if s.sparse is not None:
-                # Every explicit candidate plus three complement probes. Reuse the
-                # site's checked result table instead of rehashing 25 MB of source
-                # and revalidating the complete manifest for each query.
-                candidates = s.sparse.candidates
-                outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
-                           if r not in candidates][:3]
-                codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
-                assert len(codes) == 937 and outside
-                got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
-                assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
-                assert len(lookup['answers']) == 934 and lookup['mode'] == 'sparse'
-                for r, outcome in site._results[sid].items():
-                    actual = got[candidates[r]]['kind']
-                    if outcome.kind == 'unresolved':
-                        conditional = any(cd.witness_kind == 'witness' for cd in
-                                          site.studies[sid].sparse_conditionals.get(candidates[r], []))
-                        assert actual == ('conditional' if conditional else 'unresolved')
-                    else:
-                        assert actual == outcome.kind
-                assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
-                continue
-            got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
-            assert got == lookup["answers"], sid
-            for r in range(2 ** len(s.properties)):
-                res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
-                if isinstance(res, Witness):
-                    # a sum reads "a + b", a product (a study combined by products) "a × b"
-                    assert [lookup["bases"][i]["id"] for i in d["bases"]] == re.split(r" [+×] ", pretty(res.expression))
-                elif res.kind == "refuted":
-                    assert lookup["impossible"][d["imp"]]["key"] == res.theorem
-                else:
-                    assert d["kind"] in ("open", "independent", "expected")
+def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
+    """The in-browser decide procedure agrees with the package in the publishing build."""
+    _check_browser_decisions(built.site)
+
+
+@pytest.mark.skipif(node() is None, reason="node is not installed")
+@pytest.mark.integration
+def test_browser_decision_procedure_matches_decide_on_every_real_study_drafts(drafts_built):
+    """The in-browser decide procedure agrees with the package in the drafts build. (Separate from
+    the publishing-build test so that the two builds can be made by different test workers.)"""
+    _check_browser_decisions(drafts_built.site)
 
 
 @pytest.mark.integration

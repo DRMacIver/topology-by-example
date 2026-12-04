@@ -17,6 +17,8 @@ from typing import Any
 
 import yaml
 
+from .yaml_load import safe_load_yaml
+
 PROPERTIES_FILE = "properties.yaml"
 SPACES_FILE = "spaces.yaml"
 CHARTS_FILE = "charts.yaml"
@@ -386,7 +388,7 @@ def _load_list(path: Path, source: Source, label: str | None = None) -> list[Any
     if not path.exists():
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         source.problems.append(f"{label}: invalid YAML: {exc}")
         return []
@@ -441,7 +443,7 @@ def load_index(sources_dir: Path | str) -> list[dict]:
     not a YAML list.
     """
     path = Path(sources_dir) / BIBLIOGRAPHY_FILE
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load_yaml(path.read_text(encoding="utf-8"))
     if data is None:
         return []
     if not isinstance(data, list):

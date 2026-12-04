@@ -331,3 +331,31 @@ end Generated.Candidates
     html, site = render(module)
     assert len(site.highlighted) == 2 and 'id="Generated.Candidates.rowValue"' in html
     assert "namespaceLike" not in html
+
+
+def _mask_str(text):
+    """The code mask as a string: ``c`` for code, ``.`` for comment or string."""
+    return "".join("c" if b else "." for b in lean_pages._code_mask(text))
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("", ""),
+    ("a -- b\nc", "cc....cc"),          # a line comment stops before its newline
+    ("a -- b", "cc...."),               # ... or at the end of the text
+    ("x /- a /- b -/ c -/ y", "cc" + "." * 17 + "cc"),  # block comments nest
+    ("/-- doc -/x", "." * 10 + "c"),     # a docstring is a block comment
+    ("/- open", "......."),              # an unterminated block comment runs to the end
+    ("/-/ x -/y", "." * 8 + "c"),        # the "/" of "/-/" does not close the comment
+    ("-/ a", "cccc"),                    # a stray closer outside a comment is code
+    ("/- -- -/ z", "." * 8 + "cc"),      # a line-comment marker inside a block comment is inert
+    ('-- "\nx"y"', "....cc..."),  # a quote in a line comment opens nothing
+    ('a "s -- t" b', "cc" + "." * 8 + "cc"),  # comment markers inside a string are inert
+    ('"a\\"b" c', "." * 6 + "cc"),       # a backslash escapes the next character
+    ('"a\\\\" c', "." * 5 + "cc"),       # ... including a backslash
+    ('"ab', "..."),                      # an unterminated string runs to the end
+    ('"a\\', "..."),                     # ... even when it ends in a backslash
+    ('"x\ny" z', "." * 5 + "cc"),        # strings run over line breaks
+    ("'\"' a\"", "c" + "." * 5),         # character literals are not recognised: '"' opens a string
+])
+def test_code_mask_edge_cases(text, expected):
+    assert _mask_str(text) == expected

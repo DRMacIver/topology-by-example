@@ -51,6 +51,7 @@ from .crosswalk import STEEN_SEEBACH_PIBASE, Crosswalk, PropertyMapping, load_cr
 from .merged import MergedStatus, UnknownReason, merged_view
 from .pibase import PiBase, load_pibase
 from .sources import Source, load_source
+from .yaml_load import safe_load_yaml
 
 #: The book layers compared (the second edition is the only edition used).
 BOOKS = ("steen-seebach-2e",)
@@ -283,7 +284,7 @@ def strip_ours(e: dict) -> dict:
 def load_pinned(path: Path) -> list[dict]:
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load_yaml(path.read_text(encoding="utf-8"))
     return data or []
 
 
