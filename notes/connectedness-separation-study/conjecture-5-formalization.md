@@ -228,6 +228,25 @@ clopen basis downstairs, a contradiction. This proof was independently
 checked but is not Lean-formalized. It requires the actual quotient topology
 to be metrizable; it does not exclude an intermediate nonmetrizable quotient.
 
+Two subsequent direct results delimit this route further. The
+[separable cut analysis](conjecture-5-separable-cut-algebras.md) proves that
+no second-countable endpoint space has a cut group C containing the original
+Hindman subgroup H and contained in its coset ring H+Fin, with only constant
+functions having zero cut. A finite Fourier estimate excludes arbitrary
+unions of an infinite disjoint family from that coset ring. A clopen-partition
+dichotomy then makes both endpoint trace algebras countable, contradicting
+the uncountability of H. The same note constructs an explicit Fσδ subgroup
+containing H which escapes this obstruction; it has no nonzero finite
+supports, but its required topological realization is still missing.
+
+The [double-fan construction](conjecture-5-connected-quotient.md) supplies
+a zero-dimensional Polish source with a nontrivial connected Hausdorff
+quotient, countably many two-point fibers, and a closed discrete matching.
+Its quotient is nonmetrizable. The constraints split into two independently
+sufficient families, so it does not supply the required unsplittability or
+a biconnected counterexample. These two follow-ups received independent
+mathematical review and are not Lean-formalized.
+
 The remaining construction question is whether a more restricted Polish
 family of attachment rules can force connectedness while preventing such
 disjoint connected subspaces. A separate possible obstruction would show that
