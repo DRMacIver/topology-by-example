@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
@@ -30,12 +31,14 @@ public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DivisorMetacompactness
@@ -84,6 +87,7 @@ public import TopologyByExample.Spaces.RudinArcSpace
 public import TopologyByExample.Spaces.RudinBernsteinSpace
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -104,11 +108,17 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
+public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -1857,7 +1867,7 @@ theorem fact105 : TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopol
     let X : Type _ := ℕ × WithTopology Bool ⊤
     let Y : Type _ := OnePoint ℚ
     exact («conditional_rule.product-countably-metacompact-compact-factor» (X := X) (Y := Y) : ((TopologyByExample.CountablyMetacompactSpace (ℕ × WithTopology Bool ⊤)) → (CompactSpace (OnePoint ℚ)) → (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ)))) ∧ ((CompactSpace (ℕ × WithTopology Bool ⊤)) → (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) → (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ)))))
-  have h373 : TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ)) := propLogic147 (CompactSpace (OnePoint ℚ)) (CompactSpace (ℕ × WithTopology Bool ⊤)) (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ))) (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) (TopologyByExample.CountablyMetacompactSpace (ℕ × WithTopology Bool ⊤)) h385 fact103 fact104
+  have h373 : TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ)) := propLogic148 (CompactSpace (OnePoint ℚ)) (CompactSpace (ℕ × WithTopology Bool ⊤)) (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) × (OnePoint ℚ))) (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) (TopologyByExample.CountablyMetacompactSpace (ℕ × WithTopology Bool ⊤)) h385 fact103 fact104
   exact h373
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -4858,7 +4868,7 @@ theorem fact393 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenE
     clear * - 
     let X : Type _ := ℕ → (TopologyByExample.InterlockingInterval)
     exact («conditional_rule.open-extension-biconnected-reflection» (X := X) : ((PreconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) → (TopologyByExample.BiconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)))))
-  have h964 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) := propLogic167 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TopologyByExample.BiconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) (PreconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h979 fact386 fact392
+  have h964 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) := propLogic169 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TopologyByExample.BiconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) (PreconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h979 fact386 fact392
   exact h964
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5282,7 +5292,7 @@ theorem fact436 : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExt
     clear * - 
     let X : Type _ := ℕ → (TopologyByExample.InterlockingInterval)
     exact («conditional_rule.open-extension-nonconstant-path-arc-connected» (X := X) : ((TopologyByExample.ArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) → (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) ∨ (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))))))
-  have h1048 : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) := propLogic160 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TopologyByExample.ArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1057 fact432 fact435
+  have h1048 : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))) := propLogic159 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TopologyByExample.ArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1057 fact432 fact435
   exact h1048
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5333,7 +5343,7 @@ theorem fact441 : LocallyConnectedSpace (ℕ → (TopologyByExample.Interlocking
     clear * - 
     let X : Type _ := TopologyByExample.InterlockingInterval
     exact («conditional_rule.countable-power-locally-connected» (X := X) : ((LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) → (LocallyConnectedSpace TopologyByExample.InterlockingInterval)) ∧ ((LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) → (PreconnectedSpace TopologyByExample.InterlockingInterval)) ∧ ((LocallyConnectedSpace TopologyByExample.InterlockingInterval) → (PreconnectedSpace TopologyByExample.InterlockingInterval) → (LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)))))
-  have h1065 : LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)) := propLogic158 (PreconnectedSpace TopologyByExample.InterlockingInterval) (LocallyConnectedSpace TopologyByExample.InterlockingInterval) (LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1068 fact440 fact385
+  have h1065 : LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)) := propLogic162 (PreconnectedSpace TopologyByExample.InterlockingInterval) (LocallyConnectedSpace TopologyByExample.InterlockingInterval) (LocallyConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1068 fact440 fact385
   exact h1065
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5460,7 +5470,7 @@ theorem fact455 : TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyB
     clear * - 
     let X : Type _ := TopologyByExample.InterlockingInterval
     exact («conditional_rule.countable-power-arc-connected-locally-arc-connected» (X := X) : ((TopologyByExample.ArcConnectedSpace TopologyByExample.InterlockingInterval) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.InterlockingInterval) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)))))
-  have h1091 : TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)) := propLogic159 (TopologyByExample.ArcConnectedSpace TopologyByExample.InterlockingInterval) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.InterlockingInterval) (TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1092 fact383 fact448
+  have h1091 : TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)) := propLogic163 (TopologyByExample.ArcConnectedSpace TopologyByExample.InterlockingInterval) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.InterlockingInterval) (TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1092 fact383 fact448
   exact h1091
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5518,7 +5528,7 @@ theorem fact461 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Ope
     clear * - 
     let X : Type _ := ℕ → (TopologyByExample.InterlockingInterval)
     exact («conditional_rule.open-extension-dispersion-point» (X := X) : ((TotallyDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval))))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) → (TotallyDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval)))))
-  have h1099 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) := propLogic145 (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TotallyDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1104 fact460
+  have h1099 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) := propLogic146 (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (ℕ → (TopologyByExample.InterlockingInterval)))) (TotallyDisconnectedSpace (ℕ → (TopologyByExample.InterlockingInterval))) h1104 fact460
   exact h1099
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6098,7 +6108,7 @@ theorem fact515 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopol
     let X : Type _ := ℕ × WithTopology Bool ⊤
     let Y : Type _ := TopologyByExample.OpenExtension ℚ
     exact («conditional_rule.sum-strongly-connected-summands» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) → (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ))))
-  have h1216 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) := propLogic169 (TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤)) h1217 fact74
+  have h1216 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) := propLogic173 (TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤)) h1217 fact74
   exact h1216
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6689,7 +6699,7 @@ theorem fact565 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopol
     let : T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := h2
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := h3
     exact («conditional_rule.compact-t2-biconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)))
-  have h1332 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) := propLogic170 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) h1341 fact561 fact563 fact564
+  have h1332 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) := propLogic174 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) h1341 fact561 fact563 fact564
   exact h1332
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6914,7 +6924,7 @@ theorem fact586 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopo
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (NormalSpace Bool))
-  have h1374 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (NormalSpace Bool) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1382 fact582 fact585
+  have h1374 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic175 (NormalSpace Bool) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1382 fact582 fact585
   exact h1374
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6998,7 +7008,7 @@ theorem fact594 : TopologyByExample.CountablyParacompactSpace (TopologyByExample
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-countably-paracompact» (X := X) (Y := Y) : (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (TopologyByExample.CountablyParacompactSpace Bool))
-  have h1391 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (TopologyByExample.CountablyParacompactSpace Bool) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1398 fact592 fact593
+  have h1391 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic175 (TopologyByExample.CountablyParacompactSpace Bool) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1398 fact592 fact593
   exact h1391
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7141,7 +7151,7 @@ theorem fact608 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDi
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (CompletelyNormalSpace Bool))
-  have h1415 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (CompletelyNormalSpace Bool) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1424 fact604 fact607
+  have h1415 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic175 (CompletelyNormalSpace Bool) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1424 fact604 fact607
   exact h1415
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7389,7 +7399,7 @@ theorem fact630 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDi
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (LocallyConnectedSpace Bool))
-  have h1469 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (LocallyConnectedSpace Bool) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1477 fact628 fact629
+  have h1469 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic175 (LocallyConnectedSpace Bool) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1477 fact628 fact629
   exact h1469
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7911,7 +7921,7 @@ theorem fact669 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTop
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-compact» (X := X) (Y := Y) : (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (CompactSpace Bool))
-  have h1589 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (CompactSpace Bool) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1594 fact561 fact668
+  have h1589 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic175 (CompactSpace Bool) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1594 fact561 fact668
   exact h1589
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -17274,7 +17284,7 @@ theorem fact1441 : NormalSpace (ℝ × WithTopology Bool ⊤) := by
     let X : Type _ := ℝ
     let Y : Type _ := WithTopology Bool ⊤
     exact («conditional_rule.product-normal-compact-regular-second-countable» (X := X) (Y := Y) : ((NormalSpace ℝ) → (TopologyByExample.CountablyParacompactSpace ℝ) → (CompactSpace (WithTopology Bool ⊤)) → (RegularSpace (WithTopology Bool ⊤)) → (SecondCountableTopology (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))) ∧ ((CompactSpace ℝ) → (RegularSpace ℝ) → (SecondCountableTopology ℝ) → (NormalSpace (WithTopology Bool ⊤)) → (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))))
-  have h3625 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic172 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h3639 fact1437 fact1439 fact102 fact808 fact1440
+  have h3625 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic176 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h3639 fact1437 fact1439 fact102 fact808 fact1440
   exact h3625
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -17450,7 +17460,7 @@ theorem fact1458 : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)
     clear * - 
     let X : Type _ := TopologyByExample.OmegaOne
     exact («conditional_rule.countable-power-locally-connected» (X := X) : ((LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) → (LocallyConnectedSpace TopologyByExample.OmegaOne)) ∧ ((LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) → (PreconnectedSpace TopologyByExample.OmegaOne)) ∧ ((LocallyConnectedSpace TopologyByExample.OmegaOne) → (PreconnectedSpace TopologyByExample.OmegaOne) → (LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne))))
-  have h3664 : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) := propLogic151 (PreconnectedSpace TopologyByExample.OmegaOne) (LocallyConnectedSpace TopologyByExample.OmegaOne) (LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) h3675 fact1457
+  have h3664 : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) := propLogic152 (PreconnectedSpace TopologyByExample.OmegaOne) (LocallyConnectedSpace TopologyByExample.OmegaOne) (LocallyConnectedSpace (ℕ → TopologyByExample.OmegaOne)) h3675 fact1457
   exact h3664
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -18347,7 +18357,7 @@ theorem fact1536 : ¬(LocallyConnectedSpace (ℕ → ℕ)) := by
     clear * - 
     let X : Type _ := ℕ
     exact («conditional_rule.countable-power-locally-connected» (X := X) : ((LocallyConnectedSpace (ℕ → ℕ)) → (LocallyConnectedSpace ℕ)) ∧ ((LocallyConnectedSpace (ℕ → ℕ)) → (PreconnectedSpace ℕ)) ∧ ((LocallyConnectedSpace ℕ) → (PreconnectedSpace ℕ) → (LocallyConnectedSpace (ℕ → ℕ))))
-  have h3862 : ¬(LocallyConnectedSpace (ℕ → ℕ)) := propLogic151 (PreconnectedSpace ℕ) (LocallyConnectedSpace ℕ) (LocallyConnectedSpace (ℕ → ℕ)) h3863 fact40
+  have h3862 : ¬(LocallyConnectedSpace (ℕ → ℕ)) := propLogic152 (PreconnectedSpace ℕ) (LocallyConnectedSpace ℕ) (LocallyConnectedSpace (ℕ → ℕ)) h3863 fact40
   exact h3862
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -18491,7 +18501,7 @@ theorem fact1549 : ¬(TopologyByExample.ScatteredSpace (ℕ → ℕ)) := by
     clear * - 
     let X : Type _ := ℕ
     exact («conditional_rule.countable-power-scattered» (X := X) : ((TopologyByExample.ScatteredSpace (ℕ → ℕ)) → (Subsingleton ℕ)) ∧ ((Subsingleton ℕ) → (TopologyByExample.ScatteredSpace (ℕ → ℕ))))
-  have h3893 : ¬(TopologyByExample.ScatteredSpace (ℕ → ℕ)) := propLogic152 (TopologyByExample.ScatteredSpace (ℕ → ℕ)) (Subsingleton ℕ) h3894 fact39
+  have h3893 : ¬(TopologyByExample.ScatteredSpace (ℕ → ℕ)) := propLogic153 (TopologyByExample.ScatteredSpace (ℕ → ℕ)) (Subsingleton ℕ) h3894 fact39
   exact h3893
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -18510,7 +18520,7 @@ theorem fact1551 : ¬(DiscreteTopology (ℕ → ℕ)) := by
     clear * - 
     let X : Type _ := ℕ
     exact («conditional_rule.countable-power-discrete» (X := X) : ((DiscreteTopology (ℕ → ℕ)) → (Subsingleton ℕ)) ∧ ((Subsingleton ℕ) → (DiscreteTopology (ℕ → ℕ))))
-  have h3897 : ¬(DiscreteTopology (ℕ → ℕ)) := propLogic152 (DiscreteTopology (ℕ → ℕ)) (Subsingleton ℕ) h3898 fact39
+  have h3897 : ¬(DiscreteTopology (ℕ → ℕ)) := propLogic153 (DiscreteTopology (ℕ → ℕ)) (Subsingleton ℕ) h3898 fact39
   exact h3897
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -20158,7 +20168,7 @@ theorem fact1690 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExamp
     let X : Type _ := TopologyByExample.LeftRay
     let Y : Type _ := OnePoint ℚ
     exact («conditional_rule.product-countably-metacompact-compact-factor» (X := X) (Y := Y) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.LeftRay) → (CompactSpace (OnePoint ℚ)) → (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ)))) ∧ ((CompactSpace TopologyByExample.LeftRay) → (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) → (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ)))))
-  have h4219 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ)) := propLogic147 (CompactSpace (OnePoint ℚ)) (CompactSpace TopologyByExample.LeftRay) (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ))) (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.LeftRay) h4226 fact1689 fact104
+  have h4219 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ)) := propLogic148 (CompactSpace (OnePoint ℚ)) (CompactSpace TopologyByExample.LeftRay) (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.LeftRay) × (OnePoint ℚ))) (TopologyByExample.CountablyMetacompactSpace (OnePoint ℚ)) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.LeftRay) h4226 fact1689 fact104
   exact h4219
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -20264,7 +20274,7 @@ theorem fact1698 : ¬(T1Space TopologyByExample.IntegerBroom) := by
     let : T1Space TopologyByExample.IntegerBroom := h2
     let : NormalSpace TopologyByExample.IntegerBroom := h3
     exact («conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.IntegerBroom)
-  have h4246 : ¬(T1Space TopologyByExample.IntegerBroom) := propLogic148 (Countable TopologyByExample.IntegerBroom) (NormalSpace TopologyByExample.IntegerBroom) (PerfectlyNormalSpace TopologyByExample.IntegerBroom) (T1Space TopologyByExample.IntegerBroom) h4247 fact295 fact314 fact320
+  have h4246 : ¬(T1Space TopologyByExample.IntegerBroom) := propLogic149 (Countable TopologyByExample.IntegerBroom) (NormalSpace TopologyByExample.IntegerBroom) (PerfectlyNormalSpace TopologyByExample.IntegerBroom) (T1Space TopologyByExample.IntegerBroom) h4247 fact295 fact314 fact320
   exact h4246
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -22207,7 +22217,7 @@ theorem fact1833 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersi
     let X : Type _ := TopologyByExample.AttachedDispersionFan
     let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
     exact («conditional_rule.product-first-countable-not-completely-normal» (X := X) (Y := Y) : ((T1Space TopologyByExample.SineInsertionConstruction.Space) → (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) ∨ (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space)) ∧ ((T1Space TopologyByExample.AttachedDispersionFan) → (FirstCountableTopology TopologyByExample.AttachedDispersionFan) → (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) ∨ (DiscreteTopology TopologyByExample.AttachedDispersionFan)))
-  have h4625 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) := propLogic173 (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) (DiscreteTopology TopologyByExample.AttachedDispersionFan) (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space) (FirstCountableTopology TopologyByExample.AttachedDispersionFan) (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (T1Space TopologyByExample.AttachedDispersionFan) (T1Space TopologyByExample.SineInsertionConstruction.Space) h4630 fact696 fact1805 fact1830 fact1832
+  have h4625 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) := propLogic177 (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) (DiscreteTopology TopologyByExample.AttachedDispersionFan) (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space) (FirstCountableTopology TopologyByExample.AttachedDispersionFan) (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (T1Space TopologyByExample.AttachedDispersionFan) (T1Space TopologyByExample.SineInsertionConstruction.Space) h4630 fact696 fact1805 fact1830 fact1832
   exact h4625
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23320,7 +23330,7 @@ theorem fact1935 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := by
     let : AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := h2
     let : SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := h3
     exact («conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := X) : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)))
-  have h4855 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := propLogic174 (AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (T0Space (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) h4858 fact1887 fact1894 fact1934
+  have h4855 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := propLogic178 (AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (T0Space (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) h4858 fact1887 fact1894 fact1934
   exact h4855
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23468,7 +23478,7 @@ theorem fact1949 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Cl
     let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare)) := h1
     let : TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare)) := h2
     exact («conditional_rule.path-dispersion-not-locally-path-connected-implies-ultraconnected» (X := X) (h3 := h3) : TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare)))
-  have h4877 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) := propLogic163 (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) h4884 fact1932 fact1941 fact1948
+  have h4877 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) := propLogic165 (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) (TopologyByExample.AlexandroffSquare))) h4884 fact1932 fact1941 fact1948
   exact h4877
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -25140,7 +25150,7 @@ theorem fact2127 : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample
     clear * - 
     let X : Type _ := TopologyByExample.Butterfly
     exact («conditional_rule.open-extension-locally-arc-connected» (X := X) : ((TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)))))
-  have h5179 : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) := propLogic144 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) h5180 fact2110 fact2116
+  have h5179 : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)) := propLogic145 (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) h5180 fact2110 fact2116
   exact h5179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -25182,7 +25192,7 @@ theorem fact2131 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Op
     clear * - 
     let X : Type _ := TopologyByExample.Butterfly
     exact («conditional_rule.open-extension-dispersion-point» (X := X) : ((TotallyDisconnectedSpace TopologyByExample.Butterfly) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly)))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) → (TotallyDisconnectedSpace TopologyByExample.Butterfly)))
-  have h5183 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) := propLogic145 (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TotallyDisconnectedSpace TopologyByExample.Butterfly) h5188 fact2130
+  have h5183 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) := propLogic146 (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))) (TotallyDisconnectedSpace TopologyByExample.Butterfly) h5188 fact2130
   exact h5183
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -28209,7 +28219,7 @@ theorem fact2421 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExamp
     let X : Type _ := TopologyByExample.DeletedRadius
     let Y : Type _ := OnePoint TopologyByExample.OpenLongRay
     exact («conditional_rule.product-countably-metacompact-compact-factor» (X := X) (Y := Y) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedRadius) → (CompactSpace (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)))) ∧ ((CompactSpace TopologyByExample.DeletedRadius) → (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)))))
-  have h5779 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)) := propLogic147 (CompactSpace (OnePoint TopologyByExample.OpenLongRay)) (CompactSpace TopologyByExample.DeletedRadius) (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay))) (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedRadius) h5784 fact2419 fact2420
+  have h5779 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay)) := propLogic148 (CompactSpace (OnePoint TopologyByExample.OpenLongRay)) (CompactSpace TopologyByExample.DeletedRadius) (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedRadius) × (OnePoint TopologyByExample.OpenLongRay))) (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedRadius) h5784 fact2419 fact2420
   exact h5779
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -31868,7 +31878,7 @@ theorem fact2771 : TopologyByExample.CountablyMetacompactSpace (TopologyByExampl
     clear * - 
     let X : Type _ := TopologyByExample.DeletedDieudonnePlank
     exact («conditional_rule.pathless-cone-countably-metacompact» (X := X) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedDieudonnePlank) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank)))))
-  have h6450 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank)) := propLogic154 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedDieudonnePlank) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank))) h6453 fact2770
+  have h6450 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank)) := propLogic155 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedDieudonnePlank) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.DeletedDieudonnePlank))) h6453 fact2770
   exact h6450
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -33950,6 +33960,2665 @@ theorem fact2953 : TopologyByExample.CountablyMetacompactSpace (OnePoint Topolog
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay))
   have h6847 : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay) := propLogic6 (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.OpenLongRay)) h6852 fact2952
   exact h6847
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2954 : ¬(T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6855 : ((T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T0Space (WithTopology (ℝ) ⊤)) ∧ (T0Space TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T0Space (WithTopology (ℝ) ⊤)) ∧ (T0Space TopologyByExample.LongLine))
+  have h6854 : ¬(T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic40 (T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T0Space TopologyByExample.LongLine) (T0Space (WithTopology (ℝ) ⊤)) h6855 fact108
+  exact h6854
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2955 : ¬(T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6856 : ((T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T0Space TopologyByExample.Balogh.Arcs) ∧ (T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T0Space TopologyByExample.Balogh.Arcs) ∧ (T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6853 : ¬(T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic39 (T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (T0Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T0Space TopologyByExample.Balogh.Arcs) h6856 fact2954
+  exact h6853
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2956 : ¬(T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6859 : ((T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T1Space (WithTopology (ℝ) ⊤)) ∧ (T1Space TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T1Space (WithTopology (ℝ) ⊤)) ∧ (T1Space TopologyByExample.LongLine))
+  have h6858 : ¬(T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic40 (T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T1Space TopologyByExample.LongLine) (T1Space (WithTopology (ℝ) ⊤)) h6859 fact110
+  exact h6858
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2957 : ¬(T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6860 : ((T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T1Space TopologyByExample.Balogh.Arcs) ∧ (T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T1Space TopologyByExample.Balogh.Arcs) ∧ (T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6857 : ¬(T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic39 (T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (T1Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T1Space TopologyByExample.Balogh.Arcs) h6860 fact2956
+  exact h6857
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2958 : ¬(T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6863 : ((T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T2Space (WithTopology (ℝ) ⊤)) ∧ (T2Space TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T2Space (WithTopology (ℝ) ⊤)) ∧ (T2Space TopologyByExample.LongLine))
+  have h6862 : ¬(T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic40 (T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T2Space TopologyByExample.LongLine) (T2Space (WithTopology (ℝ) ⊤)) h6863 fact181
+  exact h6862
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2959 : ¬(T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6864 : ((T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T2Space TopologyByExample.Balogh.Arcs) ∧ (T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T2Space TopologyByExample.Balogh.Arcs) ∧ (T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6861 : ¬(T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic39 (T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (T2Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T2Space TopologyByExample.Balogh.Arcs) h6864 fact2958
+  exact h6861
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2960 : ¬(T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6867 : ((T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T25Space (WithTopology (ℝ) ⊤)) ∧ (T25Space TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (T25Space (WithTopology (ℝ) ⊤)) ∧ (T25Space TopologyByExample.LongLine))
+  have h6866 : ¬(T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic40 (T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T25Space TopologyByExample.LongLine) (T25Space (WithTopology (ℝ) ⊤)) h6867 fact183
+  exact h6866
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2961 : ¬(T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6868 : ((T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T25Space TopologyByExample.Balogh.Arcs) ∧ (T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (T25Space TopologyByExample.Balogh.Arcs) ∧ (T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6865 : ¬(T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic39 (T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (T25Space ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (T25Space TopologyByExample.Balogh.Arcs) h6868 fact2960
+  exact h6865
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2962 : ¬(TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6871 : ((TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (WithTopology (ℝ) ⊤)) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (WithTopology (ℝ) ⊤)) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.LongLine))
+  have h6870 : ¬(TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic40 (TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.LongLine) (TopologyByExample.FunctionallyHausdorffSpace (WithTopology (ℝ) ⊤)) h6871 fact186
+  exact h6870
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2963 : ¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6872 : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6869 : ¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic39 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.FunctionallyHausdorffSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) h6872 fact2962
+  exact h6869
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2964 : CompletelyNormalSpace TopologyByExample.Balogh.Arcs := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2965 : NormalSpace TopologyByExample.Balogh.Arcs := by
+  have h6877 : (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) → (NormalSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.Balogh.Arcs)
+  have h6876 : NormalSpace TopologyByExample.Balogh.Arcs := propLogic8 (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) (NormalSpace TopologyByExample.Balogh.Arcs) h6877 fact2964
+  exact h6876
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2966 : T2Space TopologyByExample.Balogh.Arcs := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2967 : T1Space TopologyByExample.Balogh.Arcs := by
+  have h6880 : (T2Space TopologyByExample.Balogh.Arcs) → (T1Space TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : T2Space TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.Balogh.Arcs)
+  have h6879 : T1Space TopologyByExample.Balogh.Arcs := propLogic6 (T1Space TopologyByExample.Balogh.Arcs) (T2Space TopologyByExample.Balogh.Arcs) h6880 fact2966
+  exact h6879
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2968 : R0Space TopologyByExample.Balogh.Arcs := by
+  have h6881 : (T1Space TopologyByExample.Balogh.Arcs) → (R0Space TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : T1Space TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.Balogh.Arcs)
+  have h6878 : R0Space TopologyByExample.Balogh.Arcs := propLogic6 (R0Space TopologyByExample.Balogh.Arcs) (T1Space TopologyByExample.Balogh.Arcs) h6881 fact2967
+  exact h6878
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2969 : CompletelyRegularSpace TopologyByExample.Balogh.Arcs := by
+  have h6882 : (NormalSpace TopologyByExample.Balogh.Arcs) → (R0Space TopologyByExample.Balogh.Arcs) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : NormalSpace TopologyByExample.Balogh.Arcs := h1
+    let : R0Space TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.Balogh.Arcs)
+  have h6875 : CompletelyRegularSpace TopologyByExample.Balogh.Arcs := propLogic21 (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) (NormalSpace TopologyByExample.Balogh.Arcs) (R0Space TopologyByExample.Balogh.Arcs) h6882 fact2965 fact2968
+  exact h6875
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2970 : RegularSpace TopologyByExample.Balogh.Arcs := by
+  have h6883 : (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) → (RegularSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.Balogh.Arcs)
+  have h6874 : RegularSpace TopologyByExample.Balogh.Arcs := propLogic8 (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) (RegularSpace TopologyByExample.Balogh.Arcs) h6883 fact2969
+  exact h6874
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2971 : ZeroDimensionalSpace (WithTopology (ℝ) ⊤) := by
+  have h6888 : (IndiscreteTopology (WithTopology (ℝ) ⊤)) → (ZeroDimensionalSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : IndiscreteTopology (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.indiscrete-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace (WithTopology (ℝ) ⊤))
+  have h6887 : ZeroDimensionalSpace (WithTopology (ℝ) ⊤) := propLogic8 (IndiscreteTopology (WithTopology (ℝ) ⊤)) (ZeroDimensionalSpace (WithTopology (ℝ) ⊤)) h6888 fact106
+  exact h6887
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2972 : CompletelyRegularSpace (WithTopology (ℝ) ⊤) := by
+  have h6889 : (ZeroDimensionalSpace (WithTopology (ℝ) ⊤)) → (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : ZeroDimensionalSpace (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace (WithTopology (ℝ) ⊤))
+  have h6886 : CompletelyRegularSpace (WithTopology (ℝ) ⊤) := propLogic6 (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) (ZeroDimensionalSpace (WithTopology (ℝ) ⊤)) h6889 fact2971
+  exact h6886
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2973 : RegularSpace (WithTopology (ℝ) ⊤) := by
+  have h6890 : (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) → (RegularSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : CompletelyRegularSpace (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace (WithTopology (ℝ) ⊤))
+  have h6885 : RegularSpace (WithTopology (ℝ) ⊤) := propLogic8 (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) (RegularSpace (WithTopology (ℝ) ⊤)) h6890 fact2972
+  exact h6885
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2974 : RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6891 : ((RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (RegularSpace (WithTopology (ℝ) ⊤)) ∧ (RegularSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (RegularSpace (WithTopology (ℝ) ⊤)) ∧ (RegularSpace TopologyByExample.LongLine))
+  have h6884 : RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (RegularSpace TopologyByExample.LongLine) (RegularSpace (WithTopology (ℝ) ⊤)) h6891 fact2973 fact2135
+  exact h6884
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2975 : RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6892 : ((RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (RegularSpace TopologyByExample.Balogh.Arcs) ∧ (RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (RegularSpace TopologyByExample.Balogh.Arcs) ∧ (RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6873 : RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (RegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (RegularSpace TopologyByExample.Balogh.Arcs) h6892 fact2970 fact2974
+  exact h6873
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2976 : CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6895 : ((CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) ∧ (CompletelyRegularSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) ∧ (CompletelyRegularSpace TopologyByExample.LongLine))
+  have h6894 : CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (CompletelyRegularSpace TopologyByExample.LongLine) (CompletelyRegularSpace (WithTopology (ℝ) ⊤)) h6895 fact2972 fact2136
+  exact h6894
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2977 : CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6896 : ((CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) ∧ (CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) ∧ (CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6893 : CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (CompletelyRegularSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) h6896 fact2969 fact2976
+  exact h6893
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2978 : TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤) := by
+  have h6901 : (IndiscreteTopology (WithTopology (ℝ) ⊤)) → (TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : IndiscreteTopology (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.indiscrete-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤))
+  have h6900 : TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤) := propLogic8 (IndiscreteTopology (WithTopology (ℝ) ⊤)) (TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤)) h6901 fact106
+  exact h6900
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2979 : NormalSpace (WithTopology (ℝ) ⊤) := by
+  have h6902 : (TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤)) → (NormalSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.ultraconnected-implies-normal» (X := X) : NormalSpace (WithTopology (ℝ) ⊤))
+  have h6899 : NormalSpace (WithTopology (ℝ) ⊤) := propLogic6 (NormalSpace (WithTopology (ℝ) ⊤)) (TopologyByExample.UltraconnectedSpace (WithTopology (ℝ) ⊤)) h6902 fact2978
+  exact h6899
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2980 : NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6903 : ((NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (NormalSpace (WithTopology (ℝ) ⊤)) ∧ (NormalSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (NormalSpace (WithTopology (ℝ) ⊤)) ∧ (NormalSpace TopologyByExample.LongLine))
+  have h6898 : NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (NormalSpace TopologyByExample.LongLine) (NormalSpace (WithTopology (ℝ) ⊤)) h6903 fact2979 fact2093
+  exact h6898
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2981 : NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6904 : ((NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (NormalSpace TopologyByExample.Balogh.Arcs) ∧ (NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (NormalSpace TopologyByExample.Balogh.Arcs) ∧ (NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6897 : NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (NormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (NormalSpace TopologyByExample.Balogh.Arcs) h6904 fact2965 fact2980
+  exact h6897
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2982 : CompletelyNormalSpace (WithTopology (ℝ) ⊤) := by
+  have h6908 : (PerfectlyNormalSpace (WithTopology (ℝ) ⊤)) → (CompletelyNormalSpace (WithTopology (ℝ) ⊤)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    intro h1
+    let : PerfectlyNormalSpace (WithTopology (ℝ) ⊤) := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (WithTopology (ℝ) ⊤))
+  have h6907 : CompletelyNormalSpace (WithTopology (ℝ) ⊤) := propLogic6 (CompletelyNormalSpace (WithTopology (ℝ) ⊤)) (PerfectlyNormalSpace (WithTopology (ℝ) ⊤)) h6908 fact174
+  exact h6907
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2983 : CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6909 : ((CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (CompletelyNormalSpace (WithTopology (ℝ) ⊤)) ∧ (CompletelyNormalSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (CompletelyNormalSpace (WithTopology (ℝ) ⊤)) ∧ (CompletelyNormalSpace TopologyByExample.LongLine))
+  have h6906 : CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (CompletelyNormalSpace TopologyByExample.LongLine) (CompletelyNormalSpace (WithTopology (ℝ) ⊤)) h6909 fact2982 fact2092
+  exact h6906
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2984 : CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6910 : ((CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) ∧ (CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) ∧ (CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6905 : CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (CompletelyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) h6910 fact2964 fact2983
+  exact h6905
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2985 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) := TopologyByExample.Balogh.not_countablyMetacompactArcs
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2986 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) := by
+  have h6914 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs)
+  have h6913 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) h6914 fact2985
+  exact h6913
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2987 : ¬(PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) := by
+  have h6915 : (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs)
+  have h6912 : ¬(PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) h6915 fact2986
+  exact h6912
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2988 : ¬(PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6916 : ((PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) ∧ (PerfectlyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) ∧ (PerfectlyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6911 : ¬(PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (PerfectlyNormalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) h6916 fact2987
+  exact h6911
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2989 : ¬(PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6918 : Nonempty TopologyByExample.Balogh.Arcs := inferInstance
+  have h6921 : Nontrivial (WithTopology (ℝ) ⊤) := inferInstance
+  let : Nontrivial (WithTopology (ℝ) ⊤) := h6921
+  have h6920 : Nonempty (WithTopology (ℝ) ⊤) := (by
+    let X := WithTopology (ℝ) ⊤
+    let h_nontrivial := h6921
+    exact (inferInstance))
+  let : Nonempty (WithTopology (ℝ) ⊤) := h6920
+  have h6919 : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := inferInstance
+  have h6922 : (((PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False)) := by
+    clear * - h6918 h6919
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    let : Nonempty TopologyByExample.Balogh.Arcs := h6918
+    let : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := h6919
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False))
+  have h6917 : ¬(PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic11 (PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6922
+  exact h6917
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2990 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6924 : Nonempty TopologyByExample.Balogh.Arcs := inferInstance
+  have h6927 : Nontrivial (WithTopology (ℝ) ⊤) := inferInstance
+  let : Nontrivial (WithTopology (ℝ) ⊤) := h6927
+  have h6926 : Nonempty (WithTopology (ℝ) ⊤) := (by
+    let X := WithTopology (ℝ) ⊤
+    let h_nontrivial := h6927
+    exact (inferInstance))
+  let : Nonempty (WithTopology (ℝ) ⊤) := h6926
+  have h6925 : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := inferInstance
+  have h6928 : (((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False)) := by
+    clear * - h6924 h6925
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    let : Nonempty TopologyByExample.Balogh.Arcs := h6924
+    let : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := h6925
+    exact («conditional_rule.sum-not-path-connected» (X := X) (Y := Y) : ((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False))
+  have h6923 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic11 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6928
+  exact h6923
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2991 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6930 : (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6929 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic5 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6930 fact2990
+  exact h6929
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2992 : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2993 : LocallyConnectedSpace TopologyByExample.Balogh.Arcs := by
+  have h6933 : (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.Balogh.Arcs)
+  have h6932 : LocallyConnectedSpace TopologyByExample.Balogh.Arcs := propLogic6 (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) h6933 fact2992
+  exact h6932
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2994 : LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6935 : ((LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (LocallyConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (LocallyConnectedSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (LocallyConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (LocallyConnectedSpace TopologyByExample.LongLine))
+  have h6934 : LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (LocallyConnectedSpace TopologyByExample.LongLine) (LocallyConnectedSpace (WithTopology (ℝ) ⊤)) h6935 fact141 fact2123
+  exact h6934
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2995 : LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6936 : ((LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6931 : LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (LocallyConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) h6936 fact2993 fact2994
+  exact h6931
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2996 : LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6939 : ((LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (LocallyPathConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (LocallyPathConnectedSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (LocallyPathConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (LocallyPathConnectedSpace TopologyByExample.LongLine))
+  have h6938 : LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (LocallyPathConnectedSpace TopologyByExample.LongLine) (LocallyPathConnectedSpace (WithTopology (ℝ) ⊤)) h6939 fact140 fact2122
+  exact h6938
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2997 : LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6940 : ((LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6937 : LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (LocallyPathConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) h6940 fact2992 fact2996
+  exact h6937
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2998 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs := by
+  have h6943 : (T2Space TopologyByExample.Balogh.Arcs) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : T2Space TopologyByExample.Balogh.Arcs := h1
+    let : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs)
+  have h6942 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs := propLogic41 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) (T2Space TopologyByExample.Balogh.Arcs) h6943 fact2966 fact2992
+  exact h6942
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact2999 : TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := by
+  have h6945 : ((TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine)) := by
+    clear * - 
+    let X : Type _ := WithTopology (ℝ) ⊤
+    let Y : Type _ := TopologyByExample.LongLine
+    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) ↔ (TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine))
+  have h6944 : TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := propLogic69 (TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine) (TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤)) h6945 fact139 fact2121
+  exact h6944
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3000 : TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := by
+  have h6946 : ((TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6941 : TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := propLogic69 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.LocallyArcConnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) h6946 fact2998 fact2999
+  exact h6941
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3001 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6948 : (TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))
+    intro h1
+    let : TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6947 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic5 (TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6948 fact2989
+  exact h6947
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3002 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6950 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))
+    intro h1 h2
+    let : TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h1
+    let : LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6949 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic10 (TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6950 fact2995 fact2990
+  exact h6949
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3003 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6952 : Nonempty TopologyByExample.Balogh.Arcs := inferInstance
+  have h6955 : Nontrivial (WithTopology (ℝ) ⊤) := inferInstance
+  let : Nontrivial (WithTopology (ℝ) ⊤) := h6955
+  have h6954 : Nonempty (WithTopology (ℝ) ⊤) := (by
+    let X := WithTopology (ℝ) ⊤
+    let h_nontrivial := h6955
+    exact (inferInstance))
+  let : Nonempty (WithTopology (ℝ) ⊤) := h6954
+  have h6953 : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := inferInstance
+  have h6956 : (((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False)) := by
+    clear * - h6952 h6953
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    let : Nonempty TopologyByExample.Balogh.Arcs := h6952
+    let : Nonempty ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)) := h6953
+    exact («conditional_rule.sum-not-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) → False))
+  have h6951 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic11 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) h6956
+  exact h6951
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3004 : ¬(TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) := by
+  have h6961 : (TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.fully-t4-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs)
+  have h6960 : ¬(TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) h6961 fact2986
+  exact h6960
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3005 : ¬(DiscreteTopology TopologyByExample.Balogh.Arcs) := by
+  have h6962 : (DiscreteTopology TopologyByExample.Balogh.Arcs) → (TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : DiscreteTopology TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.discrete-implies-fully-t4» (X := X) : TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs)
+  have h6959 : ¬(DiscreteTopology TopologyByExample.Balogh.Arcs) := propLogic5 (DiscreteTopology TopologyByExample.Balogh.Arcs) (TopologyByExample.FullyT4Space TopologyByExample.Balogh.Arcs) h6962 fact3004
+  exact h6959
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3006 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) := by
+  have h6963 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) → (DiscreteTopology TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs := h1
+    let : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.Balogh.Arcs)
+  have h6958 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) := propLogic15 (DiscreteTopology TopologyByExample.Balogh.Arcs) (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) h6963 fact2992 fact3005
+  exact h6958
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3007 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6964 : ((TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6957 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) h6964 fact3006
+  exact h6957
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3008 : PreconnectedSpace TopologyByExample.Balogh.Arcs := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3009 : ¬(TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) := by
+  have h6967 : (PreconnectedSpace TopologyByExample.Balogh.Arcs) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) → (DiscreteTopology TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.Balogh.Arcs := h1
+    let : TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.Balogh.Arcs)
+  have h6966 : ¬(TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) := propLogic0 (PreconnectedSpace TopologyByExample.Balogh.Arcs) (DiscreteTopology TopologyByExample.Balogh.Arcs) (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) h6967 fact3008 fact3005
+  exact h6966
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3010 : ¬(TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6968 : ((TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TotallyDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) ∧ (TotallyDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6965 : ¬(TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TotallyDisconnectedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) h6968 fact3009
+  exact h6965
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3011 : ¬(TotallySeparatedSpace TopologyByExample.Balogh.Arcs) := by
+  have h6971 : (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs)
+  have h6970 : ¬(TotallySeparatedSpace TopologyByExample.Balogh.Arcs) := propLogic3 (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) h6971 fact3009
+  exact h6970
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3012 : ¬(TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6972 : ((TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) ∧ (TotallySeparatedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) ∧ (TotallySeparatedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6969 : ¬(TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TotallySeparatedSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) h6972 fact3011
+  exact h6969
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3013 : ¬(ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) := by
+  have h6975 : (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) → (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : LocallyConnectedSpace TopologyByExample.Balogh.Arcs := h1
+    let : ZeroDimensionalSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.Balogh.Arcs)
+  have h6974 : ¬(ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) := propLogic0 (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) h6975 fact2993 fact2987
+  exact h6974
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3014 : ¬(ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6976 : ((ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) ∧ (ZeroDimensionalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) ∧ (ZeroDimensionalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6973 : ¬(ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (ZeroDimensionalSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) h6976 fact3013
+  exact h6973
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3015 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) := by
+  have h6979 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) → (DiscreteTopology TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.Balogh.Arcs)
+  have h6978 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) := propLogic28 (DiscreteTopology TopologyByExample.Balogh.Arcs) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) h6979 fact2998 fact3005
+  exact h6978
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3016 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6980 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.ScatteredSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.ScatteredSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6977 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.ScatteredSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) h6980 fact3015
+  exact h6977
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3017 : ¬(DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6982 : ((DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (DiscreteTopology TopologyByExample.Balogh.Arcs) ∧ (DiscreteTopology ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-discrete» (X := X) (Y := Y) : (DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (DiscreteTopology TopologyByExample.Balogh.Arcs) ∧ (DiscreteTopology ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6981 : ¬(DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (DiscreteTopology ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (DiscreteTopology TopologyByExample.Balogh.Arcs) h6982 fact3005
+  exact h6981
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3018 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) := by
+  have h6985 : (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.Balogh.Arcs)
+  have h6984 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) h6985 fact2987
+  exact h6984
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3019 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6986 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) ∧ (TopologicalSpace.MetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) ∧ (TopologicalSpace.MetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6983 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologicalSpace.MetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) h6986 fact3018
+  exact h6983
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3020 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) := by
+  have h6989 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) → (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs)
+  have h6988 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) h6989 fact3018
+  exact h6988
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3021 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6990 : ((TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6987 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) h6990 fact3020
+  exact h6987
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3022 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+  have h6992 : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.CountablyMetacompactSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := (WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)
+    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) ∧ (TopologyByExample.CountablyMetacompactSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))
+  have h6991 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) := propLogic40 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) (TopologyByExample.CountablyMetacompactSpace ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) h6992 fact2985
+  exact h6991
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3023 : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.scatteredSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3024 : T0Space TopologyByExample.DeletedTychonoffPlank := by
+  have h6995 : (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) → (T0Space TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space TopologyByExample.DeletedTychonoffPlank)
+  have h6994 : T0Space TopologyByExample.DeletedTychonoffPlank := propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) (T0Space TopologyByExample.DeletedTychonoffPlank) h6995 fact3023
+  exact h6994
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3025 : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space := TopologyByExample.SolomonVariantDouble.scatteredSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3026 : T0Space TopologyByExample.SolomonVariantDouble.Space := by
+  have h6997 : (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space) → (T0Space TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space TopologyByExample.SolomonVariantDouble.Space)
+  have h6996 : T0Space TopologyByExample.SolomonVariantDouble.Space := propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space) (T0Space TopologyByExample.SolomonVariantDouble.Space) h6997 fact3025
+  exact h6996
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3027 : T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h6998 : ((T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T0Space TopologyByExample.DeletedTychonoffPlank) ∧ (T0Space TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T0Space TopologyByExample.DeletedTychonoffPlank) ∧ (T0Space TopologyByExample.SolomonVariantDouble.Space))
+  have h6993 : T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (T0Space TopologyByExample.DeletedTychonoffPlank) (T0Space TopologyByExample.SolomonVariantDouble.Space) h6998 fact3024 fact3026
+  exact h6993
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3028 : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.totallySeparatedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3029 : T2Space TopologyByExample.DeletedTychonoffPlank := by
+  have h7002 : (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) → (T2Space TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.totally-separated-implies-t2» (X := X) : T2Space TopologyByExample.DeletedTychonoffPlank)
+  have h7001 : T2Space TopologyByExample.DeletedTychonoffPlank := propLogic6 (T2Space TopologyByExample.DeletedTychonoffPlank) (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) h7002 fact3028
+  exact h7001
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3030 : T1Space TopologyByExample.DeletedTychonoffPlank := by
+  have h7003 : (T2Space TopologyByExample.DeletedTychonoffPlank) → (T1Space TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : T2Space TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.DeletedTychonoffPlank)
+  have h7000 : T1Space TopologyByExample.DeletedTychonoffPlank := propLogic6 (T1Space TopologyByExample.DeletedTychonoffPlank) (T2Space TopologyByExample.DeletedTychonoffPlank) h7003 fact3029
+  exact h7000
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3031 : T2Space TopologyByExample.SolomonVariantDouble.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3032 : T1Space TopologyByExample.SolomonVariantDouble.Space := by
+  have h7005 : (T2Space TopologyByExample.SolomonVariantDouble.Space) → (T1Space TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1
+    let : T2Space TopologyByExample.SolomonVariantDouble.Space := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.SolomonVariantDouble.Space)
+  have h7004 : T1Space TopologyByExample.SolomonVariantDouble.Space := propLogic6 (T1Space TopologyByExample.SolomonVariantDouble.Space) (T2Space TopologyByExample.SolomonVariantDouble.Space) h7005 fact3031
+  exact h7004
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3033 : T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7006 : ((T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T1Space TopologyByExample.DeletedTychonoffPlank) ∧ (T1Space TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T1Space TopologyByExample.DeletedTychonoffPlank) ∧ (T1Space TopologyByExample.SolomonVariantDouble.Space))
+  have h6999 : T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (T1Space TopologyByExample.DeletedTychonoffPlank) (T1Space TopologyByExample.SolomonVariantDouble.Space) h7006 fact3030 fact3032
+  exact h6999
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3034 : T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7008 : ((T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T2Space TopologyByExample.DeletedTychonoffPlank) ∧ (T2Space TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T2Space TopologyByExample.DeletedTychonoffPlank) ∧ (T2Space TopologyByExample.SolomonVariantDouble.Space))
+  have h7007 : T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (T2Space TopologyByExample.DeletedTychonoffPlank) (T2Space TopologyByExample.SolomonVariantDouble.Space) h7008 fact3029 fact3031
+  exact h7007
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3035 : T25Space TopologyByExample.DeletedTychonoffPlank := by
+  have h7011 : (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) → (T25Space TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.totally-separated-implies-urysohn» (X := X) : T25Space TopologyByExample.DeletedTychonoffPlank)
+  have h7010 : T25Space TopologyByExample.DeletedTychonoffPlank := propLogic8 (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) (T25Space TopologyByExample.DeletedTychonoffPlank) h7011 fact3028
+  exact h7010
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3036 : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3037 : RegularSpace TopologyByExample.SolomonVariantDouble.Space := by
+  have h7014 : (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space) → (RegularSpace TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.SolomonVariantDouble.Space)
+  have h7013 : RegularSpace TopologyByExample.SolomonVariantDouble.Space := propLogic8 (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space) (RegularSpace TopologyByExample.SolomonVariantDouble.Space) h7014 fact3036
+  exact h7013
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3038 : T25Space TopologyByExample.SolomonVariantDouble.Space := by
+  have h7015 : (T0Space TopologyByExample.SolomonVariantDouble.Space) → (RegularSpace TopologyByExample.SolomonVariantDouble.Space) → (T25Space TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1 h2
+    let : T0Space TopologyByExample.SolomonVariantDouble.Space := h1
+    let : RegularSpace TopologyByExample.SolomonVariantDouble.Space := h2
+    exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.SolomonVariantDouble.Space)
+  have h7012 : T25Space TopologyByExample.SolomonVariantDouble.Space := propLogic35 (RegularSpace TopologyByExample.SolomonVariantDouble.Space) (T0Space TopologyByExample.SolomonVariantDouble.Space) (T25Space TopologyByExample.SolomonVariantDouble.Space) h7015 fact3026 fact3037
+  exact h7012
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3039 : T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7016 : ((T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T25Space TopologyByExample.DeletedTychonoffPlank) ∧ (T25Space TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (T25Space TopologyByExample.DeletedTychonoffPlank) ∧ (T25Space TopologyByExample.SolomonVariantDouble.Space))
+  have h7009 : T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (T25Space TopologyByExample.DeletedTychonoffPlank) (T25Space TopologyByExample.SolomonVariantDouble.Space) h7016 fact3035 fact3038
+  exact h7009
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3040 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7019 : (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.totally-separated-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7018 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank := propLogic6 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank) (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) h7019 fact3028
+  exact h7018
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3041 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space := by
+  have h7021 : (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space) → (T0Space TopologyByExample.SolomonVariantDouble.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    let : T0Space TopologyByExample.SolomonVariantDouble.Space := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space)
+  have h7020 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space := propLogic12 (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space) (T0Space TopologyByExample.SolomonVariantDouble.Space) h7021 fact3036 fact3026
+  exact h7020
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3042 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7022 : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7017 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SolomonVariantDouble.Space) h7022 fact3040 fact3041
+  exact h7017
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3043 : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.weaklyLocallyCompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3044 : RegularSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7025 : (T2Space TopologyByExample.DeletedTychonoffPlank) → (WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank) → (RegularSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2
+    let : T2Space TopologyByExample.DeletedTychonoffPlank := h1
+    let : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7024 : RegularSpace TopologyByExample.DeletedTychonoffPlank := propLogic21 (RegularSpace TopologyByExample.DeletedTychonoffPlank) (T2Space TopologyByExample.DeletedTychonoffPlank) (WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank) h7025 fact3029 fact3043
+  exact h7024
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3045 : RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7026 : ((RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (RegularSpace TopologyByExample.DeletedTychonoffPlank) ∧ (RegularSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (RegularSpace TopologyByExample.DeletedTychonoffPlank) ∧ (RegularSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7023 : RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (RegularSpace TopologyByExample.DeletedTychonoffPlank) (RegularSpace TopologyByExample.SolomonVariantDouble.Space) h7026 fact3044 fact3037
+  exact h7023
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3046 : TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7031 : (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) → (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7030 : TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := propLogic6 (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) h7031 fact3028
+  exact h7030
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3047 : ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7032 : (T2Space TopologyByExample.DeletedTychonoffPlank) → (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) → (WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank) → (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2 h3
+    let : T2Space TopologyByExample.DeletedTychonoffPlank := h1
+    let : TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := h2
+    let : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank := h3
+    exact («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7029 : ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank := propLogic124 (T2Space TopologyByExample.DeletedTychonoffPlank) (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) (WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank) (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) h7032 fact3029 fact3046 fact3043
+  exact h7029
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3048 : CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7033 : (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) → (CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7028 : CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank := propLogic6 (CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank) (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) h7033 fact3047
+  exact h7028
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3049 : CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7034 : ((CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank) ∧ (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank) ∧ (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7027 : CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (CompletelyRegularSpace TopologyByExample.DeletedTychonoffPlank) (CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space) h7034 fact3048 fact3036
+  exact h7027
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3050 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3051 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) := TopologyByExample.DeletedTychonoffPlank.not_countablyParacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3052 : ¬(NormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7037 : (NormalSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2
+    let : NormalSpace TopologyByExample.DeletedTychonoffPlank := h1
+    let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank := h2
+    exact («conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7036 : ¬(NormalSpace TopologyByExample.DeletedTychonoffPlank) := propLogic16 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) (NormalSpace TopologyByExample.DeletedTychonoffPlank) h7037 fact3050 fact3051
+  exact h7036
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3053 : ¬(NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7038 : ((NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (NormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (NormalSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (NormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (NormalSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7035 : ¬(NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (NormalSpace TopologyByExample.DeletedTychonoffPlank) (NormalSpace TopologyByExample.SolomonVariantDouble.Space) h7038 fact3052
+  exact h7035
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3054 : ¬(CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7041 : (CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) → (NormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7040 : ¬(CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) := propLogic5 (CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) (NormalSpace TopologyByExample.DeletedTychonoffPlank) h7041 fact3052
+  exact h7040
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3055 : ¬(CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7042 : ((CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (CompletelyNormalSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (CompletelyNormalSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7039 : ¬(CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (CompletelyNormalSpace TopologyByExample.DeletedTychonoffPlank) (CompletelyNormalSpace TopologyByExample.SolomonVariantDouble.Space) h7042 fact3054
+  exact h7039
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3056 : ¬(PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7045 : (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7044 : ¬(PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) h7045 fact3051
+  exact h7044
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3057 : ¬(PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7046 : ((PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (PerfectlyNormalSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (PerfectlyNormalSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7043 : ¬(PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) (PerfectlyNormalSpace TopologyByExample.SolomonVariantDouble.Space) h7046 fact3056
+  exact h7043
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3058 : ¬(PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7048 : Nonempty TopologyByExample.DeletedTychonoffPlank := inferInstance
+  have h7049 : Nonempty TopologyByExample.SolomonVariantDouble.Space := inferInstance
+  have h7050 : (((PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False)) := by
+    clear * - h7048 h7049
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    let : Nonempty TopologyByExample.DeletedTychonoffPlank := h7048
+    let : Nonempty TopologyByExample.SolomonVariantDouble.Space := h7049
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False))
+  have h7047 : ¬(PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic11 (PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7050
+  exact h7047
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3059 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7052 : Nonempty TopologyByExample.DeletedTychonoffPlank := inferInstance
+  have h7053 : Nonempty TopologyByExample.SolomonVariantDouble.Space := inferInstance
+  have h7054 : (((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False)) := by
+    clear * - h7052 h7053
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    let : Nonempty TopologyByExample.DeletedTychonoffPlank := h7052
+    let : Nonempty TopologyByExample.SolomonVariantDouble.Space := h7053
+    exact («conditional_rule.sum-not-path-connected» (X := X) (Y := Y) : ((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False))
+  have h7051 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic11 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7054
+  exact h7051
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3060 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7056 : (TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))
+  have h7055 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic5 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7056 fact3059
+  exact h7055
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3061 : ¬(LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7059 : (LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) → (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) → (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2
+    let : LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    let : ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank := h2
+    exact («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7058 : ¬(LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) := propLogic29 (LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) h7059 fact3047 fact3056
+  exact h7058
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3062 : ¬(LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7060 : ((LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (LocallyConnectedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (LocallyConnectedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7057 : ¬(LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (LocallyConnectedSpace TopologyByExample.DeletedTychonoffPlank) (LocallyConnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7060 fact3061
+  exact h7057
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3063 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := by
+  have h7064 : (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7063 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := propLogic8 (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) h7064 fact3046
+  exact h7063
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3064 : ¬(TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) := by
+  have h7067 : (TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.fully-t4-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7066 : ¬(TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) := propLogic3 (TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) h7067 fact3051
+  exact h7066
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3065 : ¬(DiscreteTopology TopologyByExample.DeletedTychonoffPlank) := by
+  have h7068 : (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : DiscreteTopology TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.discrete-implies-fully-t4» (X := X) : TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank)
+  have h7065 : ¬(DiscreteTopology TopologyByExample.DeletedTychonoffPlank) := propLogic5 (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.FullyT4Space TopologyByExample.DeletedTychonoffPlank) h7068 fact3064
+  exact h7065
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3066 : ¬(LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7069 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) → (LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) → (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2
+    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    let : LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank := h2
+    exact («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.DeletedTychonoffPlank)
+  have h7062 : ¬(LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) := propLogic52 (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) (LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) h7069 fact3063 fact3065
+  exact h7062
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3067 : ¬(LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7070 : ((LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (LocallyPathConnectedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (LocallyPathConnectedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7061 : ¬(LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (LocallyPathConnectedSpace TopologyByExample.DeletedTychonoffPlank) (LocallyPathConnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7070 fact3066
+  exact h7061
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3068 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7073 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) → (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) → (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1 h2
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank := h2
+    exact («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.DeletedTychonoffPlank)
+  have h7072 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) := propLogic19 (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) h7073 fact3023 fact3065
+  exact h7072
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3069 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7074 : ((TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7071 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7074 fact3068
+  exact h7071
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3070 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7076 : (TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → (PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)
+    intro h1
+    let : TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))
+  have h7075 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic5 (TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7076 fact3058
+  exact h7075
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3071 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7078 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)
+    intro h1
+    let : TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := h1
+    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))
+  have h7077 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic3 (TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7078 fact3070
+  exact h7077
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3072 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7080 : Nonempty TopologyByExample.DeletedTychonoffPlank := inferInstance
+  have h7081 : Nonempty TopologyByExample.SolomonVariantDouble.Space := inferInstance
+  have h7082 : (((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False)) := by
+    clear * - h7080 h7081
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    let : Nonempty TopologyByExample.DeletedTychonoffPlank := h7080
+    let : Nonempty TopologyByExample.SolomonVariantDouble.Space := h7081
+    exact («conditional_rule.sum-not-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) → False))
+  have h7079 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic11 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) h7082
+  exact h7079
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3073 : TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space := by
+  have h7086 : (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space) → (T1Space TopologyByExample.SolomonVariantDouble.Space) → (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    let : T1Space TopologyByExample.SolomonVariantDouble.Space := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space)
+  have h7085 : TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space := propLogic44 (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space) (T1Space TopologyByExample.SolomonVariantDouble.Space) (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7086 fact3025 fact3032
+  exact h7085
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3074 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space := by
+  have h7087 : (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1
+    let : TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space)
+  have h7084 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space := propLogic8 (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7087 fact3073
+  exact h7084
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3075 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7088 : ((TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7083 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7088 fact3063 fact3074
+  exact h7083
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3076 : TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7090 : ((TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7089 : TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TotallyDisconnectedSpace TopologyByExample.DeletedTychonoffPlank) (TotallyDisconnectedSpace TopologyByExample.SolomonVariantDouble.Space) h7090 fact3046 fact3073
+  exact h7089
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3077 : ¬(TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) := TopologyByExample.SolomonVariantDouble.not_totallySeparatedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3078 : ¬(TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7092 : ((TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7091 : ¬(TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic2 (TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank) (TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) h7092 fact3077
+  exact h7091
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3079 : ¬(ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space) := by
+  have h7095 : (ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space) → (T0Space TopologyByExample.SolomonVariantDouble.Space) → (TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    intro h1 h2
+    let : ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space := h1
+    let : T0Space TopologyByExample.SolomonVariantDouble.Space := h2
+    exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space)
+  have h7094 : ¬(ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space) := propLogic16 (T0Space TopologyByExample.SolomonVariantDouble.Space) (TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) (ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space) h7095 fact3026 fact3077
+  exact h7094
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3080 : ¬(ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7096 : ((ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) ∧ (ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7093 : ¬(ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic2 (ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (ZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank) (ZeroDimensionalSpace TopologyByExample.SolomonVariantDouble.Space) h7096 fact3079
+  exact h7093
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3081 : TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7098 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7097 : TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space) h7098 fact3023 fact3025
+  exact h7097
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3082 : ¬(DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7100 : ((DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) ∧ (DiscreteTopology TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-discrete» (X := X) (Y := Y) : (DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) ∧ (DiscreteTopology TopologyByExample.SolomonVariantDouble.Space))
+  have h7099 : ¬(DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (DiscreteTopology TopologyByExample.DeletedTychonoffPlank) (DiscreteTopology TopologyByExample.SolomonVariantDouble.Space) h7100 fact3065
+  exact h7099
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3083 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7103 : (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) → (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7102 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) (PerfectlyNormalSpace TopologyByExample.DeletedTychonoffPlank) h7103 fact3056
+  exact h7102
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3084 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7104 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7101 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) (TopologicalSpace.MetrizableSpace TopologyByExample.SolomonVariantDouble.Space) h7104 fact3083
+  exact h7101
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3085 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) := by
+  have h7107 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) → (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank)
+  have h7106 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) (TopologicalSpace.MetrizableSpace TopologyByExample.DeletedTychonoffPlank) h7107 fact3083
+  exact h7106
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3086 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := by
+  have h7108 : ((TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7105 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := propLogic4 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DeletedTychonoffPlank) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SolomonVariantDouble.Space) h7108 fact3085
+  exact h7105
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3087 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space := TopologyByExample.SolomonVariantDouble.countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3088 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := by
+  have h7110 : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.DeletedTychonoffPlank
+    let Y : Type _ := TopologyByExample.SolomonVariantDouble.Space
+    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space))
+  have h7109 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) := propLogic13 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space) h7110 fact3050 fact3087
+  exact h7109
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3089 : TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs := by
+  have h7113 : Nonempty TopologyByExample.Balogh.Arcs := inferInstance
+  have h7114 : (T1Space TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) := by
+    clear * - h7113
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let : Nonempty TopologyByExample.Balogh.Arcs := h7113
+    intro h1
+    let : T1Space TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs)
+  have h7112 : TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs := propLogic6 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (T1Space TopologyByExample.Balogh.Arcs) h7114 fact2967
+  exact h7112
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3090 : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7116 : (((TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-has-closed-point» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7115 : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic74 (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7116
+  exact h7115
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3091 : T0Space TopologyByExample.Balogh.Arcs := by
+  have h7118 : (T1Space TopologyByExample.Balogh.Arcs) → (T0Space TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : T1Space TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.Balogh.Arcs)
+  have h7117 : T0Space TopologyByExample.Balogh.Arcs := propLogic6 (T0Space TopologyByExample.Balogh.Arcs) (T1Space TopologyByExample.Balogh.Arcs) h7118 fact2967
+  exact h7117
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3092 : T0Space TopologyByExample.LongRay := by
+  have h7122 : (T1Space TopologyByExample.LongRay) → (T0Space TopologyByExample.LongRay) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    intro h1
+    let : T1Space TopologyByExample.LongRay := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.LongRay)
+  have h7121 : T0Space TopologyByExample.LongRay := propLogic6 (T0Space TopologyByExample.LongRay) (T1Space TopologyByExample.LongRay) h7122 fact1073
+  exact h7121
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3093 : T0Space (OnePoint TopologyByExample.LongRay) := by
+  have h7123 : ((T0Space (OnePoint TopologyByExample.LongRay)) ↔ (T0Space TopologyByExample.LongRay)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    exact («conditional_rule.one-point-compactification-t0» (X := X) : (T0Space (OnePoint TopologyByExample.LongRay)) ↔ (T0Space TopologyByExample.LongRay))
+  have h7120 : T0Space (OnePoint TopologyByExample.LongRay) := propLogic75 (T0Space (OnePoint TopologyByExample.LongRay)) (T0Space TopologyByExample.LongRay) h7123 fact3092
+  exact h7120
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3094 : T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7124 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (OnePoint TopologyByExample.LongRay)) → (T0Space TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-t0» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (OnePoint TopologyByExample.LongRay)) → (T0Space TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space TopologyByExample.SineInsertionConstruction.Space)))
+  have h7119 : T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (T0Space (OnePoint TopologyByExample.LongRay)) (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T0Space TopologyByExample.SineInsertionConstruction.Space) h7124 fact1075 fact1806 fact3093 fact1809
+  exact h7119
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3095 : T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7125 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space TopologyByExample.Balogh.Arcs) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T0Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-t0» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space TopologyByExample.Balogh.Arcs) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T0Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7111 : T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T0Space TopologyByExample.Balogh.Arcs) (T0Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7125 fact3089 fact3090 fact3091 fact3094
+  exact h7111
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3096 : T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7128 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (OnePoint TopologyByExample.LongRay)) → (T1Space TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-t1» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (OnePoint TopologyByExample.LongRay)) → (T1Space TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space TopologyByExample.SineInsertionConstruction.Space)))
+  have h7127 : T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (T1Space (OnePoint TopologyByExample.LongRay)) (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T1Space TopologyByExample.SineInsertionConstruction.Space) h7128 fact1075 fact1806 fact1074 fact1805
+  exact h7127
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3097 : T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7129 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space TopologyByExample.Balogh.Arcs) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T1Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-t1» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space TopologyByExample.Balogh.Arcs) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T1Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7126 : T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T1Space TopologyByExample.Balogh.Arcs) (T1Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7129 fact3089 fact3090 fact2967 fact3096
+  exact h7126
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3098 : T2Space (OnePoint TopologyByExample.LongRay) := by
+  have h7133 : (((T2Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T2Space (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (T2Space (OnePoint TopologyByExample.LongRay)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    exact («conditional_rule.one-point-compactification-t2» (X := X) : ((T2Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T2Space (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (T2Space (OnePoint TopologyByExample.LongRay))))
+  have h7132 : T2Space (OnePoint TopologyByExample.LongRay) := propLogic36 (T2Space (OnePoint TopologyByExample.LongRay)) (T2Space TopologyByExample.LongRay) (WeaklyLocallyCompactSpace TopologyByExample.LongRay) h7133 fact579 fact580
+  exact h7132
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3099 : T2Space TopologyByExample.SineInsertionConstruction.Space := by
+  have h7135 : (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) → (T2Space TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.SineInsertionConstruction.Space)
+  have h7134 : T2Space TopologyByExample.SineInsertionConstruction.Space := propLogic8 (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) (T2Space TopologyByExample.SineInsertionConstruction.Space) h7135 fact1825
+  exact h7134
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3100 : T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7136 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-t2» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space TopologyByExample.SineInsertionConstruction.Space)))
+  have h7131 : T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (T2Space (OnePoint TopologyByExample.LongRay)) (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T2Space TopologyByExample.SineInsertionConstruction.Space) h7136 fact1075 fact1806 fact3098 fact3099
+  exact h7131
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3101 : T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7137 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space TopologyByExample.Balogh.Arcs) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T2Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-t2» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space TopologyByExample.Balogh.Arcs) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T2Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7130 : T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T2Space TopologyByExample.Balogh.Arcs) (T2Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7137 fact3089 fact3090 fact2966 fact3100
+  exact h7130
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3102 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs := by
+  have h7141 : (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) → (T0Space TopologyByExample.Balogh.Arcs) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.Balogh.Arcs := h1
+    let : T0Space TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs)
+  have h7140 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs := propLogic12 (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) (T0Space TopologyByExample.Balogh.Arcs) h7141 fact2969 fact3091
+  exact h7140
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3103 : T25Space TopologyByExample.Balogh.Arcs := by
+  have h7142 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) → (T25Space TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.Balogh.Arcs)
+  have h7139 : T25Space TopologyByExample.Balogh.Arcs := propLogic8 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) (T25Space TopologyByExample.Balogh.Arcs) h7142 fact3102
+  exact h7139
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3104 : T25Space (OnePoint TopologyByExample.LongRay) := by
+  have h7145 : (((T25Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T25Space (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (T25Space (OnePoint TopologyByExample.LongRay)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    exact («conditional_rule.one-point-compactification-urysohn» (X := X) : ((T25Space (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T25Space (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (T25Space (OnePoint TopologyByExample.LongRay))))
+  have h7144 : T25Space (OnePoint TopologyByExample.LongRay) := propLogic104 (T2Space TopologyByExample.LongRay) (T25Space (OnePoint TopologyByExample.LongRay)) (WeaklyLocallyCompactSpace TopologyByExample.LongRay) h7145 fact579 fact580
+  exact h7144
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3105 : TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space := by
+  have h7149 : (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.metrizable-implies-submetrizable» (X := X) : TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7148 : TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space := propLogic8 (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space) h7149 fact1825
+  exact h7148
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3106 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space := by
+  have h7150 : (TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7147 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space := propLogic6 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.SubmetrizableSpace TopologyByExample.SineInsertionConstruction.Space) h7150 fact3105
+  exact h7147
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3107 : T25Space TopologyByExample.SineInsertionConstruction.Space := by
+  have h7151 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) → (T25Space TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.SineInsertionConstruction.Space)
+  have h7146 : T25Space TopologyByExample.SineInsertionConstruction.Space := propLogic8 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) (T25Space TopologyByExample.SineInsertionConstruction.Space) h7151 fact3106
+  exact h7146
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3108 : T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7152 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (OnePoint TopologyByExample.LongRay)) → (T25Space TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-urysohn» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (OnePoint TopologyByExample.LongRay)) → (T25Space TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space TopologyByExample.SineInsertionConstruction.Space)))
+  have h7143 : T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (T25Space (OnePoint TopologyByExample.LongRay)) (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T25Space TopologyByExample.SineInsertionConstruction.Space) h7152 fact1075 fact1806 fact3104 fact3107
+  exact h7143
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3109 : T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7153 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space TopologyByExample.Balogh.Arcs) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T25Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-urysohn» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space TopologyByExample.Balogh.Arcs) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T25Space TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7138 : T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T25Space TopologyByExample.Balogh.Arcs) (T25Space (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7153 fact3089 fact3090 fact3103 fact3108
+  exact h7138
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3110 : CompletelyRegularSpace (OnePoint TopologyByExample.LongRay) := by
+  have h7158 : (((T1Space TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T1Space TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    exact («conditional_rule.one-point-compactification-completely-regular-iff» (X := X) : ((T1Space TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (T2Space TopologyByExample.LongRay)) ∧ ((T1Space TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay)) ∧ ((T2Space TopologyByExample.LongRay) → (WeaklyLocallyCompactSpace TopologyByExample.LongRay) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay))))
+  have h7157 : CompletelyRegularSpace (OnePoint TopologyByExample.LongRay) := propLogic31 (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) (T1Space TopologyByExample.LongRay) (T2Space TopologyByExample.LongRay) (WeaklyLocallyCompactSpace TopologyByExample.LongRay) h7158 fact579 fact580
+  exact h7157
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3111 : TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay) := by
+  have h7159 : (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (T0Space (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay)) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    intro h1 h2
+    let : CompletelyRegularSpace (OnePoint TopologyByExample.LongRay) := h1
+    let : T0Space (OnePoint TopologyByExample.LongRay) := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay))
+  have h7156 : TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay) := propLogic12 (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay)) (T0Space (OnePoint TopologyByExample.LongRay)) h7159 fact3110 fact3093
+  exact h7156
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3112 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7160 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-functionally-hausdorff» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7155 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic128 (TopologyByExample.FunctionallyHausdorffSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) h7160 fact1075 fact1806 fact3111 fact3106
+  exact h7155
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3113 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7161 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-functionally-hausdorff» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7154 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic96 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7161 fact3089 fact3090 fact3102 fact3112
+  exact h7154
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3114 : RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7164 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (OnePoint TopologyByExample.LongRay)) → (RegularSpace TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (OnePoint TopologyByExample.LongRay)) → (RegularSpace TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7163 : RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (RegularSpace (OnePoint TopologyByExample.LongRay)) (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (RegularSpace TopologyByExample.SineInsertionConstruction.Space) h7164 fact1075 fact1806 fact1081 fact1826
+  exact h7163
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3115 : RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7165 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace TopologyByExample.Balogh.Arcs) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (RegularSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace TopologyByExample.Balogh.Arcs) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (RegularSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7162 : RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (RegularSpace TopologyByExample.Balogh.Arcs) (RegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7165 fact3089 fact3090 fact2970 fact3114
+  exact h7162
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3116 : CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7168 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (CompletelyRegularSpace TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-completely-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) → (CompletelyRegularSpace TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7167 : CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic128 (CompletelyRegularSpace (OnePoint TopologyByExample.LongRay)) (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (CompletelyRegularSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) h7168 fact1075 fact1806 fact3110 fact1859
+  exact h7167
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3117 : CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7169 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-completely-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7166 : CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic96 (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7169 fact3089 fact3090 fact2969 fact3116
+  exact h7166
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3118 : NormalSpace TopologyByExample.SineInsertionConstruction.Space := by
+  have h7173 : (CompactSpace TopologyByExample.SineInsertionConstruction.Space) → (T2Space TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1 h2
+    let : CompactSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    let : T2Space TopologyByExample.SineInsertionConstruction.Space := h2
+    exact («conditional_rule.compact-t2-implies-normal» (X := X) : NormalSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7172 : NormalSpace TopologyByExample.SineInsertionConstruction.Space := propLogic12 (CompactSpace TopologyByExample.SineInsertionConstruction.Space) (NormalSpace TopologyByExample.SineInsertionConstruction.Space) (T2Space TopologyByExample.SineInsertionConstruction.Space) h7173 fact1824 fact3099
+  exact h7172
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3119 : NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7174 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (OnePoint TopologyByExample.LongRay)) → (NormalSpace TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (OnePoint TopologyByExample.LongRay)) → (NormalSpace TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7171 : NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic127 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (NormalSpace (OnePoint TopologyByExample.LongRay)) (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (NormalSpace TopologyByExample.SineInsertionConstruction.Space) h7174 fact1075 fact1806 fact581 fact3118
+  exact h7171
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3120 : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7175 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace TopologyByExample.Balogh.Arcs) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (NormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace TopologyByExample.Balogh.Arcs) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (NormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7170 : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic93 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (NormalSpace TopologyByExample.Balogh.Arcs) (NormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7175 fact3089 fact3090 fact2965 fact3119
+  exact h7170
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3121 : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space := by
+  have h7180 : (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) → (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7179 : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space := propLogic8 (TopologicalSpace.MetrizableSpace TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) h7180 fact1825
+  exact h7179
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3122 : CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space := by
+  have h7181 : (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7178 : CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space := propLogic6 (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) h7181 fact3121
+  exact h7178
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3123 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7182 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-completely-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7177 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic128 (CompletelyNormalSpace (OnePoint TopologyByExample.LongRay)) (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) h7182 fact1075 fact1806 fact603 fact3122
+  exact h7177
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3124 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7183 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyNormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-completely-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyNormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7176 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic96 (CompletelyNormalSpace TopologyByExample.Balogh.Arcs) (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7183 fact3089 fact3090 fact2964 fact3123
+  exact h7176
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3125 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7185 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-perfectly-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7184 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7185 fact3089 fact3090 fact2987
+  exact h7184
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3126 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := by
+  have h7188 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7187 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := propLogic128 (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) h7188 fact1075 fact1806 fact624 fact1837
+  exact h7187
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3127 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7189 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7186 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic96 (PreconnectedSpace TopologyByExample.Balogh.Arcs) (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7189 fact3089 fact3090 fact3008 fact3126
+  exact h7186
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3128 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7192 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7191 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic130 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7192 fact1075 fact1806 fact1842
+  exact h7191
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3129 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7193 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7190 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic97 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7193 fact3089 fact3090 fact3128
+  exact h7190
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3130 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) := by
+  have h7197 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7196 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7197 fact1842
+  exact h7196
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3131 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7198 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7195 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic131 (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.ArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) h7198 fact1075 fact1806 fact3130
+  exact h7195
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3132 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7199 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7194 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic98 (TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7199 fact3089 fact3090 fact3131
+  exact h7194
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3133 : ¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7202 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (OnePoint TopologyByExample.LongRay)) → (LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-locally-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (OnePoint TopologyByExample.LongRay)) → (LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7201 : ¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic130 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (LocallyConnectedSpace (OnePoint TopologyByExample.LongRay)) (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7202 fact1075 fact1806 fact1831
+  exact h7201
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3134 : ¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7203 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-locally-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7200 : ¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic97 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyConnectedSpace TopologyByExample.Balogh.Arcs) (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7203 fact3089 fact3090 fact3133
+  exact h7200
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3135 : ¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7206 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (OnePoint TopologyByExample.LongRay)) → (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-locally-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (OnePoint TopologyByExample.LongRay)) → (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7205 : ¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic130 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (LocallyPathConnectedSpace (OnePoint TopologyByExample.LongRay)) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7206 fact1075 fact1806 fact1849
+  exact h7205
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3136 : ¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7207 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-locally-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7204 : ¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic97 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7207 fact3089 fact3090 fact3135
+  exact h7204
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3137 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) := by
+  have h7211 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    intro h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space)
+  have h7210 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) := propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) (LocallyPathConnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7211 fact1849
+  exact h7210
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3138 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7212 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    exact («conditional_rule.wedge-locally-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (OnePoint TopologyByExample.LongRay))) ∧ ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space)))
+  have h7209 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic130 (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.LocallyArcConnectedSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SineInsertionConstruction.Space) h7212 fact1075 fact1806 fact3137
+  exact h7209
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3139 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7213 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-locally-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7208 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic97 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7213 fact3089 fact3090 fact3138
+  exact h7208
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3140 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay := TopologyByExample.LongRay.locallyArcConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3141 : LocallyPathConnectedSpace TopologyByExample.LongRay := by
+  have h7221 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay) → (LocallyPathConnectedSpace TopologyByExample.LongRay) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    intro h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.LongRay)
+  have h7220 : LocallyPathConnectedSpace TopologyByExample.LongRay := propLogic8 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay) (LocallyPathConnectedSpace TopologyByExample.LongRay) h7221 fact3140
+  exact h7220
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3142 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) := by
+  have h7224 : (TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) → (PerfectlyNormalSpace TopologyByExample.LongRay) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.LongRay := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.LongRay)
+  have h7223 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) (PerfectlyNormalSpace TopologyByExample.LongRay) h7224 fact611
+  exact h7223
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3143 : ¬(DiscreteTopology TopologyByExample.LongRay) := by
+  have h7225 : (DiscreteTopology TopologyByExample.LongRay) → (TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    intro h1
+    let : DiscreteTopology TopologyByExample.LongRay := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.LongRay)
+  have h7222 : ¬(DiscreteTopology TopologyByExample.LongRay) := propLogic5 (DiscreteTopology TopologyByExample.LongRay) (TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) h7225 fact3142
+  exact h7222
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3144 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay) := by
+  have h7226 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay) → (LocallyPathConnectedSpace TopologyByExample.LongRay) → (DiscreteTopology TopologyByExample.LongRay) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    intro h1 h2
+    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay := h1
+    let : LocallyPathConnectedSpace TopologyByExample.LongRay := h2
+    exact («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.LongRay)
+  have h7219 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay) := propLogic15 (DiscreteTopology TopologyByExample.LongRay) (LocallyPathConnectedSpace TopologyByExample.LongRay) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay) h7226 fact3141 fact3143
+  exact h7219
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3145 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) := by
+  have h7227 : (((TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.LongRay
+    exact («conditional_rule.one-point-compactification-totally-path-disconnected» (X := X) : ((TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay)))
+  have h7218 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) := propLogic20 (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongRay) h7227 fact3144
+  exact h7218
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3146 : ¬(TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)) := by
+  have h7228 : (T1Space (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) := by
+    clear * - 
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    intro h1 h2
+    let : T1Space (OnePoint TopologyByExample.LongRay) := h1
+    let : TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay) := h2
+    exact («conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay))
+  have h7217 : ¬(TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)) := propLogic7 (TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)) (T1Space (OnePoint TopologyByExample.LongRay)) (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.LongRay)) h7228 fact1074 fact3145
+  exact h7217
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3147 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7229 : Nontrivial TopologyByExample.SineInsertionConstruction.Space := inferInstance
+  have h7230 : (((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)))) := by
+    clear * - h7229
+    let X : Type _ := OnePoint TopologyByExample.LongRay
+    let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
+    let : Nontrivial TopologyByExample.SineInsertionConstruction.Space := h7229
+    exact («conditional_rule.wedge-not-biconnected-left» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) → (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) → (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay))))
+  have h7216 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic132 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) (PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasClosedPoint (OnePoint TopologyByExample.LongRay)) (TopologyByExample.HasClosedPoint TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.HasDispersionPoint (OnePoint TopologyByExample.LongRay)) h7230 fact1075 fact1806 fact624 fact1837 fact3146
+  exact h7216
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3148 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+  have h7231 : (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    intro h1
+    let : TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)) := h1
+    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))
+  have h7215 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := propLogic3 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7231 fact3147
+  exact h7215
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3149 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7232 : Nontrivial TopologyByExample.Balogh.Arcs := inferInstance
+  have h7233 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - h7232
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    let : Nontrivial TopologyByExample.Balogh.Arcs := h7232
+    exact («conditional_rule.wedge-not-biconnected-right» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (PreconnectedSpace TopologyByExample.Balogh.Arcs) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7214 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic132 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (PreconnectedSpace TopologyByExample.Balogh.Arcs) (PreconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7233 fact3089 fact3090 fact3008 fact3126 fact3148
+  exact h7214
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3150 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7235 : (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))
+    intro h1
+    let : TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) := h1
+    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))
+  have h7234 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic3 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7235 fact3149
+  exact h7234
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3151 : ¬(IndiscreteTopology TopologyByExample.Balogh.Arcs) := by
+  have h7239 : (IndiscreteTopology TopologyByExample.Balogh.Arcs) → (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1
+    let : IndiscreteTopology TopologyByExample.Balogh.Arcs := h1
+    exact («conditional_rule.indiscrete-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.Balogh.Arcs)
+  have h7238 : ¬(IndiscreteTopology TopologyByExample.Balogh.Arcs) := propLogic5 (IndiscreteTopology TopologyByExample.Balogh.Arcs) (PerfectlyNormalSpace TopologyByExample.Balogh.Arcs) h7239 fact2987
+  exact h7238
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3152 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) := by
+  have h7240 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) → (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) → (IndiscreteTopology TopologyByExample.Balogh.Arcs) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    intro h1 h2
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs := h1
+    let : CompletelyRegularSpace TopologyByExample.Balogh.Arcs := h2
+    exact («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.Balogh.Arcs)
+  have h7237 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) := propLogic16 (CompletelyRegularSpace TopologyByExample.Balogh.Arcs) (IndiscreteTopology TopologyByExample.Balogh.Arcs) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) h7240 fact2969 fact3151
+  exact h7237
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3153 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7241 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7236 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7241 fact3089 fact3090 fact3152
+  exact h7236
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3154 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7243 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-totally-path-disconnected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7242 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7243 fact3089 fact3090 fact3006
+  exact h7242
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3155 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7245 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-totally-disconnected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7244 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TotallyDisconnectedSpace TopologyByExample.Balogh.Arcs) (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7245 fact3089 fact3090 fact3009
+  exact h7244
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3156 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7247 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallySeparatedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-totally-separated» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallySeparatedSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7246 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TotallySeparatedSpace TopologyByExample.Balogh.Arcs) (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7247 fact3089 fact3090 fact3011
+  exact h7246
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3157 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7249 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-zero-dimensional» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7248 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7249 fact3089 fact3090 fact3013
+  exact h7248
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3158 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7251 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-scattered» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7250 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7251 fact3089 fact3090 fact3015
+  exact h7250
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3159 : ¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7253 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology TopologyByExample.Balogh.Arcs) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (DiscreteTopology TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-discrete» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology TopologyByExample.Balogh.Arcs) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (DiscreteTopology TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7252 : ¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic95 (DiscreteTopology TopologyByExample.Balogh.Arcs) (DiscreteTopology (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7253 fact3089 fact3090 fact3005
+  exact h7252
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3160 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7255 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-metrizable» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7254 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic94 (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) h7255 fact3089 fact3090 fact3018
+  exact h7254
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3161 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7257 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-completely-metrizable» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7256 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic95 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Balogh.Arcs) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7257 fact3089 fact3090 fact3020
+  exact h7256
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3162 : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := by
+  have h7259 : (((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.Balogh.Arcs
+    let Y : Type _ := TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)
+    exact («conditional_rule.wedge-countably-metacompact» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) → (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))))
+  have h7258 : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) := propLogic95 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) (TopologyByExample.HasClosedPoint TopologyByExample.Balogh.Arcs) (TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) h7259 fact3089 fact3090 fact2985
+  exact h7258
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3163 : T1Space TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3164 : T0Space TopologyByExample.CollapsedBernstein.Space := by
+  have h7262 : (T1Space TopologyByExample.CollapsedBernstein.Space) → (T0Space TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : T1Space TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.CollapsedBernstein.Space)
+  have h7261 : T0Space TopologyByExample.CollapsedBernstein.Space := propLogic6 (T0Space TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) h7262 fact3163
+  exact h7261
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3165 : T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7263 : ((T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T0Space TopologyByExample.CollapsedBernstein.Space) ∧ (T0Space TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T0Space TopologyByExample.CollapsedBernstein.Space) ∧ (T0Space TopologyByExample.CollapsedBernstein.Space))
+  have h7260 : T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (T0Space TopologyByExample.CollapsedBernstein.Space) h7263 fact3164 fact3164
+  exact h7260
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3166 : T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7265 : ((T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T1Space TopologyByExample.CollapsedBernstein.Space) ∧ (T1Space TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T1Space TopologyByExample.CollapsedBernstein.Space) ∧ (T1Space TopologyByExample.CollapsedBernstein.Space))
+  have h7264 : T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (T1Space TopologyByExample.CollapsedBernstein.Space) h7265 fact3163 fact3163
+  exact h7264
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3167 : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3168 : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7273 : (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) → (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7272 : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space := propLogic6 (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) h7273 fact3167
+  exact h7272
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3169 : NormalSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7274 : (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) → (NormalSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7271 : NormalSpace TopologyByExample.CollapsedBernstein.Space := propLogic8 (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) (NormalSpace TopologyByExample.CollapsedBernstein.Space) h7274 fact3168
+  exact h7271
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3170 : R0Space TopologyByExample.CollapsedBernstein.Space := by
+  have h7276 : (T1Space TopologyByExample.CollapsedBernstein.Space) → (R0Space TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : T1Space TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.CollapsedBernstein.Space)
+  have h7275 : R0Space TopologyByExample.CollapsedBernstein.Space := propLogic6 (R0Space TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) h7276 fact3163
+  exact h7275
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3171 : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7277 : (NormalSpace TopologyByExample.CollapsedBernstein.Space) → (R0Space TopologyByExample.CollapsedBernstein.Space) → (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : NormalSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : R0Space TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7270 : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space := propLogic21 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (NormalSpace TopologyByExample.CollapsedBernstein.Space) (R0Space TopologyByExample.CollapsedBernstein.Space) h7277 fact3169 fact3170
+  exact h7270
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3172 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7278 : (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) → (T0Space TopologyByExample.CollapsedBernstein.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : T0Space TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7269 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space := propLogic12 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) (T0Space TopologyByExample.CollapsedBernstein.Space) h7278 fact3171 fact3164
+  exact h7269
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3173 : T25Space TopologyByExample.CollapsedBernstein.Space := by
+  have h7279 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) → (T25Space TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.CollapsedBernstein.Space)
+  have h7268 : T25Space TopologyByExample.CollapsedBernstein.Space := propLogic8 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) (T25Space TopologyByExample.CollapsedBernstein.Space) h7279 fact3172
+  exact h7268
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3174 : T2Space TopologyByExample.CollapsedBernstein.Space := by
+  have h7280 : (T25Space TopologyByExample.CollapsedBernstein.Space) → (T2Space TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : T25Space TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.CollapsedBernstein.Space)
+  have h7267 : T2Space TopologyByExample.CollapsedBernstein.Space := propLogic6 (T2Space TopologyByExample.CollapsedBernstein.Space) (T25Space TopologyByExample.CollapsedBernstein.Space) h7280 fact3173
+  exact h7267
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3175 : T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7281 : ((T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T2Space TopologyByExample.CollapsedBernstein.Space) ∧ (T2Space TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T2Space TopologyByExample.CollapsedBernstein.Space) ∧ (T2Space TopologyByExample.CollapsedBernstein.Space))
+  have h7266 : T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (T2Space TopologyByExample.CollapsedBernstein.Space) h7281 fact3174 fact3174
+  exact h7266
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3176 : T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7283 : ((T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T25Space TopologyByExample.CollapsedBernstein.Space) ∧ (T25Space TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (T25Space TopologyByExample.CollapsedBernstein.Space) ∧ (T25Space TopologyByExample.CollapsedBernstein.Space))
+  have h7282 : T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (T25Space TopologyByExample.CollapsedBernstein.Space) h7283 fact3173 fact3173
+  exact h7282
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3177 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7285 : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7284 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) h7285 fact3172 fact3172
+  exact h7284
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3178 : RegularSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7288 : (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) → (RegularSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7287 : RegularSpace TopologyByExample.CollapsedBernstein.Space := propLogic8 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (RegularSpace TopologyByExample.CollapsedBernstein.Space) h7288 fact3171
+  exact h7287
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3179 : RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7289 : ((RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (RegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (RegularSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (RegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (RegularSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7286 : RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (RegularSpace TopologyByExample.CollapsedBernstein.Space) h7289 fact3178 fact3178
+  exact h7286
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3180 : CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7291 : ((CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7290 : CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) h7291 fact3171 fact3171
+  exact h7290
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3181 : NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7293 : ((NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (NormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (NormalSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (NormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (NormalSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7292 : NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (NormalSpace TopologyByExample.CollapsedBernstein.Space) h7293 fact3169 fact3169
+  exact h7292
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3182 : CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7295 : ((CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7294 : CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) h7295 fact3168 fact3168
+  exact h7294
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3183 : PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7297 : ((PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7296 : PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) h7297 fact3167 fact3167
+  exact h7296
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3184 : ¬(PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7299 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7300 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7301 : (((PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False)) := by
+    clear * - h7299 h7300
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7299
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7300
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False))
+  have h7298 : ¬(PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic11 (PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7301
+  exact h7298
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3185 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7303 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7304 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7305 : (((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False)) := by
+    clear * - h7303 h7304
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7303
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7304
+    exact («conditional_rule.sum-not-path-connected» (X := X) (Y := Y) : ((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False))
+  have h7302 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic11 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7305
+  exact h7302
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3186 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7307 : (TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))
+  have h7306 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic5 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7307 fact3185
+  exact h7306
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3187 : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3188 : LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7309 : ((LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7308 : LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) h7309 fact3187 fact3187
+  exact h7308
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3189 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3190 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) := TopologyByExample.CollapsedBernstein.not_metrizableSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3191 : ¬(DiscreteTopology TopologyByExample.CollapsedBernstein.Space) := by
+  have h7313 : (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : DiscreteTopology TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7312 : ¬(DiscreteTopology TopologyByExample.CollapsedBernstein.Space) := propLogic5 (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) h7313 fact3190
+  exact h7312
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3192 : ¬(LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7314 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) → (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) → (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.CollapsedBernstein.Space)
+  have h7311 : ¬(LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) := propLogic52 (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) h7314 fact3189 fact3191
+  exact h7311
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3193 : ¬(LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7315 : ((LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7310 : ¬(LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) h7315 fact3192
+  exact h7310
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3194 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7318 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) → (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7317 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) := propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) h7318 fact3192
+  exact h7317
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3195 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7319 : ((TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7316 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) h7319 fact3194
+  exact h7316
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3196 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7321 : (TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → (PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)
+    intro h1
+    let : TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))
+  have h7320 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic5 (TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7321 fact3184
+  exact h7320
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3197 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7323 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → (LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+    clear * - 
+    let X : Type _ := (TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)
+    intro h1 h2
+    let : TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := h1
+    let : LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := h2
+    exact («conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))
+  have h7322 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic10 (TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7323 fact3188 fact3185
+  exact h7322
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3198 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7325 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7326 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  have h7327 : (((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False)) := by
+    clear * - h7325 h7326
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7325
+    let : Nonempty TopologyByExample.CollapsedBernstein.Space := h7326
+    exact («conditional_rule.sum-not-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) → False))
+  have h7324 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic11 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) h7327
+  exact h7324
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3199 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7329 : ((TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7328 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) h7329 fact3189 fact3189
+  exact h7328
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3200 : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3201 : ¬(TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7332 : (PreconnectedSpace TopologyByExample.CollapsedBernstein.Space) → (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) → (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.CollapsedBernstein.Space)
+  have h7331 : ¬(TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) := propLogic0 (PreconnectedSpace TopologyByExample.CollapsedBernstein.Space) (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) h7332 fact3200 fact3191
+  exact h7331
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3202 : ¬(TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7333 : ((TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7330 : ¬(TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) h7333 fact3201
+  exact h7330
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3203 : ¬(TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7336 : (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) → (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7335 : ¬(TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) := propLogic3 (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) h7336 fact3201
+  exact h7335
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3204 : ¬(TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7337 : ((TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7334 : ¬(TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) h7337 fact3203
+  exact h7334
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3205 : ¬(ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7340 : (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) → (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) → (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.locally-connected-zero-dimensional-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7339 : ¬(ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) := propLogic0 (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) h7340 fact3187 fact3192
+  exact h7339
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3206 : ¬(ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7341 : ((ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7338 : ¬(ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) h7341 fact3205
+  exact h7338
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3207 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7344 : (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) → (T1Space TopologyByExample.CollapsedBernstein.Space) → (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space := h1
+    let : T1Space TopologyByExample.CollapsedBernstein.Space := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7343 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) := propLogic10 (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) h7344 fact3163 fact3201
+  exact h7343
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3208 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7345 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7342 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) h7345 fact3207
+  exact h7342
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3209 : ¬(DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7347 : ((DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) ∧ (DiscreteTopology TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-discrete» (X := X) (Y := Y) : (DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) ∧ (DiscreteTopology TopologyByExample.CollapsedBernstein.Space))
+  have h7346 : ¬(DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) h7347 fact3191
+  exact h7346
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3210 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7349 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7348 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) h7349 fact3190
+  exact h7348
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3211 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) := by
+  have h7352 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7351 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) h7352 fact3190
+  exact h7351
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3212 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := by
+  have h7353 : ((TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7350 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := propLogic106 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) h7353 fact3211
+  exact h7350
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3213 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7357 : (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7356 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space := propLogic6 (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) h7357 fact3167
+  exact h7356
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3214 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space := by
+  have h7358 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    intro h1
+    let : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space := h1
+    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space)
+  have h7355 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space := propLogic6 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) h7358 fact3213
+  exact h7355
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3215 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := by
+  have h7359 : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space)) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.CollapsedBernstein.Space
+    let Y : Type _ := TopologyByExample.CollapsedBernstein.Space
+    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space))
+  have h7354 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) := propLogic179 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) h7359 fact3214 fact3214
+  exact h7354
 -- 0000000000000000000000000001: product(odd-even, opc-rationals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -34550,4 +37219,52 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow796 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134233599 : Nat).testBit i.val) :=
   ⟨(OnePoint TopologyByExample.OpenLongRay), inferInstance, realises796⟩
+-- 0000011110000111000000000000: sum(balogh-arc-space, sum(indiscrete-reals, long-line))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness857 : (¬(T0Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(T1Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(T2Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(T25Space ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (RegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (CompletelyRegularSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (NormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (LocallyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (LocallyPathConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(DiscreteTopology ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))))) := ⟨fact2955, fact2957, fact2959, fact2961, fact2963, fact2975, fact2977, fact2981, fact2984, fact2988, fact2989, fact2990, fact2991, fact2995, fact2997, fact3000, fact3001, fact3002, fact3003, fact3007, fact3010, fact3012, fact3014, fact3016, fact3017, fact3019, fact3021, fact3022⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises857 : Core.studyRow ((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))) = (fun i ↦ (57824 : Nat).testBit i.val) :=
+  Core.mk_realises 57824 (dec_false fact2955) (dec_false fact2957) (dec_false fact2959) (dec_false fact2961) (dec_false fact2963) (dec_true fact2975) (dec_true fact2977) (dec_true fact2981) (dec_true fact2984) (dec_false fact2988) (dec_false fact2989) (dec_false fact2990) (dec_false fact2991) (dec_true fact2995) (dec_true fact2997) (dec_true fact3000) (dec_false fact3001) (dec_false fact3002) (dec_false fact3003) (dec_false fact3007) (dec_false fact3010) (dec_false fact3012) (dec_false fact3014) (dec_false fact3016) (dec_false fact3017) (dec_false fact3019) (dec_false fact3021) (dec_false fact3022)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow857 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (57824 : Nat).testBit i.val) :=
+  ⟨((TopologyByExample.Balogh.Arcs) ⊕ ((WithTopology (ℝ) ⊤) ⊕ (TopologyByExample.LongLine))), inferInstance, realises857⟩
+-- 1111111000000000000110010001: sum(deleted-tychonoff-plank, double-solomon-repeated-isolated-levels)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness880 : (T0Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (T1Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (T2Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (T25Space ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (RegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (CompletelyRegularSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (¬(NormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (TotallyDisconnectedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) ∧ (¬(DiscreteTopology ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space))) := ⟨fact3027, fact3033, fact3034, fact3039, fact3042, fact3045, fact3049, fact3053, fact3055, fact3057, fact3058, fact3059, fact3060, fact3062, fact3067, fact3069, fact3070, fact3071, fact3072, fact3075, fact3076, fact3078, fact3080, fact3081, fact3082, fact3084, fact3086, fact3088⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises880 : Core.studyRow ((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)) = (fun i ↦ (144179327 : Nat).testBit i.val) :=
+  Core.mk_realises 144179327 (dec_true fact3027) (dec_true fact3033) (dec_true fact3034) (dec_true fact3039) (dec_true fact3042) (dec_true fact3045) (dec_true fact3049) (dec_false fact3053) (dec_false fact3055) (dec_false fact3057) (dec_false fact3058) (dec_false fact3059) (dec_false fact3060) (dec_false fact3062) (dec_false fact3067) (dec_false fact3069) (dec_false fact3070) (dec_false fact3071) (dec_false fact3072) (dec_true fact3075) (dec_true fact3076) (dec_false fact3078) (dec_false fact3080) (dec_true fact3081) (dec_false fact3082) (dec_false fact3084) (dec_false fact3086) (dec_true fact3088)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow880 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (144179327 : Nat).testBit i.val) :=
+  ⟨((TopologyByExample.DeletedTychonoffPlank) ⊕ (TopologyByExample.SolomonVariantDouble.Space)), inferInstance, realises880⟩
+-- 1111111110100000000000000000: wedge(balogh-arc-space, wedge(closed-long-ray, arcless-hereditarily-decomposable-continuum))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness893 : (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))))) := ⟨fact3095, fact3097, fact3101, fact3109, fact3113, fact3115, fact3117, fact3120, fact3124, fact3125, fact3127, fact3129, fact3132, fact3134, fact3136, fact3139, fact3149, fact3150, fact3153, fact3154, fact3155, fact3156, fact3157, fact3158, fact3159, fact3160, fact3161, fact3162⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises893 : Core.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))) = (fun i ↦ (1535 : Nat).testBit i.val) :=
+  Core.mk_realises 1535 (dec_true fact3095) (dec_true fact3097) (dec_true fact3101) (dec_true fact3109) (dec_true fact3113) (dec_true fact3115) (dec_true fact3117) (dec_true fact3120) (dec_true fact3124) (dec_false fact3125) (dec_true fact3127) (dec_false fact3129) (dec_false fact3132) (dec_false fact3134) (dec_false fact3136) (dec_false fact3139) (dec_false fact3149) (dec_false fact3150) (dec_false fact3153) (dec_false fact3154) (dec_false fact3155) (dec_false fact3156) (dec_false fact3157) (dec_false fact3158) (dec_false fact3159) (dec_false fact3160) (dec_false fact3161) (dec_false fact3162)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow893 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1535 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.Balogh.Arcs) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.SineInsertionConstruction.Space))), inferInstance, realises893⟩
+-- 1111111111000100000100000001: sum(collapsed-bernstein-set, collapsed-bernstein-set)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness901 : (T0Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (T1Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (T2Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (T25Space ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (RegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (CompletelyRegularSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (NormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (CompletelyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (PerfectlyNormalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (¬(PreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (LocallyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(DiscreteTopology ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space))) := ⟨fact3165, fact3166, fact3175, fact3176, fact3177, fact3179, fact3180, fact3181, fact3182, fact3183, fact3184, fact3185, fact3186, fact3188, fact3193, fact3195, fact3196, fact3197, fact3198, fact3199, fact3202, fact3204, fact3206, fact3208, fact3209, fact3210, fact3212, fact3215⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises901 : Core.studyRow ((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)) = (fun i ↦ (134751231 : Nat).testBit i.val) :=
+  Core.mk_realises 134751231 (dec_true fact3165) (dec_true fact3166) (dec_true fact3175) (dec_true fact3176) (dec_true fact3177) (dec_true fact3179) (dec_true fact3180) (dec_true fact3181) (dec_true fact3182) (dec_true fact3183) (dec_false fact3184) (dec_false fact3185) (dec_false fact3186) (dec_true fact3188) (dec_false fact3193) (dec_false fact3195) (dec_false fact3196) (dec_false fact3197) (dec_false fact3198) (dec_true fact3199) (dec_false fact3202) (dec_false fact3204) (dec_false fact3206) (dec_false fact3208) (dec_false fact3209) (dec_false fact3210) (dec_false fact3212) (dec_true fact3215)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow901 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134751231 : Nat).testBit i.val) :=
+  ⟨((TopologyByExample.CollapsedBernstein.Space) ⊕ (TopologyByExample.CollapsedBernstein.Space)), inferInstance, realises901⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard03

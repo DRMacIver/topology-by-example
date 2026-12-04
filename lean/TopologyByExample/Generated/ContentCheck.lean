@@ -34,6 +34,8 @@ public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghLayers
+public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
@@ -90,6 +92,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
@@ -369,6 +372,7 @@ public import TopologyByExample.Spaces.MisraSparseStageMaps
 public import TopologyByExample.Spaces.MisraSparseTopology
 public import TopologyByExample.Spaces.MisraSparseUnbounded
 public import TopologyByExample.Spaces.MisraSubspace
+public import TopologyByExample.Spaces.MixedRay
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
@@ -541,6 +545,7 @@ public import TopologyByExample.Spaces.RudinStrata
 public import TopologyByExample.Spaces.RudinTopology
 public import TopologyByExample.Spaces.RudinTwoCoordinates
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
@@ -557,6 +562,8 @@ public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
 public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
+public import TopologyByExample.Spaces.SolomonVariant
+public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -643,6 +650,8 @@ public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BaireRealEmbedding
+public import TopologyByExample.Theorems.BaloghCatalogue
+public import TopologyByExample.Theorems.BaloghDiagonal
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -1226,6 +1235,7 @@ public import TopologyByExample.Theorems.ScaleImageControl
 public import TopologyByExample.Theorems.ScaleNonSigmaCompact
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScaleTails
+public import TopologyByExample.Theorems.ScatteredDoubleGraph
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
@@ -1275,6 +1285,7 @@ public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SmallSelection
+public import TopologyByExample.Theorems.SolomonVariantLevels
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
@@ -2646,6 +2657,12 @@ noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionFan
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
+-- balogh-arc-space
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Arcs := inferInstance
+-- balogh-bernstein-space
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Bernstein := inferInstance
+-- balogh-dowker
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Space := inferInstance
 -- bernstein-connected-set
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
 -- bernstein-niemytzki-corkscrew
@@ -2696,6 +2713,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmega
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteWithDiscreteTail := inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
+-- collapsed-bernstein-set
+noncomputable example : TopologicalSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
 -- collapsed-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- comb-space
@@ -2796,6 +2815,10 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := 
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
+-- double-solomon
+noncomputable example : TopologicalSpace TopologyByExample.ScatteredDoubleSolomon.Space := inferInstance
+-- double-solomon-repeated-isolated-levels
+noncomputable example : TopologicalSpace TopologyByExample.SolomonVariantDouble.Space := inferInstance
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
@@ -2958,6 +2981,8 @@ noncomputable example : TopologicalSpace TopologyByExample.KhalimskyLine := infe
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOne := inferInstance
 -- kirch-space
 noncomputable example : TopologicalSpace TopologyByExample.KirchSpace := inferInstance
+-- knaster-balogh-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Bouquet := inferInstance
 -- knaster-deleted-corkscrew-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedCorkscrewBouquet := inferInstance
 -- knaster-deleted-plank-bouquet
@@ -3062,6 +3087,8 @@ noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInsta
 noncomputable example : TopologicalSpace TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
 -- misra-subspace
 noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := inferInstance
+-- mixed-ray
+noncomputable example : TopologicalSpace TopologyByExample.MixedRay := inferInstance
 -- modified-fort
 noncomputable example : TopologicalSpace (TopologyByExample.ModifiedFort ℝ) := inferInstance
 -- modified-telophase
@@ -3282,6 +3309,8 @@ noncomputable example : TopologicalSpace (Prop × Prop) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
 -- single-ultrafilter
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
+-- solomon-repeated-isolated-levels
+noncomputable example : TopologicalSpace TopologyByExample.SolomonVariant.Space := inferInstance
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- sorgenfrey-line
@@ -13558,6 +13587,54 @@ example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → 
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
+-- balogh-arc-space: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: connected = true
+example : PreconnectedSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) :=
+    TopologyByExample.Balogh.not_countablyMetacompactArcs
+-- balogh-arc-space: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: t2 = true
+example : T2Space TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-bernstein-space: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: connected = true
+example : PreconnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Bernstein) :=
+    TopologyByExample.Balogh.not_countablyMetacompactBernstein
+-- balogh-bernstein-space: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: t2 = true
+example : T2Space TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-dowker: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) :=
+    TopologyByExample.Balogh.not_countablyMetacompactSpace
+-- balogh-dowker: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: t2 = true
+example : T2Space TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Balogh.Space :=
+    inferInstance
 -- bernstein-connected-set: cardinality-c = true
 example : Cardinal.mk TopologyByExample.BernsteinPlane.carrier = Cardinal.continuum :=
     TopologyByExample.BernsteinPlane.cardinal_carrier
@@ -14007,6 +14084,24 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
     TopologyByExample.CohenModifiedPlank.not_weaklyLocallyCompactSpace
 -- cohen-modified-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- collapsed-bernstein-set: connected = true
+example : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) :=
+    TopologyByExample.CollapsedBernstein.not_metrizableSpace
+-- collapsed-bernstein-set: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: t1 = true
+example : T1Space TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
 -- collapsed-erdos-dispersion-space: baire = true
 example : BaireSpace TopologyByExample.CollapsedErdosInfinity :=
@@ -14947,6 +15042,39 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- double-solomon: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_countablyMetacompactSpace
+-- double-solomon: normal = false
+example : ¬(NormalSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_normalSpace
+-- double-solomon: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: t2 = true
+example : T2Space TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_totallySeparatedSpace
+-- double-solomon-repeated-isolated-levels: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- double-solomon-repeated-isolated-levels: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space :=
+    TopologyByExample.SolomonVariantDouble.countablyMetacompactSpace
+-- double-solomon-repeated-isolated-levels: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space :=
+    TopologyByExample.SolomonVariantDouble.scatteredSpace
+-- double-solomon-repeated-isolated-levels: t2 = true
+example : T2Space TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- double-solomon-repeated-isolated-levels: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) :=
+    TopologyByExample.SolomonVariantDouble.not_totallySeparatedSpace
 -- doubled-discrete-reals: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
     TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
@@ -16492,6 +16620,18 @@ example : T2Space TopologyByExample.KirchSpace :=
 -- kirch-space: urysohn = false
 example : ¬(T25Space TopologyByExample.KirchSpace) :=
     TopologyByExample.KirchSpace.not_t25Space
+-- knaster-balogh-bouquet: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- knaster-balogh-bouquet: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Bouquet) :=
+    TopologyByExample.Balogh.not_countablyMetacompactBouquet
+-- knaster-balogh-bouquet: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- knaster-balogh-bouquet: t2 = true
+example : T2Space TopologyByExample.Balogh.Bouquet :=
+    inferInstance
 -- knaster-deleted-corkscrew-bouquet: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.not_completelyRegularSpace
@@ -17509,6 +17649,27 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.MisraSubspace)
 -- misra-subspace: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.MisraSubspace :=
     inferInstance
+-- mixed-ray: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.MixedRay) :=
+    TopologyByExample.MixedRay.not_countablyMetacompactSpace
+-- mixed-ray: has-closed-point = true
+example : TopologyByExample.HasClosedPoint TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: t0 = true
+example : T0Space TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: t1 = false
+example : ¬(T1Space TopologyByExample.MixedRay) :=
+    TopologyByExample.MixedRay.not_t1Space
 -- modified-fort: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ModifiedFort ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.sum_bool Cardinal.mk_real
@@ -19446,6 +19607,24 @@ example : TotallySeparatedSpace (TopologyByExample.SingleUltrafilter (Filter.hyp
 -- single-ultrafilter: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
     TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter
+-- solomon-repeated-isolated-levels: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.completelyRegularSpace
+-- solomon-repeated-isolated-levels: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.countablyMetacompactSpace
+-- solomon-repeated-isolated-levels: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.scatteredSpace
+-- solomon-repeated-isolated-levels: t2 = true
+example : T2Space TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.t2Space
+-- solomon-repeated-isolated-levels: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.totallySeparatedSpace
+-- solomon-repeated-isolated-levels: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.SolomonVariant.Space) :=
+    TopologyByExample.SolomonVariant.not_zeroDimensionalSpace
 -- solomon-scattered: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.SolomonScattered :=
     TopologyByExample.SolomonScattered.completelyRegularSpace
@@ -22719,6 +22898,24 @@ example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
     inferInstance
+-- Condition nonempty of balogh-arc-space
+example : Nonempty TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- Condition nontrivial of balogh-arc-space
+example : Nontrivial TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- Condition nonempty of balogh-bernstein-space
+example : Nonempty TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- Condition nontrivial of balogh-bernstein-space
+example : Nontrivial TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- Condition nonempty of balogh-dowker
+example : Nonempty TopologyByExample.Balogh.Space :=
+    inferInstance
+-- Condition nontrivial of balogh-dowker
+example : Nontrivial TopologyByExample.Balogh.Space :=
+    inferInstance
 -- Condition nonempty of bernstein-connected-set
 example : Nonempty TopologyByExample.BernsteinPlane.carrier :=
     inferInstance
@@ -22800,9 +22997,15 @@ example : Nonempty TopologyByExample.CohenModifiedPlank :=
 -- Condition nontrivial of cohen-modified-plank
 example : Nontrivial TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- Condition nonempty of collapsed-bernstein-set
+example : Nonempty TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
 -- Condition nonempty of collapsed-erdos-dispersion-space
 example : Nonempty TopologyByExample.CollapsedErdosInfinity :=
     inferInstance
+-- Condition nontrivial of collapsed-erdos-dispersion-space
+example : Nontrivial TopologyByExample.CollapsedErdosInfinity :=
+    TopologyByExample.CollapsedErdosInfinity.nontrivial
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
@@ -22967,6 +23170,18 @@ example : Nonempty TopologyByExample.DivisorTopology :=
     inferInstance
 -- Condition nonempty of double-origin-plane
 example : Nonempty TopologyByExample.DoubleOriginPlane :=
+    inferInstance
+-- Condition nonempty of double-solomon
+example : Nonempty TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- Condition nontrivial of double-solomon
+example : Nontrivial TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- Condition nonempty of double-solomon-repeated-isolated-levels
+example : Nonempty TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- Condition nontrivial of double-solomon-repeated-isolated-levels
+example : Nontrivial TopologyByExample.SolomonVariantDouble.Space :=
     inferInstance
 -- Condition nonempty of duncan-space
 example : Nonempty TopologyByExample.DuncanSpace :=
@@ -23229,6 +23444,12 @@ example : Nontrivial TopologyByExample.KhalimskyOmegaOne :=
 -- Condition nonempty of kirch-space
 example : Nonempty TopologyByExample.KirchSpace :=
     inferInstance
+-- Condition nonempty of knaster-balogh-bouquet
+example : Nonempty TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- Condition nontrivial of knaster-balogh-bouquet
+example : Nontrivial TopologyByExample.Balogh.Bouquet :=
+    inferInstance
 -- Condition nonempty of knaster-deleted-corkscrew-bouquet
 example : Nonempty TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     inferInstance
@@ -23471,6 +23692,12 @@ example : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit :=
     inferInstance
 -- Condition nonempty of misra-subspace
 example : Nonempty TopologyByExample.MisraSubspace :=
+    inferInstance
+-- Condition nonempty of mixed-ray
+example : Nonempty TopologyByExample.MixedRay :=
+    inferInstance
+-- Condition nontrivial of mixed-ray
+example : Nontrivial TopologyByExample.MixedRay :=
     inferInstance
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
@@ -23823,6 +24050,9 @@ example : Nonempty Prop :=
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- Condition nonempty of solomon-repeated-isolated-levels
+example : Nonempty TopologyByExample.SolomonVariant.Space :=
+    inferInstance
 -- Condition nonempty of solomon-scattered
 example : Nonempty TopologyByExample.SolomonScattered :=
     inferInstance
