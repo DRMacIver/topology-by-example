@@ -29,6 +29,9 @@ disagree with the front matter, leave both alone and report it.
   the mathematical sense inside a proof ("we show that $V$ is open").
 - As long as the mathematics needs and no longer. No padding, no summary of what was just said,
   no announcements of what comes next beyond a short "We show that …".
+- Do not emphasise the raw size $2^n$ of a Boolean cube or the resulting large count of excluded
+  combinations (trivial implication chains eliminate exponential factors automatically); state the
+  exclusion theorems, the surviving candidate combinations, and the realised examples directly.
 
 ## Forbidden material
 

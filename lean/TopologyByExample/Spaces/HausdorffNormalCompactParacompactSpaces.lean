@@ -86,7 +86,7 @@ theorem nontrivial : Nontrivial LongLexicographicRay :=
 
 /-- `LongLexicographicRay` is linearly orderable. -/
 theorem linearlyOrderable :
-    ∃ o : LinearOrder LongLexicographicRay, letI := o; OrderTopology LongLexicographicRay :=
+    ∃ o : LinearOrder LongLexicographicRay, @OrderTopology LongLexicographicRay _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- `LongLexicographicRay` is preconnected. -/

@@ -2,7 +2,7 @@
 \label{ch:macro-reductions}
 
 \begin{summarybox}[Chapter Roadmap]
-Chapters~3 and~4 established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: out of $2^{30} = 1{,}073{,}741{,}824$ formal truth-value assignments, those $104$ theorems eliminate all but $1{,}467$ candidates, and Parts~III--V realise all $1{,}467$ ($1{,}448$ in $\ZFC$, $19$ under $\CH$ or $\ST$, with zero unresolved rows).
+Chapters~3 and~4 established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: those $104$ theorems restrict every topological space to $1{,}467$ candidate profiles, and Parts~III--V realise all $1{,}467$ ($1{,}448$ in $\ZFC$, $19$ under $\CH$ or $\ST$, with zero unresolved rows).
 
 To make a $1{,}467$-row classification genuinely intelligible rather than a mere catalogue, we first partition the realisable universe into eight disjoint macro-regimes $\mathrm{R0}$--$\mathrm{R7}$. We then carry out a complete, self-contained hand classification of the $43$ metrizable combinations ($\mathrm{R0} \cup \mathrm{R1}$) without machine search, followed by five structural reduction principles that collapse the remaining $1{,}424$ non-metrizable combinations to a compact core of base spaces and eleven topological operators. We close with an explicit accounting of the division of labour between human structural proof and the machine-checked Lean~4 exhaustion certificate.
 \end{summarybox}
@@ -23,10 +23,10 @@ Every topological space $X$ determines a $30$-bit \emph{profile} $\chi_{\mathcal
 
 \begin{theorem}[Main Classification Theorem]
 \label{thm:main-classification-full}
-Among the $2^{30} = 1{,}073{,}741{,}824$ binary assignments in $\{0,1\}^{30}$:
+For the thirty binary topological properties $\mathcal{P}_{30}$:
 \begin{enumerate}
-  \item \textbf{Exhaustive Obstruction Bound.} Every topological space satisfies one of at most $1{,}467$ profiles. The remaining $1{,}073{,}740{,}357$ profiles are excluded by the $104$ irredundant unconditional theorems proved in Chapters~3 and~4 ($65$ pure $30$-property implications and $39$ auxiliary-bridge implications over the ten auxiliary notions $|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{CC}$, $\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, and $\mathrm{Alex}$; see Appendix~\ref{app:theorems}).
-  \item \textbf{Unconditional $\ZFC$ Realisation.} Explicit $\ZFC$ witnesses realise $1{,}448$ of the $1{,}467$ candidate profiles ($98.70\%$). All $1{,}448$ are generated from $214$ atomic $\ZFC$ base spaces (Part~IV, Chapters~7--13) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
+  \item \textbf{Exhaustive Obstruction Bound.} Every topological space satisfies one of at most $1{,}467$ profiles in $\{0,1\}^{30}$. Every other combination is excluded by the $104$ irredundant unconditional theorems proved in Chapters~3 and~4 ($65$ pure $30$-property implications and $39$ auxiliary-bridge implications over the ten auxiliary notions $|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{CC}$, $\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, and $\mathrm{Alex}$; see Appendix~\ref{app:theorems}).
+  \item \textbf{Unconditional $\ZFC$ Realisation.} Exactly $1{,}448$ of the $1{,}467$ candidate profiles ($98.70\%$) are realised unconditionally in $\ZFC$. All $1{,}448$ are generated from $214$ atomic $\ZFC$ base spaces (Part~IV, Chapters~7--13) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
   \item \textbf{Conditional Realisation.} The remaining $19$ candidate profiles ($1.30\%$) are realised under just two standard set-theoretic axioms consistent with $\ZFC$ (Jensen's diamond principle $\Diam$ is no longer required):
   \begin{itemize}
     \item $10$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
@@ -39,7 +39,7 @@ Among the $2^{30} = 1{,}073{,}741{,}824$ binary assignments in $\{0,1\}^{30}$:
 
 The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $214$ $\ZFC$ base spaces and $6$ conditional seeds appear in Appendix~\ref{app:spaces}.
 
-Notice the sheer compression achieved by the theory: fewer than $1.37$ parts per million of the ambient $30$-cube $\{0,1\}^{30}$ survive the $104$ obstruction theorems. Yet $1{,}467$ is still far too large to absorb as an unstructured list. To expose the geometry of the realisable set, we partition all $1{,}467$ candidates by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
+Even after the $104$ obstruction theorems reduce the classification to $1{,}467$ profiles, that list is far too large to absorb unstructured. To expose the geometry of the realisable set, we partition all $1{,}467$ candidates by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
 \begin{description}
   \item[$\mathrm{R0}$] \emph{Discrete spaces}: $\mathrm{Disc} = 1$ (including $\emptyset$ and $\{*\}$).
   \item[$\mathrm{R1}$] \emph{Non-discrete metrizable spaces}: $\mathrm{Disc} = 0$, $\mathrm{Met} = 1$.
@@ -277,7 +277,7 @@ F4. Filippov's blown-up disk~\cite{filippov-1969} & $\CH$ & 2 & $\mathrm{R5}\,(1
 \section{Human Structure and Machine-Checked Exhaustion}
 \label{sec:human-vs-machine}
 
-A monograph claiming a \emph{complete} classification of $2^{30} = 1{,}073{,}741{,}824$ topological combinations owes the reader complete candour about where human mathematical reasoning ends and where machine-checked verification takes over.
+A monograph claiming a \emph{complete} classification of thirty topological properties owes the reader complete candour about where human mathematical reasoning ends and where machine-checked verification takes over.
 
 Every piece of substantive topology in this monograph is human-readable and proved directly in the text:
 \begin{itemize}
@@ -288,7 +288,7 @@ Every piece of substantive topology in this monograph is human-readable and prov
   \item every $\ZFC$ base space and conditional seed construction (Parts~IV and~V).
 \end{itemize}
 
-What human case analysis alone cannot reliably certify at scale $2^{30}$ is the \emph{negative exhaustion claim}: that no $1{,}468$-th combination slips past the $104$ obstruction theorems anywhere in the billion-point Boolean cube. In a $43$-row study like Proposition~\ref{prop:metrizable-43}, a human reader can check every branch in two pages; across $1{,}467$ non-metrizable profiles interacting with ten auxiliary properties, a hand-checked case tree would be both unreadable and error-prone.
+What human case analysis alone cannot reliably certify across thirty interacting properties is the \emph{negative exhaustion claim}: that no $1{,}468$-th combination slips past the $104$ obstruction theorems. In a $43$-row study like Proposition~\ref{prop:metrizable-43}, a human reader can check every branch in two pages; across $1{,}467$ non-metrizable profiles interacting with ten auxiliary properties, a hand-checked case tree would be both unreadable and error-prone.
 
 That gap is closed formally by a machine-checked bit-mask exhaustion certificate in Lean~4 in the companion formalisation (cross-referenced in Appendices~\ref{app:spaces} and~\ref{app:theorems}). The formalisation establishes three linked theorems verified against only the standard Lean/$\ZFC$ foundational axioms (checked mechanically via \texttt{assert\_standard\_axioms}):
 \begin{enumerate}
@@ -297,4 +297,4 @@ That gap is closed formally by a machine-checked bit-mask exhaustion certificate
   \item \texttt{classify\_correct}: the decision procedure matching any $30$-bit query against the $1{,}448$ $\ZFC$ witness rows and the $1{,}467$ candidate rows is sound and complete. In addition, a separate suite of conditional check modules verifies each of the $19$ conditional witness recipes explicitly under its declared axiom ($\CH$ or $\ST$).
 \end{enumerate}
 
-The two halves are therefore complementary: the Lean~4 certificate guarantees zero missed combinations and zero unverified claims across all $2^{30}$ rows, while the structural reductions of this chapter and the operator calculus of Chapter~\ref{ch:operators} explain \emph{why} the realisable universe takes the exact form that it does.
+The two halves are therefore complementary: the Lean~4 certificate guarantees zero missed combinations and zero unverified claims across $\{0,1\}^{30}$, while the structural reductions of this chapter and the operator calculus of Chapter~\ref{ch:operators} explain \emph{why} the realisable universe takes the exact form that it does.

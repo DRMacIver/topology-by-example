@@ -407,8 +407,8 @@ This study considers thirty properties together, organised into five groups:
   [compact](../properties/compact.md) and [paracompact](../properties/paracompact.md).
 
 Connectedness and disconnectedness can behave very differently even under strong separation,
-compactness or covering hypotheses. The study investigates which of the
-$2^{30} = 1\,073\,741\,824$ combinations of these thirty properties occur in a topological space.
+compactness or covering hypotheses. The study determines which combinations of these thirty
+properties occur in a topological space.
 
 ## Implications and the candidate cover
 
@@ -449,11 +449,10 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact; [metrizable spaces are also paracompact](../theorems/metrizable-implies-paracompact.md).
 
-Together, the implications among these properties rule out 1,073,740,357 of the 1,073,741,824
-combinations, leaving a cover of 1,467 candidate combinations. Every topological space has one of
-these 1,467 combinations. Belonging to this candidate cover is necessary for a combination to occur,
-but not by itself sufficient: a candidate combination may still be impossible, or may require
-axioms beyond ZFC.
+Together, the implications among these properties restrict every topological space to a cover of
+1,467 candidate combinations. Belonging to this candidate cover is necessary for a combination to
+occur, but not by itself sufficient: a candidate combination may still be impossible, or may
+require axioms beyond ZFC.
 
 ## Examples and conditional results
 

@@ -44,17 +44,13 @@ partitions $\{0,1\}^n$ into two exhaustive parts:
 \end{definition}
 
 For small property sets ($n \le 6$), a complete theory can be worked out by
-hand on a single page. At $n = 30$, the ambient Boolean cube has size
-\[
-  2^{30} = 1{,}073{,}741{,}824.
-\]
-No human could inspect a billion rows one by one. Even so, topological
-implications interact so tightly that more than $99.9998\%$ of the Boolean
-cube collapses under a modest family of general theorems, while the surviving
-profiles exhibit deep algebraic structure under standard topological
-operations. The purpose of this monograph is to carry out a complete,
-self-contained, and formally verified classification of $n = 30$ central
-properties spanning separation, connectedness, extreme connectedness,
+hand on a single page. At $n = 30$, direct enumeration is no longer feasible;
+yet the implications between separation, connectedness, metrizability, and
+covering properties constrain the realisable profiles to a tractable family of
+$1{,}467$ combinations exhibiting rich algebraic structure under standard
+topological operations. The purpose of this monograph is to carry out a
+complete, self-contained, and formally verified classification of $n = 30$
+central properties spanning separation, connectedness, extreme connectedness,
 disconnectedness, metrizability, and covering.
 
 \section{The Main Classification Theorem}
@@ -104,11 +100,11 @@ Let $\mathcal{P}_{30}$ be the ordered list of thirty binary topological
 properties defined in Chapter~\ref{ch:properties} (ten separation, six
 connectedness and local connectedness, three extreme connectedness, six
 disconnectedness and scatteredness, two metrizability, and three covering
-properties). Among all $2^{30} = 1{,}073{,}741{,}824$ possible truth
-assignments in $\{0,1\}^{30}$:
+properties). Among all truth assignments in $\{0,1\}^{30}$:
 \begin{enumerate}
-  \item \textbf{Exclusion.} Exactly $1{,}073{,}740{,}357$ assignments are
-        impossible in $\ZFC$. Every one of them is refuted by the irredundant
+  \item \textbf{Exclusion.} Every topological space satisfies one of $1{,}467$
+        explicitly tabulated candidate profiles; every other assignment in
+        $\{0,1\}^{30}$ is impossible in $\ZFC$, refuted by the irredundant
         core of $104$ unconditional theorems ($65$ stated purely in terms of
         $\mathcal{P}_{30}$ and $39$ bridging through the $10$ auxiliary
         notions of Section~\ref{sec:auxiliary-notions}) proved in Part~II and
@@ -142,8 +138,7 @@ assignments in $\{0,1\}^{30}$:
   Quantity & Value \\
   \midrule
   Study properties ($+$ auxiliary notions) & $30$ ($+10$) \\
-  Ambient Boolean cube $2^{30}$ & $1{,}073{,}741{,}824$ \\
-  Excluded combinations (by $104$ irredundant theorems) & $1{,}073{,}740{,}357$ \\
+  Irredundant exclusion theorems ($65$ pure $+$ $39$ auxiliary) & $104$ \\
   Surviving realisable candidates ($990$ $\Tzero$, $477$ $\neg\Tzero$) & $1{,}467$ \\
   \quad Realised unconditionally in $\ZFC$ ($214$ base spaces $+$ $11$ operators) & $1{,}448$ \\
   \quad Realised conditionally ($6$ seed spaces: $10$ $\CH$, $9$ $\ST$) & $19$ \\

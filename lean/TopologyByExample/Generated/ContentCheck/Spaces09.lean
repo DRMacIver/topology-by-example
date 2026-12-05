@@ -249,7 +249,7 @@ example : Nontrivial TopologyByExample.BridgeProfiles.PlankBalogh :=
 -- closed-long-ray
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.LongRay) := inferInstance
 -- closed-long-ray: linearly-orderable = true
-example : ∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), letI := o; OrderTopology (OnePoint TopologyByExample.LongRay) :=
+example : ∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), @OrderTopology (OnePoint TopologyByExample.LongRay) _ o.toPreorder :=
     TopologyByExample.ClosedLongRay.linearlyOrderable
 -- closed-long-ray: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.LongRay)) :=

@@ -109,7 +109,8 @@ RULES: tuple[Rule, ...] = (
        "inline citation (author or title): put it in the record's references"),
     _r("source-pibase", "source", r"π-Base|\bpi-?Base\b|\b[PST][0-9]{6}\b",
        "inline citation of π-Base: put it in the record's references", _I),
-    _r("source-example", "source", r"\bExamples? [0-9]+", "a book example number: put it in the references", _I),
+    _r("source-example", "source", r"(?<!Topology by )\bExamples? [0-9]+",
+       "a book example number: put it in the references", _I),
     _r("source-page", "source", r"\bpp?\. ?[0-9]+", "a page number: put it in the references"),
     # mathematics outside TeX (content/STYLE.md, "Mathematical typesetting")
     _r("math-pseudo-tex", "math", rf"(?:[^\W_]|[)\]}}]){_SUBSUP}(?:[^\W_]|[{{(\\])",

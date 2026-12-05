@@ -1,11 +1,11 @@
 ---
 featured:
-  - link: slices/metrizability-normality-compactness.md
-    title: Urysohn's metrization theorem and its neighbours
-    blurb: Twenty implications among eleven properties, among them metrizable, normal and compact, rule out all but 122 of their 2048 combinations, and examples realise all but four of those; Urysohn's metrization theorem is one of the twenty.
-  - link: slices/connectedness.md
-    title: The connectedness properties by strength
-    blurb: Ten properties, from path connected to zero-dimensional, drawn by strength; 41 of their 1024 combinations occur, each realised by a product of basic examples.
+  - link: slices/connectedness-separation-covering.md
+    title: Separation, connectedness, and covering
+    blurb: Thirty central properties of general topology reduced by 104 exclusion theorems to 1,467 realisable combinations, 1,446 realised in ZFC and 21 under CH or a Souslin tree.
+  - link: slices/other-properties.md
+    title: Countability, compactness, separation, and connectedness
+    blurb: Twenty-six properties combining countability and compactness variants with separation and connectedness; 3,073 of 5,245 candidate combinations are currently realised in ZFC.
   - link: spaces/comb-space/results/deleted-comb-not-path-connected.md
     title: Connected but not path connected
     blurb: Remove from the comb its limiting tooth except the tooth's two ends; what is left is still connected, but no path joins the top end to the origin.

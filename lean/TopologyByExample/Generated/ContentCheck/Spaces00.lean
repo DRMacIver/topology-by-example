@@ -87,6 +87,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -1386,6 +1387,9 @@ example : CompactSpace unitInterval :=
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
+-- unit-interval: linearly-orderable = true
+example : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
 -- unit-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
     TopologyByExample.locallyArcConnectedSpace_unitInterval

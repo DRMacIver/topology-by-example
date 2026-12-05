@@ -4,7 +4,7 @@ origin: here
 literature_search: "We have not found this question in the literature; the closest work we know concerns locally compact spaces with a countable dense set of isolated points and a copy of $\\omega_1$ as remainder, of which the initial part is one, and it shows that under the Open Colouring Axiom none of them is completely normal, while in a certain model of Martin's axiom some of them are."
 status: open
 axioms: [ch]
-studies: [separation]
+studies: [separation, connectedness-separation-covering, other-properties]
 properties: [completely-normal]
 cells:
   - {space: franklin-rajagopalan-space, property: completely-normal}
@@ -189,8 +189,9 @@ a model separating every pair is known.
 
 ## Why it matters here
 
-The answer decides no combination of properties in the
-[separation axioms](../slices/separation.md) study: the spaces are normal and not perfectly
+The answer decides no combination of separation properties in
+[connectedness under separation and covering conditions](../slices/connectedness-separation-covering.md):
+the spaces are normal and not perfectly
 normal, and both combinations with complete normality or its failure are already realised by
 other examples. It settles whether the
 [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), its

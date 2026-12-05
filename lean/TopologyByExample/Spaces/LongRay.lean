@@ -251,7 +251,7 @@ theorem bddAbove_of_countable {s : Set LongRay} (hs : s.Countable) : BddAbove s 
 
 /-- The long ray is linearly orderable: its topology is the order topology of a linear order. -/
 theorem exists_linearOrder_orderTopology :
-    ∃ o : LinearOrder LongRay, letI := o; OrderTopology LongRay :=
+    ∃ o : LinearOrder LongRay, @OrderTopology LongRay _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- The long ray is first countable. -/
@@ -390,7 +390,7 @@ theorem isCountablyCompact_Ici (a : OpenLongRay) : IsCountablyCompact (Ici a) :=
 /-- The open long ray is linearly orderable: its topology is the order topology of a linear
 order. -/
 theorem exists_linearOrder_orderTopology :
-    ∃ o : LinearOrder OpenLongRay, letI := o; OrderTopology OpenLongRay :=
+    ∃ o : LinearOrder OpenLongRay, @OrderTopology OpenLongRay _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- The open long ray is first countable, as a subspace of the long ray. -/

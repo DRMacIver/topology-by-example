@@ -3,7 +3,7 @@
 {% block title %}Properties{% endblock %}
 {% block main %}
 <h1>Properties</h1>
-<p>These are the properties of the <a href="{{ root }}grid.html">grid</a>. Each space’s page gives its known values with proofs, and marks any remaining gaps as open or currently unknown. The properties are grouped by the study that works out their combinations{% if site.groups_beyond_studies %}; those that no study covers yet are grouped by subject{% endif %}.</p>
+<p>These are the properties of the <a href="{{ root }}grid.html">grid</a>. Each space’s page gives its known values with proofs, and marks any remaining gaps as open or currently unknown. The properties are grouped by the monograph that covers them{% if site.groups_beyond_studies %}; those that no monograph covers yet are grouped by subject{% endif %}.</p>
 {{ m.filter_box("property-list", "properties") }}
 <div id="property-list">
 {% for g, ps in site.property_groups %}

@@ -88,6 +88,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -839,8 +840,11 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- omega-one-plus-one
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne) := inferInstance
+-- omega-one-plus-one: cardinality-at-most-c = true
+example : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.omegaOnePlusOne_cardinalityAtMostContinuum
 -- omega-one-plus-one: linearly-orderable = true
-example : ∃ o : LinearOrder (OnePoint TopologyByExample.OmegaOne), letI := o; OrderTopology (OnePoint TopologyByExample.OmegaOne) :=
+example : ∃ o : LinearOrder (OnePoint TopologyByExample.OmegaOne), @OrderTopology (OnePoint TopologyByExample.OmegaOne) _ o.toPreorder :=
     TopologyByExample.OmegaOnePlusOne.linearlyOrderable
 -- omega-one-plus-one: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OmegaOne)) :=

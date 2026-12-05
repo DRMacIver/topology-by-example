@@ -76,6 +76,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -482,7 +484,7 @@ example : ¬(CompactSpace TopologyByExample.LongLexicographicRay) :=
 example : PreconnectedSpace TopologyByExample.LongLexicographicRay :=
     TopologyByExample.LongLexicographicRayProfile.preconnectedSpace
 -- long-lexicographic-ray: linearly-orderable = true
-example : ∃ o : LinearOrder TopologyByExample.LongLexicographicRay, letI := o; OrderTopology TopologyByExample.LongLexicographicRay :=
+example : ∃ o : LinearOrder TopologyByExample.LongLexicographicRay, @OrderTopology TopologyByExample.LongLexicographicRay _ o.toPreorder :=
     TopologyByExample.LongLexicographicRayProfile.linearlyOrderable
 -- long-lexicographic-ray: omega-bounded = true
 example : ∀ s : Set TopologyByExample.LongLexicographicRay, s.Countable → IsCompact (closure s) :=
@@ -797,6 +799,9 @@ noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOnePlusRe
 -- omega-one-plus-one-plus-reverse-omega: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOnePlusOnePlusReverseOmega ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.reverseOmega
+-- omega-one-plus-one-plus-reverse-omega: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.OmegaOnePlusOnePlusReverseOmega ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.omegaOnePlusOnePlusReverseOmega_cardinalityAtMostContinuum
 -- Case 1 of omega-one-plus-one-plus-reverse-omega/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOnePlusOnePlusReverseOmega = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.reverseOmega
@@ -815,6 +820,9 @@ example : ∃ o : CompleteLinearOrder TopologyByExample.OmegaOnePlusOnePlusRever
 -- omega-one-plus-one-plus-reverse-omega: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOnePlusOnePlusReverseOmega), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOnePlusOnePlusReverseOmega.not_countableChainCondition
+-- omega-one-plus-one-plus-reverse-omega: hereditarily-paracompact = false
+example : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega) :=
+    TopologyByExample.CompactHausdorff.omegaOnePlusOnePlusReverseOmega_not_hereditarilyParacompact
 -- omega-one-plus-one-plus-reverse-omega: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega :=
     TopologyByExample.OmegaOnePlusOnePlusReverseOmega.scatteredSpace
@@ -1073,7 +1081,7 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
 -- suslin-line: linearly-orderable = true
-example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree), letI := o; OrderTopology (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree), @OrderTopology (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) _ o.toPreorder :=
     by exact ⟨inferInstance, inferInstance⟩
 -- suslin-line: perfectly-normal = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
