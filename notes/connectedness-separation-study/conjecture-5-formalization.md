@@ -348,8 +348,9 @@ The owner redirected the active separable work toward a universal impossibility
 proof on 5 December. The [impossibility-route note](conjecture-5-impossibility-route.md)
 records the equivalent finite-deletion target and independently reviewed
 countable-core reductions. Every Polish biconnected space has a countable
-dispersion set, by a decreasing closed-subspace recursion that must stop
-at a countable stage. No closedness of that countable set is asserted.
+dispersion set. The shorter proof obtains a least closure of a nondegenerate
+component among all countable deletions, then contradicts that leastness
+using a countable separator. No closedness of the dispersion set is asserted.
 Deleting at most one point eliminates finite core traces of nondegenerate
 connected subsets, giving an increasing cover by co-countable totally disconnected Gδ Polish
 subspaces. A Cantor–Bendixson argument gives an open version when a closed
@@ -357,8 +358,29 @@ countable dispersion set is available. In the discrete-core case a continuous
 height gives a further
 alternative between high dispersion levels and nested closed connected
 subspaces with empty intersection. None of these limit alternatives has
-been excluded. This work remains informal; the separable question is still
-unresolved and the Lean inputs are unchanged.
+been excluded. A further informal reduction shows that an inclusion-minimal
+closed counterexample would become widely connected after at most one
+puncture; the existence of such a minimal counterexample is not assumed.
+The separable question remains unresolved.
+
+### Verification of the universal countable dispersion theorem
+
+[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5CountableDispersion.lean)
+proves `TopologyByExample.exists_countable_dispersion_set_of_polishSpace_biconnected`:
+for every Polish biconnected X there exists a countable D with totally
+disconnected complement. It assumes neither a dispersion point nor a closed
+core. The module imports only the existing
+`Theorems.CompactBiconnectedObstructions`; its dependencies are unchanged.
+
+The targeted warning-free endpoint build and endpoint environment lint pass.
+An independent scratch assertion restated exactly the Polish/biconnected
+hypotheses and the countable-dispersion conclusion and compiled successfully.
+The endpoint uses only `propext`, `Classical.choice` and `Quot.sound`.
+Its SHA-256 is
+`1d7465c273187ee78f1b8ae49cbd0b85556ff8ffa53ffee8009cb458c67219b0`.
+This follows the isolated-Wip row of the validation matrix; the library-root
+imports, canonical content and study counts have not changed. The other
+reductions in the impossibility note remain informal.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

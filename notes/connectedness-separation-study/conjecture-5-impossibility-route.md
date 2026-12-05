@@ -2,8 +2,9 @@
 
 **Status, 5 December 2026.** The separable question remains unresolved. The
 owner has requested that the main effort now address a universal impossibility
-proof rather than continue excluding individual constructions. The results
-below are informal reductions, not a resolution or additional Lean claims.
+proof rather than continue excluding individual constructions. The countable
+dispersion theorem in §2 is Lean-verified. The later reductions remain informal;
+none resolves the separable question.
 
 ## 1. The universal target
 
@@ -27,45 +28,43 @@ hypotheses explicitly.
 
 ## 2. Every Polish biconnected space has a countable dispersion set
 
-The assertion is immediate for a space with a dispersion point, and for a
-space with at most one point. Otherwise begin with C_0=X and construct a
-decreasing family of nondegenerate closed Polish connected subspaces C_α,
-each without a dispersion point, until the procedure below stops.
+Suppose no countable set disperses X. For every countable A⊂X, the Polish
+subspace X∖A then has a nondegenerate connected component C_A. It is unique
+by biconnectedness, closed in X∖A, and hence Polish. Put K_A=closure_X(C_A).
+If A⊂B, the connected set C_B lies in C_A, so K_B⊂K_A.
 
-At a successor step, choose and record a countable closed separator S_α in C_α, using
-the established Polish biconnected separator theorem. Since C_α is closed
-in X, S_α is closed in X as well. There is at most one nondegenerate
-connected component Q of C_α∖S_α.
+Second countability supplies countably many A_n such that
 
-If there is none, stop. If Q has a dispersion point p, stop and record p.
-Otherwise put C_(α+1)=closure_X(Q). This is closed Polish, connected and
-without a dispersion point. A dispersion point of its closure would have
-to belong to Q and disperse Q, a contradiction. The inclusion C_(α+1)⊂C_α
-is proper: Q lies in one of the two open separation sides, and its closure
-misses the other nonempty open side.
+    ⋂_{A countable} K_A = ⋂_n K_(A_n).
 
-At a nonzero limit stage λ, form K=⋂_(α<λ) C_α. It is closed Polish and
-has at most one nondegenerate connected component. Stop if it has none;
-if that component has a dispersion point p, stop and record p. Otherwise
-take that component as C_λ. Components are closed in K, so this again
-gives a closed Polish connected subspace without a dispersion point.
+Indeed, the open union of the complements X∖K_A is second countable and
+therefore Lindelöf. Take a countable subcover and then complements. Set
+A*=⋃_n A_n. Monotonicity gives
 
-This procedure must stop at a countable ordinal. If it continued through
-all countable ordinals, each strict successor inclusion would give a basic
-open set B_α meeting C_α and missing C_(α+1). These basic open sets are
-distinct: every later C_β is contained in C_(α+1) and therefore misses
-B_α. This would inject ω₁ into a countable base.
+    K_(A*) ⊂ ⋂_n K_(A_n) = ⋂_{A countable} K_A ⊂ K_(A*).
 
-Let D be the union of the recorded S_α and the possible terminal point p.
-It is countable. Suppose a nondegenerate connected subset A of X avoids D.
-Inductively A lies in every chosen C_α. At a successor step it avoids S_α,
-so lies in the unique nondegenerate component Q, hence in its closure. At
-a limit it lies in the intersection and then in its unique nondegenerate
-component. At the stopping stage it is forced into a totally disconnected
-space, either directly or after avoiding the terminal dispersion point.
-This contradiction proves that X∖D is totally disconnected.
+Thus K_(A*) is the least member of this family of closed sets.
 
-The union D need not be closed. Nevertheless, for every A⊂D,
+Choose a countable closed separator S in the nontrivial Polish biconnected
+space C_(A*). Let B=A*∪S. The nondegenerate connected component C_B lies
+in C_(A*)∖S, and therefore lies on one side of its separation. The other
+side is nonempty and relatively open in C_(A*). It is the intersection of
+C_(A*) with an ambient open set O. This O misses C_B and hence its ambient
+closure K_B, but meets C_(A*)⊂K_(A*). Consequently K_B is a proper subset
+of K_(A*), contradicting leastness.
+
+This proves the assertion without requiring the components to lack
+dispersion points. The separator S need only be relatively closed in
+C_(A*); its countability is what permits the enlargement of A*.
+
+The theorem is formalized in
+[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5CountableDispersion.lean)
+as `exists_countable_dispersion_set_of_polishSpace_biconnected`. Its hypotheses
+are precisely `PolishSpace X` and `BiconnectedSpace X`. Its targeted build,
+endpoint lint and independent signature check pass, and its axioms are only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+No closedness of D follows. Nevertheless, for every A⊂D,
 
     X_A = (X∖D) ∪ A
 
@@ -260,11 +259,47 @@ bound for disconnectedness of T∪A, and a safe Σ¹₃ upper bound for P; these
 bounds alone do not supply the Baire property in ZFC. The finite-change
 invariance itself is unconditional and does not depend on these coding claims.
 
+## 8. A minimal closed counterexample would reduce to a widely connected one
+
+Let Y be a nontrivial T1 biconnected space without a dispersion point. If it
+contains no proper closed nondegenerate connected subspace without a dispersion point,
+then deleting at most one point makes it widely connected.
+
+Every proper closed nondegenerate connected subset of Y has a dispersion
+point by the hypothesis. All these dispersion points must agree. Suppose
+instead that two such subsets A,B have distinct dispersion points p,q.
+Their union is closed and connected, since biconnectedness makes them meet.
+It has no dispersion point: such a point would belong to and disperse both
+A and B, and hence equal both p and q. Therefore A∪B=Y.
+
+There is a point a∈A∖B different from p. Otherwise A⊂B, which would force
+p=q, or A∖B={p}, which would make p isolated in the nontrivial connected
+space A. The totally disconnected puncture A∖{p} has a nonempty clopen
+subset H avoiding a. Adjoining p makes H∪{p} closed, connected and
+nondegenerate, with dispersion point p. It meets B by biconnectedness.
+Consequently (H∪{p})∪B is another closed connected subspace without a
+dispersion point, but it misses a. This contradicts the assumed minimality.
+
+If there are no proper closed nondegenerate connected subsets at all, Y is
+already widely connected. Otherwise let p be their common dispersion point.
+The puncture Y∖{p} is connected and has no dispersion point. Every
+nondegenerate connected subset C of that puncture is dense in Y: a proper
+closure in Y would have dispersion point p and could not contain the
+nondegenerate connected set C avoiding p. Thus Y∖{p} is widely connected.
+
+Equivalently, any hypothetical Polish counterexample either has a proper
+closed Polish counterexample inside it, or becomes widely connected after
+at most one puncture. This does not establish the existence of an
+inclusion-minimal closed counterexample. Intersections of decreasing closed
+connected subspaces cannot be assumed to retain the required connectedness
+or absence of a dispersion point.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
 been checked independently, as have the finite-change and conditional category
-arguments. These are reductions of the impossibility
+arguments. The minimal-closed-subspace argument also received independent
+review. These are reductions of the impossibility
 problem; none is substituted for its unresolved conclusion.
 
 This note was written by Codex (OpenAI's AI model), working under the
