@@ -637,6 +637,78 @@ extension supplies the missing countable closed core or two disjoint
 connected subsets. The alternative and the extension have received
 independent mathematical checks and remain informal.
 
+## 16. A countable dispersion set inside a Polish intersection
+
+The interaction of two connected subspaces satisfies a stronger universal
+restriction:
+
+> If C₀ and C₁ are nondegenerate connected Polish subspaces of a
+> biconnected space, then C₀∩C₁ contains a countable dispersion set for at
+> least one of C₀ and C₁.
+
+The ambient space need not be Polish, and neither closedness of the two
+subspaces nor absence of dispersion points is required. All closures below
+are taken within the indicated Polish subspace.
+
+Write I=C₀∩C₁. Suppose neither subspace has a countable dispersion set
+contained in I. For each i and countable A⊂I, let Nᵢ(A) be the unique
+nondegenerate component of Cᵢ∖A, and put
+
+    Fᵢ(A) = closure_(Cᵢ)(Nᵢ(A)).
+
+Existence follows from the assumed failure of a countable dispersion set;
+uniqueness follows from biconnectedness. These components are Polish, and
+the closed sets Fᵢ(A) decrease as A increases. The Lindelöf argument from
+§2 gives a countable Aᵢ*⊂I for which Fᵢ(Aᵢ*) is the least member of this
+family. Relative closedness of components gives the exact identity
+
+    Nᵢ(A) = Fᵢ(A) ∖ A.
+
+Consequently, Yᵢ=Nᵢ(Aᵢ*) is a nondegenerate connected Polish space such that,
+for every countable B⊂I∩Yᵢ,
+
+    Yᵢ ∖ B = Nᵢ(Aᵢ*∪B)
+
+is connected and nondegenerate. Unlike the partition in §15, the next step
+will allocate the entire overlap between two different spaces.
+
+Retain every point of Yᵢ∖Y₁₋ᵢ on side i, and partition Y₀∩Y₁ between the
+two sides. This can be done so that each resulting Zᵢ⊂Yᵢ meets every
+nonempty compact perfect subset of Yᵢ. Indeed, there are at most continuum
+many such requirements. A compact perfect set meeting the exclusive part
+of its side is already met. Every remaining requirement lies wholly in
+the overlap and has continuum cardinality. Enumerate these requirements
+and assign a fresh point to the requested side at each stage. Fewer than
+continuum points have been assigned at each stage, regardless of whether
+the continuum is regular. Allocate the remaining overlap arbitrarily.
+
+The resulting Z₀ and Z₁ are disjoint. Each is dense in Yᵢ, since every
+nonempty open subset of a nondegenerate connected Polish space contains
+a nonempty compact perfect subset. In particular, each Zᵢ is nondegenerate.
+
+If Zᵢ had a nontrivial separation U,V, its density would make their
+closures in Yᵢ cover Yᵢ. The interface
+
+    S = closure_(Yᵢ)(U) ∩ closure_(Yᵢ)(V)
+
+would be closed in Yᵢ, disjoint from Zᵢ, and contained in the deleted
+overlap, hence in I∩Yᵢ. It must be countable: otherwise the perfect-set
+theorem would supply a nonempty compact perfect subset of S that Zᵢ was
+required to meet. The two closure complements then separate Yᵢ∖S,
+contradicting its connectedness after countable I-deletion. Thus both Zᵢ
+are connected. Their disjointness contradicts biconnectedness and proves
+the stated restriction.
+
+In particular, if two nondegenerate connected Polish subspaces have
+disjoint traces on a proposed countable dispersion set D, their common
+part outside D contains a countable dispersion set for at least one of
+them. This holds even when their intersection is uncountable. It does
+not say that this new set disperses both subspaces or the ambient space,
+and does not make it closed or finite. The proof therefore strengthens
+the universal intersection restriction without yet producing a dispersion
+point or settling the conjecture. It has received independent mathematical
+checks and remains informal.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
