@@ -141,7 +141,7 @@ THEOREM_KEYS = frozenset(
      "cross_ids", "sources", "references", "spaces"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
-SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
+SLICE_KEYS = frozenset({"name", "properties", "ambient", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
                         "order", "references", "chains", "conditional_spaces", "conditional", "combine", "sparse"})
 #: How a study's witnesses combine its basic examples (a slice's ``combine``, default ``sum``): the
 #: operator id of the nodes of its witness expressions. Every property of a ``sum`` study holds of a
@@ -761,6 +761,8 @@ class Slice:
     combine: str = "sum"
     #: A generated candidate/witness certificate, without any closure assumption.
     sparse: Any = None
+    #: Ambient hypotheses assumed to hold for every space classified by this slice.
+    ambient: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1284,6 +1286,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
 
     def sl(sid, meta, body, path):
         _check_keys(meta, SLICE_KEYS)
+        ambient = _str_list(meta, "ambient")
         sparse = None
         if "sparse" in meta:
             from .sparse_studies import load_sparse
@@ -1291,9 +1294,11 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
-                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"))
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient)
             except ValueError as exc:
                 raise _Bad(str(exc)) from exc
+        elif ambient:
+            raise _Bad("'ambient' hypotheses are currently supported only on sparse studies")
         lean = meta.get("lean")
         if lean is not None:
             from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
@@ -1350,7 +1355,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
                               _str(meta, "top_space", required=sparse is None), body, path, lean, _references(meta), lean_name, in_progress,
                               order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"),
-                              tuple(conditional), combine, sparse)
+                              tuple(conditional), combine, sparse, ambient)
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -3217,10 +3222,18 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     # slices
     for slid, s in c.slices.items():
         where = rel(s.path)
+        for pid in s.ambient:
+            if pid not in c.properties:
+                problems.append(f"{where}: unknown ambient property {pid!r}")
+        if len(set(s.ambient)) != len(s.ambient):
+            problems.append(f"{where}: repeated ambient property")
+        overlap = set(s.ambient) & set(s.properties)
+        if overlap:
+            problems.append(f"{where}: ambient property also listed in properties: {', '.join(sorted(overlap))}")
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
-            elif not c.properties[pid].main:
+            elif not c.properties[pid].main and not s.ambient:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")

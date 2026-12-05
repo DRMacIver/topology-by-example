@@ -110,7 +110,7 @@ class SparseStudy:
         return {word(w["pattern"]): w for w in self.manifest["witnesses"]}
 
 
-def load_sparse(root: Path, raw: dict, properties) -> SparseStudy:
+def load_sparse(root: Path, raw: dict, properties, ambient=()) -> SparseStudy:
     """Load one generated manifest, rejecting path escapes and malformed table schemas."""
     if (not isinstance(raw, dict)
             or set(raw) - {"certificate", "conditional_recipes", "allow_unresolved"}
@@ -129,7 +129,7 @@ def load_sparse(root: Path, raw: dict, properties) -> SparseStudy:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise ValueError(f"cannot load sparse certificate {rel}: {exc}") from exc
-    validate_manifest(manifest, properties)
+    validate_manifest(manifest, properties, ambient)
     conditional = raw.get("conditional_recipes", [])
     if not isinstance(conditional, list):
         raise ValueError("sparse conditional_recipes must be a list")
@@ -145,12 +145,18 @@ def load_sparse(root: Path, raw: dict, properties) -> SparseStudy:
     return SparseStudy(path, manifest, tuple(entries), allow_unresolved)
 
 
-def validate_manifest(m: dict, properties) -> None:
+def validate_manifest(m: dict, properties, ambient=()) -> None:
     from .content import LEAN_NAME_RE
     if not isinstance(m, dict) or m.get("format") != FORMAT:
         raise ValueError("unrecognised sparse certificate format")
     if m.get("properties") != list(properties) or not properties or len(set(properties)) != len(properties):
         raise ValueError("sparse certificate property order differs from the study")
+    m_ambient = m.get("ambient", [])
+    if (not isinstance(m_ambient, list) or any(not isinstance(p, str) or not p for p in m_ambient)
+            or len(set(m_ambient)) != len(m_ambient) or set(m_ambient) & set(properties)):
+        raise ValueError("sparse certificate ambient properties are malformed")
+    if m_ambient != list(ambient):
+        raise ValueError("sparse certificate ambient properties differ from the study")
     n = len(properties)
     def pattern(p):
         return isinstance(p, str) and len(p) == n and not set(p) - {"0", "1"}
@@ -213,7 +219,7 @@ def selected_inventory(manifest: dict) -> dict:
     if (not isinstance(manifest, dict) or not isinstance(manifest.get("properties"), list)
             or any(not isinstance(p, str) or not p for p in manifest["properties"])):
         raise ValueError("sparse certificate properties must be a list of property ids")
-    validate_manifest(manifest, manifest["properties"])
+    validate_manifest(manifest, manifest["properties"], manifest.get("ambient", ()))
     return {"properties": list(manifest["properties"]),
             "rows": [{"pattern": w["pattern"], "verified_witnesses": [w["recipe"]]}
                      for w in sorted(manifest["witnesses"], key=lambda w: w["proof_index"])]}
@@ -231,8 +237,10 @@ def regenerate_bundle(content, manifest: dict, *, generate):
     inventory = selected_inventory(manifest)
     if "import_plan" in manifest and not isinstance(manifest["import_plan"], dict):
         raise ValueError("sparse certificate import_plan must be a bundle import plan")
-    return generate(content, inventory["properties"], inventory,
-                    module_prefix=manifest["module_prefix"], import_plan=manifest.get("import_plan"))
+    kwargs = {"module_prefix": manifest["module_prefix"], "import_plan": manifest.get("import_plan")}
+    if manifest.get("ambient"):
+        kwargs["ambient"] = manifest["ambient"]
+    return generate(content, inventory["properties"], inventory, **kwargs)
 
 
 def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
@@ -254,7 +262,7 @@ def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
     return problems
 
 
-def recipe_pattern(c, properties, recipe: str, axioms=()) -> tuple[int, Any]:
+def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[int, Any]:
     from .content import parse_expr, evaluate, consistency_covered
     from .recipe_validation import validate_recipe
     expression = parse_expr(recipe)
@@ -268,6 +276,10 @@ def recipe_pattern(c, properties, recipe: str, axioms=()) -> tuple[int, Any]:
     row = evaluate(c, expression, tuple(axioms))
     if row.contradictions:
         raise ValueError("contradictory sparse witness recipe")
+    for ap in ambient:
+        ad = row.derivations.get(ap)
+        if ad is None or ad.status != "lean" or not ad.value:
+            raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
     values = [row.derivations.get(p) for p in properties]
     if any(d is None or d.status != "lean" for d in values):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
@@ -278,7 +290,7 @@ def conditional_witnesses(c, s) -> dict[int, list]:
     from .slices import Witness
     out = {}
     for entry in s.sparse.conditional_recipes:
-        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
         out.setdefault(row, []).append(Witness(expression, entry.axioms))
     return out
 
@@ -301,7 +313,7 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
     witness = witnesses.get(row)
     if witness is not None:
         from .content import parse_expr
-        if not checked and recipe_pattern(c, s.properties, witness["recipe"])[0] != row:
+        if not checked and recipe_pattern(c, s.properties, witness["recipe"], ambient=s.ambient)[0] != row:
             raise ValueError("sparse witness pattern does not match its recipe")
         return Witness(parse_expr(witness["recipe"]))
     conditional = (conditional_witnesses(c, s) if conditional is None else conditional).get(row, [])
@@ -324,7 +336,7 @@ def check_sparse(c, s):
         problems.append("sparse candidate coverage is not yet formalised")
     for row, witness in witnesses.items():
         try:
-            actual, _ = recipe_pattern(c, s.properties, witness["recipe"])
+            actual, _ = recipe_pattern(c, s.properties, witness["recipe"], ambient=s.ambient)
             if actual != row:
                 raise ValueError("sparse witness pattern does not match its recipe")
         except (ValueError, KeyError) as exc:
@@ -405,7 +417,7 @@ def sparse_status(c, s, report) -> dict:
     contexts = {}
     for entry in s.sparse.conditional_recipes:
         try:
-            row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+            row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
         except (ValueError, KeyError):
             # The report retains the diagnostic; invalid recipes grant no coverage.
             continue
@@ -464,10 +476,13 @@ def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
         return {"slice": s.id, "source": "pi-base", "kind": kind, "subject": s.id,
                 "ours": ours, "theirs": theirs}
     literals = [c.properties[p].pibase_literal for p in s.properties]
-    if any(x is None for x in literals):
+    ambient_literals = [c.properties[p].pibase_literal for p in s.ambient]
+    if any(x is None for x in literals) or any(x is None for x in ambient_literals):
         return [diff("columns", "all properties", "some property has no pi-base cross-id")]
     theory = Theory(refs.pibase.theorem_list())
     try:
+        for p, v in ambient_literals:
+            theory.solver.add_clause([theory.lit(Atom(p, v))])
         coords = [theory.lit(Atom(p, v)) for p, v in literals]
         for v in coords:
             theory.solver.add_clause([v, -v])
@@ -573,7 +588,7 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
         extra_space_mods: set[str] = set()
         for i, entry in buckets[shard_idx]:
             scratch = c.scratch_copy()
-            row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+            row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
             for sp_id in expr_spaces(expr):
                 sp = c.spaces[sp_id]
                 if sp.lean and sp.lean.get("module"):
@@ -589,12 +604,15 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
             )
             index_to_info[i] = (shard_mod, qualified_typ)
             pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool, term_mode=True)
+            amb_names = [pr.prove(sid, pid) for pid in s.ambient]
             names = [pr.prove(sid, pid) for pid in s.properties]
             shared_rules.update(pr.rules)
             hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
-            terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
-            conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
-            result = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
+            all_terms = ([_lit(c, pid, True, typ) for pid in s.ambient]
+                         + [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)])
+            all_names = amb_names + names
+            conjunction = ' ∧ '.join('(' + t + ')' for t in all_terms)
+            result = all_names[0] if len(all_names) == 1 else '⟨' + ', '.join(all_names) + '⟩'
             lines += [f'namespace conditionalProof{i}']
             for declaration in pr.declarations:
                 lines += ['@[nolint unusedArguments]', *[ln.rstrip() for ln in declaration.splitlines()]]
@@ -696,12 +714,22 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     lines += [f'example : Fin {k} → Fin {n} → Bool := {d["candidates"]}',
               f'example : Fin {w} → Fin {n} → Bool := {d["witness_rows"]}',
               f'example : (Fin {n} → Bool) → TopologyByExample.Slices.Sparse.Outcome {w} {k} := {d["classify"]}']
+    ambient = tuple(s.ambient)
+    amb_binders = ''.join(f' (h_amb_{i} : {_expr(c, pid, "X")})' for i, pid in enumerate(ambient))
+    amb_args = ''.join(f' h_amb_{i}' for i in range(len(ambient)))
     for i, pid in enumerate(s.properties):
         lines += [f'example (X : Type u) [TopologicalSpace X] :',
                   f'    {d["row"]} X ⟨{i}, by decide⟩ =',
                   f'      @decide ({_expr(c, pid, "X")}) (Classical.propDecidable _) := rfl']
-    lines += [f'example : {d["realised"]} =',
-              f'    {{r : Fin {n} → Bool | ∃ X : Type, ∃ t : TopologicalSpace X, @{d["row"]} X t = r}} := rfl']
+    if ambient:
+        amb_decl = m['module_prefix'] + '.Witnesses.ambient'
+        amb_prop = ' ∧ '.join(f'({_expr(c, pid, "X")})' for pid in ambient)
+        lines += [f'example (X : Type u) [TopologicalSpace X] : {amb_decl} X = ({amb_prop}) := rfl',
+                  f'example : {d["realised"]} =',
+                  f'    {{r : Fin {n} → Bool | ∃ X : Type, ∃ t : TopologicalSpace X, @{amb_decl} X t ∧ @{d["row"]} X t = r}} := rfl']
+    else:
+        lines += [f'example : {d["realised"]} =',
+                  f'    {{r : Fin {n} → Bool | ∃ X : Type, ∃ t : TopologicalSpace X, @{d["row"]} X t = r}} := rfl']
     for i, pattern in enumerate(m['candidate_patterns']):
         lines += [f'example : {d["candidates"]} ⟨{i}, by decide⟩ =',
                   f'    (fun j : Fin {n} ↦ ({word(pattern)} : Nat).testBit j.val) := rfl']
@@ -716,17 +744,18 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
               f'example (r : Fin {n} → Bool) :',
               f'    TopologyByExample.Slices.Sparse.Outcome.Correct {d["realised"]}',
               f'      {d["witness_rows"]} {d["candidates"]} r ({d["classify"]} r) := {proof["correctness"]} r',
-              f'example (X : Type u) [TopologicalSpace X] :',
-              f'    ∃ i, {d["row"]} X = {d["candidates"]} i := {proof["coverage"]} X',
+              f'example (X : Type u) [TopologicalSpace X]{amb_binders} :',
+              f'    ∃ i, {d["row"]} X = {d["candidates"]} i := {proof["coverage"]} X{amb_args}',
               f'example : {d["realised"]}.ncard ∈ Set.Icc {w} {k} := {proof["bounds"]}']
     lines += [f'assert_standard_axioms {proof[key]}' for key in ('correctness', 'coverage', 'bounds')]
     if conditional_shard_map:
         for i, entry in enumerate(s.sparse.conditional_recipes):
-            row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+            row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
             shard_mod, typ = conditional_shard_map[i]
             hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
             args = ' '.join(f'branchAxiom{j}' for j in range(1, len(entry.axioms) + 1))
-            terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
+            terms = ([_lit(c, pid, True, typ) for pid in s.ambient]
+                     + [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)])
             conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
             lines += [
                 f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
@@ -738,18 +767,21 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     conditional, rules, logic_pool = [], set(), {}
     for i, entry in enumerate(s.sparse.conditional_recipes):
         scratch = c.scratch_copy()
-        row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+        row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
         sid = register_recipe(scratch, expr)
         conditional += _required_context(scratch, [sid], entry.axioms,
                                          name_prefix=f'conditional{i}_')
         typ = scratch.spaces[sid].lean['type']
         pr = SharedProof(scratch, entry.axioms, logic_pool=logic_pool)
+        amb_names = [pr.prove(sid, pid) for pid in s.ambient]
         names = [pr.prove(sid, pid) for pid in s.properties]
         rules.update(pr.rules)
         hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
-        terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
+        terms = ([_lit(c, pid, True, typ) for pid in s.ambient]
+                 + [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)])
+        all_names = amb_names + names
         conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
-        result = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
+        result = all_names[0] if len(all_names) == 1 else '⟨' + ', '.join(all_names) + '⟩'
         conditional += [f'namespace conditionalProof{i}']
         for declaration in pr.declarations:
             conditional += ['set_option maxHeartbeats 800000 in',

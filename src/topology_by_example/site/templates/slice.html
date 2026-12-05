@@ -11,6 +11,8 @@
 {% if mono.status != "series" %}<p class="study-status">This is an unnumbered work-in-progress monograph. Its scope and structure are expected to change, and it may be split, merged, or retired rather than graduating directly into a numbered volume.</p>{% endif %}
 {% endif %}
 
+{% if s.ambient %}<p class="ambient-note"><strong>Ambient hypotheses:</strong> every space in this monograph is assumed to be {% for ap in s.ambient %}{{ site.link("property", ap, root) }}{% if not loop.last %}{% if loop.revindex == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}.</p>{% endif %}
+
 <section aria-labelledby="intro-h">
   <h2 id="intro-h" class="sr-only">Introduction</h2>
   {{ site.body(s.body, s.path, root, shift=0) }}

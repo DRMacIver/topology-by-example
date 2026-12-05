@@ -241,7 +241,7 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
     )
 
 
-def canonical_certificate(content, properties, *, node_limit=300000, candidate_limit=100000):
+def canonical_certificate(content, properties, *, ambient=(), node_limit=300000, candidate_limit=100000):
     theory = Theory(content)
     try:
         clauses, origins = [], []
@@ -258,7 +258,13 @@ def canonical_certificate(content, properties, *, node_limit=300000, candidate_l
                 if p in content.properties:
                     clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
                     origins.append("condition:" + cond.id + ":" + p)
-        return build_certificate(
+        ambient_list = list(ambient)
+        for p in properties:
+            theory._v(p)
+        for p in ambient_list:
+            clauses.append([theory._lit(p, True)])
+            origins.append("ambient:" + p)
+        cert = build_certificate(
             list(theory.var),
             [theory.var[p] - 1 for p in properties],
             clauses,
@@ -266,6 +272,9 @@ def canonical_certificate(content, properties, *, node_limit=300000, candidate_l
             node_limit=node_limit,
             candidate_limit=candidate_limit,
         )
+        if ambient_list:
+            cert["ambient"] = ambient_list
+        return cert
     finally:
         theory.close()
 
@@ -315,8 +324,24 @@ def render_topology(c, d):
     )
     s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
     s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
+    ambient = list(d.get("ambient", ()))
+    amb_binders = "".join(f" (h_amb_{k} : {_expr(c, ap, 'X')})" for k, ap in enumerate(ambient))
+    amb_args = "".join(f" h_amb_{k}" for k in range(len(ambient)))
+    amb_index = {ap: k for k, ap in enumerate(ambient)}
     fin = lambda i: f"⟨{i}, of_decide_eq_true rfl⟩"
     for j, origin in enumerate(d["origins"]):
+        if origin.startswith("ambient:"):
+            ap = origin.split(":", 1)[1]
+            k = amb_index[ap]
+            cl = (
+                "["
+                + ", ".join(
+                    f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in d["clauses"][j]
+                )
+                + "]"
+            )
+            s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X]{amb_binders} : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'h_amb_{k}')}\n"
+            continue
         if origin.startswith("condition:"):
             _, cid, p = origin.split(":")
             cond = c.conditions[cid]
@@ -393,9 +418,10 @@ def render_topology(c, d):
                 f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
                 f"{lower or '(Nat.zero_le _)'})"
             )
+            call_args = f"X{amb_args}" if d["origins"][lo].startswith("ambient:") else "X"
             return (
                 f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
-                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} X)"
+                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} {call_args})"
             )
         mid = lo + (hi - lo) // 2
         h = f"h{depth}"
@@ -405,11 +431,11 @@ def render_topology(c, d):
         )
 
     s += (
-        "theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
+        f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
         + _satisfies_tree(0, len(d["clauses"]), None, None, 0)
         + "\n"
     )
-    s += "theorem topology_coverage (X : Type u) [TopologicalSpace X] : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X)\n"
+    s += f"theorem topology_coverage (X : Type u) [TopologicalSpace X]{amb_binders} : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X{amb_args})\n"
     return s
 
 

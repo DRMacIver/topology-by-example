@@ -33,6 +33,7 @@ from study_witness_certificate import (
 from study_import_plan import SourceParts, ImportSpec, select_import_plan, imports_from_plan, require_modules
 from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 from topology_by_example.content import load_content
+from topology_by_example.content_lean import _expr
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import (
     FORMAT, SOURCE_NAMES, bundle_source_names, input_digest, is_bundle_source_name,
@@ -49,7 +50,25 @@ COMPILER_OPTIONS = ["--error=warning", "-Dpp.unicode.fun=true", "-DautoImplicit=
                     "-Dweak.linter.mathlibStandardSet=true"]
 
 
-def render_classification_parts(n, m, k):
+def render_classification_parts(n, m, k, *, ambient=(), content=None):
+    ambient = tuple(ambient)
+    amb_binders = "".join(f" (h_amb_{i} : {_expr(content, pid, 'X')})" for i, pid in enumerate(ambient))
+    amb_args = "".join(f" h_amb_{i}" for i in range(len(ambient)))
+    if ambient:
+        amb_pat = "h_amb_0" if len(ambient) == 1 else "⟨" + ", ".join(f"h_amb_{i}" for i in range(len(ambient))) + "⟩"
+        cover_body = (
+            f"  obtain ⟨X, t, {amb_pat}, hx⟩ := hr\n"
+            "  let : TopologicalSpace X := t\n"
+            f"  obtain ⟨i, hi⟩ := SparseStudyCertificate.topology_coverage X{amb_args}\n"
+            "  exact ⟨i, hx.symm.trans ((row_agreement X).trans hi)⟩"
+        )
+    else:
+        cover_body = (
+            "  obtain ⟨X, t, hx⟩ := hr\n"
+            "  let : TopologicalSpace X := t\n"
+            "  obtain ⟨i, hi⟩ := SparseStudyCertificate.topology_coverage X\n"
+            "  exact ⟨i, hx.symm.trans ((row_agreement X).trans hi)⟩"
+        )
     preamble = """/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -75,17 +94,14 @@ theorem row_agreement (X : Type u) [TopologicalSpace X] :
   funext i
   fin_cases i <;> rfl
 
-theorem topology_cover (X : Type u) [TopologicalSpace X] :
+theorem topology_cover (X : Type u) [TopologicalSpace X]{amb_binders} :
     ∃ i, StudyWitnessCertificate.studyRow X = SparseStudyCertificate.candidates i := by
-  obtain ⟨i, hi⟩ := SparseStudyCertificate.topology_coverage X
+  obtain ⟨i, hi⟩ := SparseStudyCertificate.topology_coverage X{amb_args}
   exact ⟨i, (row_agreement X).trans hi⟩
 
 theorem cover (r : Fin {n} → Bool) (hr : r ∈ StudyWitnessCertificate.realisedRows) :
     ∃ i, r = SparseStudyCertificate.candidates i := by
-  obtain ⟨X, t, hx⟩ := hr
-  let : TopologicalSpace X := t
-  obtain ⟨i, hi⟩ := SparseStudyCertificate.topology_coverage X
-  exact ⟨i, hx.symm.trans ((row_agreement X).trans hi)⟩
+{cover_body}
 
 theorem upper_bound : StudyWitnessCertificate.realisedRows.ncard ≤ {k} :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ SparseStudyCertificate.candidates cover
@@ -109,27 +125,28 @@ end StudyClassification
 """))
 
 
-def render_classification(n, m, k):
-    return render_classification_parts(n, m, k).render()
+def render_classification(n, m, k, *, ambient=(), content=None):
+    return render_classification_parts(n, m, k, ambient=ambient, content=content).render()
 
 
 def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy",
-             stable_imports=False, import_plan=None):
+             stable_imports=False, import_plan=None, ambient=()):
+    ambient = list(ambient)
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", module_prefix):
         raise ValueError("module_prefix must be a dotted Lean module name")
     if inventory["properties"] != properties:
         raise ValueError("inventory property order differs from the study")
-    data = canonical_certificate(content, properties)
+    data = canonical_certificate(content, properties, ambient=ambient)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
     candidate_parts = render_complete_parts(content, data, topology=True, minimal_imports=sharded)
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
-            content, inventory, shard_count=WITNESS_SHARD_COUNT
+            content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient
         )
     else:
-        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True)
+        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True, ambient=ambient)
         witness_parts_map = {"AllWitnessRows.lean": witness_parts}
     if not witnesses:
         raise ValueError("classification bundle requires at least one witnessed row")
@@ -140,7 +157,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         "CandidateCoverage.lean": candidate_parts,
         **witness_parts_map,
         "StudyClassification.lean": render_classification_parts(
-            len(properties), len(witnesses), len(data["patterns"])
+            len(properties), len(witnesses), len(data["patterns"]), ambient=ambient, content=content
         ),
     }
     # Every bundle has its own import path and namespace. The underlying generators
@@ -221,6 +238,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             for name, source in sources.items()
         },
     }
+    if ambient:
+        manifest["ambient"] = ambient
     if stable_imports:
         manifest["import_plan"] = {"format": 1, "modules": plans}
     return sources, manifest
@@ -632,7 +651,9 @@ def main():
     mode.add_argument("--check", action="store_true", help="Check generated source/manifest freshness without compiling")
     mode.add_argument("--verify", action="store_true", help="Check freshness and compile the bundle, reusing exact successful evidence")
     args = parser.parse_args()
-    properties = yaml.safe_load(args.spec.read_text())["properties"]
+    spec = yaml.safe_load(args.spec.read_text())
+    properties = spec["properties"]
+    ambient = list(spec.get("ambient") or ())
     content = load_content(args.content) if args.content else load_content()
     plan = json.loads(args.import_plan.read_text()) if args.import_plan else None
     if plan is not None and "import_plan" in plan:
@@ -640,6 +661,7 @@ def main():
     sources, manifest = generate(
         content, properties, json.loads(args.inventory.read_text()),
         module_prefix=args.module_prefix, stable_imports=args.stable_imports, import_plan=plan,
+        ambient=ambient,
     )
     if args.manifest_output is not None:
         if args.check or args.verify:
