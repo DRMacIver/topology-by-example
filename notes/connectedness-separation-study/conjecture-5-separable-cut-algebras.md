@@ -453,5 +453,105 @@ This still leaves the non-locally-compact Polish endpoint case. Both this
 argument and §9 received independent mathematical review and remain
 informal proofs.
 
+## 11. A Polish dispersion-point puncture without a countable clopen π-base
+
+The failure of a countable clopen π-base is a real possibility, even for
+the puncture of a Polish dispersion-point space. In this section a
+*clopen π-base* means a family of nonempty clopen sets such that every
+nonempty clopen set contains a member of the family. This is a requirement
+on the clopen algebra, not a claim that the ordinary topology lacks a
+countable base.
+
+Use the unthinned Polish totally disconnected seed Z over the compact
+Cantor base C from the [countable-carrier note](conjecture-5-countable-carriers.md).
+Write p:Z→C for its exact clopen reflection and S for its closed discrete
+boundary ports. The coordinates p(S) are dense in C. Deleting S preserves
+the exact clopen reflection onto all of C, since the upper fibers remain.
+The upper domain also contains a compact section of p.
+
+Choose an upper root r and countably many upper child ports F={f_j},
+disjoint from S and r, whose coordinates are dense in C. The upper fibers
+are unbounded, so the f_j can be chosen at heights tending to infinity.
+Then S∪F∪{r} is closed discrete. Normalize a compatible complete seed
+metric to be bounded by one and to put any two distinct members of this
+set at distance one. Every nonempty clopen in either Z or Z∖S meets F.
+
+Take copies of this marked seed indexed by the finite sequences of natural
+numbers. Identify the root of each child copy with its corresponding child
+port in the parent copy. Use the ordinary shortest-chain tree metric,
+without adding shortcuts between unrelated core points. Each piece remains
+isometric and each glue point belongs to exactly two pieces. Distinct glue
+points are at distance at least one. As before, a Cauchy sequence either
+approaches one glue point or eventually stays in one complete piece. The
+space T is therefore Polish. The closed piece cover is locally finite:
+off the glue set a small ball stays in one piece, and at a glue point a
+ball of radius less than one sees only its two incident pieces.
+
+Retract T onto any one piece by collapsing every other tree branch to its
+attachment point in that piece. The retractions are continuous and separate
+every pair of distinct points. Each target piece is totally disconnected,
+so T is totally disconnected. Its countable closed discrete glue set meets
+every nonempty clopen: restricting to a piece and using its child ports
+finds a glue point of that color. In particular this is another Polish
+clopen-transversal example.
+
+Let S_T be the union of the boundary ports S in all the pieces, and put
+Y=T∖S_T. The set S_T is closed and one-separated. The space Y is Polish and
+totally disconnected. Its remaining pieces still have exact clopen
+reflection onto C, and their roots and child ports remain. We show that
+neither T nor Y has a countable clopen π-base.
+
+Every nonempty global clopen meets pieces at arbitrarily large depths.
+Indeed, its nonempty restriction to a piece meets a child port, hence has
+nonempty restriction to that child, and the argument repeats. Given a
+countable family H_n of nonempty global clopens, choose for each n a piece
+at depth at least n+1 whose intersection with H_n is nonempty. In its
+Cantor reflection choose a nonempty clopen patch lying in H_n and avoiding
+the coordinate of the piece's root, where it attaches to its parent.
+This is possible because C has no
+isolated points.
+
+Extend the patch to a global clopen by giving value one throughout each
+descendant subtree attached at a child port in the patch, and zero
+elsewhere. Values agree at all glue points. Local finiteness of the piece
+cover makes this piecewise coloring continuous. Intersect this global
+clopen with H_n to obtain a nonempty clopen W_n⊂H_n supported entirely at
+depth at least n+1.
+
+In the original tree metric, reaching a piece at depth d from the global
+root costs at least d: each passage from a piece root to a child port costs
+one. Consequently the W_n escape every bounded ball and form a locally
+finite family. Their union is clopen and misses the global root. Its
+complement is therefore a nonempty clopen containing no H_n as a subset,
+since each H_n meets W_n. This defeats every countable proposed clopen
+π-base. The same argument applies to Y, using the surviving reflection
+after deletion of the boundary ports.
+
+Finally collapse S_T to one point a. The usual shortcut metric gives a
+Polish quotient X, whose complement of a is homeomorphic to Y. The set
+S_T meets every nonempty clopen of T: a nonempty piece restriction has a
+nonempty clopen image in C, which meets the dense boundary coordinates.
+Thus the quotient is connected. Since Y is totally disconnected, a is
+a dispersion point, and X is biconnected. Its puncture has no countable
+clopen π-base by the preceding argument. After this collapse the metric
+has new shortcuts; the depth argument is used on T and Y, and the result
+is transferred through the puncture homeomorphism.
+
+There is a further useful distinction. Both C_k(T,{0,1}) and C_k(Y,{0,1})
+are Polish groups despite this failure of a countable clopen π-base.
+Every compact set meets only finitely many pieces, by their local
+finiteness. On each piece the binary function group is countable discrete:
+functions factor through the compact Cantor base, and its compact section
+tests equality of the whole function. Compatible choices in the countable
+product of these discrete groups form a closed subgroup. They glue to
+exactly the global continuous functions, and the finite-piece property of
+compact sets identifies this product topology with the compact-open
+topology. Thus a Polish function group does not itself supply a countable
+clopen π-base either.
+
+Both the tree construction and its dispersion-point extension received
+independent mathematical review. They are not a counterexample to the main
+conjecture: the final connected space explicitly has a dispersion point.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -980,6 +980,91 @@ disjoint countable cores. Its use of a pseudointersection is what justifies
 the least-hull step; mere pointwise countability of component-separation
 ranks supplies no replacement for that hypothesis.
 
+## 20. Clopen subsets give closed connected subspaces in the exact form
+
+Assume the exact restoration conclusion of §19: Z is Polish and
+biconnected, E is a closed discrete countable dispersion set, V is a free
+ultrafilter on E, and, with T=Z∖E,
+
+    T∪A is connected without a dispersion point when A∈V,
+    T∪A is totally disconnected when A∉V.
+
+The conclusions below do not require that V be a P-point.
+
+> For every nonempty proper clopen H⊂T, its closure in Z is a proper
+> closed nondegenerate connected Polish subspace without a dispersion
+> point. It retains the exact restoration rule on E∩closure_Z(H).
+
+First, every nondegenerate connected subset C⊂Z has V-large E-trace:
+otherwise it lies in the totally disconnected restoration T∪(C∩E).
+Hence every finite family of nondegenerate connected subsets has an
+infinite common trace on E. As in §17, this excludes every nondegenerate
+connected subspace with a dispersion point: its two connected arms would
+intersect only at that point.
+
+For a nonempty proper clopen H⊂T put
+
+    S_H = closure_Z(H) ∩ closure_Z(T∖H),
+    E_H = E ∩ closure_Z(H).
+
+The closed separator S_H lies in E. Its complement is disconnected, so
+exact restoration implies S_H∈V. Thus E_H∈V as well. Since H is closed in
+T, its ambient closure is exactly H∪E_H.
+
+Let A⊂E_H be V-large. The subspace P=H∪A is closed in the connected
+restoration Y_A=T∪A, and H is dense in P. Suppose P had a nontrivial
+clopen partition P_0,P_1. Relabel the two parts so that B=P_0∩A is
+V-large. Both parts meet H because H is dense in P. In the connected
+restoration Y_B, the set
+
+    P_1∩Y_B = P_1∩H
+
+is nonempty and proper. It is closed because P_1 is closed in P and P
+is closed in Y_A. It is open because P_1 is relatively open in P and H
+is open in Y_A. This contradiction proves that H∪A is connected. It has
+no dispersion point by the preceding trace argument. For V-small A,
+the subspace H∪A is totally disconnected because it lies in Y_A.
+
+Taking A=E_H proves the claim. The closure is proper because it misses
+the nonempty ambient-open set T∖H. It is Polish because it is closed
+in Z, and E_H remains closed discrete. The restricted ultrafilter retains
+exact restoration; if V was a P-point, its restriction still is one.
+
+There is also a precise obstruction to a countable refinement of clopen
+sets. The supports S_H form a cofinal base for V under inclusion. Indeed,
+if B∈V, the small restoration Z∖B is nontrivial and totally disconnected.
+A nontrivial clopen partition of it restricts nontrivially to the dense
+T, and the resulting boundary support S_H is contained in B.
+
+Consequently Clop(T) cannot have a countable algebraic π-base: a countable
+family of nonempty clopens H_n such that every nonempty clopen contains
+one of them. Discard T itself from such a proposed family. For each
+nontrivial clopen H, choose H_n⊂H and H_m⊂T∖H. Then
+
+    S_(H_n) ∩ S_(H_m) ⊂ S_H.
+
+All these pairwise intersections are V-large. Cofinality of the S_H would
+therefore give V a countable base, impossible for a free ultrafilter on
+a countable set. One can see the last fact by choosing distinct points
+from successive finite intersections of a proposed base and splitting
+that sequence into two colors; every base member meets both colors,
+so neither color can contain a base member.
+
+Polishness alone does not provide the missing algebraic π-base. The
+[tree construction in §11 of the cut-algebra note](conjecture-5-separable-cut-algebras.md#11-a-polish-dispersion-point-puncture-without-a-countable-clopen-π-base)
+gives a totally disconnected Polish space without one, even as the
+puncture of a Polish dispersion-point space. That construction has been
+rechecked against this exact definition.
+
+The closed-subspace and boundary-support arguments have received
+independent mathematical checks and remain informal. They give proper
+closed connected subspaces on both sides of every clopen partition of T,
+but not connectedness of a countable intersection of such subspaces.
+A pseudointersection of their E-traces does not supply that conclusion:
+the subspaces also have different totally disconnected parts H, so the
+least-hull argument of §19 does not apply to them. The exact form and
+the main separable question remain unresolved.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
