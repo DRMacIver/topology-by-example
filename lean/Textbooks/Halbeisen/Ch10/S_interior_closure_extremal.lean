@@ -27,13 +27,13 @@ universe u
 /-- Halbeisen 10.S.interior_closure_extremal. The interior of a subset of a topological space is open, is
 contained in the subset, and contains every open subset of the subset. -/
 theorem interior_largest_open_subset {X : Type u} [TopologicalSpace X] (A : Set X) :
-    IsOpen (interior A) ∧ interior A ⊆ A ∧ ∀ O : Set X, IsOpen O → O ⊆ A → O ⊆ interior A := by
-  sorry
+    IsOpen (interior A) ∧ interior A ⊆ A ∧ ∀ O : Set X, IsOpen O → O ⊆ A → O ⊆ interior A :=
+  ⟨isOpen_interior, interior_subset, fun _ hO hOA => interior_maximal hOA hO⟩
 
 /-- Halbeisen 10.S.interior_closure_extremal. The closure of a subset of a topological space is closed,
 contains the subset, and is contained in every closed set that contains the subset. -/
 theorem closure_smallest_closed_superset {X : Type u} [TopologicalSpace X] (A : Set X) :
-    IsClosed (closure A) ∧ A ⊆ closure A ∧ ∀ C : Set X, IsClosed C → A ⊆ C → closure A ⊆ C := by
-  sorry
+    IsClosed (closure A) ∧ A ⊆ closure A ∧ ∀ C : Set X, IsClosed C → A ⊆ C → closure A ⊆ C :=
+  ⟨isClosed_closure, subset_closure, fun _ hC hAC => closure_minimal hAC hC⟩
 
 end Halbeisen

@@ -25,12 +25,17 @@ open Set
 /-- Halbeisen 9.S.almost_contained_examples. Every finite set of natural numbers is almost contained in the
 empty set, since the difference between it and the empty set is the set itself. -/
 theorem finite_almostSubset_empty : ∀ x : Set ℕ, x.Finite → AlmostSubset x ∅ := by
-  sorry
+  intro x hx
+  unfold AlmostSubset
+  rw [sdiff_empty]
+  exact hx
 
 /-- Halbeisen 9.S.almost_contained_examples. The whole set of natural numbers is almost contained in every
 co-finite set of natural numbers: whenever the complement of `y` is finite, the difference between `univ` and `y`
 is finite. -/
 theorem univ_almostSubset_of_cofinite : ∀ y : Set ℕ, (univ \ y).Finite → AlmostSubset univ y := by
-  sorry
+  intro y hy
+  unfold AlmostSubset
+  exact hy
 
 end Halbeisen

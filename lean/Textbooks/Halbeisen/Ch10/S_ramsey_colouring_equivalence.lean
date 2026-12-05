@@ -40,6 +40,42 @@ theorem colouring_no_homogeneous_iff_separating_set :
         ¬ ∃ H ∈ infSubsets (univ : Set ℕ), ∃ c : Fin 2, ∀ x ∈ infSubsets H, π x = c) ↔
       ∃ C ⊆ infSubsets (univ : Set ℕ), ∀ x ∈ infSubsets (univ : Set ℕ),
         ∃ y₀ ∈ infSubsets x, ∃ y₁ ∈ infSubsets x, y₀ ∉ C ∧ y₁ ∈ C := by
-  sorry
+  classical
+  constructor
+  · rintro ⟨π, hπ⟩
+    -- The family of infinite sets that the colouring sends to `1`.
+    refine ⟨{x | x ∈ infSubsets (univ : Set ℕ) ∧ π x = 1}, fun x hx => hx.1, ?_⟩
+    intro x hx
+    -- An infinite subset of `x` is infinite and contained in `ω`.
+    have hsub : ∀ y ∈ infSubsets x, y ∈ infSubsets (univ : Set ℕ) := fun y hy =>
+      (mem_infSubsets_nat _ _).2 ⟨Set.subset_univ _, ((mem_infSubsets_nat _ _).1 hy).2⟩
+    -- If every infinite subset of `x` is sent to `1`, then `x` is homogeneous for `π`.
+    have h0 : ∃ y₀ ∈ infSubsets x,
+        y₀ ∉ {y | y ∈ infSubsets (univ : Set ℕ) ∧ π y = 1} := by
+      by_contra hne
+      simp only [not_exists, not_and, not_not] at hne
+      exact hπ ⟨x, hx, 1, fun y hy => (hne y hy).2⟩
+    -- If every infinite subset of `x` is sent to a value other than `1`, then `x` is homogeneous.
+    have h1 : ∃ y₁ ∈ infSubsets x, y₁ ∈ {y | y ∈ infSubsets (univ : Set ℕ) ∧ π y = 1} := by
+      by_contra hne
+      simp only [not_exists, not_and] at hne
+      have key : ∀ v : Fin 2, v ≠ 1 → v = 0 := by decide
+      exact hπ ⟨x, hx, 0, fun y hy => key _ (fun h => hne y hy ⟨hsub y hy, h⟩)⟩
+    obtain ⟨y₀, hy₀, hy₀C⟩ := h0
+    obtain ⟨y₁, hy₁, hy₁C⟩ := h1
+    exact ⟨y₀, hy₀, y₁, hy₁, hy₀C, hy₁C⟩
+  · rintro ⟨C, -, hC⟩
+    -- The colouring that sends the members of `C` to `1` and everything else to `0`.
+    refine ⟨fun x => if x ∈ C then 1 else 0, ?_⟩
+    rintro ⟨H, hH, c, hc⟩
+    obtain ⟨y₀, hy₀, y₁, hy₁, hy₀C, hy₁C⟩ := hC H hH
+    have e0 : (0 : Fin 2) = c := by
+      rw [← hc y₀ hy₀]
+      simp [hy₀C]
+    have e1 : (1 : Fin 2) = c := by
+      rw [← hc y₁ hy₁]
+      simp [hy₁C]
+    -- Both values `0` and `1` would have to equal `c`.
+    exact (by decide : (0 : Fin 2) ≠ 1) (e0.trans e1.symm)
 
 end Halbeisen

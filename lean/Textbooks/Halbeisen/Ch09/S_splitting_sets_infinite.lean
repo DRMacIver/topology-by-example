@@ -27,6 +27,6 @@ open Set
 numbers, then the splitting set is itself infinite. -/
 theorem infinite_of_splits (x : Set ℕ) (y : Set ℕ) (hy : y ∈ infSubsets (Set.univ : Set ℕ))
     (hs : Splits x y) : x.Infinite := by
-  sorry
+  exact (fun _ => Set.Infinite.mono Set.inter_subset_right hs.1) hy
 
 end Halbeisen

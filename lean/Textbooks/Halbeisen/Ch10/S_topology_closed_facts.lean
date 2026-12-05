@@ -34,26 +34,26 @@ universe u
 /-- Halbeisen 10.S.topology_closed_facts. In a topological space, finitely many open sets have an open
 common intersection. -/
 theorem isOpen_sInter_of_finite_family {X : Type u} [TopologicalSpace X] (F : Set (Set X))
-    (hF : F.Finite) (hO : ∀ O ∈ F, IsOpen O) : IsOpen (⋂₀ F) := by
-  sorry
+    (hF : F.Finite) (hO : ∀ O ∈ F, IsOpen O) : IsOpen (⋂₀ F) :=
+  hF.isOpen_sInter hO
 
 /-- Halbeisen 10.S.topology_closed_facts. The union of any family of open sets of a topological space is
 open. -/
 theorem isOpen_sUnion_of_open_family {X : Type u} [TopologicalSpace X] (F : Set (Set X))
-    (hO : ∀ O ∈ F, IsOpen O) : IsOpen (⋃₀ F) := by
-  sorry
+    (hO : ∀ O ∈ F, IsOpen O) : IsOpen (⋃₀ F) :=
+  isOpen_sUnion hO
 
 /-- Halbeisen 10.S.topology_closed_facts. The intersection of any family of closed sets of a topological
 space is closed. -/
 theorem isClosed_sInter_of_closed_family {X : Type u} [TopologicalSpace X] (F : Set (Set X))
-    (hC : ∀ C ∈ F, IsClosed C) : IsClosed (⋂₀ F) := by
-  sorry
+    (hC : ∀ C ∈ F, IsClosed C) : IsClosed (⋂₀ F) :=
+  isClosed_sInter hC
 
 /-- Halbeisen 10.S.topology_closed_facts. The union of any finite family of closed sets of a topological
 space is closed. -/
 theorem isClosed_sUnion_of_finite_family {X : Type u} [TopologicalSpace X] (F : Set (Set X))
-    (hF : F.Finite) (hC : ∀ C ∈ F, IsClosed C) : IsClosed (⋃₀ F) := by
-  sorry
+    (hF : F.Finite) (hC : ∀ C ∈ F, IsClosed C) : IsClosed (⋃₀ F) :=
+  hF.isClosed_sUnion hC
 
 /-- Halbeisen 10.S.topology_closed_facts. From condition (O2): for an abstract family `𝒪` of subsets of a
 set `X` that contains the whole space (condition (O1), assumed here for the empty finite family) and is
@@ -62,6 +62,11 @@ closed under binary intersections (condition (O2)), the intersection of every fi
 theorem finite_sInter_mem_of_O1_O2 {X : Type u} (𝒪 : Set (Set X)) (hO1 : (univ : Set X) ∈ 𝒪)
     (hO2 : ∀ O₁ ∈ 𝒪, ∀ O₂ ∈ 𝒪, O₁ ∩ O₂ ∈ 𝒪) (F : Set (Set X)) (hF : F ⊆ 𝒪) (hfin : F.Finite) :
     ⋂₀ F ∈ 𝒪 := by
-  sorry
+  refine Set.Finite.induction_on (motive := fun s _ => s ⊆ 𝒪 → ⋂₀ s ∈ 𝒪) F hfin ?_ ?_ hF
+  · intro _
+    simpa using hO1
+  · intro a s _ hs ih hsub
+    rw [sInter_insert]
+    exact hO2 a (hsub (mem_insert a s)) (⋂₀ s) (ih (fun t ht => hsub (mem_insert_of_mem a ht)))
 
 end Halbeisen

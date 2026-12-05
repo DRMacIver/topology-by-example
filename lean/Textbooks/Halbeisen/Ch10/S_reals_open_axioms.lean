@@ -29,19 +29,19 @@ def realOpenFamily : Set (Set ℝ) := {O | IsOpenReal O}
 
 /-- Halbeisen 10.S.reals_open_axioms. Condition (O1): the empty set and the whole real line belong to the
 family of open subsets of the real line. -/
-theorem realOpenFamily_O1 : (∅ : Set ℝ) ∈ realOpenFamily ∧ (univ : Set ℝ) ∈ realOpenFamily := by
-  sorry
+theorem realOpenFamily_O1 : (∅ : Set ℝ) ∈ realOpenFamily ∧ (univ : Set ℝ) ∈ realOpenFamily :=
+  ⟨(isOpenReal_iff _).2 isOpen_empty, (isOpenReal_iff _).2 isOpen_univ⟩
 
 /-- Halbeisen 10.S.reals_open_axioms. Condition (O2): the intersection of two open subsets of the real line
 is open. -/
 theorem realOpenFamily_O2 :
-    ∀ O₁ ∈ realOpenFamily, ∀ O₂ ∈ realOpenFamily, O₁ ∩ O₂ ∈ realOpenFamily := by
-  sorry
+    ∀ O₁ ∈ realOpenFamily, ∀ O₂ ∈ realOpenFamily, O₁ ∩ O₂ ∈ realOpenFamily :=
+  fun _ h₁ _ h₂ => (isOpenReal_iff _).2 (((isOpenReal_iff _).1 h₁).inter ((isOpenReal_iff _).1 h₂))
 
 /-- Halbeisen 10.S.reals_open_axioms. Condition (O3): for every subfamily of the family of open subsets of
 the real line, the union of the subfamily is open. -/
 theorem realOpenFamily_O3 :
-    ∀ F : Set (Set ℝ), F ⊆ realOpenFamily → ⋃₀ F ∈ realOpenFamily := by
-  sorry
+    ∀ F : Set (Set ℝ), F ⊆ realOpenFamily → ⋃₀ F ∈ realOpenFamily :=
+  fun _ hF => (isOpenReal_iff _).2 (isOpen_sUnion fun O hO => (isOpenReal_iff O).1 (hF hO))
 
 end Halbeisen

@@ -26,31 +26,31 @@ open Set
 open scoped Cardinal
 
 /-- Halbeisen 9.S.dominating_well_defined. The whole space of functions `ω → ω` is a dominating family. -/
-theorem univ_isDominatingFamily : IsDominatingFamily (Set.univ : Set (ℕ → ℕ)) := by
-  sorry
+theorem univ_isDominatingFamily : IsDominatingFamily (Set.univ : Set (ℕ → ℕ)) :=
+  isDominatingFamily_univ
 
 /-- Halbeisen 9.S.dominating_well_defined. The whole space of functions `ω → ω` is unbounded. -/
-theorem univ_isUnboundedFamily : IsUnboundedFamily (Set.univ : Set (ℕ → ℕ)) := by
-  sorry
+theorem univ_isUnboundedFamily : IsUnboundedFamily (Set.univ : Set (ℕ → ℕ)) :=
+  isUnboundedFamily_univ
 
 /-- Halbeisen 9.S.dominating_well_defined. The dominating number is well-defined: some dominating family has
 cardinality `𝔡`. -/
 theorem dominatingNumber_well_defined :
-    ∃ D : Set (ℕ → ℕ), IsDominatingFamily D ∧ #D = dominatingNumber := by
-  sorry
+    ∃ D : Set (ℕ → ℕ), IsDominatingFamily D ∧ #D = dominatingNumber :=
+  dominatingNumber_exists_witness
 
 /-- Halbeisen 9.S.dominating_well_defined. The bounding number is well-defined: some unbounded family has
 cardinality `𝔟`. -/
 theorem boundingNumber_well_defined :
-    ∃ B : Set (ℕ → ℕ), IsUnboundedFamily B ∧ #B = boundingNumber := by
-  sorry
+    ∃ B : Set (ℕ → ℕ), IsUnboundedFamily B ∧ #B = boundingNumber :=
+  boundingNumber_exists_witness
 
 /-- Halbeisen 9.S.dominating_well_defined. The dominating number is at most the continuum. -/
-theorem dominating_number_le_continuum : dominatingNumber ≤ Cardinal.continuum := by
-  sorry
+theorem dominating_number_le_continuum : dominatingNumber ≤ Cardinal.continuum :=
+  dominatingNumber_le_continuum
 
 /-- Halbeisen 9.S.dominating_well_defined. The bounding number is at most the continuum. -/
-theorem bounding_number_le_continuum : boundingNumber ≤ Cardinal.continuum := by
-  sorry
+theorem bounding_number_le_continuum : boundingNumber ≤ Cardinal.continuum :=
+  boundingNumber_le_continuum
 
 end Halbeisen
