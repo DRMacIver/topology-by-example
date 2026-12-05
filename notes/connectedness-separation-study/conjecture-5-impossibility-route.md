@@ -892,6 +892,38 @@ The certificate argument and the bound have received independent
 mathematical checks. They are informal; neither component incidence nor
 the assignment of a maximal component has been shown Borel.
 
+The general Π¹₂ bound is sharp. Debs and Saint Raymond, *The descriptive
+complexity of connectedness in Polish spaces*, Fundamenta Mathematicae
+249 (2020), 261–286, prove Π¹₂-completeness for connected closed subspaces
+in Theorem 4.2 of the
+[author's paper](https://webusers.imj-prg.fr/~jean.saint-raymond/preprints/Connect.pdf).
+Their marked-pair construction also gives the following deduction about
+ordinary component membership, rather than arc or continuum membership.
+
+In that construction the parameter space B is compact and zero-dimensional,
+the joint membership set
+
+    Z = {(K,u) : K∈B and u∈Φ(K)}
+
+is Gδ in a compact metric product, and two fixed points v₀,v₁ belong to
+every fiber. Their membership in one component is equivalent to a
+Π¹₂-complete condition on K: positive fibers are connected, while a clopen
+partition of a negative fiber separates the marked points. See Lemma 3.6
+and Lemmas 4.5–4.6, on pages 6 and 8–9 of the author PDF. Every connected
+subset of Z lies in one parameter fiber. Hence
+K↦((K,v₀),(K,v₁)) continuously reduces that complete condition to component
+membership in the fixed Polish space Z. Together with the preceding upper
+bound, this makes the latter relation Π¹₂-complete. This fixed-space
+conclusion is a deduction from the explicit construction.
+
+Thus uniform Polishness alone cannot make component incidence analytic.
+The example does not decide our special family: every fiber contains two
+disjoint arcs, and some pairs of fibers have uncountable symmetric
+difference. Biconnectedness and the countable-deletion form remain essential
+possible sources of a stronger bound. This targeted source check and the
+fixed-space deduction are informal; no sharper complexity assertion about
+totally disconnected closed subspaces is inferred from them.
+
 ## 19. A pseudointersection controls one component limit
 
 There is a conditional way to make the closed-hull argument survive a
