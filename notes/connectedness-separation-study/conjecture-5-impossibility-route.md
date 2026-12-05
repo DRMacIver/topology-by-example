@@ -367,13 +367,104 @@ noncompact separator. For a closed discrete D, every relatively compact
 subset of D is finite, so this argument gives no extra reduction in that
 case.
 
+## 11. Compact-trace pruning for a closed countable core
+
+The compact-trace conclusion of §9 can be obtained without wideness after
+at most one puncture. Let D be a closed countable dispersion set in a
+metrizable biconnected space X without a dispersion point. There is a set
+F⊂D with at most one point such that, in X'=X∖F and D'=D∖F, every
+nondegenerate connected C⊂X' has noncompact closure of C∩D' in X'.
+
+For each nondegenerate connected C⊂X whose trace has compact closure, write
+K_C=closure_X(C∩D). These compact sets have the finite intersection property.
+To see this, take a nonempty finite family C_i and put
+
+    K = ⋃_i K_{C_i},       Y = (⋃_i C_i) ∪ K.
+
+Biconnectedness makes the C_i meet pairwise. Their union is connected, and
+adjoining K preserves connectedness because K lies in its closure. Thus Y
+is a nontrivial metrizable biconnected space. The set K is compact and
+countable, since D is closed and countable, and Y∖K⊂X∖D is totally
+disconnected.
+
+Every finite clopen partition of K has a cell which disperses Y. If Y has
+no dispersion point, iterate the established compact countable partition
+lemma. Otherwise its dispersion point belongs to K: the compact countable
+dispersion sets consisting of that point and K cannot be disjoint. Its
+partition cell then disperses Y.
+
+If ⋂_i K_{C_i} were empty, zero-dimensionality and compactness of K would
+give a finite clopen partition subordinate to the cover {K∖K_{C_i}}_i.
+A dispersion cell L would miss some K_{C_i}. Since
+C_i∩K⊂C_i∩D⊂K_{C_i}, it would miss the nondegenerate connected set C_i,
+a contradiction. This proves the finite intersection property.
+
+If the family is nonempty, compactness of one member therefore gives a
+point p belonging to every K_C. Delete p. A compact trace closure in the
+punctured space would embed as a compact, hence closed, subset of X missing
+p. It would equal the original ambient trace closure and contradict the
+choice of p. If the family was empty, no puncture is needed. The finite
+removal theorem preserves connectedness and absence of a dispersion point;
+Polishness is preserved when X is Polish.
+
+Consequently, for every compact K⊂X', the space (X'∖D')∪K is totally
+disconnected, and D'∖K remains a dispersion set. Compactness here is in the
+punctured space. When X is Polish, equip X' with a compatible complete metric.
+Every nondegenerate connected subspace has an infinite uniformly separated subset of its trace
+on D': otherwise that trace would be totally bounded and have compact
+closure. The separation scale may depend on the connected subspace.
+
+## 12. A controlled descent and its exact failure case
+
+After at most one puncture, a hypothetical candidate is locally totally
+disconnected. Indeed, there is at most one point every neighborhood of which
+contains a nondegenerate connected subset: disjoint neighborhoods of two
+such points would contradict biconnectedness. Delete that point if necessary,
+and use X for the resulting space.
+
+In any compatible complete metric on the resulting space, there is a
+positive lower bound on the diameters of all nondegenerate connected
+subsets. Otherwise take such sets C_n with diameters tending to zero and
+points x_n∈C_n. Pairwise intersections give
+d(x_n,x_m)≤diam(C_n)+diam(C_m), so x_n converges to some p. The sets C_n
+eventually lie in every neighborhood of p, contradicting a totally
+disconnected neighborhood there. Thus shrinking diameters cannot supply a
+connected limit in this problem.
+
+There is nevertheless a useful basis-guided closed descent. Enumerate a
+countable base B_n, start with C_0=X, and at stage n choose a closed
+nondegenerate connected subspace of C_n without a dispersion point which
+misses B_n whenever one exists. Otherwise retain C_n. Let K=⋂_n C_n.
+
+If K contains a nondegenerate connected subspace E without a dispersion
+point, its ambient closure must equal K. Otherwise some B_n meets K and
+misses closure(E); that closure was an admissible choice at stage n,
+contradicting the survival of K∩B_n. The same argument rules out every
+proper closed nondegenerate connected no-dispersion-point subspace of K. Hence K is an
+inclusion-minimal closed candidate, and §8 gives the widely connected
+reduction.
+
+Otherwise K is totally disconnected, or its unique possible nondegenerate
+component has a dispersion point p. In the latter case, delete p from the
+ambient space and every C_n. The finite removal theorem keeps the C_n
+connected and without dispersion points, and their intersection becomes
+totally disconnected. They remain closed in the punctured ambient space
+and Polish. This can be one additional puncture after the local reduction.
+
+Thus the closed-descent obstruction can be stated precisely as a decreasing
+sequence of closed nondegenerate connected Polish subspaces without dispersion points
+whose intersection is totally disconnected, possibly empty. This argument
+does not rule out such a sequence or produce two disjoint connected subsets.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
 been checked independently, as have the finite-change and conditional category
 arguments. The minimal-closed-subspace argument also received independent
 review. The widely connected branch and compact-closure deletion argument
-received independent mathematical and prose review as well. These are reductions of the impossibility
+received independent mathematical and prose review as well. The compact-trace
+pruning, uniform diameter bound and controlled descent also received independent
+mathematical and prose review. These are reductions of the impossibility
 problem; none is substituted for its unresolved conclusion.
 
 This note was written by Codex (OpenAI's AI model), working under the
