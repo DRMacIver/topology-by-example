@@ -456,6 +456,45 @@ sequence of closed nondegenerate connected Polish subspaces without dispersion p
 whose intersection is totally disconnected, possibly empty. This argument
 does not rule out such a sequence or produce two disjoint connected subsets.
 
+## 13. A closed core from a countable-to-one real map
+
+There is a stronger core theorem under an additional hypothesis:
+
+> If a biconnected metrizable space admits a continuous countable-to-one
+> real-valued map, it has a closed countable dispersion set.
+
+Neither completeness nor separability is needed for this implication. It
+does not establish that a hypothetical Polish counterexample admits such a
+map, or that its closed countable dispersion set is compact.
+
+Compose the map with a homeomorphism from the real line onto (-1,1), and
+write g for the resulting map. Every nondegenerate connected subset C has
+a nondegenerate interval image g(C): otherwise C would lie in a countable
+fiber, and countable metrizable spaces are totally disconnected. By
+biconnectedness, any two such subsets intersect, so their image intervals
+intersect as well.
+
+The closures of these intervals in [-1,1] are compact intervals. Pairwise
+intersection implies finite intersection for intervals, and compactness
+therefore gives a point c common to all these closures. Put
+
+    L = {c} ∪ {c + 1/n : n ≥ 1} ∪ {c - 1/n : n ≥ 1}.
+
+This is a closed countable subset of the real line. Every nondegenerate
+interval whose closure contains c meets L. If the interval contains c this
+is immediate; otherwise c is an endpoint, and sufficiently late terms of
+the appropriate one-sided sequence lie in the interval. This also covers
+c=1 or c=-1, when c itself is outside the range of g.
+
+Consequently D=g⁻¹(L) is closed and countable, and every nondegenerate
+connected subset meets D. Thus D is a dispersion set. Compactness of L
+does not imply compactness of its preimage D. If there are no nondegenerate
+connected subsets, the empty dispersion set suffices instead.
+
+This proof has received two independent mathematical checks. It remains
+informal. The general countable-to-one-map question and the existence of
+such a map on an arbitrary Polish candidate remain unresolved.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
