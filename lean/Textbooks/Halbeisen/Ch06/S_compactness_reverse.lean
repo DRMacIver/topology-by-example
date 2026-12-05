@@ -14,8 +14,8 @@ an arbitrary collection of propositional variables, so it is universe-polymorphi
 `Satisfiable`. The reading taken is this direction (satisfiable implies finitely satisfiable), since the book
 calls it the reverse implication of the theorem and the converse is the substantial part.
 
-No claim of the item is deferred, and no hypothesis is added. The proof is the restriction of a witnessing
-realisation to a subset, and is recorded in a later stage.
+No claim of the item is deferred, and no hypothesis is added. The proof takes the realisation witnessing
+satisfiability of the whole set and observes that it also satisfies every subset of that set.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -29,6 +29,7 @@ universe u
 finite subset `T` of `S` is satisfiable. -/
 theorem satisfiable_finite_subset_of_satisfiable {Λ : Type u} (S : Set (PropFormula Λ))
     (hS : Satisfiable S) : ∀ T : Set (PropFormula Λ), T ⊆ S → T.Finite → Satisfiable T := by
-  sorry
+  obtain ⟨f, hf⟩ := hS
+  exact fun T hTS _ => ⟨f, fun φ hφ => hf φ (hTS hφ)⟩
 
 end Halbeisen

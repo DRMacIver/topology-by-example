@@ -11,8 +11,9 @@ import Halbeisen.Glossary.Ch06
 The item notes that, in a commutative ring with an identity, every maximal ideal is prime, and leaves the
 verification to the reader. The ring is a Mathlib `CommRing`, which carries the identity; the two ring-ideal
 notions are the glossary's `IsMaximalRingIdeal` and `IsPrimeRingIdeal`, each of which includes the book's
-requirement that the ideal differ from the whole ring. The proof is left for a later stage. The item has no
-deferred parts and no degenerate-case hypothesis is added.
+requirement that the ideal differ from the whole ring. The proof passes through the glossary's bridge lemmas to
+Mathlib's maximal and prime ideals, where the implication is Mathlib's `Ideal.IsMaximal.isPrime`. The item has
+no deferred parts and no degenerate-case hypothesis is added.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -26,6 +27,7 @@ universe u
 ideal is a prime ring ideal. -/
 theorem maximal_ring_ideal_is_prime {R : Type u} [CommRing R] {I : Set R}
     (hI : IsMaximalRingIdeal I) : IsPrimeRingIdeal I := by
-  sorry
+  obtain ⟨J, hJ, rfl⟩ := (isMaximalRingIdeal_iff _).1 hI
+  exact (isPrimeRingIdeal_iff _).2 ⟨J, hJ.isPrime, rfl⟩
 
 end Halbeisen

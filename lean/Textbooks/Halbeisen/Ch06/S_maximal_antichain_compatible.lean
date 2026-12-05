@@ -32,6 +32,25 @@ then each point outside `A` is compatible with some point of `A`. -/
 theorem maximal_antichain_compatible {α : Type u} [PartialOrder α] {A : Set α}
     (hA : Halbeisen.IsMaximalForcingAntichain (· ≤ ·) A) :
     ∀ p : α, p ∉ A → ∃ q ∈ A, Halbeisen.Compatible (· ≤ ·) p q := by
-  sorry
+  intro p hp
+  by_contra hne
+  have hno : ∀ q ∈ A, ¬ Halbeisen.Compatible (· ≤ ·) p q := fun q hq h => hne ⟨q, hq, h⟩
+  unfold Halbeisen.IsMaximalForcingAntichain at hA
+  obtain ⟨hAanti, hmax⟩ := hA
+  -- Adding `p` to `A` keeps an antichain, since `p` is incompatible with every member of `A`.
+  have hB : Halbeisen.IsForcingAntichain (· ≤ ·) (insert p A) := by
+    intro x hx y hy hxy
+    rcases hx with rfl | hx <;> rcases hy with rfl | hy
+    · exact absurd rfl hxy
+    · exact hno y hy
+    · intro h
+      obtain ⟨r, h1, h2⟩ := h
+      exact hno x hx ⟨r, h2, h1⟩
+    · exact hAanti x hx y hy hxy
+  -- Maximality forces `insert p A = A`, so `p ∈ A`, a contradiction.
+  have hpA : insert p A = A := hmax (insert p A) hB (Set.subset_insert p A)
+  have hpmem : p ∈ insert p A := Set.mem_insert p A
+  rw [hpA] at hpmem
+  exact hp hpmem
 
 end Halbeisen

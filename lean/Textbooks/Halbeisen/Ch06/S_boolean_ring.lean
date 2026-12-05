@@ -18,7 +18,10 @@ The book's notion of ring is the usual one, so commutativity of the product is n
 it holds in `B`; the statement records only the ring laws.
 
 No hypothesis is added, and the item's own remark that every element is its own inverse (6.S.boolean_self_inverse)
-is not used. The proof is not formalized in this file.
+is not used. The proof takes each ring law from the corresponding standard identity for symmetric difference
+and meet in a Boolean algebra: associativity and commutativity of symmetric difference, the identities
+involving `⊥` and `⊤`, the self-difference giving the additive inverse, associativity of meet, and the two
+distributive laws of meet over symmetric difference.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -39,6 +42,9 @@ theorem boolean_algebra_ring_laws {B : Type u} [BooleanAlgebra B] :
     (∀ a : B, ⊤ ⊓ a = a ∧ a ⊓ ⊤ = a) ∧
     (∀ a b c : B, a ⊓ symmDiff b c = symmDiff (a ⊓ b) (a ⊓ c) ∧
       symmDiff b c ⊓ a = symmDiff (b ⊓ a) (c ⊓ a)) := by
-  sorry
+  refine ⟨fun a b c => symmDiff_assoc a b c, fun a b => symmDiff_comm a b,
+    fun a => ⟨bot_symmDiff a, symmDiff_bot a⟩,
+    fun a => ⟨a, symmDiff_self a⟩, fun a b c => inf_assoc a b c, fun a => ⟨top_inf_eq a, inf_top_eq a⟩,
+    fun a b c => ⟨inf_symmDiff_distrib_left a b c, inf_symmDiff_distrib_right b c a⟩⟩
 
 end Halbeisen

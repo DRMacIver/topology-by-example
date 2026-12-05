@@ -28,13 +28,66 @@ filter of some singleton `{a}` with `a` a natural number. -/
 theorem exists_principalFilterOver_singleton_of_principal_ultrafilter (F : Set (Set ℕ))
     (hU : IsBooleanUltrafilter F) (hP : IsPrincipalBooleanFilter F) :
     ∃ a : ℕ, F = principalFilterOver ({a} : Set ℕ) := by
-  sorry
+  obtain ⟨-, u, hu⟩ := hP
+  -- The generator `u` lies in `F`, and it is not empty, since the empty set is not in `F`.
+  have hbot : (⊥ : Set ℕ) ∉ F := hU.1.2.1
+  rcases Set.eq_empty_or_nonempty u with h0 | ⟨a, ha⟩
+  · exfalso
+    apply hbot
+    rw [hu, h0]
+    exact (le_refl (⊥ : Set ℕ) : (⊥ : Set ℕ) ≤ ⊥)
+  -- The complement of `{a}` is not in `F`, since `u ⊆ {a}ᶜ` would exclude `a` from `u`.
+  have hac : ({a} : Set ℕ)ᶜ ∉ F := by
+    intro h
+    rw [hu] at h
+    have h' : u ≤ ({a} : Set ℕ)ᶜ := h
+    exact h' ha (Set.mem_singleton a)
+  -- Hence `{a}` lies in `F` by the ultrafilter property, so `u ⊆ {a}`, and `u = {a}`.
+  have hsa : ({a} : Set ℕ) ∈ F := (hU.2 {a}).resolve_right hac
+  rw [hu] at hsa
+  have hle : u ≤ ({a} : Set ℕ) := hsa
+  have hueq : u = ({a} : Set ℕ) := le_antisymm hle (Set.singleton_subset_iff.2 ha)
+  refine ⟨a, ?_⟩
+  rw [hu, hueq]
+  rfl
 
 /-- Halbeisen 6.S.principal_ultrafilters_exercise. Every principal prime ideal over ω is the principal ideal
 `I_{ω∖{a}}` of some singleton `{a}` with `a` a natural number. -/
 theorem exists_principalIdealOver_singleton_of_principal_prime_ideal (I : Set (Set ℕ))
     (hI : IsPrincipalBooleanIdeal I) (hP : IsPrimeBooleanIdeal I) :
     ∃ a : ℕ, I = principalIdealOver ({a} : Set ℕ) := by
-  sorry
+  obtain ⟨hI0, u, hu⟩ := hI
+  have htop : (⊤ : Set ℕ) ∉ I := hI0.2.2.1
+  -- The generator `u` is not the whole of `ω`, since `ω` is not in `I`.
+  have hu_ne : u ≠ ⊤ := by
+    rintro rfl
+    apply htop
+    rw [hu]
+    exact (le_top : (⊤ : Set ℕ) ≤ ⊤)
+  -- Pick a point `a` outside `u`.
+  have hcomp : (uᶜ : Set ℕ).Nonempty := Set.nonempty_compl.2 (by simpa using hu_ne)
+  obtain ⟨a, ha⟩ := hcomp
+  -- Primality applied to `{a}`: `{a}` cannot lie in `I`, as `a` is not in `u`, so `{a}ᶜ` does.
+  rcases hP.2 ({a} : Set ℕ) with h1 | h2
+  · exfalso
+    rw [hu] at h1
+    have h1' : ({a} : Set ℕ) ≤ u := h1
+    exact ha (Set.singleton_subset_iff.1 h1')
+  have hsub : ({a} : Set ℕ)ᶜ ≤ u := by
+    rw [hu] at h2
+    exact h2
+  -- Conversely `u ⊆ {a}ᶜ`, since `a` is not in `u`; so `u = {a}ᶜ`.
+  have hle2 : u ≤ ({a} : Set ℕ)ᶜ := by
+    intro x hx hxa
+    have hxa' : x = a := Set.mem_singleton_iff.1 hxa
+    rw [hxa'] at hx
+    exact ha hx
+  have hueq : u = ({a} : Set ℕ)ᶜ := le_antisymm hle2 hsub
+  refine ⟨a, ?_⟩
+  have key : principalIdealOver ({a} : Set ℕ) = {v | v ≤ ({a} : Set ℕ)ᶜ} := by
+    ext v
+    rw [principalIdealOver, mem_dualOf]
+    exact Set.subset_compl_comm
+  rw [key, hu, hueq]
 
 end Halbeisen

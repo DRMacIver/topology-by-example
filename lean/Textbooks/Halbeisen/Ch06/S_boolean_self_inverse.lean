@@ -28,14 +28,14 @@ universe u
 /-- Halbeisen 6.S.boolean_self_inverse. For every element `u` of a Boolean algebra, the symmetric sum of `u`
 with itself is the zero element. -/
 theorem boolean_sym_diff_self {B : Type u} [BooleanAlgebra B] (u : B) :
-    symmDiff u u = (⊥ : B) := by
-  sorry
+    symmDiff u u = (⊥ : B) :=
+  symmDiff_self u
 
 /-- Halbeisen 6.S.boolean_self_inverse. Uniqueness of the inverse: in a Boolean algebra, if the symmetric sum of
 `u` and `v` is the zero element, then `v` equals `u`. -/
 theorem boolean_sym_diff_eq_self_of_eq_bot {B : Type u} [BooleanAlgebra B] (u v : B)
     (h : symmDiff u v = (⊥ : B)) :
-    v = u := by
-  sorry
+    v = u :=
+  (symmDiff_eq_bot.mp h).symm
 
 end Halbeisen
