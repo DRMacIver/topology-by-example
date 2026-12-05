@@ -33,14 +33,15 @@ open Set
 `𝔠` to the countable cardinal `ℵ₀` is `𝔠` again. The book uses this as its reason for the remark
 that follows. -/
 theorem continuum_power_aleph0_eq :
-    Cardinal.continuum.{0} ^ Cardinal.aleph0.{0} = Cardinal.continuum.{0} := by
-  sorry
+    Cardinal.continuum.{0} ^ Cardinal.aleph0.{0} = Cardinal.continuum.{0} :=
+  Cardinal.continuum_power_aleph0
 
 /-- Halbeisen 15.S.kappa_omega_from_continuum. If the continuum is the cardinal `κ`, then `κ` satisfies
 `κ ^ ℵ₀ = κ`. This is the necessary condition on `κ` recorded by the remark; its sufficiency is not
 formalized here. -/
 theorem power_aleph0_eq_of_continuum_eq (κ : Cardinal.{0}) (h : Cardinal.continuum.{0} = κ) :
     κ ^ Cardinal.aleph0.{0} = κ := by
-  sorry
+  subst h
+  exact Cardinal.continuum_power_aleph0
 
 end Halbeisen

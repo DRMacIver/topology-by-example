@@ -36,20 +36,40 @@ theorem antisymmetrization_le_antisymm {P : Type u} [Preorder P] (_hP : IsForcin
     (p q : P)
     (hpq : toAntisymmetrization (· ≤ ·) p ≤ toAntisymmetrization (· ≤ ·) q)
     (hqp : toAntisymmetrization (· ≤ ·) q ≤ toAntisymmetrization (· ≤ ·) p) :
-    toAntisymmetrization (· ≤ ·) p = toAntisymmetrization (· ≤ ·) q := by
-  sorry
+    toAntisymmetrization (· ≤ ·) p = toAntisymmetrization (· ≤ ·) q :=
+  le_antisymm hpq hqp
 
 /-- Halbeisen 15.5. If `P` is a forcing notion, so is its quotient `P̃` by the relation
 "`p ≤ q` and `q ≤ p`", with the induced order. -/
 theorem isForcingNotion_antisymmetrization {P : Type u} [Preorder P] (hP : IsForcingNotion P) :
     IsForcingNotion (Antisymmetrization P (· ≤ ·)) := by
-  sorry
+  obtain ⟨⟨p₀, hp₀⟩, hext⟩ := hP
+  refine ⟨⟨toAntisymmetrization (· ≤ ·) p₀, ?_⟩, ?_⟩
+  · intro x
+    obtain ⟨a, rfl⟩ : ∃ a, toAntisymmetrization (· ≤ ·) a = x :=
+      ⟨ofAntisymmetrization (· ≤ ·) x, toAntisymmetrization_ofAntisymmetrization (· ≤ ·) x⟩
+    exact toAntisymmetrization_le_toAntisymmetrization_iff.mpr (hp₀ a)
+  · intro x
+    obtain ⟨a, rfl⟩ : ∃ a, toAntisymmetrization (· ≤ ·) a = x :=
+      ⟨ofAntisymmetrization (· ≤ ·) x, toAntisymmetrization_ofAntisymmetrization (· ≤ ·) x⟩
+    obtain ⟨q₁, q₂, h₁, h₂, hinc⟩ := hext a
+    refine ⟨toAntisymmetrization (· ≤ ·) q₁, toAntisymmetrization (· ≤ ·) q₂,
+      toAntisymmetrization_le_toAntisymmetrization_iff.mpr h₁,
+      toAntisymmetrization_le_toAntisymmetrization_iff.mpr h₂, ?_⟩
+    rintro ⟨z, hz₁, hz₂⟩
+    obtain ⟨r, rfl⟩ : ∃ r, toAntisymmetrization (· ≤ ·) r = z :=
+      ⟨ofAntisymmetrization (· ≤ ·) z, toAntisymmetrization_ofAntisymmetrization (· ≤ ·) z⟩
+    exact hinc ⟨r, toAntisymmetrization_le_toAntisymmetrization_iff.mp hz₁,
+      toAntisymmetrization_le_toAntisymmetrization_iff.mp hz₂⟩
 
 /-- Halbeisen 15.5. For a forcing notion `P`, the map `p ↦ [p]` from `P` to its quotient `P̃` is a
 dense embedding: it preserves and reflects the order, and every element of the quotient lies above
 the class of some condition. -/
 theorem isDenseEmbedding_toAntisymmetrization {P : Type u} [Preorder P] (hP : IsForcingNotion P) :
     IsDenseEmbedding (toAntisymmetrization (α := P) (· ≤ ·)) := by
-  sorry
+  have _standing : IsForcingNotion P := hP
+  exact ⟨fun _ _ => toAntisymmetrization_le_toAntisymmetrization_iff.symm, fun q =>
+    ⟨ofAntisymmetrization (· ≤ ·) q,
+      le_of_eq (toAntisymmetrization_ofAntisymmetrization (· ≤ ·) q).symm⟩⟩
 
 end Halbeisen

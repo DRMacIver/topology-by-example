@@ -30,6 +30,16 @@ universe u
 other condition, so there is no maximal condition. -/
 theorem forcing_notion_no_maximal_element {P : Type u} [Preorder P] (hP : IsForcingNotion P) :
     ∀ p : P, ∃ q : P, p < q := by
-  sorry
+  intro p
+  -- Take two incompatible extensions `q₁`, `q₂` of `p`. If `p` is strictly below `q₁`, then `q₁`
+  -- is the required condition. Otherwise `q₁ ≤ p`, so `q₁ ≤ q₂`, and then `q₁` and `q₂` have the
+  -- common extension `q₂`, which contradicts their incompatibility.
+  obtain ⟨q₁, q₂, h₁, h₂, hinc⟩ := hP.2 p
+  by_cases h : p < q₁
+  · exact ⟨q₁, h⟩
+  · have hq : q₁ ≤ p := by
+      by_contra hc
+      exact h (lt_of_le_not_ge h₁ hc)
+    exact absurd ⟨q₂, hq.trans h₂, le_rfl⟩ hinc
 
 end Halbeisen

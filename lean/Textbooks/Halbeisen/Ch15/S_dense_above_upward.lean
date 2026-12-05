@@ -32,6 +32,10 @@ above `p`, and `p ≤ q`, then `D` is dense above `q`. -/
 theorem isDenseAbove_of_le {P : Type u} [Preorder P] (hP : IsForcingNotion P)
     {p q : P} {D : Set P} (hD : IsDenseAbove p D) (hpq : p ≤ q) :
     IsDenseAbove q D := by
-  sorry
+  -- The forcing-notion hypothesis plays no role in the argument; it is named here only so that the
+  -- unused-variable linter does not flag the signature.
+  have _forcingNotion := hP
+  intro p' hqp'
+  exact hD p' (le_trans hpq hqp')
 
 end Halbeisen
