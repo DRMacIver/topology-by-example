@@ -15,7 +15,7 @@ Every [countable](../properties/countable.md) [compact](../properties/compact.md
 
 ## Proof
 
-Every countable compact Hausdorff space is scattered and zero-dimensional. Consider the Cantor–Bendixson derived sets $X^{(\alpha)}$ of $X$: because $X$ is scattered, $X^{(\alpha)}$ becomes empty at some ordinal, and by compactness the last nonempty derived set $X^{(\alpha)}$ is finite and nonempty, say of size $n \ge 1$. Proceed by well-founded induction on the lexicographic pair $(\alpha, n)$, proving that $X$ is homeomorphic to the well-ordered ordinal space $[0, \omega^\alpha \cdot n]$ equipped with its order topology.
+Every countable compact Hausdorff space is scattered and zero-dimensional. Consider the Cantor–Bendixson derivatives $X^{(\alpha)}$ of $X$: because $X$ is scattered, $X^{(\alpha)}$ becomes empty at some ordinal, and by compactness the last nonempty derivative $X^{(\alpha)}$ is finite and nonempty, say of size $n \ge 1$. Proceed by well-founded induction on the lexicographic pair $(\alpha, n)$, proving that $X$ is homeomorphic to the well-ordered ordinal space $[0, \omega^\alpha \cdot n]$ equipped with its order topology.
 
 When $n > 1$, the $n$ points of $X^{(\alpha)}$ can be separated in the zero-dimensional compact Hausdorff space $X$ by a clopen partition $X = U \cup V$ where $U$ contains one point of $X^{(\alpha)}$ and $V$ contains the remaining $n - 1$. Both $U$ and $V$ are countable compact Hausdorff spaces with strictly smaller invariant, so by the induction hypothesis $U$ and $V$ are homeomorphic to $[0, \omega^\alpha]$ and $[0, \omega^\alpha \cdot (n - 1)]$ respectively; their disjoint union is therefore homeomorphic to $[0, \omega^\alpha \cdot n]$.
 

@@ -137,9 +137,10 @@ _DISABLED = re.compile(r'^set_option (?:weak\.)?linter\.(\S+) false(?: in)?$', r
 
 def approved_linters(name):
     """Linters a generated file may switch off. Only `ContentCheck` (and its shards: family
-    conditions bound by name) and the conditional shards (uniform axiom contexts) also switch off
+    conditions bound by name), `SliceCheck.lean` (inline conditional proofs below the sharding
+    threshold), and the conditional shards (uniform axiom contexts) also switch off
     `unusedVariables`."""
-    if (name == 'ContentCheck.lean' or name.startswith('ContentCheck/')
+    if (name in ('ContentCheck.lean', 'SliceCheck.lean') or name.startswith('ContentCheck/')
             or name.startswith('SliceCheckConditional')):
         return APPROVED_LINTERS | {'unusedVariables'}
     return APPROVED_LINTERS
