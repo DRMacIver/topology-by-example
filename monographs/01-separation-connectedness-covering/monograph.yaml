@@ -4,11 +4,11 @@ status: series
 volume: 1
 title: Separation, Connectedness, and Covering
 subtitle: A Complete Classification of Thirty Topological Properties
-version: "0.1.0"
+version: "0.2.0"
 date: "2026-12-05"
 slice: connectedness-separation-covering
 summary: >-
   A complete, Lean 4-verified classification of thirty central properties of
   general topology (1,073,741,824 combinations reduced by 104 exclusion
-  theorems to 1,467 realisable profiles: 1,446 in ZFC and 21 conditional
+  theorems to 1,467 realisable profiles: 1,448 in ZFC and 19 conditional
   under CH or a normal binary Souslin tree).

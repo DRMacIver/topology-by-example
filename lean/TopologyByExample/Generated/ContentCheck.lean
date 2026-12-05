@@ -161,6 +161,7 @@ public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
+public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
 public import TopologyByExample.Spaces.DuncanClopen
@@ -592,6 +593,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -2982,6 +2984,8 @@ noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := infer
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredDoubleSolomon.Space := inferInstance
 -- double-solomon-repeated-isolated-levels
 noncomputable example : TopologicalSpace TopologyByExample.SolomonVariantDouble.Space := inferInstance
+-- doubled-bridge-point
+noncomputable example : TopologicalSpace TopologyByExample.DoubledBridgePoint := inferInstance
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
@@ -3574,6 +3578,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × To
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.SpecialLuzinSpace := inferInstance
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
+-- split-interval-pseudo-arc
+noncomputable example : TopologicalSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
 -- split-origin-hewitt-bernstein-tpd
 noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space := inferInstance
 -- split-origin-hewitt-corkscrew
@@ -16154,6 +16160,24 @@ example : T2Space TopologyByExample.SolomonVariantDouble.Space :=
 -- double-solomon-repeated-isolated-levels: totally-separated = false
 example : ¬(TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) :=
     TopologyByExample.SolomonVariantDouble.not_totallySeparatedSpace
+-- doubled-bridge-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- doubled-bridge-point: compact = false
+example : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_compactSpace
+-- doubled-bridge-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+-- doubled-bridge-point: paracompact = true
+example : ParacompactSpace TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- doubled-bridge-point: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
+-- doubled-bridge-point: t2 = false
+example : ¬(T2Space TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_t2Space
 -- doubled-discrete-reals: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
     TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
@@ -21805,6 +21829,24 @@ example : TopologicalSpace.MetrizableSpace (Metric.sphere (0 : EuclideanSpace �
 -- sphere: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.pathPreconnectedSpace
+-- split-interval-pseudo-arc: compact = true
+example : CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: connected = true
+example : PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+    TopologyByExample.SplitIntervalPseudoArc.not_locallyConnectedSpace
+-- split-interval-pseudo-arc: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+    TopologyByExample.SplitIntervalPseudoArc.not_metrizableSpace
+-- split-interval-pseudo-arc: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
 -- split-origin-hewitt-bernstein-tpd: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space :=
     TopologyByExample.SplitOriginHewittBernsteinTPD.countablyMetacompactSpace
@@ -25684,6 +25726,12 @@ example : Nonempty TopologyByExample.SolomonVariantDouble.Space :=
 -- Condition nontrivial of double-solomon-repeated-isolated-levels
 example : Nontrivial TopologyByExample.SolomonVariantDouble.Space :=
     inferInstance
+-- Condition nonempty of doubled-bridge-point
+example : Nonempty TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- Condition nontrivial of doubled-bridge-point
+example : Nontrivial TopologyByExample.DoubledBridgePoint :=
+    inferInstance
 -- Condition nonempty of duncan-space
 example : Nonempty TopologyByExample.DuncanSpace :=
     inferInstance
@@ -26845,6 +26893,12 @@ example : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- Condition nontrivial of sphere
 example : Nontrivial (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nontrivial
+-- Condition nonempty of split-interval-pseudo-arc
+example : Nonempty TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- Condition nontrivial of split-interval-pseudo-arc
+example : Nontrivial TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
 -- Condition nonempty of split-origin-hewitt-bernstein-tpd
 example : Nonempty TopologyByExample.SplitOriginHewittBernsteinTPD.Space :=
     inferInstance
