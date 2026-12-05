@@ -413,8 +413,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 915 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 915 and 934.
+In ZFC, 926 of the 934 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 926 and 934.
 
 Two of these combinations differ only in countable metacompactness. The ultrafilter
 attachment of the punctured Knaster–Kuratowski fan
@@ -449,25 +449,31 @@ scattered and countably metacompact, and fails hereditary normality. Adding
 [Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
 examples that fail countable metacompactness.
 
-All nineteen remaining candidate combinations have examples under the [continuum hypothesis](../axioms/ch.md).
+Eleven biconnected examples without a dispersion point come from attaching a space built from
+countably many punctured Knaster–Kuratowski fans at every vertex of a tree. Each example has a countable set
+of distinguished points carrying a free ultrafilter. Every connected subset with more than
+one point contains an ultrafilter-large subset of those points, so any two such connected
+subsets intersect. The [tree over a point](../spaces/bridge-tree-point/index.md) is perfectly
+normal and nonmetrizable. The [tree over Balogh’s Dowker space](../spaces/bridge-tree-balogh/index.md)
+is hereditarily normal and fails countable metacompactness.
+
+All eight remaining candidate combinations have examples under the [continuum hypothesis](../axioms/ch.md).
 Six are scattered. Collapsing [one line](../spaces/scattered-plane-line-quotient/index.md) or
 [two lines](../spaces/scattered-plane-two-line-quotient/index.md) in a refined plane gives the two
 perfectly normal examples. Adjoining the countable ordinals or Balogh’s Dowker space gives the
-other four. The thirteen biconnected examples have no dispersion point. They include a
-[completely metrizable space](../spaces/complete-metric-biconnected-space/index.md) and three
-bouquets whose common subspaces contain [Balogh’s space](../spaces/metric-port-bouquet-balogh/index.md),
-[Balogh’s space and a Cantor cube](../spaces/metric-port-bouquet-balogh-cube/index.md), or
-[the countable ordinals](../spaces/metric-port-bouquet-ordinal/index.md).
+other four. The two metrizable biconnected examples both lack a dispersion point.
+[Miller’s set](../spaces/miller-biconnected-set/index.md) admits no compatible complete metric.
+The [other example](../spaces/complete-metric-biconnected-space/index.md) is completely metrizable.
 
 The four combinations realised by the [normal binary Souslin tree](../axioms/binary-souslin-tree.md)
 constructions also have examples in ZFC. A combination with both kinds of example
-is counted once, among the 915 realised in ZFC.
+is counted once, among the 926 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Of the 934 candidate combinations, 915 have examples in ZFC. The other 19 have conditional
-examples. For these 19, the classification leaves open whether ZFC settles the existence of
+Of the 934 candidate combinations, 926 have examples in ZFC. The other eight have conditional
+examples. For these eight, the classification leaves open whether ZFC settles the existence of
 a witness.

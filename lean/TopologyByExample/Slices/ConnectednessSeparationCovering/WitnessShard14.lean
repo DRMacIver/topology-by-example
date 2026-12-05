@@ -3535,7 +3535,7 @@ theorem fact613 : ¬(PreirreducibleSpace (Ultrafilter ℕ)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact614 : ¬(PreirreducibleSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) :=
-  propLogic194 _ _ _ ((«conditional_rule.sum-hyperconnected-summands» (X := (WithTopology (ℕ) ⊤)) (Y := (Ultrafilter ℕ)) : ((PreirreducibleSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (WithTopology (ℕ) ⊤))) ∧ ((PreirreducibleSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Ultrafilter ℕ))))) fact613
+  propLogic195 _ _ _ ((«conditional_rule.sum-hyperconnected-summands» (X := (WithTopology (ℕ) ⊤)) (Y := (Ultrafilter ℕ)) : ((PreirreducibleSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (WithTopology (ℕ) ⊤))) ∧ ((PreirreducibleSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Ultrafilter ℕ))))) fact613
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact615 : ¬(PreconnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) :=
@@ -3606,7 +3606,7 @@ theorem fact631 : ¬(TopologyByExample.HasDispersionPoint ((WithTopology (ℕ) �
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact632 : ¬(TopologyByExample.StronglyConnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) :=
-  propLogic194 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (WithTopology (ℕ) ⊤)) (Y := (Ultrafilter ℕ)) : ((TopologyByExample.StronglyConnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (WithTopology (ℕ) ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Ultrafilter ℕ))))) fact612
+  propLogic195 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (WithTopology (ℕ) ⊤)) (Y := (Ultrafilter ℕ)) : ((TopologyByExample.StronglyConnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (WithTopology (ℕ) ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((WithTopology (ℕ) ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Ultrafilter ℕ))))) fact612
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact633 : LocallyPathConnectedSpace (WithTopology (ℕ) ⊤) :=
@@ -9478,7 +9478,7 @@ theorem fact1965 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact1966 : ¬(NormalSpace TopologyByExample.Telophase) :=
-  propLogic202 (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) (PreconnectedSpace TopologyByExample.Telophase) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase) (NormalSpace TopologyByExample.Telophase) (fun _ _ _ ↦ («conditional_rule.normal-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Telophase)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase)) fact1964 fact1965 fact1957
+  propLogic203 (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) (PreconnectedSpace TopologyByExample.Telophase) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase) (NormalSpace TopologyByExample.Telophase) (fun _ _ _ ↦ («conditional_rule.normal-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Telophase)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase)) fact1964 fact1965 fact1957
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact1967 : ¬(CompletelyNormalSpace TopologyByExample.Telophase) :=
@@ -14795,7 +14795,7 @@ theorem fact3288 : ¬(TopologyByExample.StronglyConnectedSpace (OnePoint (Topolo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3289 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) :=
-  propLogic194 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.ThomasPlank))) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS)) ∧ ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) → (TopologyByExample.StronglyConnectedSpace (OnePoint (TopologyByExample.ThomasPlank)))))) fact3288
+  propLogic195 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.ThomasPlank))) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.StationaryGraph.SpaceNotTS)) ∧ ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) → (TopologyByExample.StronglyConnectedSpace (OnePoint (TopologyByExample.ThomasPlank)))))) fact3288
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3290 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) :=

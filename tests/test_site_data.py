@@ -219,8 +219,8 @@ def test_front_page_lists(built, content):
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if s.sparse is not None:
-            assert "915 combinations have examples in ZFC" in block
-            assert "19 further combinations have conditional examples" in block
+            assert "926 combinations have examples in ZFC" in block
+            assert "8 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
             assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
@@ -328,25 +328,25 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
     )} == {
         'n': 28, 'total': 2 ** 28, 'candidates': 934, 'outside': 2 ** 28 - 934,
-        'occurring': 915, 'conditional_only': 19, 'checked_resolved': 934,
-        'without_checked_resolution': 0, 'unresolved': 19,
+        'occurring': 926, 'conditional_only': 8, 'checked_resolved': 934,
+        'without_checked_resolution': 0, 'unresolved': 8,
         'researched_open': 0, 'independent': 0, 'coverage_verified': True,
-        'incomplete': False, 'realised': {'min': 915, 'max': 934},
+        'incomplete': False, 'realised': {'min': 926, 'max': 934},
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
-        ('diamond',): (65, 0), ('binary-souslin-tree',): (4, 0), ('ch',): (23, 19),
+        ('diamond',): (65, 0), ('binary-souslin-tree',): (4, 0), ('ch',): (23, 8),
     }
     page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
-    assert len(conditional) == 19 and len(unresolved) == 0
+    assert len(conditional) == 8 and len(unresolved) == 0
     assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
     assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
     assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
     assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
-    assert 'occurring in ZFC lies between 915 and 934' in page
+    assert 'occurring in ZFC lies between 926 and 934' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' not in page
 

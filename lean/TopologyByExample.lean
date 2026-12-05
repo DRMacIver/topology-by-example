@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingCoverObstructions
@@ -551,6 +552,15 @@ public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
+public import TopologyByExample.Theorems.BiconnectedBridgeTree
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeNonmetric
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal

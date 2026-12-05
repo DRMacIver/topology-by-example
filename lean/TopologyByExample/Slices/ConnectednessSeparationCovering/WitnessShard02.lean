@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CocountableReals
@@ -18876,6 +18877,251 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3763 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) :=
   propLogic23 _ _ _ ((«conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (TopologyByExample.CountablyMetacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) fact3762
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3764 : T2Space TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3765 : T1Space TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic6 (T1Space TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : T1Space TopologyByExample.BridgeProfiles.Corkscrew)) fact3764
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3766 : T0Space TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic6 (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (T1Space TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : T0Space TopologyByExample.BridgeProfiles.Corkscrew)) fact3765
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3767 : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3768 : T25Space TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic35 (RegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (T25Space TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : T25Space TopologyByExample.BridgeProfiles.Corkscrew)) fact3766 fact3767
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3769 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3770 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic29 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3766 fact3769
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3771 : R0Space TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic6 (R0Space TopologyByExample.BridgeProfiles.Corkscrew) (RegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.regular-implies-r0» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : R0Space TopologyByExample.BridgeProfiles.Corkscrew)) fact3767
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3772 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic19 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) (R0Space TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3771 fact3770
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3773 : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) (NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : NormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3772
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3774 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : CompletelyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3773
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3775 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3776 : PreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (PreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : PreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3775
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3777 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3778 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3775 fact3777
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3779 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3778
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3780 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3775 fact3777
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3781 : ¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic3 (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3780
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3782 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3781
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3783 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3784 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
+  propLogic44 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3775 fact3764
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3785 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) :=
+  have _h8151 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := inferInstance
+  propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew)) fact3783
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3786 : ¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic0 (PreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : Subsingleton TopologyByExample.BridgeProfiles.Corkscrew)) fact3776 fact3785
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3787 : ¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) (TotallySeparatedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.totally-separated-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3769
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3788 : ¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic16 (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (TotallySeparatedSpace TopologyByExample.BridgeProfiles.Corkscrew) (ZeroDimensionalSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TotallySeparatedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3766 fact3787
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3789 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ _ ↦ («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3775 fact3777
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3790 : ¬(DiscreteTopology TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (DiscreteTopology TopologyByExample.BridgeProfiles.Corkscrew) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3780
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3791 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.SubmetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3769
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3792 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.SubmetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.metrizable-implies-submetrizable» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologyByExample.SubmetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3791
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3793 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+  propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.BridgeProfiles.Corkscrew)) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) fact3792
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3794 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3795 : T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3796 : T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic6 (T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3795
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3797 : T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic6 (T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3796
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3798 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.completelyRegularSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3799 : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic8 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3798
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3800 : T25Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic35 (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T25Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : T25Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3797 fact3799
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3801 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic12 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3798 fact3797
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3802 : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_normalSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3803 : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic5 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3802
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3804 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : CompletelyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3803
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3805 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3806 : PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3805
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3807 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+  propLogic44 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3805 fact3795
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3808 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3809 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  have _h8188 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlankBalogh := inferInstance
+  propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3808
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3810 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic9 (TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3807 fact3809
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3811 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic7 (TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3805 fact3809
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3812 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic112 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ _ ↦ («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3805 fact3795 fact3809
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3813 : ¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic3 (LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3812
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3814 : ¬(TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic5 (TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.fully-t4-implies-normal» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3802
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3815 : ¬(DiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic5 (DiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3814
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3816 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic0 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (DiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : DiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3805 fact3815
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3817 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic29 (CompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3795 fact3802
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3818 : ¬(IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic3 (CompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : CompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3817
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3819 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic16 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3798 fact3818
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3820 : ¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic0 (PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : Subsingleton TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3806 fact3809
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3821 : ¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic3 (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TotallySeparatedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3820
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3822 : ¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic0 (PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (ZeroDimensionalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : IndiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3806 fact3818
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3823 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic10 (TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3796 fact3820
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3824 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic19 (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ _ ↦ («conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3795 fact3802
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3825 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3824
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3826 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+  propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) fact3825
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3827 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) := TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_countablyMetacompactSpace
 -- 0000000000100100000000000001: product(cofinite-naturals, double-pointed-reals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -19644,4 +19890,28 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow911 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (9961727 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))), inferInstance, realises911⟩
+-- 1111010000100000100100000001: bridge-tree-corkscrew
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness916 : (T0Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (T1Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (T2Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (T25Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (PreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(DiscreteTopology TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := ⟨fact3766, fact3765, fact3764, fact3768, fact3769, fact3767, fact3770, fact3772, fact3773, fact3774, fact3776, fact3778, fact3779, fact3780, fact3781, fact3782, fact3775, fact3783, fact3777, fact3784, fact3786, fact3787, fact3788, fact3789, fact3790, fact3792, fact3793, fact3794⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises916 : Core.studyRow (TopologyByExample.BridgeProfiles.Corkscrew) = (fun i ↦ (134808623 : Nat).testBit i.val) :=
+  Core.mk_realises 134808623 (dec_true fact3766) (dec_true fact3765) (dec_true fact3764) (dec_true fact3768) (dec_false fact3769) (dec_true fact3767) (dec_false fact3770) (dec_false fact3772) (dec_false fact3773) (dec_false fact3774) (dec_true fact3776) (dec_false fact3778) (dec_false fact3779) (dec_false fact3780) (dec_false fact3781) (dec_false fact3782) (dec_true fact3775) (dec_false fact3783) (dec_false fact3777) (dec_true fact3784) (dec_false fact3786) (dec_false fact3787) (dec_false fact3788) (dec_false fact3789) (dec_false fact3790) (dec_false fact3792) (dec_false fact3793) (dec_true fact3794)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow916 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134808623 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.BridgeProfiles.Corkscrew), inferInstance, realises916⟩
+-- 1111111000100000100100000000: bridge-tree-deleted-plank-balogh
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness919 : (T0Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (T1Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (T25Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (PreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(DiscreteTopology TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) ∧ (¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) := ⟨fact3797, fact3796, fact3795, fact3800, fact3801, fact3799, fact3798, fact3802, fact3803, fact3804, fact3806, fact3810, fact3811, fact3812, fact3813, fact3816, fact3805, fact3808, fact3819, fact3807, fact3820, fact3821, fact3822, fact3823, fact3815, fact3825, fact3826, fact3827⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises919 : Core.studyRow (TopologyByExample.BridgeProfiles.DeletedPlankBalogh) = (fun i ↦ (590975 : Nat).testBit i.val) :=
+  Core.mk_realises 590975 (dec_true fact3797) (dec_true fact3796) (dec_true fact3795) (dec_true fact3800) (dec_true fact3801) (dec_true fact3799) (dec_true fact3798) (dec_false fact3802) (dec_false fact3803) (dec_false fact3804) (dec_true fact3806) (dec_false fact3810) (dec_false fact3811) (dec_false fact3812) (dec_false fact3813) (dec_false fact3816) (dec_true fact3805) (dec_false fact3808) (dec_false fact3819) (dec_true fact3807) (dec_false fact3820) (dec_false fact3821) (dec_false fact3822) (dec_false fact3823) (dec_false fact3815) (dec_false fact3825) (dec_false fact3826) (dec_false fact3827)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow919 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (590975 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.BridgeProfiles.DeletedPlankBalogh), inferInstance, realises919⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard02

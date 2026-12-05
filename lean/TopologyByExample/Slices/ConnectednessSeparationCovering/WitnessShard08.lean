@@ -2718,7 +2718,7 @@ theorem fact344 : ¬(PreirreducibleSpace (Ultrafilter ℕ)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact345 : ¬(PreirreducibleSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) :=
-  propLogic183 _ _ _ ((«conditional_rule.sum-hyperconnected-summands» (X := (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) (Y := (Ultrafilter ℕ)) : ((PreirreducibleSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) ∧ ((PreirreducibleSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Ultrafilter ℕ))))) fact344
+  propLogic184 _ _ _ ((«conditional_rule.sum-hyperconnected-summands» (X := (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) (Y := (Ultrafilter ℕ)) : ((PreirreducibleSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) ∧ ((PreirreducibleSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (PreirreducibleSpace (Ultrafilter ℕ))))) fact344
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact346 : ¬(PreconnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) :=
@@ -2814,7 +2814,7 @@ theorem fact367 : ¬(TopologyByExample.HasDispersionPoint ((Topology.WithUpper �
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact368 : ¬(TopologyByExample.StronglyConnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) :=
-  propLogic183 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) (Y := (Ultrafilter ℕ)) : ((TopologyByExample.StronglyConnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Ultrafilter ℕ))))) fact343
+  propLogic184 _ _ _ ((«conditional_rule.sum-strongly-connected-summands» (X := (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) (Y := (Ultrafilter ℕ)) : ((TopologyByExample.StronglyConnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) ⊕ (Ultrafilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (Ultrafilter ℕ))))) fact343
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact369 : LocallyPathConnectedSpace (WithTopology Bool ⊤) :=
@@ -10837,7 +10837,7 @@ theorem fact1953 : TopologyByExample.CountablyMetacompactSpace Prop :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact1954 : TopologyByExample.CountablyMetacompactSpace (Prop × Prop) :=
-  propLogic189 _ _ _ ((«conditional_rule.product-countably-metacompact-compact-factor» (X := (Prop)) (Y := (Prop)) : ((TopologyByExample.CountablyMetacompactSpace Prop) → (CompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace (Prop × Prop))) ∧ ((CompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace (Prop × Prop))))) fact1804 fact1953
+  propLogic190 _ _ _ ((«conditional_rule.product-countably-metacompact-compact-factor» (X := (Prop)) (Y := (Prop)) : ((TopologyByExample.CountablyMetacompactSpace Prop) → (CompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace (Prop × Prop))) ∧ ((CompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace Prop) → (TopologyByExample.CountablyMetacompactSpace (Prop × Prop))))) fact1804 fact1953
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact1955 : TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtension (TopologyByExample.ConeLexicographicSquare)) :=
@@ -17274,7 +17274,7 @@ theorem fact3437 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Bernste
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3438 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier) :=
-  propLogic190 (TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier) (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (NormalSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier) (T0Space TopologyByExample.BernsteinPlane.carrier) (fun _ _ _ _ ↦ («conditional_rule.t0-normal-dispersion-point-locally-connected-implies-scattered» (X := (TopologyByExample.BernsteinPlane.carrier)) : TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier)) fact3421 fact1256 fact1280 fact3437
+  propLogic191 (TopologyByExample.HasDispersionPoint TopologyByExample.BernsteinPlane.carrier) (LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier) (NormalSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier) (T0Space TopologyByExample.BernsteinPlane.carrier) (fun _ _ _ _ ↦ («conditional_rule.t0-normal-dispersion-point-locally-connected-implies-scattered» (X := (TopologyByExample.BernsteinPlane.carrier)) : TopologyByExample.ScatteredSpace TopologyByExample.BernsteinPlane.carrier)) fact3421 fact1256 fact1280 fact3437
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact3439 : TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier :=
