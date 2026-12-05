@@ -61,21 +61,21 @@ def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     manifest = study.sparse.manifest
     spec = yaml.safe_load((ROOT / 'notes/connectedness-separation-study/study.yaml').read_text())
     assert list(study.properties) == manifest['properties'] == spec['properties']
-    assert len(study.properties) == 28
+    assert len(study.properties) == 30
     assert manifest['module_prefix'] == 'TopologyByExample.Slices.ConnectednessSeparationCovering'
-    assert manifest['candidate_count'] == 934
-    assert manifest['witness_count'] == 844
-    assert manifest['unresolved_candidate_count'] == 90  # conditional examples stay separate
-    assert len(study.sparse.conditional_recipes) == 92
+    assert manifest['candidate_count'] == 1467
+    assert manifest['witness_count'] == 1438
+    assert manifest['unresolved_candidate_count'] == 29  # conditional examples stay separate
+    assert len(study.sparse.conditional_recipes) == 107
     inventory = selected_inventory(manifest)
     assert inventory['properties'] == list(study.properties)
     witnesses = sorted(manifest['witnesses'], key=lambda w: w['proof_index'])
-    assert [w['proof_index'] for w in witnesses] == list(range(844))
+    assert [w['proof_index'] for w in witnesses] == list(range(1438))
     assert inventory['rows'] == [{'pattern': w['pattern'], 'verified_witnesses': [w['recipe']]}
                                  for w in witnesses]
     by_pattern = {w['pattern']: w['recipe'] for w in witnesses}
-    assert by_pattern['1100000000100000100100000000'] == 'ultrafilter-attachment-punctured-fan-naturals-power'
-    assert by_pattern['1100000000100000100100000001'] == 'ultrafilter-attachment-punctured-fan-point'
+    assert by_pattern['110000000010000010010000000000'] == 'ultrafilter-attachment-punctured-fan-naturals-power'
+    assert by_pattern['110000000010000010010000000100'] == 'ultrafilter-attachment-punctured-fan-point'
     # The Lean row table is sorted by word value; the proof-index order remains
     # the selected generator order, so the two orders must not be conflated.
     assert [word(w['pattern']) for w in manifest['witnesses']] == sorted(word(w['pattern']) for w in witnesses)

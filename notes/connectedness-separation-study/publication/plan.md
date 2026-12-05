@@ -9,6 +9,9 @@ is to be published, with its conclusion represented as a property.
 
 The fetched `origin/main` at `bbb2ea41` was merged as `54d1df4d`. The merge
 retains the later separable research and restores the two pre-existing drafts.
+A later integration also merges main at `1ab13264`, including the expanded
+30-property study and its updated witnesses. Generated certificates are
+rebuilt from that study's selected recipes against the combined content.
 Main already publishes the CH complete metric biconnected counterexample.
 Its canonical modules use `Theorems.CompleteBiconnected*` and
 `Spaces.CompleteMetricBiconnected`; their declaration namespaces are unchanged.

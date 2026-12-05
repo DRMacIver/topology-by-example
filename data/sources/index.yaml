@@ -805,6 +805,16 @@
   notes: >-
     Contemporary Mathematics, volume 84. Bibliographic details checked on the
     title and copyright pages. The author is also commonly written Todorčević.
+- id: juhasz-kunen-rudin-1976
+  kind: reference
+  authors: [I. Juhász, K. Kunen, M. E. Rudin]
+  title: Two More Hereditarily Separable Non-Lindelöf Spaces
+  edition: null
+  year: 1976
+  publisher: Canadian Journal of Mathematics
+  isbn: null
+  notes: "Volume 28, no. 5, pp. 998–1005. DOI 10.4153/CJM-1976-098-8."
+
 - id: juhasz-1980-cardinal
   kind: reference
   authors: [I. Juhász]
@@ -830,6 +840,24 @@
     Sections 5–7, pp. 149–155, were checked directly, including the complete
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
+
+- id: balogh-1996-dowker
+  kind: reference
+  authors: [Zoltán T. Balogh]
+  title: A small Dowker space in ZFC
+  year: 1996
+  journal: Proceedings of the American Mathematical Society
+  volume: 124
+  pages: 2555–2560
+  doi: 10.1090/S0002-9939-96-03610-6
+
+- id: hart-balogh-dowker
+  kind: reference
+  authors: [Klaas Pieter Hart]
+  title: Set-Theoretic Methods in General Topology
+  year: 2005
+  url: https://fa.ewi.tudelft.nl/~hart/onderwijs/old-courses/settop.pdf
+  notes: Chapter 5 discusses Balogh's Dowker space.
 
 - id: nyikos-1999-dowker
   kind: reference

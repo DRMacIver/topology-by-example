@@ -5,6 +5,9 @@ conditions:
 - condition: nonempty
   status: lean
   lean: instance
+- condition: nontrivial
+  status: lean
+  lean: TopologyByExample.CollapsedErdosInfinity.nontrivial
 lean:
   type: TopologyByExample.CollapsedErdosInfinity
   module: TopologyByExample.Spaces.CollapsedErdosInfinity
