@@ -40,12 +40,12 @@ sparse:
   - recipe: complete-metric-biconnected-space
     axioms:
     - ch
-  - recipe: diamond-scattered-interval-double-quotient
+  - recipe: scattered-plane-two-line-quotient
     axioms:
-    - diamond
-  - recipe: diamond-scattered-interval-quotient
+    - ch
+  - recipe: scattered-plane-line-quotient
     axioms:
-    - diamond
+    - ch
   - recipe: indiscrete-loop-blowup(nyikos-arc-space)
     axioms:
     - diamond
@@ -77,21 +77,21 @@ sparse:
   - recipe: miller-deleted-rational-niemytzki-corkscrew-attachment
     axioms:
     - ch
-  - recipe: miller-diamond-compact-attachment
+  - recipe: metric-port-bouquet-ordinal
     axioms:
-    - diamond
+    - ch
   - recipe: miller-franklin-power-attachment
     axioms:
     - ch
   - recipe: miller-mad-psi-attachment
     axioms:
     - ch
-  - recipe: miller-nyikos-blowup
+  - recipe: metric-port-bouquet-balogh
     axioms:
-    - diamond
-  - recipe: miller-nyikos-cantor-blowup
+    - ch
+  - recipe: metric-port-bouquet-balogh-cube
     axioms:
-    - diamond
+    - ch
   - recipe: miller-power-corkscrew-blowup
     axioms:
     - ch
@@ -146,12 +146,12 @@ sparse:
   - recipe: sum(diamond-scattered-interval-double-quotient, mysior-space)
     axioms:
     - diamond
-  - recipe: sum(diamond-scattered-interval-double-quotient, nyikos-diamond-dowker)
+  - recipe: sum(scattered-plane-two-line-quotient, balogh-dowker)
     axioms:
-    - diamond
-  - recipe: sum(diamond-scattered-interval-double-quotient, omega-one)
+    - ch
+  - recipe: sum(scattered-plane-two-line-quotient, omega-one)
     axioms:
-    - diamond
+    - ch
   - recipe: sum(diamond-scattered-interval-double-quotient, sum(deleted-tychonoff-plank,
       nyikos-diamond-dowker))
     axioms:
@@ -168,12 +168,12 @@ sparse:
   - recipe: sum(diamond-scattered-interval-quotient, deleted-tychonoff-plank)
     axioms:
     - diamond
-  - recipe: sum(diamond-scattered-interval-quotient, nyikos-diamond-dowker)
+  - recipe: sum(scattered-plane-line-quotient, balogh-dowker)
     axioms:
-    - diamond
-  - recipe: sum(diamond-scattered-interval-quotient, omega-one)
+    - ch
+  - recipe: sum(scattered-plane-line-quotient, omega-one)
     axioms:
-    - diamond
+    - ch
   - recipe: sum(diamond-scattered-interval-quotient, sum(tychonoff-plank, nyikos-diamond-dowker))
     axioms:
     - diamond
@@ -449,11 +449,16 @@ scattered and countably metacompact, and fails hereditary normality. Adding
 [Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
 examples that fail countable metacompactness.
 
-Nineteen further candidate combinations have conditional examples.
-For nine of them, the weakest assumption used here is [the diamond principle](../axioms/diamond.md).
-Their examples are normal scattered spaces without a clopen base or dispersion-free biconnected spaces.
-Ten have examples under [the continuum hypothesis](../axioms/ch.md), all dispersion-free
-biconnected spaces, including a [completely metrizable example](../spaces/complete-metric-biconnected-space/index.md).
+All nineteen remaining candidate combinations have examples under the [continuum hypothesis](../axioms/ch.md).
+Six are scattered. Collapsing [one line](../spaces/scattered-plane-line-quotient/index.md) or
+[two lines](../spaces/scattered-plane-two-line-quotient/index.md) in a refined plane gives the two
+perfectly normal examples. Adjoining the countable ordinals or Balogh’s Dowker space gives the
+other four. The thirteen biconnected examples have no dispersion point. They include a
+[completely metrizable space](../spaces/complete-metric-biconnected-space/index.md) and three
+bouquets whose common subspaces contain [Balogh’s space](../spaces/metric-port-bouquet-balogh/index.md),
+[Balogh’s space and a Cantor cube](../spaces/metric-port-bouquet-balogh-cube/index.md), or
+[the countable ordinals](../spaces/metric-port-bouquet-ordinal/index.md).
+
 The four combinations realised by the [normal binary Souslin tree](../axioms/binary-souslin-tree.md)
 constructions also have examples in ZFC. A combination with both kinds of example
 is counted once, among the 915 realised in ZFC.

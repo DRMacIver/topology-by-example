@@ -89,6 +89,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins

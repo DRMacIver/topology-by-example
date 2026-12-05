@@ -319,7 +319,7 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
-        ('diamond',): (74, 9), ('binary-souslin-tree',): (4, 0), ('ch',): (14, 10),
+        ('diamond',): (65, 0), ('binary-souslin-tree',): (4, 0), ('ch',): (23, 19),
     }
     page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))

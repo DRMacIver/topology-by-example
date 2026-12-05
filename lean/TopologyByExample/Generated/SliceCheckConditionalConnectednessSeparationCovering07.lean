@@ -19,15 +19,12 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
-public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
 public import TopologyByExample.Spaces.NyikosArcSpace
 public import TopologyByExample.Spaces.NyikosBernsteinSpace
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -75,6 +72,8 @@ public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferAttachment
 public import TopologyByExample.Theorems.RayExtensions
@@ -140,7 +139,7 @@ theorem fact1 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T2Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h3 : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h4 (fact0 branchAxiom1)
+  have h3 : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h4 (fact0 branchAxiom1)
   exact h3
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -152,7 +151,7 @@ theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h2 : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h6 (fact1 branchAxiom1)
+  have h2 : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h6 (fact1 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -160,7 +159,7 @@ theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-t0» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h1 : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h7 (fact2 branchAxiom1)
+  have h1 : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic13 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h7 (fact2 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -170,7 +169,7 @@ theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h8 : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic2 (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h9 (fact3 branchAxiom1)
+  have h8 : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic8 (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h9 (fact3 branchAxiom1)
   exact h8
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := inferInstance
@@ -188,7 +187,7 @@ theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h13 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h14 (fact2 branchAxiom1)
+  have h13 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic13 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h14 (fact2 branchAxiom1)
   exact h13
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -199,7 +198,7 @@ theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     let : T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     let : LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h2
     exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h10 : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic32 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h15 (fact6 branchAxiom1) (fact7 branchAxiom1)
+  have h10 : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic42 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h15 (fact6 branchAxiom1) (fact7 branchAxiom1)
   exact h10
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -209,7 +208,7 @@ theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h16 : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic2 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h17 (fact8 branchAxiom1)
+  have h16 : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic8 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h17 (fact8 branchAxiom1)
   exact h16
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -219,7 +218,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h18 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h19 (fact9 branchAxiom1)
+  have h18 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h19 (fact9 branchAxiom1)
   exact h18
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := inferInstance
@@ -231,7 +230,7 @@ theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h23 : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic5 (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h24 (fact11 branchAxiom1)
+  have h23 : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic0 (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h24 (fact11 branchAxiom1)
   exact h23
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : R0Space (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -241,7 +240,7 @@ theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.t1-implies-r0» (X := X) : R0Space (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h25 : R0Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (R0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h26 (fact1 branchAxiom1)
+  have h25 : R0Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (R0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h26 (fact1 branchAxiom1)
   exact h25
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -252,7 +251,7 @@ theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     let : R0Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h22 : CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic7 (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (R0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h27 (fact12 branchAxiom1) (fact13 branchAxiom1)
+  have h22 : CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic2 (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (R0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h27 (fact12 branchAxiom1) (fact13 branchAxiom1)
   exact h22
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -262,7 +261,7 @@ theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h21 : RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic5 (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h28 (fact14 branchAxiom1)
+  have h21 : RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic0 (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h28 (fact14 branchAxiom1)
   exact h21
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := by
@@ -306,7 +305,7 @@ theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h38 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := propLogic2 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h39 (fact20 branchAxiom1)
+  have h38 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := propLogic8 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h39 (fact20 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := by
@@ -316,7 +315,7 @@ theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h37 : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := propLogic2 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h40 (fact21 branchAxiom1)
+  have h37 : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := propLogic8 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h40 (fact21 branchAxiom1)
   exact h37
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -345,7 +344,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     let : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h2
     exact («conditional_rule.connected-locally-path-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h45 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic29 (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h46 (fact24 branchAxiom1) (fact5 branchAxiom1)
+  have h45 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h46 (fact24 branchAxiom1) (fact5 branchAxiom1)
   exact h45
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := by
@@ -364,7 +363,7 @@ theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T2Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h2
     exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h49 : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic40 (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h50 (fact0 branchAxiom1) (fact26 branchAxiom1)
+  have h49 : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic49 (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h50 (fact0 branchAxiom1) (fact26 branchAxiom1)
   exact h49
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := by
@@ -382,7 +381,7 @@ theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h53 : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h54 (fact5 branchAxiom1)
+  have h53 : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h54 (fact5 branchAxiom1)
   exact h53
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := by
@@ -398,7 +397,7 @@ theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h56 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic18 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h57 (fact2 branchAxiom1)
+  have h56 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic25 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h57 (fact2 branchAxiom1)
   exact h56
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -408,7 +407,7 @@ theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h58 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic2 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h59 (fact32 branchAxiom1)
+  have h58 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic8 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h59 (fact32 branchAxiom1)
   exact h58
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -416,7 +415,7 @@ theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h60 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h61 (fact2 branchAxiom1)
+  have h60 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic13 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h61 (fact2 branchAxiom1)
   exact h60
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -424,7 +423,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h62 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h63 (fact2 branchAxiom1)
+  have h62 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic13 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h63 (fact2 branchAxiom1)
   exact h62
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -434,7 +433,7 @@ theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h64 : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h65 (fact35 branchAxiom1)
+  have h64 : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h65 (fact35 branchAxiom1)
   exact h64
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -444,7 +443,7 @@ theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.totally-separated-implies-t2» (X := X) : T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h66 : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic2 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h67 (fact8 branchAxiom1)
+  have h66 : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic8 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h67 (fact8 branchAxiom1)
   exact h66
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -452,7 +451,7 @@ theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     exact («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) → False))
-  have h68 : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h69 (fact2 branchAxiom1)
+  have h68 : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic13 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h69 (fact2 branchAxiom1)
   exact h68
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -462,7 +461,7 @@ theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h70 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h71 (fact3 branchAxiom1)
+  have h70 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h71 (fact3 branchAxiom1)
   exact h70
 @[nolint unusedArguments]
 theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -472,7 +471,7 @@ theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.discrete-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h72 : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h73 (fact38 branchAxiom1)
+  have h72 : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h73 (fact38 branchAxiom1)
   exact h72
 @[nolint unusedArguments]
 theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -482,7 +481,7 @@ theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h74 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h75 (fact23 branchAxiom1)
+  have h74 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h75 (fact23 branchAxiom1)
   exact h74
 @[nolint unusedArguments]
 theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -492,7 +491,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)) := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1)))
-  have h76 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h77 (fact41 branchAxiom1)
+  have h76 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := propLogic6 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) h77 (fact41 branchAxiom1)
   exact h76
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.NyikosArcSpace branchAxiom1))) := by
@@ -518,7 +517,7 @@ theorem fact1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Spa
     intro h1
     let : T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h2 : T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic4 (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h3 (fact0 branchAxiom1)
+  have h2 : T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic1 (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h3 (fact0 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := by
@@ -528,7 +527,7 @@ theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Spa
     intro h1
     let : T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h1 : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic4 (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h4 (fact1 branchAxiom1)
+  have h1 : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic1 (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h4 (fact1 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := TopologyByExample.S2MillerRefinements.MillerArensSquare.not_t25Space branchAxiom1
@@ -540,7 +539,7 @@ theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(To
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h5 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h6 (fact3 branchAxiom1)
+  have h5 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h6 (fact3 branchAxiom1)
   exact h5
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -551,7 +550,7 @@ theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Re
     let : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h7 : ¬(RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic25 (RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h8 (fact2 branchAxiom1) (fact3 branchAxiom1)
+  have h7 : ¬(RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic11 (RegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h8 (fact2 branchAxiom1) (fact3 branchAxiom1)
   exact h7
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -562,7 +561,7 @@ theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Co
     let : CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h9 : ¬(CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic47 (CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h10 (fact2 branchAxiom1) (fact4 branchAxiom1)
+  have h9 : ¬(CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic7 (CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h10 (fact2 branchAxiom1) (fact4 branchAxiom1)
   exact h9
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := by
@@ -572,7 +571,7 @@ theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Spa
     intro h1
     let : T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.t1-implies-r0» (X := X) : R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h12 : R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic4 (R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h13 (fact1 branchAxiom1)
+  have h12 : R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic1 (R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T1Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h13 (fact1 branchAxiom1)
   exact h12
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -583,7 +582,7 @@ theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(No
     let : NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h11 : ¬(NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic24 (CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h14 (fact7 branchAxiom1) (fact6 branchAxiom1)
+  have h11 : ¬(NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic9 (CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (R0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h14 (fact7 branchAxiom1) (fact6 branchAxiom1)
   exact h11
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -593,7 +592,7 @@ theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Co
     intro h1
     let : CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h15 : ¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h16 (fact8 branchAxiom1)
+  have h15 : ¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (NormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h16 (fact8 branchAxiom1)
   exact h15
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -603,7 +602,7 @@ theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(P
     intro h1
     let : PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h17 : ¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic2 (CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h18 (fact9 branchAxiom1)
+  have h17 : ¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic8 (CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h18 (fact9 branchAxiom1)
   exact h17
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := TopologyByExample.S2MillerRefinements.MillerArensSquare.biconnectedSpace branchAxiom1
@@ -615,7 +614,7 @@ theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Prec
     intro h1
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h19 : PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic5 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h20 (fact11 branchAxiom1)
+  have h19 : PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic0 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h20 (fact11 branchAxiom1)
   exact h19
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := TopologyByExample.S2MillerRefinements.MillerArensSquare.not_stronglyConnectedSpace branchAxiom1
@@ -628,7 +627,7 @@ theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h21 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic20 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h22 (fact11 branchAxiom1) (fact13 branchAxiom1)
+  have h21 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic27 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h22 (fact11 branchAxiom1) (fact13 branchAxiom1)
   exact h21
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -638,7 +637,7 @@ theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h23 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h24 (fact14 branchAxiom1)
+  have h23 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TopologyByExample.ArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h24 (fact14 branchAxiom1)
   exact h23
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -649,7 +648,7 @@ theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h25 : ¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic20 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h26 (fact11 branchAxiom1) (fact13 branchAxiom1)
+  have h25 : ¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic27 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h26 (fact11 branchAxiom1) (fact13 branchAxiom1)
   exact h25
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -659,7 +658,7 @@ theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     intro h1
     let : LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h27 : ¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic2 (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h28 (fact16 branchAxiom1)
+  have h27 : ¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic8 (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h28 (fact16 branchAxiom1)
   exact h27
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -669,7 +668,7 @@ theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h29 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h30 (fact17 branchAxiom1)
+  have h29 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h30 (fact17 branchAxiom1)
   exact h29
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := TopologyByExample.S2MillerRefinements.MillerArensSquare.not_hasDispersionPoint branchAxiom1
@@ -682,7 +681,7 @@ theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h31 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic29 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h32 (fact11 branchAxiom1) (fact0 branchAxiom1)
+  have h31 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := propLogic4 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T2Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h32 (fact11 branchAxiom1) (fact0 branchAxiom1)
   exact h31
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -694,7 +693,7 @@ theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(S
     intro h1
     let : Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h34 : ¬(Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic2 (TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h36 (fact19 branchAxiom1)
+  have h34 : ¬(Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic8 (TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h36 (fact19 branchAxiom1)
   exact h34
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -705,7 +704,7 @@ theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h33 : ¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic28 (PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h37 (fact12 branchAxiom1) (fact21 branchAxiom1)
+  have h33 : ¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic32 (PreconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (Subsingleton (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h37 (fact12 branchAxiom1) (fact21 branchAxiom1)
   exact h33
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -715,7 +714,7 @@ theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.totally-separated-implies-urysohn» (X := X) : T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h38 : ¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h39 (fact3 branchAxiom1)
+  have h38 : ¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (T25Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h39 (fact3 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -726,7 +725,7 @@ theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
     let : ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h40 : ¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic48 (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h41 (fact2 branchAxiom1) (fact23 branchAxiom1)
+  have h40 : ¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic10 (T0Space (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h41 (fact2 branchAxiom1) (fact23 branchAxiom1)
   exact h40
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -737,7 +736,7 @@ theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     let : TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h2
     exact («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h42 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic20 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h43 (fact11 branchAxiom1) (fact13 branchAxiom1)
+  have h42 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic27 (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h43 (fact11 branchAxiom1) (fact13 branchAxiom1)
   exact h42
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -747,7 +746,7 @@ theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(D
     intro h1
     let : DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.discrete-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h44 : ¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h45 (fact16 branchAxiom1)
+  have h44 : ¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (DiscreteTopology (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h45 (fact16 branchAxiom1)
   exact h44
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -757,7 +756,7 @@ theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h47 : ¬(TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic2 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h48 (fact4 branchAxiom1)
+  have h47 : ¬(TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic8 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h48 (fact4 branchAxiom1)
   exact h47
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -767,7 +766,7 @@ theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.metrizable-implies-submetrizable» (X := X) : TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h46 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h49 (fact27 branchAxiom1)
+  have h46 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h49 (fact27 branchAxiom1)
   exact h46
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := by
@@ -777,7 +776,7 @@ theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1))
-  have h50 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h51 (fact28 branchAxiom1)
+  have h50 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) := propLogic6 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1)) h51 (fact28 branchAxiom1)
   exact h50
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.S2MillerRefinements.MillerArensSquare branchAxiom1) := TopologyByExample.S2MillerRefinements.MillerArensSquare.countablyMetacompactSpace branchAxiom1
@@ -797,7 +796,7 @@ theorem fact1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Spa
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.MillerBiconnectedSet)
-  have h3 : T2Space TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h4 (fact0 branchAxiom1)
+  have h3 : T2Space TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h4 (fact0 branchAxiom1)
   exact h3
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Space TopologyByExample.MillerBiconnectedSet := by
@@ -807,7 +806,7 @@ theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Spa
     intro h1
     let : T2Space TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.MillerBiconnectedSet)
-  have h2 : T1Space TopologyByExample.MillerBiconnectedSet := propLogic4 (T1Space TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h5 (fact1 branchAxiom1)
+  have h2 : T1Space TopologyByExample.MillerBiconnectedSet := propLogic1 (T1Space TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h5 (fact1 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Space TopologyByExample.MillerBiconnectedSet := by
@@ -817,7 +816,7 @@ theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Spa
     intro h1
     let : T1Space TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.MillerBiconnectedSet)
-  have h1 : T0Space TopologyByExample.MillerBiconnectedSet := propLogic4 (T0Space TopologyByExample.MillerBiconnectedSet) (T1Space TopologyByExample.MillerBiconnectedSet) h6 (fact2 branchAxiom1)
+  have h1 : T0Space TopologyByExample.MillerBiconnectedSet := propLogic1 (T0Space TopologyByExample.MillerBiconnectedSet) (T1Space TopologyByExample.MillerBiconnectedSet) h6 (fact2 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet := by
@@ -827,7 +826,7 @@ theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topol
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.metrizable-implies-submetrizable» (X := X) : TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet)
-  have h9 : TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet) h10 (fact0 branchAxiom1)
+  have h9 : TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet) h10 (fact0 branchAxiom1)
   exact h9
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet := by
@@ -837,7 +836,7 @@ theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topol
     intro h1
     let : TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet)
-  have h8 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet := propLogic4 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet) h11 (fact4 branchAxiom1)
+  have h8 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet := propLogic1 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.SubmetrizableSpace TopologyByExample.MillerBiconnectedSet) h11 (fact4 branchAxiom1)
   exact h8
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T25Space TopologyByExample.MillerBiconnectedSet := by
@@ -847,7 +846,7 @@ theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T25Sp
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.MillerBiconnectedSet)
-  have h7 : T25Space TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (T25Space TopologyByExample.MillerBiconnectedSet) h12 (fact5 branchAxiom1)
+  have h7 : T25Space TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (T25Space TopologyByExample.MillerBiconnectedSet) h12 (fact5 branchAxiom1)
   exact h7
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace TopologyByExample.MillerBiconnectedSet := by
@@ -857,7 +856,7 @@ theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Regul
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.MillerBiconnectedSet)
-  have h13 : RegularSpace TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (RegularSpace TopologyByExample.MillerBiconnectedSet) h14 (fact0 branchAxiom1)
+  have h13 : RegularSpace TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (RegularSpace TopologyByExample.MillerBiconnectedSet) h14 (fact0 branchAxiom1)
   exact h13
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ParacompactSpace TopologyByExample.MillerBiconnectedSet := by
@@ -867,7 +866,7 @@ theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Parac
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.metrizable-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.MillerBiconnectedSet)
-  have h17 : ParacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (ParacompactSpace TopologyByExample.MillerBiconnectedSet) h18 (fact0 branchAxiom1)
+  have h17 : ParacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (ParacompactSpace TopologyByExample.MillerBiconnectedSet) h18 (fact0 branchAxiom1)
   exact h17
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : NormalSpace TopologyByExample.MillerBiconnectedSet := by
@@ -878,7 +877,7 @@ theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Norma
     let : ParacompactSpace TopologyByExample.MillerBiconnectedSet := h1
     let : T2Space TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.paracompact-t2-implies-normal» (X := X) : NormalSpace TopologyByExample.MillerBiconnectedSet)
-  have h16 : NormalSpace TopologyByExample.MillerBiconnectedSet := propLogic7 (NormalSpace TopologyByExample.MillerBiconnectedSet) (ParacompactSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h19 (fact8 branchAxiom1) (fact1 branchAxiom1)
+  have h16 : NormalSpace TopologyByExample.MillerBiconnectedSet := propLogic2 (NormalSpace TopologyByExample.MillerBiconnectedSet) (ParacompactSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h19 (fact8 branchAxiom1) (fact1 branchAxiom1)
   exact h16
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Space TopologyByExample.MillerBiconnectedSet := by
@@ -888,7 +887,7 @@ theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Sp
     intro h1
     let : RegularSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.regular-implies-r0» (X := X) : R0Space TopologyByExample.MillerBiconnectedSet)
-  have h20 : R0Space TopologyByExample.MillerBiconnectedSet := propLogic4 (R0Space TopologyByExample.MillerBiconnectedSet) (RegularSpace TopologyByExample.MillerBiconnectedSet) h21 (fact7 branchAxiom1)
+  have h20 : R0Space TopologyByExample.MillerBiconnectedSet := propLogic1 (R0Space TopologyByExample.MillerBiconnectedSet) (RegularSpace TopologyByExample.MillerBiconnectedSet) h21 (fact7 branchAxiom1)
   exact h20
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet := by
@@ -899,7 +898,7 @@ theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Comp
     let : NormalSpace TopologyByExample.MillerBiconnectedSet := h1
     let : R0Space TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet)
-  have h15 : CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet := propLogic7 (CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet) (NormalSpace TopologyByExample.MillerBiconnectedSet) (R0Space TopologyByExample.MillerBiconnectedSet) h22 (fact9 branchAxiom1) (fact10 branchAxiom1)
+  have h15 : CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet := propLogic2 (CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet) (NormalSpace TopologyByExample.MillerBiconnectedSet) (R0Space TopologyByExample.MillerBiconnectedSet) h22 (fact9 branchAxiom1) (fact10 branchAxiom1)
   exact h15
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet := by
@@ -909,7 +908,7 @@ theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Perf
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet)
-  have h24 : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h25 (fact0 branchAxiom1)
+  have h24 : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h25 (fact0 branchAxiom1)
   exact h24
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet := by
@@ -919,7 +918,7 @@ theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Comp
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet)
-  have h23 : CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet := propLogic4 (CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h26 (fact12 branchAxiom1)
+  have h23 : CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet := propLogic1 (CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h26 (fact12 branchAxiom1)
   exact h23
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet := TopologyByExample.MillerBiconnectedSet.biconnectedSpace branchAxiom1
@@ -931,7 +930,7 @@ theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Prec
     intro h1
     let : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.MillerBiconnectedSet)
-  have h27 : PreconnectedSpace TopologyByExample.MillerBiconnectedSet := propLogic5 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) h28 (fact14 branchAxiom1)
+  have h27 : PreconnectedSpace TopologyByExample.MillerBiconnectedSet := propLogic0 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) h28 (fact14 branchAxiom1)
   exact h27
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) := TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint branchAxiom1
@@ -945,7 +944,7 @@ theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(S
     intro h1
     let : Subsingleton TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet)
-  have h31 : ¬(Subsingleton TopologyByExample.MillerBiconnectedSet) := propLogic2 (TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h33 (fact16 branchAxiom1)
+  have h31 : ¬(Subsingleton TopologyByExample.MillerBiconnectedSet) := propLogic8 (TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h33 (fact16 branchAxiom1)
   exact h31
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -956,7 +955,7 @@ theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     let : TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.MillerBiconnectedSet)
-  have h30 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic25 (TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h34 (fact14 branchAxiom1) (fact17 branchAxiom1)
+  have h30 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic11 (TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h34 (fact14 branchAxiom1) (fact17 branchAxiom1)
   exact h30
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -967,7 +966,7 @@ theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : T2Space TopologyByExample.MillerBiconnectedSet := h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet)
-  have h29 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic26 (TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h35 (fact1 branchAxiom1) (fact18 branchAxiom1)
+  have h29 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic30 (TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h35 (fact1 branchAxiom1) (fact18 branchAxiom1)
   exact h29
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -979,7 +978,7 @@ theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     let : T2Space TopologyByExample.MillerBiconnectedSet := h2
     let : LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet := h3
     exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.MillerBiconnectedSet)
-  have h36 : ¬(LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic74 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h37 (fact14 branchAxiom1) (fact1 branchAxiom1) (fact17 branchAxiom1)
+  have h36 : ¬(LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic34 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) h37 (fact14 branchAxiom1) (fact1 branchAxiom1) (fact17 branchAxiom1)
   exact h36
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -989,7 +988,7 @@ theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     intro h1
     let : LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet)
-  have h38 : ¬(LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic2 (LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) (LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet) h39 (fact20 branchAxiom1)
+  have h38 : ¬(LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic8 (LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet) (LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet) h39 (fact20 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) := TopologyByExample.MillerBiconnectedSet.not_isCompletelyMetrizableSpace branchAxiom1
@@ -1001,7 +1000,7 @@ theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(D
     intro h1
     let : DiscreteTopology TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.discrete-implies-completely-metrizable» (X := X) : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet)
-  have h41 : ¬(DiscreteTopology TopologyByExample.MillerBiconnectedSet) := propLogic2 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) h42 (fact22 branchAxiom1)
+  have h41 : ¬(DiscreteTopology TopologyByExample.MillerBiconnectedSet) := propLogic8 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) h42 (fact22 branchAxiom1)
   exact h41
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1012,7 +1011,7 @@ theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.MillerBiconnectedSet)
-  have h40 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic28 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) h43 (fact14 branchAxiom1) (fact23 branchAxiom1)
+  have h40 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic32 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) h43 (fact14 branchAxiom1) (fact23 branchAxiom1)
   exact h40
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1023,7 +1022,7 @@ theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.MillerBiconnectedSet)
-  have h44 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic27 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h45 (fact5 branchAxiom1) (fact17 branchAxiom1)
+  have h44 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic31 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) (Subsingleton TopologyByExample.MillerBiconnectedSet) h45 (fact5 branchAxiom1) (fact17 branchAxiom1)
   exact h44
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet := by
@@ -1034,7 +1033,7 @@ theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
     let : TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     let : T2Space TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet)
-  have h46 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet := propLogic29 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet) h47 (fact14 branchAxiom1) (fact1 branchAxiom1)
+  have h46 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet := propLogic4 (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) (T2Space TopologyByExample.MillerBiconnectedSet) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet) h47 (fact14 branchAxiom1) (fact1 branchAxiom1)
   exact h46
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1045,7 +1044,7 @@ theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : PreconnectedSpace TopologyByExample.MillerBiconnectedSet := h1
     let : TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.MillerBiconnectedSet)
-  have h48 : ¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic28 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) (TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) h49 (fact15 branchAxiom1) (fact23 branchAxiom1)
+  have h48 : ¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) := propLogic32 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (DiscreteTopology TopologyByExample.MillerBiconnectedSet) (TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) h49 (fact15 branchAxiom1) (fact23 branchAxiom1)
   exact h48
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1055,7 +1054,7 @@ theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet)
-  have h50 : ¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) := propLogic2 (TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) (TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) h51 (fact27 branchAxiom1)
+  have h50 : ¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) := propLogic8 (TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) (TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) h51 (fact27 branchAxiom1)
   exact h50
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1066,7 +1065,7 @@ theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
     let : ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet := h1
     let : T0Space TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet)
-  have h52 : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) := propLogic48 (T0Space TopologyByExample.MillerBiconnectedSet) (TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) (ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) h53 (fact3 branchAxiom1) (fact28 branchAxiom1)
+  have h52 : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) := propLogic10 (T0Space TopologyByExample.MillerBiconnectedSet) (TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) (ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) h53 (fact3 branchAxiom1) (fact28 branchAxiom1)
   exact h52
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) := by
@@ -1077,7 +1076,7 @@ theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet := h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet := h2
     exact («conditional_rule.scattered-metrizable-implies-completely-metrizable» (X := X) : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet)
-  have h54 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) := propLogic32 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) h55 (fact0 branchAxiom1) (fact22 branchAxiom1)
+  have h54 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) := propLogic42 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) h55 (fact0 branchAxiom1) (fact22 branchAxiom1)
   exact h54
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet := by
@@ -1087,7 +1086,7 @@ theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet)
-  have h57 : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h58 (fact12 branchAxiom1)
+  have h57 : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic1 (TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet) (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) h58 (fact12 branchAxiom1)
   exact h57
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet := by
@@ -1097,306 +1096,12 @@ theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
     intro h1
     let : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet)
-  have h56 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet) h59 (fact31 branchAxiom1)
+  have h56 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet := propLogic1 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet) h59 (fact31 branchAxiom1)
   exact h56
 end conditionalProof12
 open conditionalProof12 in
 theorem conditionalWitness12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (T0Space TopologyByExample.MillerBiconnectedSet) ∧ (T1Space TopologyByExample.MillerBiconnectedSet) ∧ (T2Space TopologyByExample.MillerBiconnectedSet) ∧ (T25Space TopologyByExample.MillerBiconnectedSet) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) ∧ (RegularSpace TopologyByExample.MillerBiconnectedSet) ∧ (CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet) ∧ (NormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(DiscreteTopology TopologyByExample.MillerBiconnectedSet)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet) :=
   ⟨(fact3 branchAxiom1), (fact2 branchAxiom1), (fact1 branchAxiom1), (fact6 branchAxiom1), (fact5 branchAxiom1), (fact7 branchAxiom1), (fact11 branchAxiom1), (fact9 branchAxiom1), (fact13 branchAxiom1), (fact12 branchAxiom1), (fact15 branchAxiom1), (fact19 branchAxiom1), (fact18 branchAxiom1), (fact20 branchAxiom1), (fact21 branchAxiom1), (fact24 branchAxiom1), (fact14 branchAxiom1), (fact16 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact23 branchAxiom1), (fact0 branchAxiom1), (fact22 branchAxiom1), (fact32 branchAxiom1)⟩
-
-namespace conditionalProof18
-@[nolint unusedArguments]
-theorem fact0 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := TopologyByExample.MillerNyikosCantorBlowUp.biconnectedSpace branchAxiom1
-@[nolint unusedArguments]
-theorem fact1 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := TopologyByExample.MillerNyikosCantorBlowUp.not_completelyNormalSpace branchAxiom1
-@[nolint unusedArguments]
-theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h2 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (¬(T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) → (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.biconnected-not-t0-implies-completely-normal» (X := X) (h2 := h2) : CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h1 : T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic94 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h2 (fact0 branchAxiom1) (fact1 branchAxiom1)
-  exact h1
-@[nolint unusedArguments]
-theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := TopologyByExample.MillerNyikosCantorBlowUp.t2Space branchAxiom1
-@[nolint unusedArguments]
-theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h4 : (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h3 : T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic4 (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h4 (fact3 branchAxiom1)
-  exact h3
-@[nolint unusedArguments]
-theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := TopologyByExample.MillerNyikosCantorBlowUp.normalSpace branchAxiom1
-@[nolint unusedArguments]
-theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h9 : (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h8 : R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic4 (R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h9 (fact4 branchAxiom1)
-  exact h8
-@[nolint unusedArguments]
-theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h10 : (NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h7 : CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic7 (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (R0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h10 (fact5 branchAxiom1) (fact6 branchAxiom1)
-  exact h7
-@[nolint unusedArguments]
-theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h11 : (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h6 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic46 (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h11 (fact7 branchAxiom1) (fact2 branchAxiom1)
-  exact h6
-@[nolint unusedArguments]
-theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h12 : (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h5 : T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic5 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h12 (fact8 branchAxiom1)
-  exact h5
-@[nolint unusedArguments]
-theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h14 : (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h13 : RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic5 (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h14 (fact7 branchAxiom1)
-  exact h13
-@[nolint unusedArguments]
-theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h16 : (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h15 : ¬(PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic2 (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h16 (fact1 branchAxiom1)
-  exact h15
-@[nolint unusedArguments]
-theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h18 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h17 : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic5 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h18 (fact0 branchAxiom1)
-  exact h17
-@[nolint unusedArguments]
-theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := by
-  have h21 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h20 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := propLogic29 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h21 (fact0 branchAxiom1) (fact3 branchAxiom1)
-  exact h20
-@[nolint unusedArguments]
-theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := TopologyByExample.MillerNyikosCantorBlowUp.not_hasDispersionPoint branchAxiom1
-@[nolint unusedArguments]
-theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h23 : Nonempty (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := TopologyByExample.MillerNyikosCantorBlowUp.nonempty branchAxiom1
-  have h24 : (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * - h23
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    let : Nonempty (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h23
-    intro h1
-    let : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h22 : ¬(Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic2 (TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h24 (fact14 branchAxiom1)
-  exact h22
-@[nolint unusedArguments]
-theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h25 : (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h19 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic54 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h25 (fact13 branchAxiom1) (fact15 branchAxiom1)
-  exact h19
-@[nolint unusedArguments]
-theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h27 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h26 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic25 (TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h27 (fact0 branchAxiom1) (fact15 branchAxiom1)
-  exact h26
-@[nolint unusedArguments]
-theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h29 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2 h3
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    let : LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h3
-    exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h28 : ¬(LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic74 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h29 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1)
-  exact h28
-@[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h31 : (LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h30 : ¬(LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic2 (LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h31 (fact18 branchAxiom1)
-  exact h30
-@[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h34 : (DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.discrete-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h33 : ¬(DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic27 (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h34 (fact12 branchAxiom1) (fact15 branchAxiom1)
-  exact h33
-@[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h35 : (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h32 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic28 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h35 (fact0 branchAxiom1) (fact20 branchAxiom1)
-  exact h32
-@[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h38 : (TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) → (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2 h3
-    let : TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.ultraconnected-biconnected-not-dispersion-implies-completely-normal» (X := X) (h3 := h3) : CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h37 : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic95 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h38 (fact0 branchAxiom1) (fact14 branchAxiom1) (fact1 branchAxiom1)
-  exact h37
-@[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h39 : (NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h36 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic20 (NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologyByExample.UltraconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h39 (fact5 branchAxiom1) (fact22 branchAxiom1)
-  exact h36
-@[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h41 : (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h40 : ¬(TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic28 (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h41 (fact12 branchAxiom1) (fact15 branchAxiom1)
-  exact h40
-@[nolint unusedArguments]
-theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h43 : (TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h42 : ¬(TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic2 (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h43 (fact24 branchAxiom1)
-  exact h42
-@[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h46 : (IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.indiscrete-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h45 : ¬(IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic3 (IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h46 (fact11 branchAxiom1)
-  exact h45
-@[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h47 : (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h44 : ¬(ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic28 (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (IndiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h47 (fact12 branchAxiom1) (fact26 branchAxiom1)
-  exact h44
-@[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h49 : (TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    let : T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h2
-    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h48 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic21 (TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h49 (fact4 branchAxiom1) (fact24 branchAxiom1)
-  exact h48
-@[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h51 : (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h50 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h51 (fact11 branchAxiom1)
-  exact h50
-@[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-  have h53 : (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1
-    intro h1
-    let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1) := h1
-    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))
-  have h52 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) h53 (fact29 branchAxiom1)
-  exact h52
-@[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) := TopologyByExample.MillerNyikosCantorBlowUp.not_countablyMetacompactSpace branchAxiom1
-end conditionalProof18
-open conditionalProof18 in
-theorem conditionalWitness18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (T0Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (T1Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (T2Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (T25Space (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (RegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (CompletelyRegularSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (NormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (¬(CompletelyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1)) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(DiscreteTopology (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerNyikosCantorBlowUp branchAxiom1))) :=
-  ⟨(fact2 branchAxiom1), (fact4 branchAxiom1), (fact3 branchAxiom1), (fact9 branchAxiom1), (fact8 branchAxiom1), (fact10 branchAxiom1), (fact7 branchAxiom1), (fact5 branchAxiom1), (fact1 branchAxiom1), (fact11 branchAxiom1), (fact12 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact21 branchAxiom1), (fact0 branchAxiom1), (fact14 branchAxiom1), (fact23 branchAxiom1), (fact13 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact20 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1)⟩
 
 namespace conditionalProof20
 @[nolint unusedArguments]
@@ -1409,7 +1114,7 @@ theorem fact1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Spa
     intro h1
     let : T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h2 : T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic4 (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h3 (fact0 branchAxiom1)
+  have h2 : T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic1 (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h3 (fact0 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := by
@@ -1419,7 +1124,7 @@ theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T0Spa
     intro h1
     let : T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h1 : T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic4 (T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h4 (fact1 branchAxiom1)
+  have h1 : T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic1 (T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h4 (fact1 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.functionallyHausdorffSpace branchAxiom1
@@ -1431,7 +1136,7 @@ theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T25Sp
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h5 : T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic5 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h6 (fact3 branchAxiom1)
+  have h5 : T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic0 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h6 (fact3 branchAxiom1)
   exact h5
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.regularSpace branchAxiom1
@@ -1445,7 +1150,7 @@ theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Spa
     intro h1
     let : RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.regular-implies-r0» (X := X) : R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h8 : R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic4 (R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h9 (fact5 branchAxiom1)
+  have h8 : R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic1 (R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h9 (fact5 branchAxiom1)
   exact h8
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1456,7 +1161,7 @@ theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(No
     let : NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h7 : ¬(NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic24 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h10 (fact7 branchAxiom1) (fact6 branchAxiom1)
+  have h7 : ¬(NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic9 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (R0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h10 (fact7 branchAxiom1) (fact6 branchAxiom1)
   exact h7
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1466,7 +1171,7 @@ theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Co
     intro h1
     let : CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h11 : ¬(CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic3 (CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h12 (fact8 branchAxiom1)
+  have h11 : ¬(CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic6 (CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h12 (fact8 branchAxiom1)
   exact h11
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.not_countablyMetacompactSpace branchAxiom1
@@ -1478,7 +1183,7 @@ theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h14 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h15 (fact10 branchAxiom1)
+  have h14 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h15 (fact10 branchAxiom1)
   exact h14
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1488,7 +1193,7 @@ theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(P
     intro h1
     let : PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h13 : ¬(PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h16 (fact11 branchAxiom1)
+  have h13 : ¬(PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h16 (fact11 branchAxiom1)
   exact h13
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.biconnectedSpace branchAxiom1
@@ -1500,7 +1205,7 @@ theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Prec
     intro h1
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h17 : PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic5 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h18 (fact13 branchAxiom1)
+  have h17 : PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic0 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h18 (fact13 branchAxiom1)
   exact h17
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := by
@@ -1511,7 +1216,7 @@ theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h20 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic29 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h21 (fact13 branchAxiom1) (fact0 branchAxiom1)
+  have h20 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := propLogic4 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h21 (fact13 branchAxiom1) (fact0 branchAxiom1)
   exact h20
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.not_hasDispersionPoint branchAxiom1
@@ -1525,7 +1230,7 @@ theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(S
     intro h1
     let : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h22 : ¬(Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h24 (fact16 branchAxiom1)
+  have h22 : ¬(Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h24 (fact16 branchAxiom1)
   exact h22
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1536,7 +1241,7 @@ theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h19 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic54 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h25 (fact15 branchAxiom1) (fact17 branchAxiom1)
+  have h19 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic33 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h25 (fact15 branchAxiom1) (fact17 branchAxiom1)
   exact h19
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1547,7 +1252,7 @@ theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h26 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic25 (TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h27 (fact13 branchAxiom1) (fact17 branchAxiom1)
+  have h26 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic11 (TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h27 (fact13 branchAxiom1) (fact17 branchAxiom1)
   exact h26
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1559,7 +1264,7 @@ theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     let : T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     let : LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h3
     exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h28 : ¬(LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic74 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h29 (fact13 branchAxiom1) (fact0 branchAxiom1) (fact17 branchAxiom1)
+  have h28 : ¬(LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic34 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h29 (fact13 branchAxiom1) (fact0 branchAxiom1) (fact17 branchAxiom1)
   exact h28
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1569,7 +1274,7 @@ theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(L
     intro h1
     let : LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h30 : ¬(LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h31 (fact20 branchAxiom1)
+  have h30 : ¬(LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h31 (fact20 branchAxiom1)
   exact h30
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1580,7 +1285,7 @@ theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(W
     let : RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h34 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic41 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h35 (fact5 branchAxiom1) (fact6 branchAxiom1)
+  have h34 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic50 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h35 (fact5 branchAxiom1) (fact6 branchAxiom1)
   exact h34
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1590,7 +1295,7 @@ theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(D
     intro h1
     let : DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.discrete-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h33 : ¬(DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic3 (DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h36 (fact22 branchAxiom1)
+  have h33 : ¬(DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic6 (DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h36 (fact22 branchAxiom1)
   exact h33
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1601,7 +1306,7 @@ theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h32 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic28 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h37 (fact13 branchAxiom1) (fact23 branchAxiom1)
+  have h32 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic32 (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h37 (fact13 branchAxiom1) (fact23 branchAxiom1)
   exact h32
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1612,7 +1317,7 @@ theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h38 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic27 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h39 (fact3 branchAxiom1) (fact17 branchAxiom1)
+  have h38 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic31 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h39 (fact3 branchAxiom1) (fact17 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1623,7 +1328,7 @@ theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h40 : ¬(TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic28 (PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h41 (fact14 branchAxiom1) (fact17 branchAxiom1)
+  have h40 : ¬(TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic32 (PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (Subsingleton (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h41 (fact14 branchAxiom1) (fact17 branchAxiom1)
   exact h40
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1633,7 +1338,7 @@ theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h42 : ¬(TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h43 (fact26 branchAxiom1)
+  have h42 : ¬(TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h43 (fact26 branchAxiom1)
   exact h42
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1643,7 +1348,7 @@ theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
     intro h1
     let : ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h44 : ¬(ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic2 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h45 (fact6 branchAxiom1)
+  have h44 : ¬(ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic8 (CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h45 (fact6 branchAxiom1)
   exact h44
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1654,7 +1359,7 @@ theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     let : TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     let : T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h2
     exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h46 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic21 (TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h47 (fact1 branchAxiom1) (fact26 branchAxiom1)
+  have h46 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic5 (TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h47 (fact1 branchAxiom1) (fact26 branchAxiom1)
   exact h46
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1664,7 +1369,7 @@ theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h48 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h49 (fact12 branchAxiom1)
+  have h48 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic6 (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h49 (fact12 branchAxiom1)
   exact h48
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := by
@@ -1674,7 +1379,7 @@ theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1) := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))
-  have h50 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h51 (fact30 branchAxiom1)
+  have h50 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) := propLogic6 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) h51 (fact30 branchAxiom1)
   exact h50
 end conditionalProof20
 open conditionalProof20 in
@@ -1692,7 +1397,7 @@ theorem fact1 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h3 : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic4 (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h4 (fact0 branchAxiom1)
+  have h3 : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic1 (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h4 (fact0 branchAxiom1)
   exact h3
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1702,7 +1407,7 @@ theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h2 : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic4 (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h5 (fact1 branchAxiom1)
+  have h2 : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic1 (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h5 (fact1 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : DiscreteTopology ℕ := by
@@ -1718,7 +1423,7 @@ theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : DiscreteTopology ℕ := h1
     exact («conditional_rule.discrete-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace ℕ)
-  have h7 : TopologyByExample.ScatteredSpace ℕ := propLogic5 (DiscreteTopology ℕ) (TopologyByExample.ScatteredSpace ℕ) h9 (fact3 branchAxiom1)
+  have h7 : TopologyByExample.ScatteredSpace ℕ := propLogic0 (DiscreteTopology ℕ) (TopologyByExample.ScatteredSpace ℕ) h9 (fact3 branchAxiom1)
   exact h7
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space ℕ := by
@@ -1728,7 +1433,7 @@ theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : TopologyByExample.ScatteredSpace ℕ := h1
     exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space ℕ)
-  have h6 : T0Space ℕ := propLogic5 (TopologyByExample.ScatteredSpace ℕ) (T0Space ℕ) h10 (fact4 branchAxiom1)
+  have h6 : T0Space ℕ := propLogic0 (TopologyByExample.ScatteredSpace ℕ) (T0Space ℕ) h10 (fact4 branchAxiom1)
   exact h6
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1740,7 +1445,7 @@ theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     let : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T0Space ℕ := h2
     exact («conditional_rule.product-t0.forward» (X := X) (Y := Y) : T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h1 : T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T0Space ℕ) h11 (fact2 branchAxiom1) (fact5 branchAxiom1)
+  have h1 : T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T0Space ℕ) h11 (fact2 branchAxiom1) (fact5 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.MetrizableSpace ℕ := by
@@ -1750,7 +1455,7 @@ theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : DiscreteTopology ℕ := h1
     exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace ℕ)
-  have h15 : TopologicalSpace.MetrizableSpace ℕ := propLogic5 (DiscreteTopology ℕ) (TopologicalSpace.MetrizableSpace ℕ) h16 (fact3 branchAxiom1)
+  have h15 : TopologicalSpace.MetrizableSpace ℕ := propLogic0 (DiscreteTopology ℕ) (TopologicalSpace.MetrizableSpace ℕ) h16 (fact3 branchAxiom1)
   exact h15
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space ℕ := by
@@ -1760,7 +1465,7 @@ theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : TopologicalSpace.MetrizableSpace ℕ := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space ℕ)
-  have h14 : T2Space ℕ := propLogic5 (TopologicalSpace.MetrizableSpace ℕ) (T2Space ℕ) h17 (fact7 branchAxiom1)
+  have h14 : T2Space ℕ := propLogic0 (TopologicalSpace.MetrizableSpace ℕ) (T2Space ℕ) h17 (fact7 branchAxiom1)
   exact h14
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space ℕ := by
@@ -1770,7 +1475,7 @@ theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T2Space ℕ := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space ℕ)
-  have h13 : T1Space ℕ := propLogic4 (T1Space ℕ) (T2Space ℕ) h18 (fact8 branchAxiom1)
+  have h13 : T1Space ℕ := propLogic1 (T1Space ℕ) (T2Space ℕ) h18 (fact8 branchAxiom1)
   exact h13
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1782,7 +1487,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T1Space ℕ := h2
     exact («conditional_rule.product-t1.forward» (X := X) (Y := Y) : T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h12 : T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space ℕ) h19 (fact1 branchAxiom1) (fact9 branchAxiom1)
+  have h12 : T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space ℕ) h19 (fact1 branchAxiom1) (fact9 branchAxiom1)
   exact h12
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1794,7 +1499,7 @@ theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T2Space ℕ := h2
     exact («conditional_rule.product-t2.forward» (X := X) (Y := Y) : T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h20 : T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T2Space ℕ) h21 (fact0 branchAxiom1) (fact8 branchAxiom1)
+  have h20 : T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T2Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T2Space ℕ) h21 (fact0 branchAxiom1) (fact8 branchAxiom1)
   exact h20
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
@@ -1806,7 +1511,7 @@ theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h26 : NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic5 (CompletelyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h27 (fact12 branchAxiom1)
+  have h26 : NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic0 (CompletelyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h27 (fact12 branchAxiom1)
   exact h26
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1816,7 +1521,7 @@ theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.t1-implies-r0» (X := X) : R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h28 : R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic4 (R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h29 (fact1 branchAxiom1)
+  have h28 : R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic1 (R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h29 (fact1 branchAxiom1)
   exact h28
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1827,7 +1532,7 @@ theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h25 : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic7 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h30 (fact13 branchAxiom1) (fact14 branchAxiom1)
+  have h25 : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic2 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (R0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h30 (fact13 branchAxiom1) (fact14 branchAxiom1)
   exact h25
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1838,7 +1543,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h24 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic46 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h31 (fact15 branchAxiom1) (fact2 branchAxiom1)
+  have h24 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic3 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T0Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h31 (fact15 branchAxiom1) (fact2 branchAxiom1)
   exact h24
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1848,7 +1553,7 @@ theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h23 : T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic5 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h32 (fact16 branchAxiom1)
+  have h23 : T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic0 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h32 (fact16 branchAxiom1)
   exact h23
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace ℕ := by
@@ -1858,7 +1563,7 @@ theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.MetrizableSpace ℕ := h1
     exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace ℕ)
-  have h34 : RegularSpace ℕ := propLogic5 (TopologicalSpace.MetrizableSpace ℕ) (RegularSpace ℕ) h35 (fact7 branchAxiom1)
+  have h34 : RegularSpace ℕ := propLogic0 (TopologicalSpace.MetrizableSpace ℕ) (RegularSpace ℕ) h35 (fact7 branchAxiom1)
   exact h34
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space ℕ := by
@@ -1869,7 +1574,7 @@ theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T0Space ℕ := h1
     let : RegularSpace ℕ := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space ℕ)
-  have h33 : T25Space ℕ := propLogic19 (RegularSpace ℕ) (T0Space ℕ) (T25Space ℕ) h36 (fact5 branchAxiom1) (fact18 branchAxiom1)
+  have h33 : T25Space ℕ := propLogic26 (RegularSpace ℕ) (T0Space ℕ) (T25Space ℕ) h36 (fact5 branchAxiom1) (fact18 branchAxiom1)
   exact h33
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1881,7 +1586,7 @@ theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T25Space ℕ := h2
     exact («conditional_rule.product-urysohn.forward» (X := X) (Y := Y) : T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h22 : T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T25Space ℕ) h37 (fact17 branchAxiom1) (fact19 branchAxiom1)
+  have h22 : T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (T25Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T25Space ℕ) h37 (fact17 branchAxiom1) (fact19 branchAxiom1)
   exact h22
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace ℕ := by
@@ -1891,7 +1596,7 @@ theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology ℕ := h1
     exact («conditional_rule.discrete-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace ℕ)
-  have h41 : ZeroDimensionalSpace ℕ := propLogic5 (DiscreteTopology ℕ) (ZeroDimensionalSpace ℕ) h42 (fact3 branchAxiom1)
+  have h41 : ZeroDimensionalSpace ℕ := propLogic0 (DiscreteTopology ℕ) (ZeroDimensionalSpace ℕ) h42 (fact3 branchAxiom1)
   exact h41
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace ℕ := by
@@ -1901,7 +1606,7 @@ theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : ZeroDimensionalSpace ℕ := h1
     exact («conditional_rule.zero-dimensional-implies-completely-regular» (X := X) : CompletelyRegularSpace ℕ)
-  have h40 : CompletelyRegularSpace ℕ := propLogic4 (CompletelyRegularSpace ℕ) (ZeroDimensionalSpace ℕ) h43 (fact21 branchAxiom1)
+  have h40 : CompletelyRegularSpace ℕ := propLogic1 (CompletelyRegularSpace ℕ) (ZeroDimensionalSpace ℕ) h43 (fact21 branchAxiom1)
   exact h40
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace ℕ := by
@@ -1912,7 +1617,7 @@ theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : CompletelyRegularSpace ℕ := h1
     let : T0Space ℕ := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace ℕ)
-  have h39 : TopologyByExample.FunctionallyHausdorffSpace ℕ := propLogic46 (CompletelyRegularSpace ℕ) (TopologyByExample.FunctionallyHausdorffSpace ℕ) (T0Space ℕ) h44 (fact22 branchAxiom1) (fact5 branchAxiom1)
+  have h39 : TopologyByExample.FunctionallyHausdorffSpace ℕ := propLogic3 (CompletelyRegularSpace ℕ) (TopologyByExample.FunctionallyHausdorffSpace ℕ) (T0Space ℕ) h44 (fact22 branchAxiom1) (fact5 branchAxiom1)
   exact h39
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1924,7 +1629,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : TopologyByExample.FunctionallyHausdorffSpace ℕ := h2
     exact («conditional_rule.product-functionally-hausdorff.forward» (X := X) (Y := Y) : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h38 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace ℕ) h45 (fact16 branchAxiom1) (fact23 branchAxiom1)
+  have h38 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace ℕ) h45 (fact16 branchAxiom1) (fact23 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := by
@@ -1934,7 +1639,7 @@ theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h47 : RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic5 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h48 (fact15 branchAxiom1)
+  have h47 : RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := propLogic0 (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h48 (fact15 branchAxiom1)
   exact h47
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1946,7 +1651,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : RegularSpace ℕ := h2
     exact («conditional_rule.product-regular.forward» (X := X) (Y := Y) : RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h46 : RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (RegularSpace ℕ) h49 (fact25 branchAxiom1) (fact18 branchAxiom1)
+  have h46 : RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (RegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (RegularSpace ℕ) h49 (fact25 branchAxiom1) (fact18 branchAxiom1)
   exact h46
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -1958,7 +1663,7 @@ theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : CompletelyRegularSpace ℕ := h2
     exact («conditional_rule.product-completely-regular.forward» (X := X) (Y := Y) : CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h50 : CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (CompletelyRegularSpace ℕ) h51 (fact15 branchAxiom1) (fact22 branchAxiom1)
+  have h50 : CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (CompletelyRegularSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (CompletelyRegularSpace ℕ) h51 (fact15 branchAxiom1) (fact22 branchAxiom1)
   exact h50
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -2002,7 +1707,7 @@ theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h62 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic2 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h63 (fact30 branchAxiom1)
+  have h62 : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic8 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h63 (fact30 branchAxiom1)
   exact h62
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2012,7 +1717,7 @@ theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h61 : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic2 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h64 (fact31 branchAxiom1)
+  have h61 : ¬(PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic8 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h64 (fact31 branchAxiom1)
   exact h61
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2028,7 +1733,7 @@ theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let Y : Type _ := ℕ
     let : Nonempty ℕ := h65
     exact («conditional_rule.product-perfectly-normal-first-factor» (X := X) (Y := Y) : ((PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) → (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))))
-  have h60 : ¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic14 (PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h67 (fact32 branchAxiom1)
+  have h60 : ¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic21 (PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h67 (fact32 branchAxiom1)
   exact h60
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite ℕ) := by
@@ -2047,7 +1752,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : Subsingleton ℕ := h1
     exact («conditional_rule.subsingleton-implies-finite» (X := X) : Finite ℕ)
-  have h70 : ¬(Subsingleton ℕ) := propLogic2 (Finite ℕ) (Subsingleton ℕ) h73 (fact34 branchAxiom1)
+  have h70 : ¬(Subsingleton ℕ) := propLogic8 (Finite ℕ) (Subsingleton ℕ) h73 (fact34 branchAxiom1)
   exact h70
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace ℕ) := by
@@ -2058,7 +1763,7 @@ theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : DiscreteTopology ℕ := h1
     let : PreconnectedSpace ℕ := h2
     exact («conditional_rule.discrete-connected-implies-subsingleton» (X := X) : Subsingleton ℕ)
-  have h69 : ¬(PreconnectedSpace ℕ) := propLogic25 (PreconnectedSpace ℕ) (DiscreteTopology ℕ) (Subsingleton ℕ) h74 (fact3 branchAxiom1) (fact35 branchAxiom1)
+  have h69 : ¬(PreconnectedSpace ℕ) := propLogic11 (PreconnectedSpace ℕ) (DiscreteTopology ℕ) (Subsingleton ℕ) h74 (fact3 branchAxiom1) (fact35 branchAxiom1)
   exact h69
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2076,7 +1781,7 @@ theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h75
     let : Nonempty ℕ := h76
     exact («conditional_rule.product-connected» (X := X) (Y := Y) : (PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (PreconnectedSpace ℕ))
-  have h68 : ¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic30 (PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PreconnectedSpace ℕ) h78 (fact36 branchAxiom1)
+  have h68 : ¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic40 (PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PreconnectedSpace ℕ) h78 (fact36 branchAxiom1)
   exact h68
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.PathPreconnectedSpace ℕ) := by
@@ -2086,7 +1791,7 @@ theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.PathPreconnectedSpace ℕ := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace ℕ)
-  have h80 : ¬(TopologyByExample.PathPreconnectedSpace ℕ) := propLogic2 (PreconnectedSpace ℕ) (TopologyByExample.PathPreconnectedSpace ℕ) h81 (fact36 branchAxiom1)
+  have h80 : ¬(TopologyByExample.PathPreconnectedSpace ℕ) := propLogic8 (PreconnectedSpace ℕ) (TopologyByExample.PathPreconnectedSpace ℕ) h81 (fact36 branchAxiom1)
   exact h80
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2104,7 +1809,7 @@ theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h82
     let : Nonempty ℕ := h83
     exact («conditional_rule.product-path-connected» (X := X) (Y := Y) : (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TopologyByExample.PathPreconnectedSpace ℕ))
-  have h79 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic30 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace ℕ) h85 (fact38 branchAxiom1)
+  have h79 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic40 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace ℕ) h85 (fact38 branchAxiom1)
   exact h79
 @[nolint unusedArguments]
 theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2114,7 +1819,7 @@ theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h86 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic3 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h87 (fact39 branchAxiom1)
+  have h86 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic6 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h87 (fact39 branchAxiom1)
   exact h86
 @[nolint unusedArguments]
 theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
@@ -2126,7 +1831,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology ℕ := h1
     exact («conditional_rule.discrete-implies-locally-connected» (X := X) : LocallyConnectedSpace ℕ)
-  have h89 : LocallyConnectedSpace ℕ := propLogic5 (DiscreteTopology ℕ) (LocallyConnectedSpace ℕ) h90 (fact3 branchAxiom1)
+  have h89 : LocallyConnectedSpace ℕ := propLogic0 (DiscreteTopology ℕ) (LocallyConnectedSpace ℕ) h90 (fact3 branchAxiom1)
   exact h89
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -2138,7 +1843,7 @@ theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : LocallyConnectedSpace ℕ := h2
     exact («conditional_rule.product-locally-connected.forward» (X := X) (Y := Y) : LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h88 : LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyConnectedSpace ℕ) h91 (fact41 branchAxiom1) (fact42 branchAxiom1)
+  have h88 : LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyConnectedSpace ℕ) h91 (fact41 branchAxiom1) (fact42 branchAxiom1)
   exact h88
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
@@ -2150,7 +1855,7 @@ theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.fully-t4-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h95 : ¬(TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic2 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h96 (fact31 branchAxiom1)
+  have h95 : ¬(TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic8 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h96 (fact31 branchAxiom1)
   exact h95
 @[nolint unusedArguments]
 theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2160,7 +1865,7 @@ theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.discrete-implies-fully-t4» (X := X) : TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h94 : ¬(DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic3 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h97 (fact45 branchAxiom1)
+  have h94 : ¬(DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic6 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.FullyT4Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h97 (fact45 branchAxiom1)
   exact h94
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2171,7 +1876,7 @@ theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h93 : ¬(LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic26 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h98 (fact44 branchAxiom1) (fact46 branchAxiom1)
+  have h93 : ¬(LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic30 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h98 (fact44 branchAxiom1) (fact46 branchAxiom1)
   exact h93
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2189,7 +1894,7 @@ theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h99
     let : Nonempty ℕ := h100
     exact («conditional_rule.product-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (LocallyPathConnectedSpace ℕ))
-  have h92 : ¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyPathConnectedSpace ℕ) h102 (fact47 branchAxiom1)
+  have h92 : ¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (LocallyPathConnectedSpace ℕ) h102 (fact47 branchAxiom1)
   exact h92
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2199,7 +1904,7 @@ theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h103 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic3 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h104 (fact48 branchAxiom1)
+  have h103 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic6 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h104 (fact48 branchAxiom1)
   exact h103
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2209,7 +1914,7 @@ theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h106 : ¬(Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic2 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h107 (fact46 branchAxiom1)
+  have h106 : ¬(Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic8 (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h107 (fact46 branchAxiom1)
   exact h106
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2228,7 +1933,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := h1
     exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h109 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h110 (fact51 branchAxiom1)
+  have h109 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic8 (TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) h110 (fact51 branchAxiom1)
   exact h109
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ℕ) := by
@@ -2238,7 +1943,7 @@ theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.StronglyConnectedSpace ℕ := h1
     exact («conditional_rule.strongly-connected-implies-connected» (X := X) : PreconnectedSpace ℕ)
-  have h112 : ¬(TopologyByExample.StronglyConnectedSpace ℕ) := propLogic2 (PreconnectedSpace ℕ) (TopologyByExample.StronglyConnectedSpace ℕ) h113 (fact36 branchAxiom1)
+  have h112 : ¬(TopologyByExample.StronglyConnectedSpace ℕ) := propLogic8 (PreconnectedSpace ℕ) (TopologyByExample.StronglyConnectedSpace ℕ) h113 (fact36 branchAxiom1)
   exact h112
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2256,7 +1961,7 @@ theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h114
     let : Nonempty ℕ := h115
     exact («conditional_rule.product-strongly-connected» (X := X) (Y := Y) : (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TopologyByExample.StronglyConnectedSpace ℕ))
-  have h111 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic30 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace ℕ) h117 (fact53 branchAxiom1)
+  have h111 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic40 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace ℕ) h117 (fact53 branchAxiom1)
   exact h111
 @[nolint unusedArguments]
 theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Countable ℕ := by
@@ -2276,7 +1981,7 @@ theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Countable ℕ := h1
     let : T1Space ℕ := h2
     exact («conditional_rule.countable-t1-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace ℕ)
-  have h119 : TopologyByExample.TotallyPathDisconnectedSpace ℕ := propLogic29 (Countable ℕ) (T1Space ℕ) (TopologyByExample.TotallyPathDisconnectedSpace ℕ) h122 (fact55 branchAxiom1) (fact9 branchAxiom1)
+  have h119 : TopologyByExample.TotallyPathDisconnectedSpace ℕ := propLogic4 (Countable ℕ) (T1Space ℕ) (TopologyByExample.TotallyPathDisconnectedSpace ℕ) h122 (fact55 branchAxiom1) (fact9 branchAxiom1)
   exact h119
 @[nolint unusedArguments]
 theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := by
@@ -2288,7 +1993,7 @@ theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : TopologyByExample.TotallyPathDisconnectedSpace ℕ := h2
     exact («conditional_rule.product-totally-path-disconnected.forward» (X := X) (Y := Y) : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))
-  have h118 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic7 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace ℕ) h123 (fact44 branchAxiom1) (fact56 branchAxiom1)
+  have h118 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) := propLogic2 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace ℕ) h123 (fact44 branchAxiom1) (fact56 branchAxiom1)
   exact h118
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
@@ -2301,7 +2006,7 @@ theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h125 : ¬(TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic28 (PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h126 (fact58 branchAxiom1) (fact46 branchAxiom1)
+  have h125 : ¬(TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic32 (PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h126 (fact58 branchAxiom1) (fact46 branchAxiom1)
   exact h125
 @[nolint unusedArguments]
 theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2319,7 +2024,7 @@ theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h127
     let : Nonempty ℕ := h128
     exact («conditional_rule.product-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TotallyDisconnectedSpace ℕ))
-  have h124 : ¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace ℕ) h130 (fact59 branchAxiom1)
+  have h124 : ¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace ℕ) h130 (fact59 branchAxiom1)
   exact h124
 @[nolint unusedArguments]
 theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2329,7 +2034,7 @@ theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h132 : ¬(TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic2 (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h133 (fact59 branchAxiom1)
+  have h132 : ¬(TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic8 (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h133 (fact59 branchAxiom1)
   exact h132
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2347,7 +2052,7 @@ theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h134
     let : Nonempty ℕ := h135
     exact («conditional_rule.product-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TotallySeparatedSpace ℕ))
-  have h131 : ¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallySeparatedSpace ℕ) h137 (fact61 branchAxiom1)
+  have h131 : ¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallySeparatedSpace ℕ) h137 (fact61 branchAxiom1)
   exact h131
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2358,7 +2063,7 @@ theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h139 : ¬(ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic28 (LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h140 (fact41 branchAxiom1) (fact32 branchAxiom1)
+  have h139 : ¬(ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic32 (LocallyConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h140 (fact41 branchAxiom1) (fact32 branchAxiom1)
   exact h139
 @[nolint unusedArguments]
 theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2376,7 +2081,7 @@ theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h141
     let : Nonempty ℕ := h142
     exact («conditional_rule.product-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (ZeroDimensionalSpace ℕ))
-  have h138 : ¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (ZeroDimensionalSpace ℕ) h144 (fact63 branchAxiom1)
+  have h138 : ¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (ZeroDimensionalSpace ℕ) h144 (fact63 branchAxiom1)
   exact h138
 @[nolint unusedArguments]
 theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2387,7 +2092,7 @@ theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     let : T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h2
     exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h146 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic21 (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h147 (fact1 branchAxiom1) (fact59 branchAxiom1)
+  have h146 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic5 (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h147 (fact1 branchAxiom1) (fact59 branchAxiom1)
   exact h146
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2405,7 +2110,7 @@ theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h148
     let : Nonempty ℕ := h149
     exact («conditional_rule.product-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace ℕ))
-  have h145 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.ScatteredSpace ℕ) h151 (fact65 branchAxiom1)
+  have h145 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologyByExample.ScatteredSpace ℕ) h151 (fact65 branchAxiom1)
   exact h145
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2421,7 +2126,7 @@ theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let Y : Type _ := ℕ
     let : Nonempty ℕ := h153
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) → (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1))))
-  have h152 : ¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic14 (DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h155 (fact46 branchAxiom1)
+  have h152 : ¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic21 (DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h155 (fact46 branchAxiom1)
   exact h152
 @[nolint unusedArguments]
 theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2431,7 +2136,7 @@ theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h157 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h158 (fact32 branchAxiom1)
+  have h157 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic6 (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h158 (fact32 branchAxiom1)
   exact h157
 @[nolint unusedArguments]
 theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2449,7 +2154,7 @@ theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h159
     let : Nonempty ℕ := h160
     exact («conditional_rule.product-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace ℕ))
-  have h156 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace ℕ) h162 (fact68 branchAxiom1)
+  have h156 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace ℕ) h162 (fact68 branchAxiom1)
   exact h156
 @[nolint unusedArguments]
 theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
@@ -2459,7 +2164,7 @@ theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
-  have h164 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h165 (fact68 branchAxiom1)
+  have h164 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := propLogic6 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h165 (fact68 branchAxiom1)
   exact h164
 @[nolint unusedArguments]
 theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2477,7 +2182,7 @@ theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := h166
     let : Nonempty ℕ := h167
     exact («conditional_rule.product-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ℕ))
-  have h163 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic37 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace ℕ) h169 (fact70 branchAxiom1)
+  have h163 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic46 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace ℕ) h169 (fact70 branchAxiom1)
   exact h163
 @[nolint unusedArguments]
 theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := by
@@ -2493,670 +2198,12 @@ theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let Y : Type _ := ℕ
     let : Nonempty ℕ := h171
     exact («conditional_rule.product-countably-metacompact-first-factor» (X := X) (Y := Y) : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))))
-  have h170 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic14 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h173 (fact30 branchAxiom1)
+  have h170 : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) := propLogic21 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) h173 (fact30 branchAxiom1)
   exact h170
 end conditionalProof34
 open conditionalProof34 in
 theorem conditionalWitness34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (NormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) :=
   ⟨(fact6 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact20 branchAxiom1), (fact24 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact33 branchAxiom1), (fact37 branchAxiom1), (fact39 branchAxiom1), (fact40 branchAxiom1), (fact43 branchAxiom1), (fact48 branchAxiom1), (fact49 branchAxiom1), (fact51 branchAxiom1), (fact52 branchAxiom1), (fact54 branchAxiom1), (fact57 branchAxiom1), (fact60 branchAxiom1), (fact62 branchAxiom1), (fact64 branchAxiom1), (fact66 branchAxiom1), (fact67 branchAxiom1), (fact69 branchAxiom1), (fact71 branchAxiom1), (fact72 branchAxiom1)⟩
-
-namespace conditionalProof45
-@[nolint unusedArguments]
-theorem fact0 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-@[nolint unusedArguments]
-theorem fact1 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h3 : (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h2 : T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h3 (fact0 branchAxiom1)
-  exact h2
-@[nolint unusedArguments]
-theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne := TopologyByExample.OmegaOne.scatteredSpace
-@[nolint unusedArguments]
-theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space TopologyByExample.OmegaOne := by
-  have h5 : (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) → (T0Space TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space TopologyByExample.OmegaOne)
-  have h4 : T0Space TopologyByExample.OmegaOne := propLogic5 (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) (T0Space TopologyByExample.OmegaOne) h5 (fact2 branchAxiom1)
-  exact h4
-@[nolint unusedArguments]
-theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h6 : ((T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T0Space TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-t0» (X := X) (Y := Y) : (T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T0Space TopologyByExample.OmegaOne))
-  have h1 : T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (T0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T0Space TopologyByExample.OmegaOne) h6 (fact1 branchAxiom1) (fact3 branchAxiom1)
-  exact h1
-@[nolint unusedArguments]
-theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-@[nolint unusedArguments]
-theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h9 : (T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h8 : T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h9 (fact5 branchAxiom1)
-  exact h8
-@[nolint unusedArguments]
-theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne := TopologyByExample.OmegaOne.exists_linearOrder_orderTopology
-@[nolint unusedArguments]
-theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space TopologyByExample.OmegaOne := by
-  first
-  | infer_instance
-  |
-    have h12 : (∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne) → (T2Space TopologyByExample.OmegaOne) := by
-      clear * -
-      let X : Type _ := TopologyByExample.OmegaOne
-      intro h1
-      exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space TopologyByExample.OmegaOne)
-    have h11 : T2Space TopologyByExample.OmegaOne := propLogic5 (∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne) (T2Space TopologyByExample.OmegaOne) h12 (fact7 branchAxiom1)
-    exact h11
-@[nolint unusedArguments]
-theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space TopologyByExample.OmegaOne := by
-  have h13 : (T2Space TopologyByExample.OmegaOne) → (T1Space TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : T2Space TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.OmegaOne)
-  have h10 : T1Space TopologyByExample.OmegaOne := propLogic4 (T1Space TopologyByExample.OmegaOne) (T2Space TopologyByExample.OmegaOne) h13 (fact8 branchAxiom1)
-  exact h10
-@[nolint unusedArguments]
-theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h14 : ((T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T1Space TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-t1» (X := X) (Y := Y) : (T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T1Space TopologyByExample.OmegaOne))
-  have h7 : T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (T1Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T1Space TopologyByExample.OmegaOne) h14 (fact6 branchAxiom1) (fact9 branchAxiom1)
-  exact h7
-@[nolint unusedArguments]
-theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h16 : ((T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T2Space TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T2Space TopologyByExample.OmegaOne))
-  have h15 : T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (T2Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T2Space TopologyByExample.OmegaOne) h16 (fact5 branchAxiom1) (fact8 branchAxiom1)
-  exact h15
-@[nolint unusedArguments]
-theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-@[nolint unusedArguments]
-theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h19 : (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.totally-separated-implies-urysohn» (X := X) : T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h18 : T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h19 (fact12 branchAxiom1)
-  exact h18
-@[nolint unusedArguments]
-theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne := TopologyByExample.OmegaOne.instWeaklyLocallyCompactSpace
-@[nolint unusedArguments]
-theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace TopologyByExample.OmegaOne := by
-  have h22 : (T2Space TopologyByExample.OmegaOne) → (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) → (RegularSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : T2Space TopologyByExample.OmegaOne := h1
-    let : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace TopologyByExample.OmegaOne)
-  have h21 : RegularSpace TopologyByExample.OmegaOne := propLogic7 (RegularSpace TopologyByExample.OmegaOne) (T2Space TopologyByExample.OmegaOne) (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) h22 (fact8 branchAxiom1) (fact14 branchAxiom1)
-  exact h21
-@[nolint unusedArguments]
-theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space TopologyByExample.OmegaOne := by
-  have h23 : (T0Space TopologyByExample.OmegaOne) → (RegularSpace TopologyByExample.OmegaOne) → (T25Space TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : T0Space TopologyByExample.OmegaOne := h1
-    let : RegularSpace TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.OmegaOne)
-  have h20 : T25Space TopologyByExample.OmegaOne := propLogic19 (RegularSpace TopologyByExample.OmegaOne) (T0Space TopologyByExample.OmegaOne) (T25Space TopologyByExample.OmegaOne) h23 (fact3 branchAxiom1) (fact15 branchAxiom1)
-  exact h20
-@[nolint unusedArguments]
-theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h24 : ((T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T25Space TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-urysohn» (X := X) (Y := Y) : (T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (T25Space TopologyByExample.OmegaOne))
-  have h17 : T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (T25Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (T25Space TopologyByExample.OmegaOne) h24 (fact13 branchAxiom1) (fact16 branchAxiom1)
-  exact h17
-@[nolint unusedArguments]
-theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h27 : (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.totally-separated-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h26 : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h27 (fact12 branchAxiom1)
-  exact h26
-@[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace TopologyByExample.OmegaOne := by
-  have h30 : (RegularSpace TopologyByExample.OmegaOne) → (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) → (CompletelyRegularSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : RegularSpace TopologyByExample.OmegaOne := h1
-    let : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.OmegaOne)
-  have h29 : CompletelyRegularSpace TopologyByExample.OmegaOne := propLogic7 (CompletelyRegularSpace TopologyByExample.OmegaOne) (RegularSpace TopologyByExample.OmegaOne) (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) h30 (fact15 branchAxiom1) (fact14 branchAxiom1)
-  exact h29
-@[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne := by
-  have h31 : (CompletelyRegularSpace TopologyByExample.OmegaOne) → (T0Space TopologyByExample.OmegaOne) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : CompletelyRegularSpace TopologyByExample.OmegaOne := h1
-    let : T0Space TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne)
-  have h28 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne := propLogic46 (CompletelyRegularSpace TopologyByExample.OmegaOne) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne) (T0Space TopologyByExample.OmegaOne) h31 (fact19 branchAxiom1) (fact3 branchAxiom1)
-  exact h28
-@[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h32 : ((TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-functionally-hausdorff» (X := X) (Y := Y) : (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne))
-  have h25 : TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne) h32 (fact18 branchAxiom1) (fact20 branchAxiom1)
-  exact h25
-@[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-@[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h38 : (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h37 : CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h38 (fact22 branchAxiom1)
-  exact h37
-@[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h39 : (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h36 : NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h39 (fact23 branchAxiom1)
-  exact h36
-@[nolint unusedArguments]
-theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h41 : (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.perfectly-normal-implies-r0» (X := X) : R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h40 : R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h41 (fact22 branchAxiom1)
-  exact h40
-@[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h42 : (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1 h2
-    let : NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    let : R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h2
-    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h35 : CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic7 (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (R0Space (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h42 (fact24 branchAxiom1) (fact25 branchAxiom1)
-  exact h35
-@[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h43 : (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h34 : RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h43 (fact26 branchAxiom1)
-  exact h34
-@[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h44 : ((RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (RegularSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-regular» (X := X) (Y := Y) : (RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (RegularSpace TopologyByExample.OmegaOne))
-  have h33 : RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (RegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (RegularSpace TopologyByExample.OmegaOne) h44 (fact27 branchAxiom1) (fact15 branchAxiom1)
-  exact h33
-@[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h46 : ((CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (CompletelyRegularSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-completely-regular» (X := X) (Y := Y) : (CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (CompletelyRegularSpace TopologyByExample.OmegaOne))
-  have h45 : CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (CompletelyRegularSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (CompletelyRegularSpace TopologyByExample.OmegaOne) h46 (fact26 branchAxiom1) (fact19 branchAxiom1)
-  exact h45
-@[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace TopologyByExample.OmegaOne := by
-  first
-  | infer_instance
-  |
-    have h50 : (∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne) → (CompletelyNormalSpace TopologyByExample.OmegaOne) := by
-      clear * -
-      let X : Type _ := TopologyByExample.OmegaOne
-      intro h1
-      exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace TopologyByExample.OmegaOne)
-    have h49 : CompletelyNormalSpace TopologyByExample.OmegaOne := propLogic4 (CompletelyNormalSpace TopologyByExample.OmegaOne) (∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne) h50 (fact7 branchAxiom1)
-    exact h49
-@[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace TopologyByExample.OmegaOne := by
-  have h51 : (CompletelyNormalSpace TopologyByExample.OmegaOne) → (NormalSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : CompletelyNormalSpace TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.OmegaOne)
-  have h48 : NormalSpace TopologyByExample.OmegaOne := propLogic5 (CompletelyNormalSpace TopologyByExample.OmegaOne) (NormalSpace TopologyByExample.OmegaOne) h51 (fact30 branchAxiom1)
-  exact h48
-@[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h52 : ((NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (NormalSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (NormalSpace TopologyByExample.OmegaOne))
-  have h47 : NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (NormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (NormalSpace TopologyByExample.OmegaOne) h52 (fact24 branchAxiom1) (fact31 branchAxiom1)
-  exact h47
-@[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h54 : ((CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOne))
-  have h53 : CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (CompletelyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (CompletelyNormalSpace TopologyByExample.OmegaOne) h54 (fact23 branchAxiom1) (fact30 branchAxiom1)
-  exact h53
-@[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOne) := TopologyByExample.OmegaOne.not_perfectlyNormalSpace
-@[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h56 : ((PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.OmegaOne))
-  have h55 : ¬(PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic30 (PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (PerfectlyNormalSpace TopologyByExample.OmegaOne) h56 (fact34 branchAxiom1)
-  exact h55
-@[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h58 : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-  have h59 : Nonempty TopologyByExample.OmegaOne := inferInstance
-  have h60 : (((PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False)) := by
-    clear * - h58 h59
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    let : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h58
-    let : Nonempty TopologyByExample.OmegaOne := h59
-    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False))
-  have h57 : ¬(PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic36 (PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h60
-  exact h57
-@[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h62 : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-  have h63 : Nonempty TopologyByExample.OmegaOne := inferInstance
-  have h64 : (((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False)) := by
-    clear * - h62 h63
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    let : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h62
-    let : Nonempty TopologyByExample.OmegaOne := h63
-    exact («conditional_rule.sum-not-path-connected» (X := X) (Y := Y) : ((TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False))
-  have h61 : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic36 (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h64
-  exact h61
-@[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h66 : (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-    clear * -
-    let X : Type _ := (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)
-    intro h1
-    let : TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := h1
-    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))
-  have h65 : ¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic3 (TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h66 (fact37 branchAxiom1)
-  exact h65
-@[nolint unusedArguments]
-theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h70 : (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h69 : TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h70 (fact12 branchAxiom1)
-  exact h69
-@[nolint unusedArguments]
-theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS.not_zeroDimensionalSpace branchAxiom1
-@[nolint unusedArguments]
-theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h72 : (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.discrete-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h71 : ¬(DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic3 (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h72 (fact40 branchAxiom1)
-  exact h71
-@[nolint unusedArguments]
-theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h73 : (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1 h2
-    let : LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    let : TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h2
-    exact («conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h68 : ¬(LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic24 (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h73 (fact39 branchAxiom1) (fact41 branchAxiom1)
-  exact h68
-@[nolint unusedArguments]
-theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h74 : ((LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (LocallyConnectedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (LocallyConnectedSpace TopologyByExample.OmegaOne))
-  have h67 : ¬(LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (LocallyConnectedSpace TopologyByExample.OmegaOne) h74 (fact42 branchAxiom1)
-  exact h67
-@[nolint unusedArguments]
-theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h77 : (LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h76 : ¬(LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic2 (LocallyConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h77 (fact42 branchAxiom1)
-  exact h76
-@[nolint unusedArguments]
-theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h78 : ((LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (LocallyPathConnectedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-locally-path-connected» (X := X) (Y := Y) : (LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (LocallyPathConnectedSpace TopologyByExample.OmegaOne))
-  have h75 : ¬(LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (LocallyPathConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (LocallyPathConnectedSpace TopologyByExample.OmegaOne) h78 (fact44 branchAxiom1)
-  exact h75
-@[nolint unusedArguments]
-theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h81 : (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    let : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h2
-    exact («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := X) : DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h80 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic24 (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h81 (fact0 branchAxiom1) (fact41 branchAxiom1)
-  exact h80
-@[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h82 : ((TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-locally-arc-connected» (X := X) (Y := Y) : (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne))
-  have h79 : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne) h82 (fact46 branchAxiom1)
-  exact h79
-@[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h84 : (TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → (PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-    clear * -
-    let X : Type _ := (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)
-    intro h1
-    let : TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := h1
-    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))
-  have h83 : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic3 (TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h84 (fact36 branchAxiom1)
-  exact h83
-@[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h86 : (TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → (TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-    clear * -
-    let X : Type _ := (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)
-    intro h1
-    let : TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := h1
-    exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))
-  have h85 : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic2 (TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h86 (fact48 branchAxiom1)
-  exact h85
-@[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h88 : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := inferInstance
-  have h89 : Nonempty TopologyByExample.OmegaOne := inferInstance
-  have h90 : (((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False)) := by
-    clear * - h88 h89
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    let : Nonempty (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h88
-    let : Nonempty TopologyByExample.OmegaOne := h89
-    exact («conditional_rule.sum-not-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) → False))
-  have h87 : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic36 (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) h90
-  exact h87
-@[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h93 : (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h92 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic5 (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h93 (fact39 branchAxiom1)
-  exact h92
-@[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallyDisconnectedSpace TopologyByExample.OmegaOne := by
-  have h96 : (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) → (T1Space TopologyByExample.OmegaOne) → (TotallyDisconnectedSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne := h1
-    let : T1Space TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.OmegaOne)
-  have h95 : TotallyDisconnectedSpace TopologyByExample.OmegaOne := propLogic29 (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) (T1Space TopologyByExample.OmegaOne) (TotallyDisconnectedSpace TopologyByExample.OmegaOne) h96 (fact2 branchAxiom1) (fact9 branchAxiom1)
-  exact h95
-@[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne := by
-  have h97 : (TotallyDisconnectedSpace TopologyByExample.OmegaOne) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : TotallyDisconnectedSpace TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne)
-  have h94 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne := propLogic5 (TotallyDisconnectedSpace TopologyByExample.OmegaOne) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne) h97 (fact52 branchAxiom1)
-  exact h94
-@[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h98 : ((TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-totally-path-disconnected» (X := X) (Y := Y) : (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne))
-  have h91 : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne) h98 (fact51 branchAxiom1) (fact53 branchAxiom1)
-  exact h91
-@[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h100 : ((TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TotallyDisconnectedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-totally-disconnected» (X := X) (Y := Y) : (TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TotallyDisconnectedSpace TopologyByExample.OmegaOne))
-  have h99 : TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TotallyDisconnectedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TotallyDisconnectedSpace TopologyByExample.OmegaOne) h100 (fact39 branchAxiom1) (fact52 branchAxiom1)
-  exact h99
-@[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace TopologyByExample.OmegaOne := by
-  have h104 : (T2Space TopologyByExample.OmegaOne) → (TotallyDisconnectedSpace TopologyByExample.OmegaOne) → (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) → (ZeroDimensionalSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2 h3
-    let : T2Space TopologyByExample.OmegaOne := h1
-    let : TotallyDisconnectedSpace TopologyByExample.OmegaOne := h2
-    let : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne := h3
-    exact («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace TopologyByExample.OmegaOne)
-  have h103 : ZeroDimensionalSpace TopologyByExample.OmegaOne := propLogic78 (T2Space TopologyByExample.OmegaOne) (TotallyDisconnectedSpace TopologyByExample.OmegaOne) (WeaklyLocallyCompactSpace TopologyByExample.OmegaOne) (ZeroDimensionalSpace TopologyByExample.OmegaOne) h104 (fact8 branchAxiom1) (fact52 branchAxiom1) (fact14 branchAxiom1)
-  exact h103
-@[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallySeparatedSpace TopologyByExample.OmegaOne := by
-  have h105 : (ZeroDimensionalSpace TopologyByExample.OmegaOne) → (T0Space TopologyByExample.OmegaOne) → (TotallySeparatedSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1 h2
-    let : ZeroDimensionalSpace TopologyByExample.OmegaOne := h1
-    let : T0Space TopologyByExample.OmegaOne := h2
-    exact («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := X) : TotallySeparatedSpace TopologyByExample.OmegaOne)
-  have h102 : TotallySeparatedSpace TopologyByExample.OmegaOne := propLogic51 (T0Space TopologyByExample.OmegaOne) (TotallySeparatedSpace TopologyByExample.OmegaOne) (ZeroDimensionalSpace TopologyByExample.OmegaOne) h105 (fact56 branchAxiom1) (fact3 branchAxiom1)
-  exact h102
-@[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h106 : ((TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TotallySeparatedSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-totally-separated» (X := X) (Y := Y) : (TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TotallySeparatedSpace TopologyByExample.OmegaOne))
-  have h101 : TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TotallySeparatedSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TotallySeparatedSpace TopologyByExample.OmegaOne) h106 (fact12 branchAxiom1) (fact57 branchAxiom1)
-  exact h101
-@[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h108 : ((ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.OmegaOne))
-  have h107 : ¬(ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (ZeroDimensionalSpace TopologyByExample.OmegaOne) h108 (fact40 branchAxiom1)
-  exact h107
-@[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h110 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne))
-  have h109 : TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) h110 (fact0 branchAxiom1) (fact2 branchAxiom1)
-  exact h109
-@[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h112 : ((DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (DiscreteTopology TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-discrete» (X := X) (Y := Y) : (DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (DiscreteTopology TopologyByExample.OmegaOne))
-  have h111 : ¬(DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (DiscreteTopology (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (DiscreteTopology TopologyByExample.OmegaOne) h112 (fact41 branchAxiom1)
-  exact h111
-@[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h115 : (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1 h2
-    let : TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    let : TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h2
-    exact («conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h114 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic25 (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h115 (fact0 branchAxiom1) (fact40 branchAxiom1)
-  exact h114
-@[nolint unusedArguments]
-theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h116 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne))
-  have h113 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne) h116 (fact62 branchAxiom1)
-  exact h113
-@[nolint unusedArguments]
-theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-  have h119 : (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h118 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h119 (fact62 branchAxiom1)
-  exact h118
-@[nolint unusedArguments]
-theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := by
-  have h120 : ((TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-completely-metrizable» (X := X) (Y := Y) : (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOne))
-  have h117 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) := propLogic37 (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOne) h120 (fact64 branchAxiom1)
-  exact h117
-@[nolint unusedArguments]
-theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h124 : (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h123 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h124 (fact22 branchAxiom1)
-  exact h123
-@[nolint unusedArguments]
-theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := by
-  have h125 : (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    intro h1
-    let : TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := h1
-    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1))
-  have h122 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) := propLogic4 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) h125 (fact66 branchAxiom1)
-  exact h122
-@[nolint unusedArguments]
-theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s) := TopologyByExample.OmegaOne.omegaBounded
-@[nolint unusedArguments]
-theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace TopologyByExample.OmegaOne := by
-  have h129 : (∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s)) → (CountablyCompactSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.omega-bounded-implies-countably-compact» (X := X) (h1 := h1) : CountablyCompactSpace TopologyByExample.OmegaOne)
-  have h128 : CountablyCompactSpace TopologyByExample.OmegaOne := propLogic4 (CountablyCompactSpace TopologyByExample.OmegaOne) (∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s)) h129 (fact68 branchAxiom1)
-  exact h128
-@[nolint unusedArguments]
-theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne := by
-  have h130 : (CountablyCompactSpace TopologyByExample.OmegaOne) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : CountablyCompactSpace TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.countably-compact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne)
-  have h127 : TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne := propLogic5 (CountablyCompactSpace TopologyByExample.OmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne) h130 (fact69 branchAxiom1)
-  exact h127
-@[nolint unusedArguments]
-theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne := by
-  have h131 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    let : TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne := h1
-    exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne)
-  have h126 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.OmegaOne) h131 (fact70 branchAxiom1)
-  exact h126
-@[nolint unusedArguments]
-theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h132 : ((TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1
-    let Y : Type _ := TopologyByExample.OmegaOne
-    exact («conditional_rule.sum-countably-metacompact» (X := X) (Y := Y) : (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ↔ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne))
-  have h121 : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)) := propLogic33 (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1)) (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne) h132 (fact67 branchAxiom1) (fact71 branchAxiom1)
-  exact h121
-end conditionalProof45
-open conditionalProof45 in
-theorem conditionalWitness45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (T0Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (T1Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (T2Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (T25Space ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (RegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyRegularSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (NormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (TotallyDisconnectedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (TotallySeparatedSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.Conj3ScatteredNormalZD.SpaceTS branchAxiom1) ⊕ (TopologyByExample.OmegaOne))) :=
-  ⟨(fact4 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact32 branchAxiom1), (fact33 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1), (fact37 branchAxiom1), (fact38 branchAxiom1), (fact43 branchAxiom1), (fact45 branchAxiom1), (fact47 branchAxiom1), (fact48 branchAxiom1), (fact49 branchAxiom1), (fact50 branchAxiom1), (fact54 branchAxiom1), (fact55 branchAxiom1), (fact58 branchAxiom1), (fact59 branchAxiom1), (fact60 branchAxiom1), (fact61 branchAxiom1), (fact63 branchAxiom1), (fact65 branchAxiom1), (fact72 branchAxiom1)⟩
 
 namespace conditionalProof70
 @[nolint unusedArguments]
@@ -3169,7 +2216,7 @@ theorem fact1 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T2Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h3 : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h4 (fact0 branchAxiom1)
+  have h3 : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h4 (fact0 branchAxiom1)
   exact h3
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -3181,7 +2228,7 @@ theorem fact2 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T1Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h2 : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h6 (fact1 branchAxiom1)
+  have h2 : TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h6 (fact1 branchAxiom1)
   exact h2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3189,7 +2236,7 @@ theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-has-closed-point» (X := X) : ((TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h7 : TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic0 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h8
+  have h7 : TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic12 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h8
   exact h7
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3226,7 +2273,7 @@ theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     let : CompactSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : T0Space (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.compact-t0-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h10 : TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic46 (CompactSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h17 (fact4 branchAxiom1) (fact5 branchAxiom1)
+  have h10 : TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic3 (CompactSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h17 (fact4 branchAxiom1) (fact5 branchAxiom1)
   exact h10
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3234,7 +2281,7 @@ theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-t0» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h9 : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic1 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h18 (fact6 branchAxiom1)
+  have h9 : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic13 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h18 (fact6 branchAxiom1)
   exact h9
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3243,7 +2290,7 @@ theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-t0» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) → (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T0Space (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h1 : ¬(T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h19 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact7 branchAxiom1)
+  have h1 : ¬(T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T0Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h19 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact7 branchAxiom1)
   exact h1
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3253,7 +2300,7 @@ theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
     intro h1
     let : T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h21 : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic2 (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h22 (fact7 branchAxiom1)
+  have h21 : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic8 (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h22 (fact7 branchAxiom1)
   exact h21
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3262,7 +2309,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-t1» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) → (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h20 : ¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h23 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact9 branchAxiom1)
+  have h20 : ¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T1Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T1Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h23 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact9 branchAxiom1)
   exact h20
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
@@ -3274,7 +2321,7 @@ theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h27 : LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h28 (fact11 branchAxiom1)
+  have h27 : LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h28 (fact11 branchAxiom1)
   exact h27
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3282,7 +2329,7 @@ theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h26 : LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic10 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h29 (fact6 branchAxiom1) (fact12 branchAxiom1)
+  have h26 : LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic17 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h29 (fact6 branchAxiom1) (fact12 branchAxiom1)
   exact h26
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3290,7 +2337,7 @@ theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h30 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic1 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h31 (fact6 branchAxiom1)
+  have h30 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic13 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h31 (fact6 branchAxiom1)
   exact h30
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3301,7 +2348,7 @@ theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     let : LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h2
     exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h25 : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic32 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h32 (fact13 branchAxiom1) (fact14 branchAxiom1)
+  have h25 : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic42 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h32 (fact13 branchAxiom1) (fact14 branchAxiom1)
   exact h25
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3310,7 +2357,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-t2» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) → (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h24 : ¬(T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h33 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1)
+  have h24 : ¬(T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h33 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1)
   exact h24
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3320,7 +2367,7 @@ theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h35 : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic2 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h36 (fact15 branchAxiom1)
+  have h35 : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic8 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h36 (fact15 branchAxiom1)
   exact h35
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3329,7 +2376,7 @@ theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-urysohn» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T25Space (TopologyByExample.NyikosArcSpace branchAxiom1)) → (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T25Space (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h34 : ¬(T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h37 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact17 branchAxiom1)
+  have h34 : ¬(T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h37 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact17 branchAxiom1)
   exact h34
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3339,7 +2386,7 @@ theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h39 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h40 (fact17 branchAxiom1)
+  have h39 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T25Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h40 (fact17 branchAxiom1)
   exact h39
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3348,7 +2395,7 @@ theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-functionally-hausdorff» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h38 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h41 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact19 branchAxiom1)
+  have h38 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic69 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h41 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact19 branchAxiom1)
   exact h38
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3364,7 +2411,7 @@ theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.hereditarily-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h45 : PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h47 (fact21 branchAxiom1)
+  have h45 : PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h47 (fact21 branchAxiom1)
   exact h45
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3382,7 +2429,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.discrete-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h50 : ¬(DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic3 (DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.ScatteredSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h53 (fact23 branchAxiom1)
+  have h50 : ¬(DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic6 (DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.ScatteredSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h53 (fact23 branchAxiom1)
   exact h50
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3392,7 +2439,7 @@ theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h49 : ¬(Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic2 (DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) h54 (fact24 branchAxiom1)
+  have h49 : ¬(Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic8 (DiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) h54 (fact24 branchAxiom1)
   exact h49
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3403,7 +2450,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : T0Space (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.indiscrete-t0-implies-subsingleton» (X := X) : Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h48 : ¬(IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic47 (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h55 (fact5 branchAxiom1) (fact25 branchAxiom1)
+  have h48 : ¬(IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic7 (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h55 (fact5 branchAxiom1) (fact25 branchAxiom1)
   exact h48
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3414,7 +2461,7 @@ theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.hyperconnected-regular-implies-indiscrete» (X := X) : IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h44 : ¬(RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic28 (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h56 (fact22 branchAxiom1) (fact26 branchAxiom1)
+  have h44 : ¬(RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic32 (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h56 (fact22 branchAxiom1) (fact26 branchAxiom1)
   exact h44
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3422,7 +2469,7 @@ theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-regular» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h43 : ¬(RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic16 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h57 (fact6 branchAxiom1) (fact27 branchAxiom1)
+  have h43 : ¬(RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic23 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h57 (fact6 branchAxiom1) (fact27 branchAxiom1)
   exact h43
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3431,7 +2478,7 @@ theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h42 : ¬(RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h58 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact28 branchAxiom1)
+  have h42 : ¬(RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (RegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h58 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact28 branchAxiom1)
   exact h42
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3441,7 +2488,7 @@ theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.hyperconnected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h63 : TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h64 (fact22 branchAxiom1)
+  have h63 : TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (PreirreducibleSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h64 (fact22 branchAxiom1)
   exact h63
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3452,7 +2499,7 @@ theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h62 : ¬(TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic25 (TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) h65 (fact30 branchAxiom1) (fact25 branchAxiom1)
+  have h62 : ¬(TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic11 (TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (Subsingleton (Topology.WithUpper (Icc (0 : ℝ) 1))) h65 (fact30 branchAxiom1) (fact25 branchAxiom1)
   exact h62
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3463,7 +2510,7 @@ theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : T0Space (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h61 : ¬(CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic47 (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h66 (fact5 branchAxiom1) (fact31 branchAxiom1)
+  have h61 : ¬(CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic7 (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.FunctionallyHausdorffSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (T0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h66 (fact5 branchAxiom1) (fact31 branchAxiom1)
   exact h61
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3471,7 +2518,7 @@ theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h60 : ¬(CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic23 (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h67 (fact6 branchAxiom1) (fact32 branchAxiom1)
+  have h60 : ¬(CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic29 (CompletelyRegularSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h67 (fact6 branchAxiom1) (fact32 branchAxiom1)
   exact h60
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3480,7 +2527,7 @@ theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-completely-regular» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h59 : ¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h68 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact33 branchAxiom1)
+  have h59 : ¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic69 (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (CompletelyRegularSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h68 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact33 branchAxiom1)
   exact h59
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := inferInstance
@@ -3492,7 +2539,7 @@ theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h70 : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic5 (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h71 (fact35 branchAxiom1)
+  have h70 : NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic0 (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h71 (fact35 branchAxiom1)
   exact h70
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3502,7 +2549,7 @@ theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.hereditarily-connected-implies-completely-normal» (X := X) : CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h74 : CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic4 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h75 (fact21 branchAxiom1)
+  have h74 : CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic1 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h75 (fact21 branchAxiom1)
   exact h74
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3512,7 +2559,7 @@ theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h73 : NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h76 (fact37 branchAxiom1)
+  have h73 : NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h76 (fact37 branchAxiom1)
   exact h73
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3520,7 +2567,7 @@ theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-normal» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h72 : NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic10 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h77 (fact6 branchAxiom1) (fact38 branchAxiom1)
+  have h72 : NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic17 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h77 (fact6 branchAxiom1) (fact38 branchAxiom1)
   exact h72
 @[nolint unusedArguments]
 theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3529,7 +2576,7 @@ theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h69 : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic66 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h78 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact36 branchAxiom1) (fact39 branchAxiom1)
+  have h69 : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (NormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h78 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact36 branchAxiom1) (fact39 branchAxiom1)
   exact h69
 @[nolint unusedArguments]
 theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3537,7 +2584,7 @@ theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h80 : CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic12 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h81 (fact6 branchAxiom1) (fact37 branchAxiom1)
+  have h80 : CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic19 (CompletelyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h81 (fact6 branchAxiom1) (fact37 branchAxiom1)
   exact h80
 @[nolint unusedArguments]
 theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3546,7 +2593,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-completely-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h79 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic69 (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h82 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact35 branchAxiom1) (fact41 branchAxiom1)
+  have h79 : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic70 (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (CompletelyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h82 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact35 branchAxiom1) (fact41 branchAxiom1)
   exact h79
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3556,7 +2603,7 @@ theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.hereditarily-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h87 : TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h88 (fact21 branchAxiom1)
+  have h87 : TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h88 (fact21 branchAxiom1)
   exact h87
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3567,7 +2614,7 @@ theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     let : R0Space (Topology.WithUpper (Icc (0 : ℝ) 1)) := h2
     exact («conditional_rule.ultraconnected-r0-implies-indiscrete» (X := X) : IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h86 : ¬(R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic26 (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h89 (fact43 branchAxiom1) (fact26 branchAxiom1)
+  have h86 : ¬(R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic30 (IndiscreteTopology (Topology.WithUpper (Icc (0 : ℝ) 1))) (R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.UltraconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h89 (fact43 branchAxiom1) (fact26 branchAxiom1)
   exact h86
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3577,7 +2624,7 @@ theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.perfectly-normal-implies-r0» (X := X) : R0Space (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h85 : ¬(PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic3 (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h90 (fact44 branchAxiom1)
+  have h85 : ¬(PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic6 (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) h90 (fact44 branchAxiom1)
   exact h85
 @[nolint unusedArguments]
 theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3585,7 +2632,7 @@ theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h84 : ¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic16 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h91 (fact6 branchAxiom1) (fact45 branchAxiom1)
+  have h84 : ¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic23 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (PerfectlyNormalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h91 (fact6 branchAxiom1) (fact45 branchAxiom1)
   exact h84
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3594,7 +2641,7 @@ theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-perfectly-normal» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h83 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h92 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact46 branchAxiom1)
+  have h83 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PerfectlyNormalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h92 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact46 branchAxiom1)
   exact h83
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := inferInstance
@@ -3608,7 +2655,7 @@ theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h96 : TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic5 (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h97 (fact49 branchAxiom1)
+  have h96 : TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic0 (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h97 (fact49 branchAxiom1)
   exact h96
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3618,7 +2665,7 @@ theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h95 : PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic4 (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h98 (fact50 branchAxiom1)
+  have h95 : PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic1 (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h98 (fact50 branchAxiom1)
   exact h95
 @[nolint unusedArguments]
 theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3626,7 +2673,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h94 : PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic12 (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h99 (fact6 branchAxiom1) (fact51 branchAxiom1)
+  have h94 : PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic19 (PreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h99 (fact6 branchAxiom1) (fact51 branchAxiom1)
   exact h94
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3635,7 +2682,7 @@ theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h93 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic69 (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h100 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact48 branchAxiom1) (fact52 branchAxiom1)
+  have h93 : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic70 (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h100 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact48 branchAxiom1) (fact52 branchAxiom1)
   exact h93
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := inferInstance
@@ -3648,7 +2695,7 @@ theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     let : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h2
     exact («conditional_rule.connected-locally-path-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h102 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic29 (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h103 (fact48 branchAxiom1) (fact54 branchAxiom1)
+  have h102 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h103 (fact48 branchAxiom1) (fact54 branchAxiom1)
   exact h102
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3656,7 +2703,7 @@ theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-path-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h104 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic10 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h105 (fact6 branchAxiom1) (fact50 branchAxiom1)
+  have h104 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic17 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h105 (fact6 branchAxiom1) (fact50 branchAxiom1)
   exact h104
 @[nolint unusedArguments]
 theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3665,7 +2712,7 @@ theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h101 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic66 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h106 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact55 branchAxiom1) (fact56 branchAxiom1)
+  have h101 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h106 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact55 branchAxiom1) (fact56 branchAxiom1)
   exact h101
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -3676,7 +2723,7 @@ theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let : T2Space (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     let : TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h2
     exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h108 : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic40 (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h109 (fact0 branchAxiom1) (fact55 branchAxiom1)
+  have h108 : TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic49 (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (T2Space (TopologyByExample.NyikosArcSpace branchAxiom1)) h109 (fact0 branchAxiom1) (fact55 branchAxiom1)
   exact h108
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3684,7 +2731,7 @@ theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h110 : TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic12 (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h111 (fact6 branchAxiom1) (fact49 branchAxiom1)
+  have h110 : TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic19 (TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h111 (fact6 branchAxiom1) (fact49 branchAxiom1)
   exact h110
 @[nolint unusedArguments]
 theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3693,7 +2740,7 @@ theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h107 : TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic69 (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h112 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact58 branchAxiom1) (fact59 branchAxiom1)
+  have h107 : TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic70 (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.ArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h112 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact58 branchAxiom1) (fact59 branchAxiom1)
   exact h107
 @[nolint unusedArguments]
 theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := by
@@ -3703,7 +2750,7 @@ theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))
-  have h114 : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic4 (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h115 (fact54 branchAxiom1)
+  have h114 : LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1) := propLogic1 (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h115 (fact54 branchAxiom1)
   exact h114
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
@@ -3713,7 +2760,7 @@ theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := h1
     exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))
-  have h117 : LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic4 (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h118 (fact12 branchAxiom1)
+  have h117 : LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := propLogic1 (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) h118 (fact12 branchAxiom1)
   exact h117
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := by
@@ -3721,7 +2768,7 @@ theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) ∧ ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h116 : LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic10 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h119 (fact6 branchAxiom1) (fact62 branchAxiom1)
+  have h116 : LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := propLogic17 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h119 (fact6 branchAxiom1) (fact62 branchAxiom1)
   exact h116
 @[nolint unusedArguments]
 theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3730,7 +2777,7 @@ theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-locally-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h113 : LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic66 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h120 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact61 branchAxiom1) (fact63 branchAxiom1)
+  have h113 : LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h120 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact61 branchAxiom1) (fact63 branchAxiom1)
   exact h113
 @[nolint unusedArguments]
 theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3739,7 +2786,7 @@ theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-locally-path-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h121 : LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic66 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h122 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact54 branchAxiom1) (fact13 branchAxiom1)
+  have h121 : LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (LocallyPathConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h122 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact54 branchAxiom1) (fact13 branchAxiom1)
   exact h121
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3748,7 +2795,7 @@ theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-locally-arc-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h123 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h124 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact14 branchAxiom1)
+  have h123 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h124 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact14 branchAxiom1)
   exact h123
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3756,7 +2803,7 @@ theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h127 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic18 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h128 (fact6 branchAxiom1)
+  have h127 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic25 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) h128 (fact6 branchAxiom1)
   exact h127
 @[nolint unusedArguments]
 theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3766,7 +2813,7 @@ theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h126 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic2 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h129 (fact67 branchAxiom1)
+  have h126 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic8 (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h129 (fact67 branchAxiom1)
   exact h126
 @[nolint unusedArguments]
 theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3777,7 +2824,7 @@ theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     let : Nontrivial (TopologyByExample.NyikosArcSpace branchAxiom1) := h130
     exact («conditional_rule.wedge-not-biconnected-right» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h125 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic65 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h131 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact48 branchAxiom1) (fact52 branchAxiom1) (fact68 branchAxiom1)
+  have h125 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic66 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (PreconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h131 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact48 branchAxiom1) (fact52 branchAxiom1) (fact68 branchAxiom1)
   exact h125
 @[nolint unusedArguments]
 theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3787,7 +2834,7 @@ theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := h1
     exact («conditional_rule.dispersion-point-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))
-  have h132 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic2 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) h133 (fact69 branchAxiom1)
+  have h132 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic8 (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) h133 (fact69 branchAxiom1)
   exact h132
 @[nolint unusedArguments]
 theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3795,7 +2842,7 @@ theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h135 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic1 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h136 (fact6 branchAxiom1)
+  have h135 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic13 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h136 (fact6 branchAxiom1)
   exact h135
 @[nolint unusedArguments]
 theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3804,7 +2851,7 @@ theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-strongly-connected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h134 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h137 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact71 branchAxiom1)
+  have h134 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h137 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact71 branchAxiom1)
   exact h134
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3812,7 +2859,7 @@ theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h139 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic1 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h140 (fact6 branchAxiom1)
+  have h139 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic13 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h140 (fact6 branchAxiom1)
   exact h139
 @[nolint unusedArguments]
 theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3821,7 +2868,7 @@ theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-totally-path-disconnected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h138 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h141 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact73 branchAxiom1)
+  have h138 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h141 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact73 branchAxiom1)
   exact h138
 @[nolint unusedArguments]
 theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3831,7 +2878,7 @@ theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h143 : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h144 (fact73 branchAxiom1)
+  have h143 : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h144 (fact73 branchAxiom1)
   exact h143
 @[nolint unusedArguments]
 theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3840,7 +2887,7 @@ theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-totally-disconnected» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallyDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TotallyDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h142 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallyDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h145 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact75 branchAxiom1)
+  have h142 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallyDisconnectedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h145 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact75 branchAxiom1)
   exact h142
 @[nolint unusedArguments]
 theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3850,7 +2897,7 @@ theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.totally-separated-implies-t2» (X := X) : T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h147 : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic2 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h148 (fact15 branchAxiom1)
+  have h147 : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic8 (T2Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h148 (fact15 branchAxiom1)
   exact h147
 @[nolint unusedArguments]
 theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3859,7 +2906,7 @@ theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-totally-separated» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallySeparatedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TotallySeparatedSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h146 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallySeparatedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h149 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact77 branchAxiom1)
+  have h146 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TotallySeparatedSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h149 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact77 branchAxiom1)
   exact h146
 @[nolint unusedArguments]
 theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3867,7 +2914,7 @@ theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     clear * -
     let X : Type _ := Topology.WithUpper (Icc (0 : ℝ) 1)
     exact («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := X) : ((TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) → (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → False))
-  have h151 : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic1 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h152 (fact6 branchAxiom1)
+  have h151 : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic13 (TopologyByExample.HasClosedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h152 (fact6 branchAxiom1)
   exact h151
 @[nolint unusedArguments]
 theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3876,7 +2923,7 @@ theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-zero-dimensional» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (ZeroDimensionalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (ZeroDimensionalSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h150 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (ZeroDimensionalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h153 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact79 branchAxiom1)
+  have h150 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (ZeroDimensionalSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h153 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact79 branchAxiom1)
   exact h150
 @[nolint unusedArguments]
 theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3886,7 +2933,7 @@ theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.scattered-implies-t0» (X := X) : T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h155 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h156 (fact7 branchAxiom1)
+  have h155 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (T0Space (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h156 (fact7 branchAxiom1)
   exact h155
 @[nolint unusedArguments]
 theorem fact82 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3895,7 +2942,7 @@ theorem fact82 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-scattered» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h154 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h157 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact81 branchAxiom1)
+  have h154 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.ScatteredSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h157 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact81 branchAxiom1)
   exact h154
 @[nolint unusedArguments]
 theorem fact83 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3905,7 +2952,7 @@ theorem fact83 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.discrete-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h159 : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h160 (fact79 branchAxiom1)
+  have h159 : ¬(DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h160 (fact79 branchAxiom1)
   exact h159
 @[nolint unusedArguments]
 theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3914,7 +2961,7 @@ theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-discrete» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (DiscreteTopology (TopologyByExample.NyikosArcSpace branchAxiom1)) → (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (DiscreteTopology (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h158 : ¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (DiscreteTopology (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h161 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact83 branchAxiom1)
+  have h158 : ¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic69 (DiscreteTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (DiscreteTopology (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (DiscreteTopology (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h161 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact83 branchAxiom1)
   exact h158
 @[nolint unusedArguments]
 theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3924,7 +2971,7 @@ theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h163 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h164 (fact28 branchAxiom1)
+  have h163 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h164 (fact28 branchAxiom1)
   exact h163
 @[nolint unusedArguments]
 theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3933,7 +2980,7 @@ theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-metrizable» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h162 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic67 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h165 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact85 branchAxiom1)
+  have h162 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) h165 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact85 branchAxiom1)
   exact h162
 @[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := by
@@ -3943,7 +2990,7 @@ theorem fact87 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))) := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))
-  have h167 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h168 (fact85 branchAxiom1)
+  have h167 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) := propLogic6 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) h168 (fact85 branchAxiom1)
   exact h167
 @[nolint unusedArguments]
 theorem fact88 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := by
@@ -3952,7 +2999,7 @@ theorem fact88 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-completely-metrizable» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h166 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic68 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h169 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact87 branchAxiom1)
+  have h166 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic69 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h169 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact87 branchAxiom1)
   exact h166
 @[nolint unusedArguments]
 theorem fact89 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) := by exact TopologyByExample.NyikosArcSpace.not_countablyMetacompactSpace branchAxiom1
@@ -3963,7 +3010,7 @@ theorem fact90 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X : Type _ := TopologyByExample.NyikosArcSpace branchAxiom1
     let Y : Type _ := TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))
     exact («conditional_rule.wedge-countably-metacompact» (X := X) (Y := Y) : ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1))) ∧ ((TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) → (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))))
-  have h170 : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic73 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h171 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact89 branchAxiom1)
+  have h170 : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) := propLogic74 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1))))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosArcSpace branchAxiom1)) (TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))) (TopologyByExample.HasClosedPoint (TopologyByExample.NyikosArcSpace branchAxiom1)) h171 (fact2 branchAxiom1) (fact3 branchAxiom1) (fact89 branchAxiom1)
   exact h170
 end conditionalProof70
 open conditionalProof70 in

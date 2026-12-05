@@ -805,6 +805,16 @@
   notes: >-
     Contemporary Mathematics, volume 84. Bibliographic details checked on the
     title and copyright pages. The author is also commonly written Todorčević.
+- id: juhasz-kunen-rudin-1976
+  kind: reference
+  authors: [I. Juhász, K. Kunen, M. E. Rudin]
+  title: Two More Hereditarily Separable Non-Lindelöf Spaces
+  edition: null
+  year: 1976
+  publisher: Canadian Journal of Mathematics
+  isbn: null
+  notes: "Volume 28, no. 5, pp. 998–1005. DOI 10.4153/CJM-1976-098-8."
+
 - id: juhasz-1980-cardinal
   kind: reference
   authors: [I. Juhász]

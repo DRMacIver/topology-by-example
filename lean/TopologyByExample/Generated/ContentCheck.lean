@@ -72,6 +72,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -677,7 +679,9 @@ public import TopologyByExample.Theorems.BrownMonotoneRadial
 public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
+public import TopologyByExample.Theorems.CHCommonPorts
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CHScatteredPlane
 public import TopologyByExample.Theorems.CantorAvoidance
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorSupport
@@ -842,6 +846,7 @@ public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
+public import TopologyByExample.Theorems.CountableFrontierPlane
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
@@ -905,6 +910,7 @@ public import TopologyByExample.Theorems.DiscreteFiniteGroups
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DiscreteOpenPartition
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
+public import TopologyByExample.Theorems.DiscreteTraceExtensions
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
@@ -1178,6 +1184,9 @@ public import TopologyByExample.Theorems.PointedClopenBackAndForth
 public import TopologyByExample.Theorems.PointedClopenCorrespondence
 public import TopologyByExample.Theorems.PointedClopenExtension
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
+public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PortAdjunctionSeparation
+public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
@@ -1244,6 +1253,7 @@ public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScaleTails
 public import TopologyByExample.Theorems.ScatteredDoubleGraph
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
@@ -3047,6 +3057,12 @@ noncomputable example : TopologicalSpace (TopologyByExample.LongRay × TopologyB
 noncomputable example : TopologicalSpace TopologyByExample.MADPsiSpace := inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
+-- metric-port-bouquet-balogh
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) := inferInstance
+-- metric-port-bouquet-balogh-cube
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) := inferInstance
+-- metric-port-bouquet-ordinal
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) := inferInstance
 -- michael-bing-subspace
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance
 -- michael-line
@@ -3311,6 +3327,10 @@ noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneDoub
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneInterval := inferInstance
 -- scattered-omega-one-nat-tail
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneNatTail := inferInstance
+-- scattered-plane-line-quotient
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
+-- scattered-plane-two-line-quotient
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Double required_pos_ch) := inferInstance
 -- scott-arens-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensBernsteinSpace := inferInstance
 -- scott-arens-square
@@ -17119,6 +17139,57 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.MetricFan :=
 -- metric-fan: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MetricFan) :=
     TopologyByExample.MetricFan.not_weaklyLocallyCompactSpace
+-- metric-port-bouquet-balogh: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-balogh: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-balogh: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghOnly.not_countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-balogh: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghOnly.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-balogh: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.t2Space required_pos_ch
+-- metric-port-bouquet-balogh-cube: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-balogh-cube: normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : NormalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.normalSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.t2Space required_pos_ch
+-- metric-port-bouquet-ordinal: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-ordinal: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-ordinal: countably-metacompact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-ordinal: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-ordinal: perfectly-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_perfectlyNormalSpace required_pos_ch
+-- metric-port-bouquet-ordinal: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.t2Space required_pos_ch
 -- michael-bing-subspace: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.BingExampleG.Michael ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.BingExampleG.michael_cardinality_atMost
@@ -19539,6 +19610,33 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNa
 -- scattered-omega-one-nat-tail: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
     TopologyByExample.ScatteredOmegaOneNatTail.not_stronglyConnectedSpace
+-- scattered-plane-line-quotient: perfectly-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: totally-separated = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TotallySeparatedSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: zero-dimensional = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.CHScattered.Single required_pos_ch)) :=
+    TopologyByExample.CHScattered.Single.not_zeroDimensionalSpace required_pos_ch
+-- scattered-plane-two-line-quotient: perfectly-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: totally-separated = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.CHScattered.Double required_pos_ch)) :=
+    TopologyByExample.CHScattered.Double.not_totallySeparatedSpace required_pos_ch
 -- scott-arens-bernstein-space: connected = true
 example : PreconnectedSpace TopologyByExample.ScottArensBernsteinSpace :=
     inferInstance
@@ -23793,6 +23891,24 @@ example : Nonempty TopologyByExample.MADPsiSpace :=
 -- Condition nonempty of metric-fan
 example : Nonempty TopologyByExample.MetricFan :=
     inferInstance
+-- Condition nonempty of metric-port-bouquet-balogh
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-balogh
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.nontrivial required_pos_ch
+-- Condition nonempty of metric-port-bouquet-balogh-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-balogh-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.nontrivial required_pos_ch
+-- Condition nonempty of metric-port-bouquet-ordinal
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-ordinal
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.nontrivial required_pos_ch
 -- Condition nonempty of michael-bing-subspace
 example : Nonempty TopologyByExample.BingExampleG.Michael :=
     inferInstance
@@ -24278,6 +24394,18 @@ example : Nonempty TopologyByExample.ScatteredOmegaOneNatTail :=
     inferInstance
 -- Condition nontrivial of scattered-omega-one-nat-tail
 example : Nontrivial TopologyByExample.ScatteredOmegaOneNatTail :=
+    inferInstance
+-- Condition nonempty of scattered-plane-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- Condition nontrivial of scattered-plane-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- Condition nonempty of scattered-plane-two-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- Condition nontrivial of scattered-plane-two-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHScattered.Double required_pos_ch) :=
     inferInstance
 -- Condition nonempty of scott-arens-bernstein-space
 example : Nonempty TopologyByExample.ScottArensBernsteinSpace :=

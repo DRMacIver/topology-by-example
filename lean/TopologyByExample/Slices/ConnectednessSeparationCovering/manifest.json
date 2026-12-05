@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "dfbf1b384c7f93068c4ec080ebce0626ef4fb1256c54c67226c90460843ea3e4",
+  "input_sha256": "4c1147ec08379809315af343252bd182eaaaa4a0875e298a20f50bfa8c09beca",
   "properties": [
     "t0",
     "t1",
