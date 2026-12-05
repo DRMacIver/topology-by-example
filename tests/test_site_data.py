@@ -121,7 +121,7 @@ STUDY_DIAGRAMS = {
     "separation": (9, 7, 1, 0, 0),
     "metrizability-normality-compactness": (11, 10, 2, 0, 0),
     "connectedness": (10, 7, 0, 1, 0),
-    SPARSE_STUDY: (28, 28, 0, 1, 5),
+    SPARSE_STUDY: (30, 30, 0, 1, 5),
 }
 
 
@@ -215,8 +215,8 @@ def test_front_page_lists(built, content):
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if s.sparse is not None:
-            assert "842 combinations have examples in ZFC" in block
-            assert "92 further combinations have conditional examples" in block
+            assert "1360 combinations have examples in ZFC" in block
+            assert "107 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
             assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
@@ -275,10 +275,10 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built, dr
                 outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                            if r not in candidates][:3]
                 codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
-                assert len(codes) == 937 and outside
+                assert len(codes) == 1470 and outside
                 got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
                 assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
-                assert len(lookup['answers']) == 934 and lookup['mode'] == 'sparse'
+                assert len(lookup['answers']) == 1467 and lookup['mode'] == 'sparse'
                 for r, outcome in site._results[sid].items():
                     actual = got[candidates[r]]['kind']
                     if outcome.kind == 'unresolved':
@@ -311,26 +311,26 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'checked_resolved', 'without_checked_resolution', 'unresolved',
         'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
     )} == {
-        'n': 28, 'total': 2 ** 28, 'candidates': 934, 'outside': 2 ** 28 - 934,
-        'occurring': 842, 'conditional_only': 92, 'checked_resolved': 934,
-        'without_checked_resolution': 0, 'unresolved': 92,
+        'n': 30, 'total': 2 ** 30, 'candidates': 1467, 'outside': 2 ** 30 - 1467,
+        'occurring': 1360, 'conditional_only': 107, 'checked_resolved': 1467,
+        'without_checked_resolution': 0, 'unresolved': 107,
         'researched_open': 0, 'independent': 0, 'coverage_verified': True,
-        'incomplete': False, 'realised': {'min': 842, 'max': 934},
+        'incomplete': False, 'realised': {'min': 1360, 'max': 1467},
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
-        ('diamond',): (77, 77), ('binary-souslin-tree',): (4, 4), ('ch',): (11, 11),
+        ('diamond',): (78, 78), ('binary-souslin-tree',): (13, 13), ('ch',): (16, 16),
     }
     page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
-    assert len(conditional) == 92 and len(unresolved) == 0
+    assert len(conditional) == 107 and len(unresolved) == 0
     assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
     assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
     assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
     assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
-    assert 'occurring in ZFC lies between 842 and 934' in page
+    assert 'occurring in ZFC lies between 1360 and 1467' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' not in page
 
@@ -904,7 +904,7 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
 @pytest.mark.integration
 def test_grid_columns_are_grouped_by_study(built):
     """The grid's columns come in groups, each property in the first study (in the front page's
-    order) that lists it, among the studies not contained in another. The 28-property study
+    order) that lists it, among the studies not contained in another. The 30-property study
     contains the earlier separation and connectedness studies, leaving regularity and normality
     to the earlier metrizability study. Properties no study lists follow in the named groups."""
     groups = built.site.property_groups
@@ -919,7 +919,7 @@ def test_grid_columns_are_grouped_by_study(built):
     assert groups[2][1] == expected
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "2", "24", "3", "3", "7", "1", "3", "3"]
+        "11", "2", "25", "3", "3", "6", "1", "3", "3"]
 
 
 @pytest.mark.integration
