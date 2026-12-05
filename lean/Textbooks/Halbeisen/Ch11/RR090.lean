@@ -57,13 +57,23 @@ reading choice, see the file's module docstring. -/
 def strategyOutside (U : Ultrafilter ℕ) (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) : Prop :=
   ∀ h, σ h ∉ U
 
-/-! ### The Ramsey game `G^k_U` -/
+/-! ### The Ramsey game `G^k_U` and the P-point game `G*_V`
+
+The two games have the same rules for the Maiden and the same winner: she plays sets outside the ultrafilter, all
+moves are pairwise disjoint, and she wins when the union of her sets belongs to the ultrafilter. They differ only in
+Death's moves, which have exactly `k` elements in `G^k_U` and are arbitrary finite sets in `G*_V`. -/
 
 -- LOCAL DEF
-/-- Halbeisen, Related Result 90 (game `G^k_U`, the Maiden's rules). Each set of the Maiden lies outside `U`, and each
-of her sets is disjoint from every earlier move. new. -/
-def ramseyGameLegal (U : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
+/-- Halbeisen, Related Result 90 (games `G^k_U` and `G*_V`, the Maiden's rules). Each set of the Maiden lies outside
+the ultrafilter `U`, and each of her sets is disjoint from every earlier move. new. -/
+def outsideGameLegal (U : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
   (∀ i, (r i).1 ∉ U) ∧ ∀ i, disjointFromEarlier (setFinMoveSeq r) (2 * i)
+
+-- LOCAL DEF
+/-- Halbeisen, Related Result 90 (games `G^k_U` and `G*_V`, the winner). The Maiden wins a run when the union of her
+sets belongs to the ultrafilter `U`, so Death wins when that union does not belong to `U`. new. -/
+def outsideGameDeathWins (U : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
+  (⋃ i, (r i).1) ∉ U
 
 -- LOCAL DEF
 /-- Halbeisen, Related Result 90 (game `G^k_U`, Death's rules). Each move of Death has exactly `k` elements and is
@@ -72,30 +82,10 @@ def ramseyGameDeathLegal (k : ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
   (∀ i, (r i).2.card = k) ∧ ∀ i, disjointFromEarlier (setFinMoveSeq r) (2 * i + 1)
 
 -- LOCAL DEF
-/-- Halbeisen, Related Result 90 (game `G^k_U`, the winner). The Maiden wins a run when the union of her sets belongs
-to `U`, so Death wins when that union does not belong to `U`. new. -/
-def ramseyGameDeathWins (U : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
-  (⋃ i, (r i).1) ∉ U
-
-/-! ### The P-point game `G*_V` -/
-
--- LOCAL DEF
-/-- Halbeisen, Related Result 90 (game `G*_V`, the Maiden's rules). Each set of the Maiden lies outside `V`, and each
-of her sets is disjoint from every earlier move. new. -/
-def pointGameLegal (V : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
-  (∀ i, (r i).1 ∉ V) ∧ ∀ i, disjointFromEarlier (setFinMoveSeq r) (2 * i)
-
--- LOCAL DEF
 /-- Halbeisen, Related Result 90 (game `G*_V`, Death's rules). Each move of Death is a finite set disjoint from every
 earlier move, including the Maiden's move of its own round. new. -/
 def pointGameDeathLegal (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
   ∀ i, disjointFromEarlier (setFinMoveSeq r) (2 * i + 1)
-
--- LOCAL DEF
-/-- Halbeisen, Related Result 90 (game `G*_V`, the winner). The Maiden wins a run when the union of her sets belongs to
-`V`, so Death wins when that union does not belong to `V`. new. -/
-def pointGameDeathWins (V : Ultrafilter ℕ) (r : Run (Set ℕ) (Finset ℕ)) : Prop :=
-  (⋃ i, (r i).1) ∉ V
 
 /-! ### The Q-point games `G^k_W` and `G^ε_W` -/
 
@@ -160,7 +150,7 @@ def RelatedResult.ramsey_ultrafilter_iff_no_maiden_winning_strategy_in_game : Pr
   ∀ k : ℕ, 0 < k → ∀ U : Ultrafilter ℕ, IsFreeUltrafilter U →
     (IsRamseyUltrafilter U ↔
       ¬ ∃ σ : MaidenStrategy (Set ℕ) (Finset ℕ), strategyOutside U σ ∧
-        IsWinningStrategy (ramseyGameDeathLegal k) (ramseyGameLegal U) (ramseyGameDeathWins U) σ)
+        IsWinningStrategy (ramseyGameDeathLegal k) (outsideGameLegal U) (outsideGameDeathWins U) σ)
 
 /-- Halbeisen, Related Result 90. For every free ultrafilter `V`, `V` is a P-point precisely when no strategy lets the
 Maiden win the game `G*_V`. Her strategies play sets outside `V` (reading choice). new. -/
@@ -168,7 +158,7 @@ def RelatedResult.p_point_iff_no_maiden_winning_strategy_in_game : Prop :=
   ∀ V : Ultrafilter ℕ, IsFreeUltrafilter V →
     (IsPPointUltrafilter V ↔
       ¬ ∃ σ : MaidenStrategy (Set ℕ) (Finset ℕ), strategyOutside V σ ∧
-        IsWinningStrategy pointGameDeathLegal (pointGameLegal V) (pointGameDeathWins V) σ)
+        IsWinningStrategy pointGameDeathLegal (outsideGameLegal V) (outsideGameDeathWins V) σ)
 
 /-- Halbeisen, Related Result 90. For every positive `k` and every free ultrafilter `W`, `W` is a Q-point precisely
 when no strategy lets the Maiden win the game `G^k_W`. new. -/

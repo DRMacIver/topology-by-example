@@ -15,7 +15,7 @@ it. Two-colourings of the pairs of people stand for the handshake pattern, colou
 a handshake and colour `0` for none, and the people are the numbers below `N`, so the definitions use
 `finSubsets` of `Set.Iio N` from the glossary. The existence of the Ramsey numbers is recorded as a claim
 (it follows from the Finite Ramsey Theorem, which the Related Result cites rather than proves here).
-The two local definitions `IsRamseyParty` and `ramseyNumber` are the Lean rendering of the notion of the
+The two local definitions `IsRamseyParty` and `partyRamseyNumber` are the Lean rendering of the notion of the
 Ramsey number; they are not in the chapter glossary because only this Related Result uses them. The
 degenerate cases `n = 0` and `m = 0` need no extra hypothesis: the definitions give the stated values there
 too. The Related Result's remarks on which Ramsey numbers are known, and its pointer to Radziszowski's table,
@@ -40,7 +40,7 @@ def IsRamseyParty (N n m : ℕ) : Prop :=
 /-- Halbeisen, Related Result 1 (the Ramsey number `R(n, m)`). The least number of people `N` for which
 `IsRamseyParty N n m` holds. The set of such `N` is nonempty by the existence claim below, so the value is
 the least such number and not the junk value of `sInf` on an empty set. -/
-noncomputable def ramseyNumber (n m : ℕ) : ℕ :=
+noncomputable def partyRamseyNumber (n m : ℕ) : ℕ :=
   sInf {N : ℕ | IsRamseyParty N n m}
 
 /-- Halbeisen, Related Result 1. Every Ramsey number is defined: for all `n` and `m` some `N` satisfies
@@ -50,14 +50,14 @@ def RelatedResult.ramsey_numbers_exist : Prop :=
 
 /-- Halbeisen, Related Result 1. The Ramsey number `R(2, 3)` equals `3`; the book calls this easy. -/
 def RelatedResult.ramsey_two_three : Prop :=
-  ramseyNumber 2 3 = 3
+  partyRamseyNumber 2 3 = 3
 
 /-- Halbeisen, Related Result 1. More generally, `R(2, n)` equals `n` for every `n`. -/
 def RelatedResult.ramsey_two_general : Prop :=
-  ∀ n : ℕ, ramseyNumber 2 n = n
+  ∀ n : ℕ, partyRamseyNumber 2 n = n
 
 /-- Halbeisen, Related Result 1. The Ramsey number `R(3, 3)` equals `6` (an exercise in the book). -/
 def RelatedResult.ramsey_three_three : Prop :=
-  ramseyNumber 3 3 = 6
+  partyRamseyNumber 3 3 = 6
 
 end Halbeisen
