@@ -37,6 +37,9 @@ sparse:
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
+  - recipe: complete-metric-biconnected-space
+    axioms:
+    - ch
   - recipe: diamond-scattered-interval-double-quotient
     axioms:
     - diamond
@@ -56,10 +59,67 @@ sparse:
       arcless-hereditarily-decomposable-continuum)))
     axioms:
     - diamond
+  - recipe: k-modified-miller-biconnected-set
+    axioms:
+    - ch
   - recipe: knaster-nyikos-bouquet
     axioms:
     - diamond
+  - recipe: miller-arens-fort-attachment
+    axioms:
+    - ch
+  - recipe: miller-arens-square-attachment
+    axioms:
+    - ch
   - recipe: miller-biconnected-set
+    axioms:
+    - ch
+  - recipe: miller-deleted-rational-niemytzki-corkscrew-attachment
+    axioms:
+    - ch
+  - recipe: miller-diamond-compact-attachment
+    axioms:
+    - diamond
+  - recipe: miller-franklin-power-attachment
+    axioms:
+    - ch
+  - recipe: miller-mad-psi-attachment
+    axioms:
+    - ch
+  - recipe: miller-nyikos-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-cantor-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-corkscrew-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-deleted-corkscrew-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-non-urysohn-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-rational-k-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-sorgenfrey-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-two-limit-blowup
+    axioms:
+    - diamond
+  - recipe: miller-nyikos-urysohn-blowup
+    axioms:
+    - diamond
+  - recipe: miller-rational-niemytzki-corkscrew-attachment
+    axioms:
+    - ch
+  - recipe: miller-scott-arens-attachment
+    axioms:
+    - ch
+  - recipe: miller-two-limit-attachment
     axioms:
     - ch
   - recipe: nyikos-arc-space
@@ -330,9 +390,9 @@ and
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
 every metrizable space is countably metacompact as well.
 
-Together, the implications among these properties rule out 268,434,520 of the 268,435,456
-combinations, leaving a cover of 936 candidate combinations. Every topological space has one of
-these 936 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 268,434,522 of the 268,435,456
+combinations, leaving a cover of 934 candidate combinations. Every topological space has one of
+these 934 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
@@ -353,12 +413,18 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 828 of the 936 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 828 and 936.
+In ZFC, 844 of the 934 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 844 and 934.
 
-Seventy-two further candidate combinations are realised under additional set-theoretic assumptions:
+Two of these combinations differ only in countable metacompactness. The ultrafilter
+attachment of the punctured Knaster–Kuratowski fan
+[with a point](../spaces/ultrafilter-attachment-punctured-fan-point/index.md) is countably
+metacompact. The attachment [with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
+fails countable metacompactness.
 
-- sixty-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+Ninety further candidate combinations are realised under additional set-theoretic assumptions:
+
+- seventy-six under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md) (which is completely
   normal, zero-dimensional and scattered, yet not countably metacompact),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md) (which is completely normal,
@@ -367,28 +433,35 @@ Seventy-two further candidate combinations are realised under additional set-the
   completely normal, connected, locally connected and totally path disconnected, yet not
   countably metacompact),
   [the Knaster–Nyikos bouquet](../spaces/knaster-nyikos-bouquet/index.md) (which is completely
-  normal and has a dispersion point, yet is not countably metacompact), and the
+  normal and has a dispersion point, yet is not countably metacompact), the
   [diamond scattered interval single-fibre](../spaces/diamond-scattered-interval-quotient/index.md)
   and [double-fibre](../spaces/diamond-scattered-interval-double-quotient/index.md) quotients
-  (which are perfectly normal, Hausdorff and scattered, yet not zero-dimensional), together with
-  disjoint sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC
-  spaces;
+  (which are perfectly normal, Hausdorff and scattered, yet not zero-dimensional), and
+  separable-fibre attachments and cone blow-ups of
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (realising dispersion-free
+  biconnected spaces across the separation ladder, both countably metacompact and non-countably
+  metacompact), together with disjoint sums, binary products, closed-point wedge sums and
+  indiscrete blow-ups formed with ZFC spaces;
+- ten under [the continuum hypothesis](../axioms/ch.md), namely
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
+  biconnected and totally path disconnected, yet has no dispersion point and is not completely
+  metrizable), its [K-modification](../spaces/k-modified-miller-biconnected-set/index.md),
+  seven separable-fibre point attachments realising countably metacompact non-metrizable
+  dispersion-free biconnected spaces across the separation hierarchy, and the
+  [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
+  (which is completely metrizable, non-separable, biconnected and has no dispersion point);
 - four under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md) (which are
   perfectly normal, connected and totally path disconnected), together with disjoint sums and
-  uniform-height cones formed from them;
-- one under [the continuum hypothesis](../axioms/ch.md), namely
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) (which is metrizable,
-  biconnected and totally path disconnected, yet has no dispersion point and is not completely
-  metrizable).
+  uniform-height cones formed from them.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 828 combinations realised in ZFC and the 72
-realised conditionally, 36 candidate combinations have neither an example nor an impossibility
-proof here. A remaining candidate combination records a gap in this collection; it does not assert
-that the combination is impossible or that the question is open in the literature.
+Every one of the 934 candidate combinations is realised either in ZFC (844 combinations) or under
+an explicit set-theoretic assumption beyond ZFC (90 combinations). No candidate combination remains
+unresolved, though removing the additional set-theoretic assumptions for the 90 conditional
+combinations — or establishing their independence from ZFC — remains open.

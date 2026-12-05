@@ -1,23 +1,41 @@
-# Checks on every push and pull request. The two jobs are independent, so the Python job reports
+# Checks on every push to main and on every pull request. The two jobs are independent, so the Python job reports
 # quickly while the Lean job builds.
+#
+# The Lean job builds incrementally from a cache of our own build output (docs/agents/lean.md, "Incremental
+# builds and CI"): Lake re-elaborates every changed module and every module whose imports' public interface
+# changed, and replays the stored messages of the rest, so `lake build --wfail` still fails on any warning, old
+# or new. A weekly scheduled run, and a manual run with `clean` ticked, build the library from scratch instead.
 
 name: Checks
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      clean:
+        description: Build the Lean library from scratch, ignoring the cached build
+        type: boolean
+        default: false
+  # The clean Lean build (Mondays 04:17 UTC). GitHub notifies a failed scheduled run to the user who last changed
+  # this cron line (docs/agents/lean.md).
+  schedule:
+    - cron: '17 4 * * 1'
 
 permissions:
   contents: read
 
+# A clean run gets its own group, so that it neither cancels nor is cancelled by the checks of a push to main.
 concurrency:
-  group: checks-${{ github.ref }}
+  group: checks-${{ github.ref }}${{ (github.event_name == 'schedule' || inputs.clean) && '-clean' || '' }}
   cancel-in-progress: true
 
 jobs:
   python:
     name: Python (tests, content, generated Lean up to date)
+    # The scheduled run exists for the clean Lean build only.
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -55,37 +73,147 @@ jobs:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      # 'true' on the scheduled run and on a manual run with `clean` ticked.
+      CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
     steps:
       - uses: actions/checkout@v7
 
-      # Caches the toolchain and the dependencies with their prebuilt oleans (Mathlib's from its
-      # cache), keyed on the toolchain and the manifest. Our own build output (lean/.lake/build) is
-      # deliberately not cached: the library is rebuilt from scratch every time, because an
-      # incremental build can hide warnings (lean/README.md).
-      - uses: actions/cache@v6
+      # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
+      # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
+      - name: Restore the toolchain and dependencies
+        id: deps
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.elan
             lean/.lake/packages
           key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}
 
-      # Installs elan (the toolchain comes from lean/lean-toolchain), fetches the prebuilt Mathlib
-      # cache with `lake exe cache get` (never builds Mathlib from source), then runs
-      # `lake build --wfail` (warnings, including Mathlib's standard linter set, are errors) and
-      # `lake lint` (the environment linters).
+      # Used only to install elan (the toolchain comes from lean/lean-toolchain); the steps below
+      # run Lake themselves, so that the build can use our own cache and never builds Mathlib.
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
-          use-mathlib-cache: true
+          auto-config: false
+          use-mathlib-cache: false
           use-github-cache: false
-          build: true
-          build-args: --wfail
-          lint: true
+          build: false
           test: false
+          lint: false
+
+      # Never build Mathlib from source. On a miss, `lake exe cache get` fetches the prebuilt
+      # Mathlib cache (a hit already holds it unpacked, so nothing is downloaded again). Then
+      # `lake build --no-build Mathlib`, which builds nothing and fails if anything would need
+      # building, confirms that every dependency is prebuilt before our build starts. A restored
+      # cache that fails the check is repaired once with `lake exe cache get`; if it still fails,
+      # the job stops here.
+      - name: Mathlib's prebuilt cache
+        id: mathlib
+        working-directory: lean
+        env:
+          DEPS_HIT: ${{ steps.deps.outputs.cache-hit }}
+        run: |
+          if [ "$DEPS_HIT" != true ]; then lake exe cache get; fi
+          if ! lake build --no-build Mathlib; then
+            echo "::warning::dependencies not all prebuilt; fetching Mathlib's cache again"
+            lake exe cache get
+            lake build --no-build Mathlib
+          fi
+
+      # On a miss, save the verified dependencies at once, so that a later failure in this run does
+      # not make the next run fetch them again. Batteries' lint driver (`lake lint`) is built
+      # first so that the entry includes it: this compiles its C only, about 15 s, once per entry.
+      - name: Build the lint driver
+        if: steps.deps.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: lake build batteries/runLinter
+      - name: Save the toolchain and dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/packages
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+
+      # Our own build output (lean/.lake/build) is cached under a prefix naming everything that
+      # must discard it wholesale: toolchain, manifest, lakefile (bump v1 to discard it by hand).
+      # Each run saves under prefix + commit + run attempt (+ "-clean" for a clean run), so a
+      # re-run saves its own entry too, and restores the newest entry under the prefix: this
+      # branch's own, else main's. Lake's traces, by content hash,
+      # decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
+      # change it finds nothing, so those runs build from scratch too.
+      - name: Build cache key
+        id: keys
+        run: |
+          prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-'
+          suffix=; if [ "$CLEAN" = true ]; then suffix=-clean; fi
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+          echo "key=$prefix$GITHUB_SHA-$GITHUB_RUN_ATTEMPT$suffix" >> "$GITHUB_OUTPUT"
+      - name: Restore our build
+        id: build-cache
+        if: env.CLEAN != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.keys.outputs.key }}
+          restore-keys: ${{ steps.keys.outputs.prefix }}
+
+      # Delete the outputs of modules whose source no longer exists (deleted or renamed), so that
+      # the cache does not keep them. Lake never uses them (an import of a missing module fails).
+      - name: Prune outputs of deleted modules
+        if: steps.build-cache.outputs.cache-matched-key != ''
+        run: |
+          [ -d lean/.lake/build/lib/lean ] || exit 0
+          cd lean/.lake/build/lib/lean
+          find . -name '*.trace' | while read -r trace; do
+            module=${trace#./}; module=${module%.trace}
+            if [ ! -f "../../../../$module.lean" ]; then
+              echo "pruning $module"
+              rm -f "$module".* "../../ir/$module".*
+            fi
+          done
+
+      # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
+      # replay their stored messages, so an old warning fails the build as a new one does.
+      - name: lake build --wfail
+        id: build
+        working-directory: lean
+        run: lake build --wfail
+
+      # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
+      # (and fails again) next time, and a module with warnings replays them. The per-module
+      # *.setup.json files (2.3 GB) are inputs Lake writes for each compilation and does not
+      # need afterwards. Nothing is saved if no module has outputs (no trace file).
+      - name: Drop build-setup files before saving
+        id: outputs
+        if: ${{ !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
+        run: |
+          find lean/.lake/build -name '*.setup.json' -delete
+          if [ -n "$(find lean/.lake/build -name '*.trace' -print -quit)" ]; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save our build
+        if: ${{ !cancelled() && steps.outputs.outputs.built == 'true' && steps.build-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.keys.outputs.key }}
+
+      # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
+      - name: lake lint
+        working-directory: lean
+        run: lake lint
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the
       # declarations the crosswalk takes from Mathlib's Counterexamples (which has no prebuilt
-      # cache) are checked against those sources.
+      # cache) are checked against those sources. The dependency glob names the two files uv
+      # needs, so that setup-uv does not walk the multi-gigabyte lean/.lake tree.
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
       - name: Mathlib Counterexamples declarations
-        run: uv run pytest tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+        run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations

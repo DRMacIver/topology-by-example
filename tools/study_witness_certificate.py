@@ -28,15 +28,20 @@ from topology_by_example.content import (
     evaluate,
 )
 from topology_by_example.content_lean import (
-    _lit, _expr, hand_written_modules, needed_hand_written_modules,
+    _lit, _expr, generated_linter_options, hand_written_modules, needed_hand_written_modules,
 )
 from topology_by_example.conditional_lean import render_logic_pool, render_rules
-from topology_by_example.construction_lean import SharedProof
+from topology_by_example.construction_lean import SharedProof, term_mode_declaration
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 
 
 from topology_by_example.sparse_studies import register_recipe, recipe_type
+
+
+# The term-mode rewriting of shared facts lives in the proof engine; this name is kept for
+# the tests of its output.
+_term_mode = term_mode_declaration
 
 
 def counting_declarations(witnesses, n):
@@ -63,6 +68,18 @@ def counting_declarations(witnesses, n):
             f"else {lookup(values[half:], offset + half)})"
         )
 
+    def realised(lo, hi, lower, upper, depth):
+        # A balanced case split on `i.val`; each leaf pins `i` to one index by its two bounds.
+        if hi - lo == 1:
+            pinned = (f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
+                      f"{lower or '(Nat.zero_le _)'})")
+            return (f"Eq.subst (motive := fun j ↦ witnessRows j ∈ realisedRows) "
+                    f"({pinned} : i = ⟨{lo}, by decide⟩).symm existsRow{words[lo][1]}")
+        mid = lo + (hi - lo) // 2
+        h = f"h{depth}"
+        return (f"if {h} : i.val < {mid} then {realised(lo, mid, lower, h, depth + 1)} "
+                f"else {realised(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}")
+
     index_name = "_i" if m == 1 else "i"
     lines += [
         "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
@@ -74,11 +91,9 @@ def counting_declarations(witnesses, n):
         "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
         "theorem witnessRows_injective : Function.Injective witnessRows :=",
         "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
-        "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := by",
-        "  intro i",
-        "  fin_cases i",
+        "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
+        "  " + realised(0, m, None, None, 0),
     ]
-    lines += [f"  · exact existsRow{index}" for _, index in words]
     lines += [
         f"theorem lower_bound : {m} ≤ realisedRows.ncard :=",
         "  TopologyByExample.Slices.Sparse.le_ncard_of_witnesses realisedRows witnessRows witnessRows_injective witnessRows_realised",
@@ -257,6 +272,12 @@ namespace StudyWitnessCertificate
     return parts, witnesses
 
 
+# Over the thousands of generated declarations in a witness module the style linters cost
+# about a third of its elaboration.
+_GENERATED_LINTERS = generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of these modules' cost.")
+
+
 def _shard_for_pattern(pattern: str, shard_count: int) -> int:
     return int(hashlib.sha256(pattern.encode("utf-8")).hexdigest(), 16) % shard_count
 
@@ -281,7 +302,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
     witness_shard: dict[int, int] = {}
 
     for shard_idx in sorted(buckets):
-        prover = SharedProof(scratch, logic_pool=shared_logic_pool)
+        prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
         shard_bodies = []
         extra_space_mods: set[str] = set()
         for index, pattern, recipe, expression, sid in buckets[shard_idx]:
@@ -309,8 +330,9 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         shard_ns = f"Shard{shard_idx:02d}"
         shard_body = (
             f"/-!\nGenerated witness proof shard {shard_idx:02d} for explicit study spaces.\n\n"
-            "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
-            "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+            "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+            "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+            "and is responsible for it.\n"
             "-/\n"
             + GENERATED_STYLE
             + "open Set Filter Topology Cardinal\n"
@@ -318,6 +340,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
             + "-- The shared proof engine clears local hypotheses also in cases where none remain.\n"
             + "set_option linter.unusedTactic false\n"
             + "set_option linter.unreachableTactic false\n"
+            + _GENERATED_LINTERS
             + f"namespace StudyWitnessCertificate.{shard_ns}\n"
             + "open StudyWitnessCertificate.Core\n"
             + "\n".join(prover.declarations + shard_bodies)
@@ -340,6 +363,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
         "-/\n"
         + GENERATED_STYLE
+        + _GENERATED_LINTERS
         + "open Set Filter Topology Cardinal\n"
         + "set_option maxRecDepth 20000\n"
         + "namespace StudyWitnessCertificate.Core\n"
@@ -386,13 +410,17 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
     facade_bodies += counting_declarations(witnesses, n)
     facade_body = (
         "/-!\nGenerated proofs of the signed study properties for explicit witness spaces.\n\n"
-        "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
-        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+        "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+        "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+        "and is responsible for it.\n"
         "-/\n"
         + GENERATED_STYLE
         + "open Set Filter Topology Cardinal\n"
         + "set_option maxRecDepth 20000\n"
-        + "set_option Elab.async false\n"
+        + "-- The facade has no tactic scripts to lint; these linters would still walk each declaration.\n"
+        + "set_option linter.unusedTactic false\n"
+        + "set_option linter.unreachableTactic false\n"
+        + _GENERATED_LINTERS
         + "namespace StudyWitnessCertificate\n"
         + "\n".join(facade_defs + facade_bodies)
         + "\nend StudyWitnessCertificate\n"

@@ -57,7 +57,6 @@ def test_all_bundle_public_definitions_have_local_docstrings(toy_content):
     docs = {name: public_definition_docs(source) for name, source in sources.items()}
     candidates = docs['CandidateCoverage.lean']
     assert {'rowValue', 'candidates', 'projection', 'clauses', 'proposition', 'topologyRow'} <= set(candidates)
-    assert any(name.startswith('cube') for name in candidates)
     assert any(name.startswith('cert') for name in candidates)
     assert set(docs['AllWitnessRows.lean']) == {
         'studyProperty', 'studyRow', 'realisedRows', 'witnessWord', 'witnessRows',
@@ -81,12 +80,12 @@ def test_recursive_certificate_chunks_are_documented():
     data = build_certificate([f'p{i}' for i in range(7)], list(range(7)), [[1, -1]], ['tautology'])
     source = render(data)
     docs = public_definition_docs(source)
-    cubes = {n.removeprefix('cube') for n in docs if n.startswith('cube')}
     certificates = {n.removeprefix('cert') for n in docs if n.startswith('cert')}
-    assert cubes == certificates and len(cubes) > 1  # exercise emit's recursive branch too
-    for index in cubes:
-        assert f'node {index}' in docs[f'cube{index}']
-        assert f'`cube{index}`' in docs[f'cert{index}']
+    assert len(certificates) > 1  # exercise emit's recursive branch too
+    for index in certificates:
+        assert f'node {index}' in docs[f'cert{index}']
+        assert f'`checked{index}`' in docs[f'cert{index}']
+        assert f'theorem checked{index} : Certificate.checkMask ' in source
 
 
 @pytest.mark.parametrize('witnesses', [[], [{'pattern': '1'}]])
@@ -122,6 +121,49 @@ end Toy
         scoped_heartbeats('/-- Unfinished documentation.\n')
 
 
+# Per-command style linters that purely generated Lean may switch off (`GENERATED_STYLE_LINTERS`;
+# the owner approved switching off the whitespace linter in generated files on 2026-12-05).
+STYLE_LINTERS = {
+    'dupNamespace', 'unnecessarySeqFocus', 'style.docString', 'style.nameCheck',
+    'internalConstructors', 'tacticAnalysis', 'overlappingInstances', 'concreteInstances',
+    'unusedDecidableInType', 'unusedFintypeInType', 'style.whitespace',
+}
+# Generated-only exceptions: unwrapped lines and long tables, the tactic-shape linters of the
+# shards, and the interface module's documented private-module exception.
+APPROVED_LINTERS = STYLE_LINTERS | {
+    'style.longLine', 'longDeclaration', 'unusedTactic', 'unreachableTactic', 'privateModule'}
+_DISABLED = re.compile(r'^set_option (?:weak\.)?linter\.(\S+) false(?: in)?$', re.M)
+
+
+def approved_linters(name):
+    """Linters a generated file may switch off. Only `ContentCheck` (family conditions bound by
+    name) and the conditional shards (uniform axiom contexts) also switch off `unusedVariables`."""
+    if name == 'ContentCheck.lean' or name.startswith('SliceCheckConditional'):
+        return APPROVED_LINTERS | {'unusedVariables'}
+    return APPROVED_LINTERS
+
+
+def check_disabled_linters(name, source):
+    disabled = set(_DISABLED.findall(source))
+    assert disabled <= approved_linters(name), (name, disabled - approved_linters(name))
+    assert 'mathlibStandardSet' not in source, name
+
+
+def test_generated_style_linters_are_only_style_linters():
+    from topology_by_example.content_lean import GENERATED_STYLE_LINTERS
+
+    assert set(GENERATED_STYLE_LINTERS) <= STYLE_LINTERS
+
+
+def test_committed_generated_lean_switches_off_only_approved_linters():
+    lean = Path(__file__).parents[1] / 'lean/TopologyByExample'
+    files = [*lean.glob('Generated/*.lean'),
+             *lean.glob('Slices/ConnectednessSeparationCovering/*.lean')]
+    assert files
+    for path in files:
+        check_disabled_linters(path.name, path.read_text(encoding='utf-8'))
+
+
 def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
     from study_generated_lean import GENERATED_STYLE, HEARTBEATS
     from study_interface_check import render as render_interface
@@ -135,9 +177,7 @@ def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
         assert not re.search(r'^set_option maxHeartbeats 0$', source, re.M), name
         assert source.count('set_option maxHeartbeats 0 in\n') == source.count(HEARTBEATS), name
         assert not re.search(r'^ +(?:open|namespace|set_option|def|theorem|/--)\b', source, re.M), name
-        assert 'set_option linter.style.whitespace false' not in source
-        assert 'set_option linter.style.setOption false' not in source
-        assert 'set_option linter.mathlibStandardSet false' not in source
+        check_disabled_linters(name, source)
         public_definition_docs(source)
 
 

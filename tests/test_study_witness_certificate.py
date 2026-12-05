@@ -150,3 +150,119 @@ def test_witness_explicit_imports_preserve_order_and_cannot_bypass_validation(mo
         module.render(load_content(), inventory(), imports=[])
     with pytest.raises(ValueError, match="not verified"):
         module.render(load_content(), inventory("0"), imports=imports)
+
+
+RULE_FACT = """theorem fact2 : ¬(T0Space (A)) := by
+  have h5 : Nonempty (A) := inferInstance
+  have h6 : (IndiscreteTopology (A)) → (T0Space (A)) → (Subsingleton (A)) := by
+    clear * - h5
+    let X : Type _ := A
+    let : Nonempty (A) := h5
+    intro h1 h2
+    let : IndiscreteTopology (A) := h1
+    let : T0Space (A) := h2
+    exact («conditional_rule.r» (X := X) : Subsingleton (A))
+  have h2 : ¬(T0Space (A)) := propLogic0 (IndiscreteTopology (A)) (Subsingleton (A)) (T0Space (A)) h6 fact0 fact1
+  exact h2"""
+
+
+@pytest.mark.parametrize("named", [False, True])
+def test_shared_facts_become_terms(named):
+    """A recognised rule step is inlined into its schema; carriers and conditions are substituted."""
+    source = RULE_FACT
+    if named:
+        source = source.replace("(X := X)", "(X := X) (h2 := h2)")
+    term = module._term_mode(source)
+    binders = "_ h2" if named else "_ _"
+    proof = "«conditional_rule.r» (X := (A))" + (" (h2 := h2)" if named else "")
+    assert term == (
+        "theorem fact2 : ¬(T0Space (A)) :=\n"
+        "  have _h5 : Nonempty (A) := inferInstance\n"
+        "  propLogic0 (IndiscreteTopology (A)) (Subsingleton (A)) (T0Space (A)) "
+        f"(fun {binders} ↦ ({proof} : Subsingleton (A))) fact0 fact1"
+    )
+
+
+def test_rule_without_binders_leaves_schema_propositions_to_unification():
+    source = """theorem fact3 : ¬(P (A ⊕ B)) := by
+  have h7 : ((P (A ⊕ B)) ↔ (P A) ∧ (P B)) := by
+    clear * - 
+    let X : Type _ := A
+    let Y : Type _ := B
+    exact («conditional_rule.sum» (X := X) (Y := Y) : (P (A ⊕ B)) ↔ (P A) ∧ (P B))
+  have h1 : ¬(P (A ⊕ B)) := propLogic2 (P (A ⊕ B)) (P A) (P B) h7 fact2
+  exact h1"""
+    assert module._term_mode(source) == (
+        "theorem fact3 : ¬(P (A ⊕ B)) :=\n"
+        "  propLogic2 _ _ _ ((«conditional_rule.sum» (X := (A)) (Y := (B)) : "
+        "(P (A ⊕ B)) ↔ (P A) ∧ (P B))) fact2"
+    )
+
+
+@pytest.mark.parametrize("source", [
+    # An unrecognised tactic keeps the tactic proof.
+    "theorem fact4 : T2Space (A) := by\n  first\n  | infer_instance\n  |\n    exact fact3",
+    # An axiom bound to anything but an axiom hypothesis or a named step is not recognised.
+    RULE_FACT.replace("    let X : Type _ := A\n", "    let X : Type _ := A\n    let a1 : CH := ch_proof\n"),
+    # Declarations with binders other than the expected axiom context are left alone.
+    RULE_FACT.replace("theorem fact2 :", "theorem fact2 (branchAxiom1 : CH) :"),
+])
+def test_unrecognised_facts_keep_their_tactic_proofs(source):
+    assert module._term_mode(source) == source
+
+
+def test_conditional_facts_become_terms_with_their_axiom_context():
+    """The engine's conditional facts: axioms are substituted, `tauto` steps are kept."""
+    from topology_by_example.construction_lean import term_mode_declaration
+
+    source = """theorem fact2 (branchAxiom1 : CH) : P (A) := by
+  have h3 : ¬SH := by
+    classical
+    tauto
+  have h4 : (Q (A)) → (P (A)) := by
+    clear * - branchAxiom1 h3
+    let a1 : CH := branchAxiom1
+    let a2 : ¬SH := h3
+    let X : Type _ := A
+    intro h1
+    exact («conditional_rule.r» (a1 := a1) (a2 := a2) (X := X) (h1 := h1) : P (A))
+  have h2 : P (A) := propLogic0 (P (A)) (Q (A)) h4 (fact1 branchAxiom1)
+  exact h2"""
+    assert term_mode_declaration(source, " (branchAxiom1 : CH)") == (
+        "theorem fact2 (branchAxiom1 : CH) : P (A) :=\n"
+        "  have h3 : ¬SH := by\n"
+        "    classical\n"
+        "    tauto\n"
+        "  propLogic0 (P (A)) (Q (A)) (fun h1 ↦ («conditional_rule.r» (a1 := branchAxiom1) "
+        "(a2 := h3) (X := (A)) (h1 := h1) : P (A))) (fact1 branchAxiom1)"
+    )
+    # Without the matching axiom context the declaration is left alone.
+    assert term_mode_declaration(source) == source
+
+
+def test_family_values_keep_their_tactic_blocks_as_terms():
+    source = """theorem fact1 : ¬(Subsingleton (A)) := by
+  have h5 : Nontrivial (A) := inferInstance
+  let : Nontrivial (A) := h5
+  have h4 : ¬(Subsingleton (A)) := (by
+    let X := A
+    let h_nontrivial := h5
+    exact (not_subsingleton X))
+  exact h4"""
+    assert module._term_mode(source) == """theorem fact1 : ¬(Subsingleton (A)) :=
+  have h5 : Nontrivial (A) := inferInstance
+  let : Nontrivial (A) := h5
+  (by
+    let X := A
+    let h_nontrivial := h5
+    exact (not_subsingleton X))"""
+
+
+@pytest.mark.parametrize("m", [1, 2, 5])
+def test_realised_rows_split_on_the_index_without_fin_cases(m):
+    witnesses = [{"pattern": format(i, "03b")[::-1]} for i in range(m)]
+    text = "\n".join(module.counting_declarations(witnesses, 3))
+    assert "fin_cases" not in text
+    assert text.count("Eq.subst (motive := fun j ↦ witnessRows j ∈ realisedRows)") == m
+    for i in range(m):
+        assert f"i = ⟨{i}, by decide⟩).symm existsRow{i}" in text

@@ -30,6 +30,7 @@ from typing import Any, Iterable
 import yaml
 
 from . import REPO_ROOT
+from .yaml_load import safe_load_yaml
 
 MATHLIB_CROSSWALK = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib"
 LEAN_DIR = REPO_ROOT / "lean"
@@ -405,7 +406,7 @@ def _read(path: Path, cw: MathlibCrosswalk) -> Any:
         cw.problems.append(f"{path.name}: missing")
         return None
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8"))
+        return safe_load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         cw.problems.append(f"{path.name}: invalid YAML: {exc}")
         return None

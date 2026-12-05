@@ -12,7 +12,6 @@ import sys
 from itertools import combinations, product
 from pathlib import Path
 
-import yaml
 from pysat.solvers import Solver
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -25,6 +24,7 @@ from topology_by_example.enumerate import Theory
 from topology_by_example.frontier import Theory as CanonicalTheory, closure, load_sources
 from topology_by_example.pibase import Atom
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
+from topology_by_example.yaml_load import safe_load_yaml
 
 
 def projected_models(solver: Solver, literals: list[int], activation: int,
@@ -297,7 +297,7 @@ def main():
     parser.add_argument("--frontier-size", type=int, default=0,
                         help="minimal unresolved combinations up to this size, using partial witnesses")
     args = parser.parse_args()
-    spec = yaml.safe_load(args.spec.read_text())
+    spec = safe_load_yaml(args.spec.read_text())
     c = load_content()
     props = spec["properties"]
     if len(set(props)) != len(props) or any(p not in c.properties for p in props):

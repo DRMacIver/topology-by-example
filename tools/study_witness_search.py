@@ -12,8 +12,6 @@ import json
 from pathlib import Path
 import sys
 
-import yaml
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from topology_by_example.content import evaluate, load_content, parse_expr
@@ -22,6 +20,7 @@ from topology_by_example.frontier import (
     symmetric_operator,
 )
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
+from topology_by_example.yaml_load import safe_load_yaml
 
 
 DEFAULT_AUXILIARY_PROPERTIES = (
@@ -155,7 +154,7 @@ def main():
         help="include the standard background pivot properties in the retention mask",
     )
     args = parser.parse_args()
-    spec = yaml.safe_load(args.spec.read_text())
+    spec = safe_load_yaml(args.spec.read_text())
     content = load_content()
     aux = list(parse_property_list(args.auxiliary_properties))
     if args.with_default_auxiliary:

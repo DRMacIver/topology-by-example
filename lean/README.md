@@ -58,8 +58,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   module of the library, but not under `lake env lean File.lean`, which ignores the lakefile's
   options. The environment linters (`docBlame` for missing docstrings, `simpNF`, ...) are not run
   by `lake build`; run them with `lake lint` (Batteries' `runLinter`, set as the lint driver).
-  Before calling the library warning-free, rebuild it from scratch (`rm -rf .lake/build`, which
-  leaves Mathlib's cache in `.lake/packages/` alone) and run `lake lint`.
+  Check with `lake build --wfail` (an incremental build replays stored warnings, so it fails on
+  old warnings too) and `lake lint`. Rebuild from scratch (`rm -rf .lake/build`, which leaves
+  Mathlib's cache in `.lake/packages/` alone) after changing the toolchain, manifest or lakefile;
+  see `docs/agents/lean.md`.
 
 ## The main result
 
@@ -230,7 +232,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   order), base rows and top space against the content, and that `SliceData.solve` returns
   exactly the Python `decide` result on every row. For a study with open rows it checks the
   module's `openRows` against the content's and compares `SliceData.solveExcept` with Python on
-  every row through a compact table of outcome codes (by `decide +kernel`). If the slice's `lean` field names correctness and completeness theorems, it imports
+  every row through a compact table of outcome codes (by `decide +kernel`, after
+  `SliceData.map_code_solveExcept_all` rewrites the rows to numbers). If the slice's `lean` field names correctness and completeness theorems, it imports
   their module and checks their statements and axioms; likewise the `count` theorem (the number
   of realised rows), and each entry of the slice's `conditional` list (completeness and the count
   with the recorded axioms' statements as hypotheses). It imports every module under
@@ -238,6 +241,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
+  `Certificate.checkMask` (sound by `Certificate.coversMask`) keeps the partial assignment as two
+  bit masks, which the kernel checks far faster than the list-based `Certificate.check`; the
+  generated study cover uses it.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -255,7 +261,16 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   properties conjunctive for it and admissible base spaces), in particular for products of
   nonempty spaces and product-conjunctive properties (`SpaceProperty.ProdConjunctive`,
   `solve_correct_prod`, `exists_realises_iff_consistent_prod`). `realises_of_determines`
-  completes a space's row from a few of its values.
+  completes a space's row from a few of its values; its side condition `SliceData.Determines`
+  is decided by `decide +kernel` through `determinesB`. The boolean checks behind `Covers`,
+  `Determines` and (in `Slices/Open.lean`) `CoversExcept` and `ConsistentExtensions` read the
+  row `Row.ofNat n s` off the binary digits of `s` and hold a set of rows as a number of `2 ^ n`
+  bits (`Row.bitsTrue`, `Clause.bits`, `SliceData.consistentBits`: every consistent row at
+  once, in a few bitwise operations); witness expressions are checked on the numbers of the base
+  rows (`SliceData.witnessCoversNat`). Counts of consistent rows are rewritten to
+  `countBelowNat` over the same numbers (`SliceData.length_filter_consistent`), and the per-row
+  table checks of `SliceCheck.lean` to numbers through `Row.all_eq_map_ofNat`. The kernel
+  evaluates all of these in well under a second each.
 - `TopologyByExample/Slices/S1.lean`: the slice S1. `S1.valid`, `S1.sumConjunctive`,
   `S1.covers` (by `decide`); `S1.not_realises_of_solve_eq_refuted` (unconditional, every
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any
@@ -1885,3 +1900,19 @@ spaces (both countably metacompact and non-countably-metacompact) in ZFC.
 perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totally separated and
 non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
 complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.
+
+`Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
+`Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in
+`Spaces/CorkscrewDispersionTreeTwoLimitRudin`, `Spaces/CorkscrewDispersionTreeNonUrysohn`,
+`Spaces/CorkscrewDispersionTreeNonUrysohnRudin`, and
+`Spaces/CorkscrewDispersionTreeIrregularLatticeRudin`.
+`Theorems/CompletelyNormalConnectedScattered` proves that every completely normal, connected,
+scattered space is strongly connected, while `Spaces/ScatteredOmegaOneNatTail` adds a normal,
+non-completely-normal, connected, scattered, non-strongly-connected, non-countably-metacompact
+example. `Theorems/MillerConeBlowUp`, `Theorems/MillerConeBlowUpBlocks`, and
+`Spaces/MillerNyikosBlowUpSpaces` build the separable-fibre `MillerConeBlowUp` functor and eight
+non-countably-metacompact dispersion-free biconnected spaces under $\diamondsuit$;
+`Spaces/KModifiedMiller`, `Spaces/MillerAttachmentSpaces`, `Spaces/MillerCorkscrewAttachments`,
+and `Spaces/MillerDiamondCompactAttachment` build the `K`-modified Miller space and eight
+separable-fibre `MillerAttach` dispersion-free biconnected spaces across the countably
+metacompact separation ladder.

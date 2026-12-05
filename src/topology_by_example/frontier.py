@@ -115,8 +115,9 @@ import argparse
 import csv
 import io
 import heapq
-from itertools import islice
+from itertools import compress, islice
 import json
+import operator
 import sys
 import time
 from collections import Counter, defaultdict
@@ -342,7 +343,7 @@ class _CandidateEvaluator:
         self.mask = (1 << self.width) - 1
         self.implications = c.implications(axioms) + induced_implications(c, axioms)
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
-        self.programs: dict[tuple, tuple[list[int], list[list[int]]] | None] = {}
+        self.programs: dict[tuple, tuple[list[int], list[list[int]], list[int]] | None] = {}
 
     def _input(self, node: Node) -> tuple[int, frozenset[str]] | None:
         if node.expr not in self.inputs:
@@ -355,7 +356,12 @@ class _CandidateEvaluator:
         return self.inputs[node.expr]
 
     def _program(self, op: str, conditions: tuple[frozenset[str], ...]) -> (
-            tuple[list[int], list[list[int]]] | None):
+            tuple[list[int], list[list[int]], list[int]] | None):
+        """The clauses (bitsets), the clauses each literal occurs in, and the clauses that can act
+        before the constructed space has any value: those about an argument, and unit clauses.
+        (A clause only about the constructed space with two literals or more acts only after one
+        of them is falsified, and is then woken by it; unit propagation reaches the same fixpoint,
+        or a contradiction, in any order.)"""
         key = (op, conditions)
         if key in self.programs:
             return self.programs[key]
@@ -389,8 +395,9 @@ class _CandidateEvaluator:
                 bit = todo & -todo
                 watchers[bit.bit_length() - 1].append(j)
                 todo ^= bit
-        self.programs[key] = clauses, watchers
-        return clauses, watchers
+        initial = [j for j, clause in enumerate(clauses) if clause >> self.width or clause & (clause - 1) == 0]
+        self.programs[key] = clauses, watchers, initial
+        return clauses, watchers, initial
 
     def apply(self, op: str, args: Sequence[Node]) -> int | None:
         inputs = [self._input(a) for a in args]
@@ -408,12 +415,12 @@ class _CandidateEvaluator:
         program = self._program(op, (conditions,) + arg_conditions)
         if program is None:
             return None
-        clauses, watchers = program
+        clauses, watchers, initial = program
         known = sum(x[0] << (i * self.width) for i, x in enumerate(inputs, start=1))
         # Each even bit is a positive literal, and the adjacent odd bit its negation.
         positives = ((1 << ((len(args) + 1) * self.width)) - 1) // 3
         falsified = ((known & positives) << 1) | ((known & (positives << 1)) >> 1)
-        pending = list(range(len(clauses)))
+        pending = list(initial)
         while pending:
             clause = clauses[pending.pop()]
             if clause & known:
@@ -584,26 +591,53 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     bits = _Bits(c)
     candidates = _CandidateEvaluator(c, axioms, min_status, bits)
     kept: dict[int, Node] = {}  # bits -> node (undominated)
+    #: for each bit position, the kept nodes with that bit: their bits -> ~bits (a node refining b
+    #: has every bit of b, so it is among those of any one bit of b)
+    with_bit: dict[int, dict[int, int]] = {}
     retired: list[Node] = []  # kept for a while, then dominated by a later (larger) construction
     contradictions: list[str] = []
     dominated = 0
+
+    def bit_positions(b: int) -> list[int]:
+        out = []
+        while b:
+            low = b & -b
+            out.append(low.bit_length() - 1)
+            b ^= low
+        return out
 
     def admissible(b: int) -> bool:
         nonlocal dominated
         if b in kept:
             return False
-        for k in kept:
-            if b & ~k == 0:  # refined by a known space
-                dominated += 1
-                return False
+        # b & ~k == 0 for some known k: refined by a known space
+        if b:
+            fewest = None
+            for i in bit_positions(b):
+                nodes = with_bit.get(i)
+                if not nodes:
+                    return True  # no known space has this bit of b
+                if fewest is None or len(nodes) < len(fewest):
+                    fewest = nodes
+            refined = not all(map(b.__and__, fewest.values()))
+        else:
+            refined = bool(kept)
+        if refined:
+            dominated += 1
+            return False
         return True
 
     def add(n: Node) -> None:
         nonlocal dominated
-        for k in [k for k in kept if k & ~n.bits == 0]:
+        complement = ~n.bits
+        for k in list(compress(kept, map(operator.not_, map(complement.__and__, kept)))):
             retired.append(kept.pop(k))
+            for i in bit_positions(k):
+                del with_bit[i][k]
             dominated += 1
         kept[n.bits] = n
+        for i in bit_positions(n.bits):
+            with_bit.setdefault(i, {})[n.bits] = ~n.bits
 
     level0 = []
     for sid, sp in c.spaces.items():

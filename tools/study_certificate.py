@@ -28,10 +28,14 @@ from topology_by_example.content_lean import (
     _implication,
     _induced,
     _expr,
+    generated_linter_options,
     hand_written_modules,
     needed_hand_written_modules,
 )
 from topology_by_example.frontier import Theory
+
+_GENERATED_LINTERS = generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.")
 
 
 _PREAMBLE = """/-
@@ -75,12 +79,11 @@ def _render_body(d, *, topology_body=None):
     )
     s = "\n/-!\n" + description + """
 
-The generator was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+The generator was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
-""" + GENERATED_STYLE + """open TopologyByExample.Slices TopologyByExample.Slices.Sparse
+""" + GENERATED_STYLE + _GENERATED_LINTERS + """open TopologyByExample.Slices TopologyByExample.Slices.Sparse
 set_option maxRecDepth 20000
-set_option Elab.async false
 set_option maxErrors 1
 namespace SparseStudyCertificate
 """
@@ -104,14 +107,6 @@ namespace SparseStudyCertificate
         + balanced(cls, "i.val")
         + "\n"
     )
-    s += """theorem combine {n p m k : Nat} (projection : Fin p → Fin n) (rows : Fin m → Row p)
-    (clauses : Fin k → List (Literal n)) (cube : List (Literal n)) (i : Fin n)
-    (no yes : Certificate n m k)
-    (hn : Certificate.check projection rows clauses ((i,false)::cube) no = true)
-    (hy : Certificate.check projection rows clauses ((i,true)::cube) yes = true) :
-    Certificate.check projection rows clauses cube (.split i no yes) = true :=
-  Bool.and_eq_true_iff.mpr ⟨hn,hy⟩
-"""
 
     def tree(t):
         if t[0] == "accept":
@@ -127,34 +122,36 @@ namespace SparseStudyCertificate
     serial = 0
     chunks = 0
 
-    def emit(t, cube):
+    def emit(t, pos, neg):
+        # The partial assignment is two bit masks: coordinates fixed true, and fixed false.
         nonlocal serial, chunks
         serial += 1
         j = serial
-        commands.append(f"/-- The partial assignment at node {j} of the coverage certificate. -/\n"
-                        f"def cube{j} : List (Literal {n}) := {cube}\n")
         small = size(t) <= 64
         if not small:
             _, v, a, b = t
-            x = emit(a, f"({fin(v)}, false) :: cube{j}")
-            y = emit(b, f"({fin(v)}, true) :: cube{j}")
+            x = emit(a, pos, neg | (1 << v))
+            y = emit(b, pos | (1 << v), neg)
             body = f".split {fin(v)} cert{x} cert{y}"
-            proof = f"exact combine projection candidates clauses cube{j} {fin(v)} cert{x} cert{y} checked{x} checked{y}"
+            proof = (f"exact Certificate.checkMask_split projection candidates clauses {pos} {neg} "
+                     f"{pos | (1 << v)} {neg | (1 << v)} {fin(v)} cert{x} cert{y} (by decide +kernel) "
+                     f"checked{x} checked{y}")
         else:
             body = tree(t)
             proof = "decide +kernel"
             chunks += 1
-        commands.append(f"/-- The coverage subtree checked under the partial assignment `cube{j}`. -/\n"
+        commands.append(f"/-- The coverage subtree at node {j}; `checked{j}` gives its partial assignment as masks of\n"
+                        "the coordinates fixed true and of those fixed false. -/\n"
                         f"def cert{j} : Certificate {n} {m} {k} := {body}\n")
         commands.append(
-            f"theorem checked{j} : Certificate.check projection candidates clauses cube{j} cert{j} = true := by\n  {proof}\n"
+            f"theorem checked{j} : Certificate.checkMask projection candidates clauses {pos} {neg} cert{j} = true := by\n  {proof}\n"
         )
 
         return j
 
-    root = emit(d["certificate"], "[]")
+    root = emit(d["certificate"], 0, 0)
     s += "".join(commands)
-    s += f"theorem coverage (r : Row {n}) (h : ∀ i, Satisfies (clauses i) r) :\n    ∃ j, (fun i ↦ r (projection i)) = candidates j :=\n  Certificate.covers projection candidates clauses cert{root} checked{root} r h\n"
+    s += f"theorem coverage (r : Row {n}) (h : ∀ i, Satisfies (clauses i) r) :\n    ∃ j, (fun i ↦ r (projection i)) = candidates j :=\n  Certificate.coversMask projection candidates clauses cert{root} checked{root} r h\n"
     if topology_body is not None:
         s += topology_body + "assert_standard_axioms topology_coverage\n"
     s += "end SparseStudyCertificate\n"
@@ -273,6 +270,23 @@ def canonical_certificate(content, properties, *, node_limit=300000, candidate_l
         theory.close()
 
 
+def _satisfies_term(clause, proof):
+    """A direct proof term of clause satisfaction from the proof of its disjunction."""
+    if not clause:
+        # Unreachable for canonical theories (no implication proves `False`); kept for totality.
+        return f"({proof}).elim"
+
+    def lit(kind, l):
+        return f"Satisfies.{kind}_{'true' if l > 0 else 'false'} (P := proposition X)"
+
+    rest = lit("singleton", clause[-1])
+    for l in reversed(clause[1:-1]):
+        rest = f"fun h ↦ {lit('cons', l)} (Or.imp_right ({rest}) h)"
+    if len(clause) == 1:
+        return f"{rest} ({proof})"
+    return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
+
+
 def render_topology(c, d):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
     ts = [
@@ -363,7 +377,7 @@ def render_topology(c, d):
             )
             + "]"
         )
-        s += f"theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) := by\n  classical\n  simpa [Satisfies, topologyRow, proposition] using clause{j} X\n"
+        s += f"theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
     s += "theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := by\n  intro i\n  fin_cases i\n"
     s += "".join(f"  · exact satisfies{j} X\n" for j in range(len(d["clauses"])))
     s += "theorem topology_coverage (X : Type u) [TopologicalSpace X] : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X)\n"
