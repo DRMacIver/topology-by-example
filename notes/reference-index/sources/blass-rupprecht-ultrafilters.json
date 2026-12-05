@@ -1,0 +1,243 @@
+{
+ "source_id": "blass-rupprecht-ultrafilters",
+ "existing_id": true,
+ "title": "Ultrafilters and Cardinal Characteristics of the Continuum",
+ "authors": [
+  "Andreas Blass",
+  "Nicholas Rupprecht"
+ ],
+ "year": null,
+ "kind": "lecture-notes",
+ "edition_note": "Write-up of lectures given at the Tenth Appalachian Set Theory Workshop (30 January 2010), compiled by Rupprecht and revised by Blass after referee comments; the version date is not printed in the pages seen",
+ "subject": "An expository account of ultrafilters on sets, their equivalent viewpoints, ultrafilter-based proofs of Ramsey-type partition theorems (including a Nash-Williams result), and ways of constructing new ultrafilters from old ones.",
+ "file_key": "f62ee4f3e",
+ "pages": 26,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 2",
+ "toc_pages": [],
+ "page_offset_note": "Printed page numbers match PDF page numbers (printed page 1 is PDF page 1, printed page 2 is PDF page 2, and so on).",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 26,
+   "offset": 0,
+   "votes": 143
+  }
+ ],
+ "overview": "A 26-page expository set of lecture notes on ultrafilters, written up from Blass's 2010 Appalachian Set Theory Workshop lectures and compiled by Rupprecht. It covers the equivalent views of ultrafilters, ultrafilter proofs of Ramsey-type partition theorems (including a Nash-Williams theorem), constructions of new ultrafilters from old, ultraproducts, special ultrafilters, and the cardinal characteristics of the continuum and their links to ultrafilters. It is best suited to a reader who wants a compact, readable introduction to ultrafilter methods in set-theoretic topology and combinatorics, rather than a complete reference.",
+ "structure": [
+  {
+   "number": "1",
+   "title": "Ultrafilters",
+   "first_pdf_page": 1,
+   "last_pdf_page": 3,
+   "summary": "Defines ultrafilters, gives their equivalent views (Boolean, quantifier, limit, Stone-Cech and Zorn/transfinite-construction viewpoints), and counts the ultrafilters on an infinite set."
+  },
+  {
+   "number": "2",
+   "title": "Some Partition Theorems",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Uses the quantifier view to prove a weak Ramsey theorem, then a Nash-Williams partition theorem for open-closed partitions of the infinite subsets of omega, and deduces the infinite Ramsey theorem."
+  },
+  {
+   "number": "3",
+   "title": "Ultrafilter Constructions",
+   "first_pdf_page": 6,
+   "last_pdf_page": 9,
+   "summary": "Defines images, limits and sums of ultrafilters and proves basic results about how these constructions interact."
+  },
+  {
+   "number": "4",
+   "title": "Ultraproducts",
+   "first_pdf_page": 10,
+   "last_pdf_page": 13,
+   "summary": "Introduces ultraproducts of indexed families of structures in a common first-order language, with propositions on how they combine with ultrafilter sums; ultrapowers are taken over the standard model of arithmetic on omega."
+  },
+  {
+   "number": "5",
+   "title": "Special Ultrafilters",
+   "first_pdf_page": 14,
+   "last_pdf_page": 17,
+   "summary": "Defines selective ultrafilters, P-points and Q-points and their partition properties, with the associated theorems and definitions."
+  },
+  {
+   "number": "6",
+   "title": "Cardinal Characteristics of the Continuum",
+   "first_pdf_page": 18,
+   "last_pdf_page": 19,
+   "summary": "Introduces the characteristics d, b, s, r, u and g, and the ideals of meager and null sets, with Cichon's diagram of their ZFC relations."
+  },
+  {
+   "number": "7",
+   "title": "Cardinal Characteristics and Ultrafilters",
+   "first_pdf_page": 20,
+   "last_pdf_page": 21,
+   "summary": "Relates the cardinal characteristics of the continuum to ultrafilters on omega, with the ultrafilter-based characteristics among its topics."
+  },
+  {
+   "number": "8",
+   "title": "Groupwise Density",
+   "first_pdf_page": 22,
+   "last_pdf_page": 24,
+   "summary": "Defines groupwise dense families and the groupwise density number g, and shows that groupwise dense families are dense."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 24,
+   "last_pdf_page": 26,
+   "summary": "Bibliography of about forty entries, followed by the author's affiliation and contact details."
+  }
+ ],
+ "conventions": [
+  "Natural numbers are identified with the sets of their predecessors, so 2 = {0,1} and omega is the set of natural numbers (Section 1).",
+  "X^Y is the set of functions from Y to X, carrying the product topology from the discrete topology on X; P(Y) is topologized via 2^Y, and [omega]^omega is a subspace of P(omega) (Section 1 and Section 2).",
+  "Definition 2 lists six clauses for an ultrafilter; the notes remark that some are redundant, since the first four define a filter alone.",
+  "In Section 4, ultrapowers are taken of the standard model of full arithmetic on omega, whose language has symbols for all finitary relations and functions on omega.",
+  "From Section 5 onward, ultrafilters on omega are non-principal unless stated otherwise, and the definitions could be transferred along a bijection to any countably infinite set.",
+  "'The continuum' may mean R, Cantor space 2^omega, Baire space omega^omega or [omega]^omega; Section 6 treats these as essentially the same, up to removing countable sets and homeomorphism.",
+  "In Section 6, B denotes the ideal of meager sets and L the ideal of measure-zero sets on the reals.",
+  "In Cichon's diagram (Section 6), an arrow from a cardinal k to a cardinal l means that ZFC proves k <= l."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "Natural numbers are identified with the sets of their predecessors (so 2 = {0,1}), omega denotes the set of natural numbers, and X^Y is the set of functions from Y to X."
+  },
+  {
+   "pdf_page": 1,
+   "text": "X^Y carries the product topology from the discrete topology on X; P(Y) is topologized via its identification with 2^Y, and [omega]^omega is a subspace of P(omega)."
+  },
+  {
+   "pdf_page": 12,
+   "text": "For the rest of Section 4, ultrapowers are taken of the standard model N of full arithmetic on omega, whose language has symbols for all finitary relations and functions on omega."
+  },
+  {
+   "pdf_page": 14,
+   "text": "Unless stated otherwise, Section 5 deals with non-principal ultrafilters on omega; the definitions and results could be transferred along a bijection to ultrafilters on any countably infinite set."
+  },
+  {
+   "pdf_page": 16,
+   "text": "The space [omega]^omega is topologized as a subspace of a product of discrete two-point spaces, 2^omega."
+  },
+  {
+   "pdf_page": 18,
+   "text": "The term 'the continuum' may mean R, Cantor space 2^omega, Baire space omega^omega or [omega]^omega; these spaces are treated as essentially the same, up to removing countable sets and homeomorphism."
+  },
+  {
+   "pdf_page": 19,
+   "text": "B denotes the ideal of meager sets and L the ideal of measure-zero sets on the reals."
+  },
+  {
+   "pdf_page": 19,
+   "text": "In the diagram of Cichon's, an arrow from a cardinal k to a cardinal l means that ZFC proves k <= l."
+  },
+  {
+   "pdf_page": 20,
+   "text": "Ultrafilters on omega are assumed to be non-principal."
+  }
+ ],
+ "topics": [
+  "ultrafilters",
+  "principal and non-principal ultrafilters",
+  "ultrafilter quantifiers",
+  "Ramsey theorem",
+  "Nash-Williams partition theorem",
+  "ultrafilter limits and sums",
+  "Rudin-Keisler and Katetov orderings",
+  "ultraproducts and ultrapowers",
+  "selective ultrafilters",
+  "P-points and Q-points",
+  "cardinal characteristics of the continuum",
+  "Cichon's diagram",
+  "groupwise density",
+  "meager and null ideals"
+ ],
+ "caveats": [
+  "The outline's notes line says only PDF pages 1 to 5 were available, but the chunk text covers PDF pages 1 to 26 including the bibliography; the note appears stale and the structure above follows the chunk headings.",
+  "The front matter is the first page alone: there is no printed contents page, publication year, publisher or version date, so the structure is taken from the running headings and section headings in the chunks.",
+  "OCR of PDF pages 15 to 26 is described as largely legible but with some relation symbols and a few diagram arrows lost in extraction, so the Cichon's diagram and some inequalities may need checking against the page image.",
+  "Section 8 and the References share PDF page 24, because the bibliography heading falls partway down that page."
+ ],
+ "notes": "Only the first pages (PDF pages 1 to 5) were available; the front matter is the first page alone, with no contents page and no publication year, publisher or version date printed in the pages seen. Identified from the title block and running heads. Matched to the known-sources entry blass-rupprecht-ultrafilters, which has the same authors and title but no year.",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 1,
+  "corollary": 4,
+  "definition": 35,
+  "lemma": 1,
+  "notation": 4,
+  "other": 25,
+  "problem": 3,
+  "proposition": 8,
+  "remark": 36,
+  "theorem": 16
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Ultrafilters and Cardinal Characteristics of the Continuum",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Ultrafilters",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Some Partition Theorems",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Ultrafilter Constructions",
+   "pdf_page": 6,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Ultraproducts",
+   "pdf_page": 10,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Special Ultrafilters",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Cardinal Characteristics of the Continuum",
+   "pdf_page": 18,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Cardinal Characteristics and Ultrafilters",
+   "pdf_page": 20,
+   "printed_page": "20"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Groupwise Density",
+   "pdf_page": 22,
+   "printed_page": "22"
+  }
+ ]
+}

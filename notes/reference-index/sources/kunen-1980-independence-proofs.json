@@ -1,0 +1,1277 @@
+{
+ "source_id": "kunen-1980-independence-proofs",
+ "existing_id": false,
+ "title": "Set Theory: An Introduction to Independence Proofs",
+ "authors": [
+  "Kenneth Kunen"
+ ],
+ "year": 1980,
+ "kind": "book",
+ "edition_note": "First edition 1980 (Studies in Logic and the Foundations of Mathematics, vol. 102); the front matter lists later impressions 1983 to 1992, and the impression of this copy is not identified.",
+ "subject": "A graduate-level introduction to axiomatic set theory that develops the foundations, combinatorics, the constructible sets and forcing, and uses them to prove relative consistency and independence results.",
+ "file_key": "fea5547c0",
+ "pages": 328,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "partial 23",
+ "toc_pages": [
+  6,
+  7,
+  8
+ ],
+ "page_offset_note": "Printed roman page vii (Preface) is PDF page 5, viii (Contents) is PDF page 6, and xi (Introduction) is PDF page 9; the printed arabic page numbers of the main text are not visible in the pages given.",
+ "page_offsets": [
+  {
+   "first_pdf": 15,
+   "last_pdf": 328,
+   "offset": -14,
+   "votes": 1319
+  }
+ ],
+ "overview": "A graduate textbook in axiomatic set theory that builds ZFC from its axioms and then teaches the techniques for proving relative consistency and independence: infinitary combinatorics and Martin's Axiom, well-founded sets, relativization and absoluteness, the constructible universe L, and Cohen forcing with its iterated and Boolean-valued variants. It is written at the level of a beginning graduate course, assuming a course on cardinals and ordinals but no prior logic. For a topologist it is a standard reference for the set-theoretic hypotheses (CH, MA, diamond, Suslin and Kurepa trees, Easton forcing) under which topological counterexamples are consistent, and for the forcing facts behind them.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, copyright, dedication, preface, contents and introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 14,
+   "summary": "Publication and cataloguing pages, the preface, the full contents, and an introduction that explains consistency and independence relative to ZFC, lists the quotable principles studied, states the axioms of ZFC and describes how to use the book."
+  },
+  {
+   "number": "I",
+   "title": "The foundations of set theory",
+   "first_pdf_page": 15,
+   "last_pdf_page": 60,
+   "summary": "Why axioms and formal logic are used, the ZFC axioms with relations, functions, ordinals, cardinals and the real numbers, appendices on other set theories and on formalizing the metatheory, and exercises."
+  },
+  {
+   "number": "II",
+   "title": "Infinitary combinatorics",
+   "first_pdf_page": 61,
+   "last_pdf_page": 107,
+   "summary": "Almost disjoint and quasi-disjoint families, Martin's Axiom and its equivalent forms, the Suslin problem and trees, the closed unbounded filter, the diamond principles, and exercises."
+  },
+  {
+   "number": "III",
+   "title": "The well-founded sets",
+   "first_pdf_page": 108,
+   "last_pdf_page": 123,
+   "summary": "The cumulative hierarchy of well-founded sets, rank, the Axiom of Foundation, well-founded relations and recursion on them, and exercises."
+  },
+  {
+   "number": "IV",
+   "title": "Easy consistency proofs",
+   "first_pdf_page": 124,
+   "last_pdf_page": 165,
+   "summary": "Informal consistency arguments, relativization to classes, absoluteness, the sets H(kappa), reflection theorems, and appendices on model theory in the metatheory and in the formal theory, with exercises."
+  },
+  {
+   "number": "V",
+   "title": "Defining definability",
+   "first_pdf_page": 166,
+   "last_pdf_page": 178,
+   "summary": "A formalization of definability inside ZF, the enumeration of definable subsets, a downward Lowenheim-Skolem theorem, ordinal definable sets and HOD, and exercises."
+  },
+  {
+   "number": "VI",
+   "title": "The constructible sets",
+   "first_pdf_page": 179,
+   "last_pdf_page": 197,
+   "summary": "The hierarchy L, ZF holding in L, the Axiom of Constructibility, AC and GCH under V = L, the diamond principles in L, and exercises."
+  },
+  {
+   "number": "VII",
+   "title": "Forcing",
+   "first_pdf_page": 198,
+   "last_pdf_page": 264,
+   "summary": "Countable transitive models, generic extensions and names, the forcing relation, forcing with finite and larger partial functions, chain conditions and cardinal preservation, complete embeddings, Boolean-valued models, and exercises (A to H)."
+  },
+  {
+   "number": "VIII",
+   "title": "Iterated forcing",
+   "first_pdf_page": 265,
+   "last_pdf_page": 318,
+   "summary": "Products and two-step iterations, the Cohen model, the independence of Kurepa's Hypothesis, Easton forcing, general finite, countable and full-limit support iterations, the consistency of MA with a prescribed continuum, and exercises (A to K) on applications."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 319,
+   "last_pdf_page": 322,
+   "summary": "The list of cited works of the book."
+  },
+  {
+   "number": "",
+   "title": "Index of special symbols",
+   "first_pdf_page": 323,
+   "last_pdf_page": 324,
+   "summary": "An index of special notation, with entries that are not legible in the extracted text."
+  },
+  {
+   "number": "",
+   "title": "General index",
+   "first_pdf_page": 325,
+   "last_pdf_page": 328,
+   "summary": "A subject index to the book."
+  }
+ ],
+ "conventions": [
+  "Chapter I takes the axioms of ZFC as the ordinary principles, with the Axiom of Choice treated as basic; the book marks where AC is not used, and results labelled (AC) need it.",
+  "Chapter I works in ZFC for proper classes: classes have no formal existence and are abbreviations, so all variables range over sets. Definitions are abbreviations of the original language.",
+  "Chapter I: a defined partial operation is taken to be 0 outside its domain, and |A| < alpha is taken to imply that A can be well-ordered.",
+  "Chapter II is based on ZFC without Foundation, and it writes partial orders with the non-strict relation as basic.",
+  "Chapter III studies well-founded sets. Under Extensionality the universe is sets, and with Foundation one studies V = WF. Section 2 works in ZF minus the Power Set Axiom. A relation need not be a subset of A x A to be well-founded on A. Sets with x = {x} are excluded rather than asserted absent. Exercises for this chapter are in ZF minus Power Set.",
+  "Chapter IV works in ZF from Section 4 on (Foundation is assumed without comment), and the relativization and absoluteness results are schemata: each formula gives a theorem of ZF, and set models of ZFC or ZFC minus Power Set are handled axiom by axiom. The class M in relativization is assumed nonempty. Defined functions are relativized only when their defining formula is provably uniquely valued in M.",
+  "Chapter IV: AC is not needed for H(kappa), because |y| < kappa is taken to mean y is well-orderable with cardinality below kappa.",
+  "Chapter V works within ZF, so AC is not used; section 1 may work in ZF minus Power Set. Results are schemata in ZF. A^0 = {0}.",
+  "Chapter VI works in ZF; V = L implies AC and GCH.",
+  "Chapter VII and the rest of the forcing material fix a countable transitive model M of ZFC; the phrase 'a countable transitive model for ZFC' abbreviates 'enough axioms of ZFC for the argument at hand'. Partial orders are triples (P, <, 1) with a largest element 1, and the forcing and Boolean-valued discussions apply forcing terminology to B minus {0}.",
+  "Chapter VIII: partial orders are assumed to have a largest element 1 but are not required to be antisymmetric. Names may carry the empty set as a second coordinate. Two names for partial orders are identified when forced to have equal largest elements and order names.",
+  "Chapter II uses the convention that the kappa-Suslin and related tree results confine attention to regular cardinals (from Section 5 on, regular cardinals only). Tree notation T means the poset (T, <).",
+  "Chapter VIII exercises: chain-condition statements are read relativized to M where the text says so.",
+  "Chapter VII exercises: a countable transitive model of ZFC, and P in M, with G a P-generic filter over M."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 5,
+   "text": "The reader is assumed to have the equivalent of an undergraduate course on cardinals and ordinals; no specific training in logic is needed."
+  },
+  {
+   "pdf_page": 10,
+   "text": "The reader is assumed to have seen axiomatic set theory through the basic properties of von Neumann ordinals and cardinals."
+  },
+  {
+   "pdf_page": 10,
+   "text": "In ZFC proper classes have no formal existence, and all variables range over sets."
+  },
+  {
+   "pdf_page": 12,
+   "text": "The Axiom of Choice (AC) is treated as one of the basic axioms of set theory, while the book indicates where it is not used."
+  },
+  {
+   "pdf_page": 15,
+   "text": "In this book the ordinary set-theoretic principles are taken to be the axioms of ZFC listed in the Introduction."
+  },
+  {
+   "pdf_page": 18,
+   "text": "Substitutions of variables into formulas are always assumed to be free (legitimate)."
+  },
+  {
+   "pdf_page": 19,
+   "text": "Asserting a formula means asserting its universal closure."
+  },
+  {
+   "pdf_page": 20,
+   "text": "Basic properties of equality are logically valid and need not be stated explicitly as axioms of ZFC."
+  },
+  {
+   "pdf_page": 21,
+   "text": "Proofs are given from a platonistic standpoint: to show ZFC proves a sentence, one argues that it is true assuming the axioms of ZFC are true."
+  },
+  {
+   "pdf_page": 22,
+   "text": "The metatheory is assumed to contain all finitistic reasoning."
+  },
+  {
+   "pdf_page": 23,
+   "text": "The domain of discourse of the intended interpretation consists of the hereditary sets."
+  },
+  {
+   "pdf_page": 25,
+   "text": "Variables other than x that are free in the defining formula of a subset are treated as parameters."
+  },
+  {
+   "pdf_page": 28,
+   "text": "The definition of a total ordering does not assume R is contained in A x A, so restricting to a subset B of A gives a total ordering."
+  },
+  {
+   "pdf_page": 29,
+   "text": "The book is concerned mainly with set theory with AC; the chapter explicitly indicates which results use AC in their proofs."
+  },
+  {
+   "pdf_page": 32,
+   "text": "Greek letters alpha, beta, gamma and so on range over ordinals, and alpha < beta means alpha is a member of beta, with the usual order conventions."
+  },
+  {
+   "pdf_page": 36,
+   "text": "The formal language never changes: defined symbols are abbreviations for formulas of the original language, so the Comprehension and Replacement axioms apply as stated."
+  },
+  {
+   "pdf_page": 37,
+   "text": "Partially defined operations are taken to be 0 outside their natural domains."
+  },
+  {
+   "pdf_page": 38,
+   "text": "Proper classes do not formally exist; expressions involving classes are abbreviations for expressions that do not involve them."
+  },
+  {
+   "pdf_page": 41,
+   "text": "A statement involving |A|, such as |A| < alpha, is taken to imply that A can be well-ordered."
+  },
+  {
+   "pdf_page": 44,
+   "text": "Many basic properties of cardinals need the axiom of choice; results labelled (AC) are stated under AC."
+  },
+  {
+   "pdf_page": 46,
+   "text": "Ordinal exponentiation is rarely used in the book; the notation for powers of cardinals denotes cardinal exponentiation unless otherwise stated."
+  },
+  {
+   "pdf_page": 51,
+   "text": "At any point the book works in some extension of ZF (or ZFC, etc.) by finitely many definitions."
+  },
+  {
+   "pdf_page": 56,
+   "text": "Exercises are worked in ZFC unless otherwise indicated; Foundation is never relevant there and AC occasionally is."
+  },
+  {
+   "pdf_page": 61,
+   "text": "The whole chapter is based on ZFC; the Axiom of Foundation is not used."
+  },
+  {
+   "pdf_page": 66,
+   "text": "Partial orders are developed with the non-strict relation taken as basic, rather than the strict one."
+  },
+  {
+   "pdf_page": 77,
+   "text": "For a Boolean algebra B, the order is written with the symbol for less than or equal to; join and meet are written v and ^, complement is a prime, and 1 and 0 are the largest and smallest elements."
+  },
+  {
+   "pdf_page": 82,
+   "text": "As usual, the notation T for a tree means the partially ordered set (T, <)."
+  },
+  {
+   "pdf_page": 83,
+   "text": "The discussion of kappa-Suslin trees confines attention to regular kappa; for singular kappa such trees exist but are of little interest."
+  },
+  {
+   "pdf_page": 92,
+   "text": "We confine our attention from now on to regular cardinals, since the general case is easily reduced to it (Exercise 43)."
+  },
+  {
+   "pdf_page": 108,
+   "text": "Under the Axiom of Extensionality the domain of discourse consists of sets, and with Foundation adopted only well-founded sets (V = WF) are studied."
+  },
+  {
+   "pdf_page": 109,
+   "text": "Sets x with x = {x} are excluded from consideration rather than asserted not to exist."
+  },
+  {
+   "pdf_page": 109,
+   "text": "Section 2 works in the theory written ZF~ in the scan, which keeps the Power Set axiom."
+  },
+  {
+   "pdf_page": 111,
+   "text": "Results marked (AC) use the Axiom of Choice."
+  },
+  {
+   "pdf_page": 112,
+   "text": "Theorems in Section 3 are marked with the axioms they presuppose; a mark such as ZF~ minus P means the Power Set axiom is not used."
+  },
+  {
+   "pdf_page": 113,
+   "text": "A relation R need not be a subset of A x A to be well-founded on A; so if R is well-founded on A and B is a subset of A, R is well-founded on B."
+  },
+  {
+   "pdf_page": 117,
+   "text": "In the definition of well-founded on a class, the variable X ranges over subsets of A, since classes cannot be quantified over."
+  },
+  {
+   "pdf_page": 121,
+   "text": "Exercises are to be worked in ZF minus the Power Set Axiom unless otherwise indicated."
+  },
+  {
+   "pdf_page": 125,
+   "text": "Once relative consistency of ZF is proved, ZF is taken henceforth as the basic theory."
+  },
+  {
+   "pdf_page": 127,
+   "text": "The class M considered in the relativization is always assumed non-empty, so that Axiom 0 holds in M."
+  },
+  {
+   "pdf_page": 128,
+   "text": "The only primitive formulas are those built from the symbols for membership and equality; other notions are abbreviations for such formulas."
+  },
+  {
+   "pdf_page": 130,
+   "text": "Expressions containing a defined function F are relativized to a class M only after checking that the existence-and-uniqueness statement for F holds in M."
+  },
+  {
+   "pdf_page": 138,
+   "text": "The Axiom of Foundation is assumed without comment from this point, and the basic system is ZF (or ZFC in later chapters)."
+  },
+  {
+   "pdf_page": 142,
+   "text": "A class A is formally a formula A(x), thought of intuitively as the collection of x with A(x)."
+  },
+  {
+   "pdf_page": 143,
+   "text": "A defined function G is used in relativised form only when its defining formula is provably uniquely valued in M, so G^M is taken only under that proviso."
+  },
+  {
+   "pdf_page": 144,
+   "text": "AC is not needed for the definition of H(κ), since |y| < κ is taken to mean that y is well-orderable and has cardinality below κ."
+  },
+  {
+   "pdf_page": 148,
+   "text": "Statements about set models of ZFC or ZFC minus Power Set are schematic: each axiom is handled separately, since no formula says that a set is a model of ZFC."
+  },
+  {
+   "pdf_page": 150,
+   "text": "Formulas are taken in the original official language of set theory, with atomic formulas x ∈ y and x = y, and subformula-closed lists are used."
+  },
+  {
+   "pdf_page": 155,
+   "text": "In sections 1 to 7 the relation E(x, y, v) was always x in y."
+  },
+  {
+   "pdf_page": 157,
+   "text": "Basic model theory may be formalized within ZF (deeper results require ZFC), and the metatheory may then be taken to be finitistic."
+  },
+  {
+   "pdf_page": 160,
+   "text": "Work in ZF unless otherwise indicated."
+  },
+  {
+   "pdf_page": 166,
+   "text": "All discussion in sections 1 and 2 of this chapter takes place within ZF, so AC is not used; section 1 may work within ZF minus the Power Set axiom."
+  },
+  {
+   "pdf_page": 170,
+   "text": "Results stated for a formula are schemata: for each formula the displayed statement is a theorem of ZF (Lemma V 1.8 is an assertion in the metatheory)."
+  },
+  {
+   "pdf_page": 171,
+   "text": "A^0 = {0}, where 0 is the empty function, so the subsets of A^0 are the empty set and {0}."
+  },
+  {
+   "pdf_page": 173,
+   "text": "Theorem V 2.2 is a schema: for each formula the displayed statement is provable in ZF."
+  },
+  {
+   "pdf_page": 177,
+   "text": "Exercises are to be worked in ZF unless otherwise indicated."
+  },
+  {
+   "pdf_page": 179,
+   "text": "In Chapter VI the work is carried out in ZF."
+  },
+  {
+   "pdf_page": 180,
+   "text": "Lemma VI 1.2 is a schema: for each formula the displayed statement is provable in ZF."
+  },
+  {
+   "pdf_page": 183,
+   "text": "Section 2 works in ZF: the argument proves within ZF that all axioms of ZF hold in L."
+  },
+  {
+   "pdf_page": 187,
+   "text": "Section 4 works in ZF, showing that V = L implies AC and GCH."
+  },
+  {
+   "pdf_page": 199,
+   "text": "For the exposition, one may temporarily assume that a countable transitive model M of ZFC (or of ZFC + V = L) is available, setting aside the metamathematical subtleties of obtaining it."
+  },
+  {
+   "pdf_page": 200,
+   "text": "The phrase 'let M be a countable transitive model for ZFC' is an abbreviation for 'let M be a countable transitive model for enough axioms of ZFC to carry out the argument at hand'."
+  },
+  {
+   "pdf_page": 200,
+   "text": "For technical reasons, partial orders are taken to have a largest element; the chapter works with triples (P, <, 1) where 1 is the largest element."
+  },
+  {
+   "pdf_page": 200,
+   "text": "A partial order (P, <, 1) is often written simply P when the ordering and the largest element are clear from context."
+  },
+  {
+   "pdf_page": 205,
+   "text": "The last six lemmas of the section (from Lemma 2.11 onwards) hold for any G contained in P with 1 in G, not only for generic G."
+  },
+  {
+   "pdf_page": 217,
+   "text": "Formulas are written in standard mathematical notation, which is an abbreviation for a formula of set theory; formulas that are ZFC-provably equivalent are forced by the same conditions."
+  },
+  {
+   "pdf_page": 218,
+   "text": "Throughout Section 5, M is a fixed countable transitive model of ZFC."
+  },
+  {
+   "pdf_page": 225,
+   "text": "M is always a fixed countable transitive model of ZFC (c.t.m.)."
+  },
+  {
+   "pdf_page": 225,
+   "text": "Fn(I,J,lambda) is always used relative to M as Fn(I,J,lambda)^M with lambda a cardinal of M; interesting results are obtained when J is regular in M."
+  },
+  {
+   "pdf_page": 226,
+   "text": "The arguments eventually assume lambda is regular and 2^{<lambda} = lambda in M."
+  },
+  {
+   "pdf_page": 231,
+   "text": "As before, M is always a fixed c.t.m. for ZFC (Section 7)."
+  },
+  {
+   "pdf_page": 232,
+   "text": "In the Boolean-valued discussion B is a complete Boolean algebra in M, and forcing terminology for B is applied to B minus {0}."
+  },
+  {
+   "pdf_page": 237,
+   "text": "For a Boolean algebra B, the forcing relation is taken to be vacuously true for the empty condition, since no filter contains 0."
+  },
+  {
+   "pdf_page": 239,
+   "text": "Names are allowed to carry the empty set as a second coordinate, so that a name is a subset of V^B x B rather than of V^B x (B minus {0})."
+  },
+  {
+   "pdf_page": 240,
+   "text": "As always in the chapter, M is a fixed countable transitive model of ZFC."
+  },
+  {
+   "pdf_page": 251,
+   "text": "In the exercises, M is a countable transitive model of ZFC and P is a partial order; if P is in M, G is a filter which is P-generic over M."
+  },
+  {
+   "pdf_page": 265,
+   "text": "Throughout Chapter VIII, M is a fixed countable transitive model of ZFC, although results of Chapter VII are applied to various extensions of M as ground models."
+  },
+  {
+   "pdf_page": 267,
+   "text": "Partial orders in this part are assumed to have a largest element, denoted 1."
+  },
+  {
+   "pdf_page": 268,
+   "text": "Which model is the ground model is determined by context; forcing statements are read over that ground model."
+  },
+  {
+   "pdf_page": 282,
+   "text": "Without loss of generality a name for a partial order is taken on an ordinal alpha with largest element 0, since isomorphic partial orders give identical generic extensions."
+  },
+  {
+   "pdf_page": 283,
+   "text": "Partial orders are not required to be antisymmetric: p <= p' <= p need not imply p = p'."
+  },
+  {
+   "pdf_page": 286,
+   "text": "Elements of P_n are sequences of length n, and P_0 is the one-element order, so a 0-stage extension of M is M itself."
+  },
+  {
+   "pdf_page": 287,
+   "text": "As usual, the subscripts on the orders and largest-element names of the stages P_xi are suppressed."
+  },
+  {
+   "pdf_page": 291,
+   "text": "Two P-names for partial orders are taken to be equal when they are forced to have equal largest-element names and equal order names."
+  },
+  {
+   "pdf_page": 293,
+   "text": "In the proof of Theorem 6.3 the names are for orders on ordinals lambda_xi with largest element 0, and the order names are written o_xi rather than <_xi."
+  },
+  {
+   "pdf_page": 305,
+   "text": "Chain-condition statements in the exercises are to be read relativized to M, by replacing the forcing relation with the relativized forcing relation, where the text says so."
+  },
+  {
+   "pdf_page": 310,
+   "text": "For the rest of Section H a standing hypothesis on powers of singular cardinals is assumed throughout; its exact form is partly illegible in the extracted text."
+  },
+  {
+   "pdf_page": 311,
+   "text": "The exercises in Section I (except I8) assume the characterisation of weakly compact cardinals as the strongly inaccessible cardinals that are indescribable, with a reference to Barwise and Drake."
+  }
+ ],
+ "topics": [
+  "zfc axioms",
+  "relative consistency",
+  "independence proofs",
+  "martin's axiom",
+  "suslin problem and trees",
+  "diamond principles",
+  "well-founded sets and foundation",
+  "relativization and absoluteness",
+  "constructible universe l",
+  "forcing and generic extensions",
+  "boolean-valued models",
+  "iterated forcing and easton forcing",
+  "kurepa hypothesis",
+  "chain conditions",
+  "cardinal invariants and gch"
+ ],
+ "caveats": [
+  "Formulas are heavily garbled in the extracted text, especially in Chapters VII and VIII (for example the Easton forcing and singular-power material in chunk fea5547c0-c020 and c021); the summaries for those parts are qualitative and must not be quoted as exact statements.",
+  "The title and the copyright page are only partly legible in the extracted text (the title line is broken across extraction lines).",
+  "The printed page numbers of the main text are only partly visible: the outline shows printed pages from the table of contents, and the index pages (PDF 323 to 328) have no printed page number recovered ('p. ?').",
+  "Exercise G of Chapter VII has no legible title in the extracted text.",
+  "The standing hypothesis on powers of singular cardinals in Section H of Chapter VIII is partly illegible.",
+  "The impression of this copy is not identified (front matter lists impressions from 1983 to 1992), and the total length of 328 PDF pages comes from the task rather than from the front matter.",
+  "The bibliography and the index of special symbols and general index are included, but their entries are not indexed in the chunked digest, so the index yields no items."
+ ],
+ "notes": "Front matter present (title, copyright and cataloguing pages, dedication, preface, contents, introduction). This is a different work from the Kunen and Vaughan Handbook of Set-Theoretic Topology (handbook-set-theoretic-topology), so no existing key was used. Printed total length of 328 PDF pages is taken from the task, not from the front matter.",
+ "item_counts": {
+  "axiom": 29,
+  "construction": 7,
+  "corollary": 47,
+  "definition": 265,
+  "example": 36,
+  "exercise": 350,
+  "lemma": 196,
+  "notation": 28,
+  "other": 45,
+  "problem": 19,
+  "proposition": 2,
+  "remark": 89,
+  "theorem": 132
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 5,
+   "printed_page": "vii"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Contents",
+   "pdf_page": 6,
+   "printed_page": "viii"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 9,
+   "printed_page": "xi"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Consistency results",
+   "pdf_page": 9,
+   "printed_page": "xi"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Prerequisites",
+   "pdf_page": 10,
+   "printed_page": "xii"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Outline",
+   "pdf_page": 10,
+   "printed_page": "xii"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "How to use this book",
+   "pdf_page": 11,
+   "printed_page": "xiii"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "What has been omitted",
+   "pdf_page": 12,
+   "printed_page": "xiv"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "On references",
+   "pdf_page": 12,
+   "printed_page": "xiv"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "The axioms",
+   "pdf_page": 13,
+   "printed_page": "xv"
+  },
+  {
+   "level": 1,
+   "number": "I",
+   "title": "The foundations of set theory",
+   "pdf_page": 15,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Why axioms?",
+   "pdf_page": 15,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Why formal logic?",
+   "pdf_page": 16,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The philosophy of mathematics",
+   "pdf_page": 20,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "What we are describing",
+   "pdf_page": 22,
+   "printed_page": "8"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Extensionality and Comprehension",
+   "pdf_page": 24,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Relations, functions, and well-ordering",
+   "pdf_page": 26,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Ordinals",
+   "pdf_page": 30,
+   "printed_page": "16"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Remarks on defined notions",
+   "pdf_page": 36,
+   "printed_page": "22"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Classes and recursion",
+   "pdf_page": 37,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Cardinals",
+   "pdf_page": 41,
+   "printed_page": "27"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "The real numbers",
+   "pdf_page": 49,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Appendix 1: Other set theories",
+   "pdf_page": 49,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "Appendix 2: Eliminating defined notions",
+   "pdf_page": 50,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Appendix 3: Formalizing the metatheory",
+   "pdf_page": 52,
+   "printed_page": "38"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises for Chapter I",
+   "pdf_page": 56,
+   "printed_page": "42"
+  },
+  {
+   "level": 1,
+   "number": "II",
+   "title": "Infinitary combinatorics",
+   "pdf_page": 61,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Almost disjoint and quasi-disjoint sets",
+   "pdf_page": 61,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Martin's Axiom",
+   "pdf_page": 65,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Equivalents of MA",
+   "pdf_page": 76,
+   "printed_page": "62"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The Suslin problem",
+   "pdf_page": 80,
+   "printed_page": "66"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Trees",
+   "pdf_page": 82,
+   "printed_page": "68"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "The c.u.b. filter",
+   "pdf_page": 90,
+   "printed_page": "76"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "◊ and ◊*",
+   "pdf_page": 94,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises for Chapter II",
+   "pdf_page": 100,
+   "printed_page": "86"
+  },
+  {
+   "level": 1,
+   "number": "III",
+   "title": "The well-founded sets",
+   "pdf_page": 108,
+   "printed_page": "94"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 108,
+   "printed_page": "94"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Properties of the well-founded sets",
+   "pdf_page": 109,
+   "printed_page": "95"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Well-founded relations",
+   "pdf_page": 112,
+   "printed_page": "98"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The Axiom of Foundation",
+   "pdf_page": 114,
+   "printed_page": "100"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Induction and recursion on well-founded relations",
+   "pdf_page": 116,
+   "printed_page": "102"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises for Chapter III",
+   "pdf_page": 121,
+   "printed_page": "107"
+  },
+  {
+   "level": 1,
+   "number": "IV",
+   "title": "Easy consistency proofs",
+   "pdf_page": 124,
+   "printed_page": "110"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Three informal proofs",
+   "pdf_page": 124,
+   "printed_page": "110"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Relativization",
+   "pdf_page": 126,
+   "printed_page": "112"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Absoluteness",
+   "pdf_page": 131,
+   "printed_page": "117"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The last word on Foundation",
+   "pdf_page": 138,
+   "printed_page": "124"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "More absoluteness",
+   "pdf_page": 139,
+   "printed_page": "125"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "The H(κ)",
+   "pdf_page": 144,
+   "printed_page": "130"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Reflection theorems",
+   "pdf_page": 147,
+   "printed_page": "133"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Appendix 1: More on relativization",
+   "pdf_page": 155,
+   "printed_page": "141"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Appendix 2: Model theory in the metatheory",
+   "pdf_page": 156,
+   "printed_page": "142"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Appendix 3: Model theory in the formal theory",
+   "pdf_page": 157,
+   "printed_page": "143"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 160,
+   "printed_page": "146"
+  },
+  {
+   "level": 1,
+   "number": "V",
+   "title": "Defining definability",
+   "pdf_page": 166,
+   "printed_page": "152"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Formalizing definability",
+   "pdf_page": 167,
+   "printed_page": "153"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Ordinal definable sets",
+   "pdf_page": 171,
+   "printed_page": "157"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 177,
+   "printed_page": "163"
+  },
+  {
+   "level": 1,
+   "number": "VI",
+   "title": "The constructible sets",
+   "pdf_page": 179,
+   "printed_page": "165"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Basic properties of L",
+   "pdf_page": 179,
+   "printed_page": "165"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "ZF in L",
+   "pdf_page": 183,
+   "printed_page": "169"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The Axiom of Constructibility",
+   "pdf_page": 184,
+   "printed_page": "170"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "AC and GCH in L",
+   "pdf_page": 187,
+   "printed_page": "173"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Diamond and diamond-star in L",
+   "pdf_page": 191,
+   "printed_page": "177"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises for Chapter VI",
+   "pdf_page": 194,
+   "printed_page": "180"
+  },
+  {
+   "level": 1,
+   "number": "VII",
+   "title": "Forcing",
+   "pdf_page": 198,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "General remarks",
+   "pdf_page": 198,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Generic extensions",
+   "pdf_page": 200,
+   "printed_page": "186"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Forcing",
+   "pdf_page": 206,
+   "printed_page": "192"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "ZFC in M[G]",
+   "pdf_page": 215,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Forcing with finite partial functions",
+   "pdf_page": 218,
+   "printed_page": "204"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Forcing with partial functions of larger cardinality",
+   "pdf_page": 225,
+   "printed_page": "211"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Embeddings, isomorphisms, and Boolean-valued models",
+   "pdf_page": 231,
+   "printed_page": "217"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Further results",
+   "pdf_page": 240,
+   "printed_page": "226"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Appendix: Other approaches and historical remarks",
+   "pdf_page": 246,
+   "printed_page": "232"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 251,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "A",
+   "title": "Warming-up exercises",
+   "pdf_page": 251,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "B",
+   "title": "Miscellaneous results",
+   "pdf_page": 253,
+   "printed_page": "239"
+  },
+  {
+   "level": 3,
+   "number": "C",
+   "title": "Complete embedding and complete Boolean algebras",
+   "pdf_page": 256,
+   "printed_page": "242"
+  },
+  {
+   "level": 3,
+   "number": "D",
+   "title": "Relations of C to forcing",
+   "pdf_page": 257,
+   "printed_page": "243"
+  },
+  {
+   "level": 3,
+   "number": "E",
+   "title": "Automorphisms and AC",
+   "pdf_page": 258,
+   "printed_page": "244"
+  },
+  {
+   "level": 3,
+   "number": "F",
+   "title": "Chain conditions",
+   "pdf_page": 259,
+   "printed_page": "245"
+  },
+  {
+   "level": 3,
+   "number": "G",
+   "title": "(title not legible in extracted text)",
+   "pdf_page": 260,
+   "printed_page": "246"
+  },
+  {
+   "level": 3,
+   "number": "H",
+   "title": "Specific forcing constructions",
+   "pdf_page": 261,
+   "printed_page": "247"
+  },
+  {
+   "level": 1,
+   "number": "VIII",
+   "title": "Iterated forcing",
+   "pdf_page": 265,
+   "printed_page": "251"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Products",
+   "pdf_page": 265,
+   "printed_page": "251"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "More on the Cohen model",
+   "pdf_page": 269,
+   "printed_page": "255"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The independence of Kurepa's Hypothesis",
+   "pdf_page": 273,
+   "printed_page": "259"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Easton forcing",
+   "pdf_page": 276,
+   "printed_page": "262"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "General iterated forcing",
+   "pdf_page": 282,
+   "printed_page": "268"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "The consistency of MA + CH",
+   "pdf_page": 292,
+   "printed_page": "278"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Countable support iterations",
+   "pdf_page": 295,
+   "printed_page": "281"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises for Chapter VIII",
+   "pdf_page": 301,
+   "printed_page": "287"
+  },
+  {
+   "level": 3,
+   "number": "A",
+   "title": "Almost disjoint families, etc.",
+   "pdf_page": 301,
+   "printed_page": "287"
+  },
+  {
+   "level": 3,
+   "number": "B",
+   "title": "Applications of the Erdos-Rado Theorem",
+   "pdf_page": 304,
+   "printed_page": "290"
+  },
+  {
+   "level": 3,
+   "number": "C",
+   "title": "Chain conditions in products",
+   "pdf_page": 305,
+   "printed_page": "291"
+  },
+  {
+   "level": 3,
+   "number": "D",
+   "title": "Full names",
+   "pdf_page": 306,
+   "printed_page": "292"
+  },
+  {
+   "level": 3,
+   "number": "E",
+   "title": "Some pathologies",
+   "pdf_page": 307,
+   "printed_page": "293"
+  },
+  {
+   "level": 3,
+   "number": "F",
+   "title": "Kurepa trees",
+   "pdf_page": 307,
+   "printed_page": "293"
+  },
+  {
+   "level": 2,
+   "number": "G",
+   "title": "Proper class forcing",
+   "pdf_page": 309,
+   "printed_page": "295"
+  },
+  {
+   "level": 2,
+   "number": "H",
+   "title": "Exponentiation of singular cardinals",
+   "pdf_page": 310,
+   "printed_page": "296"
+  },
+  {
+   "level": 2,
+   "number": "I",
+   "title": "Weakly compact cardinals",
+   "pdf_page": 311,
+   "printed_page": "297"
+  },
+  {
+   "level": 2,
+   "number": "J",
+   "title": "Miscellaneous results",
+   "pdf_page": 313,
+   "printed_page": "299"
+  },
+  {
+   "level": 2,
+   "number": "K",
+   "title": "Boolean-valued models",
+   "pdf_page": 315,
+   "printed_page": "301"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 319,
+   "printed_page": "305"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index of special symbols",
+   "pdf_page": 323,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "General index",
+   "pdf_page": 325,
+   "printed_page": ""
+  }
+ ]
+}

@@ -65,7 +65,9 @@ claims and proof obligations without admitting them to the verified study.
 
 Consult the 2,828-entry textbook index before commissioning later mathematics;
 its 251-property vocabulary and signed mappings are research aids. Verify the
-cited passage before using any entry. The conditional universe repair and open-extension integration are complete;
+cited passage before using any entry. A wider [reference index](reference-index/README.md)
+covers the whole reference collection (47 sources, 39,435 machine-extracted entries with PDF and printed pages);
+search it with `uv run tools/reference_index.py find --text 'TERMS' [--kind K] [--source ID]`. The conditional universe repair and open-extension integration are complete;
 the historical accounts below retain their original checkpoint counts.
 
 ## Current verified state

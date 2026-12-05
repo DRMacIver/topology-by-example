@@ -1,0 +1,208 @@
+{
+ "source_id": "peng-wu-2018-lindelof-group",
+ "existing_id": false,
+ "title": "A Lindelöf group with non-Lindelöf square",
+ "authors": [
+  "Yinhe Peng",
+  "Liuzhen Wu"
+ ],
+ "year": 2018,
+ "kind": "paper",
+ "edition_note": "Journal article, Advances in Mathematics 325 (2018) 215-242, as printed in the publisher's PDF",
+ "subject": "Constructs a Lindelöf topological group whose square is neither normal nor weakly paracompact, using minimal walks on omega_1 and a strong coloring of pairs of countable ordinals, with related L-space results.",
+ "file_key": "f188fdda8",
+ "pages": 28,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 2",
+ "toc_pages": [],
+ "page_offset_note": "printed page 215 is PDF page 1; printed page 216 is PDF page 2 (printed page = PDF page + 214)",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 28,
+   "offset": 214,
+   "votes": 84
+  }
+ ],
+ "overview": "A research paper (Advances in Mathematics, 2018) that answers Arhangel'skii's question by constructing a Lindelöf topological group whose square is neither normal nor weakly paracompact. Its method extends Moore's L-space construction using Todorcevic's minimal walks and an oscillation map on pairs of countable ordinals. It also proves strong negative partition and coloring results on ω1 and constructs L groups whose higher finite powers have prescribed properties. It is useful for anyone quoting results on the preservation of Lindelöf, normality or paracompactness under squares and powers of topological groups, or on L spaces.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front page and abstract",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Title, authors, abstract, MSC codes and keywords of the paper, with the journal citation and DOI."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 3,
+   "summary": "States Theorems 1, 2 and 4 and the strong partition relation results, and outlines the organisation of the paper."
+  },
+  {
+   "number": "2",
+   "title": "Preliminary",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Introduces notation, minimal walks, the C-sequence, the rho and trace functions, coherence, and the Kronecker theorem used later."
+  },
+  {
+   "number": "3",
+   "title": "Combinatorial properties of the osc map",
+   "first_pdf_page": 6,
+   "last_pdf_page": 10,
+   "summary": "Develops combinatorial lemmas on the oscillation map and countable elementary submodels that are used in the later constructions."
+  },
+  {
+   "number": "4",
+   "title": "An L group with non-Lindelöf square",
+   "first_pdf_page": 11,
+   "last_pdf_page": 18,
+   "summary": "Constructs the Lindelöf group whose square is neither normal nor weakly paracompact, proving Theorem 1."
+  },
+  {
+   "number": "5",
+   "title": "Strong negative partition calculus",
+   "first_pdf_page": 19,
+   "last_pdf_page": 21,
+   "summary": "Proves the strong negative partition relation on ω1 (Theorem 2 and Corollary 3) by a complex coloring of pairs."
+  },
+  {
+   "number": "6",
+   "title": "Higher finite powers of L spaces",
+   "first_pdf_page": 22,
+   "last_pdf_page": 27,
+   "summary": "Constructs, for each n, an L group whose n-th power is an L space while its (n+1)-st power is neither normal nor weakly paracompact (Theorem 4), and ends with the acknowledgments."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 28,
+   "last_pdf_page": 28,
+   "summary": "Bibliography of the paper, cited by bracketed numbers and by author names."
+  }
+ ],
+ "conventions": [
+  "Countable elementary submodels M of H(ω2) are used throughout the proofs as a standing tool, with δ = M ∩ ω1 (Section 3 onward).",
+  "In Section 4 the function f is the one defined on the nonzero reals in Definition 11.",
+  "In Section 6 a natural number n is fixed and the L group G is constructed for that n.",
+  "Definition 1(2) gives a meaning to a < b for finite sets of ordinals as max a < min b, with the obvious conventions for ordinals and mixed arguments.",
+  "Printed page numbers are PDF page + 214 (printed 215 is PDF 1)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 6,
+   "text": "Countable elementary submodels M of H(ω2) are used throughout the proofs as a standing tool, with δ = M ∩ ω1."
+  },
+  {
+   "pdf_page": 12,
+   "text": "Throughout this section the function f is the one defined on the nonzero reals in Definition 11."
+  },
+  {
+   "pdf_page": 22,
+   "text": "Throughout Section 6 a natural number n is fixed, and the L group G is constructed for that n."
+  }
+ ],
+ "topics": [
+  "lindelöf property",
+  "topological groups",
+  "free topological groups",
+  "square of a space",
+  "normality",
+  "weak paracompactness",
+  "L spaces",
+  "minimal walks",
+  "oscillation map",
+  "negative partition relations",
+  "strong coloring",
+  "elementary submodels",
+  "Arhangel'skii problem"
+ ],
+ "caveats": [
+  "Section boundaries are taken from the outline's heading page references; the exact last page of Sections 4 and 5 is inferred from the next heading, not checked against the page text.",
+  "The acknowledgments printed on PDF page 27 are counted as part of Section 6, and the reference list starts on PDF page 28.",
+  "Several section headings in the outline are marked as partial coverage, and the outline's notes record that the first chunk digest covers only the front page and first printed page.",
+  "The outline gives no page numbers for the unnumbered introduction heading, so its start page is taken from the title page.",
+  "The text is OCR-extracted, and mathematical symbols (for example ω1, ⊗, subscripts in the coloring statements) may be garbled in places; statements should be checked against the printed page before quoting."
+ ],
+ "notes": "Front page and first printed page only; the journal's running head gives the volume, year and page range. The copyright line reads 2017 Elsevier Inc. and the citation line gives 2018, so the year is taken as 2018 from the citation line. No ISBN or DOI is printed in the pages seen (DOI 10.1016/j.aim.2017.11.021 appears on page 1 but was not recorded as a field).",
+ "item_counts": {
+  "construction": 2,
+  "corollary": 1,
+  "definition": 22,
+  "example": 2,
+  "lemma": 11,
+  "other": 16,
+  "problem": 5,
+  "proposition": 4,
+  "remark": 7,
+  "theorem": 8
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A Lindelöf group with non-Lindelöf square",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Preliminary",
+   "pdf_page": 4,
+   "printed_page": "218"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Combinatorial properties of the osc map",
+   "pdf_page": 6,
+   "printed_page": "220"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "An L group with non-Lindelöf square",
+   "pdf_page": 11,
+   "printed_page": "225"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Strong negative partition calculus",
+   "pdf_page": 19,
+   "printed_page": "233"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Higher finite powers of L spaces",
+   "pdf_page": 22,
+   "printed_page": "236"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Construction",
+   "pdf_page": 22,
+   "printed_page": "236"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "Verification",
+   "pdf_page": 24,
+   "printed_page": "238"
+  }
+ ]
+}

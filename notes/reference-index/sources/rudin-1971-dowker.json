@@ -1,0 +1,183 @@
+{
+ "source_id": "rudin-1971-dowker",
+ "existing_id": true,
+ "title": "A normal space X for which X × I is not normal",
+ "authors": [
+  "Mary Ellen Rudin"
+ ],
+ "year": null,
+ "kind": "paper",
+ "edition_note": "Journal article; the journal name and volume are not printed in the pages given (the receipt dates 19.8.1970 and 7.10.1970 are printed, the publication year is not).",
+ "subject": "Construction, in ZFC alone, of a normal Hausdorff space whose product with the closed unit interval is not normal (a Dowker space), with related results on collectionwise normality and realcompactness.",
+ "file_key": "fe9a01ebe",
+ "pages": 5,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "Printed page 180 is PDF page 2, printed page 182 is PDF page 3, printed page 186 is PDF page 5; the paper's first printed page (179) is not in the pages given, PDF page 1 carries the end of the preceding Stevenson paper (printed 178).",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 2,
+   "offset": 178,
+   "votes": 10
+  },
+  {
+   "first_pdf": 3,
+   "last_pdf": 3,
+   "offset": 179,
+   "votes": 3
+  },
+  {
+   "first_pdf": 4,
+   "last_pdf": 5,
+   "offset": 180,
+   "votes": 16
+  }
+ ],
+ "overview": "A short journal paper by Mary Ellen Rudin giving, in ZFC alone, a normal Hausdorff space whose product with the closed unit interval is not normal, a Dowker space. The construction is built from ordinal-valued sequences; the paper proves that the product is not normal, that the space is collectionwise normal, and then comments on open questions about Dowker spaces (first-countable, separable, realcompact). It is useful as the primary source for the existence of a ZFC Dowker space and for the standard facts about its construction. The argument is technical and the scanned text is partly garbled, so the formulas should be checked against the scan.",
+ "structure": [
+  {
+   "number": "",
+   "title": "End of the preceding paper by F. W. Stevenson (reference list)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "The last part of Stevenson's reference list, which ends the previous paper on pages 177 to 178 of the journal."
+  },
+  {
+   "number": "",
+   "title": "A normal space X for which X x I is not normal (opening and introduction)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "The paper's title block and introduction, which set out the Dowker space question and its history (Dowker 1951, Souslin lines and trees, and Howes' suggestion)."
+  },
+  {
+   "number": "I",
+   "title": "The definition of X and some notation",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Defines the space X as a set of sequences of ordinals with a basis of intervals U_{f,g}, and fixes the notation for ordinals, cofinality and the sequences used."
+  },
+  {
+   "number": "II",
+   "title": "X x I is not normal",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Shows that X x I is not normal by exhibiting a decreasing sequence of closed sets with empty intersection that cannot be separated from a second family, using Lemmas 1 to 3 on the open sets containing these sets."
+  },
+  {
+   "number": "III",
+   "title": "X is (collectionwise) normal",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Proves that X is collectionwise normal, hence normal, by building disjoint open covers by transfinite induction and using Lemmas 4 to 6 on the cofinality structure of the sequences."
+  },
+  {
+   "number": "IV",
+   "title": "Comments and questions",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Lists four open questions about Dowker spaces (first-countable, separable, cardinality of the continuum, realcompact), and shows that X is paracompact and its realcompactification X' is of interest."
+  },
+  {
+   "number": "",
+   "title": "References and publisher's series list",
+   "first_pdf_page": 5,
+   "last_pdf_page": 5,
+   "summary": "The paper's bibliography (Ball, Bing, Dowker, Halmos, Katetov, Rudin, Solovay and Tennenbaum, Souslin and others), followed by the Polish Academy of Sciences series list and the receipt date."
+  }
+ ],
+ "conventions": [
+  "An ordinal alpha is the set of all ordinals less than alpha (the usual von Neumann convention).",
+  "N denotes the set of positive integers, so 0 is not in N in this paper.",
+  "A Dowker space here is a normal Hausdorff space whose product with the closed unit interval is not normal; the paper builds one in ZFC with no extra set-theoretic hypotheses.",
+  "Collectionwise normality is used in the sense of the cited reference [2] (Bing), and the paper's result that X is collectionwise normal implies that X is normal."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "An ordinal alpha is taken to be the set of all ordinals less than alpha (the usual convention)."
+  },
+  {
+   "pdf_page": 1,
+   "text": "N denotes the set of all positive integers."
+  }
+ ],
+ "topics": [
+  "dowker space",
+  "normal space",
+  "product with the unit interval",
+  "collectionwise normality",
+  "countable paracompactness",
+  "realcompactness",
+  "souslin line",
+  "souslin tree",
+  "ordinal-valued sequences",
+  "cofinality of ordinals",
+  "paracompactness",
+  "consistency and independence in set theory"
+ ],
+ "caveats": [
+  "The publication year is not printed in the pages given, so the year is recorded as null; only the receipt dates (19.8.1970 and 7.10.1970) appear.",
+  "The first printed page of the paper (179) is not among the pages given; PDF page 1 carries the end of Stevenson's paper (printed 178) and the start of Rudin's paper.",
+  "Printed page 184 (PDF page 4) is garbled in the OCR text, and the statements of several lemmas and the proof of Lemma 6 contain OCR errors in symbols (ordinal omega, cofinality and the set-theoretic signs), so the formulas must be checked against the scan.",
+  "The realcompactness discussion on PDF pages 4 and 5 is heavily garbled in the OCR text, so the details of the realcompactification X' and of the refinement argument need the scan.",
+  "The reference list on PDF page 5 has OCR errors in names, journal volumes and page numbers (for example, the Dowker and Bing entries share the page range 219-224 in the OCR), and the Polish series list is included in the same pages."
+ ],
+ "notes": "Identified from the running heads and the paper's text (author M. E. Rudin, Dowker space, received by the editors 1970). The known-sources line rudin-1971-dowker is the same work, so it is used. The year 1971 is not printed in the pages given, so year is null. PDF pages 3 and 4 include the start of the reference list and a Polish publisher's series list. The printed page 184 is garbled in the OCR text on PDF page 4.",
+ "item_counts": {
+  "construction": 3,
+  "definition": 6,
+  "lemma": 6,
+  "notation": 1,
+  "other": 3,
+  "problem": 5,
+  "proposition": 6,
+  "theorem": 8
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A normal space X for which X x I is not normal",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "I",
+   "title": "The definition of X and some notation",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "II",
+   "title": "X x I is not normal",
+   "pdf_page": 2,
+   "printed_page": "180"
+  },
+  {
+   "level": 2,
+   "number": "III",
+   "title": "X is (collectionwise) normal",
+   "pdf_page": 2,
+   "printed_page": "180"
+  },
+  {
+   "level": 2,
+   "number": "IV",
+   "title": "Comments and questions",
+   "pdf_page": 4,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 5,
+   "printed_page": "186"
+  }
+ ]
+}

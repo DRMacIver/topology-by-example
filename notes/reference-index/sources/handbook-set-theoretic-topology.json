@@ -1,0 +1,4263 @@
+{
+ "source_id": "handbook-set-theoretic-topology",
+ "existing_id": true,
+ "title": "Handbook of Set-Theoretic Topology",
+ "authors": [
+  "Kenneth Kunen",
+  "Jerry E. Vaughan"
+ ],
+ "year": 1984,
+ "kind": "handbook",
+ "edition_note": "First edition (1984), Elsevier Science Publishers B.V. / North-Holland; the title page gives the editors' names, the copyright page 1984 and the Library of Congress data 1983",
+ "subject": "A collection of expository articles by different authors introducing set-theoretic methods in general topology, including cardinal functions, spaces of S- and L- type, versions of Martin's axiom and compactness properties.",
+ "file_key": "f294bc581",
+ "pages": 1241,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1, partial 90",
+ "toc_pages": [],
+ "page_offset_note": "printed page 1 of Chapter I is PDF page 4 and printed page 3 is PDF page 5 (printed n = PDF n-2 in the chapter); the foreword's printed page v is PDF page 3",
+ "page_offsets": [
+  {
+   "first_pdf": 5,
+   "last_pdf": 64,
+   "offset": -2,
+   "votes": 411
+  },
+  {
+   "first_pdf": 65,
+   "last_pdf": 110,
+   "offset": 0,
+   "votes": 133
+  },
+  {
+   "first_pdf": 111,
+   "last_pdf": 166,
+   "offset": 2,
+   "votes": 217
+  },
+  {
+   "first_pdf": 167,
+   "last_pdf": 197,
+   "offset": 4,
+   "votes": 99
+  },
+  {
+   "first_pdf": 198,
+   "last_pdf": 229,
+   "offset": 5,
+   "votes": 153
+  },
+  {
+   "first_pdf": 230,
+   "last_pdf": 287,
+   "offset": 7,
+   "votes": 335
+  },
+  {
+   "first_pdf": 288,
+   "last_pdf": 318,
+   "offset": 9,
+   "votes": 197
+  },
+  {
+   "first_pdf": 319,
+   "last_pdf": 337,
+   "offset": 10,
+   "votes": 76
+  },
+  {
+   "first_pdf": 338,
+   "last_pdf": 412,
+   "offset": 11,
+   "votes": 249
+  },
+  {
+   "first_pdf": 413,
+   "last_pdf": 490,
+   "offset": 12,
+   "votes": 319
+  },
+  {
+   "first_pdf": 491,
+   "last_pdf": 554,
+   "offset": 14,
+   "votes": 287
+  },
+  {
+   "first_pdf": 555,
+   "last_pdf": 587,
+   "offset": 16,
+   "votes": 139
+  },
+  {
+   "first_pdf": 588,
+   "last_pdf": 616,
+   "offset": 17,
+   "votes": 120
+  },
+  {
+   "first_pdf": 617,
+   "last_pdf": 667,
+   "offset": 18,
+   "votes": 171
+  },
+  {
+   "first_pdf": 668,
+   "last_pdf": 714,
+   "offset": 19,
+   "votes": 229
+  },
+  {
+   "first_pdf": 715,
+   "last_pdf": 741,
+   "offset": 20,
+   "votes": 130
+  },
+  {
+   "first_pdf": 742,
+   "last_pdf": 760,
+   "offset": 21,
+   "votes": 85
+  },
+  {
+   "first_pdf": 761,
+   "last_pdf": 805,
+   "offset": 22,
+   "votes": 167
+  },
+  {
+   "first_pdf": 806,
+   "last_pdf": 864,
+   "offset": 23,
+   "votes": 228
+  },
+  {
+   "first_pdf": 865,
+   "last_pdf": 888,
+   "offset": 24,
+   "votes": 102
+  },
+  {
+   "first_pdf": 889,
+   "last_pdf": 934,
+   "offset": 26,
+   "votes": 216
+  },
+  {
+   "first_pdf": 935,
+   "last_pdf": 1016,
+   "offset": 28,
+   "votes": 307
+  },
+  {
+   "first_pdf": 1017,
+   "last_pdf": 1113,
+   "offset": 30,
+   "votes": 324
+  },
+  {
+   "first_pdf": 1114,
+   "last_pdf": 1241,
+   "offset": 31,
+   "votes": 437
+  }
+ ],
+ "overview": "The Handbook of Set-Theoretic Topology (Kunen and Vaughan, eds., 1984) is a collection of 24 expository articles by different authors, each covering one area of set-theoretic general topology. The areas include cardinal functions, box products, special subsets of the reals, trees and linear orders, S- and L-spaces, Martin's axiom, covering and normality properties, generalized metric spaces, the Stone-Cech remainder of the naturals, compactness properties, nonmetrizable manifolds, Borel measures, Banach spaces and topological groups. The articles range from elementary (Hodel and Weiss, as the foreword notes) to research level, and most end with open problems. It is most useful as a reference for the consistency and independence results behind a topological property, and for the standard cardinal-function inequalities; each article fixes its own separation axioms and terminology, so results must be quoted with the conventions of their own chapter.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title page, copyright page and foreword",
+   "first_pdf_page": 1,
+   "last_pdf_page": 3,
+   "summary": "Gives the editors, publication data and the editors' foreword, which describes the intended readership and the pairs of articles that treat the same subject at elementary and advanced levels."
+  },
+  {
+   "number": "I",
+   "title": "Cardinal Functions I (R. Hodel)",
+   "first_pdf_page": 4,
+   "last_pdf_page": 64,
+   "summary": "Introduces the standard cardinal functions and proves the basic inequalities bounding cardinality, spread, cellularity and density, with applications to compact and metrizable spaces."
+  },
+  {
+   "number": "2",
+   "title": "Cardinal Functions II (I. Juhasz)",
+   "first_pdf_page": 65,
+   "last_pdf_page": 108,
+   "summary": "Continues the theory of cardinal functions with sharper bounds, product and subspace results, omitting cardinals, and the character of omega_1 in first countable spaces."
+  },
+  {
+   "number": "3",
+   "title": "The Integers and Topology (E. K. van Douwen)",
+   "first_pdf_page": 110,
+   "last_pdf_page": 163,
+   "summary": "Studies the topology of the integers and of their extensions, covering cardinal invariants, almost disjoint families, the Michael line and weakenings of normality."
+  },
+  {
+   "number": "4",
+   "title": "Box Products (S. W. Williams)",
+   "first_pdf_page": 166,
+   "last_pdf_page": 196,
+   "summary": "Treats box products of topological spaces, including the nabla lemma, large compact factors, and their behaviour under CH and in forcing extensions."
+  },
+  {
+   "number": "5",
+   "title": "Special Subsets of the Real Line (A. W. Miller)",
+   "first_pdf_page": 197,
+   "last_pdf_page": 223,
+   "summary": "Surveys special sets of reals such as Luzin, Sierpinski, Q-sets, perfectly meager sets and Hausdorff gaps, and the implications among these notions."
+  },
+  {
+   "number": "6",
+   "title": "Trees and Linearly Ordered Sets (S. Todorcevic)",
+   "first_pdf_page": 224,
+   "last_pdf_page": 282,
+   "summary": "Develops Aronszajn, Suslin and Kurepa trees and lines, their heights, and their use in constructing topological spaces with prescribed properties."
+  },
+  {
+   "number": "7",
+   "title": "Basic S and L Spaces (J. Roitman)",
+   "first_pdf_page": 287,
+   "last_pdf_page": 323,
+   "summary": "Introduces S-spaces and L-spaces, the HFD and HFC constructions, Luzin spaces, and consistency results such as ccc-indestructibility of S-spaces."
+  },
+  {
+   "number": "8",
+   "title": "Martin's Axiom and S- and L-spaces (U. Abraham and S. Todorcevic)",
+   "first_pdf_page": 324,
+   "last_pdf_page": 337,
+   "summary": "Shows how Martin's axiom and its forcing methods produce S-spaces and L-spaces with strong combinatorial properties."
+  },
+  {
+   "number": "9",
+   "title": "Covering Properties (D. K. Burke)",
+   "first_pdf_page": 338,
+   "last_pdf_page": 411,
+   "summary": "Surveys paracompactness and the related covering properties, their characterizations, relations and behaviour under products, mappings and subspaces."
+  },
+  {
+   "number": "10",
+   "title": "Generalized Metric Spaces (G. Gruenhage)",
+   "first_pdf_page": 412,
+   "last_pdf_page": 488,
+   "summary": "Surveys metrizability theory and the generalized metric classes between metric and perfectly normal spaces, including M-, p-, sigma- and stratifiable spaces."
+  },
+  {
+   "number": "11",
+   "title": "An Introduction to beta omega (J. van Mill)",
+   "first_pdf_page": 490,
+   "last_pdf_page": 558,
+   "summary": "Studies the Stone-Cech compactification of the natural numbers and its remainder omega*, including P-points, autohomeomorphisms, the Rudin-Keisler order and related open problems."
+  },
+  {
+   "number": "12",
+   "title": "Compactness Properties (J. E. Vaughan)",
+   "first_pdf_page": 559,
+   "last_pdf_page": 586,
+   "summary": "Studies countable compactness, sequential compactness and related properties, including when products and subspaces inherit them."
+  },
+  {
+   "number": "13",
+   "title": "Initially K-Compact and Related Spaces (R. M. Stephenson)",
+   "first_pdf_page": 587,
+   "last_pdf_page": 612,
+   "summary": "Introduces initially kappa-compact and related covering-type spaces, proves their basic properties and product theorems, and lists open problems."
+  },
+  {
+   "number": "14",
+   "title": "The Theory of Nonmetrizable Manifolds (P. J. Nyikos)",
+   "first_pdf_page": 616,
+   "last_pdf_page": 664,
+   "summary": "Develops the theory of nonmetrizable manifolds, including omega-bounded surfaces and the role of Martin's axiom in their classification."
+  },
+  {
+   "number": "15",
+   "title": "Normality versus Collectionwise Normality (F. D. Tall)",
+   "first_pdf_page": 667,
+   "last_pdf_page": 714,
+   "summary": "Surveys the difference between normality and collectionwise normality through a catalogue of examples and a list of problems."
+  },
+  {
+   "number": "16",
+   "title": "The Normal Moore Space Conjecture (W. G. Fleissner)",
+   "first_pdf_page": 715,
+   "last_pdf_page": 740,
+   "summary": "Surveys the normal Moore space conjecture and the normal non-collectionwise-normal spaces of Bing and George, with the set-theoretic hypotheses involved."
+  },
+  {
+   "number": "17",
+   "title": "Dowker Spaces (M. E. Rudin)",
+   "first_pdf_page": 741,
+   "last_pdf_page": 759,
+   "summary": "Presents Dowker's theorem, classes of spaces that cannot be Dowker, and constructions of Dowker spaces including anti-Dowker and K-Dowker spaces."
+  },
+  {
+   "number": "18",
+   "title": "Products of Normal Spaces (I. Przymusinski)",
+   "first_pdf_page": 760,
+   "last_pdf_page": 804,
+   "summary": "Studies when products of normal spaces are normal, including Morita's characterizations, hereditarily normal products, infinite products and Sigma-products."
+  },
+  {
+   "number": "19",
+   "title": "Versions of Martin's Axiom (W. Weiss)",
+   "first_pdf_page": 805,
+   "last_pdf_page": 866,
+   "summary": "Covers consistency results for variants of Martin's axiom, restricted classes of partial orders, and their consequences for topological spaces such as Lusin spaces and Suslin lines."
+  },
+  {
+   "number": "20",
+   "title": "Random and Cohen Reals (K. Kunen)",
+   "first_pdf_page": 867,
+   "last_pdf_page": 887,
+   "summary": "Compares random and Cohen reals through ideals on 2^omega, cardinality questions and forcing, and states the resulting continuum-related independence results."
+  },
+  {
+   "number": "21",
+   "title": "Applications of the Proper Forcing Axiom (J. Baumgartner)",
+   "first_pdf_page": 888,
+   "last_pdf_page": 933,
+   "summary": "Develops the proper forcing axiom, its characterizations of proper partial orders, and its consequences for trees, reflection and gap problems."
+  },
+  {
+   "number": "22",
+   "title": "Borel Measures (R. J. Gardner and W. F. Pfeffer)",
+   "first_pdf_page": 934,
+   "last_pdf_page": 1015,
+   "summary": "Studies Borel measures on topological spaces, including restrictions and extensions, completeness, Radon and Baire measures, and set-theoretic examples under CH and MA."
+  },
+  {
+   "number": "23",
+   "title": "Banach Spaces and Topology (S. Negrepontis)",
+   "first_pdf_page": 1016,
+   "last_pdf_page": 1112,
+   "summary": "Surveys connections between Banach space theory and topology, including Rosenthal's dichotomy, Corson-compact spaces, Gul'ko's theorem and fixed points of contractions."
+  },
+  {
+   "number": "24",
+   "title": "Topological Groups (W. W. Comfort)",
+   "first_pdf_page": 1113,
+   "last_pdf_page": 1232,
+   "summary": "Surveys topological groups, their cardinal invariants, measurability and products, pseudocompact groups, and which homogeneous spaces admit group structures."
+  },
+  {
+   "number": "",
+   "title": "Index",
+   "first_pdf_page": 1233,
+   "last_pdf_page": 1241,
+   "summary": "Index to the handbook, covering the terms and names used in all chapters."
+  }
+ ],
+ "conventions": [
+  "There is no source-wide convention for separation axioms: each article fixes its own. Hodel (chapter I, section 7) assumes compact spaces are Hausdorff, while Juhasz (chapter 2, sections 4 to 6) does not assume this. Stephenson (chapter 13) assumes no separation axiom unless one is mentioned, and there 'compact' means every open cover has a finite subcover.",
+  "Chapter I (Hodel): pseudocharacter, separating weight and the diagonal degree are defined only for T1 spaces. Cardinality |X| is the number of points of X plus omega. The results of section 2 are stated to be provable in ZFC.",
+  "Chapter 2 (Juhasz): in its section 8 the minimum of the empty set is taken to be infinity.",
+  "Chapter 3 (van Douwen): all spaces are at least regular. The height of the empty set is taken to be -1, and the minimum of the empty set of cardinals is taken to be infinity.",
+  "Chapter 4 (Williams): in section 6 every partial order is assumed to have a largest element.",
+  "Chapter 7 (Roitman) and chapter 9 (Burke): 'space' means Hausdorff topological space. In chapter 9 a mapping means a continuous onto function.",
+  "Chapter 10 (Gruenhage): all spaces are regular and T1, 'map' means continuous surjection, and 'metric space' means metrizable space.",
+  "Chapter 11 (van Mill): all spaces are T3 (regular and Hausdorff) unless stated otherwise.",
+  "Chapter 12 (Vaughan): product spaces carry the product (Tychonoff) topology.",
+  "Chapter 14 (Nyikos): a manifold is Hausdorff and connected, and 'space' means regular T2 space in the chapter.",
+  "Chapter 15 (Tall): for convenience 'compact' is given a meaning specific to that section; check the section before quoting it.",
+  "Chapter 17 (Rudin): a space means a Hausdorff topological space.",
+  "Chapter 18 (Przymusinski): all spaces are completely regular, and ordinals and cardinals carry the order topology.",
+  "Chapter 22 (Gardner and Pfeffer): a space means a Hausdorff topological space, except that section 14 uses completely regular spaces. Neighbourhoods need not be open, and an S-space is not required to be regular in section 13.",
+  "Chapter 24 (Comfort): topological groups are required to satisfy the Hausdorff separation axiom.",
+  "Chapter 9 (Burke): cardinal numbers are initial ordinals, and omega and omega_1 are as usual. Several other chapters state their own cardinal conventions, so check each chapter's opening conventions before quoting a cardinal-arithmetic result."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 7,
+   "text": "A cardinal number is the set of all ordinals which precede it, so α < κ and α ∈ κ are the same."
+  },
+  {
+   "pdf_page": 7,
+   "text": "To avoid typesetting problems, 2^κ is often written exp κ."
+  },
+  {
+   "pdf_page": 8,
+   "text": "X always denotes a non-empty topological space; compact spaces are Hausdorff."
+  },
+  {
+   "pdf_page": 8,
+   "text": "The classes of T0, T1, Hausdorff and T3 spaces (T3 meaning T1 plus regular) are denoted by the corresponding script letters."
+  },
+  {
+   "pdf_page": 9,
+   "text": "All results in Section 2 can be proved in ZFC."
+  },
+  {
+   "pdf_page": 12,
+   "text": "Cardinality |X| is the number of points of X plus ω."
+  },
+  {
+   "pdf_page": 17,
+   "text": "Separating weight is defined only for T1 spaces, the existence of a separating open cover being equivalent to T1."
+  },
+  {
+   "pdf_page": 18,
+   "text": "The point separating weight psw(X) is defined only for T1 spaces."
+  },
+  {
+   "pdf_page": 18,
+   "text": "The diagonal degree is defined only for T1 spaces."
+  },
+  {
+   "pdf_page": 19,
+   "text": "Pseudo-character is defined for T1 spaces only."
+  },
+  {
+   "pdf_page": 27,
+   "text": "All compact spaces are assumed Hausdorff."
+  },
+  {
+   "pdf_page": 50,
+   "text": "In the discussion of whether o(X)^omega = o(X), X is always assumed infinite."
+  },
+  {
+   "pdf_page": 55,
+   "text": "Several cardinal functions in the section 15 summary are defined as a minimum or supremum with omega added (the '+ w' in each definition), so their values are infinite."
+  },
+  {
+   "pdf_page": 65,
+   "text": "Notation and basic definitions follow those of Cardinal Functions I by Hodel; its nth item in section k is cited as I.n.k."
+  },
+  {
+   "pdf_page": 65,
+   "text": "D(f) is written for the domain of a function f in place of dom(f)."
+  },
+  {
+   "pdf_page": 76,
+   "text": "For simplicity the second part of Section 2 restricts to the case of spread omega; the results are said to generalize easily to higher cardinals."
+  },
+  {
+   "pdf_page": 82,
+   "text": "Compact spaces are not assumed to be Hausdorff."
+  },
+  {
+   "pdf_page": 82,
+   "text": "For compact spaces that are not Hausdorff, pseudocharacter need not equal character."
+  },
+  {
+   "pdf_page": 84,
+   "text": "In the discussion of generalising the countable-weight result to ω1, CH (2^ω = ω1) is assumed."
+  },
+  {
+   "pdf_page": 94,
+   "text": "For simplicity the proof of 6.4 assumes X is a subset of 2^(K+); this is said not to affect the result."
+  },
+  {
+   "pdf_page": 95,
+   "text": "In the graph-space construction of 6.7 the values f(x,x) are irrelevant, as in 2.3."
+  },
+  {
+   "pdf_page": 96,
+   "text": "H(S) is always meant in the sense of the ground model V."
+  },
+  {
+   "pdf_page": 99,
+   "text": "The family of functions used in the construction of 7.2 is assumed to contain all constant functions, so that X is Hausdorff."
+  },
+  {
+   "pdf_page": 99,
+   "text": "Each set C(S) may be assumed to consist of limit ordinals only."
+  },
+  {
+   "pdf_page": 105,
+   "text": "In the proof of Theorem 8.1 the first countable 0-dimensional T2 topology on ω1 is assumed to have no isolated points."
+  },
+  {
+   "pdf_page": 112,
+   "text": "Set theory: an ordinal is the set of smaller ordinals, a cardinal is an initial ordinal, omega is omega_0, c is 2^omega, and countable means at most countable."
+  },
+  {
+   "pdf_page": 112,
+   "text": "All spaces considered are at least regular, hence in a T_i separation sense (the index is garbled in the extraction, probably T_3), and occasionally completely regular."
+  },
+  {
+   "pdf_page": 112,
+   "text": "All examples are zero-dimensional: the clopen sets form a base."
+  },
+  {
+   "pdf_page": 112,
+   "text": "All ordinals carry the order topology, so a cardinal kappa with kappa at most omega is the discrete space of kappa points; the irrationals are identified with omega^omega."
+  },
+  {
+   "pdf_page": 112,
+   "text": "For a quasi-order, x < y means x is below y and y is not below x; the strict inclusion symbol denotes strict inclusion."
+  },
+  {
+   "pdf_page": 122,
+   "text": "Each of the cardinal invariants considered here is defined as the minimum of a certain set C(kappa) of cardinals at most c."
+  },
+  {
+   "pdf_page": 135,
+   "text": "By convention min of the empty set is infinity, which is greater than every cardinal."
+  },
+  {
+   "pdf_page": 135,
+   "text": "The union of the family must equal X in the definition of k(X), since otherwise k(X) = 0 for a discrete space."
+  },
+  {
+   "pdf_page": 136,
+   "text": "P denotes the irrationals (identified with the Baire space omega^omega) and Q denotes the rationals."
+  },
+  {
+   "pdf_page": 137,
+   "text": "For a space X, X' denotes the set of non-isolated points of X."
+  },
+  {
+   "pdf_page": 137,
+   "text": "The height of the empty set is taken to be -1."
+  },
+  {
+   "pdf_page": 143,
+   "text": "The minimum of the empty set of cardinals is taken to be infinity, which exceeds every cardinal."
+  },
+  {
+   "pdf_page": 151,
+   "text": "Throughout the section D is an infinite set and A is a pairwise almost disjoint subfamily of [D]^omega."
+  },
+  {
+   "pdf_page": 167,
+   "text": "The index set of a product is infinite. Unless 'topological' is said otherwise, 'space' means an infinite, non-discrete, Hausdorff, completely regular topological space."
+  },
+  {
+   "pdf_page": 167,
+   "text": "When the factors of a Cartesian product are topological spaces, the product carries the Tychonoff product topology by default."
+  },
+  {
+   "pdf_page": 189,
+   "text": "Every partial order P is assumed to have a largest element 1_P (written 1 when no confusion results)."
+  },
+  {
+   "pdf_page": 189,
+   "text": "If a partial order has more than one element, then each element has at least two (hence infinitely many) incompatible predecessors."
+  },
+  {
+   "pdf_page": 189,
+   "text": "Undefined notions and terms of logic in Section 6 are as in Kunen's 1980 text (chapter VIII)."
+  },
+  {
+   "pdf_page": 190,
+   "text": "Since all iterated forcing constructions have finite support, it is assumed without loss of generality that the iteration is an ascending chain under inclusion."
+  },
+  {
+   "pdf_page": 198,
+   "text": "w denotes the natural numbers {0,1,2,...}, 2 denotes {0,1}, w1 the first uncountable cardinal, and c the cardinality of the continuum."
+  },
+  {
+   "pdf_page": 201,
+   "text": "In the I-Luzin discussion, the ideal I is a countably additive proper ideal of subsets of the real line containing all singletons."
+  },
+  {
+   "pdf_page": 203,
+   "text": "A perfect set is a closed, nonempty set with no isolated points."
+  },
+  {
+   "pdf_page": 207,
+   "text": "By measure we always mean a countably additive, atomless (points have measure zero), finite measure."
+  },
+  {
+   "pdf_page": 210,
+   "text": "Subsets of omega are identified with their characteristic functions."
+  },
+  {
+   "pdf_page": 223,
+   "text": "In the definitions of section 10.2, X is a set of reals."
+  },
+  {
+   "pdf_page": 230,
+   "text": "Standard notation and terminology are used; Greek letters are reserved for ordinals and other letters for infinite cardinals."
+  },
+  {
+   "pdf_page": 230,
+   "text": "Uncredited results are regarded as folklore, apart from a few trivial observations of the author."
+  },
+  {
+   "pdf_page": 230,
+   "text": "Linearly ordered sets are treated as order structures rather than as linearly ordered topological spaces, and trees are not treated as bases of nonarchimedean spaces."
+  },
+  {
+   "pdf_page": 230,
+   "text": "The chapter gives basic problems and ideas and mostly omits full consistency proofs; each section ends with historical remarks and references."
+  },
+  {
+   "pdf_page": 231,
+   "text": "The reader is assumed familiar with club sets, stationary sets and the Pressing Down Lemma."
+  },
+  {
+   "pdf_page": 231,
+   "text": "A family of subsets of A is identified with the set of its characteristic functions in 2^A, which carries the Tychonoff topology."
+  },
+  {
+   "pdf_page": 232,
+   "text": "A tree is identified with its underlying set, and every subset of a tree is also considered as a subtree."
+  },
+  {
+   "pdf_page": 238,
+   "text": "When talking about the interval topology on a given tree T, we always assume that T satisfies the condition N(ii) (normality of the tree)."
+  },
+  {
+   "pdf_page": 238,
+   "text": "When considering isomorphism types of trees, we work with a particular class of normal lambda-ary trees, usually normal lambda-ary aleph_1-trees with lambda equal to 2 or aleph_0."
+  },
+  {
+   "pdf_page": 240,
+   "text": "We identify a linearly ordered set (L, <=_L) with its domain L, and consider only infinite L."
+  },
+  {
+   "pdf_page": 240,
+   "text": "Almost any example of a linearly ordered set presented in the chapter can be assumed densely ordered without loss of generality."
+  },
+  {
+   "pdf_page": 241,
+   "text": "In this chapter atomizations are restricted to binary ones."
+  },
+  {
+   "pdf_page": 246,
+   "text": "For technical reasons, the cofinal sequence for the index 0 is taken to be the zero sequence (eta_0 = 0)."
+  },
+  {
+   "pdf_page": 256,
+   "text": "In the rest of Section 5, Aronszajn trees are regarded as topological spaces with the interval topology."
+  },
+  {
+   "pdf_page": 260,
+   "text": "From Lemma 6.5 until Theorem 6.15, all trees are taken to be normal binary Aronszajn subtrees of the tree of ω1-sequences of 0s and 1s (symbol garbled in the text layer)."
+  },
+  {
+   "pdf_page": 260,
+   "text": "Standing assumption for the continuum construction: no node of limit height ends with a 0-sequence or a 1-sequence."
+  },
+  {
+   "pdf_page": 260,
+   "text": "In the rest of the section the results depend on an additional set-theoretic assumption, which the authors regard as the best possible."
+  },
+  {
+   "pdf_page": 266,
+   "text": "Proofs of most results in Section 7 are omitted."
+  },
+  {
+   "pdf_page": 277,
+   "text": "A fixed well-ordering of the reals is used throughout the discussion of Sierpinski partial orderings."
+  },
+  {
+   "pdf_page": 278,
+   "text": "An ordinal (symbol garbled in extraction, written gamma here) is fixed from this point on, for the H_gamma and C_gamma constructions."
+  },
+  {
+   "pdf_page": 280,
+   "text": "Until the end of Section 9 the class of trees under consideration is the class of trees U(A) for subsets A of omega_1."
+  },
+  {
+   "pdf_page": 290,
+   "text": "All spaces are assumed Hausdorff."
+  },
+  {
+   "pdf_page": 290,
+   "text": "Cardinals are initial ordinals; 2 = {0,1}; c denotes the cardinal 2^omega."
+  },
+  {
+   "pdf_page": 292,
+   "text": "The words 'model' and 'model of set theory' may refer either to countable transitive models of ZFC or to forcing extensions of them."
+  },
+  {
+   "pdf_page": 292,
+   "text": "Terms for objects of a forcing extension of the ground model carry a distinguishing mark; terms for objects of the ground model carry none, and terms are always in the ground model."
+  },
+  {
+   "pdf_page": 292,
+   "text": "Omega_1 relativised to a model M means the ordinal that M takes to be omega_1; inside a model the model superscript is dropped."
+  },
+  {
+   "pdf_page": 300,
+   "text": "The word 'normal' in 'normal Suslin line' has a special meaning here and has nothing to do with the usual topological notion of a normal space."
+  },
+  {
+   "pdf_page": 311,
+   "text": "Ccc-indestructibility of a space is understood relative to a fixed model of set theory once the model is clear from context (Step 2 works in a fixed model)."
+  },
+  {
+   "pdf_page": 312,
+   "text": "If X is enumerated as {x_α : α < ω1} and A ⊆ X, the order type of A means the order type of the index set {α : x_α ∈ A}."
+  },
+  {
+   "pdf_page": 319,
+   "text": "The chapter deals mainly with first-countable spaces, meaning every point has a countable base of open neighbourhoods."
+  },
+  {
+   "pdf_page": 319,
+   "text": "When T = (ω1, τ) is called a topological space, the set of countable ordinals ω1 is taken to carry the topology τ ⊆ P(ω1)."
+  },
+  {
+   "pdf_page": 319,
+   "text": "One may assume all spaces considered are 0-dimensional, that is, have a basis of clopen sets."
+  },
+  {
+   "pdf_page": 326,
+   "text": "Q(a) is taken as a property of an object a; an object is ccc indestructible when Q(a) persists in the ground model and in every generic extension by a ccc poset."
+  },
+  {
+   "pdf_page": 328,
+   "text": "Definition 4.1 and Section 4 assume T is a first-countable, 0-dimensional, separable space on omega_1 with a neighbourhood basis of clopen sets S_n^alpha satisfying S_n^alpha contained in alpha+1 and S_{n+1}^alpha contained in S_n^alpha."
+  },
+  {
+   "pdf_page": 329,
+   "text": "Section 5 uses the ground model V as a model of ZFC + GCH in which there is a first-countable S-space satisfying 1.17 (obtained from Section 1)."
+  },
+  {
+   "pdf_page": 329,
+   "text": "As usual, the posets are assumed to be separative."
+  },
+  {
+   "pdf_page": 330,
+   "text": "Informally a sequence F of increasing pairs is viewed as a set of ordered pairs, so (a, b) in F means (a, b) in the range of F."
+  },
+  {
+   "pdf_page": 331,
+   "text": "When writing (M_alpha: alpha < omega_1) the matrices M_alpha are assumed to be pairwise disjoint."
+  },
+  {
+   "pdf_page": 332,
+   "text": "For the rest of the proof of Theorem 5.1, T is a fixed 2-complicated separable space with clopen neighbourhood basis, in a model V of ZFC + GCH."
+  },
+  {
+   "pdf_page": 338,
+   "text": "The term 'space' refers to a Hausdorff topological space."
+  },
+  {
+   "pdf_page": 338,
+   "text": "A mapping is a continuous onto function."
+  },
+  {
+   "pdf_page": 338,
+   "text": "An ordinal is the set of all smaller ordinals and, as a topological space, carries the order topology."
+  },
+  {
+   "pdf_page": 338,
+   "text": "Cardinal numbers are initial ordinals; omega and omega_1 denote the first infinite and first uncountable ordinals."
+  },
+  {
+   "pdf_page": 338,
+   "text": "N, R, the irrationals and Q have their usual topologies inherited from R unless otherwise stated."
+  },
+  {
+   "pdf_page": 386,
+   "text": "In Theorem 6.20 the list of covering properties is taken to include normality for the para-Lindelof case, and strongly paracompact is excluded."
+  },
+  {
+   "pdf_page": 387,
+   "text": "The space N is given the discrete topology and N^omega_1 carries the Tychonoff product topology."
+  },
+  {
+   "pdf_page": 388,
+   "text": "The term P-space is used in Morita's sense, which differs from its meaning in Gillman-Jerison and in van Mill's article."
+  },
+  {
+   "pdf_page": 391,
+   "text": "In the para-Lindelof case, the space in Theorem 7.1 is assumed to be normal."
+  },
+  {
+   "pdf_page": 414,
+   "text": "All spaces in this chapter are assumed to be regular and T1, unless stated otherwise."
+  },
+  {
+   "pdf_page": 414,
+   "text": "By 'map' we mean a continuous surjection."
+  },
+  {
+   "pdf_page": 414,
+   "text": "By 'metric space' we mean 'metrizable space'."
+  },
+  {
+   "pdf_page": 414,
+   "text": "Letters i, m and n denote elements of omega, the natural numbers, and (x_n) denotes a sequence indexed by omega."
+  },
+  {
+   "pdf_page": 429,
+   "text": "For simplicity, p-spaces are defined only for completely regular spaces, using the Stone-Cech compactification; the Wallman compactification extends the definition to T1 spaces."
+  },
+  {
+   "pdf_page": 430,
+   "text": "If X is not completely regular, the Wallman compactification is used in place of the Stone-Cech compactification in the proofs that follow."
+  },
+  {
+   "pdf_page": 434,
+   "text": "Only regular spaces are considered in this part of the chapter."
+  },
+  {
+   "pdf_page": 492,
+   "text": "Henceforth, all topological spaces under discussion are assumed to be completely regular and Hausdorff."
+  },
+  {
+   "pdf_page": 492,
+   "text": "In this paper the author almost exclusively works with strongly zero-dimensional spaces."
+  },
+  {
+   "pdf_page": 492,
+   "text": "Cardinals are initial (von Neumann) ordinals and carry the discrete topology."
+  },
+  {
+   "pdf_page": 493,
+   "text": "The symbol C denotes proper inclusion."
+  },
+  {
+   "pdf_page": 494,
+   "text": "By 'X is ccc' is meant that X satisfies the countable chain condition."
+  },
+  {
+   "pdf_page": 555,
+   "text": "All spaces are assumed to be T3 (regular and Hausdorff) unless otherwise stated; much of the theory of countable compactness also holds for Hausdorff spaces."
+  },
+  {
+   "pdf_page": 557,
+   "text": "The restatement of the definitions in terms of infinite sets uses the standing assumption that all spaces are T2, so that compact sets are closed."
+  },
+  {
+   "pdf_page": 560,
+   "text": "Product spaces always carry the product (Tychonoff) topology, the only topology considered on products."
+  },
+  {
+   "pdf_page": 564,
+   "text": "The class defined in Definition 3.9 is usually defined only for T3-and-a-half (Tychonoff) spaces, so the definition is restricted to them."
+  },
+  {
+   "pdf_page": 566,
+   "text": "In the proof of Theorem 3.11 the auxiliary space Y is assumed to need no separation axioms."
+  },
+  {
+   "pdf_page": 588,
+   "text": "CH, GCH, MA and ZFC denote, respectively, the Continuum Hypothesis, the Generalized Continuum Hypothesis, Martin's Axiom and the usual axioms of set theory."
+  },
+  {
+   "pdf_page": 588,
+   "text": "omega denotes the first infinite cardinal; delta, kappa and lambda always denote infinite cardinal numbers; other Greek letters denote ordinal numbers."
+  },
+  {
+   "pdf_page": 588,
+   "text": "An ordinal number is the set of smaller ordinal numbers, and a cardinal number is the smallest ordinal equipotent with a fixed set."
+  },
+  {
+   "pdf_page": 589,
+   "text": "Unless some axiom is mentioned, no separation axiom is assumed; many results need none."
+  },
+  {
+   "pdf_page": 589,
+   "text": "The term compact means that every open cover has a finite subcover, with no Hausdorff requirement; compact is used in place of the older term bicompact."
+  },
+  {
+   "pdf_page": 589,
+   "text": "A reference to a numbered section or result without further identification is to a section or result of this chapter."
+  },
+  {
+   "pdf_page": 594,
+   "text": "The implications in Diagram 3.6 marked with the special arrow style hold when X is a regular space."
+  },
+  {
+   "pdf_page": 596,
+   "text": "All except the last of the examples in Section 4 are completely regular and Hausdorff, and several are normal."
+  },
+  {
+   "pdf_page": 598,
+   "text": "The cardinal kappa is given the discrete topology when it is regarded as a space."
+  },
+  {
+   "pdf_page": 608,
+   "text": "The cardinal K is given the discrete topology when beta(K) is considered."
+  },
+  {
+   "pdf_page": 618,
+   "text": "A manifold is Hausdorff and connected (adopted convention for the chapter)."
+  },
+  {
+   "pdf_page": 618,
+   "text": "'Space' means 'regular T2 space' in the chapter."
+  },
+  {
+   "pdf_page": 619,
+   "text": "Parentheses ( , ) are used for ordered pairs and finite sequences, and are reserved for open intervals."
+  },
+  {
+   "pdf_page": 620,
+   "text": "'Euclidean' means homeomorphic to R^n for some n."
+  },
+  {
+   "pdf_page": 639,
+   "text": "Canonical sequences are often written X_alpha without naming the sequence, and properties of the sequence are spoken of as properties of the space X."
+  },
+  {
+   "pdf_page": 641,
+   "text": "Skeleton and bones are understood relative to a fixed canonical sequence, which is usually left unnamed."
+  },
+  {
+   "pdf_page": 644,
+   "text": "'Surface' means a 2-manifold with boundary; most results of Section 5 use 'manifold' in hypotheses, though they extend to locally compact, connected, locally connected, locally metrizable spaces."
+  },
+  {
+   "pdf_page": 650,
+   "text": "'Simply connected' is taken to mean that every Jordan curve (copy of S1) separates the surface into exactly two components, one of which has compact closure."
+  },
+  {
+   "pdf_page": 653,
+   "text": "As usual, the canonical sequence (M_alpha : alpha < omega1) of a manifold M is used in the proofs."
+  },
+  {
+   "pdf_page": 654,
+   "text": "The section follows the notation and conventions of Husemoller for bundles."
+  },
+  {
+   "pdf_page": 654,
+   "text": "Some authors reserve 'bundle' for 'locally trivial bundle'; the section uses bundle in the general sense of Definition 6.5."
+  },
+  {
+   "pdf_page": 654,
+   "text": "A bundle (E, p, M) is often identified with its total space E, and one says E is a bundle over M."
+  },
+  {
+   "pdf_page": 655,
+   "text": "Example 6.9 is stated assuming Axiom 6.8."
+  },
+  {
+   "pdf_page": 669,
+   "text": "Topological prerequisites are minimal; undefined terms are as in Engelking (1977), and the basic set-theoretic reference is Kunen (1980)."
+  },
+  {
+   "pdf_page": 669,
+   "text": "Notation is standard, with minor exceptions."
+  },
+  {
+   "pdf_page": 669,
+   "text": "Theorems, lemmas and corollaries are cited as section.subsection.number, with the first numeral omitted within a section."
+  },
+  {
+   "pdf_page": 675,
+   "text": "When dealing with a discrete subspace, basic neighbourhoods are taken to contain no other point of that subspace, and a discrete subspace of cardinality kappa is identified with kappa."
+  },
+  {
+   "pdf_page": 680,
+   "text": "For convenience in this section, 'compact' is taken to mean 'compact Hausdorff'."
+  },
+  {
+   "pdf_page": 715,
+   "text": "An ordinal is the set of its predecessors, and cardinals are initial ordinals."
+  },
+  {
+   "pdf_page": 715,
+   "text": "The symbol c denotes 2 to the power aleph-zero, the cardinal of the continuum."
+  },
+  {
+   "pdf_page": 716,
+   "text": "In this article the unmodified term measure means a sigma-additive probability measure."
+  },
+  {
+   "pdf_page": 717,
+   "text": "Subsets of a set I are identified with their characteristic functions in 2 to the power I."
+  },
+  {
+   "pdf_page": 742,
+   "text": "By a space we mean a Hausdorff topological space."
+  },
+  {
+   "pdf_page": 747,
+   "text": "In each case we make an assumption which is consistent with ZFC."
+  },
+  {
+   "pdf_page": 761,
+   "text": "All spaces are assumed to be completely regular and all mappings are continuous."
+  },
+  {
+   "pdf_page": 761,
+   "text": "Ordinals and cardinals are equipped with the order topology, and are therefore collectionwise normal."
+  },
+  {
+   "pdf_page": 768,
+   "text": "In this section C always denotes a compact space, and B denotes a base of C closed under finite unions and finite intersections."
+  },
+  {
+   "pdf_page": 770,
+   "text": "As usual, w(X) denotes the weight of a space X."
+  },
+  {
+   "pdf_page": 774,
+   "text": "The points of A(K) are identified with the ordinals up to K, where K is the unique non-isolated point."
+  },
+  {
+   "pdf_page": 778,
+   "text": "In this section M always denotes a metrizable space, and the base is a union of locally finite coverings of M by sets of diameter less than 1/n for some metric on M."
+  },
+  {
+   "pdf_page": 785,
+   "text": "None of the results of section 4 is valid if the factor M is not assumed metrizable."
+  },
+  {
+   "pdf_page": 791,
+   "text": "Throughout section 6 the factor spaces X_n are assumed to contain at least two points."
+  },
+  {
+   "pdf_page": 795,
+   "text": "For cardinal powers K^A with A > 1 and K > omega are assumed; the cases A <= 1 or K finite are trivial."
+  },
+  {
+   "pdf_page": 835,
+   "text": "In section 7, where the principle P1 is used via Theorem 6.2, CH is assumed throughout."
+  },
+  {
+   "pdf_page": 865,
+   "text": "For any set I, 2^I carries the usual product topology, where 2 = {0,1} is discrete."
+  },
+  {
+   "pdf_page": 865,
+   "text": "The paper is primarily concerned with ideals that are Baire supported."
+  },
+  {
+   "pdf_page": 865,
+   "text": "2^I is regarded as a measure space with its usual product measure."
+  },
+  {
+   "pdf_page": 865,
+   "text": "The family of Borel subsets of 2^I is never needed in the paper."
+  },
+  {
+   "pdf_page": 867,
+   "text": "When the ideal Y' is index invariant, Y' is used for the derived ideal Y'(I) whenever I is clear from context."
+  },
+  {
+   "pdf_page": 867,
+   "text": "The two-element set 2 = {0,1} is identified with the additive group Z_2, and addition on 2^I is coordinatewise."
+  },
+  {
+   "pdf_page": 869,
+   "text": "For disjoint I and K, the product 2^I x 2^K is identified with 2^(I union K)."
+  },
+  {
+   "pdf_page": 872,
+   "text": "The rationals are assumed defined so that they and their operations agree in every model of ZFC, and the reals are defined by Dedekind cuts so that the reals of a transitive model M are the reals of V intersected with M."
+  },
+  {
+   "pdf_page": 876,
+   "text": "ctm abbreviates countable transitive model (of ZFC)."
+  },
+  {
+   "pdf_page": 879,
+   "text": "From this point on, the ideal Y is simply assumed to be reasonable (Definition 1.26)."
+  },
+  {
+   "pdf_page": 884,
+   "text": "Reasonable ideals are, by definition, Baire supported."
+  },
+  {
+   "pdf_page": 893,
+   "text": "The structures considered are of the form (A, ∈) with A nonempty, and the only language used is that of set theory."
+  },
+  {
+   "pdf_page": 894,
+   "text": "Forcing is carried out over the universe V; a generic set G is a convenient fiction, and V^P may be written in place of V[G]. A countable transitive model or a Boolean-valued universe may be substituted."
+  },
+  {
+   "pdf_page": 894,
+   "text": "Elements of V are used as names for themselves in the forcing language, and no particular definition of a term is fixed."
+  },
+  {
+   "pdf_page": 894,
+   "text": "In the partial orderings used, p ≤ q means that p gives more information than q."
+  },
+  {
+   "pdf_page": 905,
+   "text": "Gaps (kappa, lambda*) are considered only with kappa at most lambda and both regular; the other case follows by passing to complements."
+  },
+  {
+   "pdf_page": 922,
+   "text": "For the moment attention is restricted to trees of height at most omega_1, which are called short trees."
+  },
+  {
+   "pdf_page": 923,
+   "text": "Henceforth 'special' means special in the new sense."
+  },
+  {
+   "pdf_page": 929,
+   "text": "For the rest of Section 8 only trees of height omega are considered."
+  },
+  {
+   "pdf_page": 936,
+   "text": "Ordinals are identified with the set of smaller ordinals, and cardinals with initial ordinals; omega and c denote aleph-0 and the cardinality of the continuum."
+  },
+  {
+   "pdf_page": 936,
+   "text": "Unless specified otherwise, the real line carries its usual order topology."
+  },
+  {
+   "pdf_page": 936,
+   "text": "Throughout the chapter, a space means a Hausdorff topological space."
+  },
+  {
+   "pdf_page": 936,
+   "text": "The statement that mu is a Borel measure in X tacitly implies that X is a space."
+  },
+  {
+   "pdf_page": 941,
+   "text": "Unless specified otherwise, the universe is ZFC; the additional axioms are introduced in Section 4 and used only where stated."
+  },
+  {
+   "pdf_page": 942,
+   "text": "Whenever CH, diamond, MA or MA + not-CH is used in a theorem or example, the axiom is placed in parentheses after the heading."
+  },
+  {
+   "pdf_page": 965,
+   "text": "Since we consider only Hausdorff spaces, the support of a 2-valued Borel measure in X is either empty or a singleton."
+  },
+  {
+   "pdf_page": 967,
+   "text": "To avoid trivialities, we shall assume that X is a nonempty space (in the proof of Theorem 8.12)."
+  },
+  {
+   "pdf_page": 978,
+   "text": "All spaces are Hausdorff."
+  },
+  {
+   "pdf_page": 979,
+   "text": "N denotes the set of positive integers; N^ω is given the product of discrete topologies."
+  },
+  {
+   "pdf_page": 984,
+   "text": "Neighbourhoods need not be open."
+  },
+  {
+   "pdf_page": 994,
+   "text": "An S-space is not required to be regular in this text, unlike Roitman's definition."
+  },
+  {
+   "pdf_page": 1001,
+   "text": "Throughout section 14 a space means a completely regular space, and all spaces are assumed Hausdorff."
+  },
+  {
+   "pdf_page": 1002,
+   "text": "Baire measures are taken to be finite; some authors call any measure on the Baire sets a Baire measure."
+  },
+  {
+   "pdf_page": 1008,
+   "text": "Again, throughout this section, all spaces will be completely regular and Hausdorff."
+  },
+  {
+   "pdf_page": 1009,
+   "text": "Throughout, we shall assume that the set N of all positive integers is endowed with the Euclidean, i.e. discrete, topology."
+  },
+  {
+   "pdf_page": 1018,
+   "text": "The ordinals are defined so that an ordinal is the set of smaller ordinals."
+  },
+  {
+   "pdf_page": 1020,
+   "text": "The Stone-Cech compactification of a discrete set is identified with the space of all ultrafilters on that set."
+  },
+  {
+   "pdf_page": 1021,
+   "text": "A Banach space X is identified with a closed subspace of its second dual X** via the natural isometric embedding."
+  },
+  {
+   "pdf_page": 1023,
+   "text": "L-infinity(mu) is identified with (L1(mu))*, and L1(mu) is identified with the subspace of M(K) of measures absolutely continuous with respect to mu."
+  },
+  {
+   "pdf_page": 1024,
+   "text": "l1(Gamma) is identified with the dual of c0(Gamma), l-infinity(Gamma) with the dual of l1(Gamma), and l-infinity(Gamma) with C(beta Gamma)."
+  },
+  {
+   "pdf_page": 1027,
+   "text": "In the definition of independent families of pairs, the sets A_i and B_i need not be disjoint."
+  },
+  {
+   "pdf_page": 1069,
+   "text": "Section 6 definitions take K to be a compact Hausdorff space."
+  },
+  {
+   "pdf_page": 1072,
+   "text": "In the subsections on Gul'ko's theorem (6.11-6.23), K denotes a compact Hausdorff space and topological concepts for C(K) are taken in the pointwise topology."
+  },
+  {
+   "pdf_page": 1114,
+   "text": "In Sections 2 through 10, proofs are given when they are available in ZFC within reasonably brief compass."
+  },
+  {
+   "pdf_page": 1114,
+   "text": "Theorems and examples that are not definitive (the only known argument uses extra axioms such as CH or MA, and independence is not established) are recorded without proof or verification."
+  },
+  {
+   "pdf_page": 1114,
+   "text": "Many elementary facts that follow directly from Definition 1.1 are used without proof or explicit mention."
+  },
+  {
+   "pdf_page": 1115,
+   "text": "The symbols alpha, beta and gamma denote cardinal numbers, and the other Greek letters denote ordinals."
+  },
+  {
+   "pdf_page": 1115,
+   "text": "The symbol lambda is reserved for left Haar measure on a locally compact group, and mu and nu denote measures only."
+  },
+  {
+   "pdf_page": 1115,
+   "text": "Groups are written multiplicatively, except that the groups of integers and reals use additive notation."
+  },
+  {
+   "pdf_page": 1115,
+   "text": "After Theorem 1.6, every topological group is assumed to be completely regular and Hausdorff, that is Tychonoff."
+  },
+  {
+   "pdf_page": 1116,
+   "text": "The words space, topological space, Tychonoff space and completely regular Hausdorff space have identical meanings in this chapter."
+  },
+  {
+   "pdf_page": 1119,
+   "text": "Throughout the chapter the symbol G-hat denotes exclusively the Weil completion of a locally bounded topological group G."
+  },
+  {
+   "pdf_page": 1120,
+   "text": "For a compact group G, the left Haar measure is normalised so that its total mass is 1."
+  },
+  {
+   "pdf_page": 1120,
+   "text": "Haar measures are taken to be complete, which is assumed without loss of generality."
+  },
+  {
+   "pdf_page": 1122,
+   "text": "In 1.27 to 1.31, groups are locally compact Abelian and dual groups carry the topology of 1.24; the symbol isomorphism means topologically isomorphic."
+  },
+  {
+   "pdf_page": 1123,
+   "text": "In Theorem 1.34 the rational group is given the discrete topology."
+  },
+  {
+   "pdf_page": 1124,
+   "text": "As elsewhere in the chapter, w(Y) denotes the weight of the space Y."
+  },
+  {
+   "pdf_page": 1132,
+   "text": "The cardinal invariants used in section 3 (density, weight, pi-weight, character, pi-character, pseudocharacter, open-set number, cellularity, tightness, weak covering number) are used as in Hodel's article earlier in the Handbook."
+  },
+  {
+   "pdf_page": 1132,
+   "text": "The classes of spaces in 2.12 (extremally disconnected, basically disconnected, F-spaces) are classes of Tychonoff spaces."
+  },
+  {
+   "pdf_page": 1134,
+   "text": "In the proofs of 3.5 and 3.6 the group G is assumed non-discrete, the other cases being obvious."
+  },
+  {
+   "pdf_page": 1141,
+   "text": "In section 4 the group G is a hypothesized locally compact topological group unless stated otherwise."
+  },
+  {
+   "pdf_page": 1143,
+   "text": "R_d denotes the group of reals with the discrete topology."
+  },
+  {
+   "pdf_page": 1145,
+   "text": "The framework of discourse in this chapter is ZFC, Zermelo-Fraenkel set theory with the axiom of choice."
+  },
+  {
+   "pdf_page": 1147,
+   "text": "For every locally compact topological group G, the Haar measure lambda = lambda_0 is complete."
+  },
+  {
+   "pdf_page": 1156,
+   "text": "Given a locally compact Abelian group G, D denotes the group G with the discrete topology."
+  },
+  {
+   "pdf_page": 1163,
+   "text": "Topological groups are required to satisfy the Hausdorff separation axiom, as part of the definition of a topological group."
+  },
+  {
+   "pdf_page": 1165,
+   "text": "When G is totally bounded its uniform completion is denoted G-hat; for an arbitrary topological group the uniform completion is denoted cG."
+  },
+  {
+   "pdf_page": 1169,
+   "text": "The definitions and terminology for strong S-spaces and strong L-spaces are those of Roitman's article in the same Handbook."
+  },
+  {
+   "pdf_page": 1171,
+   "text": "The definition of pseudocompactness is stated for (Tychonoff) spaces, the parenthesised word marking the Tychonoff setting."
+  },
+  {
+   "pdf_page": 1184,
+   "text": "'In our context' the spaces considered for the ultrafilter (p-compact) formulation are Tychonoff spaces."
+  },
+  {
+   "pdf_page": 1185,
+   "text": "For S a subset of K and f a map from omega into S, the symbols f and f' denote the Stone extensions of f into beta(S) and into K respectively."
+  },
+  {
+   "pdf_page": 1199,
+   "text": "According to the conventions adopted above, the complex orthogonal groups O(n,C) and SO(n,C) are not compact (for the range of n in the definition)."
+  }
+ ],
+ "topics": [
+  "cardinal functions",
+  "cardinal invariants",
+  "compactness and countable compactness",
+  "box products",
+  "special subsets of the reals",
+  "trees and linear orders",
+  "S-spaces and L-spaces",
+  "Martin's axiom",
+  "covering and paracompactness properties",
+  "generalized metric spaces",
+  "Stone-Cech remainder of the naturals",
+  "normality and collectionwise normality",
+  "Dowker spaces",
+  "products of normal spaces",
+  "forcing and independence results",
+  "Borel measures",
+  "Banach spaces and topology",
+  "topological groups"
+ ],
+ "caveats": [
+  "The chunk-level index labels almost every chunk partial (only chunk f294bc581-c046 is labelled good), so the digest may miss headings and results on many pages, and headings and conventions in the digest are often cut off mid-sentence.",
+  "The outline's own note says only PDF pages 1 to 7 were supplied, yet chunks cover PDF pages 1 to 1241. Treat the chunk coverage as the index's coverage and check the front matter before relying on the note.",
+  "Several chapter boundaries have no heading in the digest and are estimated from neighbouring chunks: the start of chapter 2 (PDF 65), the start of chapter 6 (PDF 224), the start of chapter 8 (PDF 324), and the ends of chapters 9, 12, 19 and 21.",
+  "Printed page numbers and PDF page numbers differ by a varying offset (2 in chapter I, about 20 in the middle of the book, about 24 to 25 near the end), and some chunk labels disagree with each other. All page numbers here are PDF pages.",
+  "OCR damage: the library-of-congress data on the copyright page is garbled; the title of section 9 in chapter 3 is missing from the extracted text; some Greek and ordinal symbols are garbled (for example in chapter 6, PDF 278); some headings and convention lines are truncated mid-sentence.",
+  "The final chunk (PDF 1225 to 1241) has no heading in the digest and is described only by its contents: the end of the chapter 24 bibliography and the index.",
+  "The book has no document-level table of contents among the indexed pages; the structure above is taken from the chunk headings, the printed contents of chapter I on PDF page 4, and chapter headings that the chunks show in running text.",
+  "printed pages of 287 entries were restored by adding 1000 (a leading digit had been dropped in the reading)"
+ ],
+ "notes": "Only the front matter (PDF pages 1-7) was supplied. No document-level table of contents is among those pages; PDF page 4 carries only the contents of Chapter I (Hodel, Cardinal Functions I), so toc_pages is empty. Identified from the title page, copyright page and foreword. The bibliography key handbook-set-theoretic-topology was taken from known-sources.txt; its listed year 1984 matches the printed copyright year.",
+ "item_counts": {
+  "axiom": 78,
+  "construction": 100,
+  "corollary": 217,
+  "definition": 1084,
+  "example": 347,
+  "exercise": 6,
+  "lemma": 398,
+  "notation": 145,
+  "other": 398,
+  "problem": 281,
+  "proposition": 127,
+  "remark": 395,
+  "table": 3,
+  "theorem": 1152
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "I",
+   "title": "Cardinal Functions I",
+   "pdf_page": 4,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 5,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Notation and definitions",
+   "pdf_page": 7,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Combinatorial principles",
+   "pdf_page": 9,
+   "printed_page": "7"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Definitions of cardinal functions and elementary inequalities",
+   "pdf_page": 12,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Bounds on the cardinality of X",
+   "pdf_page": 19,
+   "printed_page": "17"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Bounds using spread",
+   "pdf_page": 24,
+   "printed_page": "22"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Bounds using cellularity and pi-character",
+   "pdf_page": 26,
+   "printed_page": "24"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Cardinal functions on compact spaces",
+   "pdf_page": 27,
+   "printed_page": "25"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Cardinal functions on metrizable spaces",
+   "pdf_page": 34,
+   "printed_page": "32"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Bounds on the number of compact sets in X; bounds using extent",
+   "pdf_page": 38,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Bounds on the number of continuous, real-valued functions on X",
+   "pdf_page": 41,
+   "printed_page": "39"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Density and cellularity of product spaces",
+   "pdf_page": 43,
+   "printed_page": "41"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Achieving cellularity and spread",
+   "pdf_page": 47,
+   "printed_page": "45"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "The cardinal number o(X) and related results",
+   "pdf_page": 49,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Examples",
+   "pdf_page": 52,
+   "printed_page": "50"
+  },
+  {
+   "level": 2,
+   "number": "15",
+   "title": "Summary of definitions and inequalities",
+   "pdf_page": 55,
+   "printed_page": "53"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Elementary inequalities",
+   "pdf_page": 56,
+   "printed_page": "54"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Bounds on the cardinality of X",
+   "pdf_page": 57,
+   "printed_page": "55"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Bounds using spread",
+   "pdf_page": 57,
+   "printed_page": "55"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Bounds using cellularity and pi-character",
+   "pdf_page": 58,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions on compact spaces",
+   "pdf_page": 58,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions on metrizable spaces",
+   "pdf_page": 58,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Bounds on the number of compact sets in X; bounds using extent",
+   "pdf_page": 59,
+   "printed_page": "57"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Bounds on the number of continuous real-valued functions on X",
+   "pdf_page": 59,
+   "printed_page": "57"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 59,
+   "printed_page": "57"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Cardinal Functions II",
+   "pdf_page": 64,
+   "printed_page": "63"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 65,
+   "printed_page": "65"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The sharpness of bounds on the cardinality of X",
+   "pdf_page": 65,
+   "printed_page": "65"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The sharpness of bounds using spread",
+   "pdf_page": 74,
+   "printed_page": "74"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "On products",
+   "pdf_page": 80,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Subspaces of compact spaces",
+   "pdf_page": 82,
+   "printed_page": "82"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Subspaces of Lindelöf spaces",
+   "pdf_page": 89,
+   "printed_page": "89"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Omitting cardinals",
+   "pdf_page": 93,
+   "printed_page": "93"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "The character of ω1 in first countable spaces",
+   "pdf_page": 98,
+   "printed_page": "98"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "On sup ≠ max",
+   "pdf_page": 105,
+   "printed_page": "105"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 108,
+   "printed_page": "108"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "The Integers and Topology",
+   "pdf_page": 110,
+   "printed_page": "111"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 111,
+   "printed_page": "113"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Conventions and notation",
+   "pdf_page": 112,
+   "printed_page": "114"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Six cardinals",
+   "pdf_page": 113,
+   "printed_page": "115"
+  },
+  {
+   "level": 3,
+   "number": "3.9",
+   "title": "Proof of Theorem 3.1",
+   "pdf_page": 118,
+   "printed_page": "120"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes to Section 3",
+   "pdf_page": 121,
+   "printed_page": "123"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The cardinal omega-1",
+   "pdf_page": 122,
+   "printed_page": "124"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Consistency results",
+   "pdf_page": 125,
+   "printed_page": "127"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Sequential compactness and countable compactness",
+   "pdf_page": 126,
+   "printed_page": "128"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Spaces from C*-chains",
+   "pdf_page": 131,
+   "printed_page": "133"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Separable metrizable spaces",
+   "pdf_page": 134,
+   "printed_page": "136"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Section 9 (title not in extracted text)",
+   "pdf_page": 146,
+   "printed_page": "148"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Notes to Section 8",
+   "pdf_page": 146,
+   "printed_page": "148"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Covering properties and the Michael line",
+   "pdf_page": 148,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Notes to Section 9",
+   "pdf_page": 148,
+   "printed_page": "150"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes to Section 10",
+   "pdf_page": 151,
+   "printed_page": "153"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Spaces from almost disjoint families",
+   "pdf_page": 151,
+   "printed_page": "153"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes to Section 11",
+   "pdf_page": 153,
+   "printed_page": "155"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Weakenings of normality",
+   "pdf_page": 153,
+   "printed_page": "155"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes to Section 12",
+   "pdf_page": 156,
+   "printed_page": "158"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "Recursive construction of topologies",
+   "pdf_page": 157,
+   "printed_page": "159"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes to Section 13",
+   "pdf_page": 162,
+   "printed_page": "164"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 162,
+   "printed_page": "164"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References (end of Chapter 3)",
+   "pdf_page": 163,
+   "printed_page": "165"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Box Products",
+   "pdf_page": 166,
+   "printed_page": "169"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 167,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Preliminaries and elementary results",
+   "pdf_page": 167,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Paracompact spaces",
+   "pdf_page": 173,
+   "printed_page": "177"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The Nabla Lemma (for countable products only)",
+   "pdf_page": 177,
+   "printed_page": "181"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Large compact factors",
+   "pdf_page": 180,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "CH and lighter axioms",
+   "pdf_page": 184,
+   "printed_page": "188"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "In forcing extensions",
+   "pdf_page": 189,
+   "printed_page": "193"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 194,
+   "printed_page": "198"
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Special Subsets of the Real Line",
+   "pdf_page": 197,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 198,
+   "printed_page": "203"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Luzin and Sierpinski sets",
+   "pdf_page": 199,
+   "printed_page": "204"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Concentrated sets and sets of strong measure zero",
+   "pdf_page": 202,
+   "printed_page": "207"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "CT-sets and Q-sets",
+   "pdf_page": 205,
+   "printed_page": "210"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Universal measure zero sets, perfectly meager sets, Lambda and Lambda-prime sets, s0-sets, and Hausdorff gaps",
+   "pdf_page": 207,
+   "printed_page": "212"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Order type of the real line",
+   "pdf_page": 213,
+   "printed_page": "218"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Unions",
+   "pdf_page": 214,
+   "printed_page": "219"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Products",
+   "pdf_page": 215,
+   "printed_page": "220"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Continuous and homeomorphic images",
+   "pdf_page": 217,
+   "printed_page": "222"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Implications and definitions",
+   "pdf_page": 222,
+   "printed_page": "227"
+  },
+  {
+   "level": 3,
+   "number": "10.1",
+   "title": "Implications",
+   "pdf_page": 222,
+   "printed_page": "227"
+  },
+  {
+   "level": 3,
+   "number": "10.2",
+   "title": "Definitions",
+   "pdf_page": 223,
+   "printed_page": "228"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 223,
+   "printed_page": "228"
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "Trees and Linearly Ordered Sets",
+   "pdf_page": 229,
+   "printed_page": "235"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 230,
+   "printed_page": "237"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Preliminaries",
+   "pdf_page": 230,
+   "printed_page": "237"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Trees",
+   "pdf_page": 232,
+   "printed_page": "239"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Linearly ordered sets",
+   "pdf_page": 240,
+   "printed_page": "247"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "A class of K1-trees",
+   "pdf_page": 246,
+   "printed_page": "253"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Aronszajn trees and lines",
+   "pdf_page": 249,
+   "printed_page": "256"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Suslin trees and lines",
+   "pdf_page": 259,
+   "printed_page": "266"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Aronszajn and Suslin trees of greater heights",
+   "pdf_page": 266,
+   "printed_page": "273"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Kurepa trees and lines",
+   "pdf_page": 269,
+   "printed_page": "276"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Nonspecial trees",
+   "pdf_page": 277,
+   "printed_page": "284"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 282,
+   "printed_page": "289"
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Basic S and L",
+   "pdf_page": 287,
+   "printed_page": "295"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 288,
+   "printed_page": "297"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "The problem defined",
+   "pdf_page": 288,
+   "printed_page": "297"
+  },
+  {
+   "level": 3,
+   "number": "1.2",
+   "title": "A brief history",
+   "pdf_page": 288,
+   "printed_page": "297"
+  },
+  {
+   "level": 3,
+   "number": "1.3",
+   "title": "Uses of S and L",
+   "pdf_page": 289,
+   "printed_page": "298"
+  },
+  {
+   "level": 3,
+   "number": "1.4",
+   "title": "Plan of this paper",
+   "pdf_page": 289,
+   "printed_page": "298"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Prerequisites",
+   "pdf_page": 290,
+   "printed_page": "299"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "Jargon",
+   "pdf_page": 290,
+   "printed_page": "299"
+  },
+  {
+   "level": 3,
+   "number": "2.2",
+   "title": "Delta-system lemma",
+   "pdf_page": 290,
+   "printed_page": "299"
+  },
+  {
+   "level": 3,
+   "number": "2.3",
+   "title": "Simple limit spaces",
+   "pdf_page": 291,
+   "printed_page": "300"
+  },
+  {
+   "level": 3,
+   "number": "2.4",
+   "title": "A note about forcing",
+   "pdf_page": 291,
+   "printed_page": "300"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Canonical S- and L-spaces",
+   "pdf_page": 292,
+   "printed_page": "301"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "CH constructions",
+   "pdf_page": 296,
+   "printed_page": "305"
+  },
+  {
+   "level": 3,
+   "number": "4.1",
+   "title": "The Kunen line",
+   "pdf_page": 296,
+   "printed_page": "305"
+  },
+  {
+   "level": 3,
+   "number": "4.2",
+   "title": "HFD's and HFC's",
+   "pdf_page": 297,
+   "printed_page": "306"
+  },
+  {
+   "level": 3,
+   "number": "4.2.1",
+   "title": "Basic facts about HFD's",
+   "pdf_page": 298,
+   "printed_page": "307"
+  },
+  {
+   "level": 3,
+   "number": "4.2.2",
+   "title": "Basic facts about HFC's",
+   "pdf_page": 298,
+   "printed_page": "307"
+  },
+  {
+   "level": 3,
+   "number": "4.2.3",
+   "title": "Constructing an HFC",
+   "pdf_page": 298,
+   "printed_page": "307"
+  },
+  {
+   "level": 3,
+   "number": "4.2.4",
+   "title": "Constructing an HFD",
+   "pdf_page": 298,
+   "printed_page": "307"
+  },
+  {
+   "level": 3,
+   "number": "4.3",
+   "title": "Luzin spaces",
+   "pdf_page": 299,
+   "printed_page": "308"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Applications",
+   "pdf_page": 300,
+   "printed_page": "309"
+  },
+  {
+   "level": 3,
+   "number": "5.1",
+   "title": "The number of open sets",
+   "pdf_page": 300,
+   "printed_page": "309"
+  },
+  {
+   "level": 3,
+   "number": "5.2",
+   "title": "Adding a Cohen real",
+   "pdf_page": 301,
+   "printed_page": "310"
+  },
+  {
+   "level": 3,
+   "number": "5.3",
+   "title": "The Ostaszewski line",
+   "pdf_page": 303,
+   "printed_page": "312"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Destroying S and L using MA + not-CH",
+   "pdf_page": 305,
+   "printed_page": "314"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Silver's Lemma",
+   "pdf_page": 306,
+   "printed_page": "315"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "No compact L-spaces",
+   "pdf_page": 306,
+   "printed_page": "315"
+  },
+  {
+   "level": 3,
+   "number": "6.3",
+   "title": "No strong S- or L-spaces",
+   "pdf_page": 306,
+   "printed_page": "315"
+  },
+  {
+   "level": 3,
+   "number": "6.4",
+   "title": "No compact S-spaces",
+   "pdf_page": 307,
+   "printed_page": "316"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Two theorems about S-spaces",
+   "pdf_page": 310,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "7.1",
+   "title": "Ccc-indestructible spaces",
+   "pdf_page": 310,
+   "printed_page": "319"
+  },
+  {
+   "level": 3,
+   "number": "7.1.1",
+   "title": "Step 1: The canonical order",
+   "pdf_page": 310,
+   "printed_page": "319"
+  },
+  {
+   "level": 3,
+   "number": "7.1.4",
+   "title": "Step 2: tight HFD's",
+   "pdf_page": 311,
+   "printed_page": "320"
+  },
+  {
+   "level": 3,
+   "number": "7.1.8",
+   "title": "THFD's under CH",
+   "pdf_page": 313,
+   "printed_page": "322"
+  },
+  {
+   "level": 2,
+   "number": "7.2",
+   "title": "No S-spaces",
+   "pdf_page": 313,
+   "printed_page": "322"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 315,
+   "printed_page": "324"
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Martin's Axiom and First-Countable S- and L-Spaces",
+   "pdf_page": 318,
+   "printed_page": "327"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 319,
+   "printed_page": "329"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Description of the content of the chapter",
+   "pdf_page": 319,
+   "printed_page": "329"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Consistency of first-countable S-spaces",
+   "pdf_page": 320,
+   "printed_page": "330"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Martin's Axiom and first-countable L-spaces",
+   "pdf_page": 325,
+   "printed_page": "335"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Some methods for getting models of Martin's Axiom",
+   "pdf_page": 325,
+   "printed_page": "335"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "S-spaces with strong combinatorial properties",
+   "pdf_page": 328,
+   "printed_page": "338"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "2-Complicated spaces",
+   "pdf_page": 329,
+   "printed_page": "339"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "L-Spaces and Martin's Axiom",
+   "pdf_page": 334,
+   "printed_page": "344"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "The Space",
+   "pdf_page": 334,
+   "printed_page": "344"
+  },
+  {
+   "level": 3,
+   "number": "6.3",
+   "title": "Definition of 2-complicated",
+   "pdf_page": 335,
+   "printed_page": "345"
+  },
+  {
+   "level": 3,
+   "number": "6.4",
+   "title": "Dangerous posets and how to kill them",
+   "pdf_page": 335,
+   "printed_page": "345"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 335,
+   "printed_page": "345"
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "Covering Properties",
+   "pdf_page": 337,
+   "printed_page": "347"
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "Covering properties",
+   "pdf_page": 338,
+   "printed_page": "349"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 338,
+   "printed_page": "349"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Characterizations of paracompact spaces",
+   "pdf_page": 340,
+   "printed_page": "351"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Definitions and characterizations of other covering properties",
+   "pdf_page": 349,
+   "printed_page": "360"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Relationships among covering properties",
+   "pdf_page": 359,
+   "printed_page": "370"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Mappings and covering properties",
+   "pdf_page": 373,
+   "printed_page": "384"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Products",
+   "pdf_page": 378,
+   "printed_page": "389"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Subspaces and sums",
+   "pdf_page": 391,
+   "printed_page": "402"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "With locally compact or locally connected",
+   "pdf_page": 394,
+   "printed_page": "405"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "With countably compact or pseudocompact",
+   "pdf_page": 402,
+   "printed_page": "413"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 405,
+   "printed_page": "416"
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Generalized Metric Spaces",
+   "pdf_page": 412,
+   "printed_page": "423"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 413,
+   "printed_page": "425"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Review of basic metrization theory, Moore spaces, and weak covering properties",
+   "pdf_page": 414,
+   "printed_page": "426"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "G_delta-diagonals and submetrizable spaces",
+   "pdf_page": 416,
+   "printed_page": "428"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Simultaneous generalizations of metric and compact spaces: M-spaces, p-spaces, omega_1-spaces",
+   "pdf_page": 423,
+   "printed_page": "435"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Networks: sigma-spaces and aleph-spaces",
+   "pdf_page": 433,
+   "printed_page": "445"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Stratifiable and related spaces",
+   "pdf_page": 441,
+   "printed_page": "453"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "What exactly is the difference between stratifiable and semi-stratifiable spaces?",
+   "pdf_page": 448,
+   "printed_page": "460"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extension of continuous functions",
+   "pdf_page": 451,
+   "printed_page": "463"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Stratifiable vs. M1",
+   "pdf_page": 453,
+   "printed_page": "465"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Base of countable order and other monotonic properties",
+   "pdf_page": 456,
+   "printed_page": "468"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Spaces with a point-countable base",
+   "pdf_page": 460,
+   "printed_page": "472"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Metrization",
+   "pdf_page": 462,
+   "printed_page": "474"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Quasi-developable spaces, θ-bases, and SO-bases",
+   "pdf_page": 465,
+   "printed_page": "477"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Semi-metrizable and symmetrizable spaces",
+   "pdf_page": 468,
+   "printed_page": "480"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Metrization",
+   "pdf_page": 474,
+   "printed_page": "486"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Quasi-metrizable and related spaces",
+   "pdf_page": 476,
+   "printed_page": "488"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "k-networks: K-spaces and K0-spaces",
+   "pdf_page": 481,
+   "printed_page": "493"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 485,
+   "printed_page": "497"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 489,
+   "printed_page": "501"
+  },
+  {
+   "level": 1,
+   "number": "11",
+   "title": "An Introduction to beta omega",
+   "pdf_page": 490,
+   "printed_page": "503"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 491,
+   "printed_page": "505"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Preliminaries",
+   "pdf_page": 492,
+   "printed_page": "506"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The spaces beta omega and beta omega minus omega under CH",
+   "pdf_page": 494,
+   "printed_page": "508"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "A characterization of P(omega)/fin",
+   "pdf_page": 494,
+   "printed_page": "508"
+  },
+  {
+   "level": 3,
+   "number": "1.2",
+   "title": "A topological translation",
+   "pdf_page": 497,
+   "printed_page": "511"
+  },
+  {
+   "level": 3,
+   "number": "1.3",
+   "title": "Continuous images of omega*",
+   "pdf_page": 499,
+   "printed_page": "513"
+  },
+  {
+   "level": 3,
+   "number": "1.4",
+   "title": "Closed subspaces of beta omega",
+   "pdf_page": 500,
+   "printed_page": "514"
+  },
+  {
+   "level": 3,
+   "number": "1.5",
+   "title": "C*-embedded subspaces of beta omega",
+   "pdf_page": 502,
+   "printed_page": "516"
+  },
+  {
+   "level": 2,
+   "number": "1.6",
+   "title": "Autohomeomorphisms of omega*",
+   "pdf_page": 504,
+   "printed_page": "518"
+  },
+  {
+   "level": 2,
+   "number": "1.7",
+   "title": "P-points and nonhomogeneity of omega*",
+   "pdf_page": 507,
+   "printed_page": "521"
+  },
+  {
+   "level": 2,
+   "number": "1.8",
+   "title": "Retracts of beta omega and omega*",
+   "pdf_page": 509,
+   "printed_page": "523"
+  },
+  {
+   "level": 2,
+   "number": "1.9",
+   "title": "Nowhere dense P-sets in omega*",
+   "pdf_page": 511,
+   "printed_page": "525"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes for Section 1",
+   "pdf_page": 512,
+   "printed_page": "526"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The spaces beta omega and omega* under not CH",
+   "pdf_page": 513,
+   "printed_page": "527"
+  },
+  {
+   "level": 2,
+   "number": "2.1",
+   "title": "A characterization of P(omega)/fin, II",
+   "pdf_page": 513,
+   "printed_page": "527"
+  },
+  {
+   "level": 2,
+   "number": "2.2",
+   "title": "A topological translation, II",
+   "pdf_page": 514,
+   "printed_page": "528"
+  },
+  {
+   "level": 2,
+   "number": "2.3",
+   "title": "Continuous images of omega*, II",
+   "pdf_page": 515,
+   "printed_page": "529"
+  },
+  {
+   "level": 3,
+   "number": "2.4",
+   "title": "Closed subspaces of βω, II",
+   "pdf_page": 519,
+   "printed_page": "533"
+  },
+  {
+   "level": 3,
+   "number": "2.5",
+   "title": "C*-embedded subspaces of βω, II",
+   "pdf_page": 520,
+   "printed_page": "534"
+  },
+  {
+   "level": 3,
+   "number": "2.6",
+   "title": "Autohomeomorphisms of ω*, II",
+   "pdf_page": 523,
+   "printed_page": "537"
+  },
+  {
+   "level": 3,
+   "number": "2.7",
+   "title": "P-points and nonhomogeneity of ω*, II",
+   "pdf_page": 523,
+   "printed_page": "537"
+  },
+  {
+   "level": 3,
+   "number": "2.8",
+   "title": "Retracts of βω and ω*, II",
+   "pdf_page": 523,
+   "printed_page": "537"
+  },
+  {
+   "level": 3,
+   "number": "2.9",
+   "title": "Nowhere dense P-sets in ω*, II",
+   "pdf_page": 524,
+   "printed_page": "538"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Notes for Section 2",
+   "pdf_page": 524,
+   "printed_page": "538"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Partial orderings on βω",
+   "pdf_page": 525,
+   "printed_page": "539"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "The Rudin-Keisler order on βω",
+   "pdf_page": 525,
+   "printed_page": "539"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "The Rudin-Frolík order on ω*",
+   "pdf_page": 528,
+   "printed_page": "542"
+  },
+  {
+   "level": 3,
+   "number": "3.3",
+   "title": "Another order on βω",
+   "pdf_page": 530,
+   "printed_page": "544"
+  },
+  {
+   "level": 3,
+   "number": "3.4",
+   "title": "Applications of the Rudin-Keisler order",
+   "pdf_page": 533,
+   "printed_page": "547"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes for Section 3",
+   "pdf_page": 534,
+   "printed_page": "548"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Weak P-points and other points in omega*",
+   "pdf_page": 534,
+   "printed_page": "548"
+  },
+  {
+   "level": 3,
+   "number": "4.1",
+   "title": "A technical result",
+   "pdf_page": 535,
+   "printed_page": "549"
+  },
+  {
+   "level": 3,
+   "number": "4.2",
+   "title": "A compactification of omega",
+   "pdf_page": 538,
+   "printed_page": "552"
+  },
+  {
+   "level": 3,
+   "number": "4.3",
+   "title": "Weak P-points in omega*",
+   "pdf_page": 540,
+   "printed_page": "554"
+  },
+  {
+   "level": 3,
+   "number": "4.4",
+   "title": "Some other points of interest",
+   "pdf_page": 542,
+   "printed_page": "556"
+  },
+  {
+   "level": 2,
+   "number": "4.5",
+   "title": "Partial orderings on βω, II",
+   "pdf_page": 545,
+   "printed_page": "559"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Notes for Section 4",
+   "pdf_page": 547,
+   "printed_page": "561"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Remarks",
+   "pdf_page": 548,
+   "printed_page": "562"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Open problems",
+   "pdf_page": 549,
+   "printed_page": "563"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 550,
+   "printed_page": "564"
+  },
+  {
+   "level": 1,
+   "number": "12",
+   "title": "Countably Compact and Sequentially Compact Spaces",
+   "pdf_page": 554,
+   "printed_page": "569"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 555,
+   "printed_page": "571"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Basic properties and examples",
+   "pdf_page": 555,
+   "printed_page": "571"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "When is a product of countably compact spaces countably compact?",
+   "pdf_page": 560,
+   "printed_page": "576"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Products and r-limits",
+   "pdf_page": 568,
+   "printed_page": "584"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "When is a countably compact or compact space sequentially compact?",
+   "pdf_page": 573,
+   "printed_page": "589"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "When is a countably compact space compact?",
+   "pdf_page": 577,
+   "printed_page": "593"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Notes",
+   "pdf_page": 582,
+   "printed_page": "598"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 584,
+   "printed_page": "600"
+  },
+  {
+   "level": 1,
+   "number": "13",
+   "title": "Initially K-Compact and Related Spaces",
+   "pdf_page": 587,
+   "printed_page": "603"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 588,
+   "printed_page": "605"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Initial K- and [delta, K]-compactness defined",
+   "pdf_page": 589,
+   "printed_page": "606"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Basic properties of initially K-compact and related spaces",
+   "pdf_page": 591,
+   "printed_page": "608"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Examples of initially K-compact spaces",
+   "pdf_page": 596,
+   "printed_page": "613"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Products of initially K-compact spaces",
+   "pdf_page": 602,
+   "printed_page": "619"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Further examples, product theorems, and open problems",
+   "pdf_page": 606,
+   "printed_page": "623"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Notes",
+   "pdf_page": 612,
+   "printed_page": "629"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 612,
+   "printed_page": "629"
+  },
+  {
+   "level": 1,
+   "number": "14",
+   "title": "The Theory of Nonmetrizable Manifolds",
+   "pdf_page": 616,
+   "printed_page": "633"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 617,
+   "printed_page": "635"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Cardinal invariants, covering and separation properties",
+   "pdf_page": 619,
+   "printed_page": "637"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Examples",
+   "pdf_page": 624,
+   "printed_page": "642"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Martin's Axiom and Type I spaces",
+   "pdf_page": 637,
+   "printed_page": "655"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The structure of w-bounded manifolds",
+   "pdf_page": 644,
+   "printed_page": "662"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "A variety of omega-bounded 2-manifolds",
+   "pdf_page": 650,
+   "printed_page": "668"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgements",
+   "pdf_page": 664,
+   "printed_page": "682"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 664,
+   "printed_page": "682"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "Normality versus Collectionwise Normality",
+   "pdf_page": 667,
+   "printed_page": "685"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 668,
+   "printed_page": "687"
+  },
+  {
+   "level": 2,
+   "number": "I",
+   "title": "Theorems",
+   "pdf_page": 669,
+   "printed_page": "688"
+  },
+  {
+   "level": 2,
+   "number": "II",
+   "title": "Examples",
+   "pdf_page": 688,
+   "printed_page": "707"
+  },
+  {
+   "level": 2,
+   "number": "III",
+   "title": "Problems",
+   "pdf_page": 702,
+   "printed_page": "721"
+  },
+  {
+   "level": 3,
+   "number": "1",
+   "title": "Locally compact spaces",
+   "pdf_page": 702,
+   "printed_page": "721"
+  },
+  {
+   "level": 3,
+   "number": "2",
+   "title": "Normal Moore spaces",
+   "pdf_page": 703,
+   "printed_page": "722"
+  },
+  {
+   "level": 3,
+   "number": "3",
+   "title": "Collectionwise Hausdorffness",
+   "pdf_page": 703,
+   "printed_page": "722"
+  },
+  {
+   "level": 3,
+   "number": "4",
+   "title": "Screenable spaces",
+   "pdf_page": 703,
+   "printed_page": "722"
+  },
+  {
+   "level": 3,
+   "number": "5",
+   "title": "Countably paracompact spaces",
+   "pdf_page": 703,
+   "printed_page": "722"
+  },
+  {
+   "level": 3,
+   "number": "6",
+   "title": "What's so special about c?",
+   "pdf_page": 704,
+   "printed_page": "723"
+  },
+  {
+   "level": 2,
+   "number": "IV",
+   "title": "Historical notes",
+   "pdf_page": 704,
+   "printed_page": "723"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Added in proof, July 1983",
+   "pdf_page": 705,
+   "printed_page": "724"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 709,
+   "printed_page": "728"
+  },
+  {
+   "level": 1,
+   "number": "16",
+   "title": "The Normal Moore Space Conjecture and Large Cardinals",
+   "pdf_page": 714,
+   "printed_page": "733"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction, notation, definitions",
+   "pdf_page": 715,
+   "printed_page": "735"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "Set theoretic notation",
+   "pdf_page": 715,
+   "printed_page": "735"
+  },
+  {
+   "level": 3,
+   "number": "1.2",
+   "title": "Topological definitions",
+   "pdf_page": 715,
+   "printed_page": "735"
+  },
+  {
+   "level": 3,
+   "number": "1.3",
+   "title": "Measure theory",
+   "pdf_page": 716,
+   "printed_page": "736"
+  },
+  {
+   "level": 3,
+   "number": "1.4",
+   "title": "Axioms",
+   "pdf_page": 717,
+   "printed_page": "737"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Nyikos' theorem",
+   "pdf_page": 717,
+   "printed_page": "737"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Strongly compact cardinals, random reals, Con(PMEA)",
+   "pdf_page": 719,
+   "printed_page": "739"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Summary and an alternative proof",
+   "pdf_page": 724,
+   "printed_page": "744"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Normal, not collectionwise normal spaces",
+   "pdf_page": 727,
+   "printed_page": "747"
+  },
+  {
+   "level": 3,
+   "number": "5.1",
+   "title": "Bing's example G",
+   "pdf_page": 728,
+   "printed_page": "748"
+  },
+  {
+   "level": 3,
+   "number": "5.2",
+   "title": "Definition of George",
+   "pdf_page": 729,
+   "printed_page": "749"
+  },
+  {
+   "level": 3,
+   "number": "5.3",
+   "title": "George is normal",
+   "pdf_page": 729,
+   "printed_page": "749"
+  },
+  {
+   "level": 3,
+   "number": "5.4",
+   "title": "George is not collectionwise normal",
+   "pdf_page": 729,
+   "printed_page": "749"
+  },
+  {
+   "level": 3,
+   "number": "5.5",
+   "title": "George is collectionwise Hausdorff",
+   "pdf_page": 730,
+   "printed_page": "750"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Navy's space",
+   "pdf_page": 730,
+   "printed_page": "750"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Navy's space defined",
+   "pdf_page": 730,
+   "printed_page": "750"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "N is normal",
+   "pdf_page": 731,
+   "printed_page": "751"
+  },
+  {
+   "level": 3,
+   "number": "6.3",
+   "title": "N is not collectionwise normal",
+   "pdf_page": 731,
+   "printed_page": "751"
+  },
+  {
+   "level": 3,
+   "number": "6.5",
+   "title": "N is paraLindelöf",
+   "pdf_page": 732,
+   "printed_page": "752"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "The CH example",
+   "pdf_page": 733,
+   "printed_page": "753"
+  },
+  {
+   "level": 3,
+   "number": "7.1",
+   "title": "Construction of M",
+   "pdf_page": 734,
+   "printed_page": "754"
+  },
+  {
+   "level": 3,
+   "number": "7.2",
+   "title": "M is normal",
+   "pdf_page": 735,
+   "printed_page": "755"
+  },
+  {
+   "level": 3,
+   "number": "7.3",
+   "title": "M is not collectionwise normal",
+   "pdf_page": 736,
+   "printed_page": "756"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Large cardinals again",
+   "pdf_page": 737,
+   "printed_page": "757"
+  },
+  {
+   "level": 3,
+   "number": "8.1",
+   "title": "Definitions",
+   "pdf_page": 737,
+   "printed_page": "757"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 739,
+   "printed_page": "759"
+  },
+  {
+   "level": 1,
+   "number": "17",
+   "title": "Dowker Spaces",
+   "pdf_page": 741,
+   "printed_page": "761"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Dowker's theorem",
+   "pdf_page": 742,
+   "printed_page": "763"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Classes of spaces which cannot be Dowker",
+   "pdf_page": 744,
+   "printed_page": "765"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Some Dowker spaces",
+   "pdf_page": 746,
+   "printed_page": "767"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "Some de Caux type Dowker spaces",
+   "pdf_page": 747,
+   "printed_page": "768"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "More exotic Dowker spaces",
+   "pdf_page": 751,
+   "printed_page": "772"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Related topics",
+   "pdf_page": 752,
+   "printed_page": "773"
+  },
+  {
+   "level": 3,
+   "number": "4.1",
+   "title": "Homotopy extension theorem",
+   "pdf_page": 752,
+   "printed_page": "773"
+  },
+  {
+   "level": 3,
+   "number": "4.2",
+   "title": "Almost Dowker spaces and anti-Dowker spaces",
+   "pdf_page": 753,
+   "printed_page": "774"
+  },
+  {
+   "level": 3,
+   "number": "(ii)",
+   "title": "Anti-Dowker spaces",
+   "pdf_page": 755,
+   "printed_page": "776"
+  },
+  {
+   "level": 3,
+   "number": "4.3",
+   "title": "K-Dowker spaces",
+   "pdf_page": 756,
+   "printed_page": "777"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 757,
+   "printed_page": "778"
+  },
+  {
+   "level": 1,
+   "number": "18",
+   "title": "Products of Normal Spaces",
+   "pdf_page": 760,
+   "printed_page": "781"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 761,
+   "printed_page": "783"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Products of normal spaces need not be normal",
+   "pdf_page": 762,
+   "printed_page": "784"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Products with a compact factor",
+   "pdf_page": 768,
+   "printed_page": "790"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Products with a metric factor",
+   "pdf_page": 778,
+   "printed_page": "800"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Hereditarily normal products",
+   "pdf_page": 789,
+   "printed_page": "811"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Infinite products",
+   "pdf_page": 791,
+   "printed_page": "813"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Σ-products",
+   "pdf_page": 797,
+   "printed_page": "819"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Some open problems",
+   "pdf_page": 799,
+   "printed_page": "821"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 801,
+   "printed_page": "823"
+  },
+  {
+   "level": 1,
+   "number": "19",
+   "title": "Versions of Martin's Axiom",
+   "pdf_page": 805,
+   "printed_page": "827"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introducing MA",
+   "pdf_page": 806,
+   "printed_page": "829"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The topology of MA",
+   "pdf_page": 807,
+   "printed_page": "830"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "MA + 2^aleph0 > aleph1",
+   "pdf_page": 811,
+   "printed_page": "834"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Partial orders",
+   "pdf_page": 814,
+   "printed_page": "837"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The influence of MA on partial orders",
+   "pdf_page": 821,
+   "printed_page": "844"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "MA for restricted kinds of partial orders",
+   "pdf_page": 824,
+   "printed_page": "847"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Extending a little; extending a lot",
+   "pdf_page": 829,
+   "printed_page": "852"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Some consequences of the combinatorial principles P0 and P1",
+   "pdf_page": 835,
+   "printed_page": "858"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Axiomatic solidarity",
+   "pdf_page": 841,
+   "printed_page": "864"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Would you like some proof?",
+   "pdf_page": 847,
+   "printed_page": "870"
+  },
+  {
+   "level": 3,
+   "number": "9.1",
+   "title": "Proof of Lemma 1.4",
+   "pdf_page": 847,
+   "printed_page": "870"
+  },
+  {
+   "level": 3,
+   "number": "9.2",
+   "title": "Proof of Lemma 3.16",
+   "pdf_page": 849,
+   "printed_page": "872"
+  },
+  {
+   "level": 3,
+   "number": "9.3",
+   "title": "Proof of Theorem 4.4 (iii)",
+   "pdf_page": 850,
+   "printed_page": "873"
+  },
+  {
+   "level": 3,
+   "number": "9.4",
+   "title": "Proof of Lemma 5.17",
+   "pdf_page": 851,
+   "printed_page": "874"
+  },
+  {
+   "level": 3,
+   "number": "9.5",
+   "title": "Proof of Theorem 6.6",
+   "pdf_page": 852,
+   "printed_page": "875"
+  },
+  {
+   "level": 3,
+   "number": "9.6",
+   "title": "Proof of Lemma 6.7",
+   "pdf_page": 853,
+   "printed_page": "876"
+  },
+  {
+   "level": 3,
+   "number": "9.7",
+   "title": "Proof of Lemma 6.14",
+   "pdf_page": 856,
+   "printed_page": "879"
+  },
+  {
+   "level": 3,
+   "number": "9.8",
+   "title": "Proof of Lemma 7.6",
+   "pdf_page": 858,
+   "printed_page": "881"
+  },
+  {
+   "level": 3,
+   "number": "9.9",
+   "title": "Proof of Lemma 7.8",
+   "pdf_page": 858,
+   "printed_page": "881"
+  },
+  {
+   "level": 3,
+   "number": "9.10",
+   "title": "Proof of Theorem 7.14",
+   "pdf_page": 860,
+   "printed_page": "883"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 861,
+   "printed_page": "884"
+  },
+  {
+   "level": 1,
+   "number": "20",
+   "title": "Random and Cohen Reals",
+   "pdf_page": 864,
+   "printed_page": "887"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introduction",
+   "pdf_page": 865,
+   "printed_page": "889"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Properties of the meagre and null ideals",
+   "pdf_page": 865,
+   "printed_page": "889"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Cardinality questions",
+   "pdf_page": 875,
+   "printed_page": "899"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Forcing",
+   "pdf_page": 876,
+   "printed_page": "900"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Conclusion",
+   "pdf_page": 887,
+   "printed_page": "911"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 887,
+   "printed_page": "911"
+  },
+  {
+   "level": 1,
+   "number": "21",
+   "title": "Applications of the Proper Forcing Axiom",
+   "pdf_page": 888,
+   "printed_page": "913"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introduction",
+   "pdf_page": 889,
+   "printed_page": "915"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Stationary sets, elementary substructures, and forcing",
+   "pdf_page": 890,
+   "printed_page": "916"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "How to recognize a proper partial ordering",
+   "pdf_page": 895,
+   "printed_page": "921"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The proper forcing axiom. Examples and counterexamples",
+   "pdf_page": 898,
+   "printed_page": "924"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Gaps and the cardinal-collapsing trick",
+   "pdf_page": 904,
+   "printed_page": "930"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "TOP and the closed-unbounded-set trick",
+   "pdf_page": 909,
+   "printed_page": "935"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "The real numbers and the Continuum-Hypothesis trick",
+   "pdf_page": 915,
+   "printed_page": "941"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Trees, 0, and D",
+   "pdf_page": 922,
+   "printed_page": "948"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Reflection principles and PFA+",
+   "pdf_page": 927,
+   "printed_page": "953"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Concluding remarks",
+   "pdf_page": 930,
+   "printed_page": "956"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 932,
+   "printed_page": "958"
+  },
+  {
+   "level": 1,
+   "number": "22",
+   "title": "Borel Measures",
+   "pdf_page": 934,
+   "printed_page": "961"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 935,
+   "printed_page": "963"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Conventions and definitions",
+   "pdf_page": 936,
+   "printed_page": "964"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Restrictions and extensions of Borel measures",
+   "pdf_page": 938,
+   "printed_page": "966"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Set-theoretic preliminaries",
+   "pdf_page": 941,
+   "printed_page": "969"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Some examples",
+   "pdf_page": 945,
+   "printed_page": "973"
+  },
+  {
+   "level": 3,
+   "number": "5.6",
+   "title": "Measurable cardinal",
+   "pdf_page": 947,
+   "printed_page": "975"
+  },
+  {
+   "level": 3,
+   "number": "5.7",
+   "title": "Haydon's space",
+   "pdf_page": 947,
+   "printed_page": "975"
+  },
+  {
+   "level": 3,
+   "number": "5.8",
+   "title": "JKR-space (CH)",
+   "pdf_page": 948,
+   "printed_page": "976"
+  },
+  {
+   "level": 3,
+   "number": "5.9",
+   "title": "Ostaszewski's space (diamond)",
+   "pdf_page": 948,
+   "printed_page": "976"
+  },
+  {
+   "level": 3,
+   "number": "5.10",
+   "title": "Kunen's space (CH)",
+   "pdf_page": 949,
+   "printed_page": "977"
+  },
+  {
+   "level": 3,
+   "number": "5.11",
+   "title": "Density topology",
+   "pdf_page": 952,
+   "printed_page": "980"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Regularity and T-additivity of Borel measures",
+   "pdf_page": 954,
+   "printed_page": "982"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Completeness properties for finite Borel measures",
+   "pdf_page": 957,
+   "printed_page": "985"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Completeness properties for 2-valued Borel measures",
+   "pdf_page": 964,
+   "printed_page": "992"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Completeness properties of small spaces",
+   "pdf_page": 967,
+   "printed_page": "995"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Completeness and covering properties",
+   "pdf_page": 970,
+   "printed_page": "998"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Radon spaces",
+   "pdf_page": 976,
+   "printed_page": "1004"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Regularity of σ-finite Borel measures",
+   "pdf_page": 986,
+   "printed_page": "1014"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "sigma-finiteness of diffused, outer regular, Radon measures",
+   "pdf_page": 992,
+   "printed_page": "1020"
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Baire measures",
+   "pdf_page": 1001,
+   "printed_page": "1029"
+  },
+  {
+   "level": 2,
+   "number": "15",
+   "title": "Products of real lines and Radon measures",
+   "pdf_page": 1008,
+   "printed_page": "1036"
+  },
+  {
+   "level": 1,
+   "number": "23",
+   "title": "Banach Spaces and Topology",
+   "pdf_page": 1016,
+   "printed_page": "1045"
+  },
+  {
+   "level": 1,
+   "number": "23",
+   "title": "Banach spaces and topology",
+   "pdf_page": 1017,
+   "printed_page": "1047"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 1017,
+   "printed_page": "1047"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Preliminaries",
+   "pdf_page": 1018,
+   "printed_page": "1048"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Infinitary combinatorics",
+   "pdf_page": 1018,
+   "printed_page": "1048"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Topology",
+   "pdf_page": 1020,
+   "printed_page": "1050"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Banach spaces and measure theory",
+   "pdf_page": 1021,
+   "printed_page": "1051"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Rosenthal's Theorem for isomorphic embedding of l1 into Banach spaces",
+   "pdf_page": 1027,
+   "printed_page": "1057"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Calibers, independent families of compact spaces K and universal isomorphic embeddings of ℓ1 into C(K)",
+   "pdf_page": 1036,
+   "printed_page": "1066"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Isomorphic embeddings of ℓ1 in Banach spaces X and independent families on the dual unit ball S_X*",
+   "pdf_page": 1041,
+   "printed_page": "1071"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Large subsets of L∞(µ) far apart in L1-norm and Pelczynski's Conjecture",
+   "pdf_page": 1045,
+   "printed_page": "1075"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The uncountable case",
+   "pdf_page": 1046,
+   "printed_page": "1076"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The case α = ω⁺ with MA + ¬CH",
+   "pdf_page": 1050,
+   "printed_page": "1080"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Pelczynski's Conjecture",
+   "pdf_page": 1053,
+   "printed_page": "1083"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The Kunen-Haydon-Talagrand example",
+   "pdf_page": 1056,
+   "printed_page": "1086"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Corson-compact spaces and subclasses--Applications to Banach spaces",
+   "pdf_page": 1069,
+   "printed_page": "1099"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Gul'ko's Theorem",
+   "pdf_page": 1072,
+   "printed_page": "1102"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The Amir-Lindenstrauss Theorem and other consequences",
+   "pdf_page": 1079,
+   "printed_page": "1109"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Gul'ko-compact spaces and ccc",
+   "pdf_page": 1082,
+   "printed_page": "1112"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Examples",
+   "pdf_page": 1086,
+   "printed_page": "1116"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Kunen's example of an S-space and Banach spaces",
+   "pdf_page": 1093,
+   "printed_page": "1123"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Fixed points of contractions in weakly compact convex subsets of Banach spaces",
+   "pdf_page": 1099,
+   "printed_page": "1129"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The compactness property",
+   "pdf_page": 1104,
+   "printed_page": "1134"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 1108,
+   "printed_page": "1138"
+  },
+  {
+   "level": 1,
+   "number": "24",
+   "title": "Topological Groups",
+   "pdf_page": 1113,
+   "printed_page": "1143"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction: Seven major results",
+   "pdf_page": 1114,
+   "printed_page": "1145"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Topological pathology (upper bounds)",
+   "pdf_page": 1127,
+   "printed_page": "1158"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Cardinal invariants",
+   "pdf_page": 1132,
+   "printed_page": "1163"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Measurability conditions and the group Hom(G, T)",
+   "pdf_page": 1141,
+   "printed_page": "1172"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Topological groups with special topological properties",
+   "pdf_page": 1159,
+   "printed_page": "1190"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Pseudocompact topological groups",
+   "pdf_page": 1171,
+   "printed_page": "1202"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Dense subgroups with special properties",
+   "pdf_page": 1182,
+   "printed_page": "1213"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Products of topological groups",
+   "pdf_page": 1189,
+   "printed_page": "1220"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Topologizing a group",
+   "pdf_page": 1195,
+   "printed_page": "1226"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Not all homogeneous spaces are topological groups",
+   "pdf_page": 1212,
+   "printed_page": "1243"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Concluding remarks and acknowledgements",
+   "pdf_page": 1216,
+   "printed_page": "1247"
+  },
+  {
+   "level": 3,
+   "number": "11.1",
+   "title": "Discontinuous characters and closed subgroups",
+   "pdf_page": 1216,
+   "printed_page": "1247"
+  },
+  {
+   "level": 3,
+   "number": "11.2",
+   "title": "Locally compact topologies",
+   "pdf_page": 1216,
+   "printed_page": "1247"
+  },
+  {
+   "level": 3,
+   "number": "11.3",
+   "title": "Unique compact topologies",
+   "pdf_page": 1217,
+   "printed_page": "1248"
+  },
+  {
+   "level": 3,
+   "number": "11.4",
+   "title": "Minimal topological groups",
+   "pdf_page": 1217,
+   "printed_page": "1248"
+  },
+  {
+   "level": 3,
+   "number": "11.5",
+   "title": "Groups of homeomorphisms",
+   "pdf_page": 1218,
+   "printed_page": "1249"
+  },
+  {
+   "level": 3,
+   "number": "11.6",
+   "title": "Weaker structures",
+   "pdf_page": 1218,
+   "printed_page": "1249"
+  },
+  {
+   "level": 3,
+   "number": "11.7",
+   "title": "Other surveys",
+   "pdf_page": 1218,
+   "printed_page": "1249"
+  },
+  {
+   "level": 3,
+   "number": "11.8",
+   "title": "Acknowledgements",
+   "pdf_page": 1219,
+   "printed_page": "1250"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 1219,
+   "printed_page": "1250"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 1233,
+   "printed_page": "1265"
+  }
+ ]
+}

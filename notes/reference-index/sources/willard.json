@@ -1,0 +1,3386 @@
+{
+ "source_id": "willard",
+ "existing_id": true,
+ "title": "General Topology",
+ "authors": [
+  "Stephen Willard"
+ ],
+ "year": 2004,
+ "kind": "book",
+ "edition_note": "Dover reprint, first published 2004, unabridged republication of the Addison-Wesley edition of 1970",
+ "subject": "A graduate-level textbook developing the fundamentals of general topology, from set theory and metric spaces through compactness, metrization, connectedness, uniform spaces and function spaces.",
+ "file_key": "f85c4dc45",
+ "pages": 63,
+ "page_unit": "epub-unit",
+ "text_source": "e-book sections",
+ "text_quality": "good 9, partial 28",
+ "toc_pages": [],
+ "page_offset_note": "",
+ "page_offsets": [],
+ "overview": "Willard's General Topology is a graduate-level textbook (Dover reprint of the 1970 Addison-Wesley edition) that develops the fundamentals of general topology in 44 numbered sections grouped into ten chapters. It runs from naive set theory and metric spaces through topologies, bases, continuous maps, product and quotient spaces, nets and filters, separation axioms, countability, compactness, compactifications, paracompactness and metrization, to connectedness, continua, the Cantor set, the fundamental group, uniform and proximity spaces, and function spaces. It is written for a beginning graduate student or good undergraduate, and is most useful as a reference for standard theorems and counterexamples and for its large set of exercises, with a historical-notes section attributing results.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, copyright, contents, preface and prerequisite table",
+   "first_pdf_page": 1,
+   "last_pdf_page": 5,
+   "summary": "Title and copyright pages, the table of contents, the preface explaining the numbering and notation conventions, and a table of prerequisites for selected topics."
+  },
+  {
+   "number": "1",
+   "title": "Set Theory and Metric Spaces",
+   "first_pdf_page": 6,
+   "last_pdf_page": 8,
+   "summary": "Naive set theory, functions, relations, orders, lattices, cardinal numbers and countability, followed by the basic definitions of metric spaces (Section 2)."
+  },
+  {
+   "number": "2",
+   "title": "Topological Spaces",
+   "first_pdf_page": 9,
+   "last_pdf_page": 12,
+   "summary": "Topologies defined by open sets, closed sets, closure and interior (Section 3), neighbourhoods and the Sorgenfrey and Moore planes (Section 4), and bases and subbases with second countable and separable spaces (Section 5)."
+  },
+  {
+   "number": "3",
+   "title": "New Spaces from Old",
+   "first_pdf_page": 13,
+   "last_pdf_page": 17,
+   "summary": "Subspaces and ordered spaces (Section 6), continuous functions, homeomorphisms and semicontinuous maps (Section 7), quotient spaces (Section 9)."
+  },
+  {
+   "number": "4",
+   "title": "Convergence",
+   "first_pdf_page": 18,
+   "last_pdf_page": 21,
+   "summary": "Sequential convergence and its inadequacy (Section 10), then nets (Section 11) and filters with ultrafilters and the translation between nets and filters (Section 12)."
+  },
+  {
+   "number": "5",
+   "title": "Separation and Countability",
+   "first_pdf_page": 22,
+   "last_pdf_page": 26,
+   "summary": "The T0, T1 and Hausdorff axioms (Section 13), regularity, complete regularity and Tychonoff spaces (Section 14), normal spaces with Urysohn's lemma and Tietze's theorem (Section 15), and countability properties including Lindelof and separable spaces (Section 16)."
+  },
+  {
+   "number": "6",
+   "title": "Compactness",
+   "first_pdf_page": 27,
+   "last_pdf_page": 32,
+   "summary": "Compact spaces and their variants (Section 17), locally compact spaces (Section 18), compactifications including the one-point and Stone-Cech compactifications (Section 19), paracompact spaces (Section 20) and products of normal spaces (Section 21)."
+  },
+  {
+   "number": "7",
+   "title": "Metrizable Spaces",
+   "first_pdf_page": 33,
+   "last_pdf_page": 37,
+   "summary": "Equivalent and bounded metrics, perfect normality and metric-absolute retracts (Section 22), metrization theorems including Urysohn's and the general metrization theorem (Section 23), and complete metric spaces and the Baire category theorem (Sections 24 and 25)."
+  },
+  {
+   "number": "8",
+   "title": "Connectedness",
+   "first_pdf_page": 38,
+   "last_pdf_page": 47,
+   "summary": "Connected and pathwise connected spaces and local connectedness (Sections 26 and 27), continua (Section 28), totally disconnected spaces and the Cantor set (Sections 29 and 30), Peano spaces (Section 31), homotopy and the fundamental group, with the fixed-point theorem for the plane (Sections 32 to 34)."
+  },
+  {
+   "number": "9",
+   "title": "Uniform Spaces",
+   "first_pdf_page": 48,
+   "last_pdf_page": 55,
+   "summary": "Diagonal and covering uniformities and their topologies (Sections 35 and 36), uniform subspaces, products and metrization (Sections 37 and 38), completeness and completion (Section 39) and proximity spaces (Sections 40 and 41)."
+  },
+  {
+   "number": "10",
+   "title": "Function Spaces",
+   "first_pdf_page": 56,
+   "last_pdf_page": 59,
+   "summary": "Pointwise and uniform convergence (Section 42), the compact-open topology, Ascoli's theorem and the Stone-Weierstrass theorem with its noncompact variants (Sections 43 and 44)."
+  },
+  {
+   "number": "",
+   "title": "Historical Notes",
+   "first_pdf_page": 60,
+   "last_pdf_page": 60,
+   "summary": "Attributions of the book's definitions, examples, theorems and open questions to their originators, section by section, with set-theoretic background."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 61,
+   "last_pdf_page": 61,
+   "summary": "Lists of elementary and advanced books, expository articles, collections of papers and the references cited in the text."
+  },
+  {
+   "number": "",
+   "title": "Index",
+   "first_pdf_page": 62,
+   "last_pdf_page": 63,
+   "summary": "Subject index of terms and sub-entries; it states no definitions or results."
+  }
+ ],
+ "conventions": [
+  "Numbering: definitions, examples and theorems are numbered consecutively within each section, so 25.3 is the third numbered item in Section 25; in Section 1 the numbers 1.1, 1.2, ... denote subsections. A bare theorem number without the word 'theorem' may refer to a remark after the proof.",
+  "'iff' abbreviates 'if and only if'; in 'P iff Q', 'necessity' means 'if P then Q' and 'sufficiency' means 'P if Q'.",
+  "Set theory is naive, with the proviso that no aggregate that would be an element of itself is a set; the intuitive set theory is based on Zermelo-Fraenkel set theory, and the ordinals are approached postulationally.",
+  "N denotes the positive integers, and the cardinal number n is identified with the set {0, ..., n-1}. I denotes [0,1]; a cube is any product of closed bounded intervals.",
+  "The standard sets R, R^n, I, Q, P and S^n carry their usual structure (metric, topology, uniformity or proximity) unless the contrary is noted.",
+  "Whenever the continuum hypothesis or its negation is assumed this is pointed out, and proofs avoid it where possible. The axiom of choice is mentioned wherever it is used.",
+  "Open set, closed set and continuity are defined for metric spaces and then applied to pseudometric spaces. Unless stated otherwise, a topology on a subset of R^n is the usual topology.",
+  "Any topology on a subset of a topological space that is not explicitly described is the relative topology. Neighbourhoods are not assumed to be open unless described as such.",
+  "A product of topological spaces always carries the product (Tychonoff) topology. The ordinal space Omega carries the order topology.",
+  "Separation names (Chapter 5, Section 14 onward): regularity and complete regularity are defined without T1; T3 means regular T1; Tychonoff means completely regular T1; T4 means normal T1; normality alone does not include T1. Other sources vary, so the reader must check each source's convention.",
+  "Omega_0 denotes the set of ordinals less than the first uncountable ordinal omega_1.",
+  "Paracompact spaces are required to be Hausdorff (Definition 20.6); some writers omit this.",
+  "All spaces are assumed to be Hausdorff in Section 22 (so that normality and T4 coincide there) and in the problem on H-closed spaces (17K); in 17P X and Y are compact Hausdorff.",
+  "Completely regular in Theorem 38.2 is used without any separation axiom: pseudometric spaces and the trivial topology count as completely regular.",
+  "Uniform spaces are automatically topological spaces; a uniformity means either a diagonal or a covering uniformity (Chapter 9). Proximities are assumed separated, and a topology on a proximity space is the one induced by the proximity.",
+  "Function spaces carry the compact-open topology (Section 43). C*(X) carries the uniform metric, and 'uniformly dense' means dense in the uniform metric.",
+  "Homeomorphic spaces are regarded as the same in the compactification problems; a compactification is written K containing X, identifying X with its image.",
+  "'Topologically complete' applies to arbitrary Tychonoff spaces; 'completely metrizable' is reserved for metrizable spaces. The Moore space definition (23.6) is stated to agree with the usual one.",
+  "Cut points and cuttings are considered in a connected T1-space (Section 28)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 4,
+   "text": "Definitions, examples and theorems are numbered consecutively within each section, so Theorem 25.3 is the third numbered item in Section 25; in Section 1 the numbers 1.1, 1.2, ... denote subsections instead."
+  },
+  {
+   "pdf_page": 4,
+   "text": "A bare theorem number without the word 'theorem' may point to a remark after the proof rather than to the statement itself."
+  },
+  {
+   "pdf_page": 4,
+   "text": "'iff' abbreviates 'if and only if'; in 'P iff Q', 'necessity' means 'if P then Q' and 'sufficiency' means 'P if Q'."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Naive set theory: no aggregate is regarded as a set if it would be an element of itself (avoids Russell's paradox)."
+  },
+  {
+   "pdf_page": 7,
+   "text": "N denotes the set of positive integers; the cardinal number n is identified with the set {0, ..., n-1}."
+  },
+  {
+   "pdf_page": 7,
+   "text": "The standard sets R, R^n, I, Q, P and S^n are assumed to carry their usual structure (metric, topology, uniformity or proximity) unless the contrary is noted."
+  },
+  {
+   "pdf_page": 7,
+   "text": "A - B denotes set difference even when B is not a subset of A."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Whenever the continuum hypothesis or its negation is assumed, this should be explicitly pointed out; proofs should avoid it where possible."
+  },
+  {
+   "pdf_page": 7,
+   "text": "The axiom of choice is customarily mentioned wherever it is used, though it is not needed for finite families."
+  },
+  {
+   "pdf_page": 8,
+   "text": "The definitions of open set, closed set and continuous function given for metric spaces are applied to pseudometric spaces as well."
+  },
+  {
+   "pdf_page": 8,
+   "text": "When a metric is fixed for a discussion, the ordered-pair notation (M, rho) may be dropped."
+  },
+  {
+   "pdf_page": 8,
+   "text": "U(x, eps) abbreviates U_rho(x, eps) when only one interpretation is possible."
+  },
+  {
+   "pdf_page": 10,
+   "text": "Unless stated otherwise, a topology on a subset of R^n is the usual topology."
+  },
+  {
+   "pdf_page": 11,
+   "text": "Neighbourhoods (nhoods) are not assumed to be open unless described as such."
+  },
+  {
+   "pdf_page": 14,
+   "text": "Any topology used on a subset of a topological space without being explicitly described is assumed to be the relative topology."
+  },
+  {
+   "pdf_page": 15,
+   "text": "In the norm conventions of the linear-operator exercise, the same symbol is used for the norms on X and Y, and the norm on R is the absolute value."
+  },
+  {
+   "pdf_page": 16,
+   "text": "Hereafter, a product of topological spaces is always assumed to carry the product (Tychonoff) topology."
+  },
+  {
+   "pdf_page": 19,
+   "text": "Whenever the ordinal space Ω is used as a topological space, the order topology on Ω is assumed."
+  },
+  {
+   "pdf_page": 24,
+   "text": "Regularity and complete regularity are defined without the T1 axiom; a T3-space is defined to be a regular T1-space."
+  },
+  {
+   "pdf_page": 24,
+   "text": "A Tychonoff space is defined to be a completely regular T1-space."
+  },
+  {
+   "pdf_page": 24,
+   "text": "I denotes the closed unit interval, and a cube is any product of closed bounded intervals."
+  },
+  {
+   "pdf_page": 25,
+   "text": "A normal T1-space is called a T4-space; the T4 name includes the T1 requirement, while normality alone does not."
+  },
+  {
+   "pdf_page": 25,
+   "text": "Usage of the names T3, Tychonoff and T4 versus regular, completely regular and normal varies in the literature (some include T1, some do not); the reader must check each source's convention."
+  },
+  {
+   "pdf_page": 28,
+   "text": "For the duration of the problem on H-closed spaces (17K), all spaces are Hausdorff."
+  },
+  {
+   "pdf_page": 28,
+   "text": "In 17P, X and Y are compact Hausdorff spaces and f is a continuous map of X onto Y."
+  },
+  {
+   "pdf_page": 30,
+   "text": "Homeomorphic spaces are regarded as the same; a compactification (K, h) is written K ⊇ X, identifying X with its image h(X)."
+  },
+  {
+   "pdf_page": 30,
+   "text": "Problem 19J: after the construction, X is identified with h(X), so that X ⊂ BX."
+  },
+  {
+   "pdf_page": 31,
+   "text": "A paracompact space is required to be Hausdorff (Definition 20.6); the text notes that some writers do not require this."
+  },
+  {
+   "pdf_page": 31,
+   "text": "Omega_0 denotes the set of ordinals less than the first uncountable ordinal omega_1."
+  },
+  {
+   "pdf_page": 32,
+   "text": "In this section, all spaces are assumed to be Hausdorff (so that normality and the T_4-axiom are equivalent here)."
+  },
+  {
+   "pdf_page": 41,
+   "text": "Cut points and cuttings are considered in a connected T1-space X (Definition 28.5 setting)."
+  },
+  {
+   "pdf_page": 49,
+   "text": "Any uniform space considered is automatically a topological space, and continuity of functions refers to the associated uniform topology."
+  },
+  {
+   "pdf_page": 50,
+   "text": "Hereafter a uniformity on X means either a diagonal uniformity on X or a covering uniformity on X."
+  },
+  {
+   "pdf_page": 52,
+   "text": "In Theorem 38.2, completely regular is used without any separation axiom: pseudometric spaces and the trivial topology count as completely regular, even though they need not be T0."
+  },
+  {
+   "pdf_page": 53,
+   "text": "In the proof of Theorem 39.11 the covering uniformity is assumed to be separating; the nonseparated case is said to follow the same argument with the metric identification omitted."
+  },
+  {
+   "pdf_page": 54,
+   "text": "It causes no real loss of generality to assume that proximities are separated (stated after Definition 40.1)."
+  },
+  {
+   "pdf_page": 54,
+   "text": "Whenever a topology on a proximity space is used, it is taken to be the topology induced by the proximity."
+  },
+  {
+   "pdf_page": 58,
+   "text": "All function spaces have the compact-open topology here (Section 43I)."
+  },
+  {
+   "pdf_page": 58,
+   "text": "All function spaces are to be given the compact-open topology (Section 43K)."
+  },
+  {
+   "pdf_page": 59,
+   "text": "C*(X) carries the uniform metric; by established custom, 'uniformly dense' means dense in the uniform metric."
+  },
+  {
+   "pdf_page": 60,
+   "text": "The intuitive set theory used in the book is based on Zermelo–Fraenkel set theory."
+  },
+  {
+   "pdf_page": 60,
+   "text": "The ordinals (1.19) are approached postulationally."
+  },
+  {
+   "pdf_page": 60,
+   "text": "For some authors 'topologically complete' means completely metrizable; the book lets 'topologically complete' apply to arbitrary Tychonoff spaces and reserves 'completely metrizable' for metrizable spaces."
+  },
+  {
+   "pdf_page": 60,
+   "text": "The book's definition of Moore space (23.6) is stated to be equivalent to the usual definition via the first three parts of Moore's axiom 1."
+  }
+ ],
+ "topics": [
+  "set theory and cardinal numbers",
+  "metric spaces",
+  "topologies, closure and interior",
+  "bases, subbases and countability",
+  "continuous functions and homeomorphisms",
+  "product and quotient spaces",
+  "nets and filters",
+  "separation axioms and regularity",
+  "normal spaces, Urysohn and Tietze",
+  "compactness and local compactness",
+  "compactifications (one-point, Stone-Cech, Wallman)",
+  "paracompactness and products of normal spaces",
+  "metrization theorems",
+  "complete metric spaces and Baire category",
+  "connectedness, continua and the Cantor set",
+  "fundamental group and fixed-point theorems",
+  "uniform spaces and proximity spaces",
+  "function spaces, Ascoli and Stone-Weierstrass"
+ ],
+ "caveats": [
+  "The text is extracted with unit markers rather than PDF page numbers, so the page numbers here are e-book unit numbers, not printed or PDF pages.",
+  "Mathematical symbols are partly lost in Section 1 and in the proofs there (image placeholders such as [img:i0003] stand for formulas), so the set-theory formulas in Chapter 1 cannot be quoted from this text.",
+  "The chunk for Sections 43-44 (units 58-59) is OCR-damaged in places; its prose is mostly legible but formulas and some problem statements may be garbled.",
+  "The outline labels the start of Chapter 2 with a second '2 Topological Spaces' heading at unit 9 and the metric-space section as '2 Metric spaces' at unit 8; the unit ranges here follow the chapter headings and the printed contents.",
+  "The historical notes (units 60) and the bibliography (units 61) are summarised from their headings and first lines only; the index (units 62-63) gives no page numbers in this extraction, so index entries cannot be checked against pages.",
+  "Many chunks were indexed as partial coverage, so exercise and problem items inside those ranges may be missing from the index; the outline's per-chunk status shows which."
+ ],
+ "notes": "front.txt carries unit markers (=== unit N ===), not PDF page markers, so no PDF page numbers can be given; the table of contents is in unit 3 of front.txt and the copyright page in unit 2. Printed title and authors are from the title and copyright units. The known-sources entry 'willard' (2004) is the same work, and the 2004 Dover edition is the year given.",
+ "item_counts": {
+  "axiom": 6,
+  "construction": 18,
+  "corollary": 32,
+  "definition": 376,
+  "example": 185,
+  "exercise": 435,
+  "lemma": 21,
+  "notation": 8,
+  "other": 31,
+  "problem": 275,
+  "proposition": 6,
+  "remark": 32,
+  "table": 1,
+  "theorem": 275
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 4,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Set Theory and Metric Spaces",
+   "pdf_page": 6,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Set theory",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Metric spaces",
+   "pdf_page": 8,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Topological Spaces",
+   "pdf_page": 9,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Fundamental concepts",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3A",
+   "title": "Examples of topologies",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3B",
+   "title": "Frontiers in the plane",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3C",
+   "title": "Complementation and closure",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3D",
+   "title": "Regularly open and regularly closed sets",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3E",
+   "title": "Metrizable spaces",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3F",
+   "title": "Unions of closed sets",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3G",
+   "title": "The lattice of topologies",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3H",
+   "title": "G_δ and F_σ sets",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3I",
+   "title": "Borel sets",
+   "pdf_page": 10,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Neighborhoods",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4A",
+   "title": "The Sorgenfrey line",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4B",
+   "title": "The Moore plane",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4C",
+   "title": "The slotted plane",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4D",
+   "title": "The looped line",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4E",
+   "title": "Topologies from nhoods",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4F",
+   "title": "Spaces of functions",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4G",
+   "title": "Nowhere dense sets",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Bases and subbases",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5A",
+   "title": "Examples of subbases",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5B",
+   "title": "Examples of bases",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5C",
+   "title": "The scattered line",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5D",
+   "title": "No axioms for subbase",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5E",
+   "title": "Bases for the closed sets",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5F",
+   "title": "Second countable and separable spaces",
+   "pdf_page": 12,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "New Spaces from Old",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Subspaces",
+   "pdf_page": 14,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "6A",
+   "title": "Examples of subspaces",
+   "pdf_page": 14,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "6B",
+   "title": "Subspaces of separable spaces",
+   "pdf_page": 14,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "6C",
+   "title": "Subspaces of metrizable spaces",
+   "pdf_page": 14,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "6D",
+   "title": "Ordered spaces",
+   "pdf_page": 14,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Continuous functions",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7A",
+   "title": "Characterization of spaces using functions",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7B",
+   "title": "No Cantor-Bernstein theorem for topological spaces",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7C",
+   "title": "Functions agreeing on a dense subset",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7D",
+   "title": "Sufficient conditions for continuity",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7E",
+   "title": "Range immaterial",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7F",
+   "title": "Functions to and from the plane",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7G",
+   "title": "Homeomorphisms within the line",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7H",
+   "title": "Disjoint homeomorphisms",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7I",
+   "title": "Topological properties",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7J",
+   "title": "Retracts",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7K",
+   "title": "Semicontinuous functions",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7L",
+   "title": "Linear operators and linear functionals",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7M",
+   "title": "C(X) and C*(X)",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "7N",
+   "title": "The group of homeomorphisms",
+   "pdf_page": 15,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Product spaces, weak topologies",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8A",
+   "title": "Projection maps",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8B",
+   "title": "Separating points from closed sets",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8C",
+   "title": "Products are associative and commutative",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8D",
+   "title": "Closure and interior in products",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8E",
+   "title": "Miscellaneous facts about product spaces",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8F",
+   "title": "Products and the axiom of choice",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8G",
+   "title": "The box topology",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8H",
+   "title": "Weak topologies on subspaces",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8I",
+   "title": "Weak topologies and the lattice of topologies",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8J",
+   "title": "Homeomorphic products",
+   "pdf_page": 16,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Quotient spaces",
+   "pdf_page": 17,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Convergence",
+   "pdf_page": 18,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Inadequacy of sequences",
+   "pdf_page": 19,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Nets",
+   "pdf_page": 20,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "11A",
+   "title": "Examples of net convergence",
+   "pdf_page": 20,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "11B",
+   "title": "Subnets and cluster points",
+   "pdf_page": 20,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "11C",
+   "title": "Cluster points in products",
+   "pdf_page": 20,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "11D",
+   "title": "Nets describe topologies",
+   "pdf_page": 20,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Filters",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12A",
+   "title": "Examples of filter convergence",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12B",
+   "title": "Ultrafilters: lattices of filters",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12C",
+   "title": "Ultrafilters: uniqueness",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12D",
+   "title": "Nets and filters: the translation process",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12E",
+   "title": "P-filters",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12F",
+   "title": "Mappings of P-filters",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "12G",
+   "title": "Open ultrafilters",
+   "pdf_page": 21,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Separation and Countability",
+   "pdf_page": 22,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "The separation axioms",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13A",
+   "title": "Examples",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13B",
+   "title": "T0- and T1-spaces",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13C",
+   "title": "The T0-identification",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13D",
+   "title": "The Zariski topology",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13E",
+   "title": "Accumulation points and condensation points",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13F",
+   "title": "Hausdorffness and the lattice of topologies",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13G",
+   "title": "Topological groups",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "13H",
+   "title": "Open images of Hausdorff spaces",
+   "pdf_page": 23,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Regularity and complete regularity",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14A",
+   "title": "Examples on regularity and complete regularity",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14B",
+   "title": "The double of a topological space",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14C",
+   "title": "Zero sets in completely regular spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14D",
+   "title": "Subsets of regular spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14E",
+   "title": "Semiregular spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14F",
+   "title": "Urysohn spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14G",
+   "title": "Completely Hausdorff spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "14H",
+   "title": "C*(X) for non-Tychonoff spaces",
+   "pdf_page": 24,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "15",
+   "title": "Normal spaces",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15A",
+   "title": "Examples on normality",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15B",
+   "title": "Completely normal spaces",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15C",
+   "title": "Perfectly normal spaces",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15D",
+   "title": "Retraction and extension",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15E",
+   "title": "C*-embedding: Urysohn's extension theorem",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15F",
+   "title": "Order topologies",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15G",
+   "title": "Extremally disconnected spaces",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15H",
+   "title": "Hahn-Banach theorem",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "15I",
+   "title": "Jones' lemma",
+   "pdf_page": 25,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "16",
+   "title": "Countability properties",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16A",
+   "title": "First countable spaces",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16B",
+   "title": "Second countable spaces",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16C",
+   "title": "The countable chain condition",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16D",
+   "title": "Lindelöf spaces",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16E",
+   "title": "Hereditarily Lindelöf spaces",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16F",
+   "title": "Cardinality and the countability axioms",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16G",
+   "title": "Separable spaces",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "16H",
+   "title": "Examples on countability properties",
+   "pdf_page": 26,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "Compactness",
+   "pdf_page": 27,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17",
+   "title": "Compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17A",
+   "title": "Examples on compactness",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17B",
+   "title": "Compact subsets",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17C",
+   "title": "Maximal compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17D",
+   "title": "z-filters in compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17E",
+   "title": "Compact ordered spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17F",
+   "title": "Countably compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17G",
+   "title": "Sequentially compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17H",
+   "title": "Realcompact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17I",
+   "title": "sigma-Compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17J",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "17K",
+   "title": "H-closed spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17L",
+   "title": "More on H-closed spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17M",
+   "title": "Minimal Hausdorff spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17N",
+   "title": "Hausdorffness of closed images",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17O",
+   "title": "The Tychonoff theorem is equivalent to the axiom of choice",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17P",
+   "title": "Onto maps of compact spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17Q",
+   "title": "Projective spaces",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17R",
+   "title": "Compact subsets of R",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17S",
+   "title": "The Alexander subbase theorem",
+   "pdf_page": 28,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "18",
+   "title": "Locally compact spaces",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18A",
+   "title": "Examples on local compactness",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18B",
+   "title": "Hilbert space",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18C",
+   "title": "Quotients of locally compact spaces",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18D",
+   "title": "Subsets and subgroups of topological groups",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18E",
+   "title": "Quotients and products of topological groups",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18F",
+   "title": "Character groups",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18G",
+   "title": "A regular space not completely regular",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18H",
+   "title": "Manifolds",
+   "pdf_page": 29,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "19",
+   "title": "Compactification",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19A",
+   "title": "The one-point compactification: construction",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19B",
+   "title": "The one-point compactification: examples",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19C",
+   "title": "Compactification in the plane",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19D",
+   "title": "Compactification of ordered spaces",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19E",
+   "title": "Exercise on topological equivalence",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19F",
+   "title": "The Tychonoff plank",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19G",
+   "title": "C*-embedding and βX",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19H",
+   "title": "Cardinality of βX",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19I",
+   "title": "β(X x X) ≠ βX x βX",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19J",
+   "title": "Filter description of βX",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19K",
+   "title": "Wallman compactification",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19L",
+   "title": "Wallman basis problem",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19M",
+   "title": "Wallman basis, continued",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19N",
+   "title": "H-closure",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "19O",
+   "title": "Realcompactification",
+   "pdf_page": 30,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "20",
+   "title": "Paracompactness",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20A",
+   "title": "Examples on paracompactness",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20B",
+   "title": "Barycentric and star refinement",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20C",
+   "title": "Partitions of unity",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20D",
+   "title": "Metacompact spaces",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20E",
+   "title": "Subspaces of paracompact spaces",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20F",
+   "title": "Products of paracompact spaces",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20G",
+   "title": "Continuous images of paracompact spaces",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "20H",
+   "title": "A separable, normal nonparacompact space",
+   "pdf_page": 31,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "21",
+   "title": "Products of normal spaces",
+   "pdf_page": 32,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "21A",
+   "title": "Countable paracompactness",
+   "pdf_page": 32,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "21B",
+   "title": "Semicontinuity in countably paracompact spaces",
+   "pdf_page": 32,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "21C",
+   "title": "Normality in infinite products",
+   "pdf_page": 32,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Metrizable Spaces",
+   "pdf_page": 33,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "22",
+   "title": "Metric spaces and metrizable spaces",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22A",
+   "title": "Results on metric spaces",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22B",
+   "title": "Perfect normality",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22C",
+   "title": "Linear topological spaces",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22D",
+   "title": "Metric-absolute retracts",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22E",
+   "title": "Extending metrics",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "22F",
+   "title": "Bounded metrics",
+   "pdf_page": 34,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "23",
+   "title": "Metrization",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23A",
+   "title": "Examples on metrizability",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23B",
+   "title": "Exercise on normal sequences and covers",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23C",
+   "title": "Metrizability of X*",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23D",
+   "title": "Metrizability of βX",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23E",
+   "title": "Urysohn's theorem",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23F",
+   "title": "Semimetrization",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23G",
+   "title": "Piecewise metrizability",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23H",
+   "title": "The nhood metrization theorem",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23I",
+   "title": "The general metrization theorem",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23J",
+   "title": "Frink's metrization theorem",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23K",
+   "title": "Metrizability of quotient spaces",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "23L",
+   "title": "Metrizability of continuous images",
+   "pdf_page": 35,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "24",
+   "title": "Complete metric spaces",
+   "pdf_page": 36,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "25",
+   "title": "The Baire theorem",
+   "pdf_page": 37,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Connectedness",
+   "pdf_page": 38,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "26",
+   "title": "Connected spaces",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26A",
+   "title": "Examples on connectedness",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26B",
+   "title": "Quasicomponents",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26C",
+   "title": "Cardinality of connected spaces",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26D",
+   "title": "Subspaces",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26E",
+   "title": "Nonhomeomorphism",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26F",
+   "title": "The Cantor set",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26G",
+   "title": "Connectedness in ordered spaces",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "26H",
+   "title": "Uses of connectedness",
+   "pdf_page": 39,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "27",
+   "title": "Pathwise and local connectedness",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27A",
+   "title": "The topologist's sine curve",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27B",
+   "title": "Combinations of pathwise connected spaces",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27C",
+   "title": "Pathwise connectification",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27D",
+   "title": "Path components",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27E",
+   "title": "Examples on local connectedness",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27F",
+   "title": "Combinations of locally connected spaces",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "27G",
+   "title": "Property S",
+   "pdf_page": 40,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "28",
+   "title": "Continua",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "28A",
+   "title": "Indecomposable continua",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "28B",
+   "title": "Order isomorphism",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "28C",
+   "title": "R as a product",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "28D",
+   "title": "Continua of convergence",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "28E",
+   "title": "Structure of continua",
+   "pdf_page": 41,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "29",
+   "title": "Totally disconnected spaces",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29A",
+   "title": "Examples on totally disconnected and 0-dimensional spaces",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29B",
+   "title": "The example of Knaster and Kuratowski",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29C",
+   "title": "Inverse limit spectra",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29D",
+   "title": "Totally disconnected compact Hausdorff spaces",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29E",
+   "title": "Connectedness in topological groups",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "29F",
+   "title": "Cantor spaces",
+   "pdf_page": 42,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "30",
+   "title": "The Cantor set",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30A",
+   "title": "Properties of C",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30B",
+   "title": "Perfect sets",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30C",
+   "title": "Open subsets of C",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30D",
+   "title": "βN versus C",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30E",
+   "title": "Scattered sets; the perfect kernel",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30F",
+   "title": "Homeomorphism and product spaces",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "30G",
+   "title": "Convex sets in R^{n}",
+   "pdf_page": 43,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "31",
+   "title": "Peano spaces",
+   "pdf_page": 44,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "31A",
+   "title": "Peano spaces",
+   "pdf_page": 44,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "31B",
+   "title": "Uniform local connectedness",
+   "pdf_page": 44,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "31C",
+   "title": "Subsets of Peano spaces",
+   "pdf_page": 44,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "31D",
+   "title": "Mapping the Cantor set",
+   "pdf_page": 44,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "32",
+   "title": "The homotopy relation",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32A",
+   "title": "Contractible spaces",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32B",
+   "title": "Relative homotopy",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32C",
+   "title": "Homotopy in subspaces and products",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32D",
+   "title": "Weak deformation retracts",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32E",
+   "title": "Deformation and retraction",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32F",
+   "title": "The homotopy extension property",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "32G",
+   "title": "Null-homotopic maps",
+   "pdf_page": 45,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "33",
+   "title": "The fundamental group",
+   "pdf_page": 46,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "33A",
+   "title": "The operation ∗",
+   "pdf_page": 46,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "33B",
+   "title": "Π1(X) for arcwise connected spaces",
+   "pdf_page": 46,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "33C",
+   "title": "Homotopy equivalence",
+   "pdf_page": 46,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "33D",
+   "title": "The higher homotopy groups",
+   "pdf_page": 46,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "34",
+   "title": "Π_1(S^1)",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "34A",
+   "title": "Application of the Brouwer fixed-point theorem",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "34B",
+   "title": "Examples of homotopy groups",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "34C",
+   "title": "Proper partitions",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "34D",
+   "title": "Retracts and the fixed-point property",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "34E",
+   "title": "The fundamental theorem of algebra",
+   "pdf_page": 47,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "Uniform Spaces",
+   "pdf_page": 48,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "35",
+   "title": "Diagonal uniformities",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35A",
+   "title": "Examples of uniformities",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35B",
+   "title": "More examples of uniformities",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35C",
+   "title": "Separation in uniform spaces",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35D",
+   "title": "Bases and subbases for uniformities",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35E",
+   "title": "Union and intersection of uniformities",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35F",
+   "title": "Uniformities on topological groups",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "35G",
+   "title": "Uniformities from different metrics",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "36",
+   "title": "Uniform covers",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36A",
+   "title": "Exercise on refinement",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36B",
+   "title": "Examples of covering uniformities",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36C",
+   "title": "Coverings give uniformities",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36D",
+   "title": "Bounded metrics",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36E",
+   "title": "The Hyperspace",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36F",
+   "title": "Normal families",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36G",
+   "title": "The lattice of uniformities",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "36H",
+   "title": "Fine uniformities; the diagonal case",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "37",
+   "title": "Uniform products and subspaces; weak uniformities",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37A",
+   "title": "Uniform subspaces",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37B",
+   "title": "Evaluation and the weak uniformity",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37C",
+   "title": "Sufficient conditions for uniform continuity",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37D",
+   "title": "Metric products and subspaces",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37E",
+   "title": "Uniform quotients",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "37F",
+   "title": "Inverse limits of uniform spaces",
+   "pdf_page": 51,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "38",
+   "title": "Uniformizability and uniform metrizability",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "38A",
+   "title": "Gage structures",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "38B",
+   "title": "Separation axioms in groups",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "38C",
+   "title": "Metrization of topological groups",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "38D",
+   "title": "Examples on metrization",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "38E",
+   "title": "Uniformizability and the fine uniformity",
+   "pdf_page": 52,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "39",
+   "title": "Complete uniform spaces; completion",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39A",
+   "title": "Cauchy nets and Cauchy sequences",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39B",
+   "title": "Completely uniformizable spaces",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39C",
+   "title": "Mapping properties of complete spaces",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39D",
+   "title": "Completeness of the hyperspace",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39E",
+   "title": "Homeomorphism does not imply uniform isomorphism",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39F",
+   "title": "Filters and completeness",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "39G",
+   "title": "Examples on completeness and completion",
+   "pdf_page": 53,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "40",
+   "title": "Proximity spaces",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40A",
+   "title": "Examples of proximities",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40B",
+   "title": "P-nhoods",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40C",
+   "title": "The proximity topology",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40D",
+   "title": "Proximizable topologies",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40E",
+   "title": "Subspace proximities",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "40F",
+   "title": "Product proximities",
+   "pdf_page": 54,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "41",
+   "title": "Compactness and proximities",
+   "pdf_page": 55,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Function Spaces",
+   "pdf_page": 56,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "42",
+   "title": "Pointwise convergence; uniform convergence",
+   "pdf_page": 57,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "43",
+   "title": "The compact-open topology and uniform convergence on compacta",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43A",
+   "title": "Sequence spaces and Ascoli's theorem",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43B",
+   "title": "Separation axioms",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43C",
+   "title": "Convergence in the uniformity of uniform convergence on compacta",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43D",
+   "title": "Continuity on compacta",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43E",
+   "title": "Arzela's theorem",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43F",
+   "title": "Joint continuity",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43G",
+   "title": "Metrizability of C(X)",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43H",
+   "title": "k-spaces",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43I",
+   "title": "The Exponential Law",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43J",
+   "title": "Homotopy and function spaces",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "43K",
+   "title": "The higher homotopy groups",
+   "pdf_page": 58,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "44",
+   "title": "The Stone-Weierstrass theorem",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "44A",
+   "title": "Stone-Weierstrass theorems for noncompact X: I",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "44B",
+   "title": "Stone-Weierstrass theorems for noncompact X: II",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "44C",
+   "title": "Stone-Weierstrass theorems for noncompact X: III",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "44D",
+   "title": "Stone-Weierstrass theorems for noncompact X: IV",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "44E",
+   "title": "Applications of the Weierstrass theorem",
+   "pdf_page": 59,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Historical Notes",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Section 1",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Section 2",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Section 3",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Section 4",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Section 5",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Section 6",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Section 7",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Section 8",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Section 9",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Section 10",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Section 11",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Section 12",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "Section 13",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Section 14",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "15",
+   "title": "Section 15",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "16",
+   "title": "Section 16",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "17",
+   "title": "Section 17",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "18",
+   "title": "Section 18",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "19",
+   "title": "Section 19",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "20",
+   "title": "Section 20",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "21",
+   "title": "Section 21",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Historical Notes (part 2)",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "22",
+   "title": "Section 22",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "23",
+   "title": "Section 23",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "24",
+   "title": "Section 24",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "25",
+   "title": "Section 25",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "26",
+   "title": "Section 26",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "27",
+   "title": "Section 27",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "28",
+   "title": "Section 28",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "29",
+   "title": "Section 29",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "30",
+   "title": "Section 30",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "31",
+   "title": "Section 31",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "32, 33",
+   "title": "Sections 32, 33",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "34",
+   "title": "Section 34",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "35",
+   "title": "Section 35",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "36",
+   "title": "Section 36",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "37",
+   "title": "Section 37",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "38",
+   "title": "Section 38",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "39",
+   "title": "Section 39",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical Notes (part 3)",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "40",
+   "title": "Section 40",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "41",
+   "title": "Section 41",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "42",
+   "title": "Section 42",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "43",
+   "title": "Section 43",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "44",
+   "title": "Section 44",
+   "pdf_page": 60,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Elementary books",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Advanced books",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Expository articles",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Collection of papers",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Bibliography (part 2)",
+   "pdf_page": 61,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index (part 1)",
+   "pdf_page": 62,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index (part 2)",
+   "pdf_page": 62,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index (part 3)",
+   "pdf_page": 62,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index (part 4)",
+   "pdf_page": 62,
+   "printed_page": ""
+  }
+ ],
+ "units": [
+  {
+   "unit": 1,
+   "name": "front-title"
+  },
+  {
+   "unit": 2,
+   "name": "Copyright"
+  },
+  {
+   "unit": 3,
+   "name": "Table of Contents"
+  },
+  {
+   "unit": 4,
+   "name": "Preface"
+  },
+  {
+   "unit": 5,
+   "name": "Topic"
+  },
+  {
+   "unit": 6,
+   "name": "Chapter 1: Set Theory and Metric Spaces"
+  },
+  {
+   "unit": 7,
+   "name": "1 Set theory"
+  },
+  {
+   "unit": 8,
+   "name": "2 Metric spaces"
+  },
+  {
+   "unit": 9,
+   "name": "Chapter 2: Topological Spaces"
+  },
+  {
+   "unit": 10,
+   "name": "3 Fundamental concepts"
+  },
+  {
+   "unit": 11,
+   "name": "4 Neighborhoods"
+  },
+  {
+   "unit": 12,
+   "name": "5 Bases and subbases"
+  },
+  {
+   "unit": 13,
+   "name": "Chapter 3: New Spaces from Old"
+  },
+  {
+   "unit": 14,
+   "name": "6 Subspaces"
+  },
+  {
+   "unit": 15,
+   "name": "7 Continuous functions"
+  },
+  {
+   "unit": 16,
+   "name": "8 Product spaces, weak topologies"
+  },
+  {
+   "unit": 17,
+   "name": "9 Quotient spaces"
+  },
+  {
+   "unit": 18,
+   "name": "Chapter 4: Convergence"
+  },
+  {
+   "unit": 19,
+   "name": "10 Inadequacy of sequences"
+  },
+  {
+   "unit": 20,
+   "name": "11 Nets"
+  },
+  {
+   "unit": 21,
+   "name": "12 Filters"
+  },
+  {
+   "unit": 22,
+   "name": "Chapter 5: Separation and Countability"
+  },
+  {
+   "unit": 23,
+   "name": "13 The separation axioms"
+  },
+  {
+   "unit": 24,
+   "name": "14 Regularity and complete regularity"
+  },
+  {
+   "unit": 25,
+   "name": "15 Normal spaces"
+  },
+  {
+   "unit": 26,
+   "name": "16 Countability properties"
+  },
+  {
+   "unit": 27,
+   "name": "Chapter 6: Compactness"
+  },
+  {
+   "unit": 28,
+   "name": "17 Compact spaces"
+  },
+  {
+   "unit": 29,
+   "name": "18 Locally compact spaces"
+  },
+  {
+   "unit": 30,
+   "name": "19 Compactification"
+  },
+  {
+   "unit": 31,
+   "name": "20 Paracompactness"
+  },
+  {
+   "unit": 32,
+   "name": "21 Products of normal spaces"
+  },
+  {
+   "unit": 33,
+   "name": "Chapter 7: Metrizable Spaces"
+  },
+  {
+   "unit": 34,
+   "name": "22 Metric spaces and metrizable spaces"
+  },
+  {
+   "unit": 35,
+   "name": "23 Metrization"
+  },
+  {
+   "unit": 36,
+   "name": "24 Complete metric spaces"
+  },
+  {
+   "unit": 37,
+   "name": "25 The Baire theorem"
+  },
+  {
+   "unit": 38,
+   "name": "Chapter 8: Connectedness"
+  },
+  {
+   "unit": 39,
+   "name": "26 Connected spaces"
+  },
+  {
+   "unit": 40,
+   "name": "27 Pathwise and local connectedness"
+  },
+  {
+   "unit": 41,
+   "name": "28 Continua"
+  },
+  {
+   "unit": 42,
+   "name": "29 Totally disconnected spaces"
+  },
+  {
+   "unit": 43,
+   "name": "30 The Cantor set"
+  },
+  {
+   "unit": 44,
+   "name": "31 Peano spaces"
+  },
+  {
+   "unit": 45,
+   "name": "32 The homotopy relation"
+  },
+  {
+   "unit": 46,
+   "name": "33 The fundamental group"
+  },
+  {
+   "unit": 47,
+   "name": "34 Π_{1}(S^{1})"
+  },
+  {
+   "unit": 48,
+   "name": "Chapter 9: Uniform Spaces"
+  },
+  {
+   "unit": 49,
+   "name": "35 Diagonal uniformities"
+  },
+  {
+   "unit": 50,
+   "name": "36 Uniform covers"
+  },
+  {
+   "unit": 51,
+   "name": "37 Uniform products and subspaces; weak uniformities"
+  },
+  {
+   "unit": 52,
+   "name": "38 Uniformizability and uniform metrizability"
+  },
+  {
+   "unit": 53,
+   "name": "39 Complete uniform spaces; completion"
+  },
+  {
+   "unit": 54,
+   "name": "40 Proximity spaces"
+  },
+  {
+   "unit": 55,
+   "name": "41 Compactness and proximities"
+  },
+  {
+   "unit": 56,
+   "name": "Chapter 10: Function Spaces"
+  },
+  {
+   "unit": 57,
+   "name": "42 Pointwise convergence; uniform convergence"
+  },
+  {
+   "unit": 58,
+   "name": "43 The compact-open topology and uniform convergence on compacta"
+  },
+  {
+   "unit": 59,
+   "name": "44 The Stone–Weierstrass theorem"
+  },
+  {
+   "unit": 60,
+   "name": "Historical Notes"
+  },
+  {
+   "unit": 61,
+   "name": "Bibliography"
+  },
+  {
+   "unit": 62,
+   "name": "Index"
+  },
+  {
+   "unit": 63,
+   "name": "1  The example referred to by Kelley in a footnote does not work."
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "source_id": "erdos-1940",
+ "existing_id": true,
+ "title": "THE DIMENSION OF THE RATIONAL POINTS IN HILBERT SPACE",
+ "authors": [
+  "Paul Erdős"
+ ],
+ "year": 1940,
+ "kind": "paper",
+ "edition_note": "Journal article as printed in Annals of Mathematics, Vol. 41, No. 4 (October 1940)",
+ "subject": "Shows that the rational points of Hilbert space, and related subsets, have dimension one, and derives from this a complete separable metric space whose dimension is not raised by taking its square.",
+ "file_key": "f38498a15",
+ "pages": 3,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 734 is PDF page 1; printed page 735 is PDF page 2; printed page 736 is PDF page 3",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 3,
+   "offset": 733,
+   "votes": 15
+  }
+ ],
+ "overview": "A three-page research article by Paul Erdős, published in the Annals of Mathematics in 1940. It shows that the set of points of Hilbert space with rational coordinates, and two related subsets, each have dimension one, and deduces from this a complete separable metric space X with dim X = dim (X x X) = 1. It is useful as a short, self-contained source for the dimension of rational-type subsets of Hilbert space and for the product problem in dimension theory. The argument is compact and proves each claim directly, so it reads at the level of a graduate course in dimension theory.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Introduction and statement of Theorem 1",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Defines Hilbert space H, the rational-point sets R, R_0 and R_1, states that dim R_0 = dim R_1 = dim R = 1, and derives the existence of a complete separable metric space X with dim X = dim (X x X) = 1."
+  },
+  {
+   "number": "",
+   "title": "Proof that dim R_0 > 0",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Shows that every point of R_0 lies on the boundary of some small open set, by building a sequence of natural numbers whose limit point lies in R_0 and on the boundary of the open set."
+  },
+  {
+   "number": "",
+   "title": "Proof that dim R < 1",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Shows that R x S has dimension zero, using open sets V_delta bounded by hyperplanes that miss R, and a Schwarz-inequality estimate that makes their diameters tend to zero."
+  }
+ ],
+ "conventions": [
+  "Hilbert space H is the space of real sequences (x_1, x_2, ...) with the sum of x_i^2 finite, with the usual distance.",
+  "The paper uses dim without defining it; the argument relies on the classical dimension theory of separable metric spaces, as in the works of Pontrjagin and Hurewicz that it cites in its footnotes.",
+  "R denotes the rational points of H, R_0 the points of the form (1/n_1, ..., 1/n_k, 0, 0, ...) with positive integers n_i, and R_1 = R_0 (the paper's own notation, not a standard one)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "Hilbert space H is the space of real sequences with square-summable coordinates, with the distance defined as usual."
+  }
+ ],
+ "topics": [
+  "rational points in hilbert space",
+  "covering dimension",
+  "dimension of subsets of hilbert space",
+  "product problem in dimension theory",
+  "separable complete metric spaces",
+  "boundary of open sets",
+  "unit sphere in hilbert space",
+  "schwarz inequality",
+  "dimension of products"
+ ],
+ "caveats": [
+  "The whole document is a single chunk with partial OCR. Many subscripts, superscripts and set symbols are garbled (for example the inclusion signs, the sequence M_k and the sums), so the displayed formulas in the proofs, including (3), (4) and (5), should be checked against the scan before being quoted.",
+  "The footnote markers and the statement heading 'THEOREM!' are OCR artefacts. The author's affiliation line at the end of page 3 is the only closing material.",
+  "The paper has no bibliography or index; its references are the footnotes on page 1 (to Pontrjagin and Hurewicz) and its author's note about the problem being proposed by Hurewicz.",
+  "The text does not state the definition of dim; a reader must supply it from the classical theory."
+ ],
+ "notes": "Identified from the journal header and title on PDF page 1 and the running heads on pages 2 and 3. No table of contents. The document is three pages of a single article.",
+ "item_counts": {
+  "definition": 6,
+  "other": 6,
+  "remark": 1,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "The dimension of the rational points in Hilbert space",
+   "pdf_page": 1,
+   "printed_page": "734"
+  }
+ ]
+}
