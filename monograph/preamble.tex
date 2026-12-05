@@ -37,6 +37,7 @@
 \definecolor{boxbg}{HTML}{F7F8FA}
 \definecolor{boxrule}{HTML}{B8C4D4}
 
+\usepackage{aliascnt}
 \usepackage[
   colorlinks=true,
   linkcolor=linknavy,
@@ -60,21 +61,36 @@
 \displaywidowpenalty=10000
 \emergencystretch=1.5em
 
-% Theorem environments (numbered within chapters)
+% Theorem environments (numbered within chapters; aliascnt ensures cleveref
+% resolves the exact environment name on both older and 2024+ LaTeX kernels)
+\newcommand{\newsharedtheorem}[2]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}%
+  \Crefname{#1}{#2}{#2s}%
+}
+
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\newsharedtheorem{proposition}{Proposition}
+\newsharedtheorem{lemma}{Lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
 
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{construction}[theorem]{Construction}
-\newtheorem{example}[theorem]{Example}
+\newsharedtheorem{definition}{Definition}
+\newsharedtheorem{construction}{Construction}
+\newsharedtheorem{example}{Example}
 
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{openproblem}[theorem]{Open Question}
+\newsharedtheorem{remark}{Remark}
+\newsharedtheorem{openproblem}{Open Question}
 
 % Highlighted summary / roadmap boxes
 \newtcolorbox{summarybox}[1][]{
