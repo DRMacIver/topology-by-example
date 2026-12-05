@@ -12,7 +12,7 @@ This item says that the empty set, whose existence the Axiom of Empty Set postul
 the Axiom of Extensionality already gives this. The formalization states the uniqueness as a claim about
 two arbitrary sets of `ZFSet.{u}` that have no members: they are equal. The Axiom of Extensionality is not
 taken as a hypothesis; its content holds in `ZFSet` by the glossary theorem `ZFAx.extensionality_holds`,
-and the proof will use Mathlib's extensionality for `ZFSet`. The existence part is not restated here.
+and the proof uses Mathlib's extensionality for `ZFSet` (`ZFSet.ext`). The existence part is not restated here.
 
 No claim of the item is deferred.
 
@@ -27,6 +27,8 @@ universe u
 /-- Halbeisen 3.S.empty_set_unique. Any two sets of `ZFSet.{u}` that have no members are equal. -/
 theorem empty_set_unique (x y : ZFSet.{u}) (hx : ∀ z : ZFSet.{u}, z ∉ x) (hy : ∀ z : ZFSet.{u}, z ∉ y) :
     x = y := by
-  sorry
+  -- Extensionality: two sets with the same members are equal. Neither set has a member, so for every `z`
+  -- both sides of the membership equivalence are false.
+  refine ZFSet.ext fun z => ⟨fun h => (hx z h).elim, fun h => (hy z h).elim⟩
 
 end Halbeisen

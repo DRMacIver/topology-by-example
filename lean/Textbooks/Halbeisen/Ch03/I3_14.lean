@@ -13,9 +13,9 @@ two sets have the same cardinality. The sets are subsets of two types `α` and `
 the cardinalities are Mathlib's `Cardinal.mk`, compared in `Cardinal.{u}` by `≤` and `=`. The book's
 order on cardinalities is the glossary's `CardLE`, which is equivalent to Mathlib's `≤` on the
 cardinals of the sets (`Halbeisen.cardLE_iff`); the statement uses Mathlib's order directly. The item
-is type level, so no set-level vocabulary is involved. The book's proof uses its Lemma 3.13, which is
-not assumed here, since the statement is a theorem of Mathlib. The proof is left to the proof stage and
-is not given in this file.
+is type level, so no set-level vocabulary is involved. The proof does not go through the book's Lemma
+3.13: the cardinals of the sets live in a linear order, which is antisymmetric, so the two inequalities
+give the equality directly.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -29,7 +29,7 @@ universe u
 and the cardinality of `B` is at most that of `A`, then `A` and `B` have the same cardinality. -/
 theorem cantor_bernstein {α β : Type u} (A : Set α) (B : Set β)
     (h₁ : Cardinal.mk A ≤ Cardinal.mk B) (h₂ : Cardinal.mk B ≤ Cardinal.mk A) :
-    Cardinal.mk A = Cardinal.mk B := by
-  sorry
+    Cardinal.mk A = Cardinal.mk B :=
+  le_antisymm h₁ h₂
 
 end Halbeisen

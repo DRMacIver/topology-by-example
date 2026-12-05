@@ -15,8 +15,9 @@ reading of the book's schemata fixed for this chapter), and the class of ordinal
 `omegaClass`, so "`α ∈ Ω`" is `α.IsOrdinal`. The statement is made on `ZFSet`, since it is about which
 sets are ordinal and which sets are members of an ordinal.
 
-The book derives this corollary from its Transfinite Induction Theorem (Theorem 3.4), which is not
-formalized here. The proof is left for the proof stage.
+The book derives this corollary from its Transfinite Induction Theorem (Theorem 3.4). Here the proof is
+carried out directly by well-founded induction on the membership relation of pure sets, which is
+well-founded and restricts to the ordinals, since the members of an ordinal are again ordinals.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -31,6 +32,10 @@ members of that ordinal, then it holds of every ordinal. -/
 theorem ordinal_induction (φ : ZFSet.{u} → Prop)
     (hstep : ∀ α ∈ omegaClass.{u}, (∀ β ∈ α, φ β) → φ α) :
     ∀ α ∈ omegaClass.{u}, φ α := by
-  sorry
+  intro α
+  refine ZFSet.mem_wf.induction (C := fun α => α ∈ omegaClass.{u} → φ α) α ?_
+  intro α ih hα
+  have hαO : α.IsOrdinal := hα
+  exact hstep α hα (fun β hβ => ih β hβ (show β.IsOrdinal from hαO.mem hβ))
 
 end Halbeisen

@@ -30,6 +30,8 @@ universe u
 is, its underlying ordinal is an initial ordinal. -/
 theorem cofinality_is_cardinal {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) :
     Ordinal.IsInitial (Ordinal.cof o).ord := by
-  sorry
+  -- The cofinality is a cardinal, and the ordinal of any cardinal is initial. The hypothesis that `o` is a
+  -- limit is not needed for this: the typing of `Ordinal.cof` already gives a cardinal for every ordinal.
+  exact (fun _ => Ordinal.isInitial_ord _) ho
 
 end Halbeisen

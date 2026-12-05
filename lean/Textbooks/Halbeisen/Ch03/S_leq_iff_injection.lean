@@ -27,6 +27,23 @@ universe u
 injective function from `A` into `B`. -/
 theorem cardLE_iff_exists_injective {α β : Type u} (A : Set α) (B : Set β) :
     CardLE A B ↔ ∃ f : A → B, Function.Injective f := by
-  sorry
+  constructor
+  · rintro ⟨B', hB', hAB⟩
+    -- A is equinumerous with a subset B' of B, so it is in bijection with B' and B' sits inside B.
+    obtain ⟨e⟩ := Cardinal.eq.1 hAB
+    refine ⟨fun a => ⟨(e a : β), hB' (e a).2⟩, ?_⟩
+    intro a b hab
+    apply e.injective
+    apply Subtype.ext
+    have hval := congrArg Subtype.val hab
+    exact hval
+  · rintro ⟨f, hf⟩
+    -- The values of f form a subset of B, and f is a bijection from A onto that subset.
+    have hf' : Function.Injective (fun a : A => ((f a : B) : β)) :=
+      fun a b hab => hf (Subtype.ext hab)
+    refine ⟨Set.range (fun a : A => ((f a : B) : β)), ?_, ?_⟩
+    · rintro _ ⟨a, rfl⟩
+      exact (f a).2
+    · exact Cardinal.mk_congr (Equiv.ofInjective _ hf')
 
 end Halbeisen

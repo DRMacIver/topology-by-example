@@ -25,6 +25,7 @@ namespace Halbeisen
 /-- Halbeisen 3.S.singleton_is_set. For every pure set `x` there is a set whose only member is `x`. -/
 theorem singleton_is_set (x : ZFSet.{u}) :
     ∃ s : ZFSet.{u}, ∀ y : ZFSet.{u}, y ∈ s ↔ y = x := by
-  sorry
+  refine ⟨({x, x} : ZFSet.{u}), fun y => ?_⟩
+  rw [ZFSet.mem_pair, or_self]
 
 end Halbeisen

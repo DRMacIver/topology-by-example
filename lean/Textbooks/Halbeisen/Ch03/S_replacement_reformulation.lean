@@ -30,6 +30,8 @@ universe u
 `F` on the members of `A` are all contained in some pure set. -/
 theorem image_contained_in_set (F : ZFSet.{u} → ZFSet.{u}) (A : ZFSet.{u}) :
     ∃ B : ZFSet.{u}, ∀ y : ZFSet.{u}, (∃ x ∈ A, F x = y) → y ∈ B := by
-  sorry
+  refine ⟨ZFSet.range (fun a : A => F a.1), fun y hy => ?_⟩
+  obtain ⟨x, hxA, hFx⟩ := hy
+  exact ZFSet.mem_range.2 ⟨⟨x, hxA⟩, hFx⟩
 
 end Halbeisen

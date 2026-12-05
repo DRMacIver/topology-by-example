@@ -27,13 +27,13 @@ universe u
 /-- Halbeisen 3.S.aleph_all_infinite. Every infinite cardinal `κ` equals `ω_α` (that is `Cardinal.aleph α`)
 for some ordinal `α`. -/
 theorem exists_aleph_eq_of_isInfiniteCardinal (κ : Cardinal.{u}) (hκ : IsInfiniteCardinal κ) :
-    ∃ α : Ordinal.{u}, κ = Cardinal.aleph α := by
-  sorry
+    ∃ α : Ordinal.{u}, κ = Cardinal.aleph α :=
+  (isAleph_iff κ).2 hκ
 
 /-- Halbeisen 3.S.aleph_all_infinite (converse inclusion of "is the class of all infinite cardinals").
 Every aleph `ω_α` is an infinite cardinal. -/
 theorem isInfiniteCardinal_aleph (α : Ordinal.{u}) :
-    IsInfiniteCardinal (Cardinal.aleph α) := by
-  sorry
+    IsInfiniteCardinal (Cardinal.aleph α) :=
+  (isAleph_iff _).1 ⟨α, rfl⟩
 
 end Halbeisen

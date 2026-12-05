@@ -43,6 +43,21 @@ noncomputable def separationSingletonFn (ψ : ZFSet.{u} → Prop) (z : ZFSet.{u}
 under the class function attached to `ψ` is the set of members of `x` satisfying `ψ`. -/
 theorem sUnion_range_separationSingletonFn_eq_sep (ψ : ZFSet.{u} → Prop) (x : ZFSet.{u}) :
     ZFSet.sUnion (ZFSet.range (fun y : x => separationSingletonFn ψ y.1)) = ZFSet.sep ψ x := by
-  sorry
+  -- An element of the union is an element of some image singleton `separationSingletonFn ψ i` with `i` a member
+  -- of `x`; that singleton is nonempty only when `ψ i` holds, and then it equals `{i}`. Conversely a member
+  -- `z` of `x` with `ψ z` is the element of the image coming from `z` itself.
+  ext z
+  simp only [ZFSet.mem_sUnion, ZFSet.mem_range, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨w, ⟨i, rfl⟩, hz⟩
+    unfold separationSingletonFn at hz
+    split_ifs at hz with h
+    · rw [ZFSet.mem_singleton] at hz
+      subst hz
+      exact ⟨i.2, h⟩
+    · exact absurd hz (ZFSet.notMem_empty z)
+  · rintro ⟨hx, hψ⟩
+    refine ⟨separationSingletonFn ψ z, ⟨⟨z, hx⟩, rfl⟩, ?_⟩
+    simp [separationSingletonFn, hψ]
 
 end Halbeisen

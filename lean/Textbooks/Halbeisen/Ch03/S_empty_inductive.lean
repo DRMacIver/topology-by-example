@@ -12,7 +12,7 @@ This item observes that the empty set is inductive in the sense of the book's de
 which asks that the successor of every member be a member. The empty set has no members, so the requirement
 holds vacuously. The formalization states the claim as a single theorem about `∅ : ZFSet.{u}`, using the
 glossary predicate `ZFSet.IsInductive`. The book labels the claim obvious and gives no proof; the proof here
-will be the vacuous one. The remark that the notion is only useful when some other inductive set exists is a
+is the vacuous one: a member of the empty set would have to exist, and none does. The remark that the notion is only useful when some other inductive set exists is a
 comment, not a claim, and is not formalized. No claim of the item is deferred.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
@@ -25,6 +25,7 @@ universe u
 
 /-- Halbeisen 3.S.empty_inductive. The empty set of pure sets is inductive. -/
 theorem empty_isInductive : ZFSet.IsInductive (∅ : ZFSet.{u}) := by
-  sorry
+  intro y hy
+  exact absurd hy (ZFSet.notMem_empty y)
 
 end Halbeisen

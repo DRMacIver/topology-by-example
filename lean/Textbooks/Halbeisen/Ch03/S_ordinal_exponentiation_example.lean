@@ -30,7 +30,7 @@ universe u
 
 /-- Halbeisen 3.S.ordinal_exponentiation_example. Raising the ordinal two to the power omega, in the sense
 of ordinal exponentiation, gives omega. -/
-theorem ordinal_two_pow_omega : (2 : Ordinal.{u}) ^ Ordinal.omega0.{u} = Ordinal.omega0.{u} := by
-  sorry
+theorem ordinal_two_pow_omega : (2 : Ordinal.{u}) ^ Ordinal.omega0.{u} = Ordinal.omega0.{u} :=
+  Ordinal.opow_omega0 one_lt_two (Ordinal.ofNat_lt_omega0 2)
 
 end Halbeisen

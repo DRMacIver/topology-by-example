@@ -28,45 +28,80 @@ namespace Halbeisen
 
 open Set
 
+/-- Pulling a strict linear order back along an injective map gives a linear ordering of the whole
+type. -/
+private theorem isLinearOrderingOn_univ_comap {α β : Type} [LinearOrder β] (f : α → β)
+    (hf : Function.Injective f) :
+    IsLinearOrderingOn (Set.univ : Set α) {p : α × α | f p.1 < f p.2} := by
+  refine ⟨fun x _ y _ => ?_, fun x _ => ?_, fun x _ y _ h1 h2 => ?_, fun x _ y _ z _ h1 h2 => ?_⟩
+  · rcases lt_trichotomy (f x) (f y) with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl (hf h))
+    · exact Or.inr (Or.inr h)
+  · exact lt_irrefl _
+  · exact lt_asymm h1 h2
+  · exact lt_trans h1 h2
+
+/-- An injection of a type into `ℕ` pulls the order of `ℕ` back to a well-ordering of the whole type. -/
+private theorem isWellOrderingOn_univ_comap_nat {α : Type} (f : α → ℕ) (hf : Function.Injective f) :
+    IsWellOrderingOn (Set.univ : Set α) {p : α × α | f p.1 < f p.2} := by
+  refine ⟨isLinearOrderingOn_univ_comap f hf, fun S _ hS => ?_⟩
+  obtain ⟨x, hx⟩ := hS
+  obtain ⟨_, ⟨y, hy, rfl⟩, hmin⟩ :=
+    WellFounded.has_min wellFounded_lt (f '' S) ⟨f x, x, hx, rfl⟩
+  refine ⟨y, hy, fun z hz hne => ?_⟩
+  have h1 : f y ≤ f z := not_lt.1 (fun h => hmin (f z) ⟨z, hz, rfl⟩ h)
+  exact lt_of_le_of_ne h1 (fun h => hne (hf h).symm)
+
 /-- Halbeisen 3.S.wellorder_q_r. The usual order of the rationals is a linear ordering of `ℚ`. -/
 theorem rat_lt_isLinearOrderingOn :
-    IsLinearOrderingOn (Set.univ : Set ℚ) {p : ℚ × ℚ | p.1 < p.2} := by
-  sorry
+    IsLinearOrderingOn (Set.univ : Set ℚ) {p : ℚ × ℚ | p.1 < p.2} :=
+  isLinearOrderingOn_univ_comap id Function.injective_id
 
 /-- Halbeisen 3.S.wellorder_q_r. The usual order of the reals is a linear ordering of `ℝ`. -/
 theorem real_lt_isLinearOrderingOn :
-    IsLinearOrderingOn (Set.univ : Set ℝ) {p : ℝ × ℝ | p.1 < p.2} := by
-  sorry
+    IsLinearOrderingOn (Set.univ : Set ℝ) {p : ℝ × ℝ | p.1 < p.2} :=
+  isLinearOrderingOn_univ_comap id Function.injective_id
 
 /-- Halbeisen 3.S.wellorder_q_r. Between any two rationals with the first smaller than the second there
 is a rational strictly between them. -/
-theorem rat_lt_dense : ∀ x y : ℚ, x < y → ∃ z : ℚ, x < z ∧ z < y := by
-  sorry
+theorem rat_lt_dense : ∀ x y : ℚ, x < y → ∃ z : ℚ, x < z ∧ z < y :=
+  fun _ _ h => exists_between h
 
 /-- Halbeisen 3.S.wellorder_q_r. Between any two reals with the first smaller than the second there is a
 real strictly between them. -/
-theorem real_lt_dense : ∀ x y : ℝ, x < y → ∃ z : ℝ, x < z ∧ z < y := by
-  sorry
+theorem real_lt_dense : ∀ x y : ℝ, x < y → ∃ z : ℝ, x < z ∧ z < y :=
+  fun _ _ h => exists_between h
 
 /-- Halbeisen 3.S.wellorder_q_r. The rationals are countable: there is a bijection between `ℚ` and `ℕ`,
 the natural numbers standing for `ω`. -/
-theorem rat_exists_bijection_nat : ∃ f : ℚ → ℕ, Function.Bijective f := by
-  sorry
+theorem rat_exists_bijection_nat : ∃ f : ℚ → ℕ, Function.Bijective f :=
+  ⟨Denumerable.eqv ℚ, (Denumerable.eqv ℚ).bijective⟩
 
 /-- Halbeisen 3.S.wellorder_q_r. Given any bijection `f` from `ℚ` to `ℕ`, the relation `q ≺ p` given by
 `f q < f p` is a well-ordering of `ℚ`. -/
 theorem rat_wellOrdering_of_bijection (f : ℚ → ℕ) (hf : Function.Bijective f) :
-    IsWellOrderingOn (Set.univ : Set ℚ) {p : ℚ × ℚ | f p.1 < f p.2} := by
-  sorry
+    IsWellOrderingOn (Set.univ : Set ℚ) {p : ℚ × ℚ | f p.1 < f p.2} :=
+  isWellOrderingOn_univ_comap_nat f hf.1
 
 /-- Halbeisen 3.S.wellorder_q_r. The usual order of the rationals is not a well-ordering of `ℚ`. -/
 theorem rat_lt_not_wellOrdering :
     ¬ IsWellOrderingOn (Set.univ : Set ℚ) {p : ℚ × ℚ | p.1 < p.2} := by
-  sorry
+  rintro ⟨-, hmin⟩
+  obtain ⟨x₀, -, h⟩ := hmin Set.univ (Set.subset_univ _) ⟨0, Set.mem_univ _⟩
+  have hlt : x₀ - 1 < x₀ := by linarith
+  have := h (x₀ - 1) (Set.mem_univ _) hlt.ne
+  have hc : x₀ < x₀ - 1 := this
+  linarith
 
 /-- Halbeisen 3.S.wellorder_q_r. The usual order of the reals is not a well-ordering of `ℝ`. -/
 theorem real_lt_not_wellOrdering :
     ¬ IsWellOrderingOn (Set.univ : Set ℝ) {p : ℝ × ℝ | p.1 < p.2} := by
-  sorry
+  rintro ⟨-, hmin⟩
+  obtain ⟨x₀, -, h⟩ := hmin Set.univ (Set.subset_univ _) ⟨0, Set.mem_univ _⟩
+  have hlt : x₀ - 1 < x₀ := by linarith
+  have := h (x₀ - 1) (Set.mem_univ _) hlt.ne
+  have hc : x₀ < x₀ - 1 := this
+  linarith
 
 end Halbeisen

@@ -26,9 +26,10 @@ namespace Halbeisen
 universe u
 
 /-- Halbeisen 3.S.ordered_pair_characteristic. For all sets `x, y, x', y'`, the ordered pairs `⟨x, y⟩` and
-`⟨x', y'⟩` are equal if and only if `x = x'` and `y = y'`. -/
+`⟨x', y'⟩` are equal if and only if `x = x'` and `y = y'`. The proof is Mathlib's `ZFSet.pair_inj`, which is
+exactly this biconditional for Kuratowski pairs. -/
 theorem ordered_pair_eq_iff_components (x y x' y' : ZFSet.{u}) :
     ZFSet.pair x y = ZFSet.pair x' y' ↔ x = x' ∧ y = y' := by
-  sorry
+  exact ZFSet.pair_inj
 
 end Halbeisen

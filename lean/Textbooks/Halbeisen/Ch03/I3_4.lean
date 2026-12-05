@@ -20,7 +20,9 @@ limit clause supplies, so the limit clause must be stated for `IsLimitOrdinal` a
 that excludes the empty set. The book's proof rests on its Theorem 3.2.(d), the well-foundedness of
 the ordinals; that is part of the glossary's set-level vocabulary and is not restated here.
 
-The item has no deferred parts. The proof is left for the proof stage.
+The item has no deferred parts. The proof is an induction along membership on pure sets: membership is
+well-founded, and each ordinal is either a successor, which reduces to its predecessor, or a limit ordinal,
+whose members are all ordinals already in the class.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -36,6 +38,20 @@ theorem transfinite_induction_class (C : ZFClass.{u}) (hC : C ⊆ omegaClass.{u}
     (hsucc : ∀ α ∈ C, ZFSet.succ α ∈ C)
     (hlim : ∀ α : ZFSet.{u}, IsLimitOrdinal α → (∀ β ∈ α, β ∈ C) → α ∈ C) :
     C = omegaClass.{u} := by
-  sorry
+  refine Set.Subset.antisymm hC ?_
+  have key : ∀ α : ZFSet.{u}, α.IsOrdinal → α ∈ C := by
+    intro α
+    refine ZFSet.mem_wf.induction (C := fun α => α.IsOrdinal → α ∈ C) α ?_
+    intro α ih hα
+    by_cases hsc : IsSuccessorOrdinal α
+    · obtain ⟨_, β, hβ, rfl⟩ := hsc
+      apply hsucc
+      have hmem : β ∈ ZFSet.succ β := by
+        rw [ZFSet.succ_eq_insert]
+        exact ZFSet.mem_insert_iff.2 (Or.inl rfl)
+      exact ih β hmem hβ
+    · exact hlim α ⟨hα, hsc⟩ fun β hβ => ih β hβ (hα.mem hβ)
+  intro α hα
+  exact key α hα
 
 end Halbeisen

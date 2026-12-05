@@ -14,7 +14,9 @@ products are Mathlib's `Cardinal.sum` and `Cardinal.prod`, and the families are 
 `I → Cardinal`. The book's assumption that `I` is non-empty is kept as an instance hypothesis
 `[Nonempty ι]`, which the glossary's cardinal sum and product do not require (the empty family
 would still satisfy the inequality, with sum `0` and product `1`). The statement is at the type level
-of the chapter. The item's proof is not formalized here.
+of the chapter. The proof is Mathlib's König inequality for indexed cardinal sums and products,
+which is the argument the book gives: an injection of the disjoint union into the product, and no
+surjection because a diagonal choice avoids every image.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -29,7 +31,7 @@ universe u
 `lam i`. -/
 theorem konig_jourdain_zermelo_sum_lt_prod {ι : Type u} [Nonempty ι]
     {κ lam : ι → Cardinal.{u}} (h : ∀ i, κ i < lam i) :
-    Cardinal.sum κ < Cardinal.prod lam := by
-  sorry
+    Cardinal.sum κ < Cardinal.prod lam :=
+  Cardinal.sum_lt_prod κ lam h
 
 end Halbeisen

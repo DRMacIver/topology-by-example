@@ -11,8 +11,9 @@ import Halbeisen.Glossary.Ch03
 For every cardinal `m`, the cardinal `2 ^ m` is strictly larger than `m`. The statement is about cardinal
 numbers, so it lives on Mathlib's `Cardinal.{u}` and uses Mathlib's cardinal exponentiation, as the glossary
 does for cardinal arithmetic. The book's cardinal `m` is quantified over all cardinals, with no restriction
-and no added hypothesis. The book's proof, which adapts the diagonal argument to power sets, is not formalized
-here. The statement corresponds to Mathlib's `Cardinal.cantor`, and the proof stage may use that result.
+and no added hypothesis. The proof is Mathlib's `Cardinal.cantor`, which is the diagonal argument for power sets:
+an injection of `m` into `2 ^ m` exists, and no map from `m` onto `2 ^ m` can be surjective, because the set of
+elements that are not in their own image escapes every image.
 
 Nothing is omitted: the item has no deferred parts.
 
@@ -25,7 +26,7 @@ universe u
 namespace Halbeisen
 
 /-- Halbeisen 3.18. For every cardinal `m`, the cardinal `2 ^ m` is strictly greater than `m`. -/
-theorem lt_two_pow_cardinal (m : Cardinal.{u}) : m < 2 ^ m := by
-  sorry
+theorem lt_two_pow_cardinal (m : Cardinal.{u}) : m < 2 ^ m :=
+  Cardinal.cantor m
 
 end Halbeisen

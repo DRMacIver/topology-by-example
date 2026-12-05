@@ -26,6 +26,20 @@ namespace Halbeisen
 /-- Halbeisen 3.0. An ordinal is either the empty set or contains the empty set as a member. -/
 theorem eq_empty_or_empty_mem_of_isOrdinal (α : ZFSet.{u}) (hα : α.IsOrdinal) :
     α = ∅ ∨ ∅ ∈ α := by
-  sorry
+  by_cases hα0 : α = ∅
+  · exact Or.inl hα0
+  · right
+    -- The set of elements of `α` is non-empty, so it has an `∈`-minimal element `z`.
+    have hne : ({y | y ∈ α} : Set ZFSet.{u}).Nonempty := by
+      obtain ⟨y, hy⟩ := (ZFSet.nonempty_def α).1 ((ZFSet.eq_empty_or_nonempty α).resolve_left hα0)
+      exact ⟨y, hy⟩
+    obtain ⟨z, hz, hmin⟩ := ZFSet.mem_wf.has_min {y | y ∈ α} hne
+    have hzα : z ∈ α := hz
+    by_cases hz0 : z = ∅
+    · exact hz0 ▸ hzα
+    · -- Otherwise `z` has an element `w`, which lies in `α` by transitivity and contradicts minimality.
+      obtain ⟨w, hw⟩ := (ZFSet.nonempty_def z).1 ((ZFSet.eq_empty_or_nonempty z).resolve_left hz0)
+      have hwα : w ∈ α := hα.isTransitive.mem_trans hw hzα
+      exact absurd hw (hmin w hwα)
 
 end Halbeisen

@@ -27,6 +27,7 @@ universe u
 /-- Halbeisen 3.29. For every infinite cardinal `κ`, the successor cardinal `κ⁺` is regular. -/
 theorem isRegularCardinal_succ_of_isInfiniteCardinal {κ : Cardinal.{u}}
     (hκ : IsInfiniteCardinal κ) : IsRegularCardinal (Order.succ κ) := by
-  sorry
+  have hc : Cardinal.aleph0 ≤ κ := (isInfiniteCardinal_iff κ).1 hκ
+  exact (isRegularCardinal_iff _).2 (Cardinal.isRegular_succ hc)
 
 end Halbeisen

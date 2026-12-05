@@ -24,6 +24,8 @@ namespace Halbeisen
 /-- Halbeisen 3.S.union_singleton. For every pure set `x`, the union of the one-element set `{x}` is `x`. -/
 theorem union_singleton_eq_self (x : ZFSet.{u}) :
     ZFSet.sUnion ({x} : ZFSet.{u}) = x := by
-  sorry
+  -- The members of the union are the members of the members of `{x}`, and the only member of `{x}` is `x`.
+  -- Mathlib has this as a single lemma, which is used directly.
+  exact ZFSet.sUnion_singleton
 
 end Halbeisen

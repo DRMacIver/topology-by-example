@@ -28,13 +28,17 @@ universe u
 /-- Halbeisen 3.S.cardinality_equivalence. Being joined by a bijection (having the same cardinality) is
 an equivalence relation on the subsets of a type. -/
 theorem cardinality_equal_equivalence_sets {α : Type u} :
-    Equivalence (fun A B : Set α => Nonempty (A ≃ B)) := by
-  sorry
+    Equivalence (fun A B : Set α => Nonempty (A ≃ B)) where
+  refl A := ⟨Equiv.refl A⟩
+  symm := fun ⟨e⟩ => ⟨e.symm⟩
+  trans := fun ⟨e⟩ ⟨f⟩ => ⟨e.trans f⟩
 
 /-- Halbeisen 3.S.cardinality_equivalence. Being joined by a bijection (having the same cardinality) is
 an equivalence relation on types, so in particular on sets lying in different types. -/
 theorem cardinality_equal_equivalence_types :
-    Equivalence (fun α β : Type u => Nonempty (α ≃ β)) := by
-  sorry
+    Equivalence (fun α β : Type u => Nonempty (α ≃ β)) where
+  refl α := ⟨Equiv.refl α⟩
+  symm := fun ⟨e⟩ => ⟨e.symm⟩
+  trans := fun ⟨e⟩ ⟨f⟩ => ⟨e.trans f⟩
 
 end Halbeisen

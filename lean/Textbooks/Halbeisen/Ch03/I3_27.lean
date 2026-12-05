@@ -32,18 +32,19 @@ universe u
 strictly larger than `κ`. -/
 theorem lt_pow_cof {κ : Cardinal.{u}} (hκ : IsInfiniteCardinal κ) :
     κ < κ ^ κ.ord.cof := by
-  sorry
+  exact Cardinal.lt_power_cof_ord ((isInfiniteCardinal_iff κ).1 hκ)
 
 /-- Halbeisen 3.27 (second claim). For an infinite cardinal `κ`, the cofinality of `2 ^ κ` is
 strictly larger than `κ`. -/
 theorem lt_cof_two_pow {κ : Cardinal.{u}} (hκ : IsInfiniteCardinal κ) :
     κ < ((2 : Cardinal.{u}) ^ κ).ord.cof := by
-  sorry
+  exact Cardinal.lt_cof_ord_power ((isInfiniteCardinal_iff κ).1 hκ) Cardinal.one_lt_two
 
 /-- Halbeisen 3.27 (in particular). The cofinality of the continuum `𝔠` is strictly larger than
 `ω = ℵ₀`. -/
 theorem aleph0_lt_cof_continuum :
     Cardinal.aleph0 < Cardinal.continuum.ord.cof := by
-  sorry
+  rw [← Cardinal.two_power_aleph0]
+  exact Cardinal.lt_cof_ord_power le_rfl Cardinal.one_lt_two
 
 end Halbeisen

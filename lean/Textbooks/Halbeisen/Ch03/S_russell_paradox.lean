@@ -28,11 +28,22 @@ universe u
 themselves. -/
 theorem not_exists_set_of_nonmembers :
     ¬ ∃ C : ZFSet.{u}, ∀ x : ZFSet.{u}, x ∈ C ↔ x ∉ x := by
-  sorry
+  rintro ⟨C, hC⟩
+  have h := hC C
+  have hnot : C ∉ C := fun hm => h.1 hm hm
+  exact hnot (h.2 hnot)
 
 /-- Halbeisen 3.S.russell_paradox. The class of good sets is not a set: the collection that the
 argument shows cannot be gathered into a set. -/
 theorem goodSets_not_isSet : ¬ IsSetClass.{u} (goodSets.{u}) := by
-  sorry
+  rintro ⟨x, hx⟩
+  have key : ∀ y : ZFSet.{u}, y ∈ x ↔ IsGood y := by
+    intro y
+    have h1 : y ∈ (x : ZFClass.{u}) ↔ y ∈ x := SetLike.mem_coe
+    rw [hx, mem_goodSets_iff] at h1
+    exact h1.symm
+  have hxx := key x
+  unfold IsGood at hxx
+  tauto
 
 end Halbeisen

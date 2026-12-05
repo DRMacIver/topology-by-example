@@ -29,33 +29,40 @@ universe u
 
 /-- Halbeisen 3.S.numerals_are_ordinals. The numeral `0` is the empty set. -/
 theorem numeral_zero_eq_empty : natSet.{u} 0 = ∅ := by
-  sorry
+  rw [natSet_zero]
 
 /-- Halbeisen 3.S.numerals_are_ordinals. The numeral `1` is the set whose only member is the empty
 set. -/
 theorem numeral_one_eq_singleton_empty : natSet.{u} 1 = ({∅} : ZFSet.{u}) := by
-  sorry
+  rw [natSet_succ, natSet_zero, ZFSet.succ_eq_insert]
+  rfl
 
 /-- Halbeisen 3.S.numerals_are_ordinals. The numeral `2` is the set with the empty set and the
 singleton of the empty set as its two members. -/
 theorem numeral_two_eq_pair_empty_singleton :
     natSet.{u} 2 = ({∅, {∅}} : ZFSet.{u}) := by
-  sorry
+  rw [natSet_succ, natSet_succ, natSet_zero, ZFSet.succ_eq_insert, ZFSet.succ_eq_insert]
+  ext y
+  simp [or_comm]
 
 /-- Halbeisen 3.S.numerals_are_ordinals. The numeral `3` is the set whose three members are the
 numerals `0`, `1` and `2`. -/
 theorem numeral_three_eq_triple :
     natSet.{u} 3 = ({∅, {∅}, {∅, {∅}}} : ZFSet.{u}) := by
-  sorry
+  rw [natSet_succ, numeral_two_eq_pair_empty_singleton, ZFSet.succ_eq_insert]
+  ext y
+  simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton]
+  tauto
 
 /-- Halbeisen 3.S.numerals_are_ordinals. Each numeral `n + 1` is the successor of the numeral `n`,
 namely `n ∪ {n}`. -/
 theorem numeral_succ_eq_succ (n : ℕ) :
     natSet.{u} (n + 1) = ZFSet.succ (natSet.{u} n) := by
-  sorry
+  rw [natSet_succ]
 
 /-- Halbeisen 3.S.numerals_are_ordinals. Every finite numeral, as a set, is an ordinal. -/
 theorem numeral_isOrdinal (n : ℕ) : (natSet.{u} n).IsOrdinal := by
-  sorry
+  unfold natSet
+  exact ZFSet.isOrdinal_toZFSet _
 
 end Halbeisen

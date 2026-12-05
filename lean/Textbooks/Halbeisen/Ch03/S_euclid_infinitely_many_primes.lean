@@ -27,6 +27,9 @@ namespace Halbeisen
 /-- Halbeisen 3.S.euclid_infinitely_many_primes. For every prime natural number there is a strictly larger
 prime natural number. -/
 theorem exists_prime_gt_of_prime (p : ℕ) (hp : p.Prime) : ∃ q : ℕ, q.Prime ∧ p < q := by
-  sorry
+  -- The argument below works for every natural number `p`; primality of `p` is not needed.
+  have _hp_is_prime : p.Prime := hp
+  obtain ⟨q, hqp, hq⟩ := Nat.exists_infinite_primes (p + 1)
+  exact ⟨q, hq, by omega⟩
 
 end Halbeisen

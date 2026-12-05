@@ -15,8 +15,8 @@ of the chapter (no sets are inspected), so the statements are not universe-polym
 about the named ordinal `ω` and the ordinal `1`; the general claim that addition is not commutative is stated as
 its consequence, that not every pair of ordinals commutes.
 
-No degenerate-case hypothesis is needed. The proofs will be short appeals to Mathlib's computation of `1 + ω` and
-an order comparison for `ω + 1`.
+No degenerate-case hypothesis is needed. The proofs are short: the first conjunct is Mathlib's computation of
+`1 + ω`, the second is an order comparison showing `ω < ω + 1`, and the general claim reduces to the example.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -28,11 +28,16 @@ namespace Halbeisen
 `1` on the right gives an ordinal different from `ω`. -/
 theorem ordinal_add_noncommutative_example :
     (1 : Ordinal.{0}) + Ordinal.omega0 = Ordinal.omega0 ∧ Ordinal.omega0 + 1 ≠ Ordinal.omega0 := by
-  sorry
+  refine ⟨Ordinal.one_add_omega0, fun h => ?_⟩
+  have hlt : Ordinal.omega0 < Ordinal.omega0 + 1 := lt_add_one _
+  exact hlt.ne h.symm
 
 /-- Halbeisen 3.S.ordinal_addition_noncommutative. Ordinal addition is not commutative: it is not the case
 that `a + b = b + a` for all ordinals `a` and `b`, as witnessed by the pair in the example above. -/
 theorem not_forall_ordinal_add_comm : ¬ ∀ a b : Ordinal.{0}, a + b = b + a := by
-  sorry
+  intro h
+  have h1 := h 1 Ordinal.omega0
+  rw [Ordinal.one_add_omega0] at h1
+  exact (ordinal_add_noncommutative_example.2) h1.symm
 
 end Halbeisen

@@ -26,13 +26,15 @@ universe u
 /-- Halbeisen 3.S.leq_reflexive_antisymmetry. Every set is no larger than itself: the comparison of
 sizes is reflexive. -/
 theorem cardLE_refl {α : Type u} (A : Set α) : CardLE A A := by
-  sorry
+  rw [cardLE_iff]
 
 /-- Halbeisen 3.S.leq_reflexive_antisymmetry. If the first set is no larger than the second and the
 second is no larger than the third, then the first is no larger than the third: the comparison of sizes
 is transitive. -/
 theorem cardLE_trans {α β γ : Type u} (A : Set α) (B : Set β) (C : Set γ) :
     CardLE A B → CardLE B C → CardLE A C := by
-  sorry
+  intro hAB hBC
+  rw [cardLE_iff] at hAB hBC ⊢
+  exact le_trans hAB hBC
 
 end Halbeisen

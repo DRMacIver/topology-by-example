@@ -13,9 +13,9 @@ addition, and for all cardinals `κ`, `ν`, `μ` the three exponent laws `κ ^ (
 `κ ^ (μ * ν) = (κ ^ ν) ^ μ` and `(κ * ν) ^ μ = κ ^ μ * ν ^ μ` hold. The statements are about cardinal numbers, so
 they live on Mathlib's `Cardinal.{u}`, with Mathlib's cardinal addition, multiplication and exponentiation, which
 are the book's operations (defined there by disjoint union, Cartesian product and set of functions). Each claim is
-one theorem. The book's proof, which builds bijections between function spaces, is not formalized here. The
-statements are the Mathlib results `add_assoc`, `add_comm`, `mul_assoc`, `mul_comm`, `mul_add`, `power_add`,
-`power_mul` and `mul_power` for the commutative semiring `Cardinal.{u}`, and the proof stage may use them.
+one theorem. Each claim is proved by the corresponding Mathlib result for the commutative semiring `Cardinal.{u}`
+(`add_assoc`, `add_comm`, `mul_assoc`, `mul_comm`, `mul_add`, `power_add`, `power_mul` and `mul_power`), rather than by
+building the book's bijections between function spaces by hand.
 
 No item is omitted: the item has no deferred parts.
 
@@ -29,34 +29,34 @@ namespace Halbeisen
 
 /-- Halbeisen 3.24. Addition of cardinals is associative. -/
 theorem cardinal_add_assoc (κ ν μ : Cardinal.{u}) : κ + ν + μ = κ + (ν + μ) := by
-  sorry
+  exact add_assoc κ ν μ
 
 /-- Halbeisen 3.24. Addition of cardinals is commutative. -/
 theorem cardinal_add_comm (κ ν : Cardinal.{u}) : κ + ν = ν + κ := by
-  sorry
+  exact add_comm κ ν
 
 /-- Halbeisen 3.24. Multiplication of cardinals is associative. -/
 theorem cardinal_mul_assoc (κ ν μ : Cardinal.{u}) : κ * ν * μ = κ * (ν * μ) := by
-  sorry
+  exact mul_assoc κ ν μ
 
 /-- Halbeisen 3.24. Multiplication of cardinals is commutative. -/
 theorem cardinal_mul_comm (κ ν : Cardinal.{u}) : κ * ν = ν * κ := by
-  sorry
+  exact mul_comm κ ν
 
 /-- Halbeisen 3.24. Multiplication of cardinals distributes over addition: `κ · (ν + μ) = κ · ν + κ · μ`. -/
 theorem cardinal_mul_add_distrib (κ ν μ : Cardinal.{u}) : κ * (ν + μ) = κ * ν + κ * μ := by
-  sorry
+  exact mul_add κ ν μ
 
 /-- Halbeisen 3.24. For cardinals `κ`, `ν`, `μ`, the power `κ ^ (ν + μ)` equals `κ ^ ν · κ ^ μ`. -/
 theorem cardinal_power_add (κ ν μ : Cardinal.{u}) : κ ^ (ν + μ) = κ ^ ν * κ ^ μ := by
-  sorry
+  exact Cardinal.power_add κ ν μ
 
 /-- Halbeisen 3.24. For cardinals `κ`, `ν`, `μ`, the power `κ ^ (μ · ν)` equals `(κ ^ ν) ^ μ`. -/
 theorem cardinal_power_mul (κ ν μ : Cardinal.{u}) : κ ^ (μ * ν) = (κ ^ ν) ^ μ := by
-  sorry
+  rw [mul_comm μ ν, Cardinal.power_mul]
 
 /-- Halbeisen 3.24. For cardinals `κ`, `ν`, `μ`, the power `(κ · ν) ^ μ` equals `κ ^ μ · ν ^ μ`. -/
 theorem cardinal_mul_power (κ ν μ : Cardinal.{u}) : (κ * ν) ^ μ = κ ^ μ * ν ^ μ := by
-  sorry
+  exact Cardinal.mul_power
 
 end Halbeisen

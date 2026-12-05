@@ -29,6 +29,7 @@ universe u
 is an infinite limit ordinal: it is at least `ω` and is a non-zero limit. -/
 theorem infinite_cardinal_ord_infinite_limit {κ : Cardinal.{u}} (hκ : IsInfiniteCardinal κ) :
     Ordinal.omega0 ≤ κ.ord ∧ Order.IsSuccLimit κ.ord := by
-  sorry
+  have hle : Cardinal.aleph0 ≤ κ := (isInfiniteCardinal_iff κ).1 hκ
+  exact ⟨Cardinal.omega0_le_ord.2 hle, Cardinal.isSuccLimit_ord hle⟩
 
 end Halbeisen

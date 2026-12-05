@@ -28,22 +28,27 @@ universe u
 equals the cofinality of `o`. -/
 theorem cofinality_aleph_eq_cofinality_index {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) :
     (Cardinal.aleph o).ord.cof = o.cof := by
-  sorry
+  rw [Cardinal.ord_aleph]
+  exact Ordinal.cof_omega ho
 
 /-- Halbeisen 3.S.cofinality_of_alephs (example). The cofinality of `ω_ω` is `ω`. -/
 theorem cofinality_aleph_omega :
-    (Cardinal.aleph (Ordinal.omega0 : Ordinal.{0})).ord.cof = Cardinal.aleph0 := by
-  sorry
+    (Cardinal.aleph (Ordinal.omega0 : Ordinal.{0})).ord.cof = Cardinal.aleph0 :=
+  (cofinality_aleph_eq_cofinality_index Ordinal.isSuccLimit_omega0).trans Ordinal.cof_omega0
 
 /-- Halbeisen 3.S.cofinality_of_alephs (example). The cofinality of `ω_{ω+ω}` is `ω`. -/
 theorem cofinality_aleph_omega_add_omega :
-    (Cardinal.aleph ((Ordinal.omega0 : Ordinal.{0}) + Ordinal.omega0)).ord.cof = Cardinal.aleph0 := by
-  sorry
+    (Cardinal.aleph ((Ordinal.omega0 : Ordinal.{0}) + Ordinal.omega0)).ord.cof = Cardinal.aleph0 :=
+  (cofinality_aleph_eq_cofinality_index
+    (Ordinal.isSuccLimit_add _ Ordinal.isSuccLimit_omega0)).trans
+    ((Ordinal.cof_add _ Ordinal.omega0_ne_zero).trans Ordinal.cof_omega0)
 
 /-- Halbeisen 3.S.cofinality_of_alephs (example). The cofinality of `ω_{ω_{ω_ω}}` is `ω`. -/
 theorem cofinality_aleph_omega_iterated :
     (Cardinal.aleph (Ordinal.omega (Ordinal.omega (Ordinal.omega0 : Ordinal.{0})))).ord.cof =
-      Cardinal.aleph0 := by
-  sorry
+      Cardinal.aleph0 :=
+  (cofinality_aleph_eq_cofinality_index (Cardinal.isSuccLimit_omega _)).trans
+    ((Ordinal.cof_omega (Cardinal.isSuccLimit_omega _)).trans
+      ((Ordinal.cof_omega Ordinal.isSuccLimit_omega0).trans Ordinal.cof_omega0))
 
 end Halbeisen

@@ -11,8 +11,13 @@ import Halbeisen.Glossary.Ch03
 Halbeisen 3.15. The set of real numbers and the power set of the natural numbers have the same
 cardinality. The real line is Lean's `ℝ` and the power set of `ω` is `Set ℕ`, with the cardinality of
 each taken as Mathlib's `Cardinal.mk`. The claim is a fact about types of cardinals, so it is stated at
-type level, with no hypothesis added. The book's proof, which goes through Cantor products and the
-Cantor–Bernstein theorem (3.14), is left to the proof stage.
+type level, with no hypothesis added.
+
+The proof does not follow the book's route through Cantor products and the Cantor–Bernstein theorem
+(3.14). It uses two Mathlib identities instead: the reals have cardinality the continuum, and the subsets
+of the naturals have cardinality the continuum as well, since the continuum is by definition the cardinality
+of the power set of the naturals. Both are stated in Mathlib's cardinal arithmetic, and the two are
+joined by transitivity of equality.
 
 The item has no deferred parts.
 
@@ -23,7 +28,7 @@ reviews it and is responsible for it.
 namespace Halbeisen
 
 /-- Halbeisen 3.15. The reals and the subsets of the naturals have the same cardinality. -/
-theorem mk_real_eq_mk_set_nat : Cardinal.mk ℝ = Cardinal.mk (Set ℕ) := by
-  sorry
+theorem mk_real_eq_mk_set_nat : Cardinal.mk ℝ = Cardinal.mk (Set ℕ) :=
+  Cardinal.mk_real.trans Cardinal.mk_set_nat.symm
 
 end Halbeisen

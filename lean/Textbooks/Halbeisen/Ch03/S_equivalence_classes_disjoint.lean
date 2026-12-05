@@ -18,8 +18,9 @@ Reading choice: the book's "either … or …" is stated here as an inclusive di
 in fact exclude each other, because each class contains its own point, but that stronger exclusive form is not
 the content of the item and is not stated.
 
-The item is a restatement of the glossary fact `equivClass_eq_or_disjoint`, so its proof will be an appeal to
-that lemma. The item's own proof is omitted as obvious in the book.
+The item is a restatement of the glossary fact `equivClass_eq_or_disjoint`, so its proof is an appeal to that
+lemma. The book omits its own proof as obvious; the glossary lemma supplies the argument: if `x ∼ y` the two
+classes coincide by transitivity and symmetry, and otherwise no element lies in both.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -33,7 +34,7 @@ universe u
 Then the class of `x` equals the class of `y`, or the two classes are disjoint. -/
 theorem equivalence_classes_eq_or_disjoint {α : Type u} {S : Set α} {R : Set (α × α)}
     (hR : IsEquivalenceOn S R) {x y : α} (hx : x ∈ S) (hy : y ∈ S) :
-    equivClass S R x = equivClass S R y ∨ Disjoint (equivClass S R x) (equivClass S R y) := by
-  sorry
+    equivClass S R x = equivClass S R y ∨ Disjoint (equivClass S R x) (equivClass S R y) :=
+  equivClass_eq_or_disjoint hR hx hy
 
 end Halbeisen

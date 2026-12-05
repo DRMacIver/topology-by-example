@@ -28,23 +28,32 @@ universe u
 
 /-- Halbeisen 3.S.pairing_examples_ordinals. The empty set is an ordinal. -/
 theorem pairing_examples_empty_isOrdinal : (∅ : ZFSet.{u}).IsOrdinal := by
-  sorry
+  exact ZFSet.isOrdinal_empty
 
 /-- Halbeisen 3.S.pairing_examples_ordinals. The set whose only member is the empty set is an
 ordinal. -/
 theorem pairing_examples_singleton_empty_isOrdinal : ({∅} : ZFSet.{u}).IsOrdinal := by
-  sorry
+  exact ZFSet.isOrdinal_succ ZFSet.isOrdinal_empty
 
 /-- Halbeisen 3.S.pairing_examples_ordinals. The set with the empty set and the singleton of the
 empty set as its two members is an ordinal. -/
 theorem pairing_examples_pair_empty_singleton_isOrdinal :
     ({∅, {∅}} : ZFSet.{u}).IsOrdinal := by
-  sorry
+  have h := ZFSet.isOrdinal_succ (pairing_examples_singleton_empty_isOrdinal)
+  convert h using 1
+  ext x
+  simp [or_comm]
 
 /-- Halbeisen 3.S.pairing_examples_ordinals. The set whose only member is the singleton of the empty
 set is not an ordinal. -/
 theorem pairing_examples_singleton_singleton_empty_not_isOrdinal :
     ¬ ({{∅}} : ZFSet.{u}).IsOrdinal := by
-  sorry
+  intro h
+  have hmem : ({∅} : ZFSet.{u}) ∈ ({{∅}} : ZFSet.{u}) := ZFSet.mem_singleton.2 rfl
+  have hsub : ∅ ∈ ({{∅}} : ZFSet.{u}) := h.isTransitive {∅} hmem (ZFSet.mem_singleton.2 rfl)
+  have e : (∅ : ZFSet.{u}) = {∅} := ZFSet.mem_singleton.1 hsub
+  have key : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.2 rfl
+  rw [← e] at key
+  exact ZFSet.notMem_empty _ key
 
 end Halbeisen

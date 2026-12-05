@@ -29,6 +29,7 @@ universe u
 
 /-- Halbeisen 3.S.empty_subset_of_every_set. The empty pure set is a subset of every pure set. -/
 theorem empty_subset_of_every_set : ∀ x : ZFSet.{u}, (∅ : ZFSet.{u}) ⊆ x := by
-  sorry
+  intro x
+  exact ZFSet.empty_subset x
 
 end Halbeisen
