@@ -1,0 +1,124 @@
+\chapter{Preface}
+\label{ch:preface}
+
+General topology has long been shaped by two complementary endeavours: proving
+implications that constrain what topological spaces can exist, and constructing
+counterexamples that show no further implications hold. Fifty years ago, Steen
+and Seebach's classic \emph{Counterexamples in Topology}~\cite{steen-seebach-2e}
+assembled over a hundred benchmark spaces together with comparative reference
+charts, transforming the subject's folklore into a portable atlas. In the last
+decade, the community-maintained $\pi$-Base database~\cite{pi-base} has carried
+that vision into a searchable, machine-assisted catalogue of hundreds of spaces
+and theorems.
+
+This monograph pursues a more rigid goal over a sharply defined domain: a
+\emph{complete classification} of thirty central binary properties of general
+topology spanning separation, connectedness, local connectedness, extreme
+connectedness, disconnectedness, metrizability, and covering. Together, these
+thirty properties define $2^{30} = 1{,}073{,}741{,}824$ logically possible
+truth assignments. Our aim is to settle every single one of those billion
+assignments without exception---either ruling it out by a theorem of general
+topology or exhibiting an explicit topological space that realises it.
+
+The answer is remarkably compact. Exactly $1{,}073{,}740{,}357$ assignments are
+impossible in $\ZFC$, excluded by an irredundant core of $104$ theorems stated
+over the thirty study properties and ten elementary auxiliary notions. That
+leaves precisely $1{,}467$ consistent candidate combinations. Of these, $1{,}362$
+are realised unconditionally in $\ZFC$, generated from a simplified witness
+basis of $181$ $\ZFC$ base spaces combined via $11$ topological operators. The
+remaining $105$ candidates are realised under explicit, standard set-theoretic
+assumptions beyond $\ZFC$---specifically, $77$ under Jensen's diamond principle
+$\Diam$, $15$ under the continuum hypothesis $\CH$, and $13$ under the
+existence of a normal binary Souslin tree $\ST$---constructed from $33$ active
+conditional seed spaces together with the same eleven operators (Part~V
+documents $35$ conditional spaces in total, including two historical Miller
+variants now superseded in $\ZFC$). Zero combinations remain unresolved.
+
+\section*{Authorship, Provenance, and Formal Verification}
+
+Transparency about how this book was produced is essential. This monograph has
+no human author. It is an AI-generated mathematical text produced under the
+direction and planning of David R.~MacIver, backed throughout by formalised
+proofs in Lean~4. The underlying library of topological spaces, operator
+transfer lemmas, exclusion theorems, and global exhaustion certificates in the
+\emph{Topology by Example} repository was likewise built collaboratively by AI
+systems working under the direction and review of David R.~MacIver, together
+with external community contributions.
+
+Why should a mathematician trust an AI-generated classification of a billion
+truth assignments? Not on the strength of its prose alone, but because every
+mathematical claim entering the classification is machine-checked in Lean~4
+against a pinned snapshot of Mathlib. Hand-compiled counterexample tables are
+notoriously vulnerable to subtle convention drift: a textbook silently bundles
+Hausdorffness into paracompactness, another excludes the empty space from
+connectedness, and a transcription error propagates undetected for decades.
+Formal verification eliminates that failure mode. Every property is defined
+once as a homeomorphism-invariant Lean predicate; every one of the $104$
+exclusion theorems, every property evaluation on the $181$ $\ZFC$ base spaces
+and $33$ active conditional seed spaces, every transfer rule for the $11$ operators,
+and the global exhaustion proof accounting for all $2^{30}$ truth assignments
+is checked mechanically by the Lean kernel. Any remaining error in the prose
+exposition of this book is therefore auditable directly against the Lean
+modules indexed in Appendices~\ref{app:spaces} and~\ref{app:theorems}.
+
+\section*{Audience and Prerequisites}
+
+This monograph is written for advanced undergraduates, beginning graduate
+students, and working mathematicians who have completed a solid first course in
+point-set topology---roughly the core concepts of Willard's \emph{General
+Topology}~\cite{willard} (topologies, bases, subspaces, products, quotients,
+compactness, connectedness, basic separation axioms, and metric spaces),
+without assuming recall of its fine exercises or any prior familiarity with
+Engelking~\cite{engelking} or set-theoretic forcing. Whenever an ordinal,
+cardinal, ultrafilter, or set-theoretic axiom beyond $\ZFC$ appears for the
+first time, we supply a brief parenthetical reminder so that the text remains
+self-contained at a conceptual level.
+
+\section*{A Note on ``Zero Unresolved'' and Open Problems}
+
+Saying that $0$ combinations remain unresolved means that every one of the
+$1{,}467$ non-excluded truth assignments is witnessed either unconditionally in
+$\ZFC$ or under an explicit axiom known to be consistent with $\ZFC$ ($\CH$,
+$\Diam$, or $\ST$). It does \emph{not} mean that every set-theoretic question
+about these thirty properties is settled. For many of the $105$ conditional
+combinations, it remains genuinely open whether a $\ZFC$ witness exists or
+whether the combination is independent of $\ZFC$. Part~V separates what is
+known to be conditional from what is proved to be independent, and surveys the
+open questions that lie on this frontier without claiming novelty for classical
+problems from the literature.
+
+\section*{How to Read This Monograph}
+
+The book is organised so that it can be read either sequentially as a
+structured course in counterexample design or selectively as a reference manual:
+\begin{itemize}
+  \item \textbf{Part~I (Chapters~\ref{ch:introduction}--\ref{ch:properties})}
+        states the global classification theorem, introduces the thirty study
+        properties and ten auxiliary notions with exact definitions and
+        convention warnings, records the behaviour of the empty space and
+        singletons, and presents the Hasse diagram of direct implications.
+        Every reader should consult Chapter~\ref{ch:properties} before
+        interpreting the tables, especially regarding unbundled separation
+        axioms ($\Tthree$--$\Tsix$) and non-Hausdorff paracompactness.
+  \item \textbf{Part~II (Chapters~3--5)} develops the obstruction theory: the
+        $104$ irredundant theorems that eliminate $1{,}073{,}740{,}357$
+        assignments, followed by the decomposition of the surviving $1{,}467$
+        combinations into eight disjoint macro-regimes.
+  \item \textbf{Part~III (Chapter~6)} presents the calculus of the eleven
+        topological operators that amplify a modest basis of base spaces into
+        over a thousand distinct profiles.
+  \item \textbf{Part~IV (Chapters~7--13)} constructs and analyses the $181$
+        $\ZFC$ base spaces, progressing from elementary and metrizable spaces
+        through ordinals, Erd\H{o}s and Dowker constructions, extensions and
+        blow-ups, Hewitt condensations, dispersion-point fans and bouquets, and
+        $\ZFC$ dispersion-free biconnected spaces.
+  \item \textbf{Part~V (Chapters~14--15)} explores the $33$ active conditional
+        seed spaces (together with two historical $\CH$ spaces now superseded in
+        $\ZFC$) constructed under $\ST$, $\Diam$, and $\CH$, and surveys the
+        resulting landscape of open questions.
+  \item \textbf{Appendices~\ref{app:combinations}--\ref{app:theorems}} provide
+        complete machine-generated lookup tables: all $1{,}467$ combinations
+        with their $30$-bit codes and witness recipes, all base-space profiles
+        with their Lean~4 module names, and the full $104$-theorem exclusion
+        core.
+\end{itemize}

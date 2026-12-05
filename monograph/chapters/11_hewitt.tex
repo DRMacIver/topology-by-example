@@ -1,0 +1,493 @@
+\chapter{Hewitt Condensations and Compactifications}
+\label{ch:hewitt}
+
+In 1946, Edwin Hewitt~\cite{hewitt-1946} answered a classic question of Urysohn by constructing a regular Hausdorff space with more than one point on which every continuous real-valued function is constant---a nontrivial regular Hausdorff \emph{strongly connected} space. Such a space sits at a dramatic fault line in the separation hierarchy: it is $\Tthree$ (and hence $\Ttwohalf$ and $\Ttwo$), yet because every continuous map into $\R$ is constant, no two distinct points can be separated by a continuous real-valued function, so it fails to be functionally Hausdorff ($\FH$) and hence fails to be completely regular ($\Tthreehalf$).
+
+In the thirty-property classification, strongly connected spaces are far more than a single curiosity. Once a space is nontrivial and strongly connected, it can never be functionally Hausdorff, completely regular, normal Hausdorff, or paracompact Hausdorff. Across the remaining separation tiers---regular Hausdorff ($\Tthree$), Urysohn non-regular ($\Ttwohalf \land \neg\Tthree$), Hausdorff non-Urysohn ($\Ttwo \land \neg\Ttwohalf$), $\Tone$ non-Hausdorff ($\Tone \land \neg\Ttwo$), and regular non-$\Tzero$ ($\Tthree \land \neg\Tzero$)---strongly connected spaces realise an extraordinary spectrum of connectedness, local connectedness, path/arc connectedness, total path disconnectedness, compactness, and countable metacompactness profiles.
+
+This chapter develops a unified condensation machinery that constructs all seventeen non-biconnected strongly connected spaces of Part~IV from two corkscrew bridges: the \emph{Bernstein--Niemytzki corkscrew} (locally path connected) and the \emph{Bernstein totally path-disconnected (TPD) corkscrew} (locally connected, totally path disconnected). Section~\ref{sec:hewitt-principle} establishes both corkscrew bridges and proves the Master Hewitt Condensation Theorem (\cref{thm:master-hewitt}). Section~\ref{sec:hewitt-regular} instantiates the theorem to obtain six regular Hausdorff strongly connected spaces spanning the local connectedness and countable metacompactness grid. Section~\ref{sec:hewitt-modifications} lowers separation systematically via $K$-modifications, split origins, and Hewitt star condensations (yielding seven spaces from $\Ttwohalf \land \neg\Tthree$ down to $\Tthree \land \neg\Tzero$). Finally, Section~\ref{sec:hewitt-opc} proves the Master Compactification Theorem for Hewitt Condensations (\cref{thm:opc-hewitt}) and constructs four compact $\Tone$ strongly connected spaces with contrasting arc and local connectedness properties.
+
+\begin{summarybox}[Overview of the Seventeen Spaces in Chapter~\ref{ch:hewitt}]
+Every space in this chapter is nontrivial, strongly connected, non-biconnected, and non-metrizable. The table below records the distinguishing coordinates of each space: separation tier, the six connectedness bits $(\mathrm{C},\mathrm{P},\mathrm{A},\mathrm{LC},\mathrm{LP},\mathrm{LA})$, total path disconnectedness ($\mathrm{TPD}$), and the three covering bits $(\mathrm{CM},\mathrm{Cmp},\mathrm{Par})$.
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Space & Separation & Conn.\ (6) & $\mathrm{TPD}$ & Cov.\ (3) \\
+\midrule
+Hewitt condensed Bernstein--Niemytzki (\ref{sp:hewitt-condensed-bernstein-niemytzki}) & $\Tthree, \Ttwo$ & \texttt{111111} & \texttt{0} & \texttt{100} \\
+Hewitt condensed Rudin arc (\ref{sp:hewitt-condensed-rudin-arc}) & $\Tthree, \Ttwo$ & \texttt{111111} & \texttt{0} & \texttt{000} \\
+Hewitt condensed comb (\ref{sp:hewitt-condensed-comb}) & $\Tthree, \Ttwo$ & \texttt{111000} & \texttt{0} & \texttt{100} \\
+Hewitt condensed Bernstein cone (\ref{sp:hewitt-condensed-bernstein-cone}) & $\Tthree, \Ttwo$ & \texttt{111100} & \texttt{0} & \texttt{100} \\
+Hewitt Bernstein TPD (\ref{sp:hewitt-bernstein-tpd}) & $\Tthree, \Ttwo$ & \texttt{100100} & \texttt{1} & \texttt{100} \\
+Hewitt TPD Rudin Bernstein (\ref{sp:hewitt-tpd-rudin-bernstein}) & $\Tthree, \Ttwo$ & \texttt{100100} & \texttt{1} & \texttt{000} \\
+\midrule
+$K$-modified Hewitt corkscrew (\ref{sp:k-modified-hewitt-corkscrew}) & $\Ttwohalf, \neg\Tthree$ & \texttt{111111} & \texttt{0} & \texttt{100} \\
+$K$-modified Hewitt Bernstein TPD (\ref{sp:k-modified-hewitt-bernstein-tpd}) & $\Ttwohalf, \neg\Tthree$ & \texttt{100100} & \texttt{1} & \texttt{100} \\
+Split-origin Hewitt corkscrew (\ref{sp:split-origin-hewitt-corkscrew}) & $\Ttwo, \neg\Ttwohalf$ & \texttt{111111} & \texttt{0} & \texttt{100} \\
+Hewitt star doubled circle (\ref{sp:hewitt-star-doubled-circle}) & $\Tone, \neg\Ttwo$ & \texttt{111110} & \texttt{0} & \texttt{100} \\
+Hewitt star telophase (\ref{sp:hewitt-telophase}) & $\Tone, \neg\Ttwo$ & \texttt{110111} & \texttt{0} & \texttt{100} \\
+Hewitt star indiscrete loop (\ref{sp:hewitt-star-indiscrete-loop}) & $\Tthree, \neg\Tzero$ & \texttt{111110} & \texttt{0} & \texttt{100} \\
+Hewitt star indiscrete tail (\ref{sp:hewitt-star-indiscrete-tail}) & $\Tthree, \neg\Tzero$ & \texttt{110110} & \texttt{0} & \texttt{100} \\
+\midrule
+$\Opc{\text{Hewitt condensed comb}}$ (\ref{sp:opc-hewitt-condensed-comb}) & $\Tone, \neg\Ttwo$ & \texttt{111000} & \texttt{0} & \texttt{111} \\
+$\Opc{\text{Hewitt condensed Bernstein cone}}$ (\ref{sp:opc-hewitt-condensed-bernstein-cone}) & $\Tone, \neg\Ttwo$ & \texttt{111100} & \texttt{0} & \texttt{111} \\
+$\Opc{\text{Hewitt star doubled circle}}$ (\ref{sp:opc-hewitt-star-doubled-circle}) & $\Tone, \neg\Ttwo$ & \texttt{111110} & \texttt{0} & \texttt{111} \\
+$\Opc{\text{Hewitt star telophase}}$ (\ref{sp:opc-hewitt-telophase}) & $\Tone, \neg\Ttwo$ & \texttt{110111} & \texttt{0} & \texttt{111} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+% ============================================================================
+\section{Corkscrew Bridges and Hewitt's Condensation Principle}
+\label{sec:hewitt-principle}
+
+The core mechanism of Hewitt's condensation is simple in spirit and remarkably flexible in execution. Suppose we have a regular Hausdorff ``bridge'' space $T$ equipped with two distinguished points $a^-$ and $a^+$ (the \emph{ideal ends}) with the rigidity property that every continuous function $f : T \to \R$ satisfies $f(a^-) = f(a^+)$. To force every continuous real-valued function on a space $X$ to be constant, it suffices to attach a fresh copy $T_i$ of $T$ between every ordered pair $(x, y) \in X \times X$---identifying $a^+$ with $x$ and $a^-$ with $y$---and equip the resulting space with the final topology. Because attaching new copies creates new points, one carries out the attachment simultaneously over an index set $\Lambda$ whose cardinality matches $\card{X \times X}$ (so that every pair of points, including newly added ordinary points of every bridge, is bridged by some copy $T_i$).
+
+The subtlety lies in choosing a bridge $T$ that is simultaneously regular Hausdorff, countably metacompact, and endowed with the desired local connectedness (either locally path connected, or locally connected and totally path disconnected), and then verifying that regularity, separation, countable metacompactness, and local (path) connectedness survive the final topology. We construct the two corkscrew bridges first.
+
+\subsection{The Bernstein--Niemytzki and Bernstein TPD Corkscrews}
+
+Recall that the \emph{Niemytzki plane} $N = \{(x, y) \in \R^2 : y \ge 0\}$ carries the Euclidean topology on the open upper half-plane $\R \times (0, \infty)$, while a basic open neighbourhood of a point $(x, 0)$ on the $x$-axis $L_0 = \R \times \{0\}$ has the form
+\[
+  \{(x, 0)\} \cup D(x, r), \qquad D(x, r) = \{(u, v) \in \R^2 : (u - x)^2 + v^2 < 2rv\}
+\]
+for $r > 0$, i.e.\ $\{(x, 0)\}$ together with the open Euclidean disc of radius $r$ tangent to the $x$-axis at $(x, 0)$. The Niemytzki plane $N$ is completely regular ($\Tthreehalf$), Hausdorff ($\Ttwo$), locally arc connected, path connected, and countably metacompact (being covered by the closed discrete axis $L_0$ together with the countably many closed metrizable strips $\R \times [1/(n+1), \infty)$).
+
+To build a regular Hausdorff corkscrew from copies of $N$, we need a partition of the $x$-axis into two sets that both meet every dense $G_\delta$ subset of every rational interval.
+
+\begin{lemma}[Dense $G_\delta$ Bernstein Partition of $\R$]
+\label{lem:bernstein-partition}
+There exists a subset $E \subseteq \R$ such that both $E$ and $\R \setminus E$ are nonempty and every countable intersection $\bigcap_{k=0}^\infty U_k$ of Euclidean-dense open subsets of $\R$ meets both $E$ and $\R \setminus E$ in a Euclidean-dense subset of $\R$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{T}$ be the family of all sets of the form $\bigl(\bigcap_{k=0}^\infty U_k\bigr) \cap (p, q)$, where each $U_k \subseteq \R$ is open and dense in the Euclidean topology and $p < q$ are rational numbers. Since $\R$ has a countable base, there are at most $\cont$ open subsets of $\R$, hence at most $\cont^{\aleph_0} = \cont$ sequences of dense open subsets, and thus $\card{\mathcal{T}} \le \cont$.
+
+Every $S = \bigl(\bigcap_{k=0}^\infty U_k\bigr) \cap (p, q) \in \mathcal{T}$ has cardinality $\cont$: recursively construct a Cantor scheme of closed intervals $I_\sigma \subseteq (p, q)$ indexed by finite binary sequences $\sigma \in \{0, 1\}^{<\omega}$ such that $I_\emptyset \subseteq (p, q)$, $I_{\sigma 0}$ and $I_{\sigma 1}$ are disjoint closed subintervals of $I_\sigma \cap U_{|\sigma|}$ of length at most $2^{-|\sigma|}$. By compactness of closed intervals, each infinite branch $\alpha \in \{0, 1\}^\omega$ determines a unique point $x_\alpha \in \bigcap_{n=0}^\infty I_{\alpha|_n} \subseteq S$, and distinct branches yield distinct points, so $\card{S} = \cont$.
+
+Enumerate $\mathcal{T} = \{S_\alpha : \alpha < \cont\}$. By transfinite recursion on $\alpha < \cont$, since $\card{\{b_\beta, c_\beta : \beta < \alpha\}} < \cont = \card{S_\alpha}$, we may choose two distinct points $b_\alpha, c_\alpha \in S_\alpha \setminus \{b_\beta, c_\beta : \beta < \alpha\}$. Setting $E = \{b_\alpha : \alpha < \cont\}$ ensures $b_\alpha \in E \cap S_\alpha$ and $c_\alpha \in (\R \setminus E) \cap S_\alpha$ for every $\alpha < \cont$, proving the lemma.
+\end{proof}
+
+\begin{construction}[Alternating Niemytzki Corkscrews $T_{\mathrm{BN}}$ and $T_{\mathrm{TPD}}$]
+\label{con:corkscrews}
+Let $E \subseteq \R$ be as in \cref{lem:bernstein-partition}. We consider two choices for the \emph{level space} $M \subseteq N$:
+\begin{enumerate}
+  \item \textbf{Niemytzki level:} $M = N$, the full Niemytzki plane.
+  \item \textbf{Bernstein TPD level:} $M = L := (\R \times \{0\}) \cup \bigl(B_{\mathrm{Bern}} \cap (\R \times (0, \infty))\bigr)$ with the subspace topology from $N$, where $B_{\mathrm{Bern}} \subseteq \R^2$ is Bernstein's connected set~\cite{bernstein-1908}---a subset of $\R^2$ meeting every nondegenerate closed connected subset of $\R^2$ whose complement does the same, so that $B_{\mathrm{Bern}}$ is dense in $\R^2$, connected, locally connected, and totally path disconnected.
+\end{enumerate}
+In both cases, set $H = E \times \{0\}$ and $K = (\R \setminus E) \times \{0\}$; since $\R \times \{0\}$ is closed and discrete in $M$, both $H$ and $K$ are disjoint nonempty closed subsets of $M$.
+
+First form an unglued auxiliary space $Z$ from disjoint copies $M_n = \{n\} \times M$ ($n \in \Z$) together with two ideal points $a^-$ and $a^+$ (the \emph{ends}). Declare $U \subseteq Z$ open if $U \cap M_n$ is open in $M_n$ for every $n \in \Z$, $a^+ \in U$ implies $\bigcup_{n \ge N_0} M_n \subseteq U$ for some $N_0 \in \Z$, and $a^- \in U$ implies $\bigcup_{n \le N_0} M_n \subseteq U$ for some $N_0 \in \Z$.
+
+Now identify adjacent copies alternately along $H$ and $K$: for each $m \in \Z$, identify $(2m, y) \in M_{2m}$ with $(2m + 1, y) \in M_{2m + 1}$ for every $y \in H$, and identify $(2m - 1, y) \in M_{2m - 1}$ with $(2m, y) \in M_{2m}$ for every $y \in K$. Because $H \cap K = \emptyset$, every equivalence class has size $1$ or $2$, and $a^-, a^+$ are identified with no other points. Let $T$ be the resulting quotient space with quotient map $q : Z \to T$, still writing $a^-, a^+$ for $q(a^-), q(a^+)$ and $q_n : M \to T$ for $y \mapsto q(n, y)$. Call $T^{\circ} = T \setminus \{a^-, a^+\}$ the set of \emph{ordinary points}; fixing a canonical representative level $k \in \Z$ for each identified axis point gives a bijection between $T^{\circ}$ and $\Z \times M$ (or we work directly with $T^{\circ}$ and the level charts $q_n$).
+
+When $M = N$, we call $T$ the \emph{Bernstein--Niemytzki corkscrew} $T_{\mathrm{BN}}$; when $M = L$, we call $T$ the \emph{Bernstein TPD corkscrew} $T_{\mathrm{TPD}}$.
+\end{construction}
+
+\begin{proposition}[Properties of the Corkscrew Bridges $T_{\mathrm{BN}}$ and $T_{\mathrm{TPD}}$]
+\label{prop:corkscrew-bridge}
+Let $T$ be either $T_{\mathrm{BN}}$ (with level space $M = N$) or $T_{\mathrm{TPD}}$ (with level space $M = L$). Then:
+\begin{enumerate}
+  \item The quotient map $q : Z \to T$ is closed, each level chart $q_n : M \to T$ is a closed embedding, and $T$ is regular ($\Tthree$), Hausdorff ($\Ttwo$), and countably metacompact.
+  \item \textbf{End-equality property:} Every continuous function $f : T \to \R$ satisfies $f(a^-) = f(a^+)$. In particular, $T$ is not functionally Hausdorff (hence not completely regular, not normal, and not paracompact).
+  \item $T_{\mathrm{BN}}$ is connected and locally path connected (hence path connected, arc connected, and locally arc connected).
+  \item $T_{\mathrm{TPD}}$ is connected, locally connected, and totally path disconnected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each copy $M_n$ is clopen in $Z$ and homeomorphic to $M$, which is regular Hausdorff (being a subspace of $N$), while $\{a^+\} \cup \bigcup_{n \ge N_0} M_n$ and $\{a^-\} \cup \bigcup_{n \le N_0} M_n$ form clopen neighbourhood bases at $a^+$ and $a^-$. Thus $Z$ is regular and $\Tone$.
+
+To see that $q : Z \to T$ is closed, let $C \subseteq Z$ be closed. On each level $M_n$, the saturation $q^{-1}(q(C)) \cap M_n$ is the union of $C \cap M_n$ with the copies of $C \cap (\{m_H\} \times H)$ and $C \cap (\{m_K\} \times K)$ transported from the two adjacent levels glued to $M_n$ along $H$ and $K$. Since $H$ and $K$ are closed in $M$, all three pieces are closed in $M_n$. If $a^+ \notin q^{-1}(q(C))$, then $a^+ \notin C$, so $C$ misses $\bigcup_{n \ge N_0} M_n$ for some $N_0$; because identifications only link adjacent indices, $q^{-1}(q(C))$ misses $\bigcup_{n \ge N_0 + 1} M_n$. The case $a^- \notin q^{-1}(q(C))$ is symmetric. Hence $q^{-1}(q(C))$ is closed in $Z$, so $q$ is closed.
+
+Because $q$ is closed with finite fibres (of size at most $2$), every singleton in $T$ is closed (so $T$ is $\Tone$), and $T$ inherits regularity from $Z$: given $x \in T$ and an open neighbourhood $O \ni x$, for each $z \in q^{-1}(\{x\})$ pick open $V_z \ni z$ in $Z$ with $\cl{V_z} \subseteq q^{-1}(O)$; putting $V = \bigcup_{z \in q^{-1}(\{x\})} V_z$ (a finite union, so $\cl{V} = \bigcup_z \cl{V_z} \subseteq q^{-1}(O)$), the set $W = T \setminus q(Z \setminus V)$ is an open neighbourhood of $x$ with $\cl{W} \subseteq q(\cl{V}) \subseteq O$. Being regular and $\Tone$, $T$ is Hausdorff. Each $q_n$ is continuous, injective, and closed (as the composition of the closed inclusion $M \hookrightarrow M_n$ with $q$), hence a closed embedding. Finally, $M$ is countably metacompact (being covered by the closed discrete axis $\R \times \{0\}$ and the closed metrizable strips $M \cap (\R \times [1/(k+1), \infty))$ for $k \in \N$), so the countable closed cover $\{ \{a^-\}, \{a^+\} \} \cup \{ q_n(M) : n \in \Z \}$ proves that $T$ is countably metacompact.
+
+(2) We prove the key \emph{Baire propagation claim} on $M$: if $g : M \to \R$ is continuous, $c \in \R$, and $S \subseteq \R$ is Euclidean-dense with $g(x, 0) \le c$ for all $x \in S$, then $\{x \in \R : g(x, 0) \le c\}$ contains a countable intersection of Euclidean-dense open subsets of $\R$.
+
+For each $m, k \in \N$, put
+\[
+  E_{m,k} = \left\{x \in \R : g(p) > c + \frac{1}{m+1} \text{ for all } p \in D\Bigl(x, \frac{1}{k+1}\Bigr) \cap M\right\}.
+\]
+If $g(x, 0) > c$, choosing $m$ with $c + \frac{1}{m+1} < g(x, 0)$ and using continuity of $g$ at $(x, 0)$ gives $k$ with $x \in E_{m,k}$; thus $\{x \in \R : g(x, 0) > c\} \subseteq \bigcup_{m,k \in \N} E_{m,k}$. We claim that each Euclidean closure $\cl{E_{m,k}}$ has empty interior in $\R$. Suppose to the contrary that $(u, v) \subseteq \cl{E_{m,k}}$ with $u < v$. Put $u' = (2u + v)/3$, $v' = (u + 2v)/3$, and $r = \frac{1}{k+1}$. For any point $p = (p_x, p_y) \in M$ with $p_x \in (u', v')$ and $0 < p_y < r$, pick $x \in E_{m,k}$ with $|p_x - x| < \min(p_x - u, v - p_x, 1, r p_y / 2)$. Then $(p_x - x)^2 \le |p_x - x| < r p_y$ and $p_y^2 < r p_y$, so $(p_x - x)^2 + p_y^2 < 2r p_y$, i.e.\ $p \in D(x, r) \cap M$ and hence $g(p) > c + \frac{1}{m+1}$. On the other hand, since $S$ is dense in $\R$, there exists $s \in S \cap (u', v')$. Since $g(s, 0) \le c < c + \frac{1}{m+1}$, continuity of $g$ at $(s, 0)$ gives $\rho > 0$ such that $g < c + \frac{1}{m+1}$ on $D(s, \rho) \cap M$. The open set $W = D(s, \rho) \cap ((u', v') \times (0, r))$ in $\R \times (0, \infty)$ is nonempty (it contains $(s, \min(r/2, \rho))$), and because $M \cap (\R \times (0, \infty))$ is dense in $\R \times (0, \infty)$ (trivially for $M = N$, and by density of $B_{\mathrm{Bern}}$ for $M = L$), $W$ contains a point $p \in M$, yielding both $g(p) > c + \frac{1}{m+1}$ and $g(p) < c + \frac{1}{m+1}$, a contradiction. Hence every $\R \setminus \cl{E_{m,k}}$ is open and dense in $\R$, and their countable intersection lies in $\{x \in \R : g(x, 0) \le c\}$.
+
+Now let $f : T \to \R$ be continuous and suppose $f(a^-) < f(a^+)$. Put $c = (f(a^-) + f(a^+))/2$. By continuity at the ends, there exist $N_1 < N_2$ in $\Z$ such that $f(q_n(w)) < c$ for all $n \le N_1$ and $f(q_n(w)) > c$ for all $n \ge N_2$ ($w \in M$). By induction on $k \in \N$, we show that $\{x \in \R : f(q_{N_1 + k}(x, 0)) \le c\}$ contains a dense $G_\delta$ set $C_k \subseteq \R$. For $k = 0$, take $C_0 = \R$. Given $C_k$, set $S = C_k \cap E$ if $N_1 + k$ is even and $S = C_k \cap (\R \setminus E)$ if $N_1 + k$ is odd. By \cref{lem:bernstein-partition}, $S$ is Euclidean-dense in $\R$, and by the gluing rules $q_{N_1 + k + 1}(x, 0) = q_{N_1 + k}(x, 0)$ for all $x \in S$, so $f(q_{N_1 + k + 1}(x, 0)) \le c$ on $S$. Applying the Baire propagation claim to $g = f \circ q_{N_1 + k + 1}$ yields $C_{k+1}$. Taking $k = N_2 - N_1$, \cref{lem:bernstein-partition} guarantees $C_k \cap E \ne \emptyset$; any $x \in C_k \cap E$ gives $f(q_{N_2}(x, 0)) \le c$ and $f(q_{N_2}(x, 0)) > c$, a contradiction. Thus $f(a^+) \le f(a^-)$, and replacing $f$ by $-f$ yields $f(a^-) = f(a^+)$. In particular, $T$ is not $\FH$, hence not normal (by Urysohn's lemma) and not paracompact (since paracompact $\Ttwo$ spaces are normal).
+
+(3) For $T_{\mathrm{BN}}$, each level $q_n(N)$ is path connected, adjacent levels meet along $H$ or $K$, and $a^-, a^+$ lie in the closure of $\bigcup_{n \in \Z} q_n(N)$, so $T_{\mathrm{BN}}$ is connected. To verify local path connectedness: at an ordinary point $q_n(y)$, if $y \notin H \cup K$ then $q_n$ embeds an open neighbourhood of $y$ in the locally path connected space $N$; if $y \in H$ (resp.\ $y \in K$), choosing a small path-connected neighbourhood $V$ of $y$ in $N$ avoiding $K$ (resp.\ $H$) makes $q_m(V) \cup q_{m+1}(V)$ a path-connected neighbourhood of $q_n(y)$ in $T_{\mathrm{BN}}$ for the glued pair $(m, m+1)$. At $a^+$, fix $h_0 \in H$, $k_0 \in K$, and a path $\alpha : \I \to N$ from $h_0$ to $k_0$. Given any open neighbourhood $U \ni a^+$, pick $M_0 \in \Z$ with $q_n(N) \subseteq U$ for all $n \ge M_0$. Then $T_{M_0} = \{a^+\} \cup \bigcup_{n \ge M_0} q_n(N) \subseteq U$ is a neighbourhood of $a^+$ (containing the open set $\{a^+\} \cup q_{M_0+1}(N \setminus E') \cup \bigcup_{n > M_0+1} q_n(N)$ where $E' = K$ for even $M_0+1$ and $E' = H$ for odd $M_0+1$) and is path connected: traversing $\alpha$ and its reverse alternately across levels $M_0 + j$ as $t \in [0, 1)$ sends $s = t/(1 - t) \to \infty$ yields a continuous path in $T_{M_0}$ converging to $a^+$ at $t = 1$, to which every point of $q_n(N)$ ($n \ge M_0$) connects within its level. The case of $a^-$ is symmetric. Because $T_{\mathrm{BN}}$ is Hausdorff, connected, and locally path connected, it is path connected, arc connected, and locally arc connected.
+
+(4) For $T_{\mathrm{TPD}}$, every open Euclidean ball in $\R \times (0, \infty)$ meets $B_{\mathrm{Bern}}$ in a connected set (otherwise a separating closed continuum in the ball would miss $B_{\mathrm{Bern}}$), and every $(x, 0)$ lies in the closure of each tangent disc intersected with $B_{\mathrm{Bern}}$. Hence $L$ is connected and locally connected. The same level-gluing and tail-neighbourhood argument as in (3) shows that $T_{\mathrm{TPD}}$ is connected and locally connected (the tails $T_{M_0}$ and $L_{M_0}$ are connected neighbourhoods of $a^+$ and $a^-$). To prove that $T_{\mathrm{TPD}}$ is totally path disconnected, let $\gamma : \I \to T_{\mathrm{TPD}}$ be a continuous path. If $\gamma$ visits any ordinary point $q_n(y)$ with $y \in B_{\mathrm{Bern}} \cap (\R \times (0, \infty))$, then $U = \gamma^{-1}(q_n(B_{\mathrm{Bern}} \cap (\R \times (0, \infty))))$ is a nonempty open subset of $\I$. Since $q_n$ embeds $B_{\mathrm{Bern}} \cap (\R \times (0, \infty))$ openly and $B_{\mathrm{Bern}}$ is totally path disconnected, $\gamma$ is constant on every connected component of $U$; if $(a, b)$ is a component of $U$ with say $b < 1$, continuity into the $\Tone$ space $T_{\mathrm{TPD}}$ forces $\gamma(b)$ to equal that constant value in $q_n(B_{\mathrm{Bern}} \cap (\R \times (0, \infty)))$, contradicting $b \notin U$, so $U = \I$ and $\gamma$ is constant. Otherwise $\gamma(\I)$ lies in $\{a^-, a^+\} \cup \bigcup_{n \in \Z} q_n(\R \times \{0\})$; in this subspace every axis point $q_n(x, 0)$ is isolated (since its tangent disc in $M$ meets the axis only at $(x, 0)$), so every component of $\gamma^{-1}(T_{\mathrm{TPD}} \setminus \{a^-, a^+\})$ is mapped to a single isolated point, and since $\{a^-, a^+\}$ is discrete, $\gamma$ is again constant.
+\end{proof}
+
+\subsection{The General Hewitt Condensation and Master Theorem}
+
+\begin{construction}[Hewitt Base-Condensation $\mathcal{H}(B, T)$]
+\label{con:hewitt-condensation}
+Let $T$ be either $T_{\mathrm{BN}}$ (with level space $M = N$) or $T_{\mathrm{TPD}}$ (with level space $M = L$), with ideal ends $a^-, a^+$, ordinary points $T^{\circ} \cong \Z \times M$, and level charts $q_n : M \to T$. Let $B$ be a topological space, possibly empty. Put $\Lambda = B \sqcup \R$ (or $\Lambda = \R$ if $B = \emptyset$), and form the underlying set
+\[
+  X = \mathcal{H}(B, T) = B \sqcup (\Lambda \times T^{\circ}).
+\]
+Write $\iota : B \hookrightarrow X$ for the inclusion of the first summand (omitted when $B = \emptyset$). Because $\card{T^{\circ}} = \cont \le \card{\Lambda}$ and $\card{B} \le \card{\Lambda}$, both $X$ and $X \times X$ have cardinality $\card{\Lambda}$; fix a bijection $\Gamma : \Lambda \to X \times X$.
+
+For each $i \in \Lambda$, define the \emph{corkscrew map} $c_i : T \to X$ by sending each ordinary point $t \in T^{\circ}$ to $(i, t) \in \Lambda \times T^{\circ}$, sending $a^+$ to the first coordinate of $\Gamma(i)$, and sending $a^-$ to the second coordinate of $\Gamma(i)$. Equip $X$ with the \emph{final topology} induced by $\iota$ and $\{c_i : i \in \Lambda\}$: a subset $U \subseteq X$ is open in $X$ if and only if $\iota^{-1}(U)$ is open in $B$ (when $B \ne \emptyset$) and $c_i^{-1}(U)$ is open in $T$ for every $i \in \Lambda$. Equivalently, $F \subseteq X$ is closed if and only if $\iota^{-1}(F)$ is closed in $B$ and $c_i^{-1}(F)$ is closed in $T$ for every $i \in \Lambda$.
+\end{construction}
+
+The following theorem simultaneously establishes every core topological property of $\mathcal{H}(B, T)$ via two general tools that recur throughout Chapters~\ref{ch:hewitt} and~\ref{ch:dispersion}: the \emph{inductive expansion operator} $E(S_0, S, A)$ for proving regularity, and the \emph{grown-set retraction} $\pi : W(O) \to O$ for reflecting local connectedness properties back to $B$.
+
+\begin{theorem}[Master Hewitt Condensation Theorem]
+\label{thm:master-hewitt}
+Let $X = \mathcal{H}(B, T)$ be the Hewitt condensation of a (possibly empty) space $B$ using $T \in \{T_{\mathrm{BN}}, T_{\mathrm{TPD}}\}$ (\cref{con:hewitt-condensation}). Then:
+\begin{enumerate}
+  \item \textbf{Strong connectedness and non-$\FH$:} $X$ is nontrivial and strongly connected (hence connected, not functionally Hausdorff, and not completely regular).
+  \item \textbf{Closed embeddings:} When $B \ne \emptyset$ and $B$ is $\Tone$, the inclusion $\iota : B \hookrightarrow X$ is a closed embedding. For each $n \in \Z$, the $n$-th band map $\beta_n : \bigsqcup_{i \in \Lambda} M \to X$, $(i, y) \mapsto c_i(q_n(y))$, is a closed embedding. Moreover, for any $i \in \Lambda$ with $\Gamma(i) = (x, y)$ where $x \ne y$ and $x, y \notin \{i\} \times T^{\circ}$, the map $c_i : T \to X$ is a closed embedding; in particular, $X$ is never paracompact (when $B$ is $\Tone$ or empty).
+  \item \textbf{Separation ($\Tone, \Tthree, \Ttwohalf, \Ttwo$):} If $B$ is $\Tone$ (or empty), then $X$ is $\Tone$. If $B$ is regular (or empty), then $X$ is regular ($\Tthree$). Hence if $B$ is regular Hausdorff (or empty), then $X$ is regular, Urysohn, and Hausdorff ($\Tthree, \Ttwohalf, \Ttwo$).
+  \item \textbf{Countable metacompactness:} Assuming $B$ is $\Tone$ (or empty), $X$ is countably metacompact if and only if $B$ is countably metacompact (taking the empty space to be countably metacompact).
+  \item \textbf{Local and path connectedness for $T = T_{\mathrm{BN}}$:} When $T = T_{\mathrm{BN}}$, $X$ is path connected (and arc connected whenever $X$ is $\Ttwo$). Furthermore, $X$ is locally connected if and only if $B$ is locally connected, and $X$ is locally path connected if and only if $B$ is locally path connected.
+  \item \textbf{Total path disconnectedness and local connectedness for $T = T_{\mathrm{TPD}}$:} When $T = T_{\mathrm{TPD}}$, if $B$ is locally connected (or empty), then $X$ is locally connected. If $B$ is $\Tone$ and totally path disconnected (or empty), then $X$ is totally path disconnected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix $i_0 \in \Lambda$. The points $c_{i_0}(q_0(0, 0))$ and $c_{i_0}(q_1(0, 0))$ lie at distinct levels $0 \ne 1$ in copy $i_0$, so $X$ is nontrivial. Let $f : X \to \R$ be continuous and let $x, y \in X$. Set $i = \Gamma^{-1}(x, y) \in \Lambda$. Then $f \circ c_i : T \to \R$ is continuous, so by \cref{prop:corkscrew-bridge}(2),
+\[
+  f(x) = f(c_i(a^+)) = f(c_i(a^-)) = f(y).
+\]
+Thus $f$ is constant, so $X$ is strongly connected. Because nontrivial strongly connected spaces cannot be functionally Hausdorff (nor completely regular $\Tzero$, nor completely regular if non-indiscrete), $X$ is not $\FH$ and not $\Tthreehalf$ (as $\Tone$ or non-indiscrete).
+
+(2) Suppose $B \ne \emptyset$. The map $\iota : B \to X$ is continuous and injective. For any closed $F \subseteq B$, $\iota^{-1}(\iota(F)) = F$ is closed in $B$, and for every $i \in \Lambda$ we have $c_i^{-1}(\iota(F)) \subseteq \{a^-, a^+\}$, which is finite and hence closed in the Hausdorff space $T$. Thus $\iota(F)$ is closed in $X$, so $\iota$ is a closed embedding.
+
+For each $n \in \Z$, $\beta_n : \bigsqcup_{i \in \Lambda} M \to X$ is continuous on each summand and injective (recovering $i$ and $y$ from $c_i(q_n(y))$). Given any closed $F \subseteq \bigsqcup_{i \in \Lambda} M$, write $F_j = \{y \in M : (j, y) \in F\}$ for each $j \in \Lambda$. Then $\iota^{-1}(\beta_n(F)) = \emptyset$ is closed in $B$, and for every $j \in \Lambda$ the preimage $c_j^{-1}(\beta_n(F))$ equals $q_n(F_j)$ up to at most the finite subset $\{a^-, a^+\}$, hence is closed in $T$ because $q_n$ is a closed embedding and $T$ is $\Ttwo$. Thus $\beta_n$ is a closed embedding.
+
+Similarly, pick any $i_0 \in \Lambda$; since $\{i_0\} \times T^{\circ}$ contains $\cont$ distinct pairs whereas $\Gamma(i_0)$ is a single pair, choose distinct $x, y \in \{i_0\} \times T^{\circ}$ with $i = \Gamma^{-1}(x, y) \ne i_0$. Then $i$ differs from the copy indices of $x$ and $y$, so $c_i : T \to X$ is continuous and injective, and for any closed $F \subseteq T$, $\iota^{-1}(c_i(F)) \subseteq \{x, y\} \cap B$ is finite (hence closed in the $\Tone$ space $B$), $c_i^{-1}(c_i(F)) = F$ is closed, and for $j \ne i$ we have $c_j^{-1}(c_i(F)) \subseteq \{a^-, a^+\}$ (finite, hence closed in $T$). Thus $c_i$ is a closed embedding of $T$ into $X$. Because $T$ is not paracompact (\cref{prop:corkscrew-bridge}(2)) and paracompactness passes to closed subspaces, $X$ is not paracompact.
+
+(3) If $B$ is $\Tone$ (or empty), then for every $x \in X$, $\iota^{-1}(\{x\})$ has at most one point (closed in $B$) and each $c_i^{-1}(\{x\})$ has at most three points (at most one ordinary point and at most two ends, closed in the $\Ttwo$ space $T$). Hence $\{x\}$ is closed in $X$, so $X$ is $\Tone$.
+
+Now suppose $B$ is regular (or empty). We introduce the \emph{inductive expansion operator}. Given a base seed $S_0 \subseteq B$, corkscrew seeds $S_i \subseteq T^{\circ}$ ($i \in \Lambda$), and end neighbourhoods $A_{i,e} \subseteq T$ ($i \in \Lambda$, $e \in \{a^-, a^+\}$) such that $e \in A_{i,e}$ and the opposite end $e'$ satisfies $e' \notin A_{i,e}$, define $E(S_0, S, A) \subseteq X$ inductively as the smallest subset of $X$ containing $\iota(S_0)$ and $c_i(S_i)$ for all $i \in \Lambda$, and closed under the rule:
+\[
+  c_i(e) \in E(S_0, S, A) \text{ and } t \in A_{i,e} \cap T^{\circ} \implies c_i(t) \in E(S_0, S, A).
+\]
+By construction, $\iota^{-1}(E(S_0, S, A)) = S_0$ and, for every $i \in \Lambda$,
+\begin{equation}
+\label{eq:expansion-preimage}
+  c_i^{-1}\bigl(E(S_0, S, A)\bigr) = S_i \cup \bigcup_{\substack{e \in \{a^-, a^+\} \\ c_i(e) \in E(S_0, S, A)}} A_{i,e}.
+\end{equation}
+Indeed, the inclusion $\supseteq$ follows immediately from the defining rules (note $e \in A_{i,e}$ matches $c_i(e) \in E$), while $\subseteq$ holds because $S_i$ and $A_{i,e}$ avoid the opposite end $e'$ and every ordinary point $(i, t)$ can enter $E$ only via $S_i$ or via an end $e$ of copy $i$ with $c_i(e) \in E$. Because the union in~\eqref{eq:expansion-preimage} has at most three terms, $E(S_0, S, A)$ is \emph{open} in $X$ whenever $S_0$, all $S_i$, and all $A_{i,e}$ are open, and \emph{closed} in $X$ whenever $S_0$, all $S_i$, and all $A_{i,e}$ are closed!
+
+Let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of $x$. For every $i \in \Lambda$ and $e \in \{a^-, a^+\}$ with opposite end $e'$, regularity and Hausdorffness of $T$ yield an open neighbourhood $A_{i,e}$ of $e$ in $T$ such that $\cl{A_{i,e}} \subseteq c_i^{-1}(U) \setminus \{e'\}$ if $c_i(e) \in U$, and $\cl{A_{i,e}} \subseteq T \setminus \{e'\}$ if $c_i(e) \notin U$.
+\begin{itemize}
+  \item If $x = \iota(b_0)$ ($b_0 \in B$), regularity of $B$ yields an open neighbourhood $S_0$ of $b_0$ in $B$ with $\cl{S_0} \subseteq \iota^{-1}(U)$; set $S_i = \emptyset$ for all $i \in \Lambda$.
+  \item If $x = (i_0, t_0) \in \Lambda \times T^{\circ}$, regularity of $T$ yields an open neighbourhood $S_{i_0}$ of $t_0$ in $T$ with $\cl{S_{i_0}} \subseteq c_{i_0}^{-1}(U) \setminus \{a^-, a^+\}$; set $S_0 = \emptyset$ and $S_i = \emptyset$ for $i \ne i_0$.
+\end{itemize}
+Set $G = E(S_0, S, A)$ and $F = E(\cl{S_0}, \cl{S}, \cl{A})$. Then $G$ is open, $F$ is closed, and $x \in G \subseteq F$. An immediate induction on the generation of $F$ shows $F \subseteq U$: the seeds $\iota(\cl{S_0})$ and $c_i(\cl{S_i})$ lie in $U$, and whenever $c_i(e) \in F \cap U$ our choice of $A_{i,e}$ guarantees $c_i(\cl{A_{i,e}}) \subseteq U$. Thus $x \in G \subseteq \cl{G} \subseteq F \subseteq U$, proving that $X$ is regular. Every regular $\Tone$ space is Urysohn and Hausdorff.
+
+(4) If $X$ is countably metacompact and $B \ne \emptyset$, then $B \cong \iota(B)$ is a closed subspace of $X$ by (2) and hence countably metacompact. Conversely, if $B$ is countably metacompact (or empty), then each closed band $B_n = \beta_n(\bigsqcup_{i \in \Lambda} M) \cong \bigsqcup_{i \in \Lambda} M$ is countably metacompact because $M$ is countably metacompact and countable metacompactness is preserved by arbitrary disjoint sums. Since $X = \iota(B) \cup \bigcup_{n \in \Z} B_n$ is a countable union of closed countably metacompact subspaces, $X$ is countably metacompact.
+
+(5) Let $T = T_{\mathrm{BN}}$. For any $x, y \in X$, take $i = \Gamma^{-1}(x, y)$; since $T_{\mathrm{BN}}$ is path connected (\cref{prop:corkscrew-bridge}(3)), a path in $T_{\mathrm{BN}}$ from $a^+$ to $a^-$ composes with $c_i$ to give a path in $X$ from $x$ to $y$. Hence $X$ is path connected, and arc connected whenever $X$ is $\Ttwo$ (as Hausdorff path-connected spaces are arc connected).
+
+Suppose $B$ is locally connected (resp.\ locally path connected). Let $O \subseteq X$ be open, $x \in O$, and let $C$ be the connected component (resp.\ path component) of $x$ in $O$. For any $b \in \iota^{-1}(C)$, local (path) connectedness of $B$ yields a (path-)connected neighbourhood $V \subseteq \iota^{-1}(O)$ of $b$ in $B$; then $\iota(V) \subseteq O$ is (path-)connected and meets $C$ at $\iota(b)$, so $V \subseteq \iota^{-1}(C)$. Likewise, for any $i \in \Lambda$ and $w \in c_i^{-1}(C)$, local path connectedness of $T_{\mathrm{BN}}$ yields a path-connected neighbourhood $V \subseteq c_i^{-1}(O)$ of $w$ in $T_{\mathrm{BN}}$, forcing $c_i(V) \subseteq C$ and $V \subseteq c_i^{-1}(C)$. Thus $C$ is open in $X$, proving $X$ is locally (path) connected.
+
+Conversely, to reflect local (path) connectedness back to $B \ne \emptyset$, we construct the \emph{grown-set retraction}. Because $T_{\mathrm{BN}}$ is Hausdorff, fix disjoint open neighbourhoods $A^-$ of $a^-$ and $A^+$ of $a^+$ in $T_{\mathrm{BN}}$. For any subset $V \subseteq B$, define $W(V) = E(V, \emptyset, A)$ where $A_{i, a^\pm} = A^\pm$ for every $i \in \Lambda$. Then $\iota^{-1}(W(V)) = V$, $W(V)$ is open in $X$ whenever $V$ is open in $B$, and $W(O) = \bigcup_{b \in O} W(\{b\})$ for every $O \subseteq B$. Moreover, the sets $W(\{b\})$ ($b \in B$) are pairwise disjoint: by induction on the derivation of $x \in W(\{b_1\})$, if $x = \iota(b)$ then $b_1 = b$; if $x = c_i(t)$ with $t \in A^e \cap T^{\circ}$ and $c_i(e) \in W(\{b_1\})$, then disjointness of $A^-$ and $A^+$ uniquely determines the end $e$, so any derivation of $x \in W(\{b_2\})$ passes through $c_i(e) \in W(\{b_2\})$ and the induction hypothesis yields $b_1 = b_2$.
+
+For any open set $O \subseteq B$, define $\pi : W(O) \to O$ by sending every $x \in W(\{b\})$ to $b$. Then $\pi \circ \iota|_O = \operatorname{id}_O$, and for every open $V \subseteq O$ we have $\pi^{-1}(V) = W(V)$ open in $W(O)$, so $\pi$ is a continuous retraction! If $X$ is locally (path) connected, then given $b \in B$ and an open neighbourhood $O \subseteq B$ of $b$, the open neighbourhood $W(O)$ of $\iota(b)$ contains a (path-)connected neighbourhood $C$ of $\iota(b)$ in $X$; its image $\pi(C) \subseteq O$ is then a (path-)connected neighbourhood of $b$ in $B$ (containing the neighbourhood $\iota^{-1}(C)$ of $b$). Thus $B$ is locally (path) connected.
+
+(6) Let $T = T_{\mathrm{TPD}}$. Because $T_{\mathrm{TPD}}$ is locally connected (\cref{prop:corkscrew-bridge}(4)), the exact same component-openness argument as in (5) shows that $X$ is locally connected whenever $B$ is locally connected (or empty).
+
+Now suppose $B$ is $\Tone$ and totally path disconnected (or empty). By (3), $X$ is $\Tone$, and by (2), $\iota$ (when $B \ne \emptyset$) is a closed embedding. Every map $c_i : T_{\mathrm{TPD}} \to X$ is a closed map: for closed $F \subseteq T_{\mathrm{TPD}}$, $\iota^{-1}(c_i(F)) \subseteq \{c_i(a^-), c_i(a^+)\} \cap B$ is finite (hence closed in $B$), $c_i^{-1}(c_i(F)) \subseteq F \cup \{a^-, a^+\}$ is closed in $T_{\mathrm{TPD}}$, and for $j \ne i$ we have $c_j^{-1}(c_i(F)) \subseteq \{a^-, a^+\}$ (closed in $T_{\mathrm{TPD}}$).
+
+Next, observe that any subset $D \subseteq X \setminus \iota(B)$ containing at most one ordinary point per copy index $i \in \Lambda$ is closed and discrete in $X$: for every $D' \subseteq D$, $\iota^{-1}(D') = \emptyset$ and every $c_i^{-1}(D')$ has at most three points (at most one ordinary point and at most two ends) in the $\Ttwo$ space $T_{\mathrm{TPD}}$, hence is closed. Consequently, every compact subset $K \subseteq X$ meets the ordinary points $\{i\} \times T^{\circ}$ for only \emph{finitely many} indices $i \in \Lambda$ (otherwise choosing one point from each index produces an infinite closed discrete subset of $K$).
+
+Let $\gamma : \I \to X$ be a continuous path. Its compact image $\gamma(\I)$ meets the ordinary points of only finitely many copies $i \in F \subseteq \Lambda$. Put
+\[
+  E = \bigcup_{j \in F} \{c_j(a^-), c_j(a^+)\},
+\]
+a finite closed subset of $X$. If $\gamma(\I) \subseteq E$, then $\gamma$ maps the connected interval $\I$ into a finite $\Tone$ (hence discrete) subspace, so $\gamma$ is constant. Otherwise, choose $t_0 \in \I$ with $\gamma(t_0) \notin E$ and set $S = \{t \in \I : \gamma(t) = \gamma(t_0)\}$. Because $X$ is $\Tone$, $S$ is closed in $\I$. To see that $S$ is open in $\I$, let $t \in S$; since $\gamma(t) \notin E$ and $E$ is closed, pick $\varepsilon > 0$ so that $\gamma(s) \notin E$ whenever $s \in \I$ and $|s - t| < \varepsilon$. For any such $s$, the sub-path $g(u) = \gamma((1 - u)t + us)$ ($u \in \I$) avoids $E$. Outside $E$, the finite family of closed sets $\{\iota(B)\} \cup \{c_j(T_{\mathrm{TPD}}) : j \in F\}$ covers $g(\I)$ and is pairwise disjoint along $g(\I)$. Connectedness of $\I$ therefore forces $g(\I)$ to lie either entirely in $\iota(B)$ or entirely in $c_j(T_{\mathrm{TPD}}) \setminus E$ for a single $j \in F$:
+\begin{itemize}
+  \item If $g(\I) \subseteq \iota(B)$, then because $\iota$ is a closed embedding, $g$ lifts continuously to a path in the totally path-disconnected space $B$, forcing $g$ constant.
+  \item If $g(\I) \subseteq c_j(T_{\mathrm{TPD}}) \setminus E$, then because $c_j$ is a closed map injective on $T^{\circ}$, $c_j|_{T^{\circ}}$ is a homeomorphism onto $c_j(T^{\circ}) \setminus E$, so $g$ lifts continuously to a path in the totally path-disconnected space $T_{\mathrm{TPD}}$ (\cref{prop:corkscrew-bridge}(4)), forcing $g$ constant.
+\end{itemize}
+In either case $\gamma(s) = \gamma(t) = \gamma(t_0)$, so $S$ is clopen and nonempty in $\I$. Hence $S = \I$ and $\gamma$ is constant, proving that $X$ is totally path disconnected.
+\end{proof}
+
+% ============================================================================
+\section{Regular Hausdorff Strongly Connected Spaces}
+\label{sec:hewitt-regular}
+
+By choosing the base space $B$ and the bridge $T \in \{T_{\mathrm{BN}}, T_{\mathrm{TPD}}\}$ in \cref{thm:master-hewitt}, we obtain six regular Hausdorff strongly connected spaces that separate every combination of path/arc connectedness, local connectedness, local path connectedness, total path disconnectedness, and countable metacompactness realised in the regular Hausdorff strongly connected regime. Notice that because every space in this section is nontrivial, Hausdorff, and strongly connected, none is functionally Hausdorff, completely regular, normal, paracompact, compact, or metrizable.
+
+\begin{example}[Hewitt's Condensed Bernstein--Niemytzki Corkscrew]
+\spacelabel{hewitt-condensed-bernstein-niemytzki}
+Take $B = \emptyset$ and $T = T_{\mathrm{BN}}$ in \cref{con:hewitt-condensation}, so that $X = \mathcal{H}(\emptyset, T_{\mathrm{BN}})$ has underlying set $\R \times T_{\mathrm{BN}}^{\circ} \cong \R \times \Z \times N$. By \cref{thm:master-hewitt}, $X$ is regular ($\Tthree$), Urysohn ($\Ttwohalf$), Hausdorff ($\Ttwo$), strongly connected, connected, path connected, arc connected, locally connected, locally path connected, locally arc connected (as $\Ttwo$ and locally path connected), countably metacompact, and non-paracompact. Being nontrivial and arc connected, it is neither biconnected nor totally path disconnected.
+\end{example}
+
+\begin{example}[Hewitt Condensation of the Complete Arc Space over Rudin's Dowker Space]
+\spacelabel{hewitt-condensed-rudin-arc}
+Take $B$ to be the complete arc space over Rudin's Dowker space (\cite{rudin-1971-dowker})---which is normal Hausdorff ($\Tfour, \Ttwo$), locally path connected, and not countably metacompact---and take $T = T_{\mathrm{BN}}$ in \cref{con:hewitt-condensation}, yielding $X = \mathcal{H}(B, T_{\mathrm{BN}})$. By \cref{thm:master-hewitt}, $X$ is regular Hausdorff, strongly connected, arc connected, and locally arc connected, just like \cref{sp:hewitt-condensed-bernstein-niemytzki}, except that because $B$ is not countably metacompact, \cref{thm:master-hewitt}(4) shows that $X$ is \emph{not countably metacompact}.
+\end{example}
+
+\begin{example}[Hewitt Condensation of the Comb Space]
+\spacelabel{hewitt-condensed-comb}
+Take $B$ to be the classical comb space $(\{0\} \times \I) \cup (\I \times \{0\}) \cup \bigcup_{n=1}^\infty (\{1/n\} \times \I) \subseteq \R^2$---which is compact metrizable (hence regular Hausdorff and countably metacompact) and path connected, yet \emph{not locally connected} (at $(0, 1)$)---and take $T = T_{\mathrm{BN}}$, yielding $X = \mathcal{H}(B, T_{\mathrm{BN}})$. By \cref{thm:master-hewitt}, $X$ is regular Hausdorff, strongly connected, path connected, arc connected, and countably metacompact, yet by the grown-set retraction in \cref{thm:master-hewitt}(5), $X$ is \emph{not locally connected} (and therefore neither locally path connected nor locally arc connected).
+\end{example}
+
+\begin{example}[Hewitt Condensation of the Uniform Cone over Bernstein's Connected Set]
+\spacelabel{hewitt-condensed-bernstein-cone}
+Let $A = B_{\mathrm{Bern}} \subseteq \R^2$ be Bernstein's connected set, which is metrizable, connected, locally connected, and totally path disconnected of cardinality $\cont$, and let $B = \UCone{A}$ be the uniform-height cone over $A$. Because $A$ is regular Hausdorff, locally connected, and countably metacompact, so is $B$; however, $B$ is \emph{not locally path connected}, because local path connectedness of $\UCone{A}$ reflects back to $A$ (since $A \times (0, 1)$ embeds openly in $\UCone{A}$), which would make the connected totally path-disconnected space $A$ path connected and hence a subsingleton, contradicting $\card{A} = \cont$.
+
+Taking $X = \mathcal{H}(B, T_{\mathrm{BN}})$, \cref{thm:master-hewitt} yields a regular Hausdorff, strongly connected, path-connected, arc-connected, \emph{locally connected}, countably metacompact space that is \emph{not locally path connected} (and hence not locally arc connected).
+\end{example}
+
+\begin{example}[Hewitt's Condensed Bernstein TPD Corkscrew]
+\spacelabel{hewitt-bernstein-tpd}
+Take $B = \emptyset$ and $T = T_{\mathrm{TPD}}$ in \cref{con:hewitt-condensation}, so $X = \mathcal{H}(\emptyset, T_{\mathrm{TPD}})$ has underlying set $\R \times T_{\mathrm{TPD}}^{\circ} \cong \R \times \Z \times L$. By \cref{thm:master-hewitt}(1)--(4) and~(6), $X$ is regular Hausdorff ($\Tthree, \Ttwo$), strongly connected, \emph{locally connected}, \emph{totally path disconnected}, and countably metacompact. Being nontrivial and totally path disconnected, it is neither path connected nor locally path connected; being nontrivial, Hausdorff, and locally connected, it is not biconnected.
+\end{example}
+
+\begin{example}[Hewitt TPD Condensation over Rudin's Bernstein Space]
+\spacelabel{hewitt-tpd-rudin-bernstein}
+Take $B$ to be Rudin's Bernstein space---which is normal Hausdorff ($\Tfour, \Ttwo$), locally connected, totally path disconnected, and \emph{not countably metacompact}---and take $T = T_{\mathrm{TPD}}$, yielding $X = \mathcal{H}(B, T_{\mathrm{TPD}})$. By \cref{thm:master-hewitt}(1)--(4) and~(6), $X$ has the exact same separation, connectedness, and total path disconnectedness profile as \cref{sp:hewitt-bernstein-tpd} (regular Hausdorff, strongly connected, locally connected, totally path disconnected), except that $X$ is \emph{not countably metacompact}.
+\end{example}
+
+% ============================================================================
+\section{Lowering Separation: \texorpdfstring{$K$}{K}-Modifications, Split Origins, and Star Condensations}
+\label{sec:hewitt-modifications}
+
+Every space in Section~\ref{sec:hewitt-regular} is regular Hausdorff ($\Tthree, \Ttwo$). To populate the intermediate strongly connected separation tiers---Urysohn non-regular ($\Ttwohalf \land \neg\Tthree$), Hausdorff non-Urysohn ($\Ttwo \land \neg\Ttwohalf$), $\Tone$ non-Hausdorff ($\Tone \land \neg\Ttwo$), and regular non-$\Tzero$ ($\Tthree \land \neg\Tzero$)---we introduce three surgical modifications of the Hewitt condensation: $K$-modifications, origin splitting, and Hewitt star condensations.
+
+\subsection{\texorpdfstring{$K$}{K}-Modifications and Split Origins}
+
+The classic $K$-topology on $\R$ refines the Euclidean topology by declaring $K = \{1/n : n \ge 1\}$ closed, destroying regularity at $0$ while preserving Urysohn separation. Performing the same refinement inside level $0$ of copy $0$ of a Hewitt condensation---after ensuring that no corkscrew end is attached to the deleted sequence $A$---breaks regularity without disturbing strong connectedness, Urysohn separation, local (path) connectedness, or countable metacompactness.
+
+\begin{construction}[$K$-Modified Hewitt Condensation]
+\label{con:k-mod-hewitt}
+Let $T \in \{T_{\mathrm{BN}}, T_{\mathrm{TPD}}\}$ with level space $M \in \{N, L\}$, and let $X = \R \times T^{\circ} \cong \R \times \Z \times M$. Choose a point $b_0 = (x_0, y_0) \in M \cap (\R \times (1, \infty))$ and a sequence $(b_n)_{n \in \N}$ of distinct points in $M \cap (\R \times (0, \infty))$ converging to $b_0$ in the Euclidean topology, with $b_n \ne b_0$ for all $n$. Specifically:
+\begin{itemize}
+  \item for $M = N$, take $b_0 = (0, 2)$ and $b_n = \bigl(\frac{1}{n+2}, 2\bigr)$;
+  \item for $M = L$, fix any $b_0 = (x_0, y_0) \in B_{\mathrm{Bern}}$ with $y_0 > 1$, and for each $n \in \N$ use density of $B_{\mathrm{Bern}}$ to choose $b_n \in B_{\mathrm{Bern}} \cap A_n$, where $A_n = \{q \in \R^2 : \frac{1}{n+3} < d_\infty(q, b_0) < \frac{1}{n+2}\}$ (pairwise disjoint open annuli in $\R \times (0, \infty)$).
+\end{itemize}
+Set $p_0 = (0, 0, b_0) \in X$ and $A = \{(0, 0, b_n) : n \in \N\} \subseteq X$. Because $\card{X \setminus A} = \cont$, fix a bijection $\Gamma : \R \to (X \setminus A) \times (X \setminus A)$, and define $c_i : T \to X$ sending ordinary points $t \mapsto (i, t)$ and $(a^+, a^-) \mapsto \Gamma(i)$. Thus \emph{no corkscrew end is attached to any point of $A$}. Let $\tau_0$ be the final topology on $X$ induced by $\{c_i : i \in \R\}$, and write $\varphi : M \to X$ for $y \mapsto c_0(q_0(y))$.
+
+Define the \emph{$K$-modified topology} $\tau_K$ on $X$ to consist of all sets of the form
+\[
+  V \cup (W \setminus A), \qquad \text{where } V, W \in \tau_0.
+\]
+This family contains $\emptyset$ and $X$, is closed under arbitrary unions, and is closed under finite intersections since
+\[
+  \bigl(V_1 \cup (W_1 \setminus A)\bigr) \cap \bigl(V_2 \cup (W_2 \setminus A)\bigr)
+  = (V_1 \cap V_2) \cup \bigl(((V_1 \cap W_2) \cup (W_1 \cap V_2) \cup (W_1 \cap W_2)) \setminus A\bigr).
+\]
+\end{construction}
+
+\begin{proposition}[Properties of $K$-Modified Hewitt Condensations]
+\label{prop:k-mod-hewitt}
+In \cref{con:k-mod-hewitt}, the space $(X, \tau_K)$ is Urysohn ($\Ttwohalf$), not regular ($\neg\Tthree$), strongly connected, and countably metacompact. Moreover, the subspace topologies of $\tau_K$ and $\tau_0$ coincide on the open set $O = X \setminus \{p_0\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Urysohn separation.} The proof of \cref{thm:master-hewitt}(3) does not use surjectivity of $\Gamma$ onto $X \times X$, so $(X, \tau_0)$ is regular and $\Tone$, hence Urysohn. Since $\tau_K$ is finer than $\tau_0$, any two distinct points of $X$ have $\tau_0$-open neighbourhoods with disjoint $\tau_0$-closures; these remain $\tau_K$-open neighbourhoods whose $\tau_K$-closures are even smaller and hence disjoint. Thus $(X, \tau_K)$ is Urysohn (and Hausdorff).
+
+\emph{Failure of regularity.} The set $A$ is $\tau_K$-closed (its complement $\emptyset \cup (X \setminus A)$ is $\tau_K$-open) and $p_0 \notin A$. Suppose $C$ is a $\tau_K$-closed neighbourhood of $p_0$ disjoint from $A$, and let $U \subseteq C$ be a $\tau_K$-open neighbourhood of $p_0$. Write $U = V_1 \cup (V_2 \setminus A)$ and $X \setminus C = W_1 \cup (W_2 \setminus A)$ with $V_1, V_2, W_1, W_2 \in \tau_0$. Since $p_0 \in U \setminus A$, we have $p_0 \in V_1 \cup V_2$ and $(V_1 \cup V_2) \setminus A \subseteq U$; since $A \subseteq X \setminus C$, we have $A \subseteq W_1 \subseteq X \setminus C$. Because $\varphi : M \to (X, \tau_0)$ is continuous and $b_n \to b_0$, there is $n \in \N$ with $\varphi(b_n) \in (V_1 \cup V_2) \cap W_1$. Thus $\varphi^{-1}((V_1 \cup V_2) \cap W_1)$ is a neighbourhood of $b_n$ in the open upper half-plane of $M$. Since $b_n$ is isolated in $\{b_k : k \in \N\}$ (the points $b_k$ are separated by open Euclidean neighbourhoods) and not isolated in $M \cap (\R \times (0, \infty))$, there exists a point $q \in \varphi^{-1}((V_1 \cup V_2) \cap W_1) \setminus \{b_k : k \in \N\}$. Then $\varphi(q) \in ((V_1 \cup V_2) \setminus A) \cap W_1 \subseteq U \cap (X \setminus C)$, contradicting $U \subseteq C$. Hence $(X, \tau_K)$ is not regular.
+
+\emph{Strong connectedness.} Let $f : (X, \tau_K) \to \R$ be continuous. For every $i \ne 0$, the image of $c_i : T \to X$ is disjoint from $A$ (its ordinary points have first coordinate $i \ne 0$ and its ends land in $X \setminus A$), so $c_i^{-1}(V \cup (W \setminus A)) = c_i^{-1}(V \cup W)$ is open in $T$; hence $c_i : T \to (X, \tau_K)$ is continuous and $f(c_i(a^+)) = f(c_i(a^-))$ by \cref{prop:corkscrew-bridge}(2). For any $u, v \in X \setminus A$, if $i = \Gamma^{-1}(u, v) \ne 0$ then $f(u) = f(v)$; if $\Gamma^{-1}(u, v) = 0$, choose $r \in \R$ distinct from $0$ and from the first coordinates of $u$ and $v$ and put $w = (r, 0, (0, 0)) \in X \setminus A$, so $\Gamma^{-1}(u, w) \ne 0$ and $\Gamma^{-1}(w, v) \ne 0$, giving $f(u) = f(w) = f(v)$. Thus $f$ takes a constant value $c = f(p_0)$ on $X \setminus A$. Finally, for each $z = \varphi(b_n) \in A$, choose a sequence $q_k \to b_n$ in $(M \cap (\R \times (0, \infty))) \setminus \{b_m : m \in \N\}$ (for $M = N$, $q_k = (\frac{1}{n+2}, 2 + \frac{1}{k+1})$; for $M = L$, $q_k \in B_{\mathrm{Bern}} \cap (B_\infty(b_n, \frac{1}{k+1}) \cap A_n) \setminus \{b_n\}$). Every $\tau_K$-open neighbourhood $U = V \cup (W \setminus A)$ of $z \in A$ has $z \in V \in \tau_0$, so $\varphi(q_k) \in V \subseteq U$ for large $k$. Thus $\varphi(q_k) \to z$ in $(X, \tau_K)$ with $\varphi(q_k) \in X \setminus A$, giving $f(z) = \lim_{k \to \infty} f(\varphi(q_k)) = c$. Hence $f$ is constant on $X$.
+
+\emph{Agreement on $O = X \setminus \{p_0\}$ and countable metacompactness.} Since $\{b_0\} \cup \{b_n : n \in \N\}$ is compact in the Hausdorff space $M$ and $\varphi : M \to (X, \tau_0)$ is a closed embedding, $\{p_0\} \cup A$ is $\tau_0$-closed. Hence for every $\tau_K$-open set $V \cup (W \setminus A)$, its trace on $O$ equals the trace of the $\tau_0$-open set $V \cup (W \setminus (\{p_0\} \cup A))$, so $\tau_K|_O = \tau_0|_O$. Now $(O, \tau_0)$ is covered by countably many closed countably metacompact subspaces: the full bands $B_n \cong \bigsqcup_{i \in \R} M$ ($n \ne 0$), the off-zero band $B_0' = \{c_i(q_0(y)) : i \ne 0, y \in M\} \cong \bigsqcup_{i \ne 0} M$, and the closed sets $\varphi(\{y \in M : d_\infty(y, b_0) \ge \frac{1}{k+1}\})$ ($k \in \N$). Thus $O$ is an open countably metacompact subspace of $(X, \tau_K)$ with finite (hence countably compact) complement $\{p_0\}$, which implies that $(X, \tau_K)$ is countably metacompact.
+\end{proof}
+
+\begin{example}[$K$-Modified Hewitt Condensed Bernstein--Niemytzki Corkscrew]
+\spacelabel{k-modified-hewitt-corkscrew}
+Take $T = T_{\mathrm{BN}}$ ($M = N$, $b_0 = (0, 2)$, $b_n = (\frac{1}{n+2}, 2)$) in \cref{con:k-mod-hewitt}. By \cref{prop:k-mod-hewitt}, $(X, \tau_K)$ is Urysohn ($\Ttwohalf$), not regular ($\neg\Tthree$), strongly connected, and countably metacompact. We verify that $(X, \tau_K)$ is \emph{locally path connected} (and hence, being connected and Hausdorff, path connected, arc connected, and locally arc connected).
+
+At any $x \ne p_0$, $(O, \tau_K) = (O, \tau_0)$ is an open subspace of the locally path-connected space $(X, \tau_0)$, giving a path-connected neighbourhood base at $x$. At $p_0$, let $U = V_1 \cup (V_2 \setminus A)$ be a $\tau_K$-open neighbourhood of $p_0$ and set $W = V_1 \cup V_2 \in \tau_0$, so $p_0 \in W$ and $W \setminus A \subseteq U$. Choose $r \in (0, 1/2]$ so that the open square $B_r = \{q \in N : d_\infty(q, (0, 2)) < r\}$ lies in $\varphi^{-1}(W) \cap (\R \times (0, \infty))$. Let $C \subseteq W \setminus A$ be the set of points joined to $p_0$ by a $\tau_0$-path inside $W \setminus A$. Every $\tau_0$-path avoiding $A$ is also $\tau_K$-continuous (since $\tau_K$ and $\tau_0$ agree on $X \setminus A$), so $C$ is $\tau_K$-path connected and $p_0 \in C \subseteq W \setminus A \subseteq U$.
+
+Put $A_r = A \cap \varphi(B_r)$ and $W_0 = C \cup A_r$. We check that $W_0$ is $\tau_0$-open, so that $C = W_0 \setminus A$ is $\tau_K$-open:
+\begin{itemize}
+  \item For $i \ne 0$, $c_i^{-1}(A) = \emptyset$, so $c_i^{-1}(W_0) = c_i^{-1}(C)$; local path connectedness of $T_{\mathrm{BN}}$ shows every $w \in c_i^{-1}(C)$ has a path-connected neighbourhood in $c_i^{-1}(W)$ mapping into $W \setminus A$, hence into $C$.
+  \item For $i = 0$, every point $q = (a, b) \in B_r \setminus \varphi^{-1}(A)$ joins to $(0, 2)$ inside $B_r \setminus \varphi^{-1}(A)$ by a polygonal path (the straight segment if $b \ne 2$ or $a \le 0$, and the two-segment path $(0, 2) \to (0, 2 + r/2) \to (a, 2)$ if $b = 2$ and $a > 0$), so $q_0(B_r) \subseteq c_0^{-1}(W_0)$ is open in $T_{\mathrm{BN}}$. Any $w \in c_0^{-1}(W_0) \setminus q_0(B_r)$ avoids the closed set $q_0(\{(0, 2)\} \cup \varphi^{-1}(A)) \supseteq c_0^{-1}(A)$, so a path-connected neighbourhood of $w$ in $c_0^{-1}(W) \setminus q_0(\{(0, 2)\} \cup \varphi^{-1}(A))$ maps into $W \setminus A$, hence into $C$.
+\end{itemize}
+Thus $C$ is a $\tau_K$-open path-connected neighbourhood of $p_0$ contained in $U$.
+\end{example}
+
+\begin{example}[$K$-Modified Hewitt Condensed Bernstein TPD Corkscrew]
+\spacelabel{k-modified-hewitt-bernstein-tpd}
+Take $T = T_{\mathrm{TPD}}$ ($M = L$, $b_0 \in B_{\mathrm{Bern}} \cap (\R \times (1, \infty))$, $b_n \in B_{\mathrm{Bern}} \cap A_n$) in \cref{con:k-mod-hewitt}. By \cref{prop:k-mod-hewitt}, $(X, \tau_K)$ is Urysohn ($\Ttwohalf$), not regular ($\neg\Tthree$), strongly connected, and countably metacompact. Because $\tau_K$ is finer than $\tau_0$ and $(X, \tau_0)$ is totally path disconnected (by the proof of \cref{thm:master-hewitt}(6), which does not depend on surjectivity of $\Gamma$), any continuous path into $(X, \tau_K)$ is continuous into $(X, \tau_0)$ and hence constant; thus $(X, \tau_K)$ is \emph{totally path disconnected}.
+
+We verify that $(X, \tau_K)$ is \emph{locally connected}. On $O = X \setminus \{p_0\}$, $\tau_K|_O = \tau_0|_O$ is an open subspace of the locally connected space $(X, \tau_0)$, settling every $x \ne p_0$. At $p_0$, let $U = V_1 \cup (V_2 \setminus A)$ be a $\tau_K$-open neighbourhood of $p_0$, set $W = V_1 \cup V_2 \in \tau_0$, and choose $r \in (0, 1/2]$ so that $B_r = \{y \in L : d_\infty(y, b_0) < r\}$ lies in $\varphi^{-1}(W) \cap (\R \times (0, \infty))$.
+
+We claim that $B_r \setminus \{b_n : n \in \N\}$ is connected. Suppose two open sets $U_1, U_2 \subseteq \R^2$ separated $B_r \setminus \{b_n\}$ inside the open convex square $D = B_\infty(b_0, r)$. Because $B_{\mathrm{Bern}} \setminus \{b_n\}$ is dense in $D$, $U_1 \cap D$ and $U_2 \cap D$ must be disjoint. Choosing a closed rectangle inside $D$ joining a point of $U_1 \cap D$ to a point of $U_2 \cap D$, the boundary of $U_1$ inside that rectangle contains a nondegenerate compact connected set $K \subseteq D \setminus (U_1 \cup U_2)$, so $K \cap B_{\mathrm{Bern}} \subseteq \{b_n : n \in \N\}$. Since $b_0 \in B_{\mathrm{Bern}} \setminus \{b_n\}$, we have $b_0 \notin K$; as $b_n \to b_0$, the set $F = K \cap \{b_n : n \in \N\}$ is finite. Pick distinct $y \in K \setminus F$ and $y' \in K \setminus \{y\}$, and choose $\rho > 0$ so that $\cl{B_\infty(y, \rho)}$ misses $F \cup \{y'\}$. In the compact Hausdorff space $M' = K \cap \cl{B_\infty(y, \rho)}$, the connected component $C'$ of $y$ is closed, connected, and contained in $K \setminus F$; if $C' = \{y\}$, then the intersection of clopen neighbourhoods of $y$ in $M'$ would be $\{y\}$, so by compactness some clopen subset of $M'$ containing $y$ would avoid the sphere $\{z : d_\infty(z, y) = \rho\}$, disconnecting $K$. Hence $C'$ is a nondegenerate closed connected subset of $\R^2$ disjoint from $B_{\mathrm{Bern}}$, contradicting the defining property of Bernstein's connected set $B_{\mathrm{Bern}}$!
+
+Now let $C$ be the $\tau_0$-connected component of $p_0$ in $W \setminus A$, put $A_r = A \cap \varphi(B_r)$, and set $W_0 = C \cup A_r$. By connectedness of $B_r \setminus \{b_n\}$, $\varphi(B_r \setminus \{b_n\}) \subseteq C$ and hence $q_0(B_r) \subseteq c_0^{-1}(W_0)$. For $i \ne 0$, $c_i^{-1}(A) = \emptyset$, so local connectedness of $T_{\mathrm{TPD}}$ gives every $t \in c_i^{-1}(W_0)$ an open connected neighbourhood inside $c_i^{-1}(W)$ mapping into $W \setminus A$ and hence into $C$; for $i = 0$, every $t \in c_0^{-1}(W_0) \setminus q_0(B_r)$ avoids the closed set $q_0(\{b_0\} \cup \varphi^{-1}(A)) \supseteq c_0^{-1}(A)$ (which misses $\{a^-, a^+\}$), so a connected neighbourhood of $t$ in $c_0^{-1}(W) \setminus q_0(\{b_0\} \cup \varphi^{-1}(A))$ maps into $W \setminus A$ and hence into $C$. Thus $W_0$ is $\tau_0$-open, so $C = W_0 \setminus A$ is a $\tau_K$-open connected neighbourhood of $p_0$ contained in $U$.
+\end{example}
+
+To drop one step further in separation---from Urysohn to Hausdorff non-Urysohn ($\Ttwo \land \neg\Ttwohalf$)---we split a single interior point of copy $0$, level $0$ of Hewitt's condensed Bernstein--Niemytzki corkscrew into two points whose basic neighbourhoods are upper and lower open quadrants sharing a boundary segment.
+
+\begin{example}[Split-Origin Hewitt Condensed Bernstein--Niemytzki Corkscrew]
+\spacelabel{split-origin-hewitt-corkscrew}
+Let $H = \mathcal{H}(\emptyset, T_{\mathrm{BN}})$ be \cref{sp:hewitt-condensed-bernstein-niemytzki}, with corkscrew maps $c_i : T_{\mathrm{BN}} \to H$ ($i \in \R$) and chart $\varphi(y) = c_0(q_0(y))$ for $y \in N$. Fix the interior point $p_0 = \varphi(0, 2) = (0, 0, (0, 2)) \in H$ and let $H' = H \setminus \{p_0\}$ with the subspace topology from $H$. For $\varepsilon > 0$, define the open quadrant subsets of $H'$:
+\[
+  Q^+(\varepsilon) = \{\varphi(x, y) : 0 < x < \varepsilon,\; 2 < y < 2 + \varepsilon\}, \qquad
+  Q^-(\varepsilon) = \{\varphi(x, y) : 0 < x < \varepsilon,\; 2 - \varepsilon < y < 2\}.
+\]
+Form the set $Y = H' \sqcup \{p^+, p^-\}$ by replacing $p_0$ with two new points $p^+, p^-$, and declare $U \subseteq Y$ open if: (1) $U \cap H'$ is open in $H'$; (2) $p^+ \in U$ implies $Q^+(\varepsilon) \subseteq U \cap H'$ for some $\varepsilon \in (0, 1/2]$; and (3) $p^- \in U$ implies $Q^-(\varepsilon) \subseteq U \cap H'$ for some $\varepsilon \in (0, 1/2]$. Then $Y$ is a topological space containing $H'$ as a dense open subspace.
+
+We establish the complete profile of $Y$: it is \emph{Hausdorff ($\Ttwo$), not Urysohn ($\neg\Ttwohalf$), strongly connected, locally path connected (hence arc connected and locally arc connected), and countably metacompact}.
+
+\emph{Hausdorff ($\Ttwo$).} Two points in the open Hausdorff subspace $H'$ separate in $H'$. To separate $p^+$ (or $p^-$) from $z \in H'$, choose disjoint open sets $U_0 \ni p_0$ and $V_0 \ni z$ in $H$; continuity of $\varphi$ at $(0, 2)$ puts $Q^\pm(\varepsilon) \subseteq U_0 \cap H'$ for small $\varepsilon$, so $\{p^\pm\} \cup (U_0 \cap H')$ and $V_0 \cap H'$ separate $p^\pm$ from $z$. To separate $p^+$ from $p^-$, use the expansion operator $E(S, A)$ of \cref{thm:master-hewitt}(3) in $H$: let $E_N = [0, 1/2] \times [3/2, 5/2] \subseteq N$ (closed in $N$), put $E = q_0(E_N)$ (closed in $T_{\mathrm{BN}}$ avoiding $a^-, a^+$), choose disjoint open neighbourhoods $L \ni a^-$ and $R \ni a^+$ in $T_{\mathrm{BN}}$, and set $A_{i, a^-} = L \setminus E$ and $A_{i, a^+} = R \setminus E$ for all $i \in \R$. With open seeds $S_0^+ = q_0((0, 1/2) \times (2, 5/2))$ and $S_0^- = q_0((0, 1/2) \times (3/2, 2))$ in copy $0$ (and $\emptyset$ for $i \ne 0$), both contained in $E$, the expansions $V_1 = E(S^+, A)$ and $V_2 = E(S^-, A)$ are open in $H$, contain $Q^+(1/2)$ and $Q^-(1/2)$ respectively, and are disjoint by induction on the expansion steps (as $S_0^+ \cap S_0^- = \emptyset$, $S_0^\pm \subseteq E$ while $A_{i, e} \cap E = \emptyset$, and $A_{i, a^-} \cap A_{i, a^+} = \emptyset$). Thus $\{p^+\} \cup (V_1 \cap H')$ and $\{p^-\} \cup (V_2 \cap H')$ are disjoint open neighbourhoods of $p^+$ and $p^-$ in $Y$.
+
+\emph{Not Urysohn ($\neg\Ttwohalf$).} Given any open neighbourhoods $U_0 \ni p^+$ and $V_0 \ni p^-$ in $Y$, choose $\varepsilon, \eta \in (0, 1/2]$ with $Q^+(\varepsilon) \subseteq U_0$ and $Q^-(\eta) \subseteq V_0$. Set $m = \min(\varepsilon, \eta)$ and $x_0 = m/2 > 0$. Then $z = \varphi(x_0, 2) \in H'$, and the sequences $\varphi(x_0, 2 + \frac{m}{k+2}) \in U_0$ and $\varphi(x_0, 2 - \frac{m}{k+2}) \in V_0$ both converge to $z$ in $H' \subseteq Y$, so $z \in \cl{U_0} \cap \cl{V_0}$.
+
+\emph{Strong connectedness.} For any continuous $g : H' \to \R$ and $a, b \in H'$ with $i = \Gamma^{-1}(a, b) \ne 0$, the image of $c_i : T_{\mathrm{BN}} \to H$ avoids $p_0$, so $g(a) = g(b)$ by \cref{prop:corkscrew-bridge}(2); if $\Gamma^{-1}(u, v) = 0$, routing through a third point $w = (r, 0, (0, 0)) \in H'$ with $r \notin \{0, u_1, v_1\}$ yields $g(u) = g(w) = g(v)$. Thus $H'$ is strongly connected and dense in $Y$, so every continuous $f : Y \to \R$ is constant on $H'$ and hence on $Y$.
+
+\emph{Local path connectedness and countable metacompactness.} Every point of the open subspace $H'$ inherits a path-connected neighbourhood base from $H$. Given an open neighbourhood $O \ni p^+$ in $Y$, put $O' = O \setminus \{p^-\}$ and pick $\varepsilon \in (0, 1/2]$ with $Q^+(\varepsilon) \subseteq O' \cap H'$. The path component $C$ of $p^+$ in $O'$ contains $Q^+(\varepsilon)$ (join $p^+$ to $\varphi(x, 2 + y) \in Q^+(\varepsilon)$ via $\gamma(0) = p^+$ and $\gamma(t) = \varphi(tx, 2 + ty)$ for $t \in (0, 1]$), and $C \cap H'$ is open in $H'$ by local path connectedness of $H'$; hence $C$ is an open path-connected neighbourhood of $p^+$ in $O$. The case of $p^-$ is symmetric. Finally, $H'$ is covered by the countably many closed countably metacompact subspaces $B_n$ ($n \ne 0$), $B_0'$, and $\varphi(\{y \in N : d_\infty(y, (0, 2)) \ge \frac{1}{k+1}\})$ ($k \in \N$), so $H'$ is an open countably metacompact subspace of $Y$ with finite complement $\{p^+, p^-\}$, proving that $Y$ is countably metacompact.
+\end{example}
+
+\subsection{Hewitt Star Condensations and Indiscrete Blow-Ups}
+
+When a base space $B$ fails to be Hausdorff (or when we wish to keep specific points of $B$ unattached so that their local arc-connectedness obstructions remain intact), attaching corkscrews between \emph{every} pair of points in $X \times X$ is unnecessary and can accidentally create unwanted shortcuts. Instead, we use the \emph{Hewitt star condensation}: pick a single \emph{anchor point} $z_0 \in B$, select a subset $A \subseteq X \setminus \{z_0\}$ of \emph{target points} (possibly omitting one or two singular points of $B$ that lie in the closure of $A$), and attach corkscrews $c_i : T_{\mathrm{BN}} \to X$ with every lower end $c_i(a^-) = \iota(z_0)$ anchored at $z_0$ and upper ends $c_i(a^+) = x_i$ ranging over $A$ (with multiplicity $1$ or $3$).
+
+Every star condensation over $B$ enjoys the same general properties:
+\begin{itemize}
+  \item \textbf{Strong connectedness:} Every continuous $f : X \to \R$ satisfies $f(x) = f(c_i(a^+)) = f(c_i(a^-)) = f(\iota(z_0))$ for all $x \in A$, and hence by continuity for all $x \in \cl{A} = X$.
+  \item \textbf{Countable metacompactness and non-paracompactness:} Whenever $B$ is compact (hence countably metacompact) and $\Tone$, the countable closed cover $\{\iota(B)\} \cup \{B_k : k \in \Z\}$ (where $B_k \cong \bigsqcup_{i \in J} N$) proves $X$ is countably metacompact, while any corkscrew copy $c_i$ with $x_i \in B \setminus \{z_0\}$ is a closed embedding of the non-paracompact space $T_{\mathrm{BN}}$, so $X$ is not paracompact.
+  \item \textbf{Local path connectedness:} Because $T_{\mathrm{BN}}$ is locally path connected, if $B$ is locally path connected then path components of open sets in the final topology on $X$ are open, so $X$ is locally path connected.
+\end{itemize}
+Crucially, because every corkscrew has its lower end at $z_0$, any open set $U \subseteq B \setminus \{z_0\}$ grows upward into an open tree $W(U) \subseteq X \setminus \{\iota(z_0)\}$ whose fibres over distinct points $b \in U$ are pairwise disjoint---and if a point $b_0 \in B$ receives \emph{no} corkscrew upper end, then $W(\{b_0\}) = \{\iota(b_0)\}$, preserving $b_0$'s local cut-point structure completely! This gives four sharp non-Hausdorff strongly connected examples.
+
+\begin{example}[Hewitt Star Condensation over the Doubled-Sequence Circle]
+\spacelabel{hewitt-star-doubled-circle}
+Let $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ be the unit circle, and set $q_n = e^{i/(n+4)} \in S^1$ for $n \in \N$, a sequence of distinct points in the open right semicircle $\{z \in S^1 : \operatorname{Re} z > 0\}$ converging to $1$. Form the \emph{doubled-sequence circle} $B = S^1 \sqcup \{t_n : n \in \N\}$ with projection $\pi : B \to S^1$ given by $\pi(z) = z$ ($z \in S^1$) and $\pi(t_n) = q_n$. Declare $U \subseteq B$ open if:
+\begin{enumerate}
+  \item for every $z \in S^1 \cap U$, there is $\varepsilon > 0$ such that every $y \in B$ with $|\pi(y) - z| < \varepsilon$ belongs to $U$, except possibly $y = t_n$ when $z = q_n$; and
+  \item for every $n \in \N$ with $t_n \in U$, there is $\varepsilon > 0$ such that every $y \in B \setminus \{q_n\}$ with $|\pi(y) - q_n| < \varepsilon$ belongs to $U$.
+\end{enumerate}
+Then $B$ is compact (an open neighbourhood of $1$ contains all but finitely many $t_n$, and $S^1 \subseteq B$ is compact), $\Tone$, not Hausdorff ($q_0$ and $t_0$ cannot be separated), and locally path connected (short arcs in $S^1$, replacing $q_n$ by $t_n$ at an endpoint, give path-connected open neighbourhoods around every point of $B$).
+
+Fix the anchor point $z_0 = -1 \in S^1 \subseteq B$, set $J = B \sqcup \R$, and define $X = B \sqcup (J \times T_{\mathrm{BN}}^{\circ})$. Fix a bijection $\Gamma : J \to \{0, 1, 2\} \times (X \setminus \{\iota(z_0)\})$, writing $\Gamma(i) = (m_i, x_i)$, and define $c_i : T_{\mathrm{BN}} \to X$ with $c_i(a^+) = x_i$ and $c_i(a^-) = \iota(z_0)$. Equip $X$ with the final topology induced by $\iota : B \hookrightarrow X$ and $\{c_i : i \in J\}$.
+
+We verify that $X$ is \emph{$\Tone$, not Hausdorff ($\neg\Ttwo$), strongly connected, arc connected, locally path connected, not locally arc connected, countably metacompact, and not paracompact}.
+
+\emph{Separation, strong connectedness, local path connectedness, and covering.} Every singleton has finite preimage in $T_{\mathrm{BN}}$ and at most one point in the $\Tone$ space $B$, so $X$ is $\Tone$. Because $\iota : B \hookrightarrow X$ is a closed embedding and $B$ is not Hausdorff, $X$ is not Hausdorff. Strong connectedness, local path connectedness, countable metacompactness, and non-paracompactness follow directly from the general star-condensation properties above.
+
+\emph{Arc connectedness.} Call an index $i \in J$ \emph{clean} for $w \in X$ if $w \notin \{i\} \times T_{\mathrm{BN}}^{\circ}$. Each point $w \in X$ fails to be clean for at most one index in $J$. Because every $v \in X \setminus \{\iota(z_0)\}$ appears with multiplicity $3$ in $\Gamma$, for any $v \ne \iota(z_0)$ and any two points $u_1, u_2 \in X$, at least one of the three indices $\Gamma^{-1}(m, v)$ ($m \in \{0, 1, 2\}$) is clean for both $u_1$ and $u_2$. Whenever $i$ is clean for $x_i$, the map $c_i : T_{\mathrm{BN}} \to X$ is injective. Let $x, y \in X$ be distinct, and fix injective paths $p_\uparrow, p_\downarrow : \I \to T_{\mathrm{BN}}$ between $a^-$ and $a^+$. If $x = \iota(z_0)$, choose $i$ with $x_i = y$ clean for $y$; then $c_i \circ p_\uparrow$ is an injective path from $\iota(z_0)$ to $y$ (and symmetrically if $y = \iota(z_0)$). If $x, y \ne \iota(z_0)$, pick $i_1$ with $x_{i_1} = x$ clean for $\{x, y\}$ and $i_2$ with $x_{i_2} = y$ clean for $\{x, y\}$. Then $i_1 \ne i_2$, and the injective paths $c_{i_1} \circ p_\downarrow$ (from $x$ to $\iota(z_0)$) and $c_{i_2} \circ p_\uparrow$ (from $\iota(z_0)$ to $y$) meet only at $\iota(z_0)$, so their concatenation is an injective path from $x$ to $y$.
+
+\emph{Not locally arc connected.} Fix disjoint open neighbourhoods $E^-, E^+$ of $a^-, a^+$ in $T_{\mathrm{BN}}$, and for $S \subseteq B$ define $G(S) \subseteq X$ inductively as the smallest set containing $\iota(S)$ such that $c_i(e) \in G(S)$ implies $c_i(E^e \cap T_{\mathrm{BN}}^{\circ}) \subseteq G(S)$. Then $G(S)$ is open when $S$ is open, the fibres $G(\{b\})$ ($b \in B$) are pairwise disjoint, and for every $b_0 \in B \setminus \{z_0\}$ the punctured fibre $G(\{b_0\}) \setminus \{\iota(b_0)\}$ is open in $X$ (its $c_i$-preimage is $\emptyset$, $E^+$, or $E^+ \setminus \{a^+\}$, since $\iota(z_0) \notin G(\{b_0\})$).
+
+Let $U_0 = \{b \in B : \operatorname{Re}\pi(b) > 0\}$ and $W_0 = G(U_0)$, an open neighbourhood of $\iota(1)$ in $X$. Suppose $V \subseteq W_0$ were an arc-connected open neighbourhood of $\iota(1)$. Since $q_n \to 1$ in $S^1$, there exists $N \in \N$ with $\iota(q_N), \iota(t_N) \in V$; let $\gamma : \I \to V$ be an injective path from $\iota(q_N)$ to $\iota(t_N)$. For each $t \in \I$, let $r(t) \in U_0$ be the unique root with $\gamma(t) \in G(\{r(t)\})$, so $r : \I \to U_0$ is continuous, and set $g(t) = \operatorname{Im}\pi(r(t))$. Note that $g$ is not constant: if $g \equiv \operatorname{Im} q_N$, then $r(\I) \subseteq \{q_N, t_N\}$, whose discrete $\Tone$ topology disconnects $\I$. Hence there is $t^* \in \I$ with $g(t^*) \ne \operatorname{Im} q_N$. Since $\{\operatorname{Im} q_n : n \in \N\}$ is countable, choose $s$ strictly between $g(t^*)$ and $\operatorname{Im} q_N$ avoiding all $\operatorname{Im} q_n$, and let $p_s = e^{i\arcsin s} \in S^1 \cap U_0$ be the unique point of $U_0$ with $\operatorname{Im}\pi(b) = s$. Then $L = \{b \in U_0 : \operatorname{Im}\pi(b) < s\}$ and $R = \{b \in U_0 : \operatorname{Im}\pi(b) > s\}$ yield pairwise disjoint open sets $G(L)$, $G(R)$, and $G(\{p_s\}) \setminus \{\iota(p_s)\}$ partitioning $W_0 \setminus \{\iota(p_s)\}$. By connectedness of $[0, t^*]$ and $[t^*, 1]$, $\gamma$ must pass through $\iota(p_s)$ at some $t_1 \in (0, t^*)$ and again at some $t_2 \in (t^*, 1)$, contradicting injectivity of $\gamma$.
+\end{example}
+
+\begin{example}[Hewitt Star Condensation over the Telophase Space]
+\spacelabel{hewitt-telophase}
+Let $B = \{0_0, 0_1\} \sqcup (0, 1]$ be the \emph{telophase space} (the interval $[0, 1]$ with a doubled origin $0_0, 0_1$), with projection $\pi : B \to \I$ sending $0_0, 0_1 \mapsto 0$ and $t \mapsto t$ on $(0, 1]$. Here $U \subseteq B$ is open iff $U \cap (0, 1]$ is open in $(0, 1]$ and $0_b \in U$ implies $(0, \varepsilon) \subseteq U$ for some $\varepsilon > 0$. Notice $B$ is compact (the union of two copies of $\I$), $\Tone$, not Hausdorff, and locally arc connected.
+
+Fix the anchor point $z_0 = 1 \in B$, set $J = B \sqcup \R$, and form $X = B \sqcup (J \times T_{\mathrm{BN}}^{\circ})$. Let $A = X \setminus \{\iota(0_0), \iota(0_1), \iota(z_0)\}$, fix a bijection $\Gamma : J \to A$ with $x_i = \Gamma(i)$, and define $c_i : T_{\mathrm{BN}} \to X$ with $c_i(a^+) = x_i$ and $c_i(a^-) = \iota(z_0)$. Equip $X$ with the final topology induced by $\iota : B \hookrightarrow X$ and $\{c_i : i \in J\}$. Notably, \emph{no corkscrew end is attached to either origin $\iota(0_0)$ or $\iota(0_1)$}.
+
+We verify that $X$ is \emph{$\Tone$, not Hausdorff ($\neg\Ttwo$), strongly connected, path connected, not arc connected, locally arc connected, countably metacompact, and not paracompact}.
+
+\emph{$\Tone$, strong connectedness, local path connectedness, and covering.} As in the general star-condensation scheme, $X$ is $\Tone$, countably metacompact, not paracompact, and locally path connected. Every continuous $f : X \to \R$ equals $f(\iota(z_0))$ on $A \cup \{\iota(z_0)\}$ via the corkscrews $c_i$, and since $\iota(0_0)$ and $\iota(0_1)$ lie in the closure of $\{\iota(t) : t \in (0, 1]\} \subseteq A \cup \{\iota(z_0)\}$, continuity into $\R$ forces $f(\iota(0_b)) = f(\iota(z_0))$ as well; hence $X$ is strongly connected (and therefore connected and path connected).
+
+\emph{Locally arc connected.} For each $b \in \{0, 1\}$, we show that the open subspace $O_b = X \setminus \{\iota(0_{1-b})\}$ is \emph{Hausdorff}. Given distinct $x, y \in O_b$, any pair of disjoint open sets $(U_0, V_0)$ separating $x$ and $y$ inside $B$ (when $x, y \in \iota(B \setminus \{0_{1-b}\})$, separated by $\pi^{-1}([0, m))$ and $\pi^{-1}((m, 1])$ where $m = (\pi(\iota^{-1}(x)) + \pi(\iota^{-1}(y)))/2$) or inside a corkscrew interior $c_{i_0}(T_{\mathrm{BN}}^{\circ})$ grows inductively into disjoint open sets $U = \bigcup_n U_n$ and $V = \bigcup_n V_n$ in $X$: at stage $n \to n+1$, for each $i \in J$, if both $x_i, \iota(z_0) \in U_n$ (resp.\ $V_n$) adjoin $c_i(T_{\mathrm{BN}})$ to $U_{n+1}$ (resp.\ $V_{n+1}$); if one lies in $U_n$ and the other in $V_n$, adjoin disjoint open neighbourhoods of $a^+, a^-$ in $T_{\mathrm{BN}}$ (avoiding any initial seed in copy $i_0$); if only one lies in $U_n \cup V_n$, adjoin an open neighbourhood of that end avoiding the opposite end (and any opposing seed). Thus $O_0$ and $O_1$ are open Hausdorff locally path-connected subspaces of $X$, hence locally arc connected! Since $X = O_0 \cup O_1$, $X$ is locally arc connected.
+
+\emph{Not arc connected.} Suppose $\gamma : \I \to X$ is an injective continuous path from $\iota(0_0)$ to $\iota(0_1)$. For any open $U \subseteq B \setminus \{z_0\}$, let $W(U) = \bigcup_{n=0}^\infty G_n(U)$ be the upward grown set defined by $G_0(U) = \iota(U)$ and $G_{n+1}(U) = G_n(U) \cup \bigcup\{c_i(T_{\mathrm{BN}} \setminus \{a^-\}) : i \in J,\; x_i \in G_n(U)\}$. Because $z_0 \notin U$, $W(U)$ is open in $X$, disjoint $U, V \subseteq B \setminus \{z_0\}$ have disjoint grown sets $W(U), W(V)$, and because no corkscrew attaches to $0_b$, $W(\{0_b\}) = \{\iota(0_b)\}$. Set $U_b = \{0_b\} \cup (0, 1/2)$ and $W_b = W(U_b)$ for $b \in \{0, 1\}$; every $y \in W_b$ has a unique root $r(y) \in U_b$.
+
+By continuity of $\gamma$ at $0$ and $1$, choose $0 < t_1 < 1/2 < t_2 < 1$ with $\gamma([0, t_1]) \subseteq W_0$ and $\gamma([t_2, 1]) \subseteq W_1$. By injectivity of $\gamma$, $\gamma(t_1) \ne \iota(0_0)$ and $\gamma(t_2) \ne \iota(0_1)$, so because $W(\{0_b\}) = \{\iota(0_b)\}$, their roots satisfy $x_1 = \pi(r(\gamma(t_1))) > 0$ and $x_2 = \pi(r(\gamma(t_2))) > 0$. Put $s = \min(x_1, x_2)/2 \in (0, 1/2)$. Inside $W_0$, partitioning $U_0 \setminus \{s\}$ into $L = \{0_0\} \cup (0, s)$ and $R = (s, 1/2)$ splits $W_0 \setminus \{\iota(s)\}$ into the disjoint open sets $W(L)$ and $W(R) \cup V_s$, where $V_s = W(\{s\}) \setminus \{\iota(s)\}$ is open in $X$ (its $c_i$-preimage is $T_{\mathrm{BN}} \setminus \{a^-, a^+\}$ if $x_i = \iota(s)$, $T_{\mathrm{BN}} \setminus \{a^-\}$ if $x_i \in V_s$, and $\emptyset$ otherwise). Since $\gamma([0, t_1]) \subseteq W_0$ is connected and joins $\iota(0_0) \in W(L)$ to $\gamma(t_1) \in W(R)$, there exists $u \in (0, t_1)$ with $\gamma(u) = \iota(s)$. Symmetrically, inside $W_1$ there exists $v \in (t_2, 1)$ with $\gamma(v) = \iota(s)$. Since $u < t_1 < t_2 < v$, this contradicts injectivity of $\gamma$. (Notice that because $X$ is connected, locally arc connected, and not arc connected, $X$ is automatically not Hausdorff!)
+\end{example}
+
+Finally, pulling back a regular Hausdorff Hewitt star condensation along a map that duplicates a single unattached point creates an \emph{inseparable pair} $\{\iota(x_0), \omega\}$, yielding \emph{regular non-$\Tzero$} strongly connected spaces!
+
+\begin{example}[Hewitt Star Indiscrete Loop]
+\spacelabel{hewitt-star-indiscrete-loop}
+Let $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ with distinguished points $1$ and $-1$. Set $J = S^1 \sqcup \R$, form $H = S^1 \sqcup (J \times T_{\mathrm{BN}}^{\circ})$, and let $A = H \setminus \{\iota(1), \iota(-1)\}$. Fix a bijection $\Gamma : J \to \{0, 1, 2\} \times A$ with $\Gamma(i) = (m_i, x_i)$, define $c_i : T_{\mathrm{BN}} \to H$ sending $a^+ \mapsto x_i$ and $a^- \mapsto \iota(-1)$, and give $H$ the final topology induced by $\iota : S^1 \hookrightarrow H$ and $\{c_i : i \in J\}$ (leaving $\iota(1)$ unattached). Now form $X = H \sqcup \{\omega\}$ with surjection $p : X \to H$ given by $p|_H = \operatorname{id}_H$ and $p(\omega) = \iota(1)$, and equip $X$ with the \emph{initial topology} induced by $p$: $U \subseteq X$ is open iff $U = p^{-1}(V)$ for some open $V \subseteq H$.
+
+We verify that $X$ is \emph{regular ($\Tthree$), not $\Tzero$, not completely regular ($\neg\Tthreehalf$), strongly connected, arc connected, locally path connected, not locally arc connected, countably metacompact, and not paracompact}.
+
+\emph{Regularity, strong connectedness, local path connectedness, and covering.} By the expansion operator argument of \cref{thm:master-hewitt}(3), $H$ is regular Hausdorff; $H$ is also strongly connected (as $\iota(1) \in \cl{H \setminus \{\iota(1)\}}$), locally path connected, countably metacompact, and not paracompact (containing a closed copy of $T_{\mathrm{BN}}$). Every one of regularity, local path connectedness, and countable metacompactness pulls back immediately along $p : X \to H$:
+\begin{itemize}
+  \item If $U = p^{-1}(W)$ is an open neighbourhood of $x \in X$ and $V \subseteq H$ is an open neighbourhood of $p(x)$ with $\cl{V}^H \subseteq W$, then $\cl{p^{-1}(V)} \subseteq p^{-1}(\cl{V}^H) \subseteq U$ (regularity);
+  \item If $V \subseteq W$ is a path-connected open neighbourhood of $p(x)$ in $H$, then $p^{-1}(V)$ is path connected (any path $\alpha$ in $V$ from $p(y)$ to $p(z)$ lifts to $\tilde{\alpha}$ with $\tilde{\alpha}(0) = y$, $\tilde{\alpha}(1) = z$, and $\tilde{\alpha}(t) = \alpha(t)$ for $t \in (0, 1)$);
+  \item Any countable open cover $\{p^{-1}(V_n)\}$ of $X$ pulls back a point-finite open refinement of $\{V_n\}$ on $H$; and $s : H \hookrightarrow X$ ($s(x) = x$) is a closed embedding of $H$ off $\iota(1)$ (and maps a closed copy of $T_{\mathrm{BN}}$ avoiding $\iota(1)$ onto a closed copy in $X$), so $X$ is not paracompact.
+\end{itemize}
+Strong connectedness of $X$ follows because $f \circ s : H \to \R$ is constant and $\iota(1), \omega$ share the same open neighbourhoods, forcing $f(\omega) = f(\iota(1))$. Since $\iota(1)$ and $\omega$ are topologically indistinguishable, $X$ is not $\Tzero$; since $X$ is strongly connected and not indiscrete (the singleton $\{\iota(-1)\}$ is closed and excludes $\iota(1)$), $X$ is not completely regular.
+
+\emph{Arc connectedness.} To join $\iota(1)$ to $\omega$, define $\gamma : \I \to X$ by $\gamma(0) = \iota(1)$, $\gamma(1) = \omega$, and $\gamma(t) = \iota(e^{2\pi i t})$ for $t \in (0, 1)$: then $p \circ \gamma(t) = \iota(e^{2\pi i t})$ is continuous into $H$, so $\gamma$ is continuous in the initial topology, and injective because $e^{2\pi i t} \ne 1$ for $t \in (0, 1)$! To join any $x, y \in X$ with $p(x) \ne p(y)$, first join $p(x)$ to $p(y)$ by an injective path in $H$ (using the $3$-fold clean corkscrew copies as in \cref{sp:hewitt-star-doubled-circle} for points in $A$ and the upper semicircle $\iota(e^{\pi i t})$ when one endpoint is $\iota(1)$), and then lift it via the continuous injective section $s$ (or $s_\omega$, replacing $\iota(1)$ by $\omega$ if one endpoint is $\omega$).
+
+\emph{Not locally arc connected.} Using the upward grown sets $W(U) \subseteq H \setminus \{\iota(-1)\}$ for open $U \subseteq S^1 \setminus \{-1\}$ (with $W(\{1\}) = \{\iota(1)\}$ since $\iota(1)$ is unattached), let $S_+ = \{z \in S^1 : \operatorname{Re} z > 0\}$ and $U_0 = p^{-1}(W(S_+))$. If $V \subseteq U_0$ were an arc-connected open neighbourhood of $\iota(1)$, then $\omega \in V$ too, so there would be an injective path $\gamma : \I \to V$ from $\iota(1)$ to $\omega$. Put $q = p(\gamma(1/2)) \in W(S_+)$; injectivity of $\gamma$ forces $q \ne \iota(1)$, so its root $r(q) \in S_+$ satisfies $\operatorname{Im} r(q) \ne 0$. Let $y_0 = \frac{1}{2}\operatorname{Im} r(q)$ and let $z_* = \sqrt{1 - y_0^2} + i y_0 \in S_+ \setminus \{1\}$. Partitioning $S_+ \setminus \{z_*\}$ at imaginary part $y_0$ splits $W(S_+) \setminus \{\iota(z_*)\}$ into two disjoint open sets separating $\iota(1)$ from $q$, forcing $p \circ \gamma$ to hit $\iota(z_*)$ at some $t_1 \in (0, 1/2)$ and again at some $t_2 \in (1/2, 1)$. Because $p^{-1}(\{\iota(z_*)\}) = \{\iota(z_*)\}$ is a singleton, $\gamma(t_1) = \iota(z_*) = \gamma(t_2)$, contradicting injectivity of $\gamma$.
+\end{example}
+
+\begin{example}[Hewitt Star Indiscrete Tail]
+\spacelabel{hewitt-star-indiscrete-tail}
+Replace the base circle $S^1$ in \cref{sp:hewitt-star-indiscrete-loop} by the unit interval $\I = [0, 1]$, with anchor point $1$ and unattached endpoint $0$: set $J = \I \sqcup \R$, $H = \I \sqcup (J \times T_{\mathrm{BN}}^{\circ})$, $A = H \setminus \{\iota(0), \iota(1)\}$, fix a bijection $\Gamma : J \to A$, define $c_i : T_{\mathrm{BN}} \to H$ with $c_i(a^+) = \Gamma(i)$ and $c_i(a^-) = \iota(1)$, and give $H$ the final topology induced by $\iota : \I \hookrightarrow H$ and $\{c_i : i \in J\}$. Form $X = H \sqcup \{\omega\}$ with the initial topology induced by $p : X \to H$ sending $p|_H = \operatorname{id}_H$ and $p(\omega) = \iota(0)$.
+
+By the exact same proofs as in \cref{sp:hewitt-star-indiscrete-loop}, $X$ is \emph{regular ($\Tthree$), not $\Tzero$, not completely regular ($\neg\Tthreehalf$), strongly connected, locally path connected (hence connected, locally connected, and path connected), countably metacompact, and not paracompact}. However, unlike \cref{sp:hewitt-star-indiscrete-loop} (where $S^1$ provided a loop from $\iota(1)$ back to $\omega$), here $X$ is \emph{not arc connected} (and hence not locally arc connected): suppose $\gamma : \I \to X$ is an injective path from $\iota(0)$ to $\omega$. Let $W = W([0, 1/2)) \subseteq H \setminus \{\iota(1)\}$ be the upward grown set of $[0, 1/2)$ and $O = p^{-1}(W)$, an open neighbourhood of both $\iota(0)$ and $\omega$. Choose $0 < t_1 < 1/2 < t_2 < 1$ with $\gamma([0, t_1]) \subseteq O$ and $\gamma([t_2, 1]) \subseteq O$. Since $\gamma$ is injective and $W(\{0\}) = \{\iota(0)\}$, the roots $r_1 = r(p(\gamma(t_1)))$ and $r_2 = r(p(\gamma(t_2)))$ in $[0, 1/2)$ are both strictly positive. Setting $s = \frac{1}{2}\min(r_1, r_2) \in (0, 1/2)$, the point $\iota(s)$ separates $\iota(0)$ from both $p(\gamma(t_1))$ and $p(\gamma(t_2))$ inside $W$, forcing $p(\gamma(u)) = \iota(s) = p(\gamma(v))$ for some $u \in (0, t_1)$ and $v \in (t_2, 1)$. Because $p^{-1}(\{\iota(s)\}) = \{\iota(s)\}$, this yields $\gamma(u) = \gamma(v)$ with $u < v$, contradicting injectivity of $\gamma$.
+\end{example}
+
+% ============================================================================
+\section{One-Point Compactifications of Hewitt Spaces}
+\label{sec:hewitt-opc}
+
+Every space in Sections~\ref{sec:hewitt-regular} and~\ref{sec:hewitt-modifications} is non-paracompact (and hence non-compact). Remarkably, taking the one-point compactification $X = \Opc{Y} = Y \cup \{\infty\}$ of a $\Tone$ Hewitt condensation $Y$ built from $T_{\mathrm{BN}}$ yields a \emph{compact} $\Tone$ strongly connected space (hence paracompact and countably metacompact, and automatically non-Hausdorff, since every compact Hausdorff space is normal and therefore cannot be nontrivial and strongly connected) while \emph{preserving} every single arc and local connectedness feature of $Y$! The geometric key is that every corkscrew level contains a closed embedded horizontal ray $[0, \infty)$, providing an explicit injective escape route from any attached point to $\infty$.
+
+\begin{theorem}[Master Compactification Theorem for Hewitt Condensations]
+\label{thm:opc-hewitt}
+Let $Y$ be a $\Tone$, strongly connected Hewitt base-condensation or Hewitt star-condensation over $T_{\mathrm{BN}}$ (with corkscrew maps $\{c_i : T_{\mathrm{BN}} \to Y\}_{i \in \Lambda}$ and base embedding $\iota : B \hookrightarrow Y$), and let $X = \Opc{Y} = Y \cup \{\infty\}$ be its one-point compactification (in which $W \subseteq X$ is open iff $W \cap Y$ is open in $Y$ and, whenever $\infty \in W$, $Y \setminus W$ is closed and compact in $Y$). Then:
+\begin{enumerate}
+  \item \textbf{Compactness, separation, and strong connectedness:} $Y$ is non-compact and therefore dense in $X$. Consequently, $X$ is compact, $\Tone$, paracompact, countably metacompact, strongly connected, and not Hausdorff (failing $\Ttwo$ and all stronger separation axioms).
+  \item \textbf{Corkscrew-Ray Escape Lemma:} Suppose $a \in Y$ is the image $a = c_i(e)$ of an ideal end $e \in \{a^-, a^+\}$ of some corkscrew copy $c_i : T_{\mathrm{BN}} \to Y$, and let $U \subseteq Y$ be any open neighbourhood of $a$. Then there exists an injective continuous path $\gamma : \I \to U \cup \{\infty\}$ from $a$ to $\infty$ whose intermediate points $\gamma((0, 1))$ lie strictly inside the ordinary points $\{i\} \times T_{\mathrm{BN}}^{\circ}$ of copy $i$.
+  \item \textbf{Preservation of connectedness properties:}
+  \begin{itemize}
+    \item If $Y$ is arc connected and every point of $Y$ receives a corkscrew end, then $X$ is arc connected.
+    \item If every point of $Y$ receives a corkscrew end, then every open neighbourhood $W$ of $\infty$ in $X$ is path connected; hence $X$ is locally connected (resp.\ locally path connected) if and only if $Y$ is locally connected (resp.\ locally path connected).
+    \item If $Y$ is locally arc connected and every point of $Y \setminus F$ (for a finite set $F \subseteq Y$) receives a corkscrew end such that any two distinct points of $Y \setminus F$ receive ends from two \emph{distinct} corkscrew copies, then $X$ is locally arc connected.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix any copy $i \in \Lambda$ and level $M \in \Z$, and consider the horizontal ray $r \mapsto c_i(q_M(r, 1))$ from $[0, \infty)$ into $Y$. Because $\{(r, 1) : r \ge 0\}$ is closed in the Niemytzki plane $N$ (with Euclidean subspace topology) and avoids the $x$-axis, the composition with the closed embedding $q_M : N \to T_{\mathrm{BN}}$ and the closed band embedding $\beta_M$ (\cref{thm:master-hewitt}(2)) is a \emph{closed embedding} of $[0, \infty)$ into $Y$. Since $[0, \infty)$ is non-compact, $Y$ is non-compact. Therefore every open neighbourhood of $\infty$ in $X = \Opc{Y}$ meets $Y$ (otherwise $Y$ would be compact), so $Y$ is dense in $X$.
+
+By standard properties of the one-point compactification of a $\Tone$ space, $X$ is compact, $\Tone$, paracompact, and countably metacompact. Given any continuous $f : X \to \R$, its restriction $f|_Y$ is constant because $Y$ is strongly connected; since $Y$ is dense in $X$ and $\R$ is Hausdorff, $f$ is constant on all of $X$. Thus $X$ is strongly connected. Finally, $X$ cannot be Hausdorff, because every compact Hausdorff space is normal and every nontrivial normal space admits a nonconstant continuous real-valued function by Urysohn's lemma.
+
+(2) Let $a = c_i(e) \in U$ with $U \subseteq Y$ open. Since $c_i$ is injective on $T_{\mathrm{BN}}^{\circ}$, at most one ordinary point $t_* \in T_{\mathrm{BN}}^{\circ}$ can satisfy $c_i(t_*) = a$. Removing the opposite end $e'$ and (if it exists) $t_*$ leaves an open neighbourhood $O' \subseteq c_i^{-1}(U)$ of $e$ in $T_{\mathrm{BN}}$ on which $c_i$ is injective. Because $T_{\mathrm{BN}}$ is locally arc connected (\cref{prop:corkscrew-bridge}(3)), there is an open arc-connected neighbourhood $V \subseteq O'$ of $e$ in $T_{\mathrm{BN}}$. By the definition of the end topology on $T_{\mathrm{BN}}$, $V$ contains an entire level $q_M(N)$ for some $M \in \Z$, and in particular contains the closed embedded horizontal ray $R = \{q_M(r, 1) : r \ge 0\} \subseteq V$.
+
+Choose an injective continuous path $\alpha : \I \to V$ with $\alpha(0) = e$ and $\alpha(1) = q_M(0, 1)$. Put
+\[
+  t_0 = \inf\{t \in \I : \alpha(t) \in R\}.
+\]
+Because $R$ is closed in $T_{\mathrm{BN}}$ and $e \notin R$, we have $0 < t_0 \le 1$, $\alpha(t_0) = q_M(r_0, 1)$ for a unique $r_0 \ge 0$, and $\alpha(t) \notin R$ for all $t < t_0$. Define $\gamma : \I \to U \cup \{\infty\}$ by
+\[
+  \gamma(t) = \begin{cases}
+    c_i\bigl(\alpha(2t_0 t)\bigr) & \text{if } 0 \le t \le \tfrac12, \\[4pt]
+    c_i\Bigl(q_M\Bigl(r_0 + \dfrac{2t - 1}{2 - 2t},\; 1\Bigr)\Bigr) & \text{if } \tfrac12 < t < 1, \\[6pt]
+    \infty & \text{if } t = 1.
+  \end{cases}
+\]
+By construction, $\gamma(0) = c_i(e) = a$, $\gamma(1) = \infty$, $\gamma((0, 1)) \subseteq c_i(V \setminus \{e\}) \subseteq U \cap (\{i\} \times T_{\mathrm{BN}}^{\circ})$, and $\gamma$ is injective because $c_i|_V$ is injective, $\alpha|_{[0, t_0)}$ avoids $R$, and $r_0 + \frac{2t-1}{2-2t}$ is strictly increasing on $[\frac12, 1)$. Continuity on $[0, 1)$ is immediate, and continuity at $t = 1$ holds because the ray $r \mapsto c_i(q_M(r, 1))$ is a closed embedding of $[0, \infty)$ into $Y$: for any open neighbourhood $W$ of $\infty$ in $X$, $K = Y \setminus W$ is closed and compact in $Y$, so its preimage in $[0, \infty)$ is compact and hence bounded above by some $R_0$, meaning $\gamma(t) \in W$ for all $t$ close enough to $1$.
+
+(3) Since $Y$ is an open subspace of $X$, any failure of local connectedness, local path connectedness, or local arc connectedness in $Y$ immediately persists in $X$. Conversely:
+\begin{itemize}
+  \item If $Y$ is arc connected and every $a \in Y$ receives a corkscrew end, then distinct points of $Y$ join by an injective path in $Y \subseteq X$, while any $a \in Y$ joins to $\infty$ by (2) (and reversing joins $\infty$ to $a$). Hence $X$ is arc connected.
+  \item If every $a \in Y$ receives a corkscrew end, then for any open neighbourhood $W$ of $\infty$ in $X$, every $a \in W \cap Y$ joins to $\infty$ inside $W$ by (2) applied to $U = W \cap Y$; thus $W$ itself is path connected (and connected), establishing local (path) connectedness at $\infty$.
+  \item Under the third hypothesis, let $W$ be an open neighbourhood of $\infty$ in $X$. Because $X$ is $\Tone$ and $F$ is finite, $V = W \setminus F$ is an open neighbourhood of $\infty$ contained in $W$. Every $x \in V \cap Y$ joins to $\infty$ by an injective path in $V$ via (2). Given distinct $x, y \in V \cap Y$, choose distinct corkscrew indices $i_x \ne i_y$ with ends attached to $x$ and $y$ respectively. Applying (2) to $x$ inside the open neighbourhood $(V \cap Y) \setminus \{y\}$ (using copy $i_x$) and to $y$ inside $(V \cap Y) \setminus \{x\}$ (using copy $i_y$) yields injective paths $\gamma_x$ from $x$ to $\infty$ and $\gamma_y$ from $y$ to $\infty$ in $V$ whose intermediate points lie in the disjoint ordinary-point sets $\{i_x\} \times T_{\mathrm{BN}}^{\circ}$ and $\{i_y\} \times T_{\mathrm{BN}}^{\circ}$ and avoid $y$ and $x$ respectively. Thus $\gamma_x$ and $\gamma_y$ meet only at $\infty$, so concatenating $\gamma_x$ with the reverse of $\gamma_y$ gives an injective path in $V$ from $x$ to $y$. Hence $V$ is arc connected, proving $X$ is locally arc connected. \qedhere
+\end{itemize}
+\end{proof}
+
+Instantiating \cref{thm:opc-hewitt} on four spaces from Sections~\ref{sec:hewitt-regular} and~\ref{sec:hewitt-modifications} yields four compact $\Tone$ strongly connected spaces spanning the entire progression of connectedness and local connectedness properties.
+
+\begin{example}[One-Point Compactification of the Hewitt Condensed Comb]
+\spacelabel{opc-hewitt-condensed-comb}
+Let $Y$ be the Hewitt condensation of the comb space (\cref{sp:hewitt-condensed-comb}) and set $X = \Opc{Y}$. Because every point of $Y$ receives corkscrew upper ends and $Y$ is arc connected and not locally connected, \cref{thm:opc-hewitt} shows that $X$ is \emph{compact, $\Tone$, not Hausdorff, paracompact, countably metacompact, strongly connected, arc connected, and not locally connected}.
+\end{example}
+
+\begin{example}[One-Point Compactification of the Hewitt Condensed Bernstein Cone]
+\spacelabel{opc-hewitt-condensed-bernstein-cone}
+Let $Y$ be the Hewitt condensation of the uniform cone over Bernstein's connected set (\cref{sp:hewitt-condensed-bernstein-cone}) and set $X = \Opc{Y}$. Since every point of $Y$ receives corkscrew upper ends and $Y$ is arc connected, locally connected, and not locally path connected, \cref{thm:opc-hewitt} shows that $X$ is \emph{compact, $\Tone$, not Hausdorff, paracompact, countably metacompact, strongly connected, arc connected, locally connected, and not locally path connected}.
+\end{example}
+
+\begin{example}[One-Point Compactification of the Hewitt Star Doubled Circle]
+\spacelabel{opc-hewitt-star-doubled-circle}
+Let $Y$ be the Hewitt star condensation over the doubled-sequence circle (\cref{sp:hewitt-star-doubled-circle}) and set $X = \Opc{Y}$. Every point $a \in Y$ receives a corkscrew end (an upper end $a^+$ if $a \ne \iota(z_0)$, and a lower end $a^-$ if $a = \iota(z_0)$). Since $Y$ is arc connected, locally path connected, and not locally arc connected, \cref{thm:opc-hewitt} shows that $X$ is \emph{compact, $\Tone$, not Hausdorff, paracompact, countably metacompact, strongly connected, arc connected, locally path connected, and not locally arc connected}.
+\end{example}
+
+\begin{example}[One-Point Compactification of the Hewitt Star Telophase]
+\spacelabel{opc-hewitt-telophase}
+Let $Y$ be the Hewitt star condensation over the telophase space (\cref{sp:hewitt-telophase}) and set $X = \Opc{Y}$. Let $F = \{\iota(0_0), \iota(0_1)\}$. Every point of $Y \setminus F$ receives a corkscrew end (an upper end $a^+$ for each $x \in A$, and a lower end $a^-$ from \emph{every} copy $i \in J$ for the anchor $\iota(z_0)$), so any two distinct points $x, y \in Y \setminus F$ receive ends from two distinct corkscrew copies (if one is $\iota(z_0)$, simply pick a copy index different from the other's). Because $Y$ is locally arc connected, \cref{thm:opc-hewitt} implies that $X$ is \emph{compact, $\Tone$, not Hausdorff, paracompact, countably metacompact, strongly connected, locally arc connected} (and hence path connected).
+
+It remains to check that $X$ is \emph{not arc connected}: adjoining $\infty$ does not create an arc between the two origins $\iota(0_0)$ and $\iota(0_1)$. Indeed, suppose $\gamma : \I \to X$ is an injective continuous path from $\iota(0_0)$ to $\iota(0_1)$. The grown open neighbourhoods $W_0 = W(\{0_0\} \cup (0, 1/2))$ and $W_1 = W(\{0_1\} \cup (0, 1/2))$ from \cref{sp:hewitt-telophase} are open in $Y$, hence open in $X$, and both exclude $\infty$. By continuity of $\gamma$ at $0$ and $1$, there exist $0 < t_1 < 1/2 < t_2 < 1$ with $\gamma([0, t_1]) \subseteq W_0$ and $\gamma([t_2, 1]) \subseteq W_1$. The exact cut-point argument of \cref{sp:hewitt-telophase} inside $W_0$ and $W_1$ then produces $s = \frac{1}{2}\min(\pi(r(\gamma(t_1))), \pi(r(\gamma(t_2)))) \in (0, 1/2)$ and $u \in (0, t_1)$, $v \in (t_2, 1)$ with $\gamma(u) = \iota(s) = \gamma(v)$, contradicting injectivity of $\gamma$.
+\end{example}

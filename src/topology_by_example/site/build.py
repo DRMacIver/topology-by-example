@@ -230,6 +230,8 @@ class SiteConfig:
     #: studies with at most this many properties embed every answer of the decide control; larger
     #: ones compute it in the browser (set to -1 to compute it everywhere, e.g. to test that mode)
     decide_lookup_max: int = DECIDE_LOOKUP_MAX
+    #: optional compiled monograph PDF to publish at ``monograph.pdf`` alongside the site
+    monograph_pdf: Path | str | None = None
 
 
 @dataclass
@@ -433,6 +435,14 @@ class Site:
         self.full = c if config.drafts else publishable(c)
         self.out = out_dir.resolve()
         self.config = config
+        if config.monograph_pdf is not None:
+            pdf = Path(config.monograph_pdf).resolve()
+            if not pdf.is_file():
+                raise SiteError(f"monograph PDF not found: {config.monograph_pdf}")
+            self.monograph_pdf: Path | None = pdf
+        else:
+            self.monograph_pdf = None
+        self.has_monograph = self.monograph_pdf is not None
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -3693,6 +3703,8 @@ class Site:
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
         write_certificate_sources(self.lean_modules, out)
+        if self.monograph_pdf is not None:
+            shutil.copy2(self.monograph_pdf, out / "monograph.pdf")
         return written
 
 

@@ -31,7 +31,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -44,12 +44,28 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Install TeX Live packages for monograph PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-pictures \
+            texlive-science \
+            texlive-bibtex-extra
+
+      - name: Build monograph PDF
+        run: uv run python monograph/build.py --no-generate --out work/monograph.pdf
+
       # "Source" links point at the repository's files on main; the slug comes from the workflow
       # context, so renaming the repository needs no change here.
       - name: Build the site
         env:
           SOURCE_BASE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main
-        run: uv run python -m topology_by_example.site build --strict --out _site --source-base-url "$SOURCE_BASE_URL"
+        run: uv run python -m topology_by_example.site build --strict --out _site --source-base-url "$SOURCE_BASE_URL" --monograph-pdf work/monograph.pdf
 
       - uses: actions/upload-pages-artifact@v5
         with:

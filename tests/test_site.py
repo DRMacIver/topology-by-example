@@ -1885,3 +1885,23 @@ def test_constructed_space_displays_inherited_assumptions(tmp_path):
     assert '<dt>Assumes</dt>' in html
     assert 'href="../axioms/ch.html"' in html
     assert check_site(res.out) == []
+
+
+def test_site_monograph_pdf(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    pdf = tmp_path / "monograph.pdf"
+    pdf.write_bytes(b"%PDF-1.4\n% synthetic test pdf\n")
+    # Without monograph_pdf: no link and no monograph.pdf emitted
+    res_plain = build_site(tmp_path / "site_plain", content, with_sources=False)
+    assert not (res_plain.out / "monograph.pdf").exists()
+    assert "monograph.pdf" not in (res_plain.out / "index.html").read_text(encoding="utf-8")
+    assert check_site(res_plain.out) == []
+    # With monograph_pdf: copied to monograph.pdf, linked from front page, passes check_site
+    res_pdf = build_site(tmp_path / "site_pdf", content, SiteConfig(monograph_pdf=pdf), with_sources=False)
+    assert (res_pdf.out / "monograph.pdf").read_bytes() == pdf.read_bytes()
+    assert 'href="monograph.pdf"' in (res_pdf.out / "index.html").read_text(encoding="utf-8")
+    assert check_site(res_pdf.out) == []
+    # Missing PDF fails fast with SiteError
+    with pytest.raises(SiteError, match="monograph PDF not found"):
+        build_site(tmp_path / "site_missing", content, SiteConfig(monograph_pdf=tmp_path / "nope.pdf"),
+                   with_sources=False)

@@ -12,6 +12,9 @@
 </section>
 
 {{ m.study_summary(rid) }}
+{% if site.has_monograph and rid == "connectedness-separation-covering" %}
+<p class="monograph-link">A book-length exposition of this 30-property study is available as a <a href="{{ root }}monograph.pdf">PDF monograph</a>.</p>
+{% endif %}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
 {{ m.hierarchy(rid) }}

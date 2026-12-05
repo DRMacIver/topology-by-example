@@ -90,3 +90,47 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Mathlib Counterexamples declarations
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
+  monograph:
+    name: Monograph (LaTeX PDF build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Install TeX Live packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-pictures \
+            texlive-science \
+            texlive-bibtex-extra
+
+      - name: Check monograph generated files are up to date
+        run: uv run python monograph/generate.py --check
+
+      - name: Build monograph PDF
+        run: uv run python monograph/build.py --no-generate --out work/monograph.pdf
+
+      - name: Verify clean LaTeX log (no undefined references or multiply-defined labels)
+        run: |
+          uv run python -c '
+          import re, sys
+          from pathlib import Path
+          log = Path("work/monograph-build/main.log").read_text(errors="replace")
+          bad = re.findall(r"LaTeX Warning: .*(?:undefined|multiply defined).*", log)
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print("Monograph LaTeX log clean.")
+          '

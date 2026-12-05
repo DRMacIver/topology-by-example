@@ -1,0 +1,78 @@
+% Auto-generated TikZ Hasse diagram of the 30 study properties
+\begin{tikzpicture}[
+  x=0.95cm, y=0.92cm,
+  prop/.style={draw, rounded corners=2pt, font=\scriptsize\sffamily, inner sep=2.5pt, minimum width=1.65cm, align=center},
+  sep/.style={prop, fill=blue!8, draw=blue!55!black},
+  cov/.style={prop, fill=teal!10, draw=teal!55!black},
+  met/.style={prop, fill=violet!10, draw=violet!55!black},
+  dis/.style={prop, fill=amber!12, draw=orange!60!black},
+  con/.style={prop, fill=green!10, draw=green!50!black},
+  ext/.style={prop, fill=red!9, draw=red!55!black},
+  imp/.style={-{Stealth[length=4pt,width=3pt]}, thin, draw=black!65},
+  impaux/.style={imp, dashed, draw=black!55},
+]
+  \node[sep] (t0) at (0.00, 0.00) {$T_0$};
+  \node[sep] (t1) at (0.00, 1.20) {$T_1$};
+  \node[sep] (t2) at (0.00, 2.40) {$T_2$};
+  \node[sep] (urysohn) at (0.00, 3.60) {Urysohn};
+  \node[sep] (functionally-hausdorff) at (0.00, 4.80) {Func.\ $T_2$};
+  \node[sep] (regular) at (2.10, 2.40) {Regular};
+  \node[sep] (completely-regular) at (2.10, 3.80) {Comp.\ Reg.};
+  \node[sep] (normal) at (2.10, 5.20) {Normal};
+  \node[sep] (completely-normal) at (2.10, 6.50) {Comp.\ Norm.};
+  \node[sep] (perfectly-normal) at (2.10, 7.80) {Perf.\ Norm.};
+  \node[con] (connected) at (10.10, 0.00) {Connected};
+  \node[con] (path-connected) at (9.60, 1.60) {Path-Conn.};
+  \node[con] (arc-connected) at (9.60, 3.20) {Arc-Conn.};
+  \node[con] (locally-connected) at (10.30, 6.00) {Loc.\ Conn.};
+  \node[con] (locally-path-connected) at (10.30, 7.30) {Loc.\ Path-C.};
+  \node[con] (locally-arc-connected) at (10.30, 8.60) {Loc.\ Arc-C.};
+  \node[ext] (biconnected) at (11.70, 1.60) {Biconnected};
+  \node[ext] (has-dispersion-point) at (11.70, 3.20) {Disp.\ Point};
+  \node[ext] (strongly-connected) at (11.70, 4.60) {Strongly Conn.};
+  \node[dis] (totally-path-disconnected) at (7.10, 1.20) {Tot.\ Path-Disc.};
+  \node[dis] (totally-disconnected) at (7.10, 2.60) {Tot.\ Disconn.};
+  \node[dis] (totally-separated) at (7.10, 4.00) {Tot.\ Sep.};
+  \node[dis] (zero-dimensional) at (7.10, 5.40) {Zero-Dim.};
+  \node[dis] (scattered) at (7.10, 6.80) {Scattered};
+  \node[dis] (discrete) at (7.10, 9.60) {Discrete};
+  \node[met] (metrizable) at (4.50, 6.50) {Metrizable};
+  \node[met] (completely-metrizable) at (4.50, 8.20) {Comp.\ Metr.};
+  \node[cov] (countably-metacompact) at (4.50, 0.60) {Ct.\ Metacomp.};
+  \node[cov] (compact) at (4.50, 4.20) {Compact};
+  \node[cov] (paracompact) at (4.50, 2.40) {Paracompact};
+
+  \draw[imp] (arc-connected) -- (path-connected);
+  \draw[imp] (biconnected) -- (connected);
+  \draw[imp] (compact) -- (paracompact);
+  \draw[imp] (completely-metrizable) -- (metrizable);
+  \draw[imp] (completely-normal) -- (normal);
+  \draw[imp] (completely-regular) -- (regular);
+  \draw[imp] (discrete) -- (completely-metrizable);
+  \draw[imp] (discrete) -- (locally-arc-connected);
+  \draw[imp] (discrete) -- (scattered);
+  \draw[impaux] (discrete) to[bend left=28] (totally-separated);
+  \draw[imp] (discrete) to[bend right=24] (zero-dimensional);
+  \draw[imp] (functionally-hausdorff) -- (urysohn);
+  \draw[imp] (has-dispersion-point) -- (biconnected);
+  \draw[imp] (locally-arc-connected) -- (locally-path-connected);
+  \draw[imp] (locally-path-connected) -- (locally-connected);
+  \draw[impaux] (metrizable) to[bend right=12] (functionally-hausdorff);
+  \draw[imp] (metrizable) -- (paracompact);
+  \draw[imp] (metrizable) -- (perfectly-normal);
+  \draw[impaux] (paracompact) -- (countably-metacompact);
+  \draw[imp] (path-connected) -- (connected);
+  \draw[imp] (perfectly-normal) -- (completely-normal);
+  \draw[impaux] (perfectly-normal) to[bend right=24] (completely-regular);
+  \draw[impaux] (perfectly-normal) to[bend right=14] (countably-metacompact);
+  \draw[imp] (scattered) to[bend left=14] (t0);
+  \draw[imp] (strongly-connected) -- (connected);
+  \draw[imp] (t1) -- (t0);
+  \draw[imp] (t2) -- (t1);
+  \draw[imp] (totally-disconnected) -- (totally-path-disconnected);
+  \draw[imp] (totally-path-disconnected) to[bend left=12] (t1);
+  \draw[imp] (totally-separated) to[bend right=14] (functionally-hausdorff);
+  \draw[imp] (totally-separated) -- (totally-disconnected);
+  \draw[imp] (urysohn) -- (t2);
+  \draw[imp] (zero-dimensional) -- (completely-regular);
+\end{tikzpicture}

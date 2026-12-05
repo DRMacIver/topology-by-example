@@ -52,6 +52,10 @@
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
       <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
     {% endif %}
+    {% if site.has_monograph %}
+    <li class="card"><a class="card-link" href="{{ root }}monograph.pdf">Read the monograph (PDF)</a>
+      <p>A self-contained book-length exposition of the 30-property study covering every obstruction theorem, topological operator, and witness space.</p></li>
+    {% endif %}
   </ul>
 </section>
 

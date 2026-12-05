@@ -1,0 +1,635 @@
+\chapter{Dispersion-Free Biconnected Spaces in ZFC}
+\label{ch:dispersion-free-biconnected}
+
+\begin{summarybox}[Chapter Roadmap]
+A biconnected space is a connected space that cannot be partitioned into two disjoint connected subsets each containing at least two points~\cite{knaster-kuratowski-1921}. When a space possesses a dispersion point---a single point whose removal renders the remainder totally disconnected---biconnectedness follows automatically, as illustrated by the fans, bouquets, and corkscrew dispersion trees of Chapter~12. Removing the dispersion point while keeping biconnectedness is far harder: Knaster and Kuratowski asked in 1921 whether any dispersion-free biconnected space exists at all, and Miller's celebrated planar example~\cite{miller-1932} required the continuum hypothesis~$\CH$.
+
+This chapter develops four pure-$\ZFC$ families of constructions---powered by free ultrafilters on~$\N$ and locally finite chains---that settle sixteen key base spaces of our classification without any axiom beyond~$\ZFC$:
+\begin{enumerate}
+  \item \textbf{Free Ultrafilter Caps and Punctured-Fan Attachments} (Section~\ref{sec:ultrafilter-caps}): attaching a free ultrafilter on~$\N$ to the upper half of the punctured Knaster--Kuratowski fan yields $\Tone$, non-$\Ttwo$, non-strongly-connected, non-paracompact dispersion-free biconnected spaces, both countably metacompact and not countably metacompact, completely removing $\CH$ and $\Diam$ from this regime.
+  \item \textbf{Ultrafilter Corkscrew Trees} (Section~\ref{sec:ultrafilter-corkscrew-trees}): iterating an ultrafilter variant of the Tychonoff half-corkscrew in an $\omega$-tree over a totally disconnected base resolves all six strongly connected dispersion-free biconnected profiles across the Hausdorff, Urysohn, and regular-non-$\FH$ tiers in~$\ZFC$.
+  \item \textbf{Ultrafilter Doubled Spaces, Compact Ultrafilter Spaces, and the Ultrafilter Cantor Chain} (Section~\ref{sec:ultrafilter-doubled-compact-chain}): six pure-$\ZFC$ spaces covering non-paracompact, compact, and paracompact non-compact $\Tone$ non-$\Ttwo$ dispersion-free biconnectedness, including both strongly connected and non-strongly-connected compact examples.
+  \item \textbf{Paracompact Non-Compact Chains of Cofinite Spaces} (Section~\ref{sec:cofinite-chains}): two companion $\Z$-chains over~$\N$ and~$\R$ showing that replacing the ultrafilter-capped Cantor layers by cofinite links preserves paracompact non-compact $\Tone$ strong connectedness while gaining local connectedness and even local arc connectedness at the necessary cost of biconnectedness.
+\end{enumerate}
+\end{summarybox}
+
+\noindent
+Why do free ultrafilters on~$\N$ unlock dispersion-free biconnectedness in~$\ZFC$? Recall that an \emph{ultrafilter} on~$\N$ is a nonempty family $\mathcal{U} \subseteq \pow{\N}$ such that $\emptyset \notin \mathcal{U}$, $\mathcal{U}$ is closed under supersets and finite intersections, and for every $A \subseteq \N$ either $A \in \mathcal{U}$ or $\N \setminus A \in \mathcal{U}$; it is \emph{free} (or non-principal) if it contains every cofinite subset of~$\N$, equivalently if it contains no finite set. (By Zorn's lemma applied to the poset of proper filters on~$\N$ extending the cofinite filter, free ultrafilters on~$\N$ exist in~$\ZFC$.)
+
+The topological mechanism is universal across Sections~\ref{sec:ultrafilter-caps}--\ref{sec:ultrafilter-doubled-compact-chain}. Instead of concentrating all connectivity through a single global dispersion point $p$ (whose deletion shatters the space), we distribute the ``glue'' across a countable copy of~$\N$ governed by a free ultrafilter~$\mathcal{U}$:
+\begin{itemize}
+  \item Every nondegenerate connected subset is forced to meet~$\N$ in a member of~$\mathcal{U}$, because removing any set $B \in \mathcal{U}$ renders the complement totally disconnected. Since any two sets in~$\mathcal{U}$ intersect, no two disjoint nondegenerate connected subsets can exist: the space is \emph{biconnected}.
+  \item Yet deleting any single point $p$ leaves a cofinite subset of~$\N$ intact, which still belongs to the free ultrafilter~$\mathcal{U}$ and still binds an infinite connected subset of $X \setminus \{p\}$: the space has \emph{no dispersion point}.
+\end{itemize}
+Remarkably, this single idea adapts across all separation levels up to regular~$\Tone$ (via the ultrafilter corkscrew tree), across both strong connectedness and its failure, and across all three covering behaviours: non-paracompact, paracompact non-compact, and compact.
+
+% ============================================================================
+\section{Free Ultrafilter Caps and Punctured-Fan Attachments}
+\label{sec:ultrafilter-caps}
+
+We begin with the cleanest possible attachment of a free ultrafilter to a totally disconnected base space.
+
+\begin{construction}[Free Ultrafilter Cap]\label{cons:ultrafilter-cap}
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$. Let $D$ be a topological space and let $K \subseteq D$ be a distinguished subset. The \emph{ultrafilter cap} $\operatorname{Cap}_{\mathcal{U}}(D, K)$ has underlying set the disjoint union
+\[
+  X = \N \sqcup D,
+\]
+whose points we write as $\mathrm{nat}(n)$ ($n \in \N$) and $\mathrm{base}(d)$ ($d \in D$), identifying $\N$ and $D$ with their images in~$X$ when no confusion arises. Call the points of $\N \cup K$ the \emph{attached} points. Declare a subset $U \subseteq X$ to be open if and only if:
+\begin{enumerate}
+  \item $U \cap D$ is open in~$D$; and
+  \item whenever $U$ contains an attached point (that is, $U \cap (\N \cup K) \neq \emptyset$), its natural-number trace $U \cap \N$ belongs to~$\mathcal{U}$.
+\end{enumerate}
+\end{construction}
+
+It is immediate that this family of sets contains $\emptyset$ and~$X$, is closed under finite intersections (since $\mathcal{U}$ is closed under binary intersections), and is closed under arbitrary unions (since $\mathcal{U}$ is upward closed). Thus $\operatorname{Cap}_{\mathcal{U}}(D, K)$ is a well-defined topological space. Every subset $U \subseteq X$ with $U \cap D$ open in~$D$ and $U \cap \N \in \mathcal{U}$ is automatically open; in particular, $\N$ is an open subspace carrying the free ultrafilter topology of~$\mathcal{U}$, while $D = X \setminus \N$ is closed.
+
+\begin{theorem}[Master Theorem for Free Ultrafilter Caps]\label{thm:ultrafilter-cap-master}
+Let $D$ be a topological space, $K \subseteq D$, and $X = \operatorname{Cap}_{\mathcal{U}}(D, K)$ for a free ultrafilter $\mathcal{U}$ on~$\N$.
+\begin{enumerate}
+  \item \textbf{Closed embedding and separation.} The inclusion $D \hookrightarrow X$ is a closed embedding. The space $X$ is $\Tone$ if and only if $D$ is $\Tone$, and $X$ is never Hausdorff ($\neg \Ttwo$).
+  \item \textbf{Connectedness.} If every nonempty clopen subset of~$D$ meets~$K$, then $X$ is connected.
+  \item \textbf{Biconnectedness.} If $D$ is $\Tone$ and totally disconnected, then every connected subset $S \subseteq X$ with $S \cap \N \notin \mathcal{U}$ has at most one point. Consequently, if in addition $X$ is connected, then $X$ is biconnected.
+  \item \textbf{Absence of dispersion points.} The space $X$ never has a dispersion point.
+  \item \textbf{Failure of strong connectedness.} If $f : D \to \R$ is continuous and vanishes identically on~$K$, then the extension $\tilde{f} : X \to \R$ defined by $\tilde{f}|_{\N} \equiv 0$ and $\tilde{f}|_D = f$ is continuous. In particular, if $f$ is not identically zero on~$D$, then $X$ is not strongly connected.
+  \item \textbf{Countable metacompactness.} If $D$ is $\Tone$ and countably metacompact, then $X$ is countably metacompact. Conversely, if $D$ is not countably metacompact, then $X$ is not countably metacompact.
+  \item \textbf{Failure of paracompactness.} Regardless of~$D$ and~$K$, the space $X$ is never paracompact (and hence never compact).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Continuity and injectivity of $D \hookrightarrow X$ are immediate from condition~(1). If $C \subseteq D$ is closed in~$D$, then $X \setminus C = \N \cup (D \setminus C)$ has open trace $D \setminus C$ on~$D$ and full trace $\N \in \mathcal{U}$ on~$\N$, so $X \setminus C$ is open in~$X$; thus $D \hookrightarrow X$ is a closed embedding.
+
+If $X$ is $\Tone$, then its subspace $D$ is $\Tone$. Conversely, if $D$ is $\Tone$, then for any $x \in X$ the complement $X \setminus \{x\}$ has open trace on~$D$ (either $D$ or $D \setminus \{d\}$) and cofinite trace on~$\N$, which belongs to the free ultrafilter~$\mathcal{U}$; hence $\{x\}$ is closed in~$X$. Finally, any open neighbourhoods $U$ of $\mathrm{nat}(0)$ and $V$ of $\mathrm{nat}(1)$ satisfy $U \cap \N \in \mathcal{U}$ and $V \cap \N \in \mathcal{U}$, so $U \cap V \supseteq (U \cap \N) \cap (V \cap \N) \in \mathcal{U}$ is nonempty. Thus $X$ is not Hausdorff.
+
+\smallskip
+\noindent\emph{(2)} Observe first that any two attached points $x, y \in \N \cup K$ have intersecting open neighbourhoods, since both neighbourhoods meet~$\N$ in members of~$\mathcal{U}$. Let $S \subseteq X$ be clopen; replacing $S$ by $X \setminus S$ if necessary, assume $\mathrm{nat}(0) \notin S$. Then no attached point $x \in \N \cup K$ can lie in~$S$, for otherwise the disjoint open sets $S$ and $X \setminus S$ would separate $x$ from $\mathrm{nat}(0)$. In particular, $S \cap \N = \emptyset$ and $S \cap K = \emptyset$. Now $S \cap D$ is clopen in~$D$ and disjoint from~$K$; by hypothesis this forces $S \cap D = \emptyset$, so $S = \emptyset$. Hence $X$ is connected.
+
+\smallskip
+\noindent\emph{(3)} Assume $D$ is $\Tone$ and totally disconnected, and let $S \subseteq X$ be connected with $S \cap \N \notin \mathcal{U}$. Because $\mathcal{U}$ is an ultrafilter, $A = \N \setminus S$ belongs to~$\mathcal{U}$. Suppose first that $S$ meets~$\N$, say at $\mathrm{nat}(n) \in S$. The set $U = \mathrm{nat}(A \cup \{n\}) \subseteq \N$ has empty trace on~$D$ and trace $A \cup \{n\} \in \mathcal{U}$ on~$\N$, so $U$ is open in~$X$. Because $X$ is $\Tone$, $X \setminus \{\mathrm{nat}(n)\}$ is also open in~$X$. These two open sets cover~$S$, and $S \cap U = \{\mathrm{nat}(n)\}$ is disjoint from $S \cap (X \setminus \{\mathrm{nat}(n)\})$. Connectedness of~$S$ forces $S \cap (X \setminus \{\mathrm{nat}(n)\}) = \emptyset$, so $S = \{\mathrm{nat}(n)\}$ is a singleton.
+
+Suppose instead that $S \cap \N = \emptyset$, so $S \subseteq D$. Since $D \hookrightarrow X$ is an embedding and $D$ is totally disconnected, $S$ again has at most one point.
+
+Finally, if $X$ is connected and $S, T \subseteq X$ are disjoint connected subsets, they cannot both satisfy $S \cap \N \in \mathcal{U}$ and $T \cap \N \in \mathcal{U}$ (as members of~$\mathcal{U}$ intersect). Hence at least one of $S, T$ has trace outside~$\mathcal{U}$ and is therefore a subsingleton. Thus $X$ is biconnected.
+
+\smallskip
+\noindent\emph{(4)} Let $p \in X$, and put $A = \N \setminus \{n \in \N : \mathrm{nat}(n) = p\}$. Then $A$ is cofinite in~$\N$, hence belongs to~$\mathcal{U}$ and is infinite. For any two open subsets $U, V \subseteq X$ meeting $\mathrm{nat}(A)$, both $U \cap \N$ and $V \cap \N$ belong to~$\mathcal{U}$, so $(U \cap V) \cap \mathrm{nat}(A)$ has trace $(U \cap \N) \cap (V \cap \N) \cap A \in \mathcal{U}$, hence is nonempty. Therefore $\mathrm{nat}(A)$ is hyperconnected---and in particular connected---with infinitely many points inside $X \setminus \{p\}$. Thus $p$ is not a dispersion point.
+
+\smallskip
+\noindent\emph{(5)} Let $f : D \to \R$ be continuous with $f|_K \equiv 0$, and let $G \subseteq \R$ be open. Then $\tilde{f}^{-1}(G) \cap D = f^{-1}(G)$ is open in~$D$. If $\tilde{f}^{-1}(G)$ contains an attached point $x \in \N \cup K$, then $\tilde{f}(x) = 0 \in G$, so all of~$\N$ is mapped into~$G$ and $\tilde{f}^{-1}(G) \cap \N = \N \in \mathcal{U}$. Hence $\tilde{f}^{-1}(G)$ is open in~$X$, proving continuity of~$\tilde{f}$.
+
+\smallskip
+\noindent\emph{(6)} If $D$ is not countably metacompact, then $X$ is not countably metacompact because countable metacompactness is hereditary to closed subspaces and $D \hookrightarrow X$ is a closed embedding. Conversely, if $D$ is $\Tone$ and countably metacompact, then $X$ is $\Tone$ by~(1), and the countable family $\{D\} \cup \{\{\mathrm{nat}(n)\} : n \in \N\}$ is a closed cover of~$X$ by countably metacompact subspaces (each singleton being compact). By the countable closed cover theorem for countable metacompactness, $X$ is countably metacompact.
+
+\smallskip
+\noindent\emph{(7)} Partition $\N$ into the infinite complementary sets $E = \{2k : k \in \N\}$ and $\N \setminus E = \{2k+1 : k \in \N\}$. Since $\mathcal{U}$ is an ultrafilter, exactly one of $E$ and $\N \setminus E$ lies outside~$\mathcal{U}$; call that infinite set~$B$, so that $\N \setminus B \in \mathcal{U}$. For each $b \in B$, define
+\[
+  W_b = X \setminus \{\mathrm{nat}(n) : n \in B \setminus \{b\}\}.
+\]
+Each $W_b$ is open in~$X$ because its trace on~$D$ is all of~$D$ and its trace on~$\N$ contains $\N \setminus B \in \mathcal{U}$. Moreover, $\mathcal{W} = \{W_b : b \in B\}$ covers~$X$: every point of $D \cup \mathrm{nat}(\N \setminus B)$ belongs to every $W_b$ (and $B$ is nonempty), while for each $b \in B$ the point $\mathrm{nat}(b)$ belongs to~$W_b$ and to no other member of~$\mathcal{W}$.
+
+Suppose for contradiction that $\mathcal{V}$ is a locally finite open refinement of~$\mathcal{W}$ covering~$X$. For each $b \in B$, pick $V_b \in \mathcal{V}$ with $\mathrm{nat}(b) \in V_b$. Since $V_b \subseteq W_{b'}$ for some $b' \in B$ and $\mathrm{nat}(b) \in W_{b'}$ forces $b' = b$, we have $V_b \subseteq W_b$. In particular, $\mathrm{nat}(b') \notin V_b$ whenever $b' \neq b$, so the sets $V_b$ ($b \in B$) are pairwise distinct members of~$\mathcal{V}$. Yet by local finiteness at $\mathrm{nat}(0)$, there is an open neighbourhood $O$ of $\mathrm{nat}(0)$ meeting only finitely many members of~$\mathcal{V}$. Because $O$ and every $V_b$ are open sets containing points of~$\N$, both $O \cap \N$ and $V_b \cap \N$ lie in~$\mathcal{U}$, whence $O \cap V_b \neq \emptyset$ for every $b \in B$. As $B$ is infinite, $O$ meets infinitely many distinct members of~$\mathcal{V}$, a contradiction. Hence $X$ is not paracompact.
+\end{proof}
+
+To make Theorem~\ref{thm:ultrafilter-cap-master} yield a \emph{non-strongly-connected} dispersion-free biconnected space, we need a totally disconnected $\Tone$ space $D$ with a subset $K \subseteq D$ that meets every nonempty clopen subset of~$D$ yet admits a nonconstant continuous real-valued function vanishing on~$K$. The punctured Knaster--Kuratowski fan supplies this exact tension.
+
+Recall from Chapter~9 (see~\cite{knaster-kuratowski-1921}) that the \emph{punctured Knaster--Kuratowski fan} $P$ is parameterized in leg coordinates by
+\[
+  P = \{(c, y) \in \Cset \times [0, \tfrac12) : y \in \Q \iff c \in E\},
+\]
+where $\Cset \subseteq [0, 1]$ is the middle-thirds Cantor set and $E \subseteq \Cset$ is the countable set of endpoints of its deleted open intervals. It is a separable metrizable, totally disconnected space with the remarkable quasi-component property that \emph{every nonempty clopen subset of~$P$ contains an entire leg} $\{c\} \times \{y : (c, y) \in P\}$ for some $c \in \Cset$. Put
+\[
+  H = \{(c, y) \in P : y \ge \tfrac14\}.
+\]
+Since both $\Q \cap [\tfrac14, \tfrac12)$ and $(\R \setminus \Q) \cap [\tfrac14, \tfrac12)$ are nonempty, every leg meets~$H$; hence every nonempty clopen subset of~$P$ meets~$H$. On the other hand, the continuous truncated height function $h : P \to \R$ defined by $h(c, y) = \max(0, \tfrac14 - y)$ vanishes on~$H$ yet takes the value $\tfrac14$ at the foot $(c, 0)$ of every endpoint leg $c \in E$.
+
+For any totally disconnected $\Tone$ space~$R$, form the topological sum $D = P \sqcup R$ and set $K = H \cup R$. Every nonempty clopen subset $S \subseteq D$ either meets~$R$ (hence~$K$) or has nonempty clopen trace $S \cap P$ on~$P$ (which contains a full leg and hence meets~$H \subseteq K$). Extending $h$ by~$0$ on~$R$ gives a continuous function on~$D$ vanishing on~$K$ and non-zero at $(0, 0) \in P$. Applying Theorem~\ref{thm:ultrafilter-cap-master} to two choices of~$R$ yields our first two pure-$\ZFC$ spaces.
+
+\begin{example}[Ultrafilter attachment to the punctured Knaster--Kuratowski fan and a point]\label{ex:uf-fan-point}\spacelabel{ultrafilter-attachment-punctured-fan-point}
+Take $R = \{*\}$ to be a singleton, $D = P \sqcup \{*\}$, $K = H \cup \{*\}$, and $X = \operatorname{Cap}_{\mathcal{U}}(D, K)$. Since $P$ is metrizable, $D = P \sqcup \{*\}$ is metrizable, totally disconnected, $\Tone$, and countably metacompact. By Theorem~\ref{thm:ultrafilter-cap-master}, $X$ is $\Tone$, not Hausdorff, connected, biconnected, dispersion-free, not strongly connected, countably metacompact, and not paracompact (hence not compact). Since $X$ is $\Tone$ and biconnected, it is totally path disconnected; since it is not strongly connected and biconnected, it is neither locally connected nor scattered. Its 30-property profile is \texttt{1100000000\,100000\,100\,100000\,00\,100}.
+\end{example}
+
+\begin{example}[Ultrafilter attachment to the punctured Knaster--Kuratowski fan and a power of the naturals]\label{ex:uf-fan-power}\spacelabel{ultrafilter-attachment-punctured-fan-naturals-power}
+Take $R = \N^{\cont}$ (the continuum power of the discrete natural numbers), $D = P \sqcup \N^{\cont}$, $K = H \cup \N^{\cont}$, and $X = \operatorname{Cap}_{\mathcal{U}}(D, K)$. The product $\N^{\cont}$ is zero-dimensional and Hausdorff, hence totally disconnected and $\Tone$, so $D$ is totally disconnected and $\Tone$. However, as established in Chapter~8 (following Stone~\cite{stone-1948-products}), $\N^{\cont}$ is not countably metacompact. By Theorem~\ref{thm:ultrafilter-cap-master}, $X$ shares every separation, connectedness, and disconnectedness property of Example~\ref{ex:uf-fan-point}, but fails countable metacompactness (and therefore paracompactness and compactness). Its 30-property profile is \texttt{1100000000\,100000\,100\,100000\,00\,000}.
+\end{example}
+
+\begin{remark}[Eliminating $\CH$ and $\Diam$ below $\Ttwo$]
+Earlier constructions of non-paracompact $\Tone$, non-$\Ttwo$, non-strongly-connected, dispersion-free biconnected spaces attached non-Hausdorff remainders to Miller's $\CH$ biconnected set~\cite{miller-1932} or to Nyikos's $\Diam$ Dowker space (Chapter~15). Examples~\ref{ex:uf-fan-point} and~\ref{ex:uf-fan-power} replace both conditional constructions in pure~$\ZFC$, while Example~\ref{ex:compact-uf-cantor} below supplies the compact (hence paracompact) counterpart in~$\ZFC$. Thus every non-Hausdorff $\Tone$ dispersion-free biconnected profile in our thirty-property classification except the single non-compact, paracompact, non-strongly-connected combination (realised under $\CH$ in Chapter~15) is realised unconditionally in~$\ZFC$.
+\end{remark}
+
+% ============================================================================
+\section{Ultrafilter Corkscrew Trees}
+\label{sec:ultrafilter-corkscrew-trees}
+
+Can we push dispersion-free biconnectedness in~$\ZFC$ past the Hausdorff barrier---and all the way to Urysohn and regular spaces? At the non-strongly-connected level ($\Ttwo \wedge \mathrm{Bic} \wedge \neg\mathrm{DP} \wedge \neg\mathrm{SC}$), every known construction passes through Miller's transfinite recursion~\cite{miller-1932} and currently requires $\CH$ or~$\Diam$ (Chapter~15). At the \emph{strongly connected} level ($\Ttwo \wedge \mathrm{Bic} \wedge \neg\mathrm{DP} \wedge \mathrm{SC}$), however, no functionally Hausdorff space can exist (since any strongly connected functionally Hausdorff space has at most one point), leaving exactly six feasible profiles: three separation tiers ($\Ttwo \wedge \neg\Ttwohalf$, $\Ttwohalf \wedge \neg\Tthree$, and $\Tthree \wedge \neg\FH$) crossed with countable metacompactness and its negation.
+
+Remarkably, a single pure-$\ZFC$ construction---the \emph{ultrafilter corkscrew tree}---realises all six of these profiles at once. Just as the Tychonoff corkscrew dispersion trees of Chapter~12 iterated a half-corkscrew to bind every point to a single global dispersion point, the ultrafilter corkscrew tree replaces the convergent sequence $\omega + 1$ in the Tychonoff plank by a free-ultrafilter space $\N_{\mathcal{U}} = \N \cup \{\infty\}$, binding every point of an $\omega$-tree to a countable set of global apexes $\{a_n : n \in \N\}$ via ultrafilter limits.
+
+\subsection{The Ultrafilter Deleted Plank and Half-Corkscrew}
+
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$. Let $\N_{\mathcal{U}} = \N \cup \{\infty\}$ (with $\infty \notin \N$) carry the topology in which every point $n \in \N$ is isolated and a set $U$ containing $\infty$ is open if and only if $U \cap \N \in \mathcal{U}$. Notice that every basic neighbourhood $\{\infty\} \cup A$ ($A \in \mathcal{U}$) is clopen, as is every singleton $\{n\}$ ($n \in \N$), so $\N_{\mathcal{U}}$ is zero-dimensional, regular, and Hausdorff, and the sequence $(n)_{n \in \N}$ converges to $\infty$ along~$\mathcal{U}$.
+
+Let $\omega_1 + 1$ carry the order topology, and define the \emph{ultrafilter deleted Tychonoff plank}
+\[
+  P_{\mathcal{U}} = \bigl((\omega_1 + 1) \times \N_{\mathcal{U}}\bigr) \setminus \{(\omega_1, \infty)\},
+\]
+with its closed disjoint edges
+\[
+  H = \omega_1 \times \{\infty\}
+  \qquad\text{and}\qquad
+  K = \{\omega_1\} \times \N.
+\]
+Because both $\omega_1 + 1$ and $\N_{\mathcal{U}}$ are zero-dimensional Hausdorff spaces, $P_{\mathcal{U}}$ is zero-dimensional, regular, and Hausdorff. Moreover, for any $B \in \mathcal{U}$, the set $P_{\mathcal{U}}$ partitions into the two clopen pieces
+\[
+  \mathrm{Left}(B) = \{(\alpha, u) \in P_{\mathcal{U}} : u \in \{\infty\} \cup B\}
+  \qquad\text{and}\qquad
+  \mathrm{Right}(B) = \{(\alpha, n) \in P_{\mathcal{U}} : n \notin B\},
+\]
+with $H \subseteq \mathrm{Left}(B)$ and $K \cap \mathrm{Right}(B) = \{\omega_1\} \times (\N \setminus B)$.
+
+\begin{lemma}[Ultrafilter Plank Limit Lemma]\label{lem:uf-plank-limit}
+Let $D \in \mathcal{U}$ and set $P_{\mathcal{U}}^{(D)} = P_{\mathcal{U}} \setminus \{(\omega_1, n) : n \notin D\}$. For every continuous function $f : P_{\mathcal{U}}^{(D)} \to \R$, there exist an ordinal $\gamma < \omega_1$ and a real number $v \in \R$ such that:
+\begin{enumerate}
+  \item $f(\alpha, \infty) = v$ for all $\alpha$ with $\gamma \le \alpha < \omega_1$; and
+  \item $\lim_{n \to \mathcal{U}} f(\omega_1, n) = v$ (where $f(\omega_1, n)$ is evaluated on $n \in D \in \mathcal{U}$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, the restriction $\alpha \mapsto f(\alpha, n)$ is a continuous real-valued function on $\omega_1$, hence is eventually constant: there exists $\alpha_n < \omega_1$ such that $f(\alpha, n) = f(\alpha_n, n)$ for all $\alpha \ge \alpha_n$. Choose a countable ordinal $\gamma < \omega_1$ strictly above $\sup_{n \in \N} \alpha_n$. Then for every $n \in \N$ and every $\alpha$ with $\gamma \le \alpha < \omega_1$, we have $f(\alpha, n) = f(\gamma, n)$.
+
+For each $\alpha < \omega_1$, continuity of $u \mapsto f(\alpha, u)$ at $u = \infty$ yields $\lim_{n \to \mathcal{U}} f(\alpha, n) = f(\alpha, \infty)$. When $\gamma \le \alpha < \omega_1$, the function $n \mapsto f(\alpha, n)$ agrees identically with $n \mapsto f(\gamma, n)$, so uniqueness of limits in the Hausdorff space~$\R$ gives
+\[
+  f(\alpha, \infty) = \lim_{n \to \mathcal{U}} f(\alpha, n) = \lim_{n \to \mathcal{U}} f(\gamma, n) = f(\gamma, \infty).
+\]
+Putting $v = f(\gamma, \infty)$ establishes~(1). For every $n \in D$, the map $\alpha \mapsto f(\alpha, n)$ is continuous on the closed interval $\omega_1 + 1$ and constantly equal to $f(\gamma, n)$ on $[\gamma, \omega_1)$, whence $f(\omega_1, n) = f(\gamma, n)$ by continuity at $\omega_1$. Since $D \in \mathcal{U}$, it follows that $\lim_{n \to \mathcal{U}} f(\omega_1, n) = \lim_{n \to \mathcal{U}} f(\gamma, n) = v$, proving~(2).
+\end{proof}
+
+\begin{construction}[Ultrafilter Half-Corkscrew]\label{cons:uf-half-corkscrew}
+Form the quotient of the $\N$-indexed disjoint union $\bigsqcup_{k \in \N} (\{k\} \times P_{\mathcal{U}})$ by gluing adjacent copies alternately along their closed edges: for every $m \in \N$, identify $(2m, p)$ with $(2m + 1, p)$ for all $p \in H$, and identify $(2m + 1, p)$ with $(2m + 2, p)$ for all $p \in K$. Adjoin a single lower ideal end $a^-$ to obtain the \emph{ultrafilter half-corkscrew} $H_{\mathcal{U}}$, writing $\mathrm{chart}_k : P_{\mathcal{U}} \to H_{\mathcal{U}}$ for the canonical embedding of level~$k$.
+
+A subset $U \subseteq H_{\mathcal{U}}$ is open if and only if $\mathrm{chart}_k^{-1}(U)$ is open in $P_{\mathcal{U}}$ for every $k \in \N$ and, whenever $a^- \in U$, there exists $N \in \N$ such that $\mathrm{chart}_k(P_{\mathcal{U}}) \subseteq U$ for all $k \ge N$.
+\end{construction}
+
+In $H_{\mathcal{U}}$, the right edge $K$ of level~$0$ remains unglued as the \emph{free upper boundary}
+\[
+  R_0 = \{r_n : n \in \N\}, \qquad r_n = \mathrm{chart}_0(\omega_1, n).
+\]
+Write $H_{\mathcal{U}}^{\circ} = H_{\mathcal{U}} \setminus (\{a^-\} \cup R_0)$ for the set of \emph{ordinary points}. We record four elementary structural features of $H_{\mathcal{U}}$:
+\begin{itemize}
+  \item \textbf{Zero-dimensionality at ordinary points:} every $p \in H_{\mathcal{U}}^{\circ}$ has a basis of clopen neighbourhoods in $H_{\mathcal{U}}$ disjoint from $\{a^-\} \cup R_0$ (since $p$ belongs to at most two adjacent levels $k$, and $P_{\mathcal{U}}$ is zero-dimensional with $H$ and $K$ disjoint closed edges).
+  \item \textbf{Nested tails around $a^-$:} for each $N \in \N$, define the \emph{closed tail} $T_N = \{a^-\} \cup \bigcup_{k \ge N} \mathrm{chart}_k(P_{\mathcal{U}})$ and the \emph{open tail} $O_N = \{a^-\} \cup \{x \in H_{\mathcal{U}} : \forall k,\, \forall y,\ \mathrm{chart}_k(y) = x \implies k \ge N\}$. Then $O_N$ is open, $T_N$ is closed, $T_{N+2} \subseteq O_N \subseteq T_N$, every open neighbourhood of $a^-$ contains $T_N$ for some $N \ge 2$, and for $N \ge 2$ the closed tail $T_N$ is disjoint from $\mathrm{chart}_0(P_{\mathcal{U}})$ (and hence from~$R_0$).
+  \item \textbf{Clopen column slices in level~$0$:} for each $n \in \N$, the full column $S(n) = \mathrm{chart}_0((\omega_1 + 1) \times \{n\})$ and every upper column slice $S(n, \beta) = \mathrm{chart}_0((\beta, \omega_1] \times \{n\})$ ($\beta < \omega_1$) are clopen in $H_{\mathcal{U}}$, avoid $a^-$, and meet $R_0$ solely in $\{r_n\}$. As $\beta$ ranges over $\omega_1$, the slices $S(n, \beta)$ form a clopen neighbourhood basis at $r_n$.
+  \item \textbf{Ultrafilter splitting:} for any $B \in \mathcal{U}$, set
+  \begin{align*}
+    M_B &= \mathrm{chart}_0\bigl(\mathrm{Right}(B)\bigr) = \mathrm{chart}_0\bigl((\omega_1 + 1) \times (\N \setminus B)\bigr), \\
+    L_B &= \{a^-\} \cup \bigcup_{k \ge 1} \mathrm{chart}_k(P_{\mathcal{U}}) \cup \mathrm{chart}_0\bigl(\mathrm{Left}(B) \setminus K\bigr).
+  \end{align*}
+  Then $L_B$ and $M_B$ are disjoint open subsets of $H_{\mathcal{U}}$ whose union is precisely $H_{\mathcal{U}} \setminus \{r_n : n \in B\}$. Moreover, $a^- \in L_B$, $L_B \cap R_0 = \emptyset$, and $S(m) \subseteq M_B$ for every $m \notin B$.
+\end{itemize}
+
+\begin{lemma}[Half-Corkscrew Ultrafilter Limit Lemma]\label{lem:half-corkscrew-limit}
+Let $D \in \mathcal{U}$, and let $f : H_{\mathcal{U}} \setminus \{r_n : n \notin D\} \to \R$ be continuous. Then
+\[
+  \lim_{n \to \mathcal{U}} f(r_n) = f(a^-).
+\]
+\end{lemma}
+
+\begin{proof}
+Applying Lemma~\ref{lem:uf-plank-limit} to $f \circ \mathrm{chart}_0$ on $P_{\mathcal{U}}^{(D)}$ and to $f \circ \mathrm{chart}_k$ on $P_{\mathcal{U}}$ for each $k \ge 1$ yields ordinals $\gamma_k < \omega_1$ and real values $v_k \in \R$ such that $f(\mathrm{chart}_k(\alpha, \infty)) = v_k$ for all $\alpha \ge \gamma_k$ and $\lim_{n \to \mathcal{U}} f(\mathrm{chart}_k(\omega_1, n)) = v_k$ (restricted to $n \in D$ when $k = 0$).
+
+For every $m \in \N$, evaluating along the identified edge $H$ between levels $2m$ and $2m + 1$ at $\alpha = \max(\gamma_{2m}, \gamma_{2m+1})$ gives $v_{2m} = v_{2m+1}$. Likewise, along the identified edge $K$ between levels $2m + 1$ and $2m + 2$, the functions $n \mapsto f(\mathrm{chart}_{2m+1}(\omega_1, n))$ and $n \mapsto f(\mathrm{chart}_{2m+2}(\omega_1, n))$ are identical, so uniqueness of limits along~$\mathcal{U}$ in~$\R$ forces $v_{2m+1} = v_{2m+2}$. By induction, $v_k = v_0$ for every $k \in \N$.
+
+Now consider the sequence $x_k = \mathrm{chart}_k(\gamma_k, \infty)$ ($k \in \N$). Every open neighbourhood of $a^-$ contains all levels $k \ge N$ for some~$N$, so $x_k \to a^-$ as $k \to \infty$. Since $f(x_k) = v_k = v_0$ for all~$k$, continuity of~$f$ gives $f(a^-) = v_0$. Finally, $\lim_{n \to \mathcal{U}} f(r_n) = v_0 = f(a^-)$.
+\end{proof}
+
+\subsection{The Ultrafilter Corkscrew Tree and Its Master Theorem}
+
+\begin{construction}[Ultrafilter Corkscrew Tree]\label{cons:uf-corkscrew-tree}
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$ and an arbitrary topological space $S$. Define the underlying set $X = \mathcal{T}_{\mathcal{U}}(S)$ recursively in stages:
+\begin{itemize}
+  \item Stage~$0$ consists of a countable set of \emph{apexes} $\{a_n : n \in \N\}$ together with a disjoint copy of~$S$ via an injection $\iota : S \to X$.
+  \item At stage $d + 1$, for every stage-$d$ node $w$ and every ordinary point $p \in H_{\mathcal{U}}^{\circ}$, adjoin a fresh child node $(w, p)$.
+\end{itemize}
+Every node $w \in X$ has a finite \emph{depth} $d(w) \in \N$, equal to~$0$ on apexes and on $\iota(S)$, and equal to $d(w) + 1$ on $(w, p)$.
+
+For each $w \in X$, define the \emph{half-corkscrew map} $c_w : H_{\mathcal{U}} \to X$ by
+\[
+  c_w(a^-) = w, \qquad c_w(r_n) = a_n\ (n \in \N), \qquad c_w(p) = (w, p)\ (p \in H_{\mathcal{U}}^{\circ}).
+\]
+Equip $X = \mathcal{T}_{\mathcal{U}}(S)$ with the final topology induced by $\iota$ and the family $\{c_w : w \in X\}$: a subset $U \subseteq X$ is open if and only if $\iota^{-1}(U)$ is open in~$S$ and $c_w^{-1}(U)$ is open in $H_{\mathcal{U}}$ for every $w \in X$.
+\end{construction}
+
+Equivalently, a subset $F \subseteq X$ is closed if and only if $\iota^{-1}(F)$ is closed in~$S$ and $c_w^{-1}(F)$ is closed in $H_{\mathcal{U}}$ for every $w \in X$. Notice a useful bookkeeping tool that powers both separation and biconnectedness: given a seed set $S_0 \subseteq X$ and a family of subsets $A_w \subseteq H_{\mathcal{U}} \setminus R_0$ ($w \in X$), the \emph{descendant hull} $\operatorname{Desc}(S_0; A)$ is the smallest subset of~$X$ containing $S_0$ such that whenever $w \in \operatorname{Desc}(S_0; A)$ and $p \in A_w \cap H_{\mathcal{U}}^{\circ}$, the child $(w, p)$ belongs to $\operatorname{Desc}(S_0; A)$. Because $A_w$ avoids $R_0$, growing a descendant hull never adds new depth-$0$ points (no apexes and no points of $\iota(S)$ outside~$S_0$).
+
+\begin{theorem}[Master Theorem for Ultrafilter Corkscrew Trees]\label{thm:uf-corkscrew-master}
+Let $S$ be any topological space, $\mathcal{U}$ a free ultrafilter on~$\N$, and $X = \mathcal{T}_{\mathcal{U}}(S)$. Then $X$ is nontrivial ($a_0 \neq a_1$) and satisfies the following properties:
+\begin{enumerate}
+  \item \textbf{Closed embedding of the base.} The map $\iota : S \to X$ is a closed embedding. In particular, if $S$ fails $\Ttwohalf$, $\Tthree$, or countable metacompactness, then so does~$X$.
+  \item \textbf{Strong connectedness.} Unconditionally (with no hypothesis on~$S$), $X$ is strongly connected (and hence connected, and not functionally Hausdorff).
+  \item \textbf{Absence of dispersion points.} Unconditionally, $X$ has no dispersion point.
+  \item \textbf{Biconnectedness.} If $S$ is totally disconnected, then $X$ is biconnected.
+  \item \textbf{Separation transfers.} Each of the separation axioms $\Tone$, $\Ttwo$, $\Ttwohalf$, and $\Tthree$ passes from~$S$ to~$X$.
+  \item \textbf{Countable metacompactness.} If $S$ is $\Tone$ and countably metacompact, then $X$ is countably metacompact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} By definition of the final topology, $\iota$ is continuous and injective. If $F \subseteq S$ is closed, then $\iota^{-1}(\iota(F)) = F$ is closed in~$S$, while for every $w \in X$ the preimage $c_w^{-1}(\iota(F))$ is either $\{a^-\}$ (if $w \in \iota(F)$) or $\emptyset$ (if $w \notin \iota(F)$), both closed in $H_{\mathcal{U}}$. Hence $\iota(F)$ is closed in~$X$, so $\iota$ is a closed embedding. Since $\Ttwohalf$ and $\Tthree$ are hereditary to subspaces and countable metacompactness is hereditary to closed subspaces, their failure passes from~$S$ to~$X$.
+
+\smallskip
+\noindent\emph{(2)} Let $f : X \to \R$ be continuous. For every $w \in X$, the composite $f \circ c_w : H_{\mathcal{U}} \to \R$ is continuous, so Lemma~\ref{lem:half-corkscrew-limit} (with $D = \N$) yields
+\[
+  f(w) = (f \circ c_w)(a^-) = \lim_{n \to \mathcal{U}} (f \circ c_w)(r_n) = \lim_{n \to \mathcal{U}} f(a_n).
+\]
+Because limits along~$\mathcal{U}$ in the Hausdorff space~$\R$ are unique and the right-hand side does not depend on~$w$, the function~$f$ is constant. Thus $X$ is strongly connected.
+
+\smallskip
+\noindent\emph{(3)} Fix any $p \in X$, and let $A(p) \subseteq X$ be the finite ancestor chain of~$p$, consisting of $p$, its parent (if $p$ is a child node), its grandparent, and so on down to depth~$0$. Set $Y = X \setminus A(p) \subseteq X \setminus \{p\}$ and $D = \{n \in \N : a_n \in Y\}$. Because $A(p)$ is finite, $D$ is cofinite in~$\N$, hence $D \in \mathcal{U}$ and $Y$ contains infinitely many apexes. Moreover, $A(p)$ is closed under taking parents, so for every $w \in Y$ no child $(w, p')$ can lie in $A(p)$. Thus $c_w$ maps $H_{\mathcal{U}} \setminus \{r_n : n \notin D\}$ into~$Y$ for every $w \in Y$. Given any continuous function $f : Y \to \R$, applying Lemma~\ref{lem:half-corkscrew-limit} to $f \circ c_w$ on $H_{\mathcal{U}} \setminus \{r_n : n \notin D\}$ shows that $f(w) = \lim_{n \to \mathcal{U}} f(a_n)$ for all $w \in Y$. Hence $Y$ is strongly connected (and therefore connected) with infinitely many points inside $X \setminus \{p\}$, so $p$ is not a dispersion point.
+
+\smallskip
+\noindent\emph{(4)} Assume $S$ is totally disconnected. We first prove that for every $B \in \mathcal{U}$, the complement $Y_B = X \setminus \{a_n : n \in B\}$ is totally disconnected. Note that $\{a_n : n \in B\}$ is closed in~$X$: its $\iota$-preimage is empty, and for every $w \in X$ its $c_w$-preimage is contained in $\{a^-\} \cup \{r_n : n \in B\}$, which is closed in $H_{\mathcal{U}}$ because every subset of the right edge~$K$ is closed in $P_{\mathcal{U}}$.
+
+Let $C \subseteq Y_B$ be connected, and suppose for contradiction that $C$ contains two distinct points. If $C$ is not contained in $\iota(S)$, we may choose distinct points $u, v \in C$ with $u \notin \iota(S)$ and $d(v) \le d(u)$ (pick any $z \in C \setminus \iota(S)$ and any $w \in C \setminus \{z\}$; if $d(w) \le d(z)$ set $(u, v) = (z, w)$, while if $d(w) > d(z) \ge 0$ then $w \notin \iota(S)$ and we set $(u, v) = (w, z)$). Using the open partition $H_{\mathcal{U}} \setminus \{r_n : n \in B\} = L_B \sqcup M_B$, we construct disjoint open subsets $U, V \subseteq X$ covering $Y_B$ with $u \in U$ and $v \in V$:
+\begin{itemize}
+  \item \emph{Case 1: $u = (w_0, p_0)$ is a child node.} Pick a clopen neighbourhood $O_0$ of $p_0$ in $H_{\mathcal{U}}$ avoiding $\{a^-\} \cup R_0$ and $c_{w_0}^{-1}(\{v\})$ (possible since $v \neq u$ and $p_0 \in H_{\mathcal{U}}^{\circ}$). Put $U = \operatorname{Desc}(\{(w_0, p) : p \in O_0\}; L_B)$ and $V = Y_B \setminus U$. Since every node of~$U$ has depth at least $d(w_0) + 1 = d(u) \ge d(v)$, we have $w_0 \notin U$, $U \subseteq Y_B$, $u \in U$, and $v \in V$ (as $v \notin \{(w_0, p) : p \in O_0\}$ and every strictly deeper descendant of~$U$ has depth $> d(v)$). Checking preimages shows both $U$ and $V$ are open in~$X$: $\iota^{-1}(U) = \emptyset$, $\iota^{-1}(V) = S$; for $w = w_0$, $c_{w_0}^{-1}(U) = O_0$ and $c_{w_0}^{-1}(V) = (H_{\mathcal{U}} \setminus c_{w_0}^{-1}(\{a_n : n \in B\})) \setminus O_0$; for $w \in U$, $c_w^{-1}(U) = L_B$ and $c_w^{-1}(V) = M_B$; and for $w \notin U \cup \{w_0\}$, $c_w^{-1}(U) = \emptyset$ and $c_w^{-1}(V) = H_{\mathcal{U}} \setminus c_w^{-1}(\{a_n : n \in B\})$.
+  \item \emph{Case 2: $u = a_m$ is an apex ($m \notin B$) and $d(v) = 0$.} Let $S(m) \subseteq M_B$ be the full clopen column at~$m$ in level~$0$. Set $S_0 = \{a_m\} \cup \{(w, p) : w \in X,\ p \in S(m) \cap H_{\mathcal{U}}^{\circ}\}$, $U = \operatorname{Desc}(S_0; L_B)$, and $V = Y_B \setminus U$. Again $U \subseteq Y_B$, $u \in U$, and $v \in V$ (the only depth-$0$ point in~$U$ is $a_m$). Both $U$ and $V$ are open in~$X$: $\iota^{-1}(U) = \emptyset$, $\iota^{-1}(V) = S$; for $w \in U$, $c_w^{-1}(U) = S(m) \cup L_B$ and $c_w^{-1}(V) = M_B \setminus S(m)$; for $w \notin U$, $c_w^{-1}(U) = S(m)$ and $c_w^{-1}(V) = (H_{\mathcal{U}} \setminus c_w^{-1}(\{a_n : n \in B\})) \setminus S(m)$.
+\end{itemize}
+In both cases $U$ and $V$ separate $u$ from~$v$ in~$C$, contradicting connectedness of~$C$. Hence $C \subseteq \iota(S)$. Since $\iota$ is an embedding and $S$ is totally disconnected, $C$ has at most one point, contradiction. Thus $Y_B$ is totally disconnected for every $B \in \mathcal{U}$.
+
+Now suppose $A, C \subseteq X$ are disjoint connected subsets, each with at least two points. If $E = \{n \in \N : a_n \in A\} \notin \mathcal{U}$, then $\N \setminus E \in \mathcal{U}$ and $A \subseteq Y_{\N \setminus E}$, forcing $A$ to be a subsingleton. Hence $E \in \mathcal{U}$, and similarly $\{n \in \N : a_n \in C\} \in \mathcal{U}$. Because $\mathcal{U}$ is a filter, these two sets intersect, contradicting $A \cap C = \emptyset$. Together with connectedness from~(2), this proves that $X$ is biconnected.
+
+\smallskip
+\noindent\emph{(5)} For $\Tone$: if $S$ is $\Tone$, then for every $x \in X$ the preimage $\iota^{-1}(\{x\})$ is empty or a singleton in~$S$ (closed), and $c_w^{-1}(\{x\})$ has at most two points in the $\Tone$ space $H_{\mathcal{U}}$ (closed), so $\{x\}$ is closed in~$X$.
+
+Next, we establish two general tail-growth lemmas (requiring no separation on~$S$):
+\begin{itemize}
+  \item \emph{Non-base point separation:} Let $F \subseteq X$ be closed and let $x \in X \setminus (F \cup \iota(S))$. For every $w \in X \setminus F$, $c_w^{-1}(X \setminus F)$ is an open neighbourhood of $a^-$ in $H_{\mathcal{U}}$, so pick $N_w \ge 2$ with $T_{N_w} \subseteq c_w^{-1}(X \setminus F)$; note $O_{N_w + 2} \subseteq T_{N_w + 2} \subseteq O_{N_w} \subseteq T_{N_w}$.
+  \begin{itemize}
+    \item If $x = (w_0, p_0)$ is a child node, choose a clopen neighbourhood $O_0 \subseteq c_{w_0}^{-1}(X \setminus F)$ of $p_0$ in $H_{\mathcal{U}}$ avoiding $\{a^-\} \cup R_0$. Put $U = \operatorname{Desc}(\{(w_0, p) : p \in O_0\}; O_{N_w + 2})$ and $K = U \cup \{(w, p) : w \in U,\ p \in T_{N_w + 2} \cap H_{\mathcal{U}}^{\circ}\}$. By induction on depth, $U \subseteq K \subseteq X \setminus (F \cup \iota(S))$ and $w_0 \notin K$. Checking preimages: $c_{w_0}^{-1}(U) = c_{w_0}^{-1}(K) = O_0$ (clopen); for $w \in U$, $c_w^{-1}(U) = O_{N_w + 2}$ (open) and $c_w^{-1}(K) = T_{N_w + 2}$ (closed); for $w \in K \setminus U$, $c_w^{-1}(U) = \emptyset$ and $c_w^{-1}(K) = \{a^-\}$; and for $w \notin K \cup \{w_0\}$, $c_w^{-1}(U) = c_w^{-1}(K) = \emptyset$. Thus $U$ is open, $K$ is closed, $x \in U \subseteq K$, and $K \cap F = \emptyset$.
+    \item If $x = a_m$ is an apex, then for every $w \in X$ we have $r_m \in c_w^{-1}(X \setminus F)$, so pick a clopen upper column slice $S_w = S(m, \beta_w) \subseteq c_w^{-1}(X \setminus F)$ around $r_m$. Set $S_0 = \{a_m\} \cup \{(w, p) : w \in X,\ p \in S_w \cap H_{\mathcal{U}}^{\circ}\}$, $U = \operatorname{Desc}(S_0; O_{N_w + 2})$, and $K = U \cup \{(w, p) : w \in U,\ p \in T_{N_w + 2} \cap H_{\mathcal{U}}^{\circ}\}$. Since $T_{N_w + 2}$ avoids level~$0$, it is disjoint from~$S_w$. For $w \in U$, $c_w^{-1}(U) = S_w \cup O_{N_w + 2}$ and $c_w^{-1}(K) = S_w \cup T_{N_w + 2}$; for $w \in K \setminus U$, $c_w^{-1}(U) = S_w$ and $c_w^{-1}(K) = S_w \cup \{a^-\}$; for $w \notin K$, $c_w^{-1}(U) = c_w^{-1}(K) = S_w$. Again $U$ is open, $K$ is closed, $a_m \in U \subseteq K$, and $K \cap (F \cup \iota(S)) = \emptyset$.
+  \end{itemize}
+  \item \emph{Base separation growth:} Let $F \subseteq X$ be closed, and let $U_S \subseteq K_S \subseteq S$ be open and closed subsets of~$S$ with $K_S \cap \iota^{-1}(F) = \emptyset$. Picking $N_w \ge 2$ as above for $w \in X \setminus F$, set $U = \operatorname{Desc}(\iota(U_S); O_{N_w + 2})$ and $K = \iota(K_S) \cup U \cup \{(w, p) : w \in U,\ p \in T_{N_w + 2} \cap H_{\mathcal{U}}^{\circ}\}$. Then $\iota^{-1}(U) = U_S$ (open) and $\iota^{-1}(K) = K_S$ (closed); for $w \in U$, $c_w^{-1}(U) = O_{N_w + 2}$ and $c_w^{-1}(K) = T_{N_w + 2}$; for $w \in K \setminus U$, $c_w^{-1}(U) = \emptyset$ and $c_w^{-1}(K) = \{a^-\}$; for $w \notin K$, $c_w^{-1}(U) = c_w^{-1}(K) = \emptyset$. Thus $U$ is open, $K$ is closed, $\iota(U_S) \subseteq U \subseteq K$, and $K \cap F = \emptyset$.
+\end{itemize}
+
+All three remaining separation transfers now drop out effortlessly:
+\begin{itemize}
+  \item \emph{Regularity ($\Tthree$):} Let $F \subseteq X$ be closed and $x \in X \setminus F$. If $x \notin \iota(S)$, apply non-base point separation directly. If $x = \iota(s)$, regularity of~$S$ gives open $U_S \ni s$ and closed $K_S \supseteq U_S$ disjoint from $\iota^{-1}(F)$, and base separation growth produces open $U \ni x$ and closed $K \supseteq U$ disjoint from~$F$.
+  \item \emph{Hausdorff ($\Ttwo$):} Let $x, y \in X$ be distinct. Since $S$ is $\Ttwo$ (hence $\Tone$), $X$ is $\Tone$. If $x \notin \iota(S)$, non-base point separation applied to $F = \{y\}$ gives open $U \ni x$ and closed $K \supseteq U$ missing~$y$, so $U$ and $X \setminus K$ separate $x$ and~$y$. If $x = \iota(s_1)$ and $y = \iota(s_2)$, pick disjoint open neighbourhoods $U_S \ni s_1$ and $V_S \ni s_2$ in~$S$; then $U = \operatorname{Desc}(\iota(U_S); O_2)$ and $V = \operatorname{Desc}(\iota(V_S); O_2)$ are disjoint open neighbourhoods of $x$ and~$y$ (disjointness follows immediately by induction on node depth).
+  \item \emph{Urysohn ($\Ttwohalf$):} Let $x, y \in X$ be distinct. If $x \notin \iota(S)$, apply non-base point separation twice: first to $F = \{y\}$ to obtain open $U_1 \ni x$ and closed $K_1 \supseteq U_1$ missing~$y$, and then to $F = X \setminus U_1$ to obtain open $U_2 \ni x$ and closed $K_2 \supseteq U_2$ contained in~$U_1$. Then $U_2 \ni x$ and $X \setminus K_1 \ni y$ are open neighbourhoods with $\cl{U_2} \subseteq K_2 \subseteq U_1$ and $\cl{X \setminus K_1} \subseteq X \setminus U_1$, which are disjoint. If $x = \iota(s_1)$ and $y = \iota(s_2)$, choose open $U_S \ni s_1$ and $V_S \ni s_2$ in~$S$ with $\cl{U_S} \cap \cl{V_S} = \emptyset$. Setting $U = \operatorname{Desc}(\iota(U_S); O_2)$, $V = \operatorname{Desc}(\iota(V_S); O_2)$, $K = \iota(\cl{U_S}) \cup U \cup \{(w, p) : w \in U,\ p \in T_2 \cap H_{\mathcal{U}}^{\circ}\}$, and $L = \iota(\cl{V_S}) \cup V \cup \{(w, p) : w \in V,\ p \in T_2 \cap H_{\mathcal{U}}^{\circ}\}$, we obtain open neighbourhoods $U \ni x$ and $V \ni y$ contained in the closed sets $K$ and~$L$. Because $U \cap V = \emptyset$ and $\cl{U_S} \cap \cl{V_S} = \emptyset$, we have $K \cap L = \emptyset$, so $\cl{U} \cap \cl{V} = \emptyset$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{(6)} Assume $S$ is $\Tone$ and countably metacompact. We decompose $X$ into countably many closed, countably metacompact subspaces:
+\begin{enumerate}
+  \item $\iota(S)$, which is closed and homeomorphic to~$S$, hence countably metacompact.
+  \item For each depth $d \in \N$ and column $n \in \N$, the \emph{level-$0$ wedge}
+  \[
+    W_{d, n} = \{a_n\} \cup \{(w, p) : d(w) = d,\ p \in S(n) \cap H_{\mathcal{U}}^{\circ}\}.
+  \]
+  Its $\iota$-preimage is empty; for $d(w) = d$, $c_w^{-1}(W_{d, n}) = S(n)$ (or $S(n) \cup \{a^-\}$ if $d = 0$ and $w = a_n$), and for $d(w) \neq d$, $c_w^{-1}(W_{d, n}) \subseteq \{r_n, a^-\}$, all closed in $H_{\mathcal{U}}$. Hence $W_{d, n}$ is closed in~$X$. Moreover, for each $w$ of depth~$d$, the branch $B_w = \{a_n\} \cup \{(w, p) : p \in S(n) \cap H_{\mathcal{U}}^{\circ}\}$ is homeomorphic to the compact space $\omega_1 + 1$ (with $a_n$ at $\omega_1$), and the punctured branches $B_w \setminus \{a_n\}$ are pairwise disjoint open subsets of $W_{d, n}$ (for any $w_0$ of depth~$d$, $\operatorname{Desc}(\{(w_0, p) : p \in S(n) \cap H_{\mathcal{U}}^{\circ}\}; O_2)$ is open in~$X$ and meets $W_{d, n}$ precisely in $B_{w_0} \setminus \{a_n\}$). Given any countable open cover $\{U_i : i \in \N\}$ of $W_{d, n}$, pick $i_0$ with $a_n \in U_{i_0}$. On each branch $B_w$, the remainder $B_w \setminus U_{i_0}$ is a closed subset of the compact space $B_w$, hence covered by finitely many $U_i$; intersecting those finitely many sets with $B_w \setminus \{a_n\}$ for each~$w$ and adjoining $U_{i_0}$ yields a point-finite open refinement covering $W_{d, n}$. Thus $W_{d, n}$ is countably metacompact.
+  \item For each $d \in \N$, $k \ge 1$, and $n \in \N$, the \emph{column band}
+  \[
+    F_{d, k, n} = \{(w, p) : d(w) = d,\ p \in \mathrm{chart}_k((\omega_1 + 1) \times \{n\})\}.
+  \]
+  Each $\mathrm{chart}_k((\omega_1 + 1) \times \{n\})$ is closed in $H_{\mathcal{U}}$ and avoids $\{a^-\} \cup R_0$, so $F_{d, k, n}$ is closed in~$X$. Using descendant hulls grown along $O_2$ shows that the fibres indexed by depth-$d$ nodes~$w$ form a pairwise disjoint open decomposition of $F_{d, k, n}$ into compact copies of $\omega_1 + 1$; hence $F_{d, k, n}$ is countably metacompact.
+  \item For each $d \in \N$ and $k \ge 1$, the \emph{top-edge band}
+  \[
+    E_{d, k} = \{(w, p) : d(w) = d,\ p \in \mathrm{chart}_k(H)\}.
+  \]
+  Each $\mathrm{chart}_k(H)$ is closed in $H_{\mathcal{U}}$ and avoids $\{a^-\} \cup R_0$, so $E_{d, k}$ is closed in~$X$, and again splits as a disjoint open union of copies of $\omega_1$ (one per depth-$d$ node~$w$). Since $\omega_1$ is countably compact, every disjoint open union of copies of $\omega_1$ is countably metacompact.
+\end{enumerate}
+Every ordinary point $p \in H_{\mathcal{U}}^{\circ}$ lies in some $S(n)$ (level~$0$ finite columns), in $\mathrm{chart}_k((\omega_1 + 1) \times \{n\})$ ($k \ge 1$), or in $\mathrm{chart}_k(H)$ ($k \ge 1$, noting that $\mathrm{chart}_0(H) = \mathrm{chart}_1(H)$). Therefore the countable family $\{\iota(S)\} \cup \{W_{d,n}\} \cup \{F_{d,k,n}\} \cup \{E_{d,k}\}$ is a closed cover of~$X$ by countably metacompact subspaces, so $X$ is countably metacompact.
+\end{proof}
+
+Notice what follows automatically whenever $S$ is Hausdorff and totally disconnected: $X = \mathcal{T}_{\mathcal{U}}(S)$ is nontrivial, Hausdorff, strongly connected, biconnected, and dispersion-free. Consequently, $X$ is totally path disconnected (as every $\Tone$ biconnected space is totally path disconnected), not path connected, not locally connected (every Hausdorff locally connected biconnected space has at most one point), not scattered (every scattered $\Tone$ space is totally disconnected), not functionally Hausdorff (every strongly connected functionally Hausdorff space has at most one point), and not paracompact (every paracompact Hausdorff space is normal, and every normal strongly connected space is ultraconnected, hence non-Hausdorff if nontrivial).
+
+\subsection{The Six ZFC Instantiations}
+
+Instantiating Theorem~\ref{thm:uf-corkscrew-master} across six totally disconnected base spaces---combining the countable Hausdorff non-Urysohn space $N$ (Chapter~12), the irregular lattice topology $I$ (Chapter~8), a singleton $\{*\}$, and Rudin's $\ZFC$ Dowker space $R$~\cite{rudin-1971-dowker} (Chapter~9, which is a normal, non-countably-paracompact, hence non-countably-metacompact $P$-space, and therefore totally separated and totally disconnected)---realises all six $\Ttwo$--$\Tthree$ strongly connected dispersion-free biconnected profiles in~$\ZFC$, summarized in Table~\ref{tab:uf-corkscrew-trees}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The six pure-$\ZFC$ ultrafilter corkscrew trees $\mathcal{T}_{\mathcal{U}}(S)$. All six are nontrivial, strongly connected, biconnected, dispersion-free, totally path disconnected, non-locally-connected, non-$\FH$, and non-paracompact.}
+\label{tab:uf-corkscrew-trees}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Base space $S$ & Sep.\ tier & $\mathrm{CM}$ & 30-property profile (\texttt{10\,6\,3\,6\,2\,3}) \\
+\midrule
+$N$ (non-Urysohn) & $\Ttwo \wedge \neg\Ttwohalf$ & Yes & \texttt{1110000000\,100000\,101\,100000\,00\,100} \\
+$N \sqcup R$ & $\Ttwo \wedge \neg\Ttwohalf$ & No & \texttt{1110000000\,100000\,101\,100000\,00\,000} \\
+$I$ (irregular lattice) & $\Ttwohalf \wedge \neg\Tthree$ & Yes & \texttt{1111000000\,100000\,101\,100000\,00\,100} \\
+$I \sqcup R$ & $\Ttwohalf \wedge \neg\Tthree$ & No & \texttt{1111000000\,100000\,101\,100000\,00\,000} \\
+$\{*\}$ (singleton) & $\Tthree \wedge \neg\FH$ & Yes & \texttt{1111010000\,100000\,101\,100000\,00\,100} \\
+$R$ (Rudin's Dowker) & $\Tthree \wedge \neg\FH$ & No & \texttt{1111010000\,100000\,101\,100000\,00\,000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Ultrafilter corkscrew tree over the countable non-Urysohn space]\label{ex:uf-tree-non-urysohn}\spacelabel{ultrafilter-corkscrew-tree-non-urysohn}
+Take $S = N$, the countable Hausdorff scattered space that is not Urysohn. Since $N$ is countable and $\Tone$, it is metacompact (hence countably metacompact); since it is scattered and $\Tone$, it is totally disconnected. By Theorem~\ref{thm:uf-corkscrew-master}, $\mathcal{T}_{\mathcal{U}}(N)$ is Hausdorff, not Urysohn, strongly connected, biconnected, dispersion-free, and countably metacompact.
+\end{example}
+
+\begin{example}[Ultrafilter corkscrew tree over the countable non-Urysohn space and Rudin's Dowker space]\label{ex:uf-tree-non-urysohn-rudin}\spacelabel{ultrafilter-corkscrew-tree-non-urysohn-rudin}
+Take $S = N \sqcup R$, the topological sum of $N$ and Rudin's Dowker space $R$~\cite{rudin-1971-dowker}. Then $S$ is Hausdorff and totally disconnected, fails $\Ttwohalf$ (via~$N$), and fails countable metacompactness (via~$R$). By Theorem~\ref{thm:uf-corkscrew-master}, $\mathcal{T}_{\mathcal{U}}(N \sqcup R)$ is Hausdorff, not Urysohn, strongly connected, biconnected, dispersion-free, and not countably metacompact.
+\end{example}
+
+\begin{example}[Ultrafilter corkscrew tree over the irregular lattice]\label{ex:uf-tree-irreg}\spacelabel{ultrafilter-corkscrew-tree-irregular-lattice}
+Take $S = I$, the countable irregular lattice topology (Chapter~8;~\cite{steen-seebach-2e}). The space $I$ is countable, Urysohn, totally separated (hence totally disconnected), countably metacompact, and not semiregular (hence not regular). By Theorem~\ref{thm:uf-corkscrew-master}, $\mathcal{T}_{\mathcal{U}}(I)$ is Urysohn, not regular, strongly connected, biconnected, dispersion-free, and countably metacompact.
+\end{example}
+
+\begin{example}[Ultrafilter corkscrew tree over the irregular lattice and Rudin's Dowker space]\label{ex:uf-tree-irreg-rudin}\spacelabel{ultrafilter-corkscrew-tree-irregular-lattice-rudin}
+Take $S = I \sqcup R$. Then $S$ is Urysohn and totally disconnected, fails regularity (via~$I$), and fails countable metacompactness (via~$R$). By Theorem~\ref{thm:uf-corkscrew-master}, $\mathcal{T}_{\mathcal{U}}(I \sqcup R)$ is Urysohn, not regular, strongly connected, biconnected, dispersion-free, and not countably metacompact.
+\end{example}
+
+\begin{example}[Ultrafilter corkscrew tree]\label{ex:uf-tree-unit}\spacelabel{ultrafilter-corkscrew-tree-unit}
+Take $S = \{*\}$ to be a one-point space. Since $\{*\}$ is regular, $\Tone$, totally disconnected, and compact (hence countably metacompact), Theorem~\ref{thm:uf-corkscrew-master} makes $\mathcal{T}_{\mathcal{U}}(\{*\})$ regular, $\Tone$ (hence Hausdorff and Urysohn), not functionally Hausdorff, strongly connected, biconnected, dispersion-free, and countably metacompact.
+\end{example}
+
+\begin{example}[Ultrafilter corkscrew tree over Rudin's Dowker space]\label{ex:uf-tree-rudin}\spacelabel{ultrafilter-corkscrew-tree-rudin}
+Take $S = R$, Rudin's Dowker space~\cite{rudin-1971-dowker}. Since $R$ is regular, $\Tone$, totally disconnected, and not countably metacompact, Theorem~\ref{thm:uf-corkscrew-master} makes $\mathcal{T}_{\mathcal{U}}(R)$ regular, $\Tone$, not functionally Hausdorff, strongly connected, biconnected, dispersion-free, and not countably metacompact.
+\end{example}
+
+% ============================================================================
+\section{Ultrafilter Doubled Spaces, Compact Ultrafilter Spaces, and the Ultrafilter Cantor Chain}
+\label{sec:ultrafilter-doubled-compact-chain}
+
+We now return to the $\Tone \wedge \neg\Ttwo$ tier and resolve the remaining six dispersion-free biconnected profiles in~$\ZFC$: the two non-paracompact strongly connected profiles (countably metacompact and non-countably-metacompact), all three compact profiles (locally connected strongly connected, non-locally-connected strongly connected, and non-strongly-connected), and the single paracompact non-compact strongly connected dispersion-free biconnected profile.
+
+\subsection{Ultrafilter-Attached Doubled Spaces}
+\label{subsec:uf-doubled}
+
+To obtain a $\Tone$, non-Hausdorff, \emph{strongly connected}, \emph{non-locally-connected}, non-paracompact dispersion-free biconnected space, we double a totally disconnected space without isolated points and bind its duplicate copy to a free ultrafilter on~$\N$.
+
+\begin{construction}[Ultrafilter Doubled Space]\label{cons:uf-doubled}
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$ and a topological space $U$. Define $\operatorname{UD}_{\mathcal{U}}(U)$ on the disjoint union
+\[
+  X = \N \sqcup (U \times \{0\}) \sqcup (U \times \{1\}),
+\]
+where a subset $O \subseteq X$ is open if and only if:
+\begin{enumerate}
+  \item $O \cap \N$ is either empty or belongs to~$\mathcal{U}$;
+  \item $\{u \in U : (u, 0) \in O\}$ is open in~$U$; and
+  \item for every $u \in U$ with $(u, 1) \in O$, we have $O \cap \N \in \mathcal{U}$ and there exists an open neighbourhood $W \subseteq U$ of~$u$ such that $(v, 0) \in O$ for all $v \in W \setminus \{u\}$.
+\end{enumerate}
+\end{construction}
+
+It is routine to verify that these conditions define a topology on~$X$: $\N$ embeds as an open subspace carrying the free ultrafilter topology of~$\mathcal{U}$, the base copy $U \times \{0\}$ embeds as an open subspace homeomorphic to~$U$, and $D = X \setminus \N = (U \times \{0\}) \sqcup (U \times \{1\})$ is closed in~$X$.
+
+\begin{proposition}[Properties of Ultrafilter Doubled Spaces]\label{prop:uf-doubled}
+Let $U$ be a nonempty, $\Tone$, totally disconnected topological space with no isolated points, and let $X = \operatorname{UD}_{\mathcal{U}}(U)$. Then:
+\begin{enumerate}
+  \item $X$ is $\Tone$, not Hausdorff, strongly connected (hence connected), not locally connected, biconnected, and has no dispersion point.
+  \item If $U$ is infinite (which is automatic since $U$ is nonempty, $\Tone$, and has no isolated points), then $X$ is not paracompact.
+  \item The projection $\pi : D \to U$, $(u, i) \mapsto u$, is a continuous retraction of the closed subspace $D = X \setminus \N$ onto $U \times \{0\} \cong U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1)} \emph{$\Tone$ and $\neg\Ttwo$:} For $n \in \N$, $X \setminus \{n\}$ meets $\N$ in $\N \setminus \{n\} \in \mathcal{U}$ and contains all of $U \times \{0\}$, hence is open. For $(u_0, 0)$, $X \setminus \{(u_0, 0)\}$ contains all of~$\N$, meets $U \times \{0\}$ in $(U \setminus \{u_0\}) \times \{0\}$ (open since $U$ is $\Tone$), and at any $(u, 1)$ satisfies condition~(3) with $W = U$ (if $u = u_0$) or $W = U \setminus \{u_0\}$ (if $u \neq u_0$). For $(u_0, 1)$, $X \setminus \{(u_0, 1)\}$ contains both $\N$ and $U \times \{0\}$, hence is open. Thus $X$ is $\Tone$. Any open neighbourhoods of $0, 1 \in \N$ meet~$\N$ in sets belonging to~$\mathcal{U}$, so they intersect; hence $X$ is not Hausdorff.
+
+\emph{Strong connectedness:} Let $f : X \to \R$ be continuous and put $c = f(0)$ ($0 \in \N$). Every open neighbourhood of any $n \in \N$ or of any $(u, 1)$ meets~$\N$ in a member of~$\mathcal{U}$, hence intersects every open neighbourhood of~$0$; since $\R$ is Hausdorff, $f(n) = c$ and $f(u, 1) = c$ for all $n \in \N$ and $u \in U$. For any $u \in U$, if $O_0$ is an open neighbourhood of $(u, 0)$ and $O_1$ is an open neighbourhood of $(u, 1)$, then $\{v \in U : (v, 0) \in O_0\}$ and the witnessing neighbourhood $W \ni u$ from condition~(3) are both open neighbourhoods of~$u$ in~$U$; since $u$ is not isolated in~$U$, their intersection contains some $v \neq u$, giving $(v, 0) \in O_0 \cap O_1$. By Hausdorffness of~$\R$, $f(u, 0) = f(u, 1) = c$. Thus $f$ is constant.
+
+\emph{Failure of local connectedness:} The open subspace $U \times \{0\} \cong U$ is totally disconnected and has no isolated points, so no open neighbourhood of any $(u_0, 0)$ contained in $U \times \{0\}$ can be connected.
+
+\emph{Biconnectedness:} For any open $A \subseteq U$, the set $\N \cup (A \times \{0\}) \cup (A \times \{1\})$ is open in~$X$ and meets~$D$ in $\pi^{-1}(A)$, proving continuity of $\pi : D \to U$ (and since $u \mapsto (u, 0)$ is a continuous section, this also proves~(3)). Because $U$ is totally disconnected, every connected subset $S \subseteq D$ lies in a single fibre $\{(u, 0), (u, 1)\}$; the open sets $U \times \{0\}$ and $X \setminus \{(u, 0)\}$ separate $(u, 0)$ from $(u, 1)$, so $D$ is totally disconnected.
+
+Now let $A \subseteq X$ be connected with at least two points. Since $D$ is totally disconnected, $A$ meets~$\N$, say at $n \in A \cap \N$. If $A \cap \N \notin \mathcal{U}$, then $S = \{n\} \cup (\N \setminus A) \in \mathcal{U}$ is open in~$X$ (as a subset of~$\N$) and $X \setminus \{n\}$ is open in~$X$; these two open sets cover~$A$, both meet~$A$, and their intersection is disjoint from~$A$, contradicting connectedness of~$A$. Hence $A \cap \N \in \mathcal{U}$ for every nondegenerate connected subset $A \subseteq X$. Because any two members of~$\mathcal{U}$ intersect, $X$ is biconnected.
+
+\emph{No dispersion point:} For any $p \in X$, the set $A = \N \setminus \{p\}$ belongs to~$\mathcal{U}$, is infinite, and is hyperconnected (hence connected) in $X \setminus \{p\}$.
+
+\smallskip
+\noindent\emph{(2)} For each $u \in U$, define
+\[
+  O_u = \N \sqcup (U \times \{0\}) \sqcup \{(u, 1)\}.
+\]
+Each $O_u$ is open in~$X$, and $\{O_u : u \in U\}$ covers~$X$ (since $U$ is nonempty), with $(u, 1)$ belonging solely to~$O_u$. If $\mathcal{V}$ were a locally finite open refinement, choosing $V_u \in \mathcal{V}$ with $(u, 1) \in V_u$ forces $V_u \subseteq O_u$, making the sets $V_u$ ($u \in U$) pairwise distinct. Yet every open neighbourhood $O$ of $0 \in \N$ satisfies $O \cap \N \in \mathcal{U}$, and every $V_u$ satisfies $V_u \cap \N \in \mathcal{U}$ by condition~(3), so $O \cap V_u \neq \emptyset$ for every $u \in U$. Since $U$ is infinite, this contradicts local finiteness at~$0$.
+\end{proof}
+
+\begin{example}[Ultrafilter-attached doubled rationals]\label{ex:uf-doubled-q}\spacelabel{ultrafilter-doubled-rationals}
+Take $U = \Q$ with the Euclidean topology and $X = \operatorname{UD}_{\mathcal{U}}(\Q)$. Since $X$ is countable and $\Tone$, it is metacompact and hence countably metacompact. By Proposition~\ref{prop:uf-doubled}, $X$ is $\Tone$, not Hausdorff, strongly connected, not locally connected, biconnected, dispersion-free, totally path disconnected, countably metacompact, and not paracompact. Its 30-property profile is \texttt{1100000000\,100000\,101\,100000\,00\,100}.
+\end{example}
+
+\begin{example}[Ultrafilter-attached doubled product of Rudin's Dowker space and the rationals]\label{ex:uf-doubled-rudin-q}\spacelabel{ultrafilter-doubled-rudin-rationals}
+Take $U = R \times \Q$, where $R$ is Rudin's Dowker space~\cite{rudin-1971-dowker}, and $X = \operatorname{UD}_{\mathcal{U}}(R \times \Q)$. Because $R$ is a $P$-space (hence totally disconnected) and $\Q$ is totally disconnected with no isolated points, $U = R \times \Q$ is nonempty, $\Tone$, totally disconnected, and has no isolated points. Thus Proposition~\ref{prop:uf-doubled} yields all properties of Example~\ref{ex:uf-doubled-q} except countable metacompactness. To see that $X$ is not countably metacompact, recall that countable metacompactness passes to closed subspaces and continuous retracts: if $X$ were countably metacompact, then its closed subspace $D = X \setminus \N$ would be countably metacompact, hence its continuous retract $U = R \times \Q$ would be countably metacompact, and hence the closed slice $R \times \{0\} \cong R$ would be countably metacompact---contradicting that Rudin's normal space~$R$ is not countably paracompact. Its 30-property profile is \texttt{1100000000\,100000\,101\,100000\,00\,000}.
+\end{example}
+
+\subsection{Compact Ultrafilter Biconnected Spaces}
+
+Every ultrafilter cap (Section~\ref{sec:ultrafilter-caps}) and every ultrafilter doubled space (Subsection~\ref{subsec:uf-doubled}) failed paracompactness for the exact same reason: we could uncover an infinite subset of~$\N$ (or of the duplicate copy) by an infinite open cover whose members all had to meet~$\N$ in~$\mathcal{U}$. Remarkably, adjoining a single compactifying point~$\infty$ whose open neighbourhoods are \emph{cofinite} in~$\N$ reverses this completely: the resulting spaces are \emph{compact} (and therefore paracompact and countably metacompact).
+
+Recall from Part~II (Appendix~\ref{app:theorems}) two sharp obstructions governing nontrivial compact biconnected spaces:
+\begin{itemize}
+  \item No compact nontrivial Hausdorff space is biconnected (so every compact nontrivial biconnected space is non-Hausdorff).
+  \item Every compact \emph{normal} biconnected space is strongly connected (so any compact non-strongly-connected biconnected space is automatically non-normal).
+\end{itemize}
+The next three pure-$\ZFC$ spaces realise all three compact $\Tone$ dispersion-free biconnected profiles.
+
+\begin{example}[Compactified free ultrafilter topology on $\N$]\label{ex:compact-uf-nat}\spacelabel{compact-ultrafilter-topology}
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$, and let $X = \N \cup \{\infty\}$ ($\infty \notin \N$). Declare $U \subseteq X$ to be open if and only if either $U = \emptyset$, or:
+\begin{enumerate}
+  \item $U \cap \N \in \mathcal{U}$; and
+  \item if $\infty \in U$, then $\N \setminus U$ is finite.
+\end{enumerate}
+These axioms define a topology on~$X$ (since $\mathcal{U}$ is upward closed and closed under binary intersections, and finite unions and subsets of finite sets are finite). We verify all its properties directly:
+\begin{itemize}
+  \item \emph{Countable and $\Tone$ (hence totally path disconnected):} $X$ is countable. The complement of $\{\infty\}$ is $\N \in \mathcal{U}$, and for each $n \in \N$ the complement $X \setminus \{n\}$ is cofinite in~$\N$ (hence in~$\mathcal{U}$); thus every singleton is closed, so $X$ is $\Tone$, and by Sierpi\'nski's theorem (countable $\Tone$ spaces are totally path disconnected) $X$ is totally path disconnected and not path connected.
+  \item \emph{Compact (hence paracompact and countably metacompact):} Given an open cover $\mathcal{W}$ of~$X$, choose $W_0 \in \mathcal{W}$ with $\infty \in W_0$. By condition~(2), $\N \setminus W_0$ is finite; choosing one member of $\mathcal{W}$ for each point of $\N \setminus W_0$ together with~$W_0$ yields a finite subcover.
+  \item \emph{Hyperconnected (hence locally connected, strongly connected, connected, and not Hausdorff):} Every nonempty open subset meets~$\N$ in a member of~$\mathcal{U}$, so any two nonempty open subsets intersect. Every open subset of a hyperconnected space is connected, so $X$ is locally connected and strongly connected, and cannot be Hausdorff.
+  \item \emph{Biconnected:} Let $S \subseteq X$ be connected with at least two points. If $S \cap \N \notin \mathcal{U}$, then $A = \N \setminus S \in \mathcal{U}$. For any $k \in S \cap \N$, the set $U = A \cup \{k\} \subseteq \N$ is open in~$X$ and meets~$S$ in $\{k\}$; since $X$ is $\Tone$, $\{k\}$ is clopen in~$S$, forcing $S = \{k\}$, a contradiction. Hence $S \cap \N = \emptyset$, so $S \subseteq \{\infty\}$, again a contradiction. Therefore $S \cap \N \in \mathcal{U}$ for every nondegenerate connected $S \subseteq X$, so any two nondegenerate connected subsets intersect.
+  \item \emph{No dispersion point:} For any $p \in X$, the set $A = \N \setminus \{p\}$ is infinite and lies in~$\mathcal{U}$; every pair of open sets meeting~$A$ intersects in~$A$, so $A$ is connected in $X \setminus \{p\}$.
+\end{itemize}
+Its 30-property profile is \texttt{1100000000\,100100\,101\,100000\,00\,111}.
+\end{example}
+
+\begin{example}[Compactified ultrafilter space with a doubled Cantor set]\label{ex:compact-uf-doubled-cantor}\spacelabel{compact-ultrafilter-doubled-cantor}
+To keep compactness and strong connectedness while destroying local connectedness, replace the non-compact base $\Q$ of Example~\ref{ex:uf-doubled-q} by the compact Cantor space $\Cset = \{0, 1\}^{\N}$ (with the product topology) and adjoin the compactifying point~$\infty$. Form the disjoint union
+\[
+  X = \{\infty\} \sqcup \N \sqcup \Cset_{\mathrm{base}} \sqcup \Cset_{\mathrm{dup}},
+\]
+writing $b(c)$ for $c \in \Cset_{\mathrm{base}}$ and $d(c)$ for $c \in \Cset_{\mathrm{dup}}$. Declare $U \subseteq X$ to be open if and only if:
+\begin{enumerate}
+  \item if $U \cap \N \neq \emptyset$, then $U \cap \N \in \mathcal{U}$;
+  \item if $\infty \in U$, then $\N \setminus U$ is finite;
+  \item $b^{-1}(U)$ is open in~$\Cset$; and
+  \item for every $c \in \Cset$ with $d(c) \in U$, there is an open neighbourhood $W \subseteq \Cset$ of~$c$ such that $d(W) \subseteq U$, $b(W \setminus \{c\}) \subseteq U$, and $U \cap \N \in \mathcal{U}$.
+\end{enumerate}
+Notice the crucial compactness twist in condition~(4): unlike in Construction~\ref{cons:uf-doubled}, we require $d(W) \subseteq U$, which makes $d : \Cset \to X$ continuous. Checking the axioms shows that this defines a topology on~$X$. We verify all its properties:
+\begin{itemize}
+  \item \emph{$\Tone$:} Every singleton complement is open: $X \setminus \{\infty\}$ satisfies~(1)--(4) vacuously for~$\infty$; $X \setminus \{m\}$ ($m \in \N$) is cofinite in~$\N$; $X \setminus \{b(c_0)\}$ meets $\Cset_{\mathrm{base}}$ in $b(\Cset \setminus \{c_0\})$ and at $d(c)$ takes $W = \Cset$ (if $c = c_0$) or $W = \Cset \setminus \{c_0\}$ (if $c \neq c_0$); and $X \setminus \{d(c_0)\}$ has open $d$-preimage $\Cset \setminus \{c_0\}$ and contains all of $\N \cup \Cset_{\mathrm{base}}$.
+  \item \emph{Compact (hence paracompact and countably metacompact):} Given an open cover $\mathcal{W}$ of~$X$, pick $W_0 \in \mathcal{W}$ with $\infty \in W_0$; then $\N \setminus W_0$ is finite and covered by finitely many members of~$\mathcal{W}$. Both $b : \Cset \to X$ and $d : \Cset \to X$ are continuous (by conditions~(3) and~(4)), so their compact images $\Cset_{\mathrm{base}}$ and $\Cset_{\mathrm{dup}}$ are each covered by finitely many members of~$\mathcal{W}$.
+  \item \emph{Strongly connected (hence connected):} Let $f : X \to \R$ be continuous. Any two points of $\N \cup \{\infty\} \cup \Cset_{\mathrm{dup}}$ have open neighbourhoods meeting~$\N$ in members of~$\mathcal{U}$ (cofinite sets for~$\infty$), so their neighbourhoods intersect and $f$ takes a single value $c_0 = f(0)$ on $\N \cup \{\infty\} \cup \Cset_{\mathrm{dup}}$. For each $c \in \Cset$, any open neighbourhood of $b(c)$ and any open neighbourhood of $d(c)$ correspond to open neighbourhoods $W_1, W_2 \subseteq \Cset$ of~$c$; since $\Cset$ has no isolated points, $W_1 \cap W_2$ contains some $c' \neq c$, giving $b(c')$ in both neighbourhoods. By Hausdorffness of~$\R$, $f(b(c)) = f(d(c)) = c_0$.
+  \item \emph{Not locally connected:} $\Cset_{\mathrm{base}}$ is open in~$X$ and homeomorphic to the totally disconnected, dense-in-itself Cantor space~$\Cset$, so no open neighbourhood of $b(0, 0, \dots)$ contained in $\Cset_{\mathrm{base}}$ is connected.
+  \item \emph{Biconnected (hence totally path disconnected and not Hausdorff):} Let $S \subseteq X$ be connected with at least two points, and suppose $S \cap \N \notin \mathcal{U}$, so $A = \N \setminus S \in \mathcal{U}$. Since $S$ is $\Tone$, connected, and nondegenerate, no point of~$S$ is isolated in~$S$. If $k \in S \cap \N$, then $A \cup \{k\}$ is open in~$X$ and isolates~$k$ in~$S$; thus $S \cap \N = \emptyset$. If $\infty \in S$, then $\{\infty\} \cup \N$ is open in~$X$ and isolates~$\infty$ in~$S$; thus $\infty \notin S$, so $S \subseteq \Cset_{\mathrm{base}} \cup \Cset_{\mathrm{dup}}$. For each $k \in \N$ and $a \in \{0, 1\}$, the set $U_{k, a} = \{b(c) : c(k) = a\} \cup \{d(c) : c(k) = a\} \cup A$ is open in~$X$; since $U_{k, 0}$ and $U_{k, 1}$ cover~$S$ and are disjoint on~$S$, connectedness forces all points of~$S$ to share a single coordinate $c_0 \in \Cset$, i.e.\ $S \subseteq \{b(c_0), d(c_0)\}$. Because $\Cset_{\mathrm{base}}$ is open in~$X$, if $b(c_0) \in S$ then $\Cset_{\mathrm{base}} \cap S = \{b(c_0)\}$ isolates $b(c_0)$ in~$S$; otherwise $S \subseteq \{d(c_0)\}$. Both cases contradict $|S| \ge 2$. Therefore $S \cap \N \in \mathcal{U}$ for every nondegenerate connected $S \subseteq X$, so $X$ is biconnected.
+  \item \emph{No dispersion point:} For any $p \in X$, $\N \setminus \{p\}$ is an infinite connected subset of $X \setminus \{p\}$.
+\end{itemize}
+Its 30-property profile is \texttt{1100000000\,100000\,101\,100000\,00\,111}.
+\end{example}
+
+Now comes the subtlest compact construction of all: how can a space be \emph{compact}, $\Tone$, \emph{biconnected}, \emph{dispersion-free}, and \emph{not strongly connected}? Because it must admit a nonconstant continuous real-valued function $h : X \to [0, 1]$, we cannot attach all points of a base to~$\mathcal{U}$ directly, yet we cannot use the non-compact punctured Knaster--Kuratowski fan either. Instead, we build a \emph{compact} totally disconnected substitute for the punctured fan---the \emph{Cantor-fibre space} $(Y, \tau)$---using the binary expansion surjection $g : \Cset \to [0, 1]$.
+
+\begin{example}[Compactified ultrafilter Cantor-fibre space]\label{ex:compact-uf-cantor}\spacelabel{compact-ultrafilter-cantor}
+Let $\Cset = \{0, 1\}^{\N}$ carry the product topology, and let $g : \Cset \to [0, 1]$ be the continuous binary expansion surjection
+\[
+  g(c) = \sum_{n=0}^{\infty} c(n)\,2^{-(n+1)},
+\]
+so that $g(c_{\bot}) = 0$ at $c_{\bot} = (0, 0, \dots)$ and $g^{-1}(\{1\}) = \{c_{\top}\}$ at $c_{\top} = (1, 1, \dots)$. Equip $Y = \Cset \times \Cset$ with the topology $\tau$ in which $V \subseteq Y$ is open if and only if for every $(x, y) \in V$ there exist open neighbourhoods $A \subseteq \Cset$ of~$x$, $B \subseteq \Cset$ of~$y$, and $J \subseteq \R$ of $g(y)$ such that
+\[
+  (\{x\} \times B) \cup \bigl((A \setminus \{x\}) \times g^{-1}(J)\bigr) \subseteq V.
+\]
+Clearly $\tau$ is a topology on~$Y$, coarser than the product topology on $\Cset \times \Cset$ (since $A \times (B \cap g^{-1}(J))$ is a product neighbourhood inside $V$). Now fix a free ultrafilter $\mathcal{U}$ on~$\N$ and form the disjoint union
+\[
+  X = \{\infty\} \sqcup \N \sqcup Y,
+\]
+writing $\iota : Y \to X$ for the inclusion of~$Y$. Declare $U \subseteq X$ to be open if and only if:
+\begin{enumerate}
+  \item if $U \cap \N \neq \emptyset$, then $U \cap \N \in \mathcal{U}$;
+  \item if $\infty \in U$, then $\N \setminus U$ is finite;
+  \item $\iota^{-1}(U)$ is open in $(Y, \tau)$; and
+  \item for every $x \in \Cset$ with $\iota(x, c_{\top}) \in U$, we have $U \cap \N \in \mathcal{U}$.
+\end{enumerate}
+We prove all properties of~$X$ in full:
+\begin{itemize}
+  \item \emph{Compact (hence paracompact and countably metacompact):} Because $\tau$ is coarser than the compact product topology on $\Cset \times \Cset$, $(Y, \tau)$ is compact; by~(3), $\iota : (Y, \tau) \to X$ is continuous, so $\iota(Y)$ is compact. Meanwhile, $\{\infty\} \cup \N$ is a continuous image of the compact space of Example~\ref{ex:compact-uf-nat}, hence compact. Thus $X = (\{\infty\} \cup \N) \cup \iota(Y)$ is compact.
+  \item \emph{Not strongly connected (and hence not normal, not locally connected, not scattered):} Define $h : X \to \R$ by $h(\infty) = 1$, $h(n) = 1$ for $n \in \N$, and $h(\iota(x, y)) = g(y)$ for $(x, y) \in Y$. For any open $G \subseteq \R$, $\iota^{-1}(h^{-1}(G)) = \Cset \times g^{-1}(G)$ is open in $(Y, \tau)$ (taking $A = \Cset$, $B = g^{-1}(G)$, $J = G$). If $1 \in G$, then $\N \subseteq h^{-1}(G)$ so conditions~(1), (2), and~(4) hold trivially; if $1 \notin G$, then $h^{-1}(G)$ avoids $\infty$, $\N$, and all $\iota(x, c_{\top})$ (since $g(c_{\top}) = 1$), so conditions~(1), (2), and~(4) hold vacuously. Thus $h$ is continuous, with $h(\iota(c_{\bot}, c_{\bot})) = 0 \neq 1 = h(\infty)$. Since every compact normal biconnected space is strongly connected, $X$ is not normal.
+  \item \emph{$\Tone$ (hence totally path disconnected):} For any $x_0 \in \Cset$ and open $B \subseteq \Cset$, the set $\{(x, y) \in Y : x = x_0 \implies y \in B\}$ is open in $(Y, \tau)$ (at $(x_0, y)$ take $A = \Cset$, $B$, $J = \R$; at $(x, y)$ with $x \neq x_0$ take $A = \Cset \setminus \{x_0\}$, $B' = \Cset$, $J = \R$). Taking $B = \Cset \setminus \{y_0\}$ shows that every singleton in $(Y, \tau)$ is closed. For any $p_0 \in Y$, $X \setminus \{\iota(p_0)\}$ meets~$\N$ in $\N \in \mathcal{U}$ and has open $\iota$-preimage $Y \setminus \{p_0\}$, hence is open; complements of $\{\infty\}$ and $\{m\}$ ($m \in \N$) are open as in Example~\ref{ex:compact-uf-nat}. Thus $X$ is $\Tone$.
+  \item \emph{Connectedness via Cantor fibres:} We claim that \emph{every clopen subset $W \subseteq (Y, \tau)$ containing $(x, y)$ also contains $(x, c_{\top})$}. Fix $x \in \Cset$. Since $z \mapsto (x, z)$ is continuous from $\Cset$ to $(Y, \tau)$, the sets $S_1 = \{z \in \Cset : (x, z) \in W\}$ and $S_2 = \{z \in \Cset : (x, z) \notin W\}$ are closed in the compact space~$\Cset$, so $g(S_1)$ and $g(S_2)$ are compact (hence closed) subsets of $[0, 1]$ covering $[0, 1]$. If $t \in g(S_1) \cap g(S_2)$, choose $y_1 \in S_1$ and $y_2 \in S_2$ with $g(y_1) = g(y_2) = t$. Openness of~$W$ at $(x, y_1)$ and of $Y \setminus W$ at $(x, y_2)$ gives open neighbourhoods $A_1, A_2 \subseteq \Cset$ of~$x$ and $J_1, J_2 \subseteq \R$ of~$t$ such that $(A_1 \setminus \{x\}) \times g^{-1}(J_1) \subseteq W$ and $(A_2 \setminus \{x\}) \times g^{-1}(J_2) \subseteq Y \setminus W$. Because $\Cset$ has no isolated points, $A_1 \cap A_2$ contains some $x' \neq x$, giving $(x', y_1) \in W \cap (Y \setminus W)$, a contradiction. Hence $g(S_1)$ and $g(S_2)$ are disjoint closed sets covering the connected interval $[0, 1]$. Since $g(y) \in g(S_1)$, we get $g(S_1) = [0, 1]$, so $1 \in g(S_1)$, and because $g^{-1}(\{1\}) = \{c_{\top}\}$, we obtain $(x, c_{\top}) \in W$.
+
+  Now let $U \subseteq X$ be clopen. Since $\mathcal{U}$ is an ultrafilter, let $V \in \{U, X \setminus U\}$ be the side with $V \cap \N \notin \mathcal{U}$. By conditions~(1), (2), and~(4), $V$ avoids $\N$, $\infty$, and every $\iota(x, c_{\top})$. Thus $\iota^{-1}(V)$ is clopen in $(Y, \tau)$ and disjoint from $\Cset \times \{c_{\top}\}$, forcing $\iota^{-1}(V) = \emptyset$ by the claim above. Hence $V = \emptyset$, so $X$ is connected.
+  \item \emph{Total disconnectedness of $(Y, \tau)$:} The first projection $\pi_1 : (Y, \tau) \to \Cset$ is continuous (for open $A \subseteq \Cset$, $A \times \Cset$ is open in~$\tau$), so every connected $T \subseteq (Y, \tau)$ lies in a single fibre $\{x\} \times \Cset$. If $(x, y_1), (x, y_2) \in T$ with $y_1 \neq y_2$, pick $k \in \N$ with $y_1(k) \neq y_2(k)$; the open sets $\{(x', y') : x' = x \implies y'(k) = y_1(k)\}$ and $\{(x', y') : x' = x \implies y'(k) \neq y_1(k)\}$ separate $(x, y_1)$ from $(x, y_2)$ in~$T$, contradiction.
+  \item \emph{Biconnected and dispersion-free:} Let $S \subseteq X$ be connected with $|S| \ge 2$, and suppose $S \cap \N \notin \mathcal{U}$, so $A = \N \setminus S \in \mathcal{U}$. As in Example~\ref{ex:compact-uf-doubled-cantor}, no point of~$S$ is isolated in~$S$, which rules out any $k \in S \cap \N$ (via $A \cup \{k\}$) and $\infty \in S$ (via $\{\infty\} \cup \N$). Thus $S \subseteq \iota(Y)$. For every open $V \subseteq (Y, \tau)$, the set $\iota(V) \cup A$ is open in~$X$ and meets~$S$ in $\iota(V) \cap S$, so $\iota^{-1}(S)$ is connected in the totally disconnected space $(Y, \tau)$, forcing $|S| \le 1$, a contradiction. Therefore $S \cap \N \in \mathcal{U}$ for every nondegenerate connected $S \subseteq X$, making $X$ biconnected. Finally, for every $p \in X$, $\N \setminus \{p\}$ is an infinite connected subset of $X \setminus \{p\}$, so $X$ has no dispersion point.
+\end{itemize}
+Its 30-property profile is \texttt{1100000000\,100000\,100\,100000\,00\,111}.
+\end{example}
+
+\subsection{A Paracompact Non-Compact Dispersion-Free Biconnected Space}
+
+Can a dispersion-free biconnected space be \emph{paracompact} without being \emph{compact} in~$\ZFC$? Recall that any $\Tone$, locally connected, biconnected space is hyperconnected (Part~II), and every paracompact hyperconnected space is compact (paracompact implies countably paracompact, countably paracompact hyperconnected implies countably compact, and paracompact countably compact implies compact). Hence a paracompact non-compact $\Tone$ dispersion-free biconnected space \emph{must} fail local connectedness; and if it is strongly connected it must also fail Hausdorffness (as paracompact Hausdorff spaces are normal, and normal strongly connected spaces are ultraconnected).
+
+To build such a space in~$\ZFC$, we extend Example~\ref{ex:compact-uf-doubled-cantor} by stretching the doubled Cantor set into an infinite $\N$-indexed alternating chain of Cantor layers. Each individual Cantor layer is compact, and neighbourhoods only reach one step left and right along the chain, so every open cover admits a locally finite refinement supported on bounded layer blocks---yielding paracompactness without compactness.
+
+\begin{example}[Ultrafilter Cantor chain]\label{ex:uf-cantor-chain}\spacelabel{ultrafilter-cantor-chain}
+Fix a free ultrafilter $\mathcal{U}$ on~$\N$, and let $\Cset = \{0, 1\}^{\N}$ be the Cantor space. Form the disjoint union
+\[
+  X = \{\infty\} \sqcup \N \sqcup (\N \times \Cset),
+\]
+writing $\ell_{m, c}$ for $(m, c) \in \N \times \Cset$. Declare $U \subseteq X$ to be open if and only if:
+\begin{enumerate}
+  \item if $U \cap \N \neq \emptyset$, then $U \cap \N \in \mathcal{U}$;
+  \item if $\infty \in U$, then $\N \setminus U$ is finite;
+  \item for every $m \in \N$, the set $\{c \in \Cset : \ell_{m, c} \in U\}$ is open in~$\Cset$;
+  \item for every $c \in \Cset$ with $\ell_{0, c} \in U$, we have $U \cap \N \in \mathcal{U}$ and there is an open neighbourhood $W \subseteq \Cset$ of~$c$ such that $\ell_{1, c'} \in U$ for all $c' \in W \setminus \{c\}$; and
+  \item for every $n \in \N$ and every $c \in \Cset$ with $\ell_{2n + 2, c} \in U$, there is an open neighbourhood $W \subseteq \Cset$ of~$c$ such that $\ell_{2n + 1, c'} \in U$ and $\ell_{2n + 3, c'} \in U$ for all $c' \in W \setminus \{c\}$.
+\end{enumerate}
+This family defines a topology on~$X$. Introduce the open building blocks:
+\begin{align*}
+  T_* &= \{\infty\} \cup \N \cup \{\ell_{0, c}, \ell_{1, c} : c \in \Cset\}, \\
+  O_n &= \{\ell_{2n + 1, c} : c \in \Cset\} \qquad (n \in \N), \\
+  S_n &= \{\ell_{2n + 1, c}, \ell_{2n + 2, c}, \ell_{2n + 3, c} : c \in \Cset\} \qquad (n \in \N).
+\end{align*}
+Each of $\N$, $\{\infty\} \cup \N$, $T_*$, $O_n$, and $S_n$ is open in~$X$, and for every $m \in \N$ the layer map $c \mapsto \ell_{m, c}$ from $\Cset$ to~$X$ is continuous (by condition~(3)). We verify all properties of~$X$:
+\begin{itemize}
+  \item \emph{$\Tone$:} Checking conditions~(1)--(5) on singleton complements shows immediately that every singleton is closed (for $X \setminus \{\ell_{m, c_0}\}$, take $W = \Cset$ at $c = c_0$ and $W = \Cset \setminus \{c_0\}$ at $c \neq c_0$).
+  \item \emph{Not compact:} The open family $\{T_*\} \cup \{S_n : n \in \N\}$ covers~$X$. Fixing $c_0 \in \Cset$, for each $n \in \N$ the point $\ell_{2n + 2, c_0}$ belongs to $S_n$ and to no other member of the cover, so no finite subcover exists.
+  \item \emph{Paracompact (hence countably metacompact):} Let $\mathcal{W}$ be any open cover of~$X$.
+  \begin{enumerate}
+    \item Pick $W_\infty \in \mathcal{W}$ containing $\infty$, and set $V_\infty = W_\infty \cap (\{\infty\} \cup \N)$. By condition~(2), $F = \N \setminus V_\infty$ is finite; for each $k \in F$, pick $W_k \in \mathcal{W}$ containing~$k$ and set $V_k = W_k \cap \N$ (open). Because $c \mapsto \ell_{0, c}$ is continuous on the compact space~$\Cset$, finitely many members of~$\mathcal{W}$ cover layer~$0$; intersecting each with $T_*$ yields a finite open family $\mathcal{V}_0$. Thus $\mathcal{V}_* = \{V_\infty\} \cup \{V_k : k \in F\} \cup \mathcal{V}_0$ is a finite open family refining~$\mathcal{W}$ and covering $\{\infty\} \cup \N \cup \{\ell_{0, c} : c \in \Cset\}$.
+    \item For each $n \in \N$, the odd layer $O_n$ is compact (image of~$\Cset$) and open; intersecting a finite subcover from~$\mathcal{W}$ with $O_n$ gives a finite open family $\mathcal{V}_{\mathrm{odd}, n}$ refining~$\mathcal{W}$ and covering~$O_n$.
+    \item For each $n \in \N$, layer $2n + 2$ is compact; intersecting a finite subcover from~$\mathcal{W}$ with the open star $S_n$ gives a finite open family $\mathcal{V}_{\mathrm{even}, n}$ refining~$\mathcal{W}$ and covering layer $2n + 2$.
+  \end{enumerate}
+  The union $\mathcal{V} = \mathcal{V}_* \cup \bigcup_{n \in \N} \mathcal{V}_{\mathrm{odd}, n} \cup \bigcup_{n \in \N} \mathcal{V}_{\mathrm{even}, n}$ is an open refinement covering~$X$. Every member of $\mathcal{V}_{\mathrm{odd}, n}$ or $\mathcal{V}_{\mathrm{even}, n}$ lies entirely in layers $m \ge 2n + 1$. Consequently, any open set $N \subseteq X$ whose layer points all have index at most~$B$ can meet $\mathcal{V}_{\mathrm{odd}, n}$ or $\mathcal{V}_{\mathrm{even}, n}$ only when $2n + 1 \le B$, and hence meets only finitely many members of~$\mathcal{V}$. Since every point of~$X$ lies in $T_*$, in some $O_k$, or in some $S_k$ (each having bounded layer indices), $\mathcal{V}$ is locally finite. Hence $X$ is paracompact.
+  \item \emph{Strongly connected (hence connected, not Hausdorff, not locally connected):} Let $f : X \to \R$ be continuous. As before, $f$ takes the constant value $f(0)$ on $\N \cup \{\infty\}$ and on layer~$0$ (since every neighbourhood of $\ell_{0, c}$ meets~$\N$ in~$\mathcal{U}$). For every $c \in \Cset$, condition~(4) and the absence of isolated points in~$\Cset$ ensure that every open neighbourhood of $\ell_{1, c}$ meets every open neighbourhood of $\ell_{0, c}$ on layer~$1$, giving $f(\ell_{1, c}) = f(\ell_{0, c}) = f(0)$. Inductively, for every $n \in \N$ and $c \in \Cset$, condition~(5) ensures that every open neighbourhood of $\ell_{2n + 2, c}$ meets every open neighbourhood of $\ell_{2n + 1, c}$ on layer $2n + 1$, and meets every open neighbourhood of $\ell_{2n + 3, c}$ on layer $2n + 3$; hence $f(\ell_{2n + 2, c}) = f(\ell_{2n + 1, c})$ and $f(\ell_{2n + 3, c}) = f(\ell_{2n + 2, c})$. By induction on~$m$, $f$ is constant on all of~$X$.
+  \item \emph{Biconnected (hence totally path disconnected):} Let $S \subseteq X$ be connected with $|S| \ge 2$, and suppose $S \cap \N \notin \mathcal{U}$, so $A = \N \setminus S \in \mathcal{U}$. Since $S$ is $\Tone$, connected, and nondegenerate, no point of~$S$ is isolated in~$S$. As in Example~\ref{ex:compact-uf-doubled-cantor}, this forces $S \cap \N = \emptyset$ and $\infty \notin S$, so $S \subseteq \N \times \Cset$. For any open $W \subseteq \Cset$, the set $\{\ell_{m, c} : m \in \N,\ c \in W\} \cup A$ is open in~$X$; applying this to the clopen cylinder sets $\{c \in \Cset : c(k) = 0\}$ and $\{c \in \Cset : c(k) = 1\}$ for each $k \in \N$ separates $S$ unless all points of~$S$ share a single Cantor coordinate $c_0 \in \Cset$, i.e.\ $S \subseteq \{\ell_{m, c_0} : m \in \N\}$. Now pick $\ell_{m_0, c_0} \in S$; we exhibit an open set $U \subseteq X$ with $U \cap S = \{\ell_{m_0, c_0}\}$:
+  \begin{itemize}
+    \item if $m_0 = 0$, take $U = \{\ell_{0, c} : c \in \Cset\} \cup \{\ell_{1, c} : c \in \Cset \setminus \{c_0\}\} \cup A$;
+    \item if $m_0 = 2k + 1$ is odd, take $U = O_k$;
+    \item if $m_0 = 2k + 2$ is positive even, take $U = \{\ell_{2k+2, c} : c \in \Cset\} \cup \{\ell_{2k+1, c}, \ell_{2k+3, c} : c \in \Cset \setminus \{c_0\}\}$.
+  \end{itemize}
+  In every case $U$ is open in~$X$ and isolates $\ell_{m_0, c_0}$ in~$S$, a contradiction. Therefore $S \cap \N \in \mathcal{U}$ for every nondegenerate connected $S \subseteq X$, so $X$ is biconnected.
+  \item \emph{No dispersion point:} For any $p \in X$, $\N \setminus \{p\}$ is an infinite connected subset of $X \setminus \{p\}$.
+\end{itemize}
+Its 30-property profile is \texttt{1100000000\,100000\,101\,100000\,00\,101}.
+\end{example}
+
+% ============================================================================
+\section{Paracompact Non-Compact Chains of Cofinite Spaces}
+\label{sec:cofinite-chains}
+
+In Example~\ref{ex:uf-cantor-chain}, chaining Cantor layers onto an ultrafilter cap produced a \emph{paracompact, non-compact, $\Tone$, non-$\Ttwo$, strongly connected} space that remained \emph{biconnected}---at the unavoidable cost of failing local connectedness (since every $\Tone$ locally connected biconnected space is hyperconnected, and every paracompact hyperconnected space is compact).
+
+What happens when we instead chain together copies of a cofinite topology end-to-end along~$\Z$? The local-finiteness mechanism for paracompactness without compactness works even more cleanly, strong connectedness still propagates from link to link, and now we \emph{gain} local connectedness (over~$\N$) and even arc connectedness and local arc connectedness (over~$\R$)---necessarily relinquishing biconnectedness (any two non-adjacent links form disjoint nondegenerate connected subsets). These two companion chain spaces complete our catalogue of paracompact non-compact $\Tone$ strongly connected spaces in~$\ZFC$.
+
+\begin{construction}[Integer Chain of Cofinite Spaces]\label{cons:cofinite-chain}
+Let $\alpha$ be any infinite set. Define the \emph{integer chain of cofinite copies of $\alpha$}, denoted $\operatorname{Ch}_{\mathrm{cof}}(\alpha)$, on the disjoint union
+\[
+  X = \Z \sqcup (\Z \times \alpha),
+\]
+writing $g_n$ for the \emph{gluing point} $n \in \Z$ and $\ell_{n, a}$ for the \emph{link point} $(n, a) \in \Z \times \alpha$. For each $n \in \Z$, define the $n$-th \emph{link interior}, \emph{link}, and \emph{open star} by
+\[
+  I_n = \{\ell_{n, a} : a \in \alpha\}, \qquad
+  L_n = \{g_n, g_{n + 1}\} \cup I_n, \qquad
+  S_n = \{g_n\} \cup I_{n - 1} \cup I_n.
+\]
+Declare a subset $U \subseteq X$ to be open if and only if:
+\begin{enumerate}
+  \item whenever $U \cap I_n \neq \emptyset$, the set $I_n \setminus U$ is finite; and
+  \item for every $n \in \Z$ with $g_n \in U$, both $I_{n - 1} \setminus U$ and $I_n \setminus U$ are finite.
+\end{enumerate}
+\end{construction}
+
+Since finite unions and subsets of finite sets are finite, this family defines a topology on~$X$. Each $I_n$ and each $S_n$ is open in~$X$, and each link $L_n$ carries the cofinite topology on an infinite set of cardinality $\card{\alpha}$, with adjacent links $L_{n - 1}$ and $L_n$ meeting at the single gluing point $g_n$.
+
+\begin{proposition}[Properties of Cofinite Chains]\label{prop:cofinite-chain}
+For every infinite set $\alpha$, the space $X = \operatorname{Ch}_{\mathrm{cof}}(\alpha)$ is $\Tone$, not Hausdorff, not compact, paracompact (hence countably metacompact), strongly connected (hence connected), locally connected, and not biconnected (hence has no dispersion point).
+\end{proposition}
+
+\begin{proof}
+\emph{$\Tone$ and $\neg\Ttwo$:} For every $x \in X$, $X \setminus \{x\}$ omits at most one point from each $I_n$, hence is open; thus $X$ is $\Tone$. Any two open neighbourhoods of $g_0$ and $g_1$ omit only finitely many points from the infinite set~$I_0$, so they intersect; hence $X$ is not Hausdorff.
+
+\smallskip
+\noindent\emph{Not compact:} The open stars $\{S_n : n \in \Z\}$ cover~$X$, and each gluing point $g_n$ belongs solely to $S_n$, so no finite subcover exists.
+
+\smallskip
+\noindent\emph{Paracompact:} Let $\mathcal{W}$ be any open cover of~$X$. For each $n \in \Z$, choose $W_n \in \mathcal{W}$ with $g_n \in W_n$ and put $V_n = W_n \cap S_n$. By condition~(2), $I_n \setminus W_n$ is finite. For each $x \in I_n \setminus W_n$, choose $U_x \in \mathcal{W}$ containing~$x$ and set $O_x = U_x \cap I_n$ (open since $I_n$ is open). Then
+\[
+  \mathcal{V} = \{V_n : n \in \Z\} \cup \{O_x : n \in \Z,\ x \in I_n \setminus W_n\}
+\]
+is an open refinement covering~$X$. For every $n \in \Z$, the open star $S_n$ meets $V_m$ only when $|m - n| \le 1$, and meets $O_x$ only when $x$ lies in the finite set $(I_{n - 1} \setminus W_{n - 1}) \cup (I_n \setminus W_n)$. Since the open stars $S_n$ cover~$X$, $\mathcal{V}$ is locally finite. Hence $X$ is paracompact.
+
+\smallskip
+\noindent\emph{Strongly connected:} Let $f : X \to \R$ be continuous. Within any single link $L_n = \{g_n, g_{n + 1}\} \cup I_n$, every open neighbourhood of a point of $L_n$ misses only finitely many points of the infinite set~$I_n$, so any two points of $L_n$ have intersecting open neighbourhoods. Because $\R$ is Hausdorff, $f$ is constant on each $L_n$. In particular $f(g_{n + 1}) = f(g_n)$ for all $n \in \Z$, so by induction in both directions along~$\Z$, $f$ is constant on~$X$.
+
+\smallskip
+\noindent\emph{Locally connected:} Let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of~$x$.
+\begin{itemize}
+  \item If $x \in I_n$, then $V = U \cap I_n$ is an open neighbourhood of~$x$ inside~$U$; every nonempty open subset of~$V$ is cofinite in $I_n$, so any two intersect and $V$ is connected.
+  \item If $x = g_n$, then $V = U \cap S_n$ is an open neighbourhood of $g_n$ inside~$U$; both $V \cap (I_{n - 1} \cup \{g_n\})$ and $V \cap (I_n \cup \{g_n\})$ are cofinite in infinite sets (hence connected) and share $g_n$, so their union~$V$ is connected.
+\end{itemize}
+Thus every point has a neighbourhood basis of connected open sets.
+
+\smallskip
+\noindent\emph{Not biconnected:} Each link interior $I_n$ is infinite and hyperconnected (hence connected with at least two points), and $I_0 \cap I_2 = \emptyset$. Therefore $X$ is not biconnected (and a fortiori has no dispersion point).
+\end{proof}
+
+\begin{example}[Integer chain of cofinite naturals]\label{ex:cofinite-nat-chain}\spacelabel{cofinite-nat-chain}
+Take $\alpha = \N$ and $X = \operatorname{Ch}_{\mathrm{cof}}(\N)$. The underlying set $\Z \sqcup (\Z \times \N)$ is countable, and by Proposition~\ref{prop:cofinite-chain} the space $X$ is $\Tone$, not Hausdorff, not compact, paracompact, strongly connected, locally connected, and not biconnected. Because $X$ is countable and $\Tone$, Sierpi\'nski's theorem implies that $X$ is totally path disconnected (and hence not path connected and not locally path connected). Its 30-property profile is \texttt{1100000000\,100100\,001\,100000\,00\,101}.
+\end{example}
+
+\begin{example}[Integer chain of cofinite reals]\label{ex:cofinite-real-chain}\spacelabel{cofinite-real-chain}
+Take $\alpha = \R$ and $X = \operatorname{Ch}_{\mathrm{cof}}(\R)$. By Proposition~\ref{prop:cofinite-chain}, $X$ is $\Tone$, not Hausdorff, not compact, paracompact, strongly connected, locally connected, and not biconnected. We prove further that $X$ is both \emph{arc connected} and \emph{locally arc connected}.
+
+Observe first that any injection $\gamma : [0, 1] \to X$ taking values inside a single link $L_n$ is continuous: for any open $U \subseteq X$, if $\gamma^{-1}(U)$ is nonempty then $L_n \setminus U$ is finite (since $U \cap L_n \neq \emptyset$ forces $I_n \setminus U$ to be finite, and $L_n \setminus I_n = \{g_n, g_{n + 1}\}$ is finite), so by injectivity of~$\gamma$ the complement $[0, 1] \setminus \gamma^{-1}(U)$ is finite and hence $\gamma^{-1}(U)$ is open in $[0, 1]$.
+
+\emph{Arc connectedness:} Let $x, y \in X$ be distinct.
+\begin{itemize}
+  \item If $x, y$ lie in a common link $L_n$, choose $c \in \R$ strictly larger than the real coordinates of $x$ and~$y$ (whenever either lies in $I_n$). Setting $\gamma(0) = x$, $\gamma(1) = y$, and $\gamma(t) = \ell_{n, c + t}$ for $t \in (0, 1)$ gives an injective continuous path from $x$ to~$y$ in $L_n$.
+  \item If $x$ and $y$ lie in distinct links, assume (reversing the path if needed) that $x \in L_m$ and $y \in L_k$ with $m < k$. Subdivide $[0, 1]$ into $k - m + 1$ subintervals using the gluing points $g_{m + 1}, g_{m + 2}, \dots, g_k$ as intermediate endpoints, and traverse each link $L_j$ ($m \le j \le k$) on its subinterval by an injective continuous map landing in $I_j$ on the open interior of that subinterval and avoiding $x$ and~$y$. Because the interiors $I_j$ are pairwise disjoint and $g_{m + 1}, \dots, g_k$ are distinct, the concatenated map $\gamma : [0, 1] \to X$ is continuous and injective from $x$ to~$y$.
+\end{itemize}
+
+\emph{Local arc connectedness:} Let $x \in X$ and let $U$ be an open neighbourhood of~$x$.
+\begin{itemize}
+  \item If $x \in I_n$, put $V = U \cap I_n$; then $V$ is open and $F = I_n \setminus V$ is finite. Any distinct $a, b \in V$ are joined inside~$V$ by $\gamma(0) = a$, $\gamma(1) = b$, and $\gamma(t) = \ell_{n, c + t}$ ($0 < t < 1$) for $c \in \R$ above the real coordinates of $a, b$, and all points of~$F$.
+  \item If $x = g_n$, put $V = U \cap S_n$, which omits only finitely many points from $I_{n - 1}$ and from~$I_n$. Distinct points in $V \cap (I_{n - 1} \cup \{g_n\})$, or both in $V \cap (I_n \cup \{g_n\})$, are joined by an injective continuous path in~$V$ as above; if $a \in V \cap I_{n - 1}$ and $b \in V \cap I_n$, concatenating an injective path from $a$ to $g_n$ in $(V \cap I_{n - 1}) \cup \{g_n\}$ with an injective path from $g_n$ to $b$ in $(V \cap I_n) \cup \{g_n\}$ gives an injective continuous path from $a$ to~$b$ in~$V$.
+\end{itemize}
+Thus $X$ is arc connected and locally arc connected (hence path connected, locally path connected, and neither totally path disconnected nor scattered). Its 30-property profile is \texttt{1100000000\,\allowbreak 111111\,\allowbreak 001\,\allowbreak 000000\,\allowbreak 00\,\allowbreak 101}.
+\end{example}

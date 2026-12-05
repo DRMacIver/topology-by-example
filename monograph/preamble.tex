@@ -1,0 +1,143 @@
+% Preamble for "Topology by Example: Separation, Connectedness, and Covering"
+% Compiled with pdflatex + bibtex (zero system font dependencies, deterministic in CI)
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage[protrusion=true,expansion=true]{microtype}
+
+\usepackage[
+  paper=a4paper,
+  inner=25mm,
+  outer=25mm,
+  top=18mm,
+  bottom=20mm,
+  headheight=24pt,
+  headsep=6mm,
+  footskip=10mm,
+  includeheadfoot
+]{geometry}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\definecolor{linknavy}{HTML}{1B3A5C}
+\definecolor{accentteal}{HTML}{1F5C5C}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{boxbg}{HTML}{F7F8FA}
+\definecolor{boxrule}{HTML}{B8C4D4}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=accentteal,
+  urlcolor=linknavy,
+  bookmarksnumbered=true,
+  pdftitle={Topology by Example: Separation, Connectedness, and Covering},
+  pdfsubject={Complete classification of thirty binary topological properties}
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% Memoir chapter & page styling
+\chapterstyle{veelo}
+\pagestyle{ruled}
+\setsecnumdepth{subsection}
+\maxtocdepth{subsection}
+
+% Prevent awkward floats and orphans
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+% Theorem environments (numbered within chapters)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Question}
+
+% Highlighted summary / roadmap boxes
+\newtcolorbox{summarybox}[1][]{
+  colback=boxbg,
+  colframe=boxrule,
+  boxrule=0.6pt,
+  arc=2pt,
+  breakable,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\sffamily\small,
+  coltitle=linknavy,
+  colbacktitle=boxbg,
+  title=#1
+}
+
+% Standard mathematical notation
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\I}{[0,1]}
+\newcommand{\Cset}{\mathbf{C}} % Cantor set
+\newcommand{\cont}{\mathfrak{c}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\bd}{\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\card}[1]{|#1|}
+\newcommand{\pow}[1]{\mathcal{P}(#1)}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ST}{\mathsf{ST}}
+\newcommand{\Diam}{\diamondsuit}
+
+% Separation & property shorthands
+\newcommand{\Tzero}{T_0}
+\newcommand{\Tone}{T_1}
+\newcommand{\Ttwo}{T_2}
+\newcommand{\Ttwohalf}{T_{2\frac{1}{2}}}
+\newcommand{\FH}{\mathrm{FH}}
+\newcommand{\Tthree}{T_3^*}
+\newcommand{\Tthreehalf}{T_{3\frac{1}{2}}^*}
+\newcommand{\Tfour}{T_4^*}
+\newcommand{\Tfive}{T_5^*}
+\newcommand{\Tsix}{T_6^*}
+\newcommand{\Rzero}{R_0}
+
+% Operator shorthands
+\newcommand{\OpExt}[1]{\mathrm{Ext}_{\mathrm{op}}(#1)}
+\newcommand{\ClExt}[1]{\mathrm{Ext}_{\mathrm{cl}}(#1)}
+\newcommand{\Opc}[1]{\alpha(#1)}
+\newcommand{\UCone}[1]{\mathrm{Cone}(#1)}
+\newcommand{\PCone}[1]{\mathrm{PCone}(#1)}
+\newcommand{\TailB}[1]{\mathrm{Tail}(#1)}
+\newcommand{\LoopB}[1]{\mathrm{Loop}(#1)}
+
+% Space label helper (creates anchor for cross-references)
+\newcommand{\spacelabel}[1]{\label{sp:#1}}
+\newcommand{\thmlabel}[1]{\label{thm:#1}}
+
+% Clean compact list defaults
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
