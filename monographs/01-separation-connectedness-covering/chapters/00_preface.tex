@@ -22,14 +22,14 @@ an explicit topological space that realises it.
 The answer is remarkably compact. An irredundant core of $104$ theorems stated
 over the thirty study properties and ten elementary auxiliary notions restricts
 every topological space to precisely $1{,}467$ consistent candidate combinations.
-Of these, $1{,}446$ ($98.57\%$) are realised unconditionally in $\ZFC$, generated
-from a simplified witness basis of $212$ $\ZFC$ base spaces combined via $11$
-topological operators. The remaining $21$ candidates ($1.43\%$) are realised
+Of these, $1{,}448$ ($98.70\%$) are realised unconditionally in $\ZFC$, generated
+from a simplified witness basis of $214$ $\ZFC$ base spaces combined via $11$
+topological operators. The remaining $19$ candidates ($1.30\%$) are realised
 under just two explicit, standard set-theoretic assumptions beyond
-$\ZFC$---specifically, $11$ under the continuum hypothesis $\CH$ and $10$ under
+$\ZFC$---specifically, $10$ under the continuum hypothesis $\CH$ and $9$ under
 the existence of a normal binary Souslin tree $\ST$ (Jensen's diamond principle
 $\Diam$ is no longer required anywhere in the classification)---constructed from
-$8$ conditional seed spaces together with the same eleven operators ($220$ base
+$6$ conditional seed spaces together with the same eleven operators ($220$ base
 and seed spaces in total). Zero combinations remain unresolved.
 
 \section*{Authorship, Provenance, and Formal Verification}
@@ -52,8 +52,8 @@ silently bundles Hausdorffness into paracompactness, another excludes the empty
 space from connectedness, and a transcription error propagates undetected for
 decades. Formal verification eliminates that failure mode. Every property is
 defined once as a homeomorphism-invariant Lean predicate; every one of the
-$104$ exclusion theorems, every property evaluation on the $212$ $\ZFC$ base
-spaces and $8$ conditional seed spaces, every transfer rule for the $11$
+$104$ exclusion theorems, every property evaluation on the $214$ $\ZFC$ base
+spaces and $6$ conditional seed spaces, every transfer rule for the $11$
 operators, and the global exhaustion proof certifying that every topological
 space matches one of the $1{,}467$ tabulated profiles are checked mechanically
 by the Lean kernel. Any remaining error in the prose exposition of this book is
@@ -79,9 +79,9 @@ Saying that $0$ combinations remain unresolved means that every one of the
 $1{,}467$ non-excluded truth assignments is witnessed either unconditionally in
 $\ZFC$ or under an explicit axiom known to be consistent with $\ZFC$ ($\CH$ or
 $\ST$). It does \emph{not} mean that every set-theoretic question about these
-thirty properties is settled. For the $21$ conditional combinations, it remains
-genuinely open whether a $\ZFC$ witness exists or whether the combination is
-independent of $\ZFC$. Part~V separates what is known to be conditional from
+thirty properties is settled. For the $19$ conditional combinations, these
+witnesses establish consistency of realisation without deciding whether
+$\ZFC$ proves realisation. Part~V separates what is known to be conditional from
 what is proved to be independent, and surveys the open questions that lie on
 this frontier without claiming novelty for classical problems from the
 literature.
@@ -106,24 +106,24 @@ structured course in counterexample design or selectively as a reference manual:
   \item \textbf{Part~III (Chapter~6)} presents the calculus of the eleven
         topological operators that amplify a modest basis of base spaces into
         over a thousand distinct profiles.
-  \item \textbf{Part~IV (Chapters~7--13)} constructs and analyses the $212$
+  \item \textbf{Part~IV (Chapters~7--13)} constructs and analyses the $214$
         $\ZFC$ base spaces across seven thematic chapters: elementary and
         metrizable spaces ($35$ spaces, Chapter~7), ordinals and classical
         non-metrizable counterexamples including $\ZFC$ scattered quotients
-        ($53$ spaces, Chapter~8), Erd\H{o}s, Dowker, and Bing constructions
+        ($54$ spaces, Chapter~8), Erd\H{o}s, Dowker, and Bing constructions
         including Balogh's hereditarily normal Dowker space ($22$ spaces,
         Chapter~9), tails, loops, and extensions ($29$ spaces, Chapter~10),
         Hewitt condensations ($17$ spaces, Chapter~11), dispersion-point fans
         and bouquets resolving $\mathrm{R2}$ completely in $\ZFC$ ($20$ spaces,
         Chapter~12), and $\ZFC$ dispersion-free biconnected spaces resolving
-        every Hausdorff tier of $\mathrm{R3}$ ($36$ spaces, Chapter~13).
-  \item \textbf{Part~V (Chapters~14--15)} explores the $8$ conditional seed
+        every profile in $\mathrm{R3}$ ($37$ spaces, Chapter~13).
+  \item \textbf{Part~V (Chapters~14--15)} explores the $6$ conditional seed
         spaces constructed under $\ST$ and $\CH$---compact Souslin continua and
-        $\CH$ scattered-plane quotients ($4$ seeds generating $16$ combinations
+        $\CH$ scattered-plane quotients ($3$ seeds generating $15$ combinations
         in Chapter~14, with $\Diam$ no longer needed), followed by Miller's
-        biconnected constructions and Filippov's blown-up disk ($4$ seeds
-        generating the remaining $5$ combinations in Chapter~15)---and surveys
-        the resulting $21$-row $\ZFC$ frontier through four sharp open
+        biconnected constructions and Filippov's blown-up disk ($3$ seeds
+        generating the remaining $4$ combinations in Chapter~15)---and surveys
+        the resulting $19$-row $\ZFC$ frontier through four sharp open
         questions.
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} provide
         complete machine-generated lookup tables---all $1{,}467$ combinations

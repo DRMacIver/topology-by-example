@@ -70,6 +70,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SimplifiedArensSquare
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -1163,6 +1164,32 @@ assert_standard_axioms TopologyByExample.SimplifiedArensSquare.eq_of_continuous
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- split-interval-pseudo-arc
+noncomputable example : TopologicalSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
+-- split-interval-pseudo-arc: compact = true
+example : CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: connected = true
+example : PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+    TopologyByExample.SplitIntervalPseudoArc.not_locallyConnectedSpace
+-- split-interval-pseudo-arc: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+    TopologyByExample.SplitIntervalPseudoArc.not_metrizableSpace
+-- split-interval-pseudo-arc: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- split-interval-pseudo-arc: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- Condition nonempty of split-interval-pseudo-arc
+example : Nonempty TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
+-- Condition nontrivial of split-interval-pseudo-arc
+example : Nontrivial TopologyByExample.SplitIntervalPseudoArc.Space :=
+    inferInstance
 -- thomas-plank
 noncomputable example : TopologicalSpace TopologyByExample.ThomasPlank := inferInstance
 -- thomas-plank: cardinality-c = true

@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
+public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
@@ -662,6 +663,32 @@ example : Nonempty TopologyByExample.DispersionTailOnePointNat :=
     inferInstance
 -- Condition nontrivial of dispersion-tail-one-point-nat
 example : Nontrivial TopologyByExample.DispersionTailOnePointNat :=
+    inferInstance
+-- doubled-bridge-point
+noncomputable example : TopologicalSpace TopologyByExample.DoubledBridgePoint := inferInstance
+-- doubled-bridge-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- doubled-bridge-point: compact = false
+example : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_compactSpace
+-- doubled-bridge-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+-- doubled-bridge-point: paracompact = true
+example : ParacompactSpace TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- doubled-bridge-point: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
+-- doubled-bridge-point: t2 = false
+example : ¬(T2Space TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_t2Space
+-- Condition nonempty of doubled-bridge-point
+example : Nonempty TopologyByExample.DoubledBridgePoint :=
+    inferInstance
+-- Condition nontrivial of doubled-bridge-point
+example : Nontrivial TopologyByExample.DoubledBridgePoint :=
     inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance

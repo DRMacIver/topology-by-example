@@ -43,6 +43,7 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.FiniteSupportSequences
@@ -97,6 +98,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SolomonVariant
 public import TopologyByExample.Spaces.SolomonVariantDouble
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -22814,6 +22816,141 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact5088 : ParacompactSpace Empty :=
   propLogic4 (TopologicalSpace.MetrizableSpace Empty) (ParacompactSpace Empty) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (Empty)) : ParacompactSpace Empty)) fact5057
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5089 : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5090 : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_compactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5091 : ¬(Finite TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (CompactSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.finite-implies-compact» (X := (TopologyByExample.DoubledBridgePoint)) : CompactSpace TopologyByExample.DoubledBridgePoint)) fact5090
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5092 : T0Space TopologyByExample.DoubledBridgePoint :=
+  propLogic169 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) (T0Space TopologyByExample.DoubledBridgePoint) (fun _ h2 ↦ («conditional_rule.biconnected-not-t0-implies-finite» (X := (TopologyByExample.DoubledBridgePoint)) (h2 := h2) : Finite TopologyByExample.DoubledBridgePoint)) fact5089 fact5091
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5093 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5094 : T1Space TopologyByExample.DoubledBridgePoint :=
+  propLogic211 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) (fun h1 _ h3 ↦ («conditional_rule.not-t1-biconnected-not-dispersion-implies-finite» (X := (TopologyByExample.DoubledBridgePoint)) (h1 := h1) (h3 := h3) : Finite TopologyByExample.DoubledBridgePoint)) fact5089 fact5093 fact5091
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5095 : ¬(T2Space TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5096 : ¬(T25Space TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (T2Space TopologyByExample.DoubledBridgePoint) (T25Space TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.DoubledBridgePoint)) : T2Space TopologyByExample.DoubledBridgePoint)) fact5095
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5097 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DoubledBridgePoint) (T25Space TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.DoubledBridgePoint)) : T25Space TopologyByExample.DoubledBridgePoint)) fact5096
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5098 : ¬(RegularSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic22 (RegularSpace TopologyByExample.DoubledBridgePoint) (T0Space TopologyByExample.DoubledBridgePoint) (T25Space TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.DoubledBridgePoint)) : T25Space TopologyByExample.DoubledBridgePoint)) fact5092 fact5096
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5099 : ¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic10 (CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DoubledBridgePoint) (T0Space TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DoubledBridgePoint)) fact5092 fact5097
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5100 : R0Space TopologyByExample.DoubledBridgePoint :=
+  propLogic0 (R0Space TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.DoubledBridgePoint)) : R0Space TopologyByExample.DoubledBridgePoint)) fact5094
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5101 : ¬(NormalSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic11 (CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) (NormalSpace TopologyByExample.DoubledBridgePoint) (R0Space TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.DoubledBridgePoint)) : CompletelyRegularSpace TopologyByExample.DoubledBridgePoint)) fact5100 fact5099
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5102 : ¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (NormalSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.DoubledBridgePoint)) : NormalSpace TopologyByExample.DoubledBridgePoint)) fact5101
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5103 : ¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.DoubledBridgePoint)) : CompletelyNormalSpace TopologyByExample.DoubledBridgePoint)) fact5102
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5104 : PreconnectedSpace TopologyByExample.DoubledBridgePoint :=
+  propLogic4 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (PreconnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.DoubledBridgePoint)) : PreconnectedSpace TopologyByExample.DoubledBridgePoint)) fact5089
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5105 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5106 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint)) fact5089 fact5105
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5107 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubledBridgePoint)) fact5106
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5108 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint)) fact5089 fact5105
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5109 : ¬(LocallyPathConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) (LocallyPathConnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.DoubledBridgePoint)) : LocallyConnectedSpace TopologyByExample.DoubledBridgePoint)) fact5108
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5110 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledBridgePoint) (LocallyPathConnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.DoubledBridgePoint)) : LocallyPathConnectedSpace TopologyByExample.DoubledBridgePoint)) fact5109
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5111 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DoubledBridgePoint :=
+  propLogic15 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DoubledBridgePoint)) fact5094 fact5089
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5112 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) :=
+  have _h10327 : Nonempty TopologyByExample.DoubledBridgePoint := inferInstance
+  propLogic2 (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)) fact5093
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5113 : ¬(TotallyDisconnectedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) (TotallyDisconnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.DoubledBridgePoint)) : Subsingleton TopologyByExample.DoubledBridgePoint)) fact5104 fact5112
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5114 : ¬(TotallySeparatedSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (T2Space TopologyByExample.DoubledBridgePoint) (TotallySeparatedSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.DoubledBridgePoint)) : T2Space TopologyByExample.DoubledBridgePoint)) fact5095
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5115 : ¬(IndiscreteTopology TopologyByExample.DoubledBridgePoint) :=
+  propLogic2 (CompactSpace TopologyByExample.DoubledBridgePoint) (IndiscreteTopology TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.DoubledBridgePoint)) : CompactSpace TopologyByExample.DoubledBridgePoint)) fact5090
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5116 : ¬(ZeroDimensionalSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.DoubledBridgePoint) (IndiscreteTopology TopologyByExample.DoubledBridgePoint) (ZeroDimensionalSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.DoubledBridgePoint)) : IndiscreteTopology TopologyByExample.DoubledBridgePoint)) fact5104 fact5115
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5117 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.ScatteredSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) (fun _ _ ↦ («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint)) fact5089 fact5105
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5118 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) (T2Space TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.DoubledBridgePoint)) : T2Space TopologyByExample.DoubledBridgePoint)) fact5095
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5119 : ¬(DiscreteTopology TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (DiscreteTopology TopologyByExample.DoubledBridgePoint) (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.DoubledBridgePoint)) : TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint)) fact5118
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5120 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.DoubledBridgePoint)) : TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint)) fact5118
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5121 : ParacompactSpace TopologyByExample.DoubledBridgePoint := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5122 : TopologyByExample.CountablyParacompactSpace TopologyByExample.DoubledBridgePoint :=
+  propLogic0 (TopologyByExample.CountablyParacompactSpace TopologyByExample.DoubledBridgePoint) (ParacompactSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.DoubledBridgePoint)) fact5121
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5123 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DoubledBridgePoint :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.CountablyParacompactSpace TopologyByExample.DoubledBridgePoint) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.DoubledBridgePoint)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DoubledBridgePoint)) fact5122
 -- 111100000000000000000000000000: sum(radial-plane, roy-lattice-space)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23846,4 +23983,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1444 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1073610751 : Nat).testBit i.val) :=
   ⟨(Empty), inferInstance, realises1444⟩
+-- 110000000010000010010000000101: doubled-bridge-point
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness1446 : (T0Space TopologyByExample.DoubledBridgePoint) ∧ (T1Space TopologyByExample.DoubledBridgePoint) ∧ (¬(T2Space TopologyByExample.DoubledBridgePoint)) ∧ (¬(T25Space TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(RegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(NormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (PreconnectedSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TotallySeparatedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(DiscreteTopology TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(CompactSpace TopologyByExample.DoubledBridgePoint)) ∧ (ParacompactSpace TopologyByExample.DoubledBridgePoint) := ⟨fact5092, fact5094, fact5095, fact5096, fact5097, fact5098, fact5099, fact5101, fact5102, fact5103, fact5104, fact5106, fact5107, fact5108, fact5109, fact5110, fact5089, fact5093, fact5105, fact5111, fact5113, fact5114, fact5116, fact5117, fact5119, fact5118, fact5120, fact5123, fact5090, fact5121⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises1446 : Core.studyRow (TopologyByExample.DoubledBridgePoint) = (fun i ↦ (671679491 : Nat).testBit i.val) :=
+  Core.mk_realises 671679491 (dec_true fact5092) (dec_true fact5094) (dec_false fact5095) (dec_false fact5096) (dec_false fact5097) (dec_false fact5098) (dec_false fact5099) (dec_false fact5101) (dec_false fact5102) (dec_false fact5103) (dec_true fact5104) (dec_false fact5106) (dec_false fact5107) (dec_false fact5108) (dec_false fact5109) (dec_false fact5110) (dec_true fact5089) (dec_false fact5093) (dec_false fact5105) (dec_true fact5111) (dec_false fact5113) (dec_false fact5114) (dec_false fact5116) (dec_false fact5117) (dec_false fact5119) (dec_false fact5118) (dec_false fact5120) (dec_true fact5123) (dec_false fact5090) (dec_true fact5121)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow1446 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671679491 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.DoubledBridgePoint), inferInstance, realises1446⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses

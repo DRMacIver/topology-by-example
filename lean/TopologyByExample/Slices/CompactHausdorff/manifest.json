@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "87bf5b19f3bf12014d35cfb337bcc3a06f52b0038ebf1084dbf0e68592b1cebf",
+  "input_sha256": "7d2492fedba28e21dfd138acb4603fdf895db66a618c3f6b70a390206d36abe3",
   "properties": [
     "finite",
     "countable",
