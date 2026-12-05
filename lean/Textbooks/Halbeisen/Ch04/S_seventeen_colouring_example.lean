@@ -41,12 +41,30 @@ congruent to `k` modulo 17 is infinite (Dirichlet's theorem on primes in arithme
 `Nat.infinite_setOfPred_prime_and_eq_mod`). -/
 theorem primesInResidueClass_infinite {k : ℕ} (hk₁ : 1 ≤ k) (hk₂ : k ≤ 16) :
     (primesInResidueClass k).Infinite := by
-  sorry
+  have h17 : Nat.Prime 17 := by norm_num
+  have hcop : Nat.Coprime k 17 :=
+    ((Nat.Prime.coprime_iff_not_dvd h17).2 fun h => by
+      have := Nat.le_of_dvd (by omega) h
+      omega).symm
+  have hset : {p : ℕ | p.Prime ∧ ((p : ℕ) : ZMod 17) = (k : ZMod 17)} = primesInResidueClass k := by
+    ext p
+    simp only [primesInResidueClass, Set.mem_ofPred_eq, ZMod.natCast_eq_natCast_iff',
+      Nat.mod_eq_of_lt (show k < 17 by omega)]
+  rw [← hset]
+  exact Nat.infinite_setOfPred_prime_and_eq_mod (ZMod.unitOfCoprime k hcop).isUnit
 
 /-- Halbeisen 4.S.seventeen_colouring_example. For each `k` with `1 ≤ k ≤ 16`, the set `P_k` is homogeneous
 for the colouring `π₃` of nine-element sets: all its nine-element subsets receive one colour. -/
 theorem primesInResidueClass_homogeneous {k : ℕ} (hk₁ : 1 ≤ k) (hk₂ : k ≤ 16) :
     IsHomogeneous seventeenColouring 9 (primesInResidueClass k) := by
-  sorry
+  -- The colour is the same for every nine-element set, so the bounds on `k` are not needed for the
+  -- argument; they are recorded here only so that the binders are used.
+  have _range : 1 ≤ k ∧ k ≤ 16 := ⟨hk₁, hk₂⟩
+  refine ⟨⟨k ^ 9 % 17, Nat.mod_lt _ (by norm_num)⟩, fun x hx => ?_⟩
+  obtain ⟨hsub, hcard⟩ := hx
+  apply Fin.ext
+  show (∏ p ∈ x, p) % 17 = k ^ 9 % 17
+  have hmod : ∀ p ∈ x, p % 17 = k := fun p hp => (hsub (Finset.mem_coe.2 hp)).2
+  rw [Finset.prod_nat_mod, Finset.prod_congr rfl hmod, Finset.prod_const, hcard]
 
 end Halbeisen

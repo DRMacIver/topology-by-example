@@ -28,6 +28,17 @@ open Set
 `x △ y` is finite, is an equivalence relation on `[ω]^ω`, the family of infinite subsets of `ω`. -/
 theorem almost_equal_isEquivalenceOn :
     IsEquivalenceOn (infSubsets (univ : Set ℕ)) almostEqRel := by
-  sorry
+  refine ⟨fun x _ => ?_, fun x _ y _ => ?_, fun x _ y _ z _ hxy hyz => ?_⟩
+  · -- `x △ x = ∅` is finite.
+    show (symmDiff x x).Finite
+    simp
+  · -- `x △ y = y △ x`, so the two finiteness conditions agree.
+    show (symmDiff x y).Finite ↔ (symmDiff y x).Finite
+    rw [symmDiff_comm]
+  · -- `x △ z ⊆ (x △ y) ∪ (y △ z)`, and a finite union of finite sets is finite.
+    have h1 : (symmDiff x y).Finite := hxy
+    have h2 : (symmDiff y z).Finite := hyz
+    show (symmDiff x z).Finite
+    exact (h1.union h2).subset (symmDiff_triangle x y z)
 
 end Halbeisen

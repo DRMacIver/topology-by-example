@@ -24,6 +24,8 @@ namespace Halbeisen
 /-- Halbeisen 4.S.fermat_little_recalled. For every prime `p > 2`, the number `p` divides `2 ^ (p - 1) - 1`. -/
 theorem prime_dvd_two_pow_sub_one (p : ℕ) (hp : p.Prime) (hp2 : 2 < p) :
     p ∣ 2 ^ (p - 1) - 1 := by
-  sorry
+  have hne : 2 ≠ p := by omega
+  have hcop : Nat.Coprime 2 p := (Nat.coprime_primes Nat.prime_two hp).mpr hne
+  exact Nat.dvd_of_mod_eq_zero (Nat.pow_card_sub_one_sub_one_mod_card hp hcop)
 
 end Halbeisen

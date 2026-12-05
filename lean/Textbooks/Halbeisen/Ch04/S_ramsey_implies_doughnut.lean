@@ -29,7 +29,7 @@ open Set
 /-- Halbeisen 4.S.ramsey_implies_doughnut. Every family `𝒜 ⊆ [ω]^ω` with the Ramsey property has the
 doughnut property. -/
 theorem ramsey_implies_doughnut (𝒜 : Set (Set ℕ)) (_hsub : 𝒜 ⊆ infSubsets (univ : Set ℕ))
-    (h : HasRamseyProperty 𝒜) : HasDoughnutProperty 𝒜 := by
-  sorry
+    (h : HasRamseyProperty 𝒜) : HasDoughnutProperty 𝒜 :=
+  h.hasDoughnutProperty
 
 end Halbeisen

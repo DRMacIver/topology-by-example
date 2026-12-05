@@ -30,6 +30,18 @@ open Set
 of `ω` such that no infinite `H ⊆ ω` has all its finite subsets of one colour. -/
 theorem exists_finite_colouring_no_infinite_homogeneous :
     ∃ π : Finset ℕ → Fin 2, ∀ H : Set ℕ, H.Infinite → ¬ ∃ c : Fin 2, ∀ x ∈ finSets H, π x = c := by
-  sorry
+  refine ⟨fun x : Finset ℕ => if Even x.card then 0 else 1, fun H hH ⟨c, hc⟩ => ?_⟩
+  fin_cases c
+  · -- Colour `0` is refuted by a singleton from `H`, whose size is odd.
+    obtain ⟨h, hh⟩ := hH.nonempty
+    have hmem : ({h} : Finset ℕ) ∈ finSets H := by
+      simp [finSets, hh]
+    have := hc _ hmem
+    simp at this
+  · -- Colour `1` is refuted by the empty set, whose size is even.
+    have hmem : (∅ : Finset ℕ) ∈ finSets H := by
+      simp [finSets]
+    have := hc _ hmem
+    simp at this
 
 end Halbeisen

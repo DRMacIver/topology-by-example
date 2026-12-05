@@ -32,6 +32,42 @@ namespace Halbeisen
 
 open Set
 
+/-- The colouring of finite sets of naturals by the sum of the powers of two of their elements. It is
+injective on all finite sets, so distinct pairs receive distinct colours. -/
+private def binaryColour (x : Finset ℕ) : ℕ :=
+  ∑ i ∈ x, 2 ^ i
+
+/-- Distinct finite sets have distinct binary colours. -/
+private theorem binaryColour_injective : Function.Injective binaryColour :=
+  Finset.geomSum_injective (le_refl 2)
+
+/-- No infinite set of naturals is homogeneous for the binary colouring of pairs. -/
+private theorem not_isHomogeneous_binaryColour (H : Set ℕ) (hH : H.Infinite) :
+    ¬ IsHomogeneous binaryColour 2 H := by
+  rintro ⟨c, hc⟩
+  obtain ⟨a, haH, ha0⟩ := hH.exists_gt 0
+  obtain ⟨b, hbH, hab⟩ := hH.exists_gt a
+  obtain ⟨d, hdH, hbd⟩ := hH.exists_gt b
+  have hne₁ : a ≠ b := ne_of_lt hab
+  have hne₂ : a ≠ d := ne_of_lt (lt_trans hab hbd)
+  have hne₃ : b ≠ d := ne_of_lt hbd
+  have hx : ({a, b} : Finset ℕ) ∈ finSubsets H 2 := by
+    simp only [finSubsets, Set.mem_ofPred_eq]
+    refine ⟨?_, Finset.card_pair_eq_two_iff.mpr hne₁⟩
+    simp [Set.insert_subset_iff, haH, hbH]
+  have hy : ({a, d} : Finset ℕ) ∈ finSubsets H 2 := by
+    simp only [finSubsets, Set.mem_ofPred_eq]
+    refine ⟨?_, Finset.card_pair_eq_two_iff.mpr hne₂⟩
+    simp [Set.insert_subset_iff, haH, hdH]
+  have h1 : binaryColour {a, b} = c := hc _ hx
+  have h2 : binaryColour {a, d} = c := hc _ hy
+  have h3 : ({a, b} : Finset ℕ) = {a, d} := binaryColour_injective (h1.trans h2.symm)
+  have hb_mem : b ∈ ({a, d} : Finset ℕ) := h3 ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self b)
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hb_mem
+  rcases hb_mem with h | h
+  · exact hne₁ h.symm
+  · exact hne₃ h
+
 /-- Halbeisen 4.S.going_to_infinite. There is a colouring of the 2-element subsets of `ω` with infinitely
 many colours such that no infinite set is homogeneous for it and no infinite set is almost homogeneous for
 it. -/
@@ -39,6 +75,8 @@ theorem exists_colouring_pairs_no_infinite_homogeneous :
     ∃ π : Finset ℕ → ℕ,
       (∀ H : Set ℕ, H.Infinite → ¬ IsHomogeneous π 2 H) ∧
       ∀ H : Set ℕ, H.Infinite → ¬ IsAlmostHomogeneous π 2 H := by
-  sorry
+  refine ⟨binaryColour, fun H hH => not_isHomogeneous_binaryColour H hH, ?_⟩
+  rintro H hH ⟨-, K, hK, hhom⟩
+  exact not_isHomogeneous_binaryColour (H \ K) (hH.sdiff hK) hhom
 
 end Halbeisen

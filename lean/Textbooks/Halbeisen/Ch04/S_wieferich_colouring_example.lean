@@ -53,12 +53,40 @@ noncomputable def wieferichColouring : Finset ℕ → Fin 2 :=
 this is the infinite pigeon-hole principle applied to the partition of the primes into these two sets. -/
 theorem wieferichSet_or_nonWieferichSet_infinite :
     wieferichSet.Infinite ∨ nonWieferichSet.Infinite := by
-  sorry
+  by_contra h
+  rw [not_or, Set.not_infinite, Set.not_infinite] at h
+  apply Nat.infinite_setOfPred_prime
+  refine (h.1.union h.2).subset ?_
+  intro p hp
+  by_cases hw : IsWieferichPrime p
+  · exact Or.inl hw
+  · exact Or.inr ⟨hp, hw⟩
 
 /-- Halbeisen 4.S.wieferich_colouring_example. There is an infinite set of primes that is homogeneous for
 the Wieferich colouring `π₁` of singletons, that is, on which `π₁` is constant. -/
 theorem exists_infinite_homogeneous_wieferich :
     ∃ H : Set ℕ, H ⊆ {p | p.Prime} ∧ H.Infinite ∧ IsHomogeneous wieferichColouring 1 H := by
-  sorry
+  rcases wieferichSet_or_nonWieferichSet_infinite with h | h
+  · refine ⟨wieferichSet, fun p hp => hp.1, h, ?_⟩
+    unfold IsHomogeneous IsMonochromatic
+    refine ⟨0, fun x hx => ?_⟩
+    obtain ⟨hsub, hcard⟩ := hx
+    obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hcard
+    have ha : IsWieferichPrime a := hsub (Finset.mem_coe.mpr (Finset.mem_singleton_self a))
+    unfold wieferichColouring
+    exact ite_eq_left ⟨a, Finset.mem_singleton_self a, ha⟩
+  · refine ⟨nonWieferichSet, fun p hp => hp.1, h, ?_⟩
+    unfold IsHomogeneous IsMonochromatic
+    refine ⟨1, fun x hx => ?_⟩
+    obtain ⟨hsub, hcard⟩ := hx
+    obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hcard
+    have ha : a ∈ nonWieferichSet := hsub (Finset.mem_coe.mpr (Finset.mem_singleton_self a))
+    have ha' : ¬ IsWieferichPrime a := ha.2
+    unfold wieferichColouring
+    refine ite_eq_right ?_
+    rintro ⟨p, hp, hw⟩
+    rw [Finset.mem_singleton] at hp
+    subst hp
+    exact ha' hw
 
 end Halbeisen

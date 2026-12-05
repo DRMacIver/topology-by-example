@@ -42,12 +42,52 @@ theorem dichromatic_finSubsets_succ_of_isLeast (I : Set ℕ) (hI : I.Infinite) (
     (hn : IsLeast I n) :
     ∃ x ∈ finSubsets I (n + 1), ∃ y ∈ finSubsets I (n + 1),
       redBlueColouring x ≠ redBlueColouring y := by
-  sorry
+  have hA : (I \ Set.Iic n).Infinite := hI.sdiff (Set.finite_Iic n)
+  obtain ⟨s, hs, hscard⟩ := hA.exists_subset_card_eq (n + 1)
+  obtain ⟨t, ht, htcard⟩ := hA.exists_subset_card_eq n
+  have hgt : ∀ z ∈ I \ Set.Iic n, n < z := fun z hz => not_le.mp hz.2
+  have hnt : n ∉ t := fun h => lt_irrefl n (hgt n (ht h))
+  have hxcard : (insert n t).card = n + 1 := by
+    rw [Finset.card_insert_of_notMem hnt, htcard]
+  have hxmem : insert n t ∈ finSubsets I (n + 1) := by
+    refine ⟨?_, hxcard⟩
+    intro z hz
+    rw [Finset.coe_insert, Set.mem_insert_iff] at hz
+    rcases hz with rfl | hz
+    · exact hn.1
+    · exact (ht hz).1
+  have hymem : s ∈ finSubsets I (n + 1) := ⟨fun z hz => (hs hz).1, hscard⟩
+  have hxL : IsLarge ((insert n t : Finset ℕ) : Set ℕ) := by
+    rw [isLarge_coe_finset_iff]
+    refine ⟨n, Finset.mem_insert_self _ _, ?_, ?_⟩
+    · intro z hz
+      rw [Finset.mem_insert] at hz
+      rcases hz with rfl | hz
+      · exact le_rfl
+      · exact (hgt z (ht hz)).le
+    · rw [hxcard]
+      omega
+  have hyL : ¬ IsLarge (s : Set ℕ) := by
+    rw [isLarge_coe_finset_iff]
+    rintro ⟨m, hm, _, hlt⟩
+    have := hgt m (hs hm)
+    omega
+  have hxc : redBlueColouring (insert n t) = 0 := by
+    simp only [redBlueColouring, hxL, ↓reduceIte]
+  have hyc : redBlueColouring s = 1 := by
+    simp only [redBlueColouring, hyL, ↓reduceIte]
+  exact ⟨insert n t, hxmem, s, hymem, by rw [hxc, hyc]; decide⟩
 
 /-- Halbeisen 4.S.no_infinite_all_sizes_homogeneous. No infinite `I ⊆ ω` is homogeneous for
 `redBlueColouring` on all of its `n`-element subsets, for every `n ∈ ω` at once. -/
 theorem not_exists_infinite_all_sizes_homogeneous :
     ¬ ∃ I : Set ℕ, I.Infinite ∧ ∀ m : ℕ, IsHomogeneous redBlueColouring m I := by
-  sorry
+  rintro ⟨I, hI, hhom⟩
+  have hmem : sInf I ∈ I := Nat.sInf_mem hI.nonempty
+  obtain ⟨c, hc⟩ : ∃ c, ∀ x ∈ finSubsets I (sInf I + 1), redBlueColouring x = c :=
+    hhom (sInf I + 1)
+  obtain ⟨x, hx, y, hy, hxy⟩ :=
+    dichromatic_finSubsets_succ_of_isLeast I hI (sInf I) ⟨hmem, fun z hz => Nat.sInf_le hz⟩
+  exact hxy ((hc x hx).trans (hc y hy).symm)
 
 end Halbeisen
