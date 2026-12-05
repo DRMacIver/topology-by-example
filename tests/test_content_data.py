@@ -208,7 +208,7 @@ def test_families_and_their_members(content):
                              'sequentially-compact'],
      'indiscrete-pair': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                          'biconnected',
                          'cardinality-at-most-2-to-c',
                          'cardinality-c',
@@ -218,7 +218,7 @@ def test_families_and_their_members(content):
                          'sequentially-compact'],
      # Arc connectedness and nontriviality now refute scatteredness, and hence
      # almost discreteness, for this witness (not for every family parameter).
-     'indiscrete-reals': ['locally-connected', 'locally-path-connected',
+     'indiscrete-reals': ['alexandrov', 'locally-connected', 'locally-path-connected',
                           'totally-path-disconnected', 'almost-discrete', 'scattered',
                           'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
@@ -233,7 +233,7 @@ def test_families_and_their_members(content):
      'indiscrete-three': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'functionally-hausdorff', 'linearly-orderable', 'metrizable', 'submetrizable', 't2',
         'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
                           'cardinality-c',

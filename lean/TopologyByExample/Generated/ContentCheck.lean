@@ -5856,6 +5856,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     CompletelyNormalSpace X :=
     TopologyByExample.AlmostDiscreteSpace.completelyNormalSpace
+-- almost-discrete-implies-not-discrete: Almost discrete spaces are not discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+    ¬(DiscreteTopology X) :=
+    TopologyByExample.AlmostDiscreteSpace.not_discreteTopology
 -- almost-discrete-implies-scattered: Almost discrete spaces are scattered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.ScatteredSpace X :=
@@ -7810,6 +7814,10 @@ assert_standard_axioms TopologyByExample.HasNestedSubcontinua.subsingleton_of_lo
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_locallyConnectedSpace
+-- locally-connected-zero-dimensional-implies-alexandrov: Locally connected, zero-dimensional spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.alexandrovDiscrete_of_locallyConnectedSpace
 -- locally-connected-zero-dimensional-implies-locally-path-connected: Locally connected, zero-dimensional spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
@@ -8511,8 +8519,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [Countabl
     DiscreteTopology X :=
     TopologyByExample.PSpace.discreteTopology_of_countable
 -- p-space-countably-compact-finite: Countably compact T1 P-spaces are finite
-noncomputable example := @TopologyByExample.PSpace.finite_of_countablyCompactSpace
-assert_standard_axioms TopologyByExample.PSpace.finite_of_countablyCompactSpace
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [CountablyCompactSpace X] :
+    Finite X :=
+    TopologyByExample.PSpace.finite_of_countablyCompactSpace
 -- p-space-disjoint-unions: Disjoint unions of P-spaces are P-spaces
 noncomputable example := @TopologyByExample.PSpace.sigma
 assert_standard_axioms TopologyByExample.PSpace.sigma
@@ -8863,6 +8872,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=
     TopologyByExample.ccc_of_ccc_prod_right
+-- product-countable: A product of two countable spaces is countable
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Countable X] [Countable Y] :
+    Countable (X × Y) :=
+    inferInstance
 -- product-countably-compact-compact-factor: The product of a countably compact space and a compact space is countably compact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CountablyCompactSpace X) → (CompactSpace Y) → (CountablyCompactSpace (X × Y))) ∧ ((CompactSpace X) → (CountablyCompactSpace Y) → (CountablyCompactSpace (X × Y))) :=
@@ -9368,9 +9381,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensiona
 -- proper-countably-compact-preimage: Proper inverse images preserve countable compactness
 noncomputable example := @TopologyByExample.isCountablyCompact_preimage_of_isProperMap
 assert_standard_axioms TopologyByExample.isCountablyCompact_preimage_of_isProperMap
--- pseudocompact-countably-paracompact-countably-compact: A countable compactness consequence of pseudocompactness
-noncomputable example := @TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
-assert_standard_axioms TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
+-- pseudocompact-countably-paracompact-countably-compact: Completely regular, pseudocompact, countably paracompact spaces are countably compact
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.PseudocompactSpace X] [TopologyByExample.CountablyParacompactSpace X] :
+    CountablyCompactSpace X :=
+    TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
 -- pseudocompact-locally-finite-open: Locally finite open families in pseudocompact spaces
 noncomputable example := @TopologyByExample.finite_nonempty_locallyFinite_open
 assert_standard_axioms TopologyByExample.finite_nonempty_locallyFinite_open
@@ -10569,6 +10583,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ ~almost-discrete
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ¬(TopologyByExample.AlmostDiscreteSpace X) := by
+  have s1 : ¬(TopologyByExample.AlmostDiscreteSpace Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Empty) → ¬(DiscreteTopology Empty) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Empty))
+    have v_almost_discrete : ¬(TopologyByExample.AlmostDiscreteSpace Empty) := fun hj ↦ (i_2 hj) v_discrete
+    exact v_almost_discrete
+  have s2 : ¬(TopologyByExample.AlmostDiscreteSpace Unit) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Unit) → ¬(DiscreteTopology Unit) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Unit))
+    have v_almost_discrete : ¬(TopologyByExample.AlmostDiscreteSpace Unit) := fun hj ↦ (i_2 hj) v_discrete
+    exact v_almost_discrete
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.almostDiscreteSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.almostDiscreteSpace_iff h.some).1 hx)
 -- subsingleton-characterisation ⇒ arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X := by

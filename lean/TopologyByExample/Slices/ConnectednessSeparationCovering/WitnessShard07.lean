@@ -95,6 +95,11 @@ public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DensePointMetacompact
@@ -10919,7 +10924,7 @@ theorem fact872 : NormalSpace (ℝ × WithTopology Bool ⊤) := by
     let X : Type _ := ℝ
     let Y : Type _ := WithTopology Bool ⊤
     exact («conditional_rule.product-normal-compact-regular-second-countable» (X := X) (Y := Y) : ((NormalSpace ℝ) → (TopologyByExample.CountablyParacompactSpace ℝ) → (CompactSpace (WithTopology Bool ⊤)) → (RegularSpace (WithTopology Bool ⊤)) → (SecondCountableTopology (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))) ∧ ((CompactSpace ℝ) → (RegularSpace ℝ) → (SecondCountableTopology ℝ) → (NormalSpace (WithTopology Bool ⊤)) → (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))))
-  have h2196 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic172 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h2211 fact867 fact869 fact870 fact853 fact871
+  have h2196 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic173 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h2211 fact867 fact869 fact870 fact853 fact871
   exact h2196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -31861,7 +31866,7 @@ theorem fact2809 : ¬(LocallyConnectedSpace TopologyByExample.CompleteErdosInfin
     let : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity := h3
     let : LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity := h4
     exact («conditional_rule.t0-normal-dispersion-point-locally-connected-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace TopologyByExample.CompleteErdosInfinity)
-  have h6304 : ¬(LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity) := propLogic182 (TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity) (LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity) (NormalSpace TopologyByExample.CompleteErdosInfinity) (TopologyByExample.ScatteredSpace TopologyByExample.CompleteErdosInfinity) (T0Space TopologyByExample.CompleteErdosInfinity) h6311 fact2785 fact2795 fact2780 fact2808
+  have h6304 : ¬(LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity) := propLogic183 (TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity) (LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity) (NormalSpace TopologyByExample.CompleteErdosInfinity) (TopologyByExample.ScatteredSpace TopologyByExample.CompleteErdosInfinity) (T0Space TopologyByExample.CompleteErdosInfinity) h6311 fact2785 fact2795 fact2780 fact2808
   exact h6304
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -32766,7 +32771,7 @@ theorem fact2897 : NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (C
     let X : Type _ := TopologyByExample.BernsteinPlane.carrier
     let Y : Type _ := Circle
     exact («conditional_rule.product-normal-compact-regular-second-countable» (X := X) (Y := Y) : ((NormalSpace TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) → (CompactSpace Circle) → (RegularSpace Circle) → (SecondCountableTopology Circle) → (NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle)))) ∧ ((CompactSpace TopologyByExample.BernsteinPlane.carrier) → (RegularSpace TopologyByExample.BernsteinPlane.carrier) → (SecondCountableTopology TopologyByExample.BernsteinPlane.carrier) → (NormalSpace Circle) → (TopologyByExample.CountablyParacompactSpace Circle) → (NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle)))))
-  have h6464 : NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle)) := propLogic183 (CompactSpace Circle) (CompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.CountablyParacompactSpace Circle) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) (NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle))) (NormalSpace Circle) (NormalSpace TopologyByExample.BernsteinPlane.carrier) (RegularSpace Circle) (RegularSpace TopologyByExample.BernsteinPlane.carrier) (SecondCountableTopology Circle) (SecondCountableTopology TopologyByExample.BernsteinPlane.carrier) h6471 fact2717 fact2775 fact2720 fact2714 fact2896
+  have h6464 : NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle)) := propLogic184 (CompactSpace Circle) (CompactSpace TopologyByExample.BernsteinPlane.carrier) (TopologyByExample.CountablyParacompactSpace Circle) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BernsteinPlane.carrier) (NormalSpace ((TopologyByExample.BernsteinPlane.carrier) × (Circle))) (NormalSpace Circle) (NormalSpace TopologyByExample.BernsteinPlane.carrier) (RegularSpace Circle) (RegularSpace TopologyByExample.BernsteinPlane.carrier) (SecondCountableTopology Circle) (SecondCountableTopology TopologyByExample.BernsteinPlane.carrier) h6471 fact2717 fact2775 fact2720 fact2714 fact2896
   exact h6464
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

@@ -1,0 +1,17 @@
+import Engelking.Ch3.S3_9.I3_9_1
+import Engelking.Ch3.S3_9.I3_9_10
+import Engelking.Ch3.S3_9.I3_9_2
+import Engelking.Ch3.S3_9.I3_9_3
+import Engelking.Ch3.S3_9.I3_9_4
+import Engelking.Ch3.S3_9.I3_9_5
+import Engelking.Ch3.S3_9.I3_9_6
+import Engelking.Ch3.S3_9.I3_9_7
+import Engelking.Ch3.S3_9.I3_9_8
+import Engelking.Ch3.S3_9.I3_9_9
+import Engelking.Ch3.S3_9.I3_9_D_Baire_product_counterexamples_remark
+import Engelking.Ch3.S3_9.I3_9_D_Baire_product_same_way_remark
+import Engelking.Ch3.S3_9.I3_9_D_Tychonoff_hypothesis_essential_remark
+import Engelking.Ch3.S3_9.I3_9_D_compact_and_locally_compact_examples
+import Engelking.Ch3.S3_9.I3_9_D_countability_essential_remark
+import Engelking.Ch3.S3_9.I3_9_D_nested_intersection_compact_property
+import Engelking.Ch3.S3_9.I3_9_D_non_invariance_closed_open

@@ -104,6 +104,11 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
@@ -6098,7 +6103,7 @@ theorem fact515 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopol
     let X : Type _ := ℕ × WithTopology Bool ⊤
     let Y : Type _ := TopologyByExample.OpenExtension ℚ
     exact («conditional_rule.sum-strongly-connected-summands» (X := X) (Y := Y) : ((TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) → (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ ((TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ))))
-  have h1216 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) := propLogic169 (TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤)) h1217 fact74
+  have h1216 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) := propLogic170 (TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.OpenExtension ℚ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension ℚ)) (TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤)) h1217 fact74
   exact h1216
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6689,7 +6694,7 @@ theorem fact565 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopol
     let : T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := h2
     let : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := h3
     exact («conditional_rule.compact-t2-biconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)))
-  have h1332 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) := propLogic170 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) h1341 fact561 fact563 fact564
+  have h1332 : ¬(T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) := propLogic171 (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Subsingleton (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (T2Space (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) h1341 fact561 fact563 fact564
   exact h1332
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6914,7 +6919,7 @@ theorem fact586 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopo
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-normal» (X := X) (Y := Y) : (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (NormalSpace Bool))
-  have h1374 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (NormalSpace Bool) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1382 fact582 fact585
+  have h1374 : NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic172 (NormalSpace Bool) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (NormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1382 fact582 fact585
   exact h1374
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6998,7 +7003,7 @@ theorem fact594 : TopologyByExample.CountablyParacompactSpace (TopologyByExample
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-countably-paracompact» (X := X) (Y := Y) : (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (TopologyByExample.CountablyParacompactSpace Bool))
-  have h1391 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (TopologyByExample.CountablyParacompactSpace Bool) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1398 fact592 fact593
+  have h1391 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic172 (TopologyByExample.CountablyParacompactSpace Bool) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1398 fact592 fact593
   exact h1391
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7141,7 +7146,7 @@ theorem fact608 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDi
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (CompletelyNormalSpace Bool))
-  have h1415 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (CompletelyNormalSpace Bool) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1424 fact604 fact607
+  have h1415 : CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic172 (CompletelyNormalSpace Bool) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompletelyNormalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1424 fact604 fact607
   exact h1415
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7389,7 +7394,7 @@ theorem fact630 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDi
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (LocallyConnectedSpace Bool))
-  have h1469 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (LocallyConnectedSpace Bool) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1477 fact628 fact629
+  have h1469 : LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic172 (LocallyConnectedSpace Bool) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (LocallyConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1477 fact628 fact629
   exact h1469
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7911,7 +7916,7 @@ theorem fact669 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTop
     let X : Type _ := TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)
     let Y : Type _ := Bool
     exact («conditional_rule.sum-compact» (X := X) (Y := Y) : (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) ↔ (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) ∧ (CompactSpace Bool))
-  have h1589 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic171 (CompactSpace Bool) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1594 fact561 fact668
+  have h1589 : CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := propLogic172 (CompactSpace Bool) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (CompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) h1594 fact561 fact668
   exact h1589
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -17274,7 +17279,7 @@ theorem fact1441 : NormalSpace (ℝ × WithTopology Bool ⊤) := by
     let X : Type _ := ℝ
     let Y : Type _ := WithTopology Bool ⊤
     exact («conditional_rule.product-normal-compact-regular-second-countable» (X := X) (Y := Y) : ((NormalSpace ℝ) → (TopologyByExample.CountablyParacompactSpace ℝ) → (CompactSpace (WithTopology Bool ⊤)) → (RegularSpace (WithTopology Bool ⊤)) → (SecondCountableTopology (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))) ∧ ((CompactSpace ℝ) → (RegularSpace ℝ) → (SecondCountableTopology ℝ) → (NormalSpace (WithTopology Bool ⊤)) → (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) → (NormalSpace (ℝ × WithTopology Bool ⊤))))
-  have h3625 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic172 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h3639 fact1437 fact1439 fact102 fact808 fact1440
+  have h3625 : NormalSpace (ℝ × WithTopology Bool ⊤) := propLogic173 (CompactSpace (WithTopology Bool ⊤)) (CompactSpace ℝ) (TopologyByExample.CountablyParacompactSpace (WithTopology Bool ⊤)) (TopologyByExample.CountablyParacompactSpace ℝ) (NormalSpace (WithTopology Bool ⊤)) (NormalSpace ℝ) (NormalSpace (ℝ × WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (RegularSpace ℝ) (SecondCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology ℝ) h3639 fact1437 fact1439 fact102 fact808 fact1440
   exact h3625
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -22207,7 +22212,7 @@ theorem fact1833 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersi
     let X : Type _ := TopologyByExample.AttachedDispersionFan
     let Y : Type _ := TopologyByExample.SineInsertionConstruction.Space
     exact («conditional_rule.product-first-countable-not-completely-normal» (X := X) (Y := Y) : ((T1Space TopologyByExample.SineInsertionConstruction.Space) → (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) → (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) ∨ (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space)) ∧ ((T1Space TopologyByExample.AttachedDispersionFan) → (FirstCountableTopology TopologyByExample.AttachedDispersionFan) → (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) → (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) ∨ (DiscreteTopology TopologyByExample.AttachedDispersionFan)))
-  have h4625 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) := propLogic173 (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) (DiscreteTopology TopologyByExample.AttachedDispersionFan) (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space) (FirstCountableTopology TopologyByExample.AttachedDispersionFan) (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (T1Space TopologyByExample.AttachedDispersionFan) (T1Space TopologyByExample.SineInsertionConstruction.Space) h4630 fact696 fact1805 fact1830 fact1832
+  have h4625 : ¬(CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) := propLogic174 (CompletelyNormalSpace ((TopologyByExample.AttachedDispersionFan) × (TopologyByExample.SineInsertionConstruction.Space))) (DiscreteTopology TopologyByExample.AttachedDispersionFan) (DiscreteTopology TopologyByExample.SineInsertionConstruction.Space) (FirstCountableTopology TopologyByExample.AttachedDispersionFan) (FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space) (PerfectlyNormalSpace TopologyByExample.AttachedDispersionFan) (PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space) (T1Space TopologyByExample.AttachedDispersionFan) (T1Space TopologyByExample.SineInsertionConstruction.Space) h4630 fact696 fact1805 fact1830 fact1832
   exact h4625
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23320,7 +23325,7 @@ theorem fact1935 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := by
     let : AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := h2
     let : SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := h3
     exact («conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := X) : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)))
-  have h4855 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := propLogic174 (AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (T0Space (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) h4858 fact1887 fact1894 fact1934
+  have h4855 : Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) := propLogic175 (AlexandrovDiscrete (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (Countable (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (SecondCountableTopology (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) (T0Space (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) h4858 fact1887 fact1894 fact1934
   exact h4855
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

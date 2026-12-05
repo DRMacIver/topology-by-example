@@ -124,6 +124,11 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
+public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -29878,28 +29883,28 @@ set_option maxHeartbeats 0 in
 theorem fact2448 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedBernsteinNiemytzki.Space := TopologyByExample.HewittCondensedBernsteinNiemytzki.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact2449 : SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := by
-  have h6049 : (SigmaCompactSpace TopologyByExample.RoyLattice.Space) → (SigmaCompactSpace TopologyByExample.RoyLattice.Space) → (SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) := by
+theorem fact2449 : Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := by
+  have h6049 : (Countable TopologyByExample.RoyLattice.Space) → (Countable TopologyByExample.RoyLattice.Space) → (Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) := by
     clear * - 
     let X : Type _ := TopologyByExample.RoyLattice.Space
     let Y : Type _ := TopologyByExample.RoyLattice.Space
     intro h1 h2
-    let : SigmaCompactSpace TopologyByExample.RoyLattice.Space := h1
-    let : SigmaCompactSpace TopologyByExample.RoyLattice.Space := h2
-    exact («conditional_rule.product-sigma-compact.forward» (X := X) (Y := Y) : SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)))
-  have h6048 : SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := propLogic105 (SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (SigmaCompactSpace TopologyByExample.RoyLattice.Space) h6049 fact2368 fact2368
+    let : Countable TopologyByExample.RoyLattice.Space := h1
+    let : Countable TopologyByExample.RoyLattice.Space := h2
+    exact («conditional_rule.product-countable» (X := X) (Y := Y) : Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)))
+  have h6048 : Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := propLogic105 (Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (Countable TopologyByExample.RoyLattice.Space) h6049 fact2302 fact2302
   exact h6048
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact2450 : TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := by
-  have h6050 : (SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) → (T2Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) → (TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) := by
+  have h6050 : (Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) → (T1Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) → (TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) := by
     clear * - 
     let X : Type _ := (TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)
     intro h1 h2
-    let : SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := h1
-    let : T2Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := h2
-    exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)))
-  have h6047 : TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := propLogic21 (TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (SigmaCompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (T2Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) h6050 fact2449 fact2382
+    let : Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := h1
+    let : T1Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := h2
+    exact («conditional_rule.countable-t1-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)))
+  have h6047 : TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space)) := propLogic12 (Countable ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (TopologyByExample.MetacompactSpace ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) (T1Space ((TopologyByExample.RoyLattice.Space) × (TopologyByExample.RoyLattice.Space))) h6050 fact2449 fact2380
   exact h6047
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
