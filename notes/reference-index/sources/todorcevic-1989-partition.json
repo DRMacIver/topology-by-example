@@ -1,0 +1,401 @@
+{
+ "source_id": "todorcevic-1989-partition",
+ "existing_id": true,
+ "title": "Partition Problems in Topology",
+ "authors": [
+  "Stevo Todorcevic"
+ ],
+ "year": 1989,
+ "kind": "monograph",
+ "edition_note": "First edition, 1989; Contemporary Mathematics, volume 84 (ISSN 0271-4132)",
+ "subject": "A monograph on a topological version of the Ramsey problem for the uncountable, centred on the conjectures (S) and (L) about hereditary separability and hereditary Lindelöf properties of regular spaces, and the set-theoretic methods (forcing axioms, Luzin sets, diagonalizations) used to study them.",
+ "file_key": "f9de6cb73",
+ "pages": 134,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1, partial 8",
+ "toc_pages": [
+  11
+ ],
+ "page_offset_note": "printed page ix is PDF page 11; printed page 1 (Introduction) is PDF page 15; printed page xi (Preface) is PDF page 13",
+ "page_offsets": [
+  {
+   "first_pdf": 15,
+   "last_pdf": 134,
+   "offset": -14,
+   "votes": 355
+  }
+ ],
+ "overview": "Todorcevic's monograph (Contemporary Mathematics 84, 1989) studies a topological Ramsey problem for the uncountable, centred on the conjectures (S) and (L): that for regular spaces, hereditary separability implies hereditary Lindelofness (S), and the converse (L). It moves between general topology, combinatorial set theory and forcing, covering countability requirements, cardinal functions such as spread, Luzin and Souslin constructions, and forcing axioms (MA, PFA) for partitions. It is written at research level for specialists in set-theoretic topology, and is most useful for its counterexamples, its reformulations of (S) and (L) as partition statements, and its consistency results separating (S) from (L).",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (half-title, series list, title and copyright pages, contents, preface)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 14,
+   "summary": "Title and copyright pages, the table of contents, and a preface describing the book as a topological version of the Ramsey problem for the uncountable."
+  },
+  {
+   "number": "",
+   "title": "Introduction",
+   "first_pdf_page": 15,
+   "last_pdf_page": 16,
+   "summary": "States the conjectures (S) and (L) for regular spaces, explains their history and the plan of the monograph, and fixes the Hausdorff convention."
+  },
+  {
+   "number": "0",
+   "title": "The role of countability in (S) and (L)",
+   "first_pdf_page": 17,
+   "last_pdf_page": 28,
+   "summary": "Shows that the countability requirements in (S) and (L) are essential, using refinements of Baire-type and discrete product constructions and cellularity non-productivity examples."
+  },
+  {
+   "number": "1",
+   "title": "Oscillating real numbers",
+   "first_pdf_page": 29,
+   "last_pdf_page": 36,
+   "summary": "Develops oscillation of real-valued functions and the main technical lemma, with theorems on separated spaces (text heavily garbled)."
+  },
+  {
+   "number": "2",
+   "title": "The conjecture (S) for compact spaces",
+   "first_pdf_page": 37,
+   "last_pdf_page": 40,
+   "summary": "Treats (S) for compact spaces via the locally countable space A[H] built from an unbounded well-ordered subset of the increasing functions in omega^omega."
+  },
+  {
+   "number": "3",
+   "title": "Some problems closely related to (S) and (L)",
+   "first_pdf_page": 41,
+   "last_pdf_page": 48,
+   "summary": "Studies statements (T), (G) and (W) about weakly separated subsets and gap spaces, with theorems 3.4 to 3.10 and remarks."
+  },
+  {
+   "number": "4",
+   "title": "Diagonalizations of length continuum",
+   "first_pdf_page": 49,
+   "last_pdf_page": 58,
+   "summary": "Gives diagonalisation arguments of length continuum, including oscillation and closed-set-mapping machinery, small ccc nonseparable compact spaces, and sup = max failures for cardinal functions such as spread."
+  },
+  {
+   "number": "5",
+   "title": "(S) and (L) and the Souslin Hypothesis",
+   "first_pdf_page": 59,
+   "last_pdf_page": 62,
+   "summary": "Explains how (S) and (L) relate to the Souslin Hypothesis, with Souslin-tree constructions encoded as partitions of pairs of omega_1."
+  },
+  {
+   "number": "6",
+   "title": "(S) and (L) and Luzin spaces",
+   "first_pdf_page": 63,
+   "last_pdf_page": 70,
+   "summary": "Connects Luzin sets and Luzin spaces with (S) and (L), showing that examples from CH-diagonalization can come from the simplest Luzin-set constructions."
+  },
+  {
+   "number": "7",
+   "title": "Forcing axioms for ccc partitions",
+   "first_pdf_page": 71,
+   "last_pdf_page": 84,
+   "summary": "Reformulates the failure of (S) and (L) as partition statements and studies MA-type and related forcing-axiom consequences for ccc partitions, with applications to continuous subfunctions, ultrapowers, free sequences and Radon measures."
+  },
+  {
+   "number": "8",
+   "title": "Proper forcing axiom and partitions",
+   "first_pdf_page": 85,
+   "last_pdf_page": 104,
+   "summary": "Studies PFA consequences for partitions of pairs of reals, open colouring and closed set-mapping axioms, compact and countably tight spaces, and opens Chapter 9's duality between hereditary separability and hereditary Lindelofness."
+  },
+  {
+   "number": "9",
+   "title": "(S) and (L) are different",
+   "first_pdf_page": 105,
+   "last_pdf_page": 116,
+   "summary": "Proves that (S) and (L) are different statements, via a property (*) of spaces, its behaviour under ccc forcing, and the weakened conjectures (S)_w and (L)_w, including a consistency separation under Martin's Axiom."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 117,
+   "last_pdf_page": 126,
+   "summary": "Bibliography of the monograph, including the papers on which Sections 8 and 9 depend."
+  },
+  {
+   "number": "",
+   "title": "Index of symbols",
+   "first_pdf_page": 127,
+   "last_pdf_page": 128,
+   "summary": "Index of notation used in the monograph."
+  },
+  {
+   "number": "",
+   "title": "Index of terms",
+   "first_pdf_page": 129,
+   "last_pdf_page": 134,
+   "summary": "Index of defined terms."
+  }
+ ],
+ "conventions": [
+  "All spaces in the monograph are assumed to be Hausdorff (Introduction). The conjectures (S) and (L) are stated for regular spaces.",
+  "A function is identified with its graph, the set of ordered pairs (x, y) with f(x) = y (Introduction).",
+  "[omega_1]^2 denotes the set of ordered pairs (alpha, beta) with alpha < beta < omega_1 (Section 5).",
+  "In Section 1 the letter k is reserved for an arbitrary positive integer, and P is the set of increasing functions in omega^omega (Section 1 and Section 2).",
+  "In Section 2 onward, A is a fixed unbounded subset of P of order type omega_1 under the ordering <*; the Sorgenfrey-type topologies A[<lex] and A[>lex] are used in Section 3 (Sections 2 and 3).",
+  "In Section 5 the tree T is identified with a partition t of pairs of omega_1, so that T is the set of restrictions of t to the countable initial segments, ordered by inclusion (Section 5).",
+  "In Section 6 Luzin subsets of {0,1}^A are the main objects, with the usual product topology and product measure (Section 6).",
+  "In Section 0 the notation tau(a,b) and Delta(a,b) implicitly assumes a <* b; the cardinal theta is taken regular and above the relevant kappa_xi (Section 0)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 16,
+   "text": "All spaces in this monograph are assumed to be Hausdorff."
+  },
+  {
+   "pdf_page": 16,
+   "text": "The function f will frequently be identified with its graph, i.e., the set of all ordered pairs (x, y) such that f(x) = y."
+  },
+  {
+   "pdf_page": 22,
+   "text": "The cardinal theta is assumed to be regular and bigger than the supremum of the kappa_xi in this proof."
+  },
+  {
+   "pdf_page": 23,
+   "text": "When writing tau(a,b) or Delta(a,b) it is implicitly assumed that a <* b."
+  },
+  {
+   "pdf_page": 29,
+   "text": "The letter k is reserved for denoting an arbitrary positive integer."
+  },
+  {
+   "pdf_page": 29,
+   "text": "P is the set of all increasing functions in omega^omega."
+  },
+  {
+   "pdf_page": 37,
+   "text": "From now on, A is a fixed unbounded subset of P of order type omega_1 under the ordering <*."
+  },
+  {
+   "pdf_page": 41,
+   "text": "A is a <*-unbounded subset of P that is well-ordered by <* in a regular order type; A[<lex] and A[>lex] are the usual Sorgenfrey topologies on A."
+  },
+  {
+   "pdf_page": 59,
+   "text": "The tree T is identified with a partition t of pairs of omega_1 (written t: [omega_1]^2 to omega) so that T is the set of restrictions t(., beta) restricted to alpha, ordered by inclusion."
+  },
+  {
+   "pdf_page": 60,
+   "text": "[omega_1]^2 is the set of all ordered pairs (alpha, beta) with alpha < beta < omega_1."
+  },
+  {
+   "pdf_page": 60,
+   "text": "Every point of the tree T has omega_1 successors (the count is partly garbled in extraction), and t^n is in T for all n < omega."
+  },
+  {
+   "pdf_page": 63,
+   "text": "In the section on Luzin sets, Luzin subsets of {0,1}^A are of primary interest, with the usual topology and product measure."
+  },
+  {
+   "pdf_page": 65,
+   "text": "F_i and G_j denote the i-th and j-th elements of F and G respectively, in their natural order."
+  }
+ ],
+ "topics": [
+  "hereditary separability",
+  "hereditary lindelof property",
+  "s-space and l-space problems",
+  "souslin hypothesis",
+  "luzin sets and luzin spaces",
+  "partition relations on omega_1",
+  "forcing axioms (MA, PFA) and ccc partitions",
+  "spread and sup = max for cardinal functions",
+  "compact spaces and ccc nonseparable examples",
+  "oscillation of real functions",
+  "gap spaces and weakly separated sets",
+  "consistency separation of (S) from (L)"
+ ],
+ "caveats": [
+  "OCR is poor throughout: formulas, Greek letters and some symbols are garbled in chunks f9de6cb73-c003, c005 and c009, and in parts of c002, c004, c006 and c008; statements should be checked against the printed book before being quoted.",
+  "The chunk digests give printed page numbers that do not always match the printed chapter numbering (for example c004 and c005 describe printed pages 43 to 56 and 43 to 55); the page ranges in this structure are PDF pages from the outline headings.",
+  "Printed page 48 is blank (PDF 56 in the chunk digest of c004); the blank page was not transcribed.",
+  "The outline note says the bibliography and indexes are not in the supplied pages, but chunk f9de6cb73-c009 covers PDF 113 to 134 and does list the references and indexes, though heavily garbled; the reference and index entries are therefore only partly usable.",
+  "The outline's front-matter chunk c001 covers PDF 1 to 14 and records no definitions or results; the blank PDF pages 4, 6, 8, 12 and 14 carry no text."
+ ],
+ "notes": "Identified from the title page, copyright page and contents. Same work as the known source todorcevic-1989-partition. Bibliography and indexes are in the book but not in the pages supplied; the 'Bibliography: p' line on the CIP page confirms them. Series: Contemporary Mathematics v. 84.",
+ "item_counts": {
+  "axiom": 12,
+  "construction": 21,
+  "corollary": 9,
+  "definition": 70,
+  "example": 8,
+  "exercise": 1,
+  "lemma": 27,
+  "notation": 12,
+  "other": 37,
+  "problem": 18,
+  "proposition": 10,
+  "remark": 45,
+  "theorem": 64
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Contents",
+   "pdf_page": 11,
+   "printed_page": "IX"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 13,
+   "printed_page": "XI"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "INTRODUCTION",
+   "pdf_page": 15,
+   "printed_page": "1"
+  },
+  {
+   "level": 1,
+   "number": "0",
+   "title": "The role of countability in (S) and (L)",
+   "pdf_page": 17,
+   "printed_page": "3"
+  },
+  {
+   "level": 3,
+   "number": "0.15",
+   "title": "Remarks",
+   "pdf_page": 26,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "OSCILLATING REAL NUMBERS",
+   "pdf_page": 29,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "THE CONJECTURE (S) FOR COMPACT SPACES",
+   "pdf_page": 37,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "SOME PROBLEMS CLOSELY RELATED TO (S) AND (L)",
+   "pdf_page": 41,
+   "printed_page": "27"
+  },
+  {
+   "level": 3,
+   "number": "3.11",
+   "title": "Remarks",
+   "pdf_page": 47,
+   "printed_page": "33"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Diagonalisations of length continuum",
+   "pdf_page": 49,
+   "printed_page": "35"
+  },
+  {
+   "level": 3,
+   "number": "4.6",
+   "title": "Remarks",
+   "pdf_page": 57,
+   "printed_page": "43"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "(S) AND (L) AND THE SOUSLIN HYPOTHESIS",
+   "pdf_page": 59,
+   "printed_page": "45"
+  },
+  {
+   "level": 3,
+   "number": "5.7",
+   "title": "Remarks",
+   "pdf_page": 61,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "(S) AND (L) AND LUZIN SPACES",
+   "pdf_page": 63,
+   "printed_page": "49"
+  },
+  {
+   "level": 3,
+   "number": "6.10",
+   "title": "Remarks",
+   "pdf_page": 68,
+   "printed_page": "54"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "FORCING AXIOMS FOR ccc PARTITIONS",
+   "pdf_page": 71,
+   "printed_page": "57"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Proper forcing axiom and partitions",
+   "pdf_page": 85,
+   "printed_page": "71"
+  },
+  {
+   "level": 3,
+   "number": "8.17",
+   "title": "Remarks",
+   "pdf_page": 100,
+   "printed_page": "86"
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "(S) AND (L) ARE DIFFERENT",
+   "pdf_page": 105,
+   "printed_page": "91"
+  },
+  {
+   "level": 3,
+   "number": "9.4",
+   "title": "Definitions",
+   "pdf_page": 107,
+   "printed_page": "93"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 117,
+   "printed_page": "103"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "INDEX OF SYMBOLS",
+   "pdf_page": 127,
+   "printed_page": "113"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "INDEX OF TERMS",
+   "pdf_page": 129,
+   "printed_page": "115"
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "source_id": "tsaban-2011-selection-survey",
+ "existing_id": true,
+ "title": "Selection principles and special sets of reals",
+ "authors": [
+  "Boaz Tsaban"
+ ],
+ "year": 2011,
+ "kind": "survey",
+ "edition_note": "arXiv preprint math/0609601, version 5 (revision of the chapter in Open Problems in Topology II, Elsevier 2007, pp. 91-108)",
+ "subject": "A survey of open problems on selection principles (Scheepers diagram, Menger and Hurewicz type covering properties) and their connections with special sets of real numbers, including Borel and set-theoretic cases.",
+ "file_key": "f1fbc9b5f",
+ "pages": 24,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 2",
+ "toc_pages": [],
+ "page_offset_note": "printed page 1 is PDF page 1; printed page 2 is PDF page 2 (no offset seen in the pages given)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 24,
+   "offset": 0,
+   "votes": 227
+  }
+ ],
+ "overview": "This is an arXiv survey of open problems on selection principles, the Scheepers diagram and related Menger- and Hurewicz-type covering properties, restricted to sets of real numbers. It states results from the Scheepers diagram literature and then lists numbered open problems and updates on which some have been solved. The level is research-level, aimed at specialists in general topology and set-theoretic topology who already know the basic covering properties. It is most useful as a map of open questions and as a source of pointers to where each property and consistency result was proved.",
+ "structure": [
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Introduces the four selection prototypes S1, Sfin, Ufin over covers and the special cover families (omega-covers, gamma-covers), and says the survey is restricted to sets of reals."
+  },
+  {
+   "number": "2",
+   "title": "The Scheepers Diagram Problem",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Gives the Scheepers diagram of implications among selection properties for open and Borel covers, and states the two unsettled implications (Problem 2.1) and related Problems 2.2 and 2.3."
+  },
+  {
+   "number": "3",
+   "title": "Examples without special set theoretic hypotheses",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Covers dichotomic and direct ZFC constructions of sets of reals with selection properties, critical cardinalities, and the Borel case of Borel's Conjecture, with Problems 3.1 to 3.6."
+  },
+  {
+   "number": "4",
+   "title": "Examples from CH or MA",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Lists the fourteen consistent settings of the Borel Scheepers diagram and which are realised under CH or MA, with Problems 4.1 and 4.2."
+  },
+  {
+   "number": "5",
+   "title": "The delta-property",
+   "first_pdf_page": 7,
+   "last_pdf_page": 7,
+   "summary": "Introduces the delta-property for selection principles and records its role in the survey."
+  },
+  {
+   "number": "6",
+   "title": "Preservation of properties",
+   "first_pdf_page": 7,
+   "last_pdf_page": 9,
+   "summary": "Covers how selection properties behave under heredity, finite powers, products and countable unions of sets of reals."
+  },
+  {
+   "number": "7",
+   "title": "Modern types of covers",
+   "first_pdf_page": 10,
+   "last_pdf_page": 12,
+   "summary": "Treats tau-covers, tau-star-covers and glueable covers, and the selection properties they generate."
+  },
+  {
+   "number": "8",
+   "title": "Splittability",
+   "first_pdf_page": 12,
+   "last_pdf_page": 14,
+   "summary": "Introduces splittable covers and the splitting properties of sets of reals, with their open problems."
+  },
+  {
+   "number": "9",
+   "title": "Function spaces and local-global principles",
+   "first_pdf_page": 14,
+   "last_pdf_page": 15,
+   "summary": "Relates selection principles to the function space C_p(X) and to local-global principles, for X a subset of the irrationals."
+  },
+  {
+   "number": "10",
+   "title": "Topological groups",
+   "first_pdf_page": 15,
+   "last_pdf_page": 16,
+   "summary": "Discusses boundedness properties of topological groups, mostly for subgroups of Z^N, with open problems."
+  },
+  {
+   "number": "11",
+   "title": "Cardinal characteristics of the continuum",
+   "first_pdf_page": 17,
+   "last_pdf_page": 17,
+   "summary": "Relates tau-cover and selection properties to cardinal characteristics such as p, t and add(X, D)."
+  },
+  {
+   "number": "12",
+   "title": "Additional problems and other special sets of reals",
+   "first_pdf_page": 18,
+   "last_pdf_page": 19,
+   "summary": "Lists further open problems and special sets of reals such as nu-sets, Luzin sets and meager-additive sets."
+  },
+  {
+   "number": "",
+   "title": "Acknowledgments",
+   "first_pdf_page": 20,
+   "last_pdf_page": 20,
+   "summary": "Acknowledgments of the author and the support for the research."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 20,
+   "last_pdf_page": 24,
+   "summary": "Bibliography of the survey, cited by bracketed numbers throughout the text."
+  }
+ ],
+ "conventions": [
+  "All problems in the survey concern sets of real numbers (PDF page 1).",
+  "A cover of X means a nontrivial cover: one that does not have X itself as a member (PDF page 2).",
+  "Since the survey deals with sets of reals, all open covers considered may be assumed countable (PDF page 3).",
+  "In the section on function spaces (Section 9), X always denotes a subset of the irrationals, R minus Q (PDF page 14).",
+  "In Section 10, unless otherwise indicated, the problems concern subgroups of Z^N (PDF page 16).",
+  "Gamma-covers are infinite, and each point lies in all but finitely many members; omega-covers meet every finite set; both are defined for open covers (PDF page 2)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "All problems in the survey concern sets of real numbers."
+  },
+  {
+   "pdf_page": 2,
+   "text": "A cover of X means a nontrivial cover, i.e. one that does not have X itself as a member."
+  },
+  {
+   "pdf_page": 3,
+   "text": "Since we deal with sets of reals, we may assume that all open covers considered are countable."
+  },
+  {
+   "pdf_page": 14,
+   "text": "In the section on function spaces, X always denotes a subset of the irrationals (R minus Q)."
+  },
+  {
+   "pdf_page": 16,
+   "text": "Unless otherwise indicated, the problems in the rest of Section 10 concern subgroups of Z^N."
+  }
+ ],
+ "topics": [
+  "selection principles",
+  "Scheepers diagram",
+  "Menger property",
+  "Hurewicz property",
+  "Rothberger property",
+  "omega-covers and gamma-covers",
+  "Borel conjecture",
+  "critical cardinalities and cardinal characteristics",
+  "delta-property",
+  "tau-covers and tau-star-covers",
+  "glueable and splittable covers",
+  "function spaces C_p(X)",
+  "topological groups and boundedness",
+  "open problems"
+ ],
+ "caveats": [
+  "The text layer for the Scheepers diagrams (Figures 1 to 3) and the array of consistent settings (Figure 4) is garbled by OCR, so arrows and bullets in those figures should be checked against the page image before use.",
+  "The outline records the chunks as partial: chunk c001 covers PDF pages 1 to 14 and chunk c002 covers PDF pages 15 to 24, but the outline lists only the headings and conventions for them, not every item.",
+  "The reference list is only indexed from its heading on PDF page 20; the extent of the bibliography through PDF page 24 is taken from the chunk range, not from a separate digest of those pages.",
+  "This is a revised arXiv version (v5, 2011) of a 2007 chapter; numbering and updates within the text follow the arXiv version, and the book chapter may differ."
+ ],
+ "notes": "Front matter has no separate title or contents page; identified from the title block and the arXiv stamp on page 1. The arXiv stamp gives 18 Oct 2011 for version v5. The known-sources entry tsaban-2011-selection-survey has the same author and title, so the id is taken from it.",
+ "item_counts": {
+  "construction": 3,
+  "definition": 41,
+  "notation": 4,
+  "other": 75,
+  "problem": 70,
+  "remark": 1,
+  "table": 5,
+  "theorem": 3
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Selection principles and special sets of reals",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The Scheepers Diagram Problem",
+   "pdf_page": 2,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Examples without special set theoretic hypotheses",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "Dichotomic examples",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "Direct constructions",
+   "pdf_page": 5,
+   "printed_page": "5"
+  },
+  {
+   "level": 3,
+   "number": "3.3",
+   "title": "The Borel case",
+   "pdf_page": 5,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Examples from CH or MA",
+   "pdf_page": 6,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The δ-property",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Preservation of properties",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Heredity",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "Finite powers",
+   "pdf_page": 8,
+   "printed_page": "8"
+  },
+  {
+   "level": 3,
+   "number": "6.3",
+   "title": "Products",
+   "pdf_page": 8,
+   "printed_page": "8"
+  },
+  {
+   "level": 3,
+   "number": "6.4",
+   "title": "Unions",
+   "pdf_page": 9,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Modern types of covers",
+   "pdf_page": 10,
+   "printed_page": "10"
+  },
+  {
+   "level": 3,
+   "number": "7.1",
+   "title": "τ-covers",
+   "pdf_page": 10,
+   "printed_page": "10"
+  },
+  {
+   "level": 3,
+   "number": "7.2",
+   "title": "τ*-covers",
+   "pdf_page": 11,
+   "printed_page": "11"
+  },
+  {
+   "level": 3,
+   "number": "7.3",
+   "title": "Glueable covers",
+   "pdf_page": 12,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Splittability",
+   "pdf_page": 12,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Function spaces and local-global principles",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Topological groups",
+   "pdf_page": 15,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Cardinal characteristics of the continuum",
+   "pdf_page": 17,
+   "printed_page": "17"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Additional problems and other special sets of reals",
+   "pdf_page": 18,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 20,
+   "printed_page": "20"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 20,
+   "printed_page": "20"
+  }
+ ]
+}

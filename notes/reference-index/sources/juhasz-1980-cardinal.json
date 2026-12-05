@@ -1,0 +1,361 @@
+{
+ "source_id": "juhasz-1980-cardinal",
+ "existing_id": true,
+ "title": "Cardinal Functions in Topology - Ten Years Later",
+ "authors": [
+  "Istvan Juhasz"
+ ],
+ "year": 1980,
+ "kind": "monograph",
+ "edition_note": "Mathematical Centre Tracts 123, 1980; a completely rewritten second version of the author's 1971 tract (MCT 34), which is named in the preface to the first edition.",
+ "subject": "A monograph on cardinal functions (such as weight, density, cellularity and character) on topological spaces, their interrelations, and their behaviour on special classes of spaces, products and unions of chains, with a chapter of examples.",
+ "file_key": "fba512fb9",
+ "pages": 166,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 9, poor 3",
+ "toc_pages": [
+  4
+ ],
+ "page_offset_note": "Printed page 1 is PDF page 7 (Chapter 0 begins on PDF page 7; the printed page 2 is on PDF page 8), so printed page n is PDF page n+6.",
+ "page_offsets": [
+  {
+   "first_pdf": 8,
+   "last_pdf": 166,
+   "offset": -6,
+   "votes": 277
+  }
+ ],
+ "overview": "A monograph (Mathematical Centre Tracts 123, 1980) that rewrites and greatly expands the author's 1971 tract on cardinal functions in topology, the invariants of a space such as weight, density, cellularity, character, spread and tightness. It covers ZFC results on how these invariants relate, how they behave on special classes of spaces, on products and on unions of chains, and it closes with a chapter of examples. It is written for researchers in set-theoretic topology who need a dense catalogue of ZFC inequalities and their proofs, and it is most useful as a source of named theorems and their original attributions. Independence results are deliberately excluded, and much of the displayed mathematics in the OCR is garbled, so formulas should be checked against the printed book.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (title page, contents, preface, preface to the first edition)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 6,
+   "summary": "Cover and title page, the verso with the subject classification, the table of contents, and the author's prefaces to the 1980 and 1971 editions."
+  },
+  {
+   "number": "0",
+   "title": "Preliminaries",
+   "first_pdf_page": 7,
+   "last_pdf_page": 10,
+   "summary": "Set-theoretic notation, cardinal exponentiation, Hajnal's free set theorem, partition relations, canonization and Delta-system lemmas, and Burke's and Sikorski's lemmas."
+  },
+  {
+   "number": "1",
+   "title": "Introduction of the cardinal functions",
+   "first_pdf_page": 11,
+   "last_pdf_page": 17,
+   "summary": "Definitions of the basic cardinal functions of a space (weight, density, cellularity, character, spread, tightness, calibers and related invariants) and their monotone and hereditary variants."
+  },
+  {
+   "number": "2",
+   "title": "Interrelations between cardinal functions",
+   "first_pdf_page": 18,
+   "last_pdf_page": 48,
+   "summary": "ZFC inequalities among cardinal functions, including bounds for dense subspaces, hereditary invariants and cardinality bounds for Hausdorff and T1 spaces such as Archangelskii's theorem."
+  },
+  {
+   "number": "3",
+   "title": "Cardinal functions on special classes of spaces",
+   "first_pdf_page": 49,
+   "last_pdf_page": 89,
+   "summary": "Cardinal functions on hereditarily normal and compact Hausdorff spaces, including Sapirovskii's bounds, tightness, pi-weight and the dyadic-system characterisation."
+  },
+  {
+   "number": "4",
+   "title": "The sup = max problem",
+   "first_pdf_page": 90,
+   "last_pdf_page": 107,
+   "summary": "The problem of whether a supremum over a family of cardinal values is attained as a maximum, with the Kunen-Roitman characterisation through nowhere dense sets of the Cantor set and results for singular cardinals."
+  },
+  {
+   "number": "5",
+   "title": "Cardinal functions on products",
+   "first_pdf_page": 108,
+   "last_pdf_page": 129,
+   "summary": "Bounds for cellularity, spread, tightness and calibers of products, Sanin's theorem, and a dependence theorem for continuous maps out of products of Hausdorff spaces."
+  },
+  {
+   "number": "6",
+   "title": "Cardinal functions on unions of chains",
+   "first_pdf_page": 130,
+   "last_pdf_page": 146,
+   "summary": "Cardinal functions of spaces written as increasing unions of chains of subspaces, including results for unions of chains of compact Hausdorff spaces."
+  },
+  {
+   "number": "7",
+   "title": "Examples",
+   "first_pdf_page": 147,
+   "last_pdf_page": 158,
+   "summary": "Constructions of compact Hausdorff examples from ultrafilters, iterated ultrafilter constructions, lexicographically split intervals, and subspaces of powers and products."
+  },
+  {
+   "number": "",
+   "title": "Notes",
+   "first_pdf_page": 159,
+   "last_pdf_page": 160,
+   "summary": "Chapter-by-chapter notes attributing results and recording the history of the material."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 161,
+   "last_pdf_page": 164,
+   "summary": "Bibliography of the works cited in the text and notes."
+  },
+  {
+   "number": "",
+   "title": "List of symbols",
+   "first_pdf_page": 165,
+   "last_pdf_page": 165,
+   "summary": "Index of the notation used in the book."
+  },
+  {
+   "number": "",
+   "title": "Index",
+   "first_pdf_page": 166,
+   "last_pdf_page": 166,
+   "summary": "Subject index of defined terms and cardinal functions."
+  }
+ ],
+ "conventions": [
+  "Topological notation follows Engelking (1977); a space X is written simply as X rather than as the pair <X, T>.",
+  "Regular means T3 and always includes T1, a deliberate deviation from standard usage (stated in Chapter 0 / Chapter 1 conventions); the same applies to the separation axioms used throughout the book.",
+  "Chapter 3 uses T5 for hereditarily normal spaces and C2 for compact Hausdorff spaces (the text reads 'the classes T and C').",
+  "Chapter 4 uses C for the Cantor set, the power D(2)^omega of the two-point discrete space, and NWD and SD abbreviate nowhere dense and somewhere dense (SD meaning not nowhere dense).",
+  "Chapter 5: no factor R_i of the product is indiscrete; each R_i contains two points p_i, q_i with p_i not in the closure of {q_i}.",
+  "Chapter 6: the chain X = union of X_alpha (alpha in K) is taken with K a regular cardinal and increasing pieces; the text says this is no loss of generality.",
+  "Chapter 7: the spaces studied are assumed compact Hausdorff; the book assumes only the usual ZFC axioms, although most interesting examples in Chapter 7 need stronger tools.",
+  "Chapter 0: K^A denotes both the set of all maps from A into K and the corresponding cardinal exponentiation; the maximum of the empty function is set to -1 (stated in the Chapter 3 material).",
+  "In the definition of caliber the indexed family of open sets need not be injective: distinct indices may give equal sets.",
+  "Cardinal functions in the book do not follow a standardized notation; the symbols for density, tightness and the Hausdorff-type invariants differ from Russian usage and from Engelking (1977)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 7,
+   "text": "Functions are identified with their graphs, i.e. they are sets of ordered pairs; D(f) and R(f) denote domain and range."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Ordinals are identified with the set of their predecessors, so alpha < beta means alpha is an element of beta."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Cardinals are initial ordinals; kappa, lambda, mu always denote infinite cardinals, and omega is the least infinite cardinal."
+  },
+  {
+   "pdf_page": 7,
+   "text": "cf(alpha) is always a regular cardinal."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Indexing by all ordinals below a given ordinal uses the symbol in, while indexing by all cardinals below a given one uses <."
+  },
+  {
+   "pdf_page": 8,
+   "text": "K^A has a double meaning: the set of all maps from A into K and the corresponding cardinal exponentiation."
+  },
+  {
+   "pdf_page": 10,
+   "text": "Topological notation follows Engelking (1977); a space X is written simply as X rather than as the pair <X,T>."
+  },
+  {
+   "pdf_page": 10,
+   "text": "Regular means T3 and always includes T1, a deliberate deviation from standard usage."
+  },
+  {
+   "pdf_page": 11,
+   "text": "Unless otherwise stated, X denotes an arbitrary topological space."
+  },
+  {
+   "pdf_page": 16,
+   "text": "In the definition of caliber, the indexed family of open sets need not be injective: G_alpha different from G_beta for alpha different from beta is not required."
+  },
+  {
+   "pdf_page": 49,
+   "text": "The classes T5 and C2 are, respectively, the hereditarily normal spaces and the compact Hausdorff spaces (text reads 'the classes T and C of hereditarily normal and compact Hausdorff spaces, respectively')."
+  },
+  {
+   "pdf_page": 73,
+   "text": "The maximum of the empty function is put equal to -1."
+  },
+  {
+   "pdf_page": 94,
+   "text": "C denotes the Cantor set, the power D(2)^omega of the two-point discrete space."
+  },
+  {
+   "pdf_page": 95,
+   "text": "NWD abbreviates nowhere dense and SD abbreviates somewhere dense, meaning not nowhere dense."
+  },
+  {
+   "pdf_page": 108,
+   "text": "Throughout Chapter 5, no factor R_i of the product is indiscrete, so each R_i contains two points p_i, q_i with p_i not in the closure of {q_i}."
+  },
+  {
+   "pdf_page": 130,
+   "text": "Throughout Chapter 6 the chain X = union of X_alpha (alpha in K) is taken with K a regular cardinal, and the pieces increase with alpha; the text says this is no loss of generality."
+  },
+  {
+   "pdf_page": 141,
+   "text": "In the rest of this chapter the spaces studied are assumed compact Hausdorff, the situation the chapter is devoted to."
+  },
+  {
+   "pdf_page": 147,
+   "text": "The book does not use tools beyond the usual axioms of set theory, though most of the interesting examples in Chapter 7 need stronger tools."
+  },
+  {
+   "pdf_page": 159,
+   "text": "The notation of cardinal functions in the literature is not standardized; the book's notation differs in places from Russian authors' and from Engelking (1977), for example in the symbols used for density, tightness and the Hausdorff-type invariants."
+  }
+ ],
+ "topics": [
+  "cardinal functions",
+  "weight",
+  "density",
+  "cellularity",
+  "character and pseudocharacter",
+  "spread and tightness",
+  "calibers and precalibers",
+  "cardinal exponentiation",
+  "Hajnal free set theorem",
+  "Delta-system lemma and canonization",
+  "compact Hausdorff spaces",
+  "products of spaces",
+  "unions of chains",
+  "sup = max problem",
+  "singular cardinals",
+  "ultrafilter constructions"
+ ],
+ "caveats": [
+  "The first pages (title page, verso and early contents) are OCR-garbled; the full title is not legible in the extraction and was taken from the known-sources listing.",
+  "Chunks c004, c007 and c008 (PDF pages 43-56, 85-98 and 99-112) are rated poor: much of the displayed mathematics is unreadable.",
+  "Chunks c001, c002, c003, c005, c006, c009, c010, c011 and c012 are rated partial: many formulas, symbols and some statements are garbled, so quoted numbered results must be checked against the printed book.",
+  "The page offset is fixed: printed page n is PDF page n+6, so printed and PDF numbers differ throughout; the structure above uses PDF numbers.",
+  "Section headings in the outline are taken from the chunk summaries rather than from a legible printed table of contents for every chapter; the part boundaries are inferred from the chunk ranges and the contents page."
+ ],
+ "notes": "The first pages are OCR-garbled; the title line is taken from the known-sources listing because the full title is not legible in the pages given. The title page reads 'I. JUHASZ' and the preface is signed 'Istvan Juhasz'. The book is in Mathematical Centre Tracts and the publisher is the Mathematisch Centrum. The front matter does not print the subject classification beyond 54-02, 54A25, 04A30 on the verso of the title page.",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 2,
+  "corollary": 18,
+  "definition": 71,
+  "example": 10,
+  "lemma": 21,
+  "notation": 15,
+  "other": 16,
+  "problem": 9,
+  "proposition": 24,
+  "remark": 21,
+  "table": 1,
+  "theorem": 85
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "CONTENTS",
+   "pdf_page": 4,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "PREFACE",
+   "pdf_page": 5,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "PREFACE TO THE FIRST EDITION",
+   "pdf_page": 6,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "0",
+   "title": "PRELIMINARIES",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "INTRODUCTION OF THE CARDINAL FUNCTIONS",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Interrelations between cardinal functions",
+   "pdf_page": 18,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Cardinal functions on special classes of spaces",
+   "pdf_page": 49,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "The sup = max problem",
+   "pdf_page": 90,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Cardinal functions on products",
+   "pdf_page": 108,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "Cardinal functions on unions of chains",
+   "pdf_page": 130,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "EXAMPLES",
+   "pdf_page": 147,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "NOTES",
+   "pdf_page": 159,
+   "printed_page": "153"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 161,
+   "printed_page": "155"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "List of Symbols",
+   "pdf_page": 165,
+   "printed_page": "159"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "INDEX",
+   "pdf_page": 166,
+   "printed_page": "160"
+  }
+ ]
+}

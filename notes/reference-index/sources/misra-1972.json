@@ -1,0 +1,160 @@
+{
+ "source_id": "misra-1972",
+ "existing_id": true,
+ "title": "A topological view of P-spaces",
+ "authors": [
+  "A. K. Misra"
+ ],
+ "year": 1972,
+ "kind": "paper",
+ "edition_note": "Journal article as printed in General Topology and its Applications, volume 2 (1972), pages 349-362",
+ "subject": "A study of P-spaces, in which countable intersections of open sets are open, covering their basic properties, compactness-type and Lindelof-type results, and examples such as a Hausdorff connected P-space.",
+ "file_key": "f97b77de5",
+ "pages": 14,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 349 is PDF page 1 (printed page 352 is PDF page 4); printed page = PDF page + 348",
+ "page_offsets": [
+  {
+   "first_pdf": 4,
+   "last_pdf": 14,
+   "offset": 348,
+   "votes": 24
+  }
+ ],
+ "overview": "A research paper of about fourteen pages, A. K. Misra's 'A topological view of P-spaces' (General Topology and its Applications, 1972), which studies P-spaces: spaces in which the intersection of countably many open sets is open. It develops basic closure properties (subspaces, sums, products, quotients), a characterisation of P-spaces via projections, and parallels between compactness-type and Lindelof-type properties in P-spaces. Its main results are a characterisation of regular paracompact P-spaces, a product theorem for realcompact P-spaces, and an example of a Hausdorff connected P-space. It is useful as a primary source for the basic theory of P-spaces and for its Lindelof-versus-compact results and counterexamples, which must be checked against the OCR-damaged text.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, author, abstract and AMS classification",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Title, author affiliations, received date, abstract naming the three main results, and AMS subject classes; the first-page OCR is heavily garbled."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Motivates P-spaces from Gillman and Henriksen's pseudo-discrete spaces and Baire functions, states the aim of a systematic study, and fixes that all spaces are at least T1."
+  },
+  {
+   "number": "2",
+   "title": "The P-spaces",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Defines P-topologies and P-points, gives the external characterisation via projections being closed, lists examples, proves that subspaces, disjoint sums, finite products and T1 quotients preserve P-spaces, and constructs the P-product as the categorical product in the category of P-spaces."
+  },
+  {
+   "number": "3",
+   "title": "Examples and separation properties (heading not recovered from the outline digest)",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Gives Hausdorff P-spaces that are not T3 or not T4, a semi-regular P-space that is not Urysohn, and proves that regularity and complete regularity coincide in P-spaces."
+  },
+  {
+   "number": "4",
+   "title": "Compactness-type and Lindelof-type properties (heading not recovered from the outline digest)",
+   "first_pdf_page": 5,
+   "last_pdf_page": 6,
+   "summary": "Shows that P-spaces with countable compactness, sequential compactness, compactness, local compactness, pseudocompactness or m-compactness are discrete, that k-spaces and sequential P-spaces are discrete, and lists Lindelof results including that Lindelof subsets of Hausdorff P-spaces are closed and that the product of two Lindelof P-spaces is Lindelof."
+  },
+  {
+   "number": "5",
+   "title": "Paracompactness, realcompactness and connectedness (heading not recovered; boundary estimated)",
+   "first_pdf_page": 7,
+   "last_pdf_page": 12,
+   "summary": "Inferred from the abstract: contains the characterisation of regular paracompact P-spaces, the product theorem for realcompact P-spaces, and the construction of a Hausdorff connected P-space."
+  },
+  {
+   "number": "6",
+   "title": "Remarks",
+   "first_pdf_page": 13,
+   "last_pdf_page": 14,
+   "summary": "Closing remarks and open questions, followed by the bibliography, which the outline does not index separately."
+  }
+ ],
+ "conventions": [
+  "In this paper a P-space is a T1 space in which the intersection of any countably many open sets is open; complete regularity and other separation axioms are not assumed (chapter 1, Introduction and section 2).",
+  "All spaces throughout the discussion are at least T1 (section 1, Introduction).",
+  "A P-point is a point whose countable intersections of neighbourhoods are again neighbourhoods (section 2)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "A P-space is defined as a T1 space in which the intersection of any countably many open sets is open; complete regularity is not assumed."
+  },
+  {
+   "pdf_page": 2,
+   "text": "All spaces throughout the discussion are at least T1."
+  }
+ ],
+ "topics": [
+  "p-spaces",
+  "p-topology",
+  "countable intersections of open sets",
+  "p-points",
+  "p-product and categorical product of p-spaces",
+  "projections and closed maps",
+  "separation axioms in p-spaces",
+  "regular versus completely regular",
+  "urysohn and semi-regular examples",
+  "compactness-type properties and discreteness",
+  "lindelof spaces in p-spaces",
+  "paracompactness",
+  "realcompactness",
+  "connected hausdorff p-space",
+  "set-theoretic examples built from ordinals"
+ ],
+ "caveats": [
+  "Pages 1 to 2 and much of the body have heavily garbled OCR: symbols, ordinals, letters in headings and many words are wrong, so statements must be checked against the original text.",
+  "The author's first name, the journal name and the volume and page range come from the citation line and the existing known-sources entry, not from a legible first page.",
+  "The outline digest gives headings only for sections 1, 2 and 6; the titles and page boundaries of sections 3, 4 and 5 are inferred from the front-matter text and the abstract, and the section 5 boundary is estimated.",
+  "The bibliography is not separately indexed in the outline, so it is presumed to sit on the last page or pages and is not summarised.",
+  "The front-text covers only pages 1 to 6; the content of pages 7 to 14 is known only from the outline's chunk digest."
+ ],
+ "notes": "The first-page OCR is garbled; the author's first name is not legible in the chunk, so the author is recorded as 'A. K. Misra' from the existing known-sources entry, which matches the printed initials 'K. M...' and the title. The journal name is inferred from the partially legible running head 'and its A tions' and the known-sources context, and the volume and page range come from the printed citation line. The year 1972 is from that citation line.",
+ "item_counts": {
+  "corollary": 3,
+  "definition": 9,
+  "example": 9,
+  "lemma": 2,
+  "notation": 1,
+  "other": 8,
+  "problem": 2,
+  "proposition": 13,
+  "theorem": 4
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A topological view of P-spaces",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The P-spaces",
+   "pdf_page": 2,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Remarks",
+   "pdf_page": 13,
+   "printed_page": ""
+  }
+ ]
+}

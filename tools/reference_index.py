@@ -1289,16 +1289,55 @@ def cmd_outline(args):
 
 # ---------------------------------------------------------------- assemble
 
-def vote_offsets(pairs, pages=None):
-    """Contiguous ranges of printed = pdf + k from (pdf_page, printed_page) observations."""
-    obs = sorted((p, int(s) - p) for p, s in pairs if isinstance(s, str) and s.strip().isdigit()
-                 and type(p) is int)
+def repair_thousands(rows, tolerance=3):
+    """Restore a dropped leading digit: printed pages read as 138 where the book has 1138.
+
+    ``rows`` are dicts with ``pdf_page`` and ``printed_page``, in any order. Walking the observations in page
+    order with the offset (printed - pdf) of the previous one, a printed number whose offset jumps but would sit
+    within ``tolerance`` of the previous offset after adding 1000 is repaired in place. Returns the number of
+    rows changed."""
+    obs = sorted((r for r in rows if type(r.get("pdf_page")) is int and isinstance(r.get("printed_page"), str)
+                  and r["printed_page"].strip().isdigit()), key=lambda r: r["pdf_page"])
+    previous, changed = None, 0
+    for row in obs:
+        value = int(row["printed_page"])
+        k = value - row["pdf_page"]
+        if previous is not None and abs(k - previous) > tolerance and abs(k + 1000 - previous) <= tolerance:
+            row["printed_page"] = str(value + 1000)
+            k += 1000
+            changed += 1
+        previous = k
+    return changed
+
+
+def vote_offsets(pairs, pages=None, noise_span=2):
+    """Non-empty, non-overlapping ranges of printed = pdf + k from (pdf_page, printed_page) observations.
+
+    Each page takes the offset most observations on it agree on. A stretch of at most ``noise_span`` pages (or
+    one with a single vote) whose two neighbours share one offset is noise and is absorbed by them."""
+    votes = defaultdict(Counter)
+    for p, s in pairs:
+        if isinstance(s, str) and s.strip().isdigit() and type(p) is int:
+            votes[p][int(s) - p] += 1
     runs = []
-    for pdf, k in obs:
+    for pdf in sorted(votes):
+        k, n = max(votes[pdf].items(), key=lambda kv: (kv[1], -abs(kv[0])))
         if runs and runs[-1]["offset"] == k:
-            runs[-1]["last_pdf"], runs[-1]["votes"] = pdf, runs[-1]["votes"] + 1
+            runs[-1]["last_pdf"], runs[-1]["votes"] = pdf, runs[-1]["votes"] + n
         else:
-            runs.append(dict(first_pdf=pdf, last_pdf=pdf, offset=k, votes=1))
+            runs.append(dict(first_pdf=pdf, last_pdf=pdf, offset=k, votes=n))
+    changed = True
+    while changed:
+        changed = False
+        for i in range(1, len(runs) - 1):
+            run = runs[i]
+            span = run["last_pdf"] - run["first_pdf"] + 1
+            if runs[i - 1]["offset"] == runs[i + 1]["offset"] and (span <= noise_span or run["votes"] <= 1):
+                runs[i - 1]["last_pdf"] = runs[i + 1]["last_pdf"]
+                runs[i - 1]["votes"] += runs[i + 1]["votes"]
+                del runs[i:i + 2]
+                changed = True
+                break
     if len(runs) > 1:
         runs = [r for r in runs if r["votes"] > 1] or runs
     merged = []
@@ -1309,7 +1348,7 @@ def vote_offsets(pairs, pages=None):
             merged.append(dict(r))
     for here, after in zip(merged, merged[1:]):
         here["last_pdf"] = after["first_pdf"] - 1
-    if merged and pages:
+    if merged and pages and pages >= merged[-1]["first_pdf"]:
         merged[-1]["last_pdf"] = pages
     return merged
 
@@ -1367,8 +1406,14 @@ def cmd_assemble(args):
         if not synth:
             problems.append(f"{sid}: no synthesis output")
             caveats.append("no source overview was synthesised")
-        pairs = [(i.get("pdf_page"), i.get("printed_page")) for i in items + headings]
         units = rec["mode"] == "units"
+        if not units:
+            repaired = repair_thousands(items + headings)
+            if repaired:
+                caveats.append(f"printed pages of {repaired} entries were restored by adding 1000 (a leading digit "
+                               "had been dropped in the reading)")
+                problems.append(f"{sid}: {repaired} printed pages repaired by +1000")
+        pairs = [(i.get("pdf_page"), i.get("printed_page")) for i in items + headings]
         ranges = [] if units else vote_offsets(pairs, rec["pages"])
         headings.sort(key=lambda h: h.get("pdf_page", 0))
         records, per_page = [], Counter()
@@ -1498,6 +1543,10 @@ def coverage_table(rows):
 
 # ---------------------------------------------------------------- check / find / stats
 
+PLAIN_STEM = re.compile(r"[a-z]+([ -][a-z]+)*")
+FILE_EXTENSION = re.compile(r"\.(pdf|epub|djvu|djv|txt|zip|ps|mobi|html?|tex|gz)$")
+
+
 def local_names(work, index=None):
     """Lower-cased local file names (and distinctive stems) of the copies, from files.json."""
     path = work / "files.json"
@@ -1512,24 +1561,36 @@ def local_names(work, index=None):
     for rec in load_json(path)["files"]:
         name = rec.get("name") or Path(rec["path"]).name
         names.add(name.lower())
-        stem = Path(name).stem.lower()
-        if stem not in ids and len(stem) >= 6:
-            names.add(stem)
+        stem = Path(name).stem
+        # a stem of plain lowercase words (a title such as "general-topology") is ordinary prose, not a
+        # distinctive name; any other stem (a digit, an upper-case letter, an underscore, punctuation) is kept
+        if stem.lower() not in ids and len(stem) >= 6 and not PLAIN_STEM.fullmatch(stem):
+            names.add(stem.lower())
     return sorted(names)
 
 
 def check_index(index, names):
     report = Report()
     sources_dir = index / "sources"
+    # A name that merely occurs inside a source id (a stem such as "author-1951" in "author-1951-keyword") is
+    # not a leak, so the ids are removed before the names are searched for.
+    known = set()
+    if sources_dir.exists():
+        known |= {p.name.split(".")[0] for p in sources_dir.iterdir()}
+    if SOURCES_YAML.exists():
+        known |= {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
+    id_pattern = re.compile("|".join(re.escape(i) for i in sorted(known, key=len, reverse=True))) if known else None
     for path in sorted(index.rglob("*")):
         if path.is_file():
             text = path.read_text(encoding="utf-8", errors="replace").lower()
+            stripped = id_pattern.sub(" ", text) if id_pattern else text
             for name in names:
-                if name in text:
+                # a full file name (with its extension) is a leak wherever it appears; a stem only outside ids
+                if name in (text if FILE_EXTENSION.search(name) else stripped):
                     report.error(f"{path.relative_to(index)} contains the local file name of a reference copy; remove it")
             if sources_dir in path.parents:
                 for pattern in TELLTALES:
-                    if pattern.search(text):
+                    if pattern.search(stripped):
                         report.error(f"{path.relative_to(index)} contains {pattern.pattern!r}, which looks like a file name")
     if not sources_dir.exists():
         return report

@@ -1,0 +1,5253 @@
+{
+ "source_id": "pearl-2007-open-problems-ii",
+ "existing_id": false,
+ "title": "Open Problems in Topology II",
+ "authors": [
+  "Elliott Pearl"
+ ],
+ "year": 2007,
+ "kind": "book",
+ "edition_note": "Edited volume; the front matter shows no edition statement. Printed copyright line: 'Elsevier B.V. 2007'. The preface is dated September 2006.",
+ "subject": "A collection of contributed open research problems in general topology and its neighbouring areas, intended as a sequel to the 1990 Open Problems in Topology volume.",
+ "file_key": "fe64fb01f",
+ "pages": 721,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 22, partial 37",
+ "toc_pages": [],
+ "page_offset_note": "Printed page 3 (first article page) is PDF page 3; the preface, printed as v, is PDF page 2.",
+ "page_offsets": [
+  {
+   "first_pdf": 3,
+   "last_pdf": 7,
+   "offset": 0,
+   "votes": 47
+  },
+  {
+   "first_pdf": 8,
+   "last_pdf": 12,
+   "offset": 1,
+   "votes": 56
+  },
+  {
+   "first_pdf": 13,
+   "last_pdf": 43,
+   "offset": 2,
+   "votes": 354
+  },
+  {
+   "first_pdf": 44,
+   "last_pdf": 56,
+   "offset": 3,
+   "votes": 140
+  },
+  {
+   "first_pdf": 57,
+   "last_pdf": 85,
+   "offset": 4,
+   "votes": 281
+  },
+  {
+   "first_pdf": 86,
+   "last_pdf": 103,
+   "offset": 5,
+   "votes": 214
+  },
+  {
+   "first_pdf": 104,
+   "last_pdf": 106,
+   "offset": 7,
+   "votes": 27
+  },
+  {
+   "first_pdf": 107,
+   "last_pdf": 119,
+   "offset": 8,
+   "votes": 105
+  },
+  {
+   "first_pdf": 120,
+   "last_pdf": 150,
+   "offset": 9,
+   "votes": 238
+  },
+  {
+   "first_pdf": 151,
+   "last_pdf": 167,
+   "offset": 10,
+   "votes": 160
+  },
+  {
+   "first_pdf": 168,
+   "last_pdf": 184,
+   "offset": 11,
+   "votes": 147
+  },
+  {
+   "first_pdf": 185,
+   "last_pdf": 219,
+   "offset": 12,
+   "votes": 312
+  },
+  {
+   "first_pdf": 220,
+   "last_pdf": 226,
+   "offset": 13,
+   "votes": 58
+  },
+  {
+   "first_pdf": 227,
+   "last_pdf": 233,
+   "offset": 14,
+   "votes": 36
+  },
+  {
+   "first_pdf": 234,
+   "last_pdf": 241,
+   "offset": 15,
+   "votes": 64
+  },
+  {
+   "first_pdf": 242,
+   "last_pdf": 260,
+   "offset": 17,
+   "votes": 197
+  },
+  {
+   "first_pdf": 261,
+   "last_pdf": 283,
+   "offset": 18,
+   "votes": 213
+  },
+  {
+   "first_pdf": 284,
+   "last_pdf": 298,
+   "offset": 19,
+   "votes": 158
+  },
+  {
+   "first_pdf": 299,
+   "last_pdf": 335,
+   "offset": 20,
+   "votes": 363
+  },
+  {
+   "first_pdf": 336,
+   "last_pdf": 414,
+   "offset": 23,
+   "votes": 669
+  },
+  {
+   "first_pdf": 415,
+   "last_pdf": 426,
+   "offset": 24,
+   "votes": 92
+  },
+  {
+   "first_pdf": 427,
+   "last_pdf": 464,
+   "offset": 26,
+   "votes": 287
+  },
+  {
+   "first_pdf": 465,
+   "last_pdf": 517,
+   "offset": 28,
+   "votes": 193
+  },
+  {
+   "first_pdf": 518,
+   "last_pdf": 528,
+   "offset": 31,
+   "votes": 109
+  },
+  {
+   "first_pdf": 529,
+   "last_pdf": 533,
+   "offset": 32,
+   "votes": 22
+  },
+  {
+   "first_pdf": 534,
+   "last_pdf": 560,
+   "offset": 33,
+   "votes": 198
+  },
+  {
+   "first_pdf": 561,
+   "last_pdf": 564,
+   "offset": 34,
+   "votes": 37
+  },
+  {
+   "first_pdf": 565,
+   "last_pdf": 609,
+   "offset": 36,
+   "votes": 560
+  },
+  {
+   "first_pdf": 610,
+   "last_pdf": 615,
+   "offset": 37,
+   "votes": 73
+  },
+  {
+   "first_pdf": 616,
+   "last_pdf": 628,
+   "offset": 39,
+   "votes": 134
+  },
+  {
+   "first_pdf": 629,
+   "last_pdf": 701,
+   "offset": 40,
+   "votes": 713
+  },
+  {
+   "first_pdf": 702,
+   "last_pdf": 708,
+   "offset": 41,
+   "votes": 37
+  },
+  {
+   "first_pdf": 709,
+   "last_pdf": 721,
+   "offset": 42,
+   "votes": 2
+  }
+ ],
+ "overview": "A collection of about seventy contributed survey-and-problem articles, edited by Elliott Pearl, on active research areas in general topology and their neighbours, intended as a successor to the 1990 Open Problems in Topology volume. Most articles are expository surveys that end in lists of numbered open questions, so the book is best used as a source of research problems and as a map of the literature on each topic, with the problems stated in the authors' own notation. Coverage runs from ordered spaces, generalized metric and star-covering properties, function-space extension problems and selection principles through set-theoretic topology, continua and dendroids, topological groups, dynamics and tiling spaces, dimension theory and Banach spaces of continuous functions. Its definitions and standing assumptions vary from article to article, so each result should be quoted with its chapter's conventions.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (title page and preface)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "The title page and the editor's September 2006 preface, which places the volume after the 1990 book and describes its nine parts."
+  },
+  {
+   "number": "1",
+   "title": "Selected ordered space problems",
+   "first_pdf_page": 3,
+   "last_pdf_page": 7,
+   "summary": "Bennett and Lutzer list open problems on generalized ordered spaces, covering cleavability, monotone Lindelof properties, diagonal conditions and Maurice's problem, with references."
+  },
+  {
+   "number": "2",
+   "title": "Problems on star-covering properties",
+   "first_pdf_page": 8,
+   "last_pdf_page": 14,
+   "summary": "Bonanzinga and Matveev survey star-covering compactness-type and Lindelof-type properties and their cardinal functions, and state open questions about them."
+  },
+  {
+   "number": "",
+   "title": "The greatest splitting, compact-open, and Isbell topologies (Georgiou, Iliadis, Mynard)",
+   "first_pdf_page": 15,
+   "last_pdf_page": 20,
+   "summary": "A survey of the greatest splitting, compact-open and Isbell topologies on function spaces, closing with its references; the outline's section numbering here is inconsistent with the chapter number."
+  },
+  {
+   "number": "4",
+   "title": "Spaces and mappings: special networks (Liu, Tanaka)",
+   "first_pdf_page": 21,
+   "last_pdf_page": 32,
+   "summary": "A survey of k-networks, weak bases, spaces determined by covers, and products of k-spaces, with the open problems that close it."
+  },
+  {
+   "number": "5",
+   "title": "Extension problems of real-valued continuous functions (Ohta, Yamazaki)",
+   "first_pdf_page": 33,
+   "last_pdf_page": 43,
+   "summary": "Compares C-embedding with C*-embedding and treats pi-embeddings and pi-Z-embeddings, ending with miscellaneous extension questions."
+  },
+  {
+   "number": "6",
+   "title": "L-Sigma(kappa)-spaces",
+   "first_pdf_page": 44,
+   "last_pdf_page": 47,
+   "summary": "A short survey of the L-Sigma(kappa) class of spaces with its open questions and references."
+  },
+  {
+   "number": "7",
+   "title": "Problems on (ir)resolvability (Pearl)",
+   "first_pdf_page": 48,
+   "last_pdf_page": 56,
+   "summary": "Pearl's section on Pavlov's problems on resolvability of connected spaces, topological groups and related spaces, with references."
+  },
+  {
+   "number": "8",
+   "title": "Topological games and Ramsey theory (Scheepers)",
+   "first_pdf_page": 57,
+   "last_pdf_page": 85,
+   "summary": "A survey of point-picking and set-picking topological games, their variants, lengths and memory restrictions, and their links to partition relations, with references."
+  },
+  {
+   "number": "",
+   "title": "Selection principles and special sets of reals (Tsaban)",
+   "first_pdf_page": 86,
+   "last_pdf_page": 103,
+   "summary": "Covers the selection principles, Borel's Conjecture, the delta-property and preservation results for sets of reals, with numbered open problems and references."
+  },
+  {
+   "number": "",
+   "title": "Introduction: twenty problems in set-theoretic topology (Hrusak, Moore)",
+   "first_pdf_page": 104,
+   "last_pdf_page": 106,
+   "summary": "An introductory list of twenty set-theoretic topology problems with notes on each."
+  },
+  {
+   "number": "",
+   "title": "Thin-tall spaces and cardinal sequences",
+   "first_pdf_page": 107,
+   "last_pdf_page": 115,
+   "summary": "A survey of thin-tall spaces and their cardinal sequences, organised by the height of the space, with open problems."
+  },
+  {
+   "number": "",
+   "title": "Sequential order of compact spaces (Dow)",
+   "first_pdf_page": 116,
+   "last_pdf_page": 119,
+   "summary": "An expository article on the sequential order of compact spaces and the questions that remain about it."
+  },
+  {
+   "number": "",
+   "title": "On D-spaces (Eisworth)",
+   "first_pdf_page": 120,
+   "last_pdf_page": 125,
+   "summary": "An expository article on D-spaces and covering properties, with a list of questions and remarks on stickiness."
+  },
+  {
+   "number": "",
+   "title": "The fourth head of beta-N (Farah)",
+   "first_pdf_page": 126,
+   "last_pdf_page": 132,
+   "summary": "Trivial continuous maps on N* and related questions, ending with a conclusion, metamathematical remarks and references."
+  },
+  {
+   "number": "15",
+   "title": "Are stratifiable spaces M1? (Gruenhage)",
+   "first_pdf_page": 134,
+   "last_pdf_page": 142,
+   "summary": "Equivalent formulations of the question whether stratifiable spaces are M1, related classes, partial results and a possible counterexample via function spaces."
+  },
+  {
+   "number": "",
+   "title": "Perfect compacta and basis problems (Gruenhage, Moore)",
+   "first_pdf_page": 143,
+   "last_pdf_page": 150,
+   "summary": "Open questions on perfect compacta, uncountable spaces and basis problems, with a discussion of Woodin-type axioms and further reading."
+  },
+  {
+   "number": "17",
+   "title": "Selection problems for hyperspaces (Gutev, Nogura)",
+   "first_pdf_page": 151,
+   "last_pdf_page": 160,
+   "summary": "Continuous selections for Vietoris hyperspaces, weak selections and orderability, and selections and disconnectedness-like properties, with open questions."
+  },
+  {
+   "number": "18",
+   "title": "Efimov's problem",
+   "first_pdf_page": 161,
+   "last_pdf_page": 167,
+   "summary": "Attacks on Efimov's problem on compact spaces without convergent sequences, with counterexamples and remaining questions."
+  },
+  {
+   "number": "19",
+   "title": "Completely separable MAD families",
+   "first_pdf_page": 168,
+   "last_pdf_page": 173,
+   "summary": "The main problem on completely separable maximal almost disjoint families, its topological connection and behaviour in forcing extensions, with references."
+  },
+  {
+   "number": "20",
+   "title": "Good, splendid and Jakovlev spaces",
+   "first_pdf_page": 174,
+   "last_pdf_page": 180,
+   "summary": "Size questions for good and splendid spaces in the sense of Jakovlev, with open problems."
+  },
+  {
+   "number": "",
+   "title": "Homogeneous compacta (van Mill)",
+   "first_pdf_page": 181,
+   "last_pdf_page": 184,
+   "summary": "Open problems on continuous images, products and retracts of homogeneous compacta, with remarks."
+  },
+  {
+   "number": "22",
+   "title": "Compact spaces with hereditarily normal squares",
+   "first_pdf_page": 185,
+   "last_pdf_page": 188,
+   "summary": "A short paper on compact spaces whose squares are hereditarily normal, with its results and questions."
+  },
+  {
+   "number": "23",
+   "title": "The metrization problem for Frechet groups",
+   "first_pdf_page": 189,
+   "last_pdf_page": 194,
+   "summary": "Introduces the role of gaps and other convergence properties in the metrization question for Frechet groups and discusses a test model."
+  },
+  {
+   "number": "24",
+   "title": "Cech-Stone remainders of discrete spaces (Nyikos)",
+   "first_pdf_page": 195,
+   "last_pdf_page": 204,
+   "summary": "Consequences of Axiom Omega for remainders of discrete spaces, implications for omega-1 star, and open problems with notes on Problem 2."
+  },
+  {
+   "number": "",
+   "title": "First countable countably compact noncompact spaces (Nyikos)",
+   "first_pdf_page": 205,
+   "last_pdf_page": 212,
+   "summary": "A survey of first countable, countably compact, noncompact spaces, with the consistent constructions and the Kurepa-family theorem used against Problem 1 and its variants."
+  },
+  {
+   "number": "26",
+   "title": "Linearly Lindelof problems",
+   "first_pdf_page": 213,
+   "last_pdf_page": 219,
+   "summary": "The main problem on linearly Lindelof spaces, local compactness conditions and related open questions."
+  },
+  {
+   "number": "27",
+   "title": "Small Dowker spaces (Szeptycki)",
+   "first_pdf_page": 220,
+   "last_pdf_page": 226,
+   "summary": "Dowker's characterizations of normal spaces whose product with the unit interval is non-normal, Rudin's and Balogh's constructions, and small Dowker spaces with open problems."
+  },
+  {
+   "number": "28",
+   "title": "Reflection of topological properties to aleph-1",
+   "first_pdf_page": 227,
+   "last_pdf_page": 233,
+   "summary": "Reflection of topological properties down to aleph-1, with constructions and open problems, and the bibliography of the preceding chapter."
+  },
+  {
+   "number": "29",
+   "title": "The Scarborough-Stone problem (Vaughan)",
+   "first_pdf_page": 234,
+   "last_pdf_page": 241,
+   "summary": "Sequentially compact and countably compact products, the Ostaszewski and Franklin-Rajagopalan constructions, and the role of Martin's axiom and proper forcing."
+  },
+  {
+   "number": "30",
+   "title": "Questions in and out of context",
+   "first_pdf_page": 242,
+   "last_pdf_page": 245,
+   "summary": "A list of open questions, with the reference list at its end; the chunk record places a Bellamy section (tendril classes, thin spaces, Problems 24 to 26) on these pages."
+  },
+  {
+   "number": "31",
+   "title": "An update on the elusive fixed-point property (Hagopian)",
+   "first_pdf_page": 246,
+   "last_pdf_page": 260,
+   "summary": "A survey of the fixed-point property for continua, with its open questions and reference list."
+  },
+  {
+   "number": "32",
+   "title": "Hyperspaces of continua (Illanes)",
+   "first_pdf_page": 261,
+   "last_pdf_page": 269,
+   "summary": "Whitney and diameter maps, cones and products, means, the fixed-point property for hyperspaces and mappings between them, ending with open problems 49 to 53."
+  },
+  {
+   "number": "33",
+   "title": "Inverse limits and dynamical systems (Ingram)",
+   "first_pdf_page": 271,
+   "last_pdf_page": 283,
+   "summary": "Chainability, plane embeddings, inverse limits on [0,1], the property of Kelley and upper semi-continuous bonding maps, with open problems on attractors and shift maps."
+  },
+  {
+   "number": "34",
+   "title": "Indecomposable continua (Lewis)",
+   "first_pdf_page": 284,
+   "last_pdf_page": 298,
+   "summary": "Hereditary equivalence, homogeneity, epsilon-premaps, fixed points and maps of products for indecomposable continua, with open questions for non-metric continua."
+  },
+  {
+   "number": "35",
+   "title": "Open problems on dendroids",
+   "first_pdf_page": 299,
+   "last_pdf_page": 318,
+   "summary": "Problems on dendroids, mappings on dendrites and onto dendroids, hyperspaces, the property of Kelley, retractions, means, selections, smooth dendroids, planability and shore sets."
+  },
+  {
+   "number": "",
+   "title": "Nadler's problems on 1/2-homogeneous cones and hyperspaces",
+   "first_pdf_page": 319,
+   "last_pdf_page": 324,
+   "summary": "Problems on 1/2-homogeneous cones and 1/2-homogeneous hyperspaces of continua, with references."
+  },
+  {
+   "number": "37",
+   "title": "Thirty open problems in the theory of homogeneous continua (Prajs)",
+   "first_pdf_page": 325,
+   "last_pdf_page": 335,
+   "summary": "Preliminaries, fourteen miscellaneous problems and the filament-set questions for homogeneous continua, with references."
+  },
+  {
+   "number": "38",
+   "title": "Problems about the uniform structures of topological groups",
+   "first_pdf_page": 336,
+   "last_pdf_page": 343,
+   "summary": "The two versions of Itzkowitz's problem on uniform structures, the classes FSIN, SIN and ASIN, and related questions."
+  },
+  {
+   "number": "39",
+   "title": "On some special classes of continuous maps (Clementino, Hofmann)",
+   "first_pdf_page": 344,
+   "last_pdf_page": 353,
+   "summary": "Special morphisms of Top (triquotient, effective descent, local homeomorphism) and their analogues in related categories, with references."
+  },
+  {
+   "number": "40",
+   "title": "Dense subgroups of compact groups (Comfort)",
+   "first_pdf_page": 354,
+   "last_pdf_page": 365,
+   "summary": "Group topologies of pre-assigned type, topologies induced by groups of characters, extremal phenomena and miscellaneous questions."
+  },
+  {
+   "number": "41",
+   "title": "Selected topics from the structure theory of topological groups (Dikranjan, Shakhmatov)",
+   "first_pdf_page": 366,
+   "last_pdf_page": 383,
+   "summary": "Dimension theory of topological groups and the pseudocompact and countably compact group topologies on Abelian groups, with open questions and references."
+  },
+  {
+   "number": "42",
+   "title": "Chu duality and Bohr compactifications of locally compact groups",
+   "first_pdf_page": 384,
+   "last_pdf_page": 399,
+   "summary": "Recent results and open questions on Chu duality and Bohr compactifications for Abelian and non-Abelian groups, including Sidon and I0-sets."
+  },
+  {
+   "number": "43",
+   "title": "Topological transformation groups: selected topics (Megrelishvili)",
+   "first_pdf_page": 400,
+   "last_pdf_page": 414,
+   "summary": "Equivariant compactifications, universal G-spaces, free topological G-groups, Banach representations and dynamical versions of Eberlein and Radon-Nikodym compacta."
+  },
+  {
+   "number": "",
+   "title": "Large topological groups (Pestov)",
+   "first_pdf_page": 415,
+   "last_pdf_page": 426,
+   "summary": "Forty-plus annotated questions about large topological groups, including Urysohn-space isometry groups, extreme amenability and Levy groups."
+  },
+  {
+   "number": "",
+   "title": "Minimal flows (Basener, Parwani, Wiandt)",
+   "first_pdf_page": 427,
+   "last_pdf_page": 436,
+   "summary": "Minimal flows on 3-manifolds from suspensions, Anosov flows and robustly transitive diffeomorphisms, and asymptotic properties, with references."
+  },
+  {
+   "number": "46",
+   "title": "The dynamics of tiling spaces (Clark)",
+   "first_pdf_page": 437,
+   "last_pdf_page": 442,
+   "summary": "Mixing questions, tilings without finite local complexity, the Pisot conjecture and new directions."
+  },
+  {
+   "number": "47",
+   "title": "Open problems in complex dynamics and complex topology",
+   "first_pdf_page": 443,
+   "last_pdf_page": 452,
+   "summary": "Cantor bouquets and indecomposable continua in the complex exponential family, with open problems in complex dynamics."
+  },
+  {
+   "number": "",
+   "title": "Topology and dynamics of flows (Sullivan)",
+   "first_pdf_page": 453,
+   "last_pdf_page": 464,
+   "summary": "Smale flows, templates for basic sets, twist-wise flow equivalence, realization problems and Bonatti's geometric type, with references."
+  },
+  {
+   "number": "49",
+   "title": "Computational topology (Blackmore, Peters)",
+   "first_pdf_page": 465,
+   "last_pdf_page": 517,
+   "summary": "A long survey of computational topology: history, the role of tolerances, computational differential topology, decidability questions, surface reconstruction, finite T0 approximation and a 1999 workshop summary."
+  },
+  {
+   "number": "50",
+   "title": "Non-smooth analysis, optimisation theory and Banach space theory (Borwein, Moors)",
+   "first_pdf_page": 518,
+   "last_pdf_page": 528,
+   "summary": "Weak Asplund spaces, the Bishop-Phelps problem, biorthogonal sequences and support points, and separate versus joint continuity of functions."
+  },
+  {
+   "number": "51",
+   "title": "Topological structures of ordinary differential equations",
+   "first_pdf_page": 529,
+   "last_pdf_page": 533,
+   "summary": "Topological questions about the solution sets and graphs of ordinary differential equations, with references."
+  },
+  {
+   "number": "52",
+   "title": "The interplay between compact spaces and the Banach spaces of their continuous functions (Koszmider)",
+   "first_pdf_page": 534,
+   "last_pdf_page": 547,
+   "summary": "Subspaces, quotients and complemented subspaces of C(K) spaces for nonseparable compacta, with open problems."
+  },
+  {
+   "number": "53",
+   "title": "Tightness and t-equivalence (Okunev)",
+   "first_pdf_page": 548,
+   "last_pdf_page": 551,
+   "summary": "Tightness of function spaces and t-equivalence, with a set of open problems."
+  },
+  {
+   "number": "54",
+   "title": "Topological problems in nonlinear and functional analysis",
+   "first_pdf_page": 552,
+   "last_pdf_page": 560,
+   "summary": "Problems from nonlinear and functional analysis with topological content, ending with its reference list."
+  },
+  {
+   "number": "55",
+   "title": "Twenty questions on metacompactness in function spaces (Tkachuk)",
+   "first_pdf_page": 561,
+   "last_pdf_page": 564,
+   "summary": "Twenty open questions on metacompactness of C_p(X) for general and compact X, with references."
+  },
+  {
+   "number": "56",
+   "title": "Open problems in infinite-dimensional topology (Banakh, Cauty, Zarichnyi)",
+   "first_pdf_page": 565,
+   "last_pdf_page": 588,
+   "summary": "Problems on topological characterizations of infinite-dimensional spaces, ANRs, Banach space methods, dimension theory and homological methods, restricted to separable metrizable spaces."
+  },
+  {
+   "number": "57",
+   "title": "Classical dimension theory (Chatyrko)",
+   "first_pdf_page": 589,
+   "last_pdf_page": 600,
+   "summary": "Introduction to classical dimension theory with compactifications, infinite-dimensional and transfinite dimensions, compactness degrees and references."
+  },
+  {
+   "number": "58",
+   "title": "Questions on weakly infinite-dimensional spaces (Fedorchuk)",
+   "first_pdf_page": 601,
+   "last_pdf_page": 609,
+   "summary": "Definitions and questions on weakly infinite-dimensional spaces, Ind_m and their behaviour under maps, products and subsets."
+  },
+  {
+   "number": "59",
+   "title": "Some problems in the dimension theory of compacta (Pasynkov)",
+   "first_pdf_page": 610,
+   "last_pdf_page": 615,
+   "summary": "Problems on the coincidence and noncoincidence of dim, ind and Ind for compacta and on dimensional properties of products."
+  },
+  {
+   "number": "",
+   "title": "Ramsey theory and functors in compact Hausdorff spaces (Banakh et al.)",
+   "first_pdf_page": 616,
+   "last_pdf_page": 628,
+   "summary": "Problems in Ramsey theory for compact spaces and questions on normal functors in the category of compact Hausdorff spaces, with references."
+  },
+  {
+   "number": "61",
+   "title": "Problems from the Bizerte-Sfax-Tunis seminar",
+   "first_pdf_page": 629,
+   "last_pdf_page": 634,
+   "summary": "Problems on spectral spaces, the space of leaves and dynamics of groups of homeomorphisms."
+  },
+  {
+   "number": "62",
+   "title": "Cantor set problems (Garity, Repovs)",
+   "first_pdf_page": 635,
+   "last_pdf_page": 638,
+   "summary": "Wild Cantor sets in Euclidean space: embedding types, genus and fifteen questions, with references."
+  },
+  {
+   "number": "63",
+   "title": "Problems from the Galway Topology Colloquium",
+   "first_pdf_page": 639,
+   "last_pdf_page": 650,
+   "summary": "Universals and embedding orderings among topological spaces, questions on countable paracompactness, and a section on abstract dynamical systems."
+  },
+  {
+   "number": "64",
+   "title": "The lattice of quasi-uniformities",
+   "first_pdf_page": 651,
+   "last_pdf_page": 656,
+   "summary": "Adjacent quasi-uniformities and complements in the lattice of quasi-uniformities, with questions and references."
+  },
+  {
+   "number": "65",
+   "title": "Topology in North Bay: problems in continuum theory, dimension theory and selections",
+   "first_pdf_page": 657,
+   "last_pdf_page": 668,
+   "summary": "Problems on extension dimension, universal spaces, selections and the C-property, parametrization of the disjoint n-disks property and locally connected continua."
+  },
+  {
+   "number": "66",
+   "title": "Moscow questions on topological algebra (Kozlov, Reznichenko, Sipacheva)",
+   "first_pdf_page": 671,
+   "last_pdf_page": 683,
+   "summary": "Open questions on topological groups for separable metrizable spaces, including dimensions of metrizable groups, free groups and values of metrics."
+  },
+  {
+   "number": "67",
+   "title": "Some problems from George Mason University (Kulesza, Levy, Matveev)",
+   "first_pdf_page": 687,
+   "last_pdf_page": 690,
+   "summary": "Problems in dimension theory of separable and non-separable metric spaces and a question about weak P-points."
+  },
+  {
+   "number": "68",
+   "title": "Lin's chapter (title not given in the chunk digest)",
+   "first_pdf_page": 691,
+   "last_pdf_page": 695,
+   "summary": "A Hausdorff, continuous-onto setting for problems in the Lin chapter, ending with its reference list."
+  },
+  {
+   "number": "69",
+   "title": "Problems from the Madrid Department of Geometry and Topology (Sanjurjo)",
+   "first_pdf_page": 697,
+   "last_pdf_page": 701,
+   "summary": "Open problems on attractor shape, planar sets and related geometric topology, with references."
+  },
+  {
+   "number": "70",
+   "title": "Cardinal sequences and universal spaces",
+   "first_pdf_page": 702,
+   "last_pdf_page": 706,
+   "summary": "Cardinal sequences of locally compact scattered T2 spaces and universal spaces, with questions under GCH and beyond, and references."
+  },
+  {
+   "number": "",
+   "title": "List of contributors",
+   "first_pdf_page": 707,
+   "last_pdf_page": 708,
+   "summary": "The contributor list, with the section numbers where each contributor's work appears."
+  },
+  {
+   "number": "",
+   "title": "Subject index",
+   "first_pdf_page": 709,
+   "last_pdf_page": 721,
+   "summary": "The alphabetical subject index of the book, from Ramsey theory to zero-dimensional spaces, with printed page references."
+  }
+ ],
+ "conventions": [
+  "Chapter 1 (Bennett and Lutzer): a GO-space is a linearly ordered set with a Hausdorff topology having a base of order-convex sets; R, P and Q denote the real, irrational and rational numbers.",
+  "Chapter 2 (star-covering properties): all spaces are Tychonoff unless a weaker separation axiom is indicated.",
+  "Georgiou et al. chapter: compact means every open cover has a finite subcover, as stated in the chapter's own convention.",
+  "Liu and Tanaka chapter: all spaces are regular T1 and maps are continuous surjections.",
+  "Ohta and Yamazaki chapter: a space means a completely regular T1-space.",
+  "L-Sigma(kappa) chapter: all spaces are Tychonoff (completely regular Hausdorff); terminology follows Engelking.",
+  "Resolvability chapter (Pearl): all spaces considered contain more than one point.",
+  "Scheepers chapter: strategy means perfect information strategy; A proper subset of B is written with the symbol for proper inclusion, with A subseteq B allowing equality; point-picking game spaces are T3 without isolated points.",
+  "Tsaban chapter: a cover of X is nontrivial, i.e. does not contain X as an element; M denotes the meager ideal.",
+  "D-space article (Eisworth): all spaces are at least regular.",
+  "Gruenhage and Moore chapter: questions marked with an asterisk are stated in the form Does (*) imply ...",
+  "Gutev and Nogura chapter: all spaces are infinite and at least Hausdorff; the hyperspace carries the relative Vietoris topology.",
+  "Efimov chapter: convergent sequences are nontrivial; in quoting Alexandroff and Urysohn, compact means countably compact and bicompact means compact.",
+  "Good, splendid and Jakovlev chapter: all spaces are Tychonoff.",
+  "Compact-spaces-with-hereditarily-normal-squares article: all spaces are regular.",
+  "Metrization of Frechet groups article: all spaces are Hausdorff.",
+  "Nyikos (Cech-Stone remainders): AC is assumed except where stated; lower-case Gothic letters denote small uncountable cardinals; the author writes Cech-Stone.",
+  "Hagopian chapter: a continuum is a nondegenerate compact connected metric space.",
+  "Illanes chapter: a continuum is a compact connected metric space with more than one point; the hyperspace carries the Hausdorff metric.",
+  "Ingram chapter: a continuum is a compact connected subset of a metric space; a mapping is a continuous function; chainable is equivalent to arc-like.",
+  "Lewis chapter: a continuum is a compact connected metric space, with a non-metric continuum treated in a late discussion.",
+  "Prajs chapter: a continuum is a compact connected nonempty metric space.",
+  "Itzkowitz-problem chapter: the class SIN consists of Hausdorff balanced topological groups; 'the main problem' is the bounded version.",
+  "Clementino and Hofmann chapter: a proper map is a closed map with compact fibres.",
+  "Comfort chapter and Dikranjan-Shakhmatov chapter: all topological groups are Hausdorff, and the T0 separation property is required; a prefix A in a class symbol indicates an Abelian hypothesis.",
+  "Chapter 52 (Koszmider): compact spaces K are always Hausdorff and infinite.",
+  "Chapter 56 (Banakh, Cauty, Zarichnyi): restricted to separable metrizable spaces.",
+  "Chapter 57 (Chatyrko): all spaces considered are regular T1.",
+  "Chapter 55 (Tkachuk): all spaces are Tychonoff.",
+  "Bizerte-Sfax-Tunis chapter: Comp denotes the category of compact Hausdorff spaces.",
+  "Galway chapter: unless separation axioms are specified, universals are taken for Tychonoff-type conditions as the chapter states.",
+  "North Bay chapter: the dimension-theory section uses metrizable separable spaces; the continuum-theory part uses compact connected Hausdorff continua.",
+  "Moscow chapter (Kozlov, Reznichenko, Sipacheva): all spaces are separable and metrizable in the section concerned.",
+  "Lin chapter: all spaces are Hausdorff and maps are continuous onto.",
+  "Cardinal sequences chapter: LCS abbreviates locally compact scattered T2 space; parts assume GCH."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "A GO-space is a linearly ordered set with a Hausdorff topology having a base of order-convex sets; a LOTS has the usual open interval topology of its order."
+  },
+  {
+   "pdf_page": 3,
+   "text": "The symbols R, P and Q denote the real, irrational and rational numbers respectively."
+  },
+  {
+   "pdf_page": 8,
+   "text": "All spaces are assumed to be Tychonoff unless a weaker axiom of separation is indicated."
+  },
+  {
+   "pdf_page": 15,
+   "text": "By a compact space is meant a space in which each open cover has a finite subcover; by a locally compact space is meant one in which each point has an open neighbourhood with compact closure. No separation axiom is assumed in these definitions."
+  },
+  {
+   "pdf_page": 21,
+   "text": "All spaces are regular T1-spaces, and maps are continuous surjections."
+  },
+  {
+   "pdf_page": 27,
+   "text": "For a topological group G, G contains a closed copy of S_omega if and only if it contains a closed copy of S_2 (stated as a parenthetical fact in the text)."
+  },
+  {
+   "pdf_page": 33,
+   "text": "By a space we mean a completely regular T1-space."
+  },
+  {
+   "pdf_page": 33,
+   "text": "General terminology and notation will be used as in [6]."
+  },
+  {
+   "pdf_page": 33,
+   "text": "For undefined terms on generalized metric spaces, see [9]."
+  },
+  {
+   "pdf_page": 44,
+   "text": "All spaces are assumed to be Tychonoff (= completely regular Hausdorff)."
+  },
+  {
+   "pdf_page": 44,
+   "text": "Terminology and notation follow Engelking's General topology, as cited in the reference list."
+  },
+  {
+   "pdf_page": 48,
+   "text": "All considered spaces contain more than one point."
+  },
+  {
+   "pdf_page": 57,
+   "text": "The symbol A ⊂ B denotes proper inclusion, while A ⊆ B allows equality."
+  },
+  {
+   "pdf_page": 58,
+   "text": "By convention, 'strategy' means 'perfect information strategy'; other strategy types are given explicit names."
+  },
+  {
+   "pdf_page": 59,
+   "text": "For the Berner-Juhász-style point-picking games, all spaces are assumed to be T3 and to have no isolated points."
+  },
+  {
+   "pdf_page": 63,
+   "text": "Fix a topological space X and a non-isolated point x in X (standing assumption for the π-network and game discussion)."
+  },
+  {
+   "pdf_page": 64,
+   "text": "Assume that we are working with a space X which is locally compact, non-compact and Hausdorff (standing assumption for the Gruenhage discussion of the metalindelöf case)."
+  },
+  {
+   "pdf_page": 65,
+   "text": "We may assume that x is not an isolated point in X, and that TWO never chooses x_n = x (in the clustering game G_cl({x}, X))."
+  },
+  {
+   "pdf_page": 70,
+   "text": "We now assume that all spaces are Lindelöf, and have no isolated points (for Section 4.1)."
+  },
+  {
+   "pdf_page": 86,
+   "text": "By cover of X we mean a nontrivial one, i.e., such that X itself is not a member of the cover."
+  },
+  {
+   "pdf_page": 87,
+   "text": "We will restrict attention to its part dealing with sets of real numbers."
+  },
+  {
+   "pdf_page": 87,
+   "text": "Footnote: this includes separable zero-dimensional metric spaces, since such spaces are homeomorphic to subsets of the irrational numbers."
+  },
+  {
+   "pdf_page": 88,
+   "text": "Since we are dealing with sets of reals, we may assume that all open covers we consider are countable."
+  },
+  {
+   "pdf_page": 89,
+   "text": "M denotes the ideal of meager sets of reals."
+  },
+  {
+   "pdf_page": 93,
+   "text": "By a cover of X is meant one not containing X as an element."
+  },
+  {
+   "pdf_page": 96,
+   "text": "In the current section, when Π(A_x, B_x) is written without specifying x, it means (for all x) Π(A_x, B_x)."
+  },
+  {
+   "pdf_page": 96,
+   "text": "In the remainder of this section, X denotes a subset of R \\ Q."
+  },
+  {
+   "pdf_page": 98,
+   "text": "Unless otherwise indicated, all problems in the remainder of the section concern subgroups of Z^N."
+  },
+  {
+   "pdf_page": 120,
+   "text": "All spaces under consideration in the D-space article are assumed to be at least regular (footnote 1)."
+  },
+  {
+   "pdf_page": 126,
+   "text": "For the rest of the βN article all maps are continuous."
+  },
+  {
+   "pdf_page": 143,
+   "text": "Questions marked (∗) are stated in the form 'Does (∗) imply ...', since (∗) is taken as the optimal hypothesis; such questions reduce to spaces of size and weight at most ℵ1."
+  },
+  {
+   "pdf_page": 147,
+   "text": "It is often possible to assume without loss of generality that the weight and possibly the cardinality of the space is at most ℵ1."
+  },
+  {
+   "pdf_page": 151,
+   "text": "In the sequel, all spaces are assumed to be infinite and at least Hausdorff."
+  },
+  {
+   "pdf_page": 151,
+   "text": "Any subset D of F(X) carries the relative Vietoris topology as a subspace of the hyperspace F(X)."
+  },
+  {
+   "pdf_page": 161,
+   "text": "For the rest of the note all convergent sequences are assumed to be nontrivial."
+  },
+  {
+   "pdf_page": 161,
+   "text": "In quoting the memoir of Alexandroff and Urysohn, 'compact' means countably compact and 'bicompact' means compact Hausdorff."
+  },
+  {
+   "pdf_page": 178,
+   "text": "All spaces under discussion are Tychonoff."
+  },
+  {
+   "pdf_page": 185,
+   "text": "In this article, all spaces are assumed to be regular."
+  },
+  {
+   "pdf_page": 189,
+   "text": "All spaces in this article are assumed to be Hausdorff."
+  },
+  {
+   "pdf_page": 195,
+   "text": "The author writes Čech–Stone rather than Stone–Čech, for the historical reasons he gives."
+  },
+  {
+   "pdf_page": 196,
+   "text": "AC is assumed throughout except where explicitly stated otherwise.",
+   "quote": "We assume AC except where explicitly stated otherwise."
+  },
+  {
+   "pdf_page": 196,
+   "text": "Lower-case Gothic letters denote small uncountable cardinals."
+  },
+  {
+   "pdf_page": 197,
+   "text": "Without AC, topological statements about ω* are translated through the correspondence between open sets and ideals, and between clopen sets and principal ideals."
+  },
+  {
+   "pdf_page": 198,
+   "text": "The small-cardinal notation is extended with q, written with subscripts q0 and q1 for two rival definitions of the Q-set cardinal."
+  },
+  {
+   "pdf_page": 205,
+   "text": "After the opening paragraph of the second article, space means T2 space."
+  },
+  {
+   "pdf_page": 209,
+   "text": "For convenience the expressions amenable and fine are adopted temporarily for the definitions given in this section."
+  },
+  {
+   "pdf_page": 213,
+   "text": "By increasing, a cover {U_alpha : alpha < kappa} is meant to satisfy U_alpha is a subset of U_beta whenever alpha < beta < kappa."
+  },
+  {
+   "pdf_page": 215,
+   "text": "In the context of locally compact Hausdorff spaces, Axiom P can be applied to the ideal of countable subsets of X with compact closure."
+  },
+  {
+   "pdf_page": 216,
+   "text": "In the definition of [kappa, lambda]-linearly Lindelöf spaces, kappa < lambda are infinite cardinals."
+  },
+  {
+   "pdf_page": 220,
+   "text": "A small Dowker space means any Dowker space with some small local or global cardinal invariant; here small is usually interpreted as countable, aleph-1, or at most the continuum."
+  },
+  {
+   "pdf_page": 234,
+   "text": "We assume all spaces are Hausdorff."
+  },
+  {
+   "pdf_page": 235,
+   "text": "The notions of T-set and T_kappa-set are considered only in the space omega*."
+  },
+  {
+   "pdf_page": 244,
+   "text": "Problem 14 assumes complete regularity or normality of the space."
+  },
+  {
+   "pdf_page": 246,
+   "text": "A continuum is a nondegenerate compact connected metric space."
+  },
+  {
+   "pdf_page": 261,
+   "text": "A continuum is a compact, connected metric space with more than one point."
+  },
+  {
+   "pdf_page": 261,
+   "text": "Throughout the paper X denotes a continuum."
+  },
+  {
+   "pdf_page": 261,
+   "text": "The hyperspace 2^X is equipped with the Hausdorff metric H."
+  },
+  {
+   "pdf_page": 261,
+   "text": "Concepts not defined in the paper are taken as in the cited monograph [30]."
+  },
+  {
+   "pdf_page": 271,
+   "text": "A continuum means a compact, connected subset of a metric space."
+  },
+  {
+   "pdf_page": 271,
+   "text": "A mapping means a continuous function."
+  },
+  {
+   "pdf_page": 271,
+   "text": "Boldface characters denote sequences of spaces, maps or points, and lim f denotes the inverse limit of the inverse sequence with bonding maps f."
+  },
+  {
+   "pdf_page": 284,
+   "text": "Except for discussion near the end of the article, a continuum is a compact connected metric space."
+  },
+  {
+   "pdf_page": 284,
+   "text": "In discussion near the end of the article, a non-metric continuum is a compact connected nonmetrizable Hausdorff space."
+  },
+  {
+   "pdf_page": 286,
+   "text": "Usual homogeneity means homogeneity with respect to homeomorphisms."
+  },
+  {
+   "pdf_page": 290,
+   "text": "The term chainable is used throughout, and it is equivalent to arc-like."
+  },
+  {
+   "pdf_page": 299,
+   "text": "A continuum is a compact, connected, metric space."
+  },
+  {
+   "pdf_page": 306,
+   "text": "The hyperspace 2^X of a continuum is considered with the Hausdorff metric H."
+  },
+  {
+   "pdf_page": 316,
+   "text": "A compactum is a nonempty compact metric space, and a continuum is a connected compactum."
+  },
+  {
+   "pdf_page": 316,
+   "text": "Standard continuum-theory notation and terminology is used, as in the cited texts, and non-standard notation is introduced where it occurs."
+  },
+  {
+   "pdf_page": 319,
+   "text": "Cone(X) denotes the cone over a compactum X, and vX its vertex."
+  },
+  {
+   "pdf_page": 322,
+   "text": "For a continuum X with metric d, the hyperspace C(X) is the space of all subcontinua of X with the Hausdorff metric."
+  },
+  {
+   "pdf_page": 326,
+   "text": "A continuum is a compact, connected, nonempty metric space."
+  },
+  {
+   "pdf_page": 326,
+   "text": "C(X) denotes the hyperspace of all subcontinua of X under the Hausdorff metric."
+  },
+  {
+   "pdf_page": 329,
+   "text": "The trivial decomposition of X into singletons (the {p}-components) is usually ignored."
+  },
+  {
+   "pdf_page": 336,
+   "text": "The class [SIN] is taken to consist of Hausdorff balanced topological groups."
+  },
+  {
+   "pdf_page": 336,
+   "text": "'The main problem' denotes the bounded version of Itzkowitz's problem, that is Question 2, whether [FSIN] = [SIN]."
+  },
+  {
+   "pdf_page": 338,
+   "text": "From this point only the bounded version of Itzkowitz's problem is considered; most problems are understood to have an unbounded version."
+  },
+  {
+   "pdf_page": 344,
+   "text": "By proper map is meant a closed map with compact fibres."
+  },
+  {
+   "pdf_page": 348,
+   "text": "For a map f, the ultrafilter image U f(x) is written f[x]."
+  },
+  {
+   "pdf_page": 350,
+   "text": "The word same is used with two meanings: characteristic categorical properties of morphisms, or topological categories with convergence-type descriptions."
+  },
+  {
+   "pdf_page": 354,
+   "text": "Each element of TG is an infinite topological group satisfying T0, hence a Tychonoff space."
+  },
+  {
+   "pdf_page": 354,
+   "text": "The prefix A in a class symbol indicates an Abelian hypothesis."
+  },
+  {
+   "pdf_page": 354,
+   "text": "X =top Y denotes homeomorphism and G =alg H denotes algebraic isomorphism."
+  },
+  {
+   "pdf_page": 355,
+   "text": "A Problem is open-ended, while a Question is narrow in scope and expects a yes or no answer, which may depend on the axiom system."
+  },
+  {
+   "pdf_page": 356,
+   "text": "The T0 separation property is required throughout the article, so that the topologies T_A are T0."
+  },
+  {
+   "pdf_page": 356,
+   "text": "The symbols H(G), S(G) and the hat notation are well defined for any group but are typically useful only when G is Abelian."
+  },
+  {
+   "pdf_page": 366,
+   "text": "All topological groups considered in this chapter are assumed to be Hausdorff."
+  },
+  {
+   "pdf_page": 366,
+   "text": "Section 1 and 2 of the chapter use C for the Abelian groups admitting a countably compact group topology and P for those admitting a pseudocompact group topology."
+  },
+  {
+   "pdf_page": 368,
+   "text": "Let G be an Abelian group; r(G) denotes the free rank of G."
+  },
+  {
+   "pdf_page": 371,
+   "text": "Z_m denotes the cyclic group Z/mZ."
+  },
+  {
+   "pdf_page": 375,
+   "text": "From this point on only Abelian groups are considered, and Z_G = M_G = P_G is denoted T_G."
+  },
+  {
+   "pdf_page": 387,
+   "text": "Van Douwen's work on maximal precompact (Bohr-type) group topologies is carried out under a standing abelian hypothesis."
+  },
+  {
+   "pdf_page": 400,
+   "text": "In this paper all topological spaces are Tychonoff."
+  },
+  {
+   "pdf_page": 400,
+   "text": "A transitive action in this paper means an action with a single orbit."
+  },
+  {
+   "pdf_page": 407,
+   "text": "K denotes a well behaved subclass of the class Ban of all Banach spaces; Hilb, Ref and Asp are the classes of Hilbert, reflexive and Asplund spaces."
+  },
+  {
+   "pdf_page": 407,
+   "text": "Hilbert representable groups are also called unitarily representable."
+  },
+  {
+   "pdf_page": 427,
+   "text": "In this paper, a flow means a continuous flow and discrete flows will be referred to as maps, homeomorphisms, and diffeomorphisms."
+  },
+  {
+   "pdf_page": 427,
+   "text": "A topological dynamical system is a continuous group action phi: X x T -> X, where T is a group and X is a compact Hausdorff space."
+  },
+  {
+   "pdf_page": 428,
+   "text": "The choice of topics is subjective, and the article ignores the analogous questions for minimal homeomorphisms and minimal actions of other non-compact Lie groups."
+  },
+  {
+   "pdf_page": 443,
+   "text": "For simplicity, the parameter λ of the complex exponential family is chosen for the most part to be real and positive."
+  },
+  {
+   "pdf_page": 443,
+   "text": "The survey restricts attention to the complex exponential function and one particular family of rational maps."
+  },
+  {
+   "pdf_page": 453,
+   "text": "M is a compact connected Riemannian manifold without boundary, with a flow being a smooth map M × R → M."
+  },
+  {
+   "pdf_page": 453,
+   "text": "Much of what is described for flows carries over, with suitable modifications, to diffeomorphisms."
+  },
+  {
+   "pdf_page": 469,
+   "text": "In Section 3.2, regular closed sets are subsets of R^3 and are assumed compact; surfaces and curves are assumed to be compact 2-manifolds and 1-manifolds; neighbourhoods are open subsets of R^3."
+  },
+  {
+   "pdf_page": 474,
+   "text": "Throughout Section 3.2.4 a box is a rectangular closed parallelepiped in R^3 with positive volume whose edges are parallel to the coordinate axes; F is a nonempty compact connected 2-manifold without boundary."
+  },
+  {
+   "pdf_page": 480,
+   "text": "An ambient Euclidean space R^N and an order of differentiability k with 0 <= k <= infinity are fixed for the geometric objects under discussion."
+  },
+  {
+   "pdf_page": 480,
+   "text": "Most attention is directed to cases where k is at least 1, since the paper concentrates on objects with differential structure."
+  },
+  {
+   "pdf_page": 481,
+   "text": "When the ambient space and differentiability class are fixed, the subscript and superscript are omitted from the isomorphism notation."
+  },
+  {
+   "pdf_page": 481,
+   "text": "Objects and morphisms are both referred to as members of the category, an acknowledged abuse of notation."
+  },
+  {
+   "pdf_page": 487,
+   "text": "The discussion of decidability begins with compact submanifolds and submanifolds-with-boundary with 1 <= k."
+  },
+  {
+   "pdf_page": 489,
+   "text": "Every problem of providing a proof implicitly includes the option of finding a counterexample instead."
+  },
+  {
+   "pdf_page": 490,
+   "text": "For Euclidean spaces of dimension four and higher the discussion concentrates mainly on TOP-decidability, which is associated with the simplified identification and classification problem, rather than on CDTk decidability."
+  },
+  {
+   "pdf_page": 529,
+   "text": "For equations with a continuous right-hand side the definition gives only continuously derivable solutions; under Caratheodory conditions it gives Caratheodory solutions."
+  },
+  {
+   "pdf_page": 529,
+   "text": "The distance between two solutions is the Hausdorff distance between their graphs; domains of functions are not fixed in advance."
+  },
+  {
+   "pdf_page": 534,
+   "text": "Compact spaces K are always Hausdorff and infinite."
+  },
+  {
+   "pdf_page": 534,
+   "text": "A C(K) means a Banach space of the form C(K) for some compact K."
+  },
+  {
+   "pdf_page": 534,
+   "text": "An isomorphism between Banach spaces is a linear isomorphism which is continuous."
+  },
+  {
+   "pdf_page": 536,
+   "text": "Letters µ, ν, λ denote elements of the dual of K (as a Banach space), identified with the Banach space M(K) of Radon measures on K with the variation norm."
+  },
+  {
+   "pdf_page": 537,
+   "text": "The article is mainly interested in nonseparable C(K)s; the separable case is treated elsewhere."
+  },
+  {
+   "pdf_page": 548,
+   "text": "All spaces in the Okunev chapter are assumed to be Tychonoff (completely regular Hausdorff)."
+  },
+  {
+   "pdf_page": 548,
+   "text": "Terminology and notation follow Engelking's General Topology, except that the tightness of X is written t(X)."
+  },
+  {
+   "pdf_page": 553,
+   "text": "The inner product on R^n is written <·,·>."
+  },
+  {
+   "pdf_page": 555,
+   "text": "The spaces C0(X,E) and C0(X) are considered with the sup-norm."
+  },
+  {
+   "pdf_page": 561,
+   "text": "All spaces are assumed to be Tychonoff."
+  },
+  {
+   "pdf_page": 565,
+   "text": "The chapter restricts itself to separable and metrizable spaces."
+  },
+  {
+   "pdf_page": 575,
+   "text": "In Section 6, a Banach space means an infinite-dimensional Banach space with separable dual, for the rest of that section."
+  },
+  {
+   "pdf_page": 589,
+   "text": "All spaces considered are assumed to be regular T1."
+  },
+  {
+   "pdf_page": 595,
+   "text": "All spaces considered here are SM (the abbreviation is not expanded in this chunk)."
+  },
+  {
+   "pdf_page": 598,
+   "text": "All spaces considered here are SM (the abbreviation is not expanded in this chunk)."
+  },
+  {
+   "pdf_page": 610,
+   "text": "All topological spaces considered in this paper are assumed to be Tychonoff and called simply spaces; by maps we mean continuous maps of topological spaces."
+  },
+  {
+   "pdf_page": 619,
+   "text": "All topological spaces in this section are assumed to be Hausdorff, see [5, 6] for undefined notions used below."
+  },
+  {
+   "pdf_page": 623,
+   "text": "Comp denotes the category of compact Hausdorff spaces and continuous maps; in the sequel all functors are covariant endofunctors in Comp."
+  },
+  {
+   "pdf_page": 623,
+   "text": "If a functor F preserves embeddings, the space F(A) for a closed subspace A is always identified with a subspace of F(X) along the embedding."
+  },
+  {
+   "pdf_page": 626,
+   "text": "In the sequel F is a normal functor of finite degree that preserves the class of compact metrizable ANR-spaces."
+  },
+  {
+   "pdf_page": 629,
+   "text": "Spec(R) denotes the set of prime ideals of a commutative ring R with identity."
+  },
+  {
+   "pdf_page": 640,
+   "text": "Unless separation axioms are specified, continuous function universals and zero-set universals are studied for Tychonoff underlying and parametrising spaces; for the other types of universal, the spaces are regular and Hausdorff."
+  },
+  {
+   "pdf_page": 640,
+   "text": "Any property not defined in the section on universals is taken from reference [6]."
+  },
+  {
+   "pdf_page": 651,
+   "text": "As usual, the empty join and the empty meet in the lattice (q(X), ⊆) are I and D respectively (the symbols are partly garbled in the extraction)."
+  },
+  {
+   "pdf_page": 657,
+   "text": "All spaces in this section (Section 2, on dimension theory) are assumed to be metrizable and separable, if not stated otherwise."
+  },
+  {
+   "pdf_page": 661,
+   "text": "All spaces in this section are supposed to be paracompact and all maps continuous."
+  },
+  {
+   "pdf_page": 663,
+   "text": "In this section, unless stated otherwise, all spaces are Tychonoff."
+  },
+  {
+   "pdf_page": 664,
+   "text": "By a continuum, we mean a compact connected Hausdorff space."
+  },
+  {
+   "pdf_page": 682,
+   "text": "In this section, all spaces are assumed to be separable and metrizable."
+  },
+  {
+   "pdf_page": 687,
+   "text": "Unless otherwise stated, all spaces are assumed to be Tychonoff (in the Kulesza, Levy and Matveev chapter)."
+  },
+  {
+   "pdf_page": 691,
+   "text": "All spaces are Hausdorff, and maps are continuous and onto (in Lin's chapter)."
+  },
+  {
+   "pdf_page": 702,
+   "text": "LCS is short for locally compact scattered T2 space; the cardinal sequence discussion concerns scattered T2 spaces."
+  },
+  {
+   "pdf_page": 704,
+   "text": "The discussion up to this point assumes GCH; the questions that follow ask what can be said when 2^omega > omega1."
+  }
+ ],
+ "topics": [
+  "generalized ordered spaces",
+  "star-covering properties",
+  "extension of real-valued functions",
+  "generalized metric spaces",
+  "resolvability",
+  "topological games and Ramsey theory",
+  "selection principles",
+  "set-theoretic topology",
+  "continua and hyperspaces",
+  "dendroids and indecomposable continua",
+  "topological groups",
+  "dynamical systems and tiling spaces",
+  "dimension theory",
+  "Banach spaces of continuous functions",
+  "function spaces and metacompactness",
+  "Cech-Stone remainders"
+ ],
+ "caveats": [
+  "The outline does not give the book's printed table of contents (the front pages supplied are only the title and preface), so the part boundaries are reconstructed from the chunk-level headings and summaries; the exact end pages of several parts (for example around PDF 160, 264, 283, 318, 452 and 588) are inferred from the next part's start.",
+  "Printed chapter numbers are missing from the outline for several parts (for example Georgiou et al., Tsaban, Hrusak-Moore, the thin-tall article, Dow, Eisworth, Farah, Nadler, van Mill, the Lin chapter, Pestov and the Ramsey-theory article), so their numbers are left blank.",
+  "The outline shows inconsistent section numbering at PDF 15 (the Georgiou et al. chapter's first section is labelled 2), so that chapter's number is unresolved.",
+  "The printed page numbers drift relative to PDF page indices through the volume (for example PDF 718 carries printed page 760); citations should use the PDF page numbers.",
+  "Several chunk records are marked partial, with OCR artefacts: ligatures and special letters are garbled (for example 'ﬁ', 'Arhangel skiı̆'), and marginal question-number tokens such as '1-2?' are mixed into the text on PDF 3 to 6 and elsewhere.",
+  "The chunk record for the Lin chapter (PDF 691 to 695) does not give its title, and the chunk record for the Ramsey-theory article (PDF 616 to 628) does not give its number or author; both attributions are inferred from the surrounding chunks.",
+  "The chunk record for the final contributors and index pages (PDF 707 to 721) is marked partial, and the index is only partly covered by the chunk records, so index entries may be missed.",
+  "The chunk record for the chapter on the Scarborough-Stone problem and Questions in and out of context (PDF 242 to 245) attributes the last pages to a Bellamy section, and the author of the 'Questions in and out of context' part is not stated in the digest.",
+  "The abbreviation SM used in the Chatyrko and Fedorchuk chunk records is not expanded in the text supplied, so the convention for those chapters cannot be fully stated.",
+  "Chunk coverage is complete for PDF 1 to 721, but the digests for several chunks are short (partial), so the details of some surveys are taken from headings only."
+ ],
+ "notes": "Front matter (PDF pages 1-2) gives the title, editor and preface only; no table of contents appears in the pages supplied. The first article, 'Selected ordered space problems' by Harold Bennett and David Lutzer, starts on PDF page 3. Publisher is taken from the copyright line, not from a title page. No known-sources.txt entry matches (the 1990 volume is a different work).",
+ "item_counts": {
+  "axiom": 20,
+  "construction": 87,
+  "corollary": 39,
+  "definition": 1229,
+  "example": 378,
+  "exercise": 1,
+  "lemma": 12,
+  "notation": 78,
+  "other": 673,
+  "problem": 1614,
+  "proposition": 81,
+  "remark": 217,
+  "table": 9,
+  "theorem": 1329
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 2,
+   "printed_page": "v"
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Selected ordered space problems",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "A few of our favorite things",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Problems on star-covering properties",
+   "pdf_page": 8,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 8,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Compactness-type properties",
+   "pdf_page": 8,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Lindelöf-type properties and cardinal functions",
+   "pdf_page": 9,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Paracompactness-type properties",
+   "pdf_page": 9,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Property (a)",
+   "pdf_page": 10,
+   "printed_page": "11"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Function space topologies",
+   "pdf_page": 13,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Splitting and admissible topologies",
+   "pdf_page": 13,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The greatest splitting, compact-open, and Isbell topologies",
+   "pdf_page": 15,
+   "printed_page": "17"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 18,
+   "printed_page": "20"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Spaces and mappings: special networks",
+   "pdf_page": 21,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 21,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Mappings",
+   "pdf_page": 21,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "k-networks and weak bases",
+   "pdf_page": 24,
+   "printed_page": "26"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Spaces determined or dominated by certain covers",
+   "pdf_page": 25,
+   "printed_page": "27"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Products of k-spaces having certain k-networks",
+   "pdf_page": 27,
+   "printed_page": "29"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 30,
+   "printed_page": "32"
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Extension problems of real-valued continuous functions",
+   "pdf_page": 33,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 33,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "C-embedding versus C*-embedding",
+   "pdf_page": 33,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "π-embedding and πZ-embeddings",
+   "pdf_page": 37,
+   "printed_page": "39"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Miscellaneous questions",
+   "pdf_page": 40,
+   "printed_page": "42"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 41,
+   "printed_page": "43"
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "LΣ(κ)-spaces",
+   "pdf_page": 44,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 47,
+   "printed_page": "50"
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Problems on (ir)resolvability",
+   "pdf_page": 48,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction. Resolvability hierarchy",
+   "pdf_page": 48,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Resolvability of connected spaces",
+   "pdf_page": 48,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Baire property and a problem of Katětov",
+   "pdf_page": 49,
+   "printed_page": "52"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Groups and homogeneous spaces",
+   "pdf_page": 50,
+   "printed_page": "53"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compactness, products, miscellaneous questions",
+   "pdf_page": 51,
+   "printed_page": "54"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Structure resolvability",
+   "pdf_page": 52,
+   "printed_page": "55"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Literature",
+   "pdf_page": 53,
+   "printed_page": "56"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 54,
+   "printed_page": "57"
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Topological games and Ramsey theory",
+   "pdf_page": 57,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 57,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Basic concepts",
+   "pdf_page": 58,
+   "printed_page": "62"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The point-picking games",
+   "pdf_page": 59,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "Berner-Juhász-style point-picking games",
+   "pdf_page": 59,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "2.1.1",
+   "title": "Attack 1: Axiom diamond and HFD spaces",
+   "pdf_page": 60,
+   "printed_page": "64"
+  },
+  {
+   "level": 3,
+   "number": "2.1.2",
+   "title": "Attack 2: p = c and irresolvable spaces",
+   "pdf_page": 60,
+   "printed_page": "64"
+  },
+  {
+   "level": 3,
+   "number": "2.1.3",
+   "title": "Attack 3: cov(M) and function spaces",
+   "pdf_page": 61,
+   "printed_page": "65"
+  },
+  {
+   "level": 2,
+   "number": "2.2",
+   "title": "Gruenhage-style point-picking games",
+   "pdf_page": 62,
+   "printed_page": "66"
+  },
+  {
+   "level": 3,
+   "number": "2.2.1",
+   "title": "When TWO's set of points converge",
+   "pdf_page": 62,
+   "printed_page": "66"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Modifications of the point-picking games",
+   "pdf_page": 67,
+   "printed_page": "71"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "TWO chooses nonempty compact sets.",
+   "pdf_page": 67,
+   "printed_page": "71"
+  },
+  {
+   "level": 3,
+   "number": "3.1.1",
+   "title": "When TWO's selected sets converge.",
+   "pdf_page": 67,
+   "printed_page": "71"
+  },
+  {
+   "level": 3,
+   "number": "3.1.2",
+   "title": "When TWO's selected sets cluster.",
+   "pdf_page": 68,
+   "printed_page": "72"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "TWO selects nonempty open sets.",
+   "pdf_page": 69,
+   "printed_page": "73"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The set-picking games",
+   "pdf_page": 70,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "4.1",
+   "title": "Galvin-Telgarsky style set-picking games.",
+   "pdf_page": 70,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "4.2",
+   "title": "Tkachuk style set-picking games.",
+   "pdf_page": 70,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "4.2.1",
+   "title": "The game Theta.",
+   "pdf_page": 70,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "4.2.2",
+   "title": "The game Omega.",
+   "pdf_page": 71,
+   "printed_page": "75"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Further restrictions on ONE",
+   "pdf_page": 72,
+   "printed_page": "76"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Banach-Mazur games",
+   "pdf_page": 73,
+   "printed_page": "77"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "The length of games",
+   "pdf_page": 76,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Memory restrictions on the winning player",
+   "pdf_page": 77,
+   "printed_page": "81"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Ramsey theory",
+   "pdf_page": 80,
+   "printed_page": "84"
+  },
+  {
+   "level": 3,
+   "number": "9.1",
+   "title": "The partition relation A → (B)^n_k",
+   "pdf_page": 80,
+   "printed_page": "84"
+  },
+  {
+   "level": 3,
+   "number": "9.2",
+   "title": "Polarized partition relations",
+   "pdf_page": 81,
+   "printed_page": "85"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 82,
+   "printed_page": "86"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Selection principles and special sets of reals (Boaz Tsaban)",
+   "pdf_page": 86,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 86,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The Scheepers Diagram problem",
+   "pdf_page": 87,
+   "printed_page": "92"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Examples without special set-theoretic hypotheses",
+   "pdf_page": 88,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "Dichotomic examples",
+   "pdf_page": 88,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "Direct constructions",
+   "pdf_page": 89,
+   "printed_page": "94"
+  },
+  {
+   "level": 3,
+   "number": "3.3",
+   "title": "The Borel case",
+   "pdf_page": 89,
+   "printed_page": "94"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Examples from CH or MA",
+   "pdf_page": 90,
+   "printed_page": "95"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The δ-property",
+   "pdf_page": 91,
+   "printed_page": "96"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Preservation of properties",
+   "pdf_page": 91,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Heredity",
+   "pdf_page": 91,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "Finite powers",
+   "pdf_page": 91,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6.3",
+   "title": "Products",
+   "pdf_page": 92,
+   "printed_page": "97"
+  },
+  {
+   "level": 3,
+   "number": "6.4",
+   "title": "Unions",
+   "pdf_page": 92,
+   "printed_page": "97"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Modern types of covers",
+   "pdf_page": 93,
+   "printed_page": "98"
+  },
+  {
+   "level": 3,
+   "number": "7.1",
+   "title": "τ-covers",
+   "pdf_page": 93,
+   "printed_page": "98"
+  },
+  {
+   "level": 3,
+   "number": "7.2",
+   "title": "τ*-covers",
+   "pdf_page": 94,
+   "printed_page": "99"
+  },
+  {
+   "level": 3,
+   "number": "7.3",
+   "title": "Groupable covers",
+   "pdf_page": 94,
+   "printed_page": "99"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Splittability",
+   "pdf_page": 95,
+   "printed_page": "100"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Function spaces and local-global principles",
+   "pdf_page": 96,
+   "printed_page": "101"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Topological groups",
+   "pdf_page": 97,
+   "printed_page": "102"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Cardinal characteristics of the continuum",
+   "pdf_page": 99,
+   "printed_page": "104"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Additional problems and other special sets of reals",
+   "pdf_page": 100,
+   "printed_page": "105"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 101,
+   "printed_page": "106"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 101,
+   "printed_page": "106"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Introduction: Twenty problems in set-theoretic topology",
+   "pdf_page": 104,
+   "printed_page": "111"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Thin-tall spaces and cardinal sequences",
+   "pdf_page": 107,
+   "printed_page": "115"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 107,
+   "printed_page": "115"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "Limitations",
+   "pdf_page": 107,
+   "printed_page": "115"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Spaces of countable height",
+   "pdf_page": 108,
+   "printed_page": "116"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Spaces of height < ω2",
+   "pdf_page": 109,
+   "printed_page": "117"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Spaces of height ω2",
+   "pdf_page": 110,
+   "printed_page": "118"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Spaces of height > ω2",
+   "pdf_page": 111,
+   "printed_page": "119"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "A basic construction",
+   "pdf_page": 112,
+   "printed_page": "120"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Forcing an LCS space",
+   "pdf_page": 112,
+   "printed_page": "120"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Final remarks",
+   "pdf_page": 114,
+   "printed_page": "122"
+  },
+  {
+   "level": 3,
+   "number": "8.1",
+   "title": "Stone duality",
+   "pdf_page": 114,
+   "printed_page": "122"
+  },
+  {
+   "level": 3,
+   "number": "8.2",
+   "title": "PCF structures",
+   "pdf_page": 115,
+   "printed_page": "123"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Sequential order",
+   "pdf_page": 117,
+   "printed_page": "125"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "On D-spaces",
+   "pdf_page": 120,
+   "printed_page": "129"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 120,
+   "printed_page": "129"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Questions about D-spaces",
+   "pdf_page": 120,
+   "printed_page": "129"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Stickyness",
+   "pdf_page": 122,
+   "printed_page": "131"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "General remarks",
+   "pdf_page": 124,
+   "printed_page": "133"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "The fourth head of βN",
+   "pdf_page": 126,
+   "printed_page": "135"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Trivial continuous maps",
+   "pdf_page": 126,
+   "printed_page": "135"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "A partial result",
+   "pdf_page": 128,
+   "printed_page": "137"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Rigidity phenomena for quotients P(N)/I",
+   "pdf_page": 128,
+   "printed_page": "137"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Further results",
+   "pdf_page": 129,
+   "printed_page": "138"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Conclusion",
+   "pdf_page": 130,
+   "printed_page": "139"
+  },
+  {
+   "level": 3,
+   "number": "5.1",
+   "title": "Metamathematics",
+   "pdf_page": 131,
+   "printed_page": "140"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 132,
+   "printed_page": "141"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "Are stratifiable spaces M1?",
+   "pdf_page": 134,
+   "printed_page": "143"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Equivalent questions",
+   "pdf_page": 135,
+   "printed_page": "144"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Related classes and partial results",
+   "pdf_page": 136,
+   "printed_page": "145"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Function spaces and a possible counterexample",
+   "pdf_page": 139,
+   "printed_page": "148"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Some final remarks",
+   "pdf_page": 139,
+   "printed_page": "148"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 140,
+   "printed_page": "149"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Perfect compacta and basis problems in topology",
+   "pdf_page": 142,
+   "printed_page": "151"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Perfect compacta",
+   "pdf_page": 143,
+   "printed_page": "152"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Uncountable spaces",
+   "pdf_page": 145,
+   "printed_page": "154"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Approaches, axiomatics, further reading",
+   "pdf_page": 146,
+   "printed_page": "155"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 148,
+   "printed_page": "157"
+  },
+  {
+   "level": 1,
+   "number": "17",
+   "title": "Selection problems for hyperspaces",
+   "pdf_page": 151,
+   "printed_page": "161"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Weak selections and orderability",
+   "pdf_page": 152,
+   "printed_page": "162"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Connected spaces",
+   "pdf_page": 152,
+   "printed_page": "162"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Locally connected spaces",
+   "pdf_page": 152,
+   "printed_page": "162"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compact spaces",
+   "pdf_page": 153,
+   "printed_page": "163"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 153,
+   "printed_page": "163"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Countable spaces",
+   "pdf_page": 153,
+   "printed_page": "163"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Topological well-ordering and selections",
+   "pdf_page": 155,
+   "printed_page": "165"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Selections and disconnectedness-like properties",
+   "pdf_page": 156,
+   "printed_page": "166"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 159,
+   "printed_page": "169"
+  },
+  {
+   "level": 1,
+   "number": "18",
+   "title": "Efimov's problem",
+   "pdf_page": 161,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 161,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Attacking the problem",
+   "pdf_page": 161,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Counterexamples",
+   "pdf_page": 163,
+   "printed_page": "173"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Is there still a problem?",
+   "pdf_page": 164,
+   "printed_page": "174"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Larger cardinals",
+   "pdf_page": 165,
+   "printed_page": "175"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 167,
+   "printed_page": "177"
+  },
+  {
+   "level": 1,
+   "number": "19",
+   "title": "Completely separable MAD families",
+   "pdf_page": 168,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The main problem",
+   "pdf_page": 168,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Topological connection",
+   "pdf_page": 170,
+   "printed_page": "181"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "MAD families in forcing extensions",
+   "pdf_page": 171,
+   "printed_page": "182"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 172,
+   "printed_page": "183"
+  },
+  {
+   "level": 1,
+   "number": "20",
+   "title": "Good, splendid and Jakovlev",
+   "pdf_page": 174,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The size of good and splendid spaces",
+   "pdf_page": 174,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Connections to other problems",
+   "pdf_page": 175,
+   "printed_page": "186"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 177,
+   "printed_page": "188"
+  },
+  {
+   "level": 1,
+   "number": "21",
+   "title": "Homogeneous compacta",
+   "pdf_page": 178,
+   "printed_page": "189"
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introduction",
+   "pdf_page": 178,
+   "printed_page": "189"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Rudin's problem",
+   "pdf_page": 178,
+   "printed_page": "189"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Van Douwen's problem",
+   "pdf_page": 179,
+   "printed_page": "190"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Arhangel'skii's problem",
+   "pdf_page": 180,
+   "printed_page": "191"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Continuous images of homogeneous compacta",
+   "pdf_page": 181,
+   "printed_page": "192"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Remarks",
+   "pdf_page": 181,
+   "printed_page": "192"
+  },
+  {
+   "level": 1,
+   "number": "22",
+   "title": "Compact spaces with hereditarily normal squares",
+   "pdf_page": 185,
+   "printed_page": "197"
+  },
+  {
+   "level": 1,
+   "number": "23",
+   "title": "The metrization problem for Fréchet groups",
+   "pdf_page": 189,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 189,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The role of gaps",
+   "pdf_page": 190,
+   "printed_page": "202"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Other convergence properties",
+   "pdf_page": 191,
+   "printed_page": "203"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "In search of a test model",
+   "pdf_page": 193,
+   "printed_page": "205"
+  },
+  {
+   "level": 1,
+   "number": "24",
+   "title": "Čech–Stone remainders of discrete spaces",
+   "pdf_page": 195,
+   "printed_page": "207"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 195,
+   "printed_page": "207"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Some basics",
+   "pdf_page": 196,
+   "printed_page": "208"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Some consequences of Axiom Ω",
+   "pdf_page": 198,
+   "printed_page": "210"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Implications for ω1*",
+   "pdf_page": 200,
+   "printed_page": "212"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Some more open problems about Axiom Ω",
+   "pdf_page": 201,
+   "printed_page": "213"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Notes on Problem 2",
+   "pdf_page": 202,
+   "printed_page": "214"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 203,
+   "printed_page": "215"
+  },
+  {
+   "level": 1,
+   "number": "25",
+   "title": "First countable, countably compact, noncompact spaces",
+   "pdf_page": 205,
+   "printed_page": "217"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Consistent good examples for Problem 1",
+   "pdf_page": 206,
+   "printed_page": "218"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Other consistent constructions for Problem 1",
+   "pdf_page": 208,
+   "printed_page": "220"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Arbitrarily large first countable, locally compact, countably compact spaces",
+   "pdf_page": 209,
+   "printed_page": "221"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Towards negative answers",
+   "pdf_page": 211,
+   "printed_page": "223"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 212,
+   "printed_page": "224"
+  },
+  {
+   "level": 1,
+   "number": "26",
+   "title": "Linearly Lindelöf problems",
+   "pdf_page": 213,
+   "printed_page": "225"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 213,
+   "printed_page": "225"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The main problem.",
+   "pdf_page": 213,
+   "printed_page": "225"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Local compactness",
+   "pdf_page": 214,
+   "printed_page": "226"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Sequentially linearly Lindelöf spaces",
+   "pdf_page": 215,
+   "printed_page": "227"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Discretely Lindelöf spaces",
+   "pdf_page": 216,
+   "printed_page": "228"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Estimating cardinality",
+   "pdf_page": 216,
+   "printed_page": "228"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The Hušek number",
+   "pdf_page": 217,
+   "printed_page": "229"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "A consistent realcompact example",
+   "pdf_page": 217,
+   "printed_page": "229"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "A consistent first countable example",
+   "pdf_page": 218,
+   "printed_page": "230"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Lindelöf problems",
+   "pdf_page": 218,
+   "printed_page": "230"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 219,
+   "printed_page": "231"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 219,
+   "printed_page": "231"
+  },
+  {
+   "level": 1,
+   "number": "27",
+   "title": "Small Dowker spaces",
+   "pdf_page": 220,
+   "printed_page": "233"
+  },
+  {
+   "level": 1,
+   "number": "28",
+   "title": "Reflection of topological properties to aleph-1",
+   "pdf_page": 227,
+   "printed_page": "241"
+  },
+  {
+   "level": 1,
+   "number": "29",
+   "title": "The Scarborough–Stone problem",
+   "pdf_page": 234,
+   "printed_page": "249"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 234,
+   "printed_page": "249"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "How to construct a product that is not countably compact",
+   "pdf_page": 235,
+   "printed_page": "250"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The Ostaszewski construction",
+   "pdf_page": 236,
+   "printed_page": "251"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Franklin–Rajagopalan spaces",
+   "pdf_page": 238,
+   "printed_page": "253"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Martin's axiom and proper forcing",
+   "pdf_page": 238,
+   "printed_page": "253"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Concluding comments",
+   "pdf_page": 239,
+   "printed_page": "254"
+  },
+  {
+   "level": 1,
+   "number": "30",
+   "title": "Questions in and out of context",
+   "pdf_page": 242,
+   "printed_page": "259"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 245,
+   "printed_page": "262"
+  },
+  {
+   "level": 1,
+   "number": "31",
+   "title": "An update on the elusive fixed-point property",
+   "pdf_page": 246,
+   "printed_page": "263"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 256,
+   "printed_page": "273"
+  },
+  {
+   "level": 1,
+   "number": "32",
+   "title": "Hyperspaces of continua",
+   "pdf_page": 261,
+   "printed_page": "279"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 261,
+   "printed_page": "279"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Whitney and diameter maps",
+   "pdf_page": 261,
+   "printed_page": "279"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Cones, products and hyperspaces",
+   "pdf_page": 262,
+   "printed_page": "280"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Means",
+   "pdf_page": 263,
+   "printed_page": "281"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Fixed point property",
+   "pdf_page": 264,
+   "printed_page": "282"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Mappings between hyperspaces",
+   "pdf_page": 265,
+   "printed_page": "283"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Unicoherence of F_2(S^1)",
+   "pdf_page": 266,
+   "printed_page": "284"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Locating cells in hyperspaces",
+   "pdf_page": 266,
+   "printed_page": "284"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Unique hyperspaces",
+   "pdf_page": 267,
+   "printed_page": "285"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Miscellaneous problems",
+   "pdf_page": 268,
+   "printed_page": "286"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 269,
+   "printed_page": "287"
+  },
+  {
+   "level": 1,
+   "number": "33",
+   "title": "Inverse limits and dynamical systems",
+   "pdf_page": 271,
+   "printed_page": "289"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 271,
+   "printed_page": "289"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Characterization of chainability",
+   "pdf_page": 271,
+   "printed_page": "289"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Plane embedding",
+   "pdf_page": 272,
+   "printed_page": "290"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Inverse limits on [0, 1]",
+   "pdf_page": 276,
+   "printed_page": "294"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The property of Kelley",
+   "pdf_page": 278,
+   "printed_page": "296"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Inverse limits with upper semi-continuous bonding functions",
+   "pdf_page": 278,
+   "printed_page": "296"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Applications of inverse limits in Economics",
+   "pdf_page": 279,
+   "printed_page": "297"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 282,
+   "printed_page": "300"
+  },
+  {
+   "level": 1,
+   "number": "34",
+   "title": "Indecomposable continua",
+   "pdf_page": 284,
+   "printed_page": "303"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Hereditary equivalence",
+   "pdf_page": 284,
+   "printed_page": "303"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Homogeneity",
+   "pdf_page": 284,
+   "printed_page": "303"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "epsilon-premaps",
+   "pdf_page": 287,
+   "printed_page": "306"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Fixed points",
+   "pdf_page": 287,
+   "printed_page": "306"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Maps of products",
+   "pdf_page": 288,
+   "printed_page": "307"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Homeomorphism groups",
+   "pdf_page": 289,
+   "printed_page": "308"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Q-like continua",
+   "pdf_page": 290,
+   "printed_page": "309"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Hyperspaces",
+   "pdf_page": 291,
+   "printed_page": "310"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Dimensions greater than one",
+   "pdf_page": 292,
+   "printed_page": "311"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Non-metric continua",
+   "pdf_page": 293,
+   "printed_page": "312"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Conclusion",
+   "pdf_page": 295,
+   "printed_page": "314"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 295,
+   "printed_page": "314"
+  },
+  {
+   "level": 1,
+   "number": "35",
+   "title": "Open problems on dendroids",
+   "pdf_page": 299,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 299,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The problem",
+   "pdf_page": 299,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Mappings on dendrites",
+   "pdf_page": 299,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Maps onto dendroids",
+   "pdf_page": 304,
+   "printed_page": "324"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Contractibility",
+   "pdf_page": 304,
+   "printed_page": "324"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Hyperspaces",
+   "pdf_page": 306,
+   "printed_page": "326"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Property of Kelley",
+   "pdf_page": 306,
+   "printed_page": "326"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Retractions",
+   "pdf_page": 307,
+   "printed_page": "327"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Means",
+   "pdf_page": 308,
+   "printed_page": "328"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Selections",
+   "pdf_page": 309,
+   "printed_page": "329"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Smooth dendroids",
+   "pdf_page": 310,
+   "printed_page": "330"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Planability",
+   "pdf_page": 311,
+   "printed_page": "331"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "Shore sets",
+   "pdf_page": 312,
+   "printed_page": "332"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 312,
+   "printed_page": "332"
+  },
+  {
+   "level": 1,
+   "number": "36",
+   "title": "1/2-Homogeneous continua",
+   "pdf_page": 315,
+   "printed_page": "335"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 315,
+   "printed_page": "335"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Notation and terminology",
+   "pdf_page": 316,
+   "printed_page": "336"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "1/2-Homogeneous continua with cut points",
+   "pdf_page": 316,
+   "printed_page": "336"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "1/2-Homogeneous cones",
+   "pdf_page": 319,
+   "printed_page": "339"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "1/2-Homogeneous hyperspaces",
+   "pdf_page": 322,
+   "printed_page": "342"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 324,
+   "printed_page": "344"
+  },
+  {
+   "level": 1,
+   "number": "37",
+   "title": "Thirty open problems in the theory of homogeneous continua",
+   "pdf_page": 325,
+   "printed_page": "345"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Preliminaries",
+   "pdf_page": 326,
+   "printed_page": "346"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Fourteen miscellaneous problems",
+   "pdf_page": 327,
+   "printed_page": "347"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Filament sets: definitions and basic properties",
+   "pdf_page": 329,
+   "printed_page": "349"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Filament sets: sixteen questions",
+   "pdf_page": 332,
+   "printed_page": "352"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 335,
+   "printed_page": "355"
+  },
+  {
+   "level": 1,
+   "number": "38",
+   "title": "Problems about the uniform structures of topological groups",
+   "pdf_page": 336,
+   "printed_page": "359"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 336,
+   "printed_page": "359"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The two versions of Itzkowitz's problem",
+   "pdf_page": 337,
+   "printed_page": "360"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Some remarks about [FSIN] and [SIN]",
+   "pdf_page": 338,
+   "printed_page": "361"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "The class [ASIN]",
+   "pdf_page": 339,
+   "printed_page": "362"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "A few other questions",
+   "pdf_page": 340,
+   "printed_page": "363"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "A representative case",
+   "pdf_page": 341,
+   "printed_page": "364"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 342,
+   "printed_page": "365"
+  },
+  {
+   "level": 1,
+   "number": "39",
+   "title": "On some special classes of continuous maps",
+   "pdf_page": 344,
+   "printed_page": "367"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Special morphisms of Top",
+   "pdf_page": 344,
+   "printed_page": "367"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Corresponding morphisms in related categories",
+   "pdf_page": 350,
+   "printed_page": "373"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 352,
+   "printed_page": "375"
+  },
+  {
+   "level": 1,
+   "number": "40",
+   "title": "Dense subgroups of compact groups",
+   "pdf_page": 354,
+   "printed_page": "377"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 354,
+   "printed_page": "377"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Groups with topologies of pre-assigned type",
+   "pdf_page": 355,
+   "printed_page": "378"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Topologies induced by groups of characters",
+   "pdf_page": 356,
+   "printed_page": "379"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Extremal phenomena",
+   "pdf_page": 359,
+   "printed_page": "382"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Miscellaneous questions",
+   "pdf_page": 360,
+   "printed_page": "383"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 363,
+   "printed_page": "386"
+  },
+  {
+   "level": 1,
+   "number": "41",
+   "title": "Selected topics from the structure theory of topological groups",
+   "pdf_page": 366,
+   "printed_page": "389"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Dimension theory of topological groups",
+   "pdf_page": 366,
+   "printed_page": "389"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Pseudocompact and countably compact group topologies on Abelian groups",
+   "pdf_page": 367,
+   "printed_page": "390"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Properties determined by convergent sequences",
+   "pdf_page": 370,
+   "printed_page": "393"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Categorically compact groups",
+   "pdf_page": 372,
+   "printed_page": "395"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The Markov-Zariski topology",
+   "pdf_page": 373,
+   "printed_page": "396"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Bohr topologies of Abelian groups",
+   "pdf_page": 376,
+   "printed_page": "399"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Miscellanea",
+   "pdf_page": 379,
+   "printed_page": "402"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 380,
+   "printed_page": "403"
+  },
+  {
+   "level": 1,
+   "number": "42",
+   "title": "Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups",
+   "pdf_page": 384,
+   "printed_page": "407"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 384,
+   "printed_page": "407"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Basic definitions",
+   "pdf_page": 385,
+   "printed_page": "408"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "On Chu duality",
+   "pdf_page": 385,
+   "printed_page": "408"
+  },
+  {
+   "level": 3,
+   "number": "2.2",
+   "title": "The Bohr compactification",
+   "pdf_page": 386,
+   "printed_page": "409"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Abelian groups",
+   "pdf_page": 387,
+   "printed_page": "410"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Nonabelian groups",
+   "pdf_page": 388,
+   "printed_page": "411"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "How is G placed in bG? Interpolation sets",
+   "pdf_page": 391,
+   "printed_page": "414"
+  },
+  {
+   "level": 3,
+   "number": "5.1",
+   "title": "Existence and abundance of interpolation sets",
+   "pdf_page": 391,
+   "printed_page": "414"
+  },
+  {
+   "level": 2,
+   "number": "5.2",
+   "title": "Sidon sets",
+   "pdf_page": 394,
+   "printed_page": "417"
+  },
+  {
+   "level": 2,
+   "number": "5.3",
+   "title": "Other compactifications",
+   "pdf_page": 396,
+   "printed_page": "419"
+  },
+  {
+   "level": 2,
+   "number": "5.4",
+   "title": "The structure of Sidon and I0-sets",
+   "pdf_page": 396,
+   "printed_page": "419"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgement",
+   "pdf_page": 397,
+   "printed_page": "420"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 397,
+   "printed_page": "420"
+  },
+  {
+   "level": 1,
+   "number": "43",
+   "title": "Topological transformation groups: selected topics",
+   "pdf_page": 400,
+   "printed_page": "423"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 400,
+   "printed_page": "423"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Equivariant compactifications",
+   "pdf_page": 400,
+   "printed_page": "423"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Equivariant normality",
+   "pdf_page": 403,
+   "printed_page": "426"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Universal actions",
+   "pdf_page": 404,
+   "printed_page": "427"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Free topological G-groups",
+   "pdf_page": 406,
+   "printed_page": "429"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Banach representations of groups",
+   "pdf_page": 406,
+   "printed_page": "429"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Dynamical versions of Eberlein and Radon-Nikodym compacta",
+   "pdf_page": 410,
+   "printed_page": "433"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgment",
+   "pdf_page": 411,
+   "printed_page": "434"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 411,
+   "printed_page": "434"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Forty-plus annotated questions about large topological groups",
+   "pdf_page": 415,
+   "printed_page": "439"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 424,
+   "printed_page": "448"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Minimal flows",
+   "pdf_page": 427,
+   "printed_page": "453"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 427,
+   "printed_page": "453"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Minimal flows on 3-manifolds",
+   "pdf_page": 429,
+   "printed_page": "455"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "Suspensions",
+   "pdf_page": 429,
+   "printed_page": "455"
+  },
+  {
+   "level": 3,
+   "number": "2.2",
+   "title": "Derived from Anosov flows",
+   "pdf_page": 430,
+   "printed_page": "456"
+  },
+  {
+   "level": 3,
+   "number": "2.3",
+   "title": "Derived from robustly transitive diffeomorphisms",
+   "pdf_page": 431,
+   "printed_page": "457"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Asymptotic properties",
+   "pdf_page": 433,
+   "printed_page": "459"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 435,
+   "printed_page": "461"
+  },
+  {
+   "level": 1,
+   "number": "46",
+   "title": "The dynamics of tiling spaces",
+   "pdf_page": 437,
+   "printed_page": "463"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Topological rigidity",
+   "pdf_page": 437,
+   "printed_page": "463"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The topological structure of tiling spaces",
+   "pdf_page": 438,
+   "printed_page": "464"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Deformations of tiling spaces",
+   "pdf_page": 439,
+   "printed_page": "465"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Mixing properties",
+   "pdf_page": 440,
+   "printed_page": "466"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Tiling spaces that are not locally finite",
+   "pdf_page": 440,
+   "printed_page": "466"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Pisot conjecture",
+   "pdf_page": 441,
+   "printed_page": "467"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "New directions",
+   "pdf_page": 441,
+   "printed_page": "467"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 441,
+   "printed_page": "467"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 441,
+   "printed_page": "467"
+  },
+  {
+   "level": 1,
+   "number": "47",
+   "title": "Open problems in complex dynamics and “complex” topology",
+   "pdf_page": 443,
+   "printed_page": "469"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Cantor Bouquets and Indecomposable Continua",
+   "pdf_page": 443,
+   "printed_page": "469"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Sierpiński Curve Julia Sets",
+   "pdf_page": 448,
+   "printed_page": "474"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 451,
+   "printed_page": "477"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "The topology and dynamics of flows",
+   "pdf_page": 453,
+   "printed_page": "479"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Flows",
+   "pdf_page": 453,
+   "printed_page": "479"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Templates for basic sets",
+   "pdf_page": 455,
+   "printed_page": "481"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Twist-wise flow equivalence",
+   "pdf_page": 456,
+   "printed_page": "482"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Putting the pieces together and realization problems",
+   "pdf_page": 458,
+   "printed_page": "484"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Bonatti's geometric type",
+   "pdf_page": 460,
+   "printed_page": "486"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 462,
+   "printed_page": "488"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Computational topology",
+   "pdf_page": 465,
+   "printed_page": "493"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 465,
+   "printed_page": "493"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "History",
+   "pdf_page": 466,
+   "printed_page": "494"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "Elementary manifold examples",
+   "pdf_page": 466,
+   "printed_page": "494"
+  },
+  {
+   "level": 3,
+   "number": "2.2",
+   "title": "Non-manifold topology",
+   "pdf_page": 466,
+   "printed_page": "494"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Computation and the reals",
+   "pdf_page": 467,
+   "printed_page": "495"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "The role for tolerances",
+   "pdf_page": 467,
+   "printed_page": "495"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "Engineering examples for computational topology",
+   "pdf_page": 469,
+   "printed_page": "497"
+  },
+  {
+   "level": 3,
+   "number": "3.2.1",
+   "title": "Theory versus computation",
+   "pdf_page": 470,
+   "printed_page": "498"
+  },
+  {
+   "level": 3,
+   "number": "3.2.2",
+   "title": "Subtleties of pairwise spline surface intersection",
+   "pdf_page": 471,
+   "printed_page": "499"
+  },
+  {
+   "level": 3,
+   "number": "3.2.3",
+   "title": "Error bounds for topology from Taylor's theorem",
+   "pdf_page": 472,
+   "printed_page": "500"
+  },
+  {
+   "level": 3,
+   "number": "3.2.4",
+   "title": "Integrating error bounds and topology via interval solids",
+   "pdf_page": 474,
+   "printed_page": "502"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Correctly embedded approximations for graphics & applications",
+   "pdf_page": 475,
+   "printed_page": "503"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The role for differentiability",
+   "pdf_page": 478,
+   "printed_page": "506"
+  },
+  {
+   "level": 2,
+   "number": "5.1",
+   "title": "Introduction",
+   "pdf_page": 479,
+   "printed_page": "507"
+  },
+  {
+   "level": 2,
+   "number": "5.2",
+   "title": "Elements of computational differential topology",
+   "pdf_page": 480,
+   "printed_page": "508"
+  },
+  {
+   "level": 3,
+   "number": "5.2.1",
+   "title": "Categories",
+   "pdf_page": 480,
+   "printed_page": "508"
+  },
+  {
+   "level": 3,
+   "number": "5.2.2",
+   "title": "Shape of geometric objects",
+   "pdf_page": 482,
+   "printed_page": "510"
+  },
+  {
+   "level": 3,
+   "number": "5.2.3",
+   "title": "The efficient approximation problem",
+   "pdf_page": 482,
+   "printed_page": "510"
+  },
+  {
+   "level": 2,
+   "number": "5.3",
+   "title": "The identification and classification problem",
+   "pdf_page": 484,
+   "printed_page": "512"
+  },
+  {
+   "level": 3,
+   "number": "5.3.1",
+   "title": "Formulation of the identification and classification problem",
+   "pdf_page": 484,
+   "printed_page": "512"
+  },
+  {
+   "level": 3,
+   "number": "5.3.2",
+   "title": "Simplification of the identification and classification problem",
+   "pdf_page": 486,
+   "printed_page": "514"
+  },
+  {
+   "level": 2,
+   "number": "5.4",
+   "title": "Decidability of isomorphism type",
+   "pdf_page": 487,
+   "printed_page": "515"
+  },
+  {
+   "level": 3,
+   "number": "5.4.1",
+   "title": "Decidability of compact submanifolds",
+   "pdf_page": 488,
+   "printed_page": "516"
+  },
+  {
+   "level": 3,
+   "number": "5.4.2",
+   "title": "Decidability of compact nonmanifolds",
+   "pdf_page": 492,
+   "printed_page": "520"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Computational topology resolution",
+   "pdf_page": 494,
+   "printed_page": "522"
+  },
+  {
+   "level": 3,
+   "number": "6.1",
+   "title": "Integration with numerical analysis",
+   "pdf_page": 494,
+   "printed_page": "522"
+  },
+  {
+   "level": 3,
+   "number": "6.2",
+   "title": "The role of exact arithmetic",
+   "pdf_page": 497,
+   "printed_page": "525"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Computational topology and surface reconstruction",
+   "pdf_page": 497,
+   "printed_page": "525"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Computational topology and low-dimensional manifolds",
+   "pdf_page": 498,
+   "printed_page": "526"
+  },
+  {
+   "level": 3,
+   "number": "8.1",
+   "title": "Background",
+   "pdf_page": 498,
+   "printed_page": "526"
+  },
+  {
+   "level": 3,
+   "number": "8.2",
+   "title": "Problem statement",
+   "pdf_page": 499,
+   "printed_page": "527"
+  },
+  {
+   "level": 3,
+   "number": "8.3",
+   "title": "Solving the problem",
+   "pdf_page": 500,
+   "printed_page": "528"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Skeletal structures",
+   "pdf_page": 501,
+   "printed_page": "529"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Computational topology and Biology on simplicial complexes",
+   "pdf_page": 502,
+   "printed_page": "530"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Finite approximation and (non-Hausdorff) topology",
+   "pdf_page": 504,
+   "printed_page": "532"
+  },
+  {
+   "level": 3,
+   "number": "11.1",
+   "title": "Adapted inverse limit approximation by T0-spaces",
+   "pdf_page": 504,
+   "printed_page": "532"
+  },
+  {
+   "level": 3,
+   "number": "11.2",
+   "title": "Topological invariants",
+   "pdf_page": 504,
+   "printed_page": "532"
+  },
+  {
+   "level": 3,
+   "number": "11.3",
+   "title": "Topological consistency",
+   "pdf_page": 504,
+   "printed_page": "532"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "Algorithmic topology and computational topology",
+   "pdf_page": 505,
+   "printed_page": "533"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "Computational topology workshop of 1999",
+   "pdf_page": 506,
+   "printed_page": "534"
+  },
+  {
+   "level": 3,
+   "number": "13.1",
+   "title": "Summary of broad questions",
+   "pdf_page": 507,
+   "printed_page": "535"
+  },
+  {
+   "level": 3,
+   "number": "13.2",
+   "title": "Shape representation",
+   "pdf_page": 508,
+   "printed_page": "536"
+  },
+  {
+   "level": 3,
+   "number": "13.3",
+   "title": "Topologically correct shape conversion",
+   "pdf_page": 508,
+   "printed_page": "536"
+  },
+  {
+   "level": 3,
+   "number": "13.4",
+   "title": "Shape acquisition algorithms and measurement error",
+   "pdf_page": 508,
+   "printed_page": "536"
+  },
+  {
+   "level": 3,
+   "number": "13.5",
+   "title": "Shape smoothness criteria",
+   "pdf_page": 509,
+   "printed_page": "537"
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "Conclusion",
+   "pdf_page": 509,
+   "printed_page": "537"
+  },
+  {
+   "level": 2,
+   "number": "15",
+   "title": "Acknowledgements",
+   "pdf_page": 509,
+   "printed_page": "537"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 509,
+   "printed_page": "537"
+  },
+  {
+   "level": 1,
+   "number": "50",
+   "title": "Non-smooth analysis, optimisation theory and Banach space theory",
+   "pdf_page": 518,
+   "printed_page": "549"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Weak Asplund spaces",
+   "pdf_page": 518,
+   "printed_page": "549"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The Bishop-Phelps problem",
+   "pdf_page": 519,
+   "printed_page": "550"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The complex Bishop-Phelps property",
+   "pdf_page": 520,
+   "printed_page": "551"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Biorthogonal sequences and support points",
+   "pdf_page": 520,
+   "printed_page": "551"
+  },
+  {
+   "level": 3,
+   "number": "4.1",
+   "title": "Constructible convex sets and biorthogonal families",
+   "pdf_page": 520,
+   "printed_page": "551"
+  },
+  {
+   "level": 3,
+   "number": "4.2",
+   "title": "Support sets",
+   "pdf_page": 521,
+   "printed_page": "552"
+  },
+  {
+   "level": 3,
+   "number": "4.3",
+   "title": "Supportless sets",
+   "pdf_page": 521,
+   "printed_page": "552"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Best approximation",
+   "pdf_page": 522,
+   "printed_page": "553"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Metrizability of compact convex sets",
+   "pdf_page": 523,
+   "printed_page": "554"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "The boundary problem",
+   "pdf_page": 523,
+   "printed_page": "554"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Separate and joint continuity",
+   "pdf_page": 524,
+   "printed_page": "555"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgements",
+   "pdf_page": 525,
+   "printed_page": "556"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 525,
+   "printed_page": "556"
+  },
+  {
+   "level": 1,
+   "number": "51",
+   "title": "Topological structures of ordinary differential equations",
+   "pdf_page": 529,
+   "printed_page": "561"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 533,
+   "printed_page": "565"
+  },
+  {
+   "level": 1,
+   "number": "52",
+   "title": "The interplay between compact spaces and the Banach spaces of their continuous functions",
+   "pdf_page": 534,
+   "printed_page": "567"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 534,
+   "printed_page": "567"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Subspaces",
+   "pdf_page": 538,
+   "printed_page": "571"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Quotients",
+   "pdf_page": 539,
+   "printed_page": "572"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Complemented subspaces",
+   "pdf_page": 541,
+   "printed_page": "574"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgement",
+   "pdf_page": 545,
+   "printed_page": "578"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 545,
+   "printed_page": "578"
+  },
+  {
+   "level": 1,
+   "number": "53",
+   "title": "Tightness and t-equivalence",
+   "pdf_page": 548,
+   "printed_page": "581"
+  },
+  {
+   "level": 1,
+   "number": "54",
+   "title": "Topological problems in nonlinear and functional analysis",
+   "pdf_page": 552,
+   "printed_page": "585"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 560,
+   "printed_page": "593"
+  },
+  {
+   "level": 1,
+   "number": "55",
+   "title": "Twenty questions on metacompactness in function spaces",
+   "pdf_page": 561,
+   "printed_page": "595"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 561,
+   "printed_page": "595"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Notation and terminology",
+   "pdf_page": 561,
+   "printed_page": "595"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Metacompactness in C_p(X) for general spaces X",
+   "pdf_page": 561,
+   "printed_page": "595"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Metacompactness in C_p(X) when X is compact",
+   "pdf_page": 563,
+   "printed_page": "597"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 564,
+   "printed_page": "598"
+  },
+  {
+   "level": 1,
+   "number": "56",
+   "title": "Open problems in infinite-dimensional topology",
+   "pdf_page": 565,
+   "printed_page": "601"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 565,
+   "printed_page": "601"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Higher-dimensional descriptive set theory",
+   "pdf_page": 565,
+   "printed_page": "601"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Z_n-sets and related questions",
+   "pdf_page": 567,
+   "printed_page": "603"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The topology of convex sets and topological groups",
+   "pdf_page": 569,
+   "printed_page": "605"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Topological characterization of particular infinite-dimensional spaces",
+   "pdf_page": 572,
+   "printed_page": "608"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Problems on ANRs",
+   "pdf_page": 573,
+   "printed_page": "609"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Infinite-dimensional problems from Banach space theory",
+   "pdf_page": 575,
+   "printed_page": "611"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Some problems in dimension theory",
+   "pdf_page": 580,
+   "printed_page": "616"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Homological methods in dimension theory",
+   "pdf_page": 580,
+   "printed_page": "616"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Infinite-dimensional spaces in nature",
+   "pdf_page": 583,
+   "printed_page": "619"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 585,
+   "printed_page": "621"
+  },
+  {
+   "level": 1,
+   "number": "57",
+   "title": "Classical dimension theory",
+   "pdf_page": 589,
+   "printed_page": "625"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 589,
+   "printed_page": "625"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Coincidence of dimensions",
+   "pdf_page": 590,
+   "printed_page": "626"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Addition theorems for dimensions dim, Ind, ind",
+   "pdf_page": 592,
+   "printed_page": "628"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Product theorems for dimensions dim, ind, Ind",
+   "pdf_page": 594,
+   "printed_page": "630"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Compactifications",
+   "pdf_page": 595,
+   "printed_page": "631"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Infinite-dimensional theory",
+   "pdf_page": 595,
+   "printed_page": "631"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Compactness degrees",
+   "pdf_page": 598,
+   "printed_page": "634"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 598,
+   "printed_page": "634"
+  },
+  {
+   "level": 1,
+   "number": "58",
+   "title": "Questions on weakly infinite-dimensional spaces",
+   "pdf_page": 601,
+   "printed_page": "637"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 601,
+   "printed_page": "637"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Definitions",
+   "pdf_page": 601,
+   "printed_page": "637"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Maps, products, and subsets",
+   "pdf_page": 604,
+   "printed_page": "640"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Transfinite dimensions",
+   "pdf_page": 605,
+   "printed_page": "641"
+  },
+  {
+   "level": 3,
+   "number": "3.1",
+   "title": "The ordinal number Ord",
+   "pdf_page": 605,
+   "printed_page": "641"
+  },
+  {
+   "level": 3,
+   "number": "3.2",
+   "title": "Transfinite dimension dim_m",
+   "pdf_page": 606,
+   "printed_page": "642"
+  },
+  {
+   "level": 3,
+   "number": "3.3",
+   "title": "Transfinite dimension dim_wm",
+   "pdf_page": 606,
+   "printed_page": "642"
+  },
+  {
+   "level": 3,
+   "number": "3.4",
+   "title": "Inductive dimensions",
+   "pdf_page": 607,
+   "printed_page": "643"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 609,
+   "printed_page": "645"
+  },
+  {
+   "level": 1,
+   "number": "59",
+   "title": "Some problems in the dimension theory of compacta",
+   "pdf_page": 610,
+   "printed_page": "647"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "On the coincidence of dim, ind, Ind, and Delta for compact spaces",
+   "pdf_page": 610,
+   "printed_page": "647"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Noncoincidence of dim and ind for compact spaces",
+   "pdf_page": 612,
+   "printed_page": "649"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "On the noncoincidence of ind and Ind for compact spaces",
+   "pdf_page": 613,
+   "printed_page": "650"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Dimensional properties of topological products",
+   "pdf_page": 614,
+   "printed_page": "651"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "A problem concerning the subset theorem",
+   "pdf_page": 614,
+   "printed_page": "651"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 615,
+   "printed_page": "652"
+  },
+  {
+   "level": 1,
+   "number": "60",
+   "title": "Problems from the Lviv topological seminar",
+   "pdf_page": 616,
+   "printed_page": "655"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 616,
+   "printed_page": "655"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Asymptotic dimension",
+   "pdf_page": 616,
+   "printed_page": "655"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Extension of metrics",
+   "pdf_page": 618,
+   "printed_page": "657"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Questions in general topology",
+   "pdf_page": 619,
+   "printed_page": "658"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Some problems in Ramsey theory",
+   "pdf_page": 620,
+   "printed_page": "659"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Some problems in Ramsey theory (continuation)",
+   "pdf_page": 621,
+   "printed_page": "660"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Questions on functors in the category of compact Hausdorff spaces",
+   "pdf_page": 623,
+   "printed_page": "662"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 626,
+   "printed_page": "665"
+  },
+  {
+   "level": 1,
+   "number": "61",
+   "title": "Problems from the Bizerte-Sfax-Tunis Seminar",
+   "pdf_page": 629,
+   "printed_page": "669"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 629,
+   "printed_page": "669"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Spectral spaces and related topics",
+   "pdf_page": 629,
+   "printed_page": "669"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The space of leaves and the space of leaves classes",
+   "pdf_page": 631,
+   "printed_page": "671"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Dynamics of groups of homeomorphisms",
+   "pdf_page": 632,
+   "printed_page": "672"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Vector fields on surfaces",
+   "pdf_page": 632,
+   "printed_page": "672"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 633,
+   "printed_page": "673"
+  },
+  {
+   "level": 1,
+   "number": "62",
+   "title": "Cantor set problems",
+   "pdf_page": 635,
+   "printed_page": "675"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 635,
+   "printed_page": "675"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The problems",
+   "pdf_page": 635,
+   "printed_page": "675"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 637,
+   "printed_page": "677"
+  },
+  {
+   "level": 1,
+   "number": "63",
+   "title": "Problems from the Galway Topology Colloquium",
+   "pdf_page": 639,
+   "printed_page": "679"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Universals: an introduction",
+   "pdf_page": 639,
+   "printed_page": "679"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Embedding ordering among topological spaces: an introduction",
+   "pdf_page": 643,
+   "printed_page": "683"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Questions relating to countable paracompactness",
+   "pdf_page": 645,
+   "printed_page": "685"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Abstract dynamical systems",
+   "pdf_page": 647,
+   "printed_page": "687"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 648,
+   "printed_page": "688"
+  },
+  {
+   "level": 1,
+   "number": "64",
+   "title": "The lattice of quasi-uniformities",
+   "pdf_page": 651,
+   "printed_page": "691"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 651,
+   "printed_page": "691"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Adjacent quasi-uniformities",
+   "pdf_page": 652,
+   "printed_page": "692"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Complements",
+   "pdf_page": 655,
+   "printed_page": "695"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 656,
+   "printed_page": "696"
+  },
+  {
+   "level": 1,
+   "number": "65",
+   "title": "Topology in North Bay: some problems in continuum theory, dimension theory and selections",
+   "pdf_page": 657,
+   "printed_page": "697"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 657,
+   "printed_page": "697"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Problems in dimension theory",
+   "pdf_page": 657,
+   "printed_page": "697"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Selections and C-property",
+   "pdf_page": 661,
+   "printed_page": "701"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Parametrization of the disjoint n-disks property",
+   "pdf_page": 663,
+   "printed_page": "703"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Locally connected continua",
+   "pdf_page": 664,
+   "printed_page": "704"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 668,
+   "printed_page": "708"
+  },
+  {
+   "level": 1,
+   "number": "66",
+   "title": "Moscow questions on topological algebra",
+   "pdf_page": 671,
+   "printed_page": "711"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Topological groups",
+   "pdf_page": 671,
+   "printed_page": "711"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "Unconditionally closed and algebraic sets",
+   "pdf_page": 671,
+   "printed_page": "711"
+  },
+  {
+   "level": 3,
+   "number": "1.2",
+   "title": "Dimensions of metrizable groups",
+   "pdf_page": 672,
+   "printed_page": "712"
+  },
+  {
+   "level": 3,
+   "number": "1.3",
+   "title": "The inequality dim X x Y > dim X + dim Y",
+   "pdf_page": 673,
+   "printed_page": "713"
+  },
+  {
+   "level": 3,
+   "number": "1.4",
+   "title": "Values of metrics",
+   "pdf_page": 675,
+   "printed_page": "715"
+  },
+  {
+   "level": 3,
+   "number": "1.5",
+   "title": "Free groups",
+   "pdf_page": 675,
+   "printed_page": "715"
+  },
+  {
+   "level": 3,
+   "number": "1.6",
+   "title": "An old problem",
+   "pdf_page": 677,
+   "printed_page": "717"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Mal'tsev spaces and retracts of groups",
+   "pdf_page": 677,
+   "printed_page": "717"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Convex compact spaces and affine functions",
+   "pdf_page": 681,
+   "printed_page": "721"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Stratifiable function spaces",
+   "pdf_page": 682,
+   "printed_page": "722"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Semilattices of compact G-extensions",
+   "pdf_page": 682,
+   "printed_page": "722"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 683,
+   "printed_page": "723"
+  },
+  {
+   "level": 1,
+   "number": "67",
+   "title": "Some problems from George Mason University",
+   "pdf_page": 687,
+   "printed_page": "727"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 687,
+   "printed_page": "727"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Kulesza's problems",
+   "pdf_page": 687,
+   "printed_page": "727"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems in dimension theory of non-separable metric spaces",
+   "pdf_page": 687,
+   "printed_page": "727"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems in dimension theory of separable metric spaces",
+   "pdf_page": 688,
+   "printed_page": "728"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Levy's problems",
+   "pdf_page": 688,
+   "printed_page": "728"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A question about weak P-points",
+   "pdf_page": 688,
+   "printed_page": "728"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A question about closed subsets of products",
+   "pdf_page": 688,
+   "printed_page": "728"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Matveev's problems",
+   "pdf_page": 689,
+   "printed_page": "729"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Inverse compactness",
+   "pdf_page": 689,
+   "printed_page": "729"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Monotone compactness",
+   "pdf_page": 689,
+   "printed_page": "729"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Basic homogeneity",
+   "pdf_page": 690,
+   "printed_page": "730"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 690,
+   "printed_page": "730"
+  },
+  {
+   "level": 1,
+   "number": "68",
+   "title": "Some problems on generalized metrizable spaces",
+   "pdf_page": 691,
+   "printed_page": "731"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Sequence-covering maps",
+   "pdf_page": 691,
+   "printed_page": "731"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "σ-spaces and Σ-spaces",
+   "pdf_page": 693,
+   "printed_page": "733"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "ℵ0-spaces",
+   "pdf_page": 694,
+   "printed_page": "734"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 695,
+   "printed_page": "735"
+  },
+  {
+   "level": 1,
+   "number": "69",
+   "title": "Problems from the Madrid Department of Geometry and Topology",
+   "pdf_page": 697,
+   "printed_page": "737"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 701,
+   "printed_page": "741"
+  },
+  {
+   "level": 1,
+   "number": "70",
+   "title": "Cardinal sequences and universal spaces",
+   "pdf_page": 702,
+   "printed_page": "743"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 705,
+   "printed_page": "746"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "List of contributors",
+   "pdf_page": 706,
+   "printed_page": "747"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "List of contributors",
+   "pdf_page": 707,
+   "printed_page": "748"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 709,
+   "printed_page": "751"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 718,
+   "printed_page": "760"
+  }
+ ]
+}

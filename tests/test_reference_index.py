@@ -131,6 +131,76 @@ def test_check_rejects_local_file_names(tmp_path):
     assert ri.check_index(tmp_path, []).errors  # the generic ".pdf" tell-tale
 
 
+def _pairs(ranges):
+    """Synthetic observations: (first pdf, last pdf, offset, observations per page)."""
+    return [(pdf, str(pdf + k)) for first, last, k, n in ranges for pdf in range(first, last + 1) for _ in range(n)]
+
+
+def _well_formed(ranges, pages):
+    assert all(r["first_pdf"] <= r["last_pdf"] for r in ranges)
+    assert all(a["last_pdf"] + 1 == b["first_pdf"] for a, b in zip(ranges, ranges[1:]))
+    assert ranges[-1]["last_pdf"] == pages
+
+
+def test_offsets_never_inverted_or_overlapping():
+    # two pages disagree on one page where the offset changes: the page goes to the majority
+    pairs = _pairs([(1, 10, 2, 3), (11, 20, 4, 3)]) + [(10, "13")] + [(11, "13")]
+    ranges = ri.vote_offsets(pairs, 20)
+    _well_formed(ranges, 20)
+    assert [r["offset"] for r in ranges] == [2, 4]
+
+
+def test_offsets_drop_noise_that_interrupts_a_run():
+    pairs = _pairs([(1, 40, 5, 4), (41, 41, 6, 3), (42, 80, 5, 4)]) + _pairs([(50, 50, 9, 1)])
+    ranges = ri.vote_offsets(pairs, 80)
+    _well_formed(ranges, 80)
+    assert [(r["first_pdf"], r["last_pdf"], r["offset"]) for r in ranges] == [(1, 80, 5)]
+    # a real change of offset, with two runs of any length, is kept
+    ranges = ri.vote_offsets(_pairs([(1, 3, 0, 2), (4, 6, 1, 2)]), 6)
+    assert [r["offset"] for r in ranges] == [0, 1]
+
+
+def test_dropped_leading_digit_is_restored():
+    rows = [dict(pdf_page=p, printed_page=str(p + 30)) for p in range(1000, 1010)]
+    rows += [dict(pdf_page=p, printed_page=str(p + 30 - 1000)) for p in range(1010, 1020)]
+    rows += [dict(pdf_page=p, printed_page=str(p + 31)) for p in range(1020, 1030)]
+    assert ri.repair_thousands(rows) == 10
+    assert [int(r["printed_page"]) - r["pdf_page"] for r in rows] == [30] * 20 + [31] * 10
+    # genuine jumps (a new section with a bigger offset) are left alone
+    jump = [dict(pdf_page=p, printed_page=str(p + (2 if p < 50 else 9))) for p in range(40, 60)]
+    assert ri.repair_thousands(jump) == 0
+    ranges = ri.vote_offsets([(r["pdf_page"], r["printed_page"]) for r in rows], 1029)
+    assert [r["offset"] for r in ranges] == [30, 31]
+
+
+def test_local_names_and_leak_check(tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    names = ["Some Title -- 1984.pdf", "general-topology.pdf", "arxiv_1608.00292v8.pdf", "Hodel_Chapter.epub"]
+    (work / "files.json").write_text(json.dumps({"files": [dict(name=n, path=n) for n in names]}))
+    found = ri.local_names(work)
+    assert {n.lower() for n in names} <= set(found)
+    assert "general-topology" not in found  # a stem of plain lowercase words is ordinary prose
+    assert "some title -- 1984" in found and "arxiv_1608.00292v8" in found and "hodel_chapter" in found
+    index = tmp_path / "index"
+    (index / "sources").mkdir(parents=True)
+
+    def verdict(text):
+        record = dict(id="demo:1:1", source_id="demo", kind="theorem", label="", name="", pdf_page=1,
+                      printed_page="", section="", summary=text, quote="", keywords=[])
+        (index / "sources" / "demo.json").write_text(json.dumps(dict(
+            source_id="demo", title="Demo", kind="paper", overview="A. B.", pages=3, structure=[], caveats=[])))
+        (index / "sources" / "demo.items.jsonl").write_text(json.dumps(record) + "\n")
+        return ri.check_index(index, found).errors
+
+    assert verdict("A broader general-topology perspective.") == []
+    assert verdict("See some title -- 1984 for it.")             # a stem with a digit
+    assert verdict("See Hodel_Chapter.")                          # an underscore, upper case
+    assert verdict("The preprint arxiv_1608.00292v8 says so.")
+    assert verdict("In general-topology.pdf there is more.")      # a full name, even for a plain stem
+    assert verdict("In demo.pdf.")                                # the generic extension tell-tale
+
+
 def test_tracked_index_is_valid():
     report = ri.check_index(ri.INDEX, ri.local_names(ri.WORK, ri.INDEX))
     assert report.errors == []

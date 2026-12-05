@@ -1,0 +1,1023 @@
+{
+ "source_id": "nadler-continuum-theory",
+ "existing_id": true,
+ "title": "Continuum Theory: An Introduction",
+ "authors": [
+  "Sam B. Nadler, Jr."
+ ],
+ "year": null,
+ "kind": "book",
+ "edition_note": "Edition and publisher are not stated in the pages seen; the series title page reads Pure and Applied Mathematics, a series of monographs and textbooks",
+ "subject": "A graduate-level introduction to the theory of continua, covering examples and nested intersections, inverse limits, decompositions, hyperspaces, boundary bumping, non-cut points, Peano continua, graphs, dendrites, irreducible continua, arc-like continua and special maps.",
+ "file_key": "fe4105944",
+ "pages": 328,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 23",
+ "toc_pages": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "page_offset_note": "printed page 3 is PDF page 13, so printed page n is PDF page n+10",
+ "page_offsets": [
+  {
+   "first_pdf": 13,
+   "last_pdf": 126,
+   "offset": -10,
+   "votes": 389
+  },
+  {
+   "first_pdf": 127,
+   "last_pdf": 328,
+   "offset": -8,
+   "votes": 578
+  }
+ ],
+ "overview": "Nadler's graduate text develops continuum theory for metric continua: examples and nested intersections, inverse limits, upper semi-continuous decompositions, hyperspaces and limits of sets, boundary bumping, non-cut points, a general mapping theorem and the Cantor set, then Peano continua, graphs, dendrites, irreducible and arc-like continua, and special classes of maps on continua. It is written for a mathematician with a working knowledge of metric topology and the axiom of choice, and each chapter ends with exercises and references. It is most useful as a source for standard results and their proofs about continua, especially dendrites, arc-like continua, irreducibility and maps between continua, where few other single references cover the same ground.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, contents, and Part One and Part Two dividers",
+   "first_pdf_page": 1,
+   "last_pdf_page": 12,
+   "summary": "Title pages, the contents listing for all thirteen chapters, and the part divider pages for Part One (General Analysis) and the start of Part Two (Special Continua and Maps)."
+  },
+  {
+   "number": "I",
+   "title": "Examples of Continua and Nested Intersections",
+   "first_pdf_page": 13,
+   "last_pdf_page": 26,
+   "summary": "Basic examples (arcs, cells, spheres, the Hilbert cube), nested intersections, the sin(1/x) continuum and Warsaw circle, decomposable and indecomposable continua, Sierpinski's universal curve, and exercises."
+  },
+  {
+   "number": "II",
+   "title": "Inverse Limits of Continua",
+   "first_pdf_page": 27,
+   "last_pdf_page": 44,
+   "summary": "Cartesian products and inverse limits of continua, indecomposable continua from inverse limits, the Anderson-Choquet embedding theorem, S-like continua, and exercises."
+  },
+  {
+   "number": "III",
+   "title": "Decompositions of Continua",
+   "first_pdf_page": 46,
+   "last_pdf_page": 61,
+   "summary": "Decomposition spaces, upper semi-continuous (usc) decompositions, examples such as cones, suspensions, projective space and the Moebius strip, and exercises."
+  },
+  {
+   "number": "IV",
+   "title": "Limits of Sets",
+   "first_pdf_page": 62,
+   "last_pdf_page": 80,
+   "summary": "Hyperspaces with the Hausdorff metric, lim inf, lim sup and limits of sets, convergence theorems, the Vietoris topology and size functions, and exercises."
+  },
+  {
+   "number": "V",
+   "title": "The Boundary Bumping Theorems",
+   "first_pdf_page": 81,
+   "last_pdf_page": 96,
+   "summary": "The Cut Wire Theorem, the Boundary Bumping Theorems, applications to convergence continua and a-connectedness, and exercises."
+  },
+  {
+   "number": "VI",
+   "title": "Existence of Non-Cut Points",
+   "first_pdf_page": 97,
+   "last_pdf_page": 110,
+   "summary": "The non-cut point existence theorem, location of non-cut points, the separation ordering S(p,q), and the characterization of the arc by non-cut points."
+  },
+  {
+   "number": "VII",
+   "title": "A General Mapping Theorem",
+   "first_pdf_page": 112,
+   "last_pdf_page": 125,
+   "summary": "A general mapping theorem for nested usc set-valued maps, its application to images of the Cantor set, and a topological characterization of Cantor sets."
+  },
+  {
+   "number": "VIII",
+   "title": "General Theory of Peano Continua",
+   "first_pdf_page": 127,
+   "last_pdf_page": 146,
+   "summary": "Peano spaces and property S, the Hahn-Mazurkiewicz theorem, arcwise connectedness of Peano continua, and exercises on arcless examples and hyperspaces."
+  },
+  {
+   "number": "IX",
+   "title": "Graphs",
+   "first_pdf_page": 148,
+   "last_pdf_page": 172,
+   "summary": "Graphs defined via order of points, characterizations by order and by disconnection number, the Kuratowski graph theorem, and exercises."
+  },
+  {
+   "number": "X",
+   "title": "Dendrites",
+   "first_pdf_page": 173,
+   "last_pdf_page": 202,
+   "summary": "Characterizations of dendrites, cardinality of branch points, approximation by trees, the universal dendrite and planarity, two examples, and exercises on dendroids."
+  },
+  {
+   "number": "XI",
+   "title": "Irreducible Continua",
+   "first_pdf_page": 204,
+   "last_pdf_page": 235,
+   "summary": "Elementary properties of irreducible continua, counting composants, Kuratowski's characterization, triods and weak triods, Sorgenfrey's theorem on unicoherent non-triod continua, and exercises."
+  },
+  {
+   "number": "XII",
+   "title": "Arc-Like Continua",
+   "first_pdf_page": 236,
+   "last_pdf_page": 280,
+   "summary": "Irreducibility and related properties, chainability and monotone and open images, representation as inverse limits of arcs, universal maps and span, a homotopy excursion, and hyperspace fixed point results."
+  },
+  {
+   "number": "XIII",
+   "title": "Special Types of Maps",
+   "first_pdf_page": 285,
+   "last_pdf_page": 323,
+   "summary": "Monotone-light factorization, open maps and continuous decompositions, inversion of connected sets, confluent, quasi-monotone and weakly confluent maps, and the dimension and universal-map material with its exercises and references."
+  },
+  {
+   "number": "",
+   "title": "Special symbols, index and back matter",
+   "first_pdf_page": 324,
+   "last_pdf_page": 328,
+   "summary": "The back matter listed in the contents as Special Symbols and Index, which the outline does not show with headings."
+  }
+ ],
+ "conventions": [
+  "Continuum means a nonempty, compact, connected metric space (Chapter I). Hausdorff continua, a broader class, are named separately and not used by default.",
+  "Only finite or countable cartesian products are considered, with the product topology unless stated otherwise (Chapter II). The axiom of choice is assumed throughout (Chapter II).",
+  "Decomposition means a partition with the decomposition topology, and a partition that is upper semi-continuous is called usc (Chapter III).",
+  "For a compact metric space X, TC(X) is called the cone over X and TS(X) the suspension over X (Chapter III).",
+  "From Section 4.1 on, the Hausdorff metric setting has X a compact metric space with metric d; Notation 4.3 uses a compact metric space with topology T (Chapter IV).",
+  "The component of a subset Y means a component of Y taken as a subspace of itself. Bd(H) means the boundary of H in the largest space under consideration. A neighbourhood of p need not be open (Chapter V).",
+  "The term Peano space is defined in Section 8.1 in a way that differs from some authors, who mean a Peano continuum or a Hausdorff continuous image of [0,1] (Chapter VIII).",
+  "The term one-dimensional continuum is shortened to curve, and the book treats in depth only graphs, dendrites and arc-like continua (Chapter X).",
+  "The symbol k(p) denotes the composant of p in the continuum under consideration (Chapter XI).",
+  "The span notions depend on the metric chosen on the continuum; the dependence is suppressed in the notation (Chapter XII).",
+  "The phrase absolute retract is used in statements where the property actually used in proofs is absolute extensor (Chapter XIII).",
+  "In the dimension section (13.53 onward) all spaces are separable metric spaces and n is a positive integer (Chapter XIII). Exercises in 13.58 use compact metric spaces, and exercises from 13.59 use continuous maps between continua (Chapter XIII)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 13,
+   "text": "The term continuum by itself always means a metric continuum: a nonempty, compact, connected metric space."
+  },
+  {
+   "pdf_page": 27,
+   "text": "Only finite or countable cartesian products of spaces are considered."
+  },
+  {
+   "pdf_page": 27,
+   "text": "A cartesian product of spaces is assumed to carry the product topology unless otherwise stated."
+  },
+  {
+   "pdf_page": 28,
+   "text": "The Axiom of Choice is assumed."
+  },
+  {
+   "pdf_page": 47,
+   "text": "The term decomposition means a partition equipped with the decomposition topology."
+  },
+  {
+   "pdf_page": 48,
+   "text": "When a partition is upper semi-continuous, the decomposition is always called usc, even though it carries the decomposition topology."
+  },
+  {
+   "pdf_page": 52,
+   "text": "For a compact metric space X, the topological cone TC(X) is referred to simply as the cone over X, and the topological suspension TS(X) as the suspension over X."
+  },
+  {
+   "pdf_page": 55,
+   "text": "The book is concerned with metric spaces; the exercise on quotient maps gives a broader, general-topology perspective."
+  },
+  {
+   "pdf_page": 57,
+   "text": "Exercise 3.28 assumes, without loss of generality by Theorem 1 of [5, p. 241], that the separable metric space X lies in I^infinity."
+  },
+  {
+   "pdf_page": 58,
+   "text": "Exercise 3.30 takes each X_i to be a compact metric space and each bonding map to be onto."
+  },
+  {
+   "pdf_page": 59,
+   "text": "In Exercise 3.31(b), for the case n = 1 it is assumed that S^0 = {-1, 1}."
+  },
+  {
+   "pdf_page": 63,
+   "text": "From 4.1 on, for the Hausdorff metric, X is a compact metric space with metric d."
+  },
+  {
+   "pdf_page": 64,
+   "text": "In Notation 4.3 and the results that follow, X is a compact metric space with topology T."
+  },
+  {
+   "pdf_page": 74,
+   "text": "In Exercise 4.24(a) the space (S,T) is explicitly not assumed to satisfy a separation axiom (apparently T1; the symbol is garbled)."
+  },
+  {
+   "pdf_page": 82,
+   "text": "For a subset Y of a space S, the phrase component of Y means a component of Y taken as a subspace of itself (with its subspace topology)."
+  },
+  {
+   "pdf_page": 83,
+   "text": "When the boundary of H is written simply as Bd(H), it means the boundary of H in the largest space under consideration."
+  },
+  {
+   "pdf_page": 85,
+   "text": "A neighborhood of p need not be open: G is a neighborhood of p when there is an open U with p in U contained in G."
+  },
+  {
+   "pdf_page": 128,
+   "text": "Authors differ on the meaning of Peano space (some mean Peano continuum, others a Hausdorff continuous image of [0,1]); the definitions of 8.1 are adopted as the most convenient for this chapter."
+  },
+  {
+   "pdf_page": 194,
+   "text": "In this book, one-dimensional continua are called curves; the book discusses in depth only graphs, dendrites and arc-like continua."
+  },
+  {
+   "pdf_page": 204,
+   "text": "Throughout this chapter, the symbol k(p) denotes the composant of p in the continuum under consideration."
+  },
+  {
+   "pdf_page": 216,
+   "text": "When X is written as X_1 union-with-essential-sum X_2 and so on, it is tacitly assumed that X and each X_i are continua (the essential sum notation: X = Y + Z means X is decomposable with Y and Z proper subcontinua whose union is X)."
+  },
+  {
+   "pdf_page": 262,
+   "text": "The four span notions depend on the specific metric d chosen on the continuum X; this dependence is suppressed in the notation."
+  },
+  {
+   "pdf_page": 275,
+   "text": "For simplicity, assume that X and Y are metric spaces (Exercise 12.62)."
+  },
+  {
+   "pdf_page": 307,
+   "text": "In Section 6, X and Y are compact metric spaces and f is a continuous function from X onto Y."
+  },
+  {
+   "pdf_page": 310,
+   "text": "The phrase absolute retract is used in statements even where the property of absolute retracts used in the proof is that of absolute extensors."
+  },
+  {
+   "pdf_page": 312,
+   "text": "In the dimension section (13.53 onward), all spaces are separable metric spaces and n denotes an integer greater than 0."
+  },
+  {
+   "pdf_page": 314,
+   "text": "In the exercises of 13.58, all spaces considered are compact metric spaces."
+  },
+  {
+   "pdf_page": 314,
+   "text": "In the exercises of 13.59 onward, all maps are continuous functions between continua."
+  },
+  {
+   "pdf_page": 322,
+   "text": "In the dimension exercise 13.78, all spaces are separable metric spaces."
+  }
+ ],
+ "topics": [
+  "continua",
+  "nested intersections",
+  "inverse limits",
+  "indecomposable continua",
+  "upper semi-continuous decompositions",
+  "hyperspaces and the Hausdorff metric",
+  "limits of sets",
+  "boundary bumping",
+  "non-cut points",
+  "Cantor set characterization",
+  "Peano continua",
+  "graphs and disconnection number",
+  "dendrites",
+  "irreducible continua and composants",
+  "arc-like and chainable continua",
+  "confluent and weakly confluent maps"
+ ],
+ "caveats": [
+  "Every chunk of the index is marked partial, and the extraction is noticeably garbled in many places: symbols, Greek letters, formulas and some chapter numerals (for example the leading symbol of Chapter V's heading and of Chapter X's first section). Formulas are often described rather than reproduced, so check any statement against the book.",
+  "Page numbering shifts. Printed page n is PDF page n+10 early in the book, but later printed pages fall at about PDF n+8 (printed 315 is PDF 323). Use PDF page numbers in this index.",
+  "Chapter IX and Chapter X boundaries are uncertain in the outline: the references heading at PDF 172 is listed inside the Dendrites chunk, and it is attributed here to Chapter IX.",
+  "The Part Two divider page is not located in the outline, so the front-matter entry covers it only approximately.",
+  "The Special Symbols and Index pages (PDF 324 onward) and the final references are not shown with headings in the outline, so their page range is inferred from the contents listing.",
+  "Chunk c001 gives no printed copyright page and no edition or year, so the front matter does not confirm the edition.",
+  "Some exercise numbers and references pages inside chunks are described as unclear (for example the Chapter IV exercise convention of Theorem 1 in another reference, and garbled notation in Exercise 4.24 with a garbled separation axiom)."
+ ],
+ "notes": "Identified from the title page and the contents pages in front.txt; the year 1992 comes from known-sources.txt and is not printed in the pages seen, so year is null. The front matter does not include the copyright page.",
+ "item_counts": {
+  "axiom": 3,
+  "construction": 6,
+  "corollary": 51,
+  "definition": 174,
+  "example": 26,
+  "exercise": 277,
+  "lemma": 53,
+  "notation": 10,
+  "other": 46,
+  "problem": 16,
+  "proposition": 37,
+  "remark": 41,
+  "theorem": 132
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "Part One",
+   "title": "General Analysis",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "I",
+   "title": "Examples of Continua and Nested Intersections",
+   "pdf_page": 13,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Some Simple Examples",
+   "pdf_page": 13,
+   "printed_page": "3"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "Arcs",
+   "pdf_page": 13,
+   "printed_page": "3"
+  },
+  {
+   "level": 3,
+   "number": "1.2",
+   "title": "n-Cells",
+   "pdf_page": 14,
+   "printed_page": "4"
+  },
+  {
+   "level": 3,
+   "number": "1.3",
+   "title": "n-Spheres",
+   "pdf_page": 14,
+   "printed_page": "4"
+  },
+  {
+   "level": 3,
+   "number": "1.4",
+   "title": "Hilbert Cube",
+   "pdf_page": 14,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "NESTED INTERSECTIONS",
+   "pdf_page": 16,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "EXAMPLES USING NESTED INTERSECTIONS",
+   "pdf_page": 17,
+   "printed_page": "7"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "EXERCISES",
+   "pdf_page": 20,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 25,
+   "printed_page": "15"
+  },
+  {
+   "level": 1,
+   "number": "II",
+   "title": "Inverse Limits of Continua",
+   "pdf_page": 27,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "CARTESIAN PRODUCT SPACES",
+   "pdf_page": 27,
+   "printed_page": "17"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "INVERSE LIMITS",
+   "pdf_page": 28,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "INDECOMPOSABLE CONTINUA FROM INVERSE LIMITS",
+   "pdf_page": 29,
+   "printed_page": "19"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "ANDERSON CHOQUET EMBEDDING THEOREM",
+   "pdf_page": 32,
+   "printed_page": "22"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "<?-LIKE CONTINUA (leading symbol garbled in extraction)",
+   "pdf_page": 34,
+   "printed_page": "24"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "EXERCISES",
+   "pdf_page": 35,
+   "printed_page": "25"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 44,
+   "printed_page": "34"
+  },
+  {
+   "level": 1,
+   "number": "III",
+   "title": "Decompositions of Continua",
+   "pdf_page": 46,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Decomposition spaces",
+   "pdf_page": 46,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "USC decompositions",
+   "pdf_page": 48,
+   "printed_page": "38"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Examples of USC decompositions",
+   "pdf_page": 50,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 55,
+   "printed_page": "45"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 61,
+   "printed_page": "51"
+  },
+  {
+   "level": 1,
+   "number": "IV",
+   "title": "Limits of Sets",
+   "pdf_page": 62,
+   "printed_page": "52"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Hyperspaces",
+   "pdf_page": 62,
+   "printed_page": "52"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Lim inf, lim sup, lim",
+   "pdf_page": 66,
+   "printed_page": "56"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Convergence theorems",
+   "pdf_page": 69,
+   "printed_page": "59"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "General remarks about hyperspaces",
+   "pdf_page": 71,
+   "printed_page": "61"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 73,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "References",
+   "pdf_page": 79,
+   "printed_page": "69"
+  },
+  {
+   "level": 1,
+   "number": "V",
+   "title": "The Boundary Bumping Theorems",
+   "pdf_page": 81,
+   "printed_page": "71"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The Cut Wire Theorem",
+   "pdf_page": 82,
+   "printed_page": "72"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Boundary Bumping Theorems",
+   "pdf_page": 83,
+   "printed_page": "73"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "APPLICATION: CONVERGENCE CONTINUA",
+   "pdf_page": 85,
+   "printed_page": "75"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "APPLICATION: a CONNECTEDNESS",
+   "pdf_page": 88,
+   "printed_page": "78"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "EXERCISES",
+   "pdf_page": 91,
+   "printed_page": "81"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 96,
+   "printed_page": "86"
+  },
+  {
+   "level": 1,
+   "number": "VI",
+   "title": "Existence of Non-Cut Points",
+   "pdf_page": 97,
+   "printed_page": "87"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "THE NON-CUT POINT EXISTENCE THEOREM",
+   "pdf_page": 97,
+   "printed_page": "87"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Location of non-cut points",
+   "pdf_page": 101,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Separation ordering for S(p,q)",
+   "pdf_page": 101,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Non-cut point characterization of the arc",
+   "pdf_page": 105,
+   "printed_page": "95"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 106,
+   "printed_page": "96"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 110,
+   "printed_page": "100"
+  },
+  {
+   "level": 1,
+   "number": "VII",
+   "title": "A General Mapping Theorem",
+   "pdf_page": 112,
+   "printed_page": "102"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The general theorem",
+   "pdf_page": 113,
+   "printed_page": "103"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The Cantor set",
+   "pdf_page": 115,
+   "printed_page": "105"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Application: images of Cantor set",
+   "pdf_page": 116,
+   "printed_page": "106"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Application: characterization of Cantor set",
+   "pdf_page": 118,
+   "printed_page": "108"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 121,
+   "printed_page": "111"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 125,
+   "printed_page": "115"
+  },
+  {
+   "level": 1,
+   "number": "VIII",
+   "title": "General Theory of Peano Continua",
+   "pdf_page": 127,
+   "printed_page": "119"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Peano Spaces and Property S",
+   "pdf_page": 127,
+   "printed_page": "119"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The Hahn-Mazurkiewicz Theorem",
+   "pdf_page": 133,
+   "printed_page": "125"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Arcs in Peano Continua",
+   "pdf_page": 137,
+   "printed_page": "129"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "EXERCISES",
+   "pdf_page": 141,
+   "printed_page": "133"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "REFERENCES",
+   "pdf_page": 146,
+   "printed_page": "138"
+  },
+  {
+   "level": 1,
+   "number": "IX",
+   "title": "Graphs",
+   "pdf_page": 148,
+   "printed_page": "140"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "THE NOTIONS OF GRAPH AND ORDER OF A IN X",
+   "pdf_page": 148,
+   "printed_page": "140"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "CHARACTERIZATIONS OF GRAPHS IN TERMS OF ORDER",
+   "pdf_page": 150,
+   "printed_page": "142"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Disconnection number",
+   "pdf_page": 155,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Applications of the characterization by disconnection number",
+   "pdf_page": 161,
+   "printed_page": "153"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "The Kuratowski graph theorem",
+   "pdf_page": 166,
+   "printed_page": "158"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 167,
+   "printed_page": "159"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 172,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Dendrites",
+   "pdf_page": 173,
+   "printed_page": "165"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Some characterizations of dendrites",
+   "pdf_page": 174,
+   "printed_page": "166"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Cardinality properties of dendrites",
+   "pdf_page": 179,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Approximation by trees and applications",
+   "pdf_page": 183,
+   "printed_page": "175"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "A universal dendrite, planarity of dendrites",
+   "pdf_page": 188,
+   "printed_page": "180"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Two examples",
+   "pdf_page": 193,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References (Chapter X)",
+   "pdf_page": 202,
+   "printed_page": "194"
+  },
+  {
+   "level": 1,
+   "number": "XI",
+   "title": "Irreducible Continua",
+   "pdf_page": 204,
+   "printed_page": "196"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Some elementary properties of irreducible continua",
+   "pdf_page": 205,
+   "printed_page": "197"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Counting composants",
+   "pdf_page": 209,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Kuratowski's characterization",
+   "pdf_page": 213,
+   "printed_page": "205"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Triods and weak triods",
+   "pdf_page": 215,
+   "printed_page": "207"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Sorgenfrey's theorem",
+   "pdf_page": 224,
+   "printed_page": "216"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 230,
+   "printed_page": "222"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 235,
+   "printed_page": "227"
+  },
+  {
+   "level": 1,
+   "number": "XII",
+   "title": "Arc-Like Continua",
+   "pdf_page": 236,
+   "printed_page": "228"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Irreducibility and related properties",
+   "pdf_page": 238,
+   "printed_page": "230"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "CHAINABILITY AND MONOTONE, OPEN IMAGES",
+   "pdf_page": 241,
+   "printed_page": "233"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "REPRESENTATION BY INVERSE LIMITS",
+   "pdf_page": 249,
+   "printed_page": "241"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "UNIVERSAL MAPS AND SPAN",
+   "pdf_page": 259,
+   "printed_page": "251"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "A BRIEF EXCURSION TO HOMOTOPY THEORY",
+   "pdf_page": 263,
+   "printed_page": "255"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Return to arc-like continua",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 271,
+   "printed_page": "263"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 280,
+   "printed_page": "272"
+  },
+  {
+   "level": 1,
+   "number": "XIII",
+   "title": "Special Types of Maps",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "MONOTONE-LIGHT FACTORIZATION",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "OPEN MAPS AND CONTINUOUS DECOMPOSITIONS",
+   "pdf_page": 288,
+   "printed_page": "280"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "INVERSION OF CONNECTED SETS",
+   "pdf_page": 292,
+   "printed_page": "284"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Characterizations of special maps on Peano continua",
+   "pdf_page": 296,
+   "printed_page": "288"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "More on confluent maps",
+   "pdf_page": 303,
+   "printed_page": "295"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Weakly confluent maps",
+   "pdf_page": 307,
+   "printed_page": "299"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 314,
+   "printed_page": "306"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 323,
+   "printed_page": "315"
+  }
+ ]
+}
