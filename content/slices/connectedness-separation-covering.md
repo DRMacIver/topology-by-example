@@ -469,8 +469,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,438 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,438 and 1,467.
+In ZFC, 1,446 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,446 and 1,467.
 
 Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
 metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
@@ -506,25 +506,25 @@ scattered and countably metacompact, and fails hereditary normality. Adding
 [Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
 examples that fail countable metacompactness.
 
-Eight biconnected examples without a dispersion point come from attaching a space built from
+Fourteen biconnected examples without a dispersion point come from attaching a space built from
 countably many punctured Knaster–Kuratowski fans at every vertex of a tree. Each example has a countable set
 of distinguished points carrying a free ultrafilter. Every connected subset with more than
 one point contains an ultrafilter-large subset of those points, so any two such connected
-subsets intersect. The [tree over Balogh’s Dowker space](../spaces/bridge-tree-balogh/index.md)
-is hereditarily normal and fails countable metacompactness.
+subsets intersect. Paracompactness passes from a $T_1$, normal, paracompact starting space to its
+bridge tree via a depth-by-depth $\sigma$-locally finite open refinement, while failing whenever
+the starting space fails paracompactness; together, the trees over a point, the closed ordinal
+space $[0, \omega_1]$, the Tychonoff plank, Bing’s Example H, the countable ordinals, Balogh’s
+Dowker space, and the corkscrew and plank combinations settle every non-metrizable Hausdorff
+dispersion-free biconnected combination in ZFC. In addition, the
+[collapsed Bernstein set](../spaces/collapsed-bernstein-set/index.md) is noncompact, paracompact,
+perfectly normal, connected, locally connected, and totally path-disconnected in ZFC.
 
-Twenty-nine further candidate combinations are realised under additional set-theoretic
-assumptions:
+Twenty-one further candidate combinations are realised under additional set-theoretic
+assumptions (none requires $\diamondsuit$):
 
-- two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, realised by the
-  [Miller attachment of the diamond scattered compactification](../spaces/miller-diamond-compact-attachment/index.md)
-  and the [Miller attachment of the diamond scattered sum](../spaces/miller-diamond-sum-attachment/index.md),
-  both separable-fibre attachments of [Miller's biconnected set](../spaces/miller-biconnected-set/index.md);
-- fifteen under [the continuum hypothesis](../axioms/ch.md), built from
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), separable-fibre point
-  attachments of Miller's set (including
-  [the Miller attachment of the Stone–Čech compactification of the natural numbers](../spaces/miller-stone-cech-naturals-attachment/index.md)
-  and [the Miller attachment of Todorčević's strong S-space](../spaces/miller-todorcevic-strong-s-attachment/index.md)),
+- eleven under [the continuum hypothesis](../axioms/ch.md), built from
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), the
+  [Miller attachment of the convergent sequence with two limits](../spaces/miller-two-limit-attachment/index.md),
   [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
   [Filippov's disk](../spaces/filippov-disk/index.md), and the refined plane with
   [one line](../spaces/scattered-plane-line-quotient/index.md) or
@@ -532,24 +532,22 @@ assumptions:
   disjoint sums formed with ZFC spaces, among them the
   [countable ordinals](../spaces/omega-one/index.md) and
   [Balogh’s Dowker space](../spaces/balogh-dowker/index.md);
-- twelve under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
-  built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md),
-  [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
+- ten under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), together with
-  disjoint sums of these spaces with themselves or with the unit interval, the product of the
-  compact Suslin interval with the unit interval, and uniform-height cones and indiscrete
-  blow-ups.
+  disjoint sums with the unit interval or themselves, the product of the compact Suslin interval
+  with the unit interval, and uniform-height cones and indiscrete blow-ups.
 
 Some combinations realised by these constructions also have examples in ZFC; each such
-combination is counted once, among the 1,438 realised in ZFC.
+combination is counted once, among the 1,446 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,438 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (29 combinations). No candidate combination
-is left without an example, but for the 29
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,446 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (21 combinations). No candidate combination
+is left without an example, but for the 21
 conditional combinations this page gives no example in ZFC and does not establish independence
 from ZFC.

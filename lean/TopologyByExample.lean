@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
@@ -573,6 +574,7 @@ public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
