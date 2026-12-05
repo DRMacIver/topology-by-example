@@ -35,15 +35,15 @@ rational `q`, on the horizontal axis. -/
 def rationalAxis : Set (EuclideanSpace ℝ (Fin 2)) :=
   Set.range fun q : ℚ => !₂[(q : ℝ), 0]
 
-/-- Halbeisen, Related Result 4 (Erdős). There is a colouring of the Euclidean plane with countably many
-colours such that any two distinct points at a rational distance have different colours. -/
+/-- Halbeisen, Related Result 4 (Erdős). Some map `c` from the plane to a countable type separates every
+pair of distinct points whose distance is a rational number: such points never share a value of `c`. -/
 def RelatedResult.erdos_rational_distance_colouring : Prop :=
   ∃ (κ : Type) (_ : Countable κ) (c : EuclideanSpace ℝ (Fin 2) → κ),
     ∀ p q : EuclideanSpace ℝ (Fin 2), p ≠ q → (∃ r : ℚ, dist p q = (r : ℝ)) → c p ≠ c q
 
-/-- Halbeisen, Related Result 4 (Komjáth). There is a colouring of the Euclidean plane with countably many
-colours such that for every rigid motion `σ` of the plane, every colour the colouring uses occurs in
-`σ[Q]` exactly once, where `Q` is the copy `rationalAxis` of the rationals. -/
+/-- Halbeisen, Related Result 4 (Komjáth). Some map `c` from the plane to a countable type has the
+following property: whatever isometry `σ` of the plane is applied to the rational points `Q` of the
+horizontal axis (`rationalAxis`), each value taken by `c` is taken at exactly one point of `σ[Q]`. -/
 def RelatedResult.komjath_rigid_motion_copy : Prop :=
   ∃ (κ : Type) (_ : Countable κ) (c : EuclideanSpace ℝ (Fin 2) → κ),
     ∀ σ : EuclideanSpace ℝ (Fin 2) ≃ᵢ EuclideanSpace ℝ (Fin 2),

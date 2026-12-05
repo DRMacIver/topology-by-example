@@ -8,9 +8,9 @@ import Halbeisen.Glossary.Ch04
 /-!
 # Halbeisen 4.S.ramsey_implies_doughnut: the Ramsey property implies the doughnut property
 
-This item observes that every family of infinite subsets of `ω` with the Ramsey property also has the
-doughnut property. The book's proof is a remark: take the doughnut with empty lower bound, that is, the
-doughnut `[∅, b]^ω` for a suitable infinite `b`. The statement is recorded for families `𝒜 ⊆ [ω]^ω`, as
+The Ramsey property is at least as strong as the doughnut property: a family of infinite subsets of `ω`
+that has the first has the second. The reason is one line: if `[b]^ω` lies inside the family or misses it,
+then so does the doughnut `[∅, b]^ω`, which is the same set. The statement is recorded for families `𝒜 ⊆ [ω]^ω`, as
 in the book's standing setting, through the chapter glossary's `HasRamseyProperty` and `HasDoughnutProperty`.
 The standing hypothesis `𝒜 ⊆ [ω]^ω` is kept as an explicit, otherwise unused hypothesis, so the statement
 is exactly the book's; the glossary's basic API lemma `HasRamseyProperty.hasDoughnutProperty` proves the

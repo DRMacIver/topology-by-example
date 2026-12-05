@@ -81,6 +81,8 @@ private theorem ncard_toggle_parity (S : Set ℕ) (hS : S.Finite) (a : ℕ) :
     rw [heq, ncard_insert_of_notMem ha hS]
     omega
 
+/-- Halbeisen 4.S.infinite_colouring_no_homogeneous. Some map `π` from the subsets of `ω` to two colours
+has no infinite `x ⊆ ω` on whose infinite subsets it is constant. -/
 theorem exists_colouring_no_infinite_homogeneous :
     ∃ π : Set ℕ → Fin 2, ∀ x : Set ℕ, x.Infinite → ¬ ∃ c : Fin 2, ∀ y ∈ infSubsets x, π y = c := by
   refine ⟨parityColour, ?_⟩

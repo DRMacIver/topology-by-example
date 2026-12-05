@@ -8,9 +8,9 @@ import Halbeisen.Glossary.Ch04
 /-!
 # Halbeisen 4.S.schur_mod_p: Schur's solvability result for the Fermat equation modulo primes
 
-This item records, without proof, a result attributed to Schur in the notes to the chapter: for each
-natural number `m`, the equation `x ^ m + y ^ m = z ^ m` has a solution in the integers modulo `p` with `x`, `y`, `z` all
-non-zero, for all sufficiently large primes `p`. The book gives no proof and cites the literature. The
+This item records, without proof, a result of Schur mentioned in the notes to the chapter: fix an exponent
+`m`; then once the prime `p` is large enough, the Fermat equation `x ^ m + y ^ m = z ^ m` can be solved modulo
+`p` with none of `x`, `y`, `z` equal to zero. The book gives no proof and cites the literature. The
 statement is formalized as a `Prop`-valued definition, with `ZMod p` for the integers modulo `p`.
 
 A "non-zero solution" is read, as is usual for Fermat-type equations, as one in which none of `x`, `y`, `z`
@@ -29,9 +29,9 @@ reviews it and is responsible for it.
 
 namespace Halbeisen
 
-/-- Halbeisen 4.S.schur_mod_p (cited, not proved in the book). For every positive natural number `m`
-there is a bound `N` such that for every prime `p ≥ N` the equation `x ^ m + y ^ m = z ^ m` has a solution
-`(x, y, z)` in `ZMod p` with `x`, `y` and `z` all non-zero. The degenerate case `m = 0` is excluded (see the module
+/-- Halbeisen 4.S.schur_mod_p (cited, not proved in the book). Given `m > 0`, some
+bound `N` has the property that for each prime `p ≥ N` there are nonzero `x`, `y`, `z` in `ZMod p` with
+`x ^ m + y ^ m = z ^ m`. The degenerate case `m = 0` is excluded (see the module
 docstring). -/
 def Cited.schur_mod_p_nontrivial_solution : Prop :=
   ∀ m : ℕ, 0 < m → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →

@@ -28,7 +28,7 @@ open Set
 universe u
 
 -- LOCAL DEF
-/-- The `i`-th element of a finite set of numbers in increasing order, counting from `0`. The value is
+/-- Halbeisen, Related Result 0 (local notion). The `i`-th element of a finite set of numbers in increasing order, counting from `0`. The value is
 only used for `i` below the cardinality of the set. -/
 def ithElem (x : Finset ℕ) (i : ℕ) : ℕ :=
   (x.sort).getD i 0

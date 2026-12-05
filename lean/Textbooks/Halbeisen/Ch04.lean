@@ -28,7 +28,6 @@ import Halbeisen.Ch04.S_almost_equal_equivalence
 import Halbeisen.Ch04.S_ramsey_implies_doughnut
 import Halbeisen.Ch04.S_doughnut_not_ramsey
 import Halbeisen.Ch04.S_schur_mod_p
-import Halbeisen.Ch04.S_ramsey_sets_not_doughnuts
 import Halbeisen.Ch04.RR000
 import Halbeisen.Ch04.RR001
 import Halbeisen.Ch04.RR002

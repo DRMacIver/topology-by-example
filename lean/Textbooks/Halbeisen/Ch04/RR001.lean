@@ -8,9 +8,10 @@ import Halbeisen.Glossary.Ch04
 /-!
 # Halbeisen, Related Result 1: Ramsey numbers
 
-This file records the claims that the Related Result makes about the Ramsey numbers `R(n, m)`. The number
-`R(n, m)` is the least number of people that must be present so that `n` of them pairwise shook hands or `m`
-of them pairwise did not. Two-colourings of the pairs of people stand for the handshake pattern, colour `1` for
+This file records the claims that the Related Result makes about the Ramsey numbers `R(n, m)`. Picture a
+party: `R(n, m)` is the smallest guest count `N` that forces, whatever the handshakes, either a group of `n`
+guests in which everyone has shaken hands with everyone else or a group of `m` guests with no handshake inside
+it. Two-colourings of the pairs of people stand for the handshake pattern, colour `1` for
 a handshake and colour `0` for none, and the people are the numbers below `N`, so the definitions use
 `finSubsets` of `Set.Iio N` from the glossary. The existence of the Ramsey numbers is recorded as a claim
 (it follows from the Finite Ramsey Theorem, which the Related Result cites rather than proves here).
@@ -29,7 +30,7 @@ namespace Halbeisen
 -- LOCAL DEF
 /-- Halbeisen, Related Result 1 (local rendering of the party condition). `IsRamseyParty N n m` holds when, for
 every way of colouring the pairs of the people `0, …, N - 1` with two colours (`1` for a handshake, `0` for
-none), there are `n` people who pairwise shook hands or `m` people who pairwise did not. -/
+none), some `n` of them are joined by colour `1` throughout or some `m` of them by colour `0` throughout. -/
 def IsRamseyParty (N n m : ℕ) : Prop :=
   ∀ π : Finset ℕ → Fin 2,
     (∃ H ∈ finSubsets (Set.Iio N) n, ∀ x ∈ finSubsets (H : Set ℕ) 2, π x = 1) ∨
@@ -42,20 +43,20 @@ the least such number and not the junk value of `sInf` on an empty set. -/
 noncomputable def ramseyNumber (n m : ℕ) : ℕ :=
   sInf {N : ℕ | IsRamseyParty N n m}
 
-/-- Halbeisen, Related Result 1. Ramsey numbers exist for all `n, m`: for all `n` and `m` there is a number
-of people `N` such that `IsRamseyParty N n m` holds. -/
+/-- Halbeisen, Related Result 1. Every Ramsey number is defined: for all `n` and `m` some `N` satisfies
+`IsRamseyParty N n m` (by the Finite Ramsey Theorem). -/
 def RelatedResult.ramsey_numbers_exist : Prop :=
   ∀ n m : ℕ, ∃ N : ℕ, IsRamseyParty N n m
 
-/-- Halbeisen, Related Result 1. It is easy to show that `R(2, 3) = 3`. -/
+/-- Halbeisen, Related Result 1. The Ramsey number `R(2, 3)` equals `3`; the book calls this easy. -/
 def RelatedResult.ramsey_two_three : Prop :=
   ramseyNumber 2 3 = 3
 
-/-- Halbeisen, Related Result 1. In general `R(2, n) = n`, for every number `n`. -/
+/-- Halbeisen, Related Result 1. More generally, `R(2, n)` equals `n` for every `n`. -/
 def RelatedResult.ramsey_two_general : Prop :=
   ∀ n : ℕ, ramseyNumber 2 n = n
 
-/-- Halbeisen, Related Result 1. The book leaves it as an exercise to show that `R(3, 3) = 6`. -/
+/-- Halbeisen, Related Result 1. The Ramsey number `R(3, 3)` equals `6` (an exercise in the book). -/
 def RelatedResult.ramsey_three_three : Prop :=
   ramseyNumber 3 3 = 6
 

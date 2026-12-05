@@ -14,10 +14,10 @@ exactly when `x < y`. It states two facts about it: for any two infinite sets `H
 product `[M₁]^1 × [M₂]^1` is monochromatic. The colouring is formalized as `productOrderColouring`, a total
 function on pairs of finite sets of naturals (`(Fin 2 → Finset ℕ) → Fin 2`), and monochromatic products are the
 glossary notion `IsMonochromaticProduct`. The colouring is a `LOCAL DEF`: it is used only by this item.
-Its values on pairs of singletons are the book's colouring, and its values on other pairs are an arbitrary
-extension that no statement uses.
+Its values on pairs of singletons are the book's colouring; on other pairs it extends the rule in the obvious
+way (colour `1` when the whole first set lies below the second), and no statement uses those values.
 
-The two claims are stated as `theorem`s with proofs `by sorry`. The item's remark that the two facts are easy to
+Both claims are proved. The item's remark that the two facts are easy to
 see is motivation and is not formalized. No claim of the item is deferred, and no degenerate-case hypothesis is
 added.
 

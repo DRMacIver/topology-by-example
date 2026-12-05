@@ -9,12 +9,11 @@ import Halbeisen.Ch04.I4_0
 /-!
 # Halbeisen 4.S.finite_colouring_almost_homogeneous: one infinite set almost homogeneous for all sizes
 
-The claim is that for every positive number `r` and every colouring of the finite subsets of `ω` with `r`
-colours, there is one infinite set which is almost homogeneous for the restriction of the colouring to
-`[ω]^n` for every `n` at once. The restriction `π_n` is not a separate object here: the colouring is the total
+Colour all finite subsets of `ω` with `r ≥ 1` colours. The claim is that a single infinite set can be
+found that is almost homogeneous, simultaneously for every size `n`, for the colouring cut down to `[ω]^n`. The restriction `π_n` is not a separate object here: the colouring is the total
 function `π : Finset ℕ → Fin r`, and `IsAlmostHomogeneous π n H` only looks at its values on `[ω]^n`. The book
-answers the question affirmatively by Proposition 4.7, which is a later item of this chapter; the statement is
-formalized directly and is not deduced from `Halbeisen.Ch04.I4_7`, so the proof stage may use that item.
+obtains the answer from Proposition 4.7. Here the proof is direct: Ramsey's theorem (4.0) gives a decreasing
+sequence of infinite sets, the `k`-th homogeneous for `k`-element sets, and a diagonal set is taken from it.
 
 Degenerate-case hypotheses: none were added.
 
@@ -29,9 +28,8 @@ namespace Halbeisen
 open Set
 open scoped Cardinal
 
-/-- Halbeisen 4.S.finite_colouring_almost_homogeneous. For every positive number `r` and every colouring
-of the finite subsets of `ω` with `r` colours, there is an infinite set `H ⊆ ω` which is almost homogeneous
-for each of the restrictions of the colouring to `[ω]^n`, `n ∈ ω`, simultaneously. -/
+/-- Halbeisen 4.S.finite_colouring_almost_homogeneous. If `r > 0` and `π` assigns one of `r` colours to each
+finite subset of `ω`, then one infinite `H ⊆ ω` is almost homogeneous for `π` in every size `n`. -/
 theorem exists_infinite_almost_homogeneous_all_sizes (r : ℕ) (hr : 0 < r) (π : Finset ℕ → Fin r) :
     ∃ H : Set ℕ, H.Infinite ∧ ∀ n : ℕ, IsAlmostHomogeneous π n H := by
   -- For each arity `k` and each set `S`, pass to an infinite subset of `S` that is homogeneous for `k`-sets.

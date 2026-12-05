@@ -33,7 +33,8 @@ Conventions fixed for the whole book:
 * General statements about arbitrary sets, cardinals or ordinals are universe-polymorphic; `CH` and
   `GCH` are stated at universe `0`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
+reviews it and is responsible for it.
 -/
 
 namespace Halbeisen
@@ -183,9 +184,9 @@ theorem equivClass_eq_or_disjoint {α : Type u} {S : Set α} {R : Set (α × α)
     apply hxy
     exact htrans x hx z hz y hy hxz ((hsymm y hy z hz).1 hyz)
 
-/-- Halbeisen 3.D.representatives. A set `A ⊆ S` is a set of representatives for the equivalence relation
-`R` on `S` when every equivalence class of an element of `S` meets `A` in exactly one element.
-new. -/
+/-- Halbeisen 3.D.representatives. `A` is a transversal (set of representatives) of the relation `R` on
+`S`: `A ⊆ S`, and each `x ∈ S` is `R`-related to exactly one member of `A` (that is, the class of `x`
+contains exactly one point of `A`). new. -/
 def IsRepresentatives {α : Type u} (S : Set α) (R : Set (α × α)) (A : Set α) : Prop :=
   A ⊆ S ∧ ∀ x ∈ S, ∃! y, y ∈ A ∧ y ∈ equivClass S R x
 

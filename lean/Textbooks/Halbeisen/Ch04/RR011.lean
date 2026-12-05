@@ -27,7 +27,7 @@ namespace Halbeisen
 universe u
 
 -- LOCAL DEF
-/-- A sequence in a normed space is a basic sequence when its terms are nonzero and there is a uniform constant
+/-- Halbeisen, Related Result 11 (local notion). A sequence in a normed space is a basic sequence when its terms are nonzero and there is a uniform constant
 bounding every finite partial sum of an expansion by a constant times any later partial sum of the same expansion. -/
 def IsBasicSeq {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] (x : ℕ → X) : Prop :=
   (∀ n, x n ≠ 0) ∧
@@ -35,7 +35,7 @@ def IsBasicSeq {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpac
       ‖∑ k ∈ Finset.range m, a k • x k‖ ≤ K * ‖∑ k ∈ Finset.range n, a k • x k‖
 
 -- LOCAL DEF
-/-- A closed linear subspace `Y` has an unconditional basis when there is a basic sequence of vectors of `Y` whose
+/-- Halbeisen, Related Result 11 (local notion). A closed linear subspace `Y` has an unconditional basis when there is a basic sequence of vectors of `Y` whose
 closed linear span is `Y`, and whose expansions are unconditionally convergent in the sense that changing the signs
 of the coefficients changes the norm of each finite partial sum by at most a fixed factor. -/
 def HasUnconditionalBasis {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
@@ -46,7 +46,7 @@ def HasUnconditionalBasis {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] 
       ‖∑ k ∈ Finset.range m, s k • a k • e k‖ ≤ C * ‖∑ k ∈ Finset.range m, a k • e k‖
 
 -- LOCAL DEF
-/-- A subspace `Z` of a normed space is decomposable when it is the algebraic direct sum of two closed subspaces,
+/-- Halbeisen, Related Result 11 (local notion). A subspace `Z` of a normed space is decomposable when it is the algebraic direct sum of two closed subspaces,
 each of which is infinite dimensional. -/
 def IsDecomposableSubspace {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (Z : Submodule 𝕜 X) : Prop :=
@@ -54,7 +54,7 @@ def IsDecomposableSubspace {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X]
     Disjoint W V ∧ ¬ FiniteDimensional 𝕜 W ∧ ¬ FiniteDimensional 𝕜 V
 
 -- LOCAL DEF
-/-- A closed subspace `Y` is hereditarily indecomposable when no closed subspace of `Y` is decomposable. -/
+/-- Halbeisen, Related Result 11 (local notion). A closed subspace `Y` is hereditarily indecomposable when no closed subspace of `Y` is decomposable. -/
 def IsHereditarilyIndecomposable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     (Y : Submodule 𝕜 X) : Prop :=
   ∀ Z : Submodule 𝕜 X, IsClosed (Z : Set X) → Z ≤ Y → ¬ IsDecomposableSubspace Z
@@ -78,9 +78,9 @@ def RelatedResult.brunel_sucheston_subsequence : Prop :=
           (∀ hn : 0 < n, n ≤ i ⟨0, hn⟩ + 1) → (∀ hn : 0 < n, n ≤ j ⟨0, hn⟩ + 1) →
             |‖∑ k, a k • x (φ (i k))‖ - ‖∑ k, a k • x (φ (j k))‖| < ε n
 
-/-- Halbeisen, Related Result 11, Gowers's Dichotomy Theorem. Every infinite dimensional Banach space over the real
-or complex numbers has an infinite dimensional closed subspace which either has an unconditional basis or is
-hereditarily indecomposable. As usual in Banach space theory, a subspace here is an infinite dimensional closed
+/-- Halbeisen, Related Result 11, Gowers's Dichotomy Theorem. Let `X` be a real or complex Banach space of
+infinite dimension. Then some closed subspace `Y` of `X`, itself of infinite dimension, admits an unconditional
+basis or is hereditarily indecomposable (or both). As usual in Banach space theory, a subspace here is an infinite dimensional closed
 linear subspace; without this the zero subspace would witness the claim trivially. The book does not say that the
 space is infinite dimensional; we assume it, since a finite dimensional space has no such subspace. -/
 def RelatedResult.gowers_dichotomy : Prop :=

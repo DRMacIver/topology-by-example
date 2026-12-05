@@ -367,8 +367,8 @@ private theorem sortedColour_triple (f : ℕ → EuclideanSpace ℝ (Fin 2)) (i 
   unfold sortedColour
   simp only [hcard, ↓reduceDIte, h0, h1, h2]
 
-/-- Halbeisen 4.3. For every positive integer `n` there is `N` such that every set of `N` points in the
-Euclidean plane with no three collinear contains `n` points forming the vertices of a convex `n`-gon. -/
+/-- Halbeisen 4.3. Given `n > 0`, some `N` has this property: whenever `N` points of the plane are chosen
+with no three on a common line, `n` of them are the vertices of a convex polygon. -/
 theorem exists_convex_polygon_of_no_three_collinear (n : ℕ) (hn : 0 < n) :
     ∃ N : ℕ, ∀ P : Set (EuclideanSpace ℝ (Fin 2)), P.Finite → P.ncard = N → NoThreeCollinear P →
       ∃ Q ⊆ P, Q.ncard = n ∧ IsConvexPolygonVertices Q := by

@@ -8,16 +8,16 @@ import Halbeisen.Glossary.Ch04
 /-!
 # Halbeisen 4.4: Schur's theorem
 
-Corollary 4.4 (Schur's theorem): for every finite colouring of the positive integers there exist three
-distinct positive integers of one colour, one of which is the sum of the other two.
+Corollary 4.4 (Schur's theorem): however the positive integers are split into finitely many colour classes,
+one class contains pairwise distinct `x`, `y`, `z` with `x + y = z`.
 
 A colouring with `r` colours is a function `ℕ → Fin r`; only its values on the positive integers enter
 the statement, so the value at `0` plays no role. The degenerate case `r = 0` needs no extra hypothesis,
 since no function `ℕ → Fin 0` exists and the statement is then vacuous. The statement is not generalised
 and no hypothesis is added beyond the book's.
 
-The proof does not go through the finite Ramsey theorem (Corollary 4.2), which is still unproved in this
-formalization. Instead it uses Mathlib's Hindman theorem on finite sums: a finite colouring of the
+The proof does not follow the book's route through the finite Ramsey theorem (Corollary 4.2). Instead it
+uses Mathlib's Hindman theorem on finite sums: a finite colouring of the
 positive integers has a monochromatic stream whose finite sums all share one colour, and two of those
 sums already give the required triple.
 
@@ -63,8 +63,8 @@ private theorem exists_triple_of_FS (b : Stream' ℕ+) (P : ℕ+ → Prop)
       (pnat_ne_add_right _ _), (pnat_ne_add_left _ _), rfl, hP _ hu, hPv,
       hP _ (Hindman.FS.cons b _ hv)⟩
 
-/-- Halbeisen 4.4. If the positive integers are finitely coloured, there are three distinct positive
-integers `x, y, z` of one colour with `x + y = z`. Schur's theorem. -/
+/-- Halbeisen 4.4 (Schur's theorem). For any `f : ℕ → Fin r`, some pairwise distinct positive `x`, `y`, `z`
+with `x + y = z` all have the same value under `f`. -/
 theorem schur_monochromatic_sum (r : ℕ) (f : ℕ → Fin r) :
     ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ x + y = z ∧
       f x = f y ∧ f y = f z := by

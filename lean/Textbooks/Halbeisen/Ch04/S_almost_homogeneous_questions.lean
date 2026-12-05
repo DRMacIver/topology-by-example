@@ -19,9 +19,8 @@ glossary convention requires, and `IsAlmostHomogeneous` is the glossary notion. 
 Proposition 4.7 with every `r_k` and `n_k` equal to `2`; it is stated directly here, and it is not derived
 from the formalization of Proposition 4.7.
 
-Not formalized: the claim that the axioms of Set Theory do not decide how large the number asked for in the
-first question is, and the corresponding claim for the dual question, are both deferred as meta-mathematical
-(class DEFERRED_META, cf. Chapter 18). The two questions themselves are open questions rather than claims
+Not formalized: the remark that the size asked for in the first question, and likewise in the dual one, is
+independent of ZFC; both are meta-mathematical and deferred (class DEFERRED_META, cf. Chapter 18). The two questions themselves are open questions rather than claims
 (class NO_FORMAL_CONTENT), so no statement is made for them. No degenerate-case hypothesis is added.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
