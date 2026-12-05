@@ -21,9 +21,25 @@ reviews it and is responsible for it.
 
 namespace Halbeisen
 
+/-- The empty structure on the empty domain: no function or relation symbols can be interpreted,
+so every relation is false. -/
+private instance emptyStructure : Ch8.signature.Structure (↥(∅ : Finset ℕ)) where
+  funMap := fun f _ => (f : Empty).elim
+  RelMap := fun _ _ => False
+
 /-- Halbeisen 8.S.kbar_nonempty. The collection `K̄` of finite models of the theory `T` with domain a
 finite subset of `ω` is non-empty. -/
 theorem kbar_nonempty : Ch8.Kbar ≠ ∅ := by
-  sorry
+  refine Set.ne_empty_iff_nonempty.mpr ⟨⟨∅, emptyStructure⟩, ?_⟩
+  rw [Ch8.mem_Kbar_iff, Ch8.model_theoryT_iff]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rintro ⟨a, ha⟩
+    simp at ha
+  · rintro ⟨a, ha⟩
+    simp at ha
+  · rintro ⟨a, ha⟩
+    simp at ha
+  · intro n z _ l
+    exact (Finset.notMem_empty _ (z 0).2).elim
 
 end Halbeisen

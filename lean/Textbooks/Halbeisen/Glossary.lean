@@ -19,8 +19,16 @@ import Halbeisen.Glossary.Ch13
 import Halbeisen.Glossary.Ch14
 import Halbeisen.Glossary.Ch15
 import Halbeisen.Glossary.Ch16
+import Halbeisen.Glossary.Ch17
+import Halbeisen.Glossary.Ch18
 import Halbeisen.Glossary.Ch20
 import Halbeisen.Glossary.Ch21
+import Halbeisen.Glossary.Ch22
+import Halbeisen.Glossary.Ch23
+import Halbeisen.Glossary.Ch24
+import Halbeisen.Glossary.Ch25
+import Halbeisen.Glossary.Ch26
+import Halbeisen.Glossary.Ch27
 import Halbeisen.Glossary.Ch28
 import Halbeisen.Glossary.Ch29
 

@@ -20,7 +20,10 @@ Reading choice: the book's phrase admits the reading "unique among Fraïssé lim
 narrower reading "unique among those whose domain is `ω`". The first implies the second, so the statement
 given is the stronger of the two.
 
-No degenerate-case hypothesis is added, and no part of the item is deferred. The proof is left to the reader.
+No degenerate-case hypothesis is added, and no part of the item is deferred. The proof is the standard
+back-and-forth argument: any two countable Fraïssé limits of the same class are isomorphic. It is taken from
+Mathlib's `FirstOrder.Language.IsFraisseLimit.nonempty_equiv`, which builds the isomorphism by alternating
+extensions of finitely generated partial isomorphisms between the two structures.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -36,7 +39,7 @@ theory `T` are isomorphic, so the Fraïssé limit `M` is unique up to isomorphis
 theorem fraisse_limit_unique (M N : Type) [Ch8.signature.Structure M] [Ch8.signature.Structure N]
     [Countable M] [Countable N] (hM : IsFraisseLimit Ch8.finiteModelClass M)
     (hN : IsFraisseLimit Ch8.finiteModelClass N) :
-    Nonempty (M ≃[Ch8.signature] N) := by
-  sorry
+    Nonempty (M ≃[Ch8.signature] N) :=
+  IsFraisseLimit.nonempty_equiv hM hN
 
 end Halbeisen
