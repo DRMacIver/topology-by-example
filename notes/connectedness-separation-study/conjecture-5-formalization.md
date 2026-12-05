@@ -347,11 +347,14 @@ question is asserted.
 The owner redirected the active separable work toward a universal impossibility
 proof on 5 December. The [impossibility-route note](conjecture-5-impossibility-route.md)
 records the equivalent finite-deletion target and independently reviewed
-countable-core reductions. One point deletion eliminates all finite traces
-of connected subsets on a dispersion set. A Cantor–Bendixson argument then
-reduces any hypothetical counterexample with a closed countable dispersion
-set to an increasing union of open co-countable totally disconnected
-subspaces. In the discrete-core case a continuous height gives a further
+countable-core reductions. Every Polish biconnected space has a countable
+dispersion set, by a decreasing closed-subspace recursion that must stop
+at a countable stage. No closedness of that countable set is asserted.
+Deleting at most one point eliminates finite core traces of nondegenerate
+connected subsets, giving an increasing cover by co-countable totally disconnected Gδ Polish
+subspaces. A Cantor–Bendixson argument gives an open version when a closed
+countable dispersion set is available. In the discrete-core case a continuous
+height gives a further
 alternative between high dispersion levels and nested closed connected
 subspaces with empty intersection. None of these limit alternatives has
 been excluded. This work remains informal; the separable question is still
