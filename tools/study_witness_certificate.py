@@ -363,6 +363,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
         "-/\n"
         + GENERATED_STYLE
+        + _GENERATED_LINTERS
         + "open Set Filter Topology Cardinal\n"
         + "set_option maxRecDepth 20000\n"
         + "namespace StudyWitnessCertificate.Core\n"

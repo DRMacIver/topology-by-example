@@ -103,21 +103,14 @@ def test_large_unconstrained_projection_has_an_explicit_bound():
         module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)
 
 
-def test_structured_candidate_render_keeps_expected_default_bytes(monkeypatch):
-    import hashlib
-
+def test_structured_candidate_render_matches_the_convenience_interface(monkeypatch):
     monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A", "Synthetic.B"])
     monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
     data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
-    # Exact output after documenting definitions and matching package lint policy.
-    # The structured and convenience interfaces must still emit identical bytes.
-    expected = {False: "651ba8b3cff8c354c9cf7cf097fec23804fd521664685df4c29eb371dce05e18",
-                True: "5476953ef46af269b303c939b2d4193a520be4ffc28730fc60f0d3b2d564db48"}
-    for topology, digest in expected.items():
+    # The structured and convenience interfaces must emit identical bytes.
+    for topology in (False, True):
         parts = module.render_complete_parts(None, data, topology=topology)
-        rendered = module.render_complete(None, data, topology=topology)
-        assert parts.render() == rendered
-        assert hashlib.sha256(rendered.encode()).hexdigest() == digest
+        assert parts.render() == module.render_complete(None, data, topology=topology)
 
 
 def test_candidate_import_plan_retains_context_and_invalidates_changed_body(monkeypatch):

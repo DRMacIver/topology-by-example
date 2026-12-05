@@ -124,6 +124,14 @@ end Toy
 def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
     from study_generated_lean import GENERATED_STYLE, HEARTBEATS
     from study_interface_check import render as render_interface
+    from topology_by_example.content_lean import GENERATED_STYLE_LINTERS
+
+    # The shared list of per-command style linters (the owner approved switching off the
+    # whitespace linter in generated files on 2026-12-05), the generated-only line-length
+    # exceptions, the tactic-shape linters of the witness shards and the interface module's
+    # documented private-module exception.
+    approved = {*GENERATED_STYLE_LINTERS, 'style.longLine', 'longDeclaration',
+                'unusedTactic', 'unreachableTactic', 'privateModule'}
 
     inventory = {'properties': ['alpha', 'beta', 'gamma'],
                  'rows': [{'pattern': '110', 'verified_witnesses': ['s110']}]}
@@ -134,9 +142,10 @@ def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
         assert not re.search(r'^set_option maxHeartbeats 0$', source, re.M), name
         assert source.count('set_option maxHeartbeats 0 in\n') == source.count(HEARTBEATS), name
         assert not re.search(r'^ +(?:open|namespace|set_option|def|theorem|/--)\b', source, re.M), name
-        assert 'set_option linter.style.whitespace false' not in source
-        assert 'set_option linter.style.setOption false' not in source
-        assert 'set_option linter.mathlibStandardSet false' not in source
+        # Only the approved style linters may be switched off; never the standard set wholesale.
+        disabled = set(re.findall(r'^set_option (?:weak\.)?linter\.(\S+) false$', source, re.M))
+        assert disabled <= approved, (name, disabled - approved)
+        assert 'mathlibStandardSet' not in source, name
         public_definition_docs(source)
 
 

@@ -82,7 +82,7 @@ HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems")
 GENERATED_STYLE_LINTERS = (
     "dupNamespace", "unnecessarySeqFocus", "style.docString", "style.nameCheck",
     "internalConstructors", "tacticAnalysis", "overlappingInstances", "concreteInstances",
-    "unusedDecidableInType", "unusedFintypeInType",
+    "unusedDecidableInType", "unusedFintypeInType", "style.whitespace",
 )
 
 
@@ -878,7 +878,8 @@ David R. MacIver, who reviews it and is responsible for it.
 -- Generated lines are not wrapped, and the per-row tables are long.
 set_option linter.style.longLine false
 set_option linter.longDeclaration false
-
+""" + generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.") + """
 @[expose] public section
 
 universe u
