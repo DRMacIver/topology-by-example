@@ -27,6 +27,7 @@ namespace Halbeisen
 /-- Halbeisen 13.S.no_natural_half_of_one. In the standard model of arithmetic on the natural
 numbers, the sentence `∃x (x + x = 1)` fails: no natural number `n` satisfies `n + n = 1`. -/
 theorem not_halfOfOneSentence_nat : ¬ HalfOfOneSentence (1 : ℕ) := by
-  sorry
+  rintro ⟨n, hn⟩
+  omega
 
 end Halbeisen
