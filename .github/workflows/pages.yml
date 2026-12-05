@@ -55,7 +55,10 @@ jobs:
             texlive-fonts-extra \
             texlive-pictures \
             texlive-science \
-            texlive-bibtex-extra
+            texlive-bibtex-extra \
+            texlive-plain-generic \
+            tex-gyre \
+            lmodern
 
       - name: Build monograph PDFs
         run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs

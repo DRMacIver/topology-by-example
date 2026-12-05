@@ -242,7 +242,10 @@ jobs:
             texlive-fonts-extra \
             texlive-pictures \
             texlive-science \
-            texlive-bibtex-extra
+            texlive-bibtex-extra \
+            texlive-plain-generic \
+            tex-gyre \
+            lmodern
 
       - name: Check monograph generated files are up to date
         run: uv run python monographs/build.py --all --check
