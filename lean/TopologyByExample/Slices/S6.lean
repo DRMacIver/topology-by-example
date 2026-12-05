@@ -287,6 +287,7 @@ theorem covers : data.Covers := by decide +kernel
 /-- Exactly 41 of the 1024 rows of S6 are consistent. -/
 theorem card_consistent :
     ((Row.all 10).filter fun r ↦ decide (data.Consistent r)).length = 41 := by
+  rw [data.length_filter_consistent]
   decide +kernel
 
 /-! ### Completing the base rows

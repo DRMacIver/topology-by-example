@@ -5,7 +5,13 @@
 <p class="kind"><a href="{{ root }}lean/index.html">Lean library</a> · module <span class="lean-modname">{{ mod.name }}</span></p>
 <h1>{{ site.lean_doc_inline(mod.title, root) }}</h1>
 {% if site.config.source_base_url %}<p class="decl-uses"><a href="{{ site.source_url(mod.path, root) }}">Source file</a></p>{% endif %}
-{% if mod.certificate_mode %}
+{% if mod.compact %}
+<p class="lean-certificate-note">This generated module has {{ mod.decls|length }} declarations{% if mod.endpoints %};
+the statements this site refers to are shown below{% endif %}. Every declaration is listed in the
+index{% if mod.endpoints %} after them{% endif %}; the complete statements and proofs are in the
+<a href="{{ root }}{{ mod.raw_page }}">Lean source file</a>
+(<a href="{{ root }}{{ mod.raw_page }}" download>download exact source</a>).</p>
+{% elif mod.certificate_mode %}
 <p class="lean-certificate-note">This generated certificate has {{ mod.decls|length }} declarations.
 The endpoint statements are shown below; the complete definitions and proofs are in the
 <a href="{{ root }}{{ mod.raw_page }}">Lean source file</a>
@@ -25,17 +31,18 @@ The endpoint statements are shown below; the complete definitions and proofs are
 <div class="prose lean-doc lean-section">{{ site.lean_doc(item.text, root, item.namespace, item.opens) }}</div>
 {% elif item.kind == "context" and not mod.certificate_mode %}
 <pre class="lean lean-context"><code>{{ site.lean_code(item.text, root, item.namespace, item.opens) }}</code></pre>
-{% elif item.kind == "decl" and (not mod.certificate_mode or item.decl.name in mod.endpoint_names) %}
-{% if mod.certificate_mode and not first.endpoint %}<h2 id="certificate-endpoints">Endpoint statements</h2>{% set first.endpoint = true %}{% endif %}
+{% elif item.kind == "decl" and (not mod.certificate_mode or mod.is_endpoint(item.decl)) %}
+{% if mod.certificate_mode and not first.endpoint %}<h2 id="certificate-endpoints">{{ "Statements referred to on this site" if mod.compact else "Endpoint statements" }}</h2>{% set first.endpoint = true %}{% endif %}
 {% set d = item.decl %}
 {% set self_href = root ~ mod.page ~ "#" ~ site.fragment(d.anchor) %}
 <section class="lean-decl" id="{{ d.anchor }}" aria-labelledby="{{ d.anchor }}-h">
   <h3 id="{{ d.anchor }}-h" class="decl-head">{{ site.decl_heading(mod, d, root) }}</h3>
   {% if d.name and d.namespace %}<p class="decl-fullname">{{ d.name }}</p>{% endif %}
   {% if d.doc %}<div class="prose decl-doc">{{ site.lean_doc(d.doc, root, d.namespace, d.opens) }}</div>{% endif %}
-  {% set inline = not mod.certificate_mode and d.proof and site.show_body_inline(d) %}
+  {% set full = not mod.certificate_mode or mod.compact %}
+  {% set inline = full and d.proof and site.show_body_inline(d) %}
   <pre class="lean lean-statement"><code>{{ site.lean_code(d.statement ~ (d.proof if inline else ""), root, d.namespace, d.opens, self_href) }}</code></pre>
-  {% if mod.certificate_mode %}
+  {% if not full %}
   <p class="decl-uses">Source line {{ d.line }} · <a href="{{ root }}{{ mod.raw_page }}">Full definition and proof</a></p>
   {% elif d.proof and not inline %}
   <details class="lean-proof"><summary>{{ "Definition" if d.kind in ("def", "abbrev", "opaque") else "Proof" }}</summary>
@@ -55,7 +62,8 @@ The endpoint statements are shown below; the complete definitions and proofs are
 <thead><tr><th scope="col">Declaration</th><th scope="col">Kind</th><th scope="col">Source line</th></tr></thead>
 <tbody>
 {% for d in mod.decls %}
-<tr{% if d.name not in mod.endpoint_names %} id="{{ d.anchor }}"{% endif %}><th scope="row">{% if d.name in mod.endpoint_names %}<a href="#{{ site.fragment(d.anchor) }}">{% endif %}<code>{{ d.name or d.label or d.anchor }}</code>{% if d.name in mod.endpoint_names %}</a>{% endif %}</th><td>{{ d.kind }}</td><td>{{ d.line }}</td></tr>
+{% set shown = mod.is_endpoint(d) %}
+<tr{% if not shown %} id="{{ d.anchor }}"{% endif %}><th scope="row">{% if shown %}<a href="#{{ site.fragment(d.anchor) }}">{% endif %}<code>{{ d.name or d.label or d.anchor }}</code>{% if shown %}</a>{% endif %}</th><td>{{ d.kind }}</td><td>{{ d.line }}</td></tr>
 {% endfor %}
 </tbody>
 </table>
