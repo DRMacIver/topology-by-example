@@ -12,6 +12,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   records and the declared screening scope; `stats` and `coverage` report the
   index. See [the index guide](../../notes/literature-index/README.md). This
   tool never changes canonical knowledge or proves a study classification.
+- `reference_index.py`: builds and searches the [reference index](../../notes/reference-index/README.md) of the
+  whole reference collection (`scan`, `extract`, `plan` prepare work under `work/reference-index/`;
+  `check-ident`, `check-chunk`, `check-source` validate the indexing agents' outputs; `outline`, `assemble`,
+  `check`; `find --text TERMS [--kind K] [--source ID]` and `stats` search it; `path ID` prints the local
+  copy of a source from the untracked id-to-file map `references/SOURCES.json`).
 - `chart_images_2e.py [--pdf PATH]`: reads the `steen-seebach-2e` PDF (default path in the
   script; see `work/refs/FILES.md`). `prepare` extracts and deskews the chart pages,
   fits cell grids and cuts strips into `work/<source>/charts/` (needs

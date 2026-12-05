@@ -9,8 +9,16 @@ For a property-combination question, first consult the
 unformalised source claims, exact locators and qualifications. Inspect the
 original passage before using a lead; no match is not evidence of openness.
 
-Files in `references/` (never modify). Tracked files name each copy only by its source id; the local file name for
-each id is listed in `work/refs/FILES.md` (untracked; never copy those file names into tracked files). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
+To find where a definition, theorem, example or problem is in any book or paper of the collection, use the
+[reference index](../../notes/reference-index/README.md): `uv run tools/reference_index.py find --text 'TERMS'
+[--kind K] [--source ID]`. It gives per-source structure, conventions and items with PDF and printed pages; its
+entries are unverified machine-extracted leads, so read the passage itself before relying on one.
+
+Files in `references/` (never modify, except the map below). Tracked files name each copy only by its source id,
+which is the project's bibliography (BibTeX) key: an id of `data/sources/index.yaml` or a key of a monograph's
+`extra_refs.bib`. The map from source id to local file is `references/SOURCES.json` (untracked, like all of
+`references/`; never copy its file names into tracked files); `uv run tools/reference_index.py path ID` prints the
+path of a source's copy. It was seeded from the earlier map `work/refs/FILES.md`, which is kept for history. "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
 `pdftotext -layout -f N -l N` if absent); where a cache has a `README.md`, it has the full page map, contents map and a
 per-book note on conventions. Read those READMEs before quoting definitions: **the books bundle separation axioms
 differently, per book/article/chapter** (summaries below and in the READMEs).
