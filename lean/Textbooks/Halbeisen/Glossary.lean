@@ -6,9 +6,13 @@ Authors: David R. MacIver
 import Halbeisen.Glossary.Basic
 import Halbeisen.Glossary.Ch03
 import Halbeisen.Glossary.Ch04
+import Halbeisen.Glossary.Ch05
+import Halbeisen.Glossary.Ch06
 import Halbeisen.Glossary.Ch07
 import Halbeisen.Glossary.Ch09
 import Halbeisen.Glossary.Ch10
+import Halbeisen.Glossary.Ch11
+import Halbeisen.Glossary.Ch12
 
 /-!
 # Halbeisen glossary (all chapters)
