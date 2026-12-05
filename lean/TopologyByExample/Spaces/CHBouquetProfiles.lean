@@ -179,6 +179,12 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace (Ordinal hCH) := b
     countablyMetacompactSpace_sum_iff.mpr ⟨inferInstance, inferInstance⟩
   exact PortAdjunction.countablyMetacompactSpace (closed_ports hCH)
 
+/-- The bouquet is not paracompact: `ω₁` is a closed subspace, and it is countably compact but
+not compact. -/
+theorem not_paracompactSpace : ¬ParacompactSpace (Ordinal hCH) := fun _ ↦
+  let _ : ParacompactSpace OmegaOne := (embedding hCH OmegaOne).paracompactSpace
+  OmegaOne.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
+
 end Ordinal
 
 end TopologyByExample.CHBouquet

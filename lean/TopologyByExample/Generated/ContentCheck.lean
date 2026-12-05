@@ -14399,6 +14399,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-ordinal: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
+-- bridge-tree-ordinal: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
 -- bridge-tree-ordinal: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
@@ -14849,9 +14852,15 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
 -- cohen-modified-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- collapsed-bernstein-set: compact = false
+example : ¬(CompactSpace TopologyByExample.CollapsedBernstein.Space) :=
+    TopologyByExample.CollapsedBernstein.not_compactSpace
 -- collapsed-bernstein-set: connected = true
 example : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
+-- collapsed-bernstein-set: lindelof = true
+example : LindelofSpace TopologyByExample.CollapsedBernstein.Space :=
+    TopologyByExample.CollapsedBernstein.lindelofSpace
 -- collapsed-bernstein-set: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
@@ -18119,6 +18128,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- metric-port-bouquet-ordinal: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.CHBouquet.Ordinal.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-ordinal: paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_paracompactSpace required_pos_ch
 -- metric-port-bouquet-ordinal: perfectly-normal = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.CHBouquet.Ordinal.not_perfectlyNormalSpace required_pos_ch

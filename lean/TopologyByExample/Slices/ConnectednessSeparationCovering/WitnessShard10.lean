@@ -36,6 +36,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -22919,6 +22920,155 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact5023 : ¬(ParacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) :=
   propLogic201 _ _ _ ((«conditional_rule.sum-paracompact» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))) : (ParacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space)))) ↔ (ParacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (ParacompactSpace ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))))) fact5022
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5024 : T1Space TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5025 : T0Space TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (T0Space TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.CollapsedBernstein.Space)) : T0Space TopologyByExample.CollapsedBernstein.Space)) fact5024
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5026 : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5027 : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CollapsedBernstein.Space)) : CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space)) fact5026
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5028 : NormalSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic6 (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) (NormalSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CollapsedBernstein.Space)) : NormalSpace TopologyByExample.CollapsedBernstein.Space)) fact5027
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5029 : R0Space TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (R0Space TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.CollapsedBernstein.Space)) : R0Space TopologyByExample.CollapsedBernstein.Space)) fact5024
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5030 : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic49 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (NormalSpace TopologyByExample.CollapsedBernstein.Space) (R0Space TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.CollapsedBernstein.Space)) : CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space)) fact5028 fact5029
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5031 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic15 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) (T0Space TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space)) fact5030 fact5025
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5032 : T25Space TopologyByExample.CollapsedBernstein.Space :=
+  propLogic6 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) (T25Space TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.CollapsedBernstein.Space)) : T25Space TopologyByExample.CollapsedBernstein.Space)) fact5031
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5033 : T2Space TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (T2Space TopologyByExample.CollapsedBernstein.Space) (T25Space TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.CollapsedBernstein.Space)) : T2Space TopologyByExample.CollapsedBernstein.Space)) fact5032
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5034 : RegularSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic6 (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) (RegularSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.CollapsedBernstein.Space)) : RegularSpace TopologyByExample.CollapsedBernstein.Space)) fact5030
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5035 : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5036 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5037 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) := TopologyByExample.CollapsedBernstein.not_metrizableSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5038 : ¬(DiscreteTopology TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic3 (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)) fact5037
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5039 : ¬(Subsingleton TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic1 (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (Subsingleton TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.CollapsedBernstein.Space)) : DiscreteTopology TopologyByExample.CollapsedBernstein.Space)) fact5038
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5040 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic7 (TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space) (Subsingleton TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CollapsedBernstein.Space)) : Subsingleton TopologyByExample.CollapsedBernstein.Space)) fact5036 fact5039
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5041 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5040
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5042 : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5043 : ¬(LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic35 (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.CollapsedBernstein.Space)) : DiscreteTopology TopologyByExample.CollapsedBernstein.Space)) fact5036 fact5038
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5044 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CollapsedBernstein.Space)) : LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5043
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5045 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5026
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5046 : LindelofSpace TopologyByExample.CollapsedBernstein.Space := TopologyByExample.CollapsedBernstein.lindelofSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5047 : ¬(CompactSpace TopologyByExample.CollapsedBernstein.Space) := TopologyByExample.CollapsedBernstein.not_compactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5048 : ¬(CountablyCompactSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic35 (CompactSpace TopologyByExample.CollapsedBernstein.Space) (CountablyCompactSpace TopologyByExample.CollapsedBernstein.Space) (LindelofSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.CollapsedBernstein.Space)) : CompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5046 fact5047
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5049 : ¬(PreirreducibleSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic38 (CountablyCompactSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) (PreirreducibleSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.countably-paracompact-hyperconnected-implies-countably-compact» (X := (TopologyByExample.CollapsedBernstein.Space)) : CountablyCompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5045 fact5048
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5050 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic142 (TopologyByExample.BiconnectedSpace TopologyByExample.CollapsedBernstein.Space) (PreirreducibleSpace TopologyByExample.CollapsedBernstein.Space) (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (fun _ _ _ ↦ («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.CollapsedBernstein.Space)) : PreirreducibleSpace TopologyByExample.CollapsedBernstein.Space)) fact5024 fact5042 fact5049
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5051 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic8 (TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedBernstein.Space) (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) (LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.dispersion-point-locally-connected-implies-locally-path-connected» (X := (TopologyByExample.CollapsedBernstein.Space)) : LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5042 fact5043
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5052 : TopologyByExample.HasClosedPoint TopologyByExample.CollapsedBernstein.Space :=
+  have _h10349 : Nonempty TopologyByExample.CollapsedBernstein.Space := inferInstance
+  propLogic4 (TopologyByExample.HasClosedPoint TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.HasClosedPoint TopologyByExample.CollapsedBernstein.Space)) fact5024
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5053 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic19 (CompactSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.HasClosedPoint TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := (TopologyByExample.CollapsedBernstein.Space)) : CompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5052 fact5047
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5054 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic11 (NormalSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.UltraconnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5028 fact5053
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5055 : ¬(TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic12 (PreconnectedSpace TopologyByExample.CollapsedBernstein.Space) (DiscreteTopology TopologyByExample.CollapsedBernstein.Space) (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CollapsedBernstein.Space)) : DiscreteTopology TopologyByExample.CollapsedBernstein.Space)) fact5035 fact5038
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5056 : ¬(TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic1 (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CollapsedBernstein.Space)) : TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5055
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5057 : ¬(IndiscreteTopology TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic1 (CompactSpace TopologyByExample.CollapsedBernstein.Space) (IndiscreteTopology TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.CollapsedBernstein.Space)) : CompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5047
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5058 : ¬(ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic12 (PreconnectedSpace TopologyByExample.CollapsedBernstein.Space) (IndiscreteTopology TopologyByExample.CollapsedBernstein.Space) (ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CollapsedBernstein.Space)) : IndiscreteTopology TopologyByExample.CollapsedBernstein.Space)) fact5035 fact5057
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5059 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) (T1Space TopologyByExample.CollapsedBernstein.Space) (TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.CollapsedBernstein.Space)) : TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)) fact5024 fact5055
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5060 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)) fact5037
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5061 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CollapsedBernstein.Space)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5045
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5062 : ParacompactSpace TopologyByExample.CollapsedBernstein.Space :=
+  propLogic18 (TopologyByExample.CountablyParacompactSpace TopologyByExample.CollapsedBernstein.Space) (LindelofSpace TopologyByExample.CollapsedBernstein.Space) (ParacompactSpace TopologyByExample.CollapsedBernstein.Space) (fun _ _ ↦ («conditional_rule.lindelof-countably-paracompact-implies-paracompact» (X := (TopologyByExample.CollapsedBernstein.Space)) : ParacompactSpace TopologyByExample.CollapsedBernstein.Space)) fact5046 fact5045
 -- 000000000011000000000000000101: indiscrete-loop-blowup(product(integer-broom, khalimsky-line))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23831,4 +23981,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1426 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (9961727 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ ((OnePoint (TopologyByExample.ThomasPlank)) ⊕ (TopologyByExample.Balogh.Space))), inferInstance, realises1426⟩
+-- 111111111110010000010000000101: collapsed-bernstein-set
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness1439 : (T0Space TopologyByExample.CollapsedBernstein.Space) ∧ (T1Space TopologyByExample.CollapsedBernstein.Space) ∧ (T2Space TopologyByExample.CollapsedBernstein.Space) ∧ (T25Space TopologyByExample.CollapsedBernstein.Space) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CollapsedBernstein.Space) ∧ (RegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyRegularSpace TopologyByExample.CollapsedBernstein.Space) ∧ (NormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (CompletelyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space) ∧ (PreconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(DiscreteTopology TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedBernstein.Space) ∧ (¬(CompactSpace TopologyByExample.CollapsedBernstein.Space)) ∧ (ParacompactSpace TopologyByExample.CollapsedBernstein.Space) := ⟨fact5025, fact5024, fact5033, fact5032, fact5031, fact5034, fact5030, fact5028, fact5027, fact5026, fact5035, fact5040, fact5041, fact5042, fact5043, fact5044, fact5050, fact5051, fact5054, fact5036, fact5055, fact5056, fact5058, fact5059, fact5038, fact5037, fact5060, fact5061, fact5047, fact5062⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises1439 : Core.studyRow (TopologyByExample.CollapsedBernstein.Space) = (fun i ↦ (671623167 : Nat).testBit i.val) :=
+  Core.mk_realises 671623167 (dec_true fact5025) (dec_true fact5024) (dec_true fact5033) (dec_true fact5032) (dec_true fact5031) (dec_true fact5034) (dec_true fact5030) (dec_true fact5028) (dec_true fact5027) (dec_true fact5026) (dec_true fact5035) (dec_false fact5040) (dec_false fact5041) (dec_true fact5042) (dec_false fact5043) (dec_false fact5044) (dec_false fact5050) (dec_false fact5051) (dec_false fact5054) (dec_true fact5036) (dec_false fact5055) (dec_false fact5056) (dec_false fact5058) (dec_false fact5059) (dec_false fact5038) (dec_false fact5037) (dec_false fact5060) (dec_true fact5061) (dec_false fact5047) (dec_true fact5062)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow1439 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671623167 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.CollapsedBernstein.Space), inferInstance, realises1439⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard10

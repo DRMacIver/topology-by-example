@@ -24,6 +24,7 @@ public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCoverObstructions
 public import TopologyByExample.Spaces.BingExampleG
@@ -26959,6 +26960,136 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact5575 : ¬(ParacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) :=
   propLogic0 _ _ _ ((«conditional_rule.sum-paracompact» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.ThomasPlank))) : (ParacompactSpace ((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank)))) ↔ (ParacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS) ∧ (ParacompactSpace (OnePoint (TopologyByExample.ThomasPlank))))) fact5574
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5576 : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5577 : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic4 (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5576
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5578 : T0Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic4 (T0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : T0Space TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5577
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5579 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.completelyNormalSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5580 : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic6 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5579
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5581 : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic4 (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5577
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5582 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic49 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5580 fact5581
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5583 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic15 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5582 fact5578
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5584 : T25Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic6 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T25Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : T25Space TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5583
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5585 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic6 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5582
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5586 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5587 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5588 : PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic6 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5587
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5589 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+  propLogic42 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5587 fact5576
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5590 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5591 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  have _h11955 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := inferInstance
+  propLogic1 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5590
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5592 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic7 (TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5589 fact5591
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5593 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5587 fact5591
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5594 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic153 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ _ ↦ («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5587 fact5576 fact5591
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5595 : ¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic1 (LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5594
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5596 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5586
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5597 : ¬(DiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic3 (DiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5596
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5598 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic12 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (DiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : DiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5587 fact5597
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5599 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic1 (TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5592
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5600 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic11 (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5580 fact5599
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5601 : ¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic12 (PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5588 fact5591
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5602 : ¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic1 (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TotallySeparatedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5601
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5603 : ¬(IndiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic3 (IndiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5586
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5604 : ¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic12 (PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (IndiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (ZeroDimensionalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : IndiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5588 fact5603
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5605 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic8 (TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5577 fact5601
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5606 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5596
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5607 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5608 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact5609 : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic3 (CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) : ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) fact5608
 -- 000000000000011000000000000000: sum(nested-interval, cofinite-reals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -28051,4 +28182,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1427 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (144179455 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.StationaryGraph.SpaceNotTS) ⊕ (OnePoint (TopologyByExample.ThomasPlank))), inferInstance, realises1427⟩
+-- 111111111010000010010000000100: bridge-tree-ordinal
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness1440 : (T0Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (T25Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (PreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(DiscreteTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) := ⟨fact5578, fact5577, fact5576, fact5584, fact5583, fact5585, fact5582, fact5580, fact5579, fact5586, fact5588, fact5592, fact5593, fact5594, fact5595, fact5598, fact5587, fact5590, fact5600, fact5589, fact5601, fact5602, fact5604, fact5605, fact5597, fact5596, fact5606, fact5607, fact5609, fact5608⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises1440 : Core.studyRow (TopologyByExample.BridgeProfiles.OrdinalSeed) = (fun i ↦ (134809087 : Nat).testBit i.val) :=
+  Core.mk_realises 134809087 (dec_true fact5578) (dec_true fact5577) (dec_true fact5576) (dec_true fact5584) (dec_true fact5583) (dec_true fact5585) (dec_true fact5582) (dec_true fact5580) (dec_true fact5579) (dec_false fact5586) (dec_true fact5588) (dec_false fact5592) (dec_false fact5593) (dec_false fact5594) (dec_false fact5595) (dec_false fact5598) (dec_true fact5587) (dec_false fact5590) (dec_false fact5600) (dec_true fact5589) (dec_false fact5601) (dec_false fact5602) (dec_false fact5604) (dec_false fact5605) (dec_false fact5597) (dec_false fact5596) (dec_false fact5606) (dec_true fact5607) (dec_false fact5609) (dec_false fact5608)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow1440 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134809087 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.BridgeProfiles.OrdinalSeed), inferInstance, realises1440⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard01
