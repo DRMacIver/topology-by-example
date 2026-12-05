@@ -409,6 +409,7 @@ public import TopologyByExample.Spaces.PseudoArcProperties
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -495,6 +496,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountablePetalBouquet
@@ -1177,6 +1179,7 @@ public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew

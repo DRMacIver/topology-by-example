@@ -17,7 +17,8 @@ from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.build import MARKER, MATHJAX_CDN, MATHJAX_CDN_INTEGRITY
-from topology_by_example.site.check import check_site, external_resources, internal_links, parse_page
+from topology_by_example.site.check import (check_site, check_site_and_resources, external_resources, internal_links,
+                                             parse_page)
 from topology_by_example.site.lean_pages import highlight, parse_module
 from topology_by_example.site.render import extract_math, lint_tex, math_html
 from topology_by_example.site.jscheck import decide_in_node, node
@@ -83,6 +84,8 @@ def test_every_record_has_a_page(built, lean_content):
 def test_links_resolve_and_html_is_well_formed(built, built_raw):
     assert check_site(built.out) == []
     assert check_site(built_raw.out) == []
+    for out in (built.out, built_raw.out):
+        assert check_site_and_resources(out) == ([], external_resources(out))
     links = internal_links(built.out)
     assert sum(len(v) for v in links.values()) > 50
 
@@ -671,6 +674,7 @@ def test_external_resources_detects_loads(tmp_path):
     (tmp_path / "s.css").write_text('@font-face { src: url("https://x.example/f.woff2") }')
     found = external_resources(tmp_path)
     assert len(found) == 7 and not any("ok.example" in x for x in found), found
+    assert check_site_and_resources(tmp_path) == (check_site(tmp_path), found)
 
 
 def test_no_source_comparison_on_object_pages(built):
@@ -689,6 +693,7 @@ def test_check_site_reports_problems(tmp_path):
     assert any("no id 'x'" in p for p in problems)
     assert any("missing.html" in p for p in problems)
     assert parse_page(tmp_path / "b.html").ids == {"y"}
+    assert check_site_and_resources(tmp_path) == (problems, external_resources(tmp_path))
 
 
 LEAN_SAMPLE = """/-

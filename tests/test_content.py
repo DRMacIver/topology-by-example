@@ -129,6 +129,32 @@ def test_expression_cache_reuses_subtrees_and_is_invalidated(toy, monkeypatch):
     assert evaluate(toy, outer).get("alpha") is True
 
 
+def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
+    from topology_by_example.content import derived_cases, induced_clauses
+
+    for sid in toy.spaces:  # fill every memo the content keeps
+        space_row(toy, sid)
+        for pid in toy.properties:
+            derived_cases(toy, sid, pid)
+    induced_clauses(toy)
+    scratch = toy.scratch_copy()
+    assert type(scratch) is type(toy)
+    fields = dataclasses.fields(toy)
+    for f in fields:
+        if f.init:
+            original, copied = getattr(toy, f.name), getattr(scratch, f.name)
+            assert copied == original, f.name
+            if not isinstance(original, (str, bool, int, float, type(None), Path)):
+                assert copied is not original, f.name
+    # A new memo or stateful attribute must be added here deliberately, after deciding what
+    # scratch_copy should do with it: these are left empty on the copy and recomputed.
+    assert {f.name for f in fields if not f.init} == {"_induced"}
+    memos = set(vars(toy)) - {f.name for f in fields}
+    assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache"}
+    assert scratch._induced is None
+    assert set(vars(scratch)) - {f.name for f in fields} == set()
+
+
 def test_status_is_weakest_dependency(toy):
     # top's gamma is claimed; anything derived from it is at most claimed
     assert space_row(toy, "top").derivations["gamma"].status == "claimed"

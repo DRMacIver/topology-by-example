@@ -469,13 +469,20 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,360 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,360 and 1,467.
+In ZFC, 1,362 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,362 and 1,467.
 
-One hundred and seven further candidate combinations are realised under additional set-theoretic
+Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
+metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
+[with a point](../spaces/ultrafilter-attachment-punctured-fan-point/index.md) is countably
+metacompact, whereas the attachment
+[with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
+fails countable metacompactness.
+
+One hundred and five further candidate combinations are realised under additional set-theoretic
 assumptions:
 
-- seventy-eight under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
+- seventy-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
   [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md),
   [Nyikos's arc space](../spaces/nyikos-arc-space/index.md),
   [Nyikos's Bernstein space](../spaces/nyikos-bernstein-space/index.md),
@@ -485,13 +492,12 @@ assumptions:
   separable-fibre attachments and cone blow-ups of
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), together with disjoint
   sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC spaces;
-- sixteen under [the continuum hypothesis](../axioms/ch.md), built from
+- fifteen under [the continuum hypothesis](../axioms/ch.md), built from
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), its
   [K-modification](../spaces/k-modified-miller-biconnected-set/index.md), separable-fibre point
   attachments of Miller's set (including
-  [the Miller attachment of the Stone–Čech compactification of the natural numbers](../spaces/miller-stone-cech-naturals-attachment/index.md),
-  [the Miller attachment of Todorčević's strong S-space](../spaces/miller-todorcevic-strong-s-attachment/index.md)
-  and [the Miller attachment of the two-limit sequence and the Mrówka–Isbell space](../spaces/miller-two-limit-mad-psi/index.md)),
+  [the Miller attachment of the Stone–Čech compactification of the natural numbers](../spaces/miller-stone-cech-naturals-attachment/index.md)
+  and [the Miller attachment of Todorčević's strong S-space](../spaces/miller-todorcevic-strong-s-attachment/index.md)),
   [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
   and [Filippov's disk](../spaces/filippov-disk/index.md);
 - thirteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
@@ -506,7 +512,7 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,360 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (107 combinations). No candidate combination
-remains unresolved, though removing the additional set-theoretic assumptions for the 107
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,362 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (105 combinations). No candidate combination
+remains unresolved, though removing the additional set-theoretic assumptions for the 105
 conditional combinations — or establishing their independence from ZFC — remains open.

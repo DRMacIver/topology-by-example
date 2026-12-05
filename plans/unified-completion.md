@@ -339,7 +339,7 @@ or per-query operations. A Python-only change need not rebuild Lean. Preserve
 shared build locking and frozen-input discipline from the
 [working method](../docs/agents/working-method.md).
 
-After local verification, push and continue useful work. Check CI at natural
+After local verification, land the batch through a pull request (AGENTS.md, Git) and continue useful work. Check CI at natural
 checkpoints and investigate failures; **never wait for CI before proceeding**.
 Record its last observed status honestly. Do not rerun local tests to fill a CI
 wait. Matching successful certificate evidence can be reused by the existing

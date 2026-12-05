@@ -238,6 +238,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
+  `Certificate.checkMask` (sound by `Certificate.coversMask`) keeps the partial assignment as two
+  bit masks, which the kernel checks far faster than the list-based `Certificate.check`; the
+  generated study cover uses it.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -255,7 +258,10 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   properties conjunctive for it and admissible base spaces), in particular for products of
   nonempty spaces and product-conjunctive properties (`SpaceProperty.ProdConjunctive`,
   `solve_correct_prod`, `exists_realises_iff_consistent_prod`). `realises_of_determines`
-  completes a space's row from a few of its values.
+  completes a space's row from a few of its values; its side condition `SliceData.Determines`
+  is decided by `decide +kernel` through `determinesB`, which enumerates the rows as the bit
+  masks of the numbers below `2 ^ n` (`Row.ofNat`) and checks the values and the clause
+  hypotheses against masks (`Row.mask`, `Clause.evalNat`), so the kernel evaluates it quickly.
 - `TopologyByExample/Slices/S1.lean`: the slice S1. `S1.valid`, `S1.sumConjunctive`,
   `S1.covers` (by `decide`); `S1.not_realises_of_solve_eq_refuted` (unconditional, every
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any

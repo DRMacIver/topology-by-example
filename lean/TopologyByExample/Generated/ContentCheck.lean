@@ -482,6 +482,7 @@ public import TopologyByExample.Spaces.PseudoArcProperties
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -598,6 +599,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountablePetalBouquet
@@ -1374,6 +1376,7 @@ public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
@@ -1424,6 +1427,17 @@ set_option linter.style.longLine false
 set_option linter.unusedVariables false
 -- This validation-only module intentionally exports no named declarations.
 set_option linter.privateModule false
+-- Per-command style linters for hand-written source are a large share of this module's cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 universe u v
 
@@ -3470,6 +3484,10 @@ noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Sp
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace := inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPower := inferInstance
+-- ultrafilter-attachment-punctured-fan-point
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPoint := inferInstance
 -- ultrafilter-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCantorChain := inferInstance
 -- ultrafilter-corkscrew-tree-irregular-lattice
@@ -21473,6 +21491,45 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Tycho
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
+-- ultrafilter-attachment-punctured-fan-naturals-power: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_countablyMetacompact_power_summand
+-- ultrafilter-attachment-punctured-fan-naturals-power: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-naturals-power: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-naturals-power: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-attachment-punctured-fan-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.UltrafilterCap.countablyMetacompact_fan
+-- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-point: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.CompactParacompactProfiles.ultrafilterAttachmentPuncturedFanPoint_not_paracompactSpace
+-- ultrafilter-attachment-punctured-fan-point: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-point: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_t2
 -- ultrafilter-cantor-chain: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCantorChain :=
     TopologyByExample.UltrafilterCantorChain.biconnectedSpace
@@ -25646,6 +25703,18 @@ example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omeg
 -- Condition nontrivial of tychonoff-plank
 example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nonempty TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-point
+example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
 -- Condition nonempty of ultrafilter-cantor-chain
 example : Nonempty TopologyByExample.UltrafilterCantorChain :=
     inferInstance

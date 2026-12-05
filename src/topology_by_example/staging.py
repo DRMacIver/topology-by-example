@@ -298,6 +298,8 @@ def add_staged_theory(root: Path, theory: StagedTheory) -> list[str]:
     problems met (a ``conditions.yaml`` that is not a YAML list is left out)."""
     import yaml
 
+    from .yaml_load import safe_load_yaml
+
     problems = []
     for rel, f in theory.records.items():
         dest = Path(root) / rel
@@ -306,7 +308,7 @@ def add_staged_theory(root: Path, theory: StagedTheory) -> list[str]:
     for cf in theory.conditions:
         text = cf.read_text(encoding="utf-8")
         try:
-            data = yaml.safe_load(text)
+            data = safe_load_yaml(text)
         except yaml.YAMLError as exc:
             problems.append(f"{cf.parent.name}/conditions.yaml (staged): not valid YAML: {exc}")
             continue

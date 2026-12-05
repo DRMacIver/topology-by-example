@@ -14,6 +14,7 @@ public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -40,6 +41,7 @@ spaces needed for extending `connectedness-separation-covering` from 28 to 30 pr
 * `TopologyByExample.CompactParacompactProfiles.millerArensFort_paracompactSpace`
 * `TopologyByExample.CompactParacompactProfiles.millerDiamondCompact_paracompactSpace`
 * `TopologyByExample.CompactParacompactProfiles.millerFranklinPower_not_paracompactSpace`
+* `TopologyByExample.CompactParacompactProfiles.ultrafilterCap_not_paracompactSpace`
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -906,5 +908,76 @@ theorem millerFranklinPower_not_paracompactSpace (hCH : Cardinal.continuum.{0} =
     isCountablyCompact_univ_iff.mp isSeqCompact_univ.isCountablyCompact
   exact FranklinRajagopalanPower.not_compactSpace
     compactSpace_of_paracompactSpace_of_countablyCompactSpace
+
+/-! ### 12: `UltrafilterCap` (and the punctured-fan ultrafilter attachment) is not paracompact -/
+
+/-- Every ultrafilter cap `UltrafilterCap K` fails paracompactness: choosing an infinite set
+`B ⊆ ℕ` whose complement lies in `hyperfilter ℕ`, the open cover `{(natPt '' (B \ {b}))ᶜ | b ∈ B}`
+has no locally finite open refinement because every pair of open neighbourhoods of points in `ℕ`
+intersects. -/
+theorem ultrafilterCap_not_paracompactSpace {D : Type} [TopologicalSpace D] {K : Set D} :
+    ¬ParacompactSpace (UltrafilterCap K) := by
+  intro _
+  let E : Set ℕ := {n | Even n}
+  have hEinf : E.Infinite := Set.infinite_of_injective_forall_mem
+    (f := fun n : ℕ ↦ 2 * n) (fun m n h ↦ by dsimp at h; omega)
+    (fun n ↦ ⟨n, by omega⟩)
+  have hEcinf : Eᶜ.Infinite := Set.infinite_of_injective_forall_mem
+    (f := fun n : ℕ ↦ 2 * n + 1) (fun m n h ↦ by dsimp at h; omega)
+    (fun n h ↦ by rcases h with ⟨k, hk⟩; omega)
+  obtain ⟨B, hBinf, hBc⟩ : ∃ B : Set ℕ, B.Infinite ∧ Bᶜ ∈ Filter.hyperfilter ℕ := by
+    by_cases hE : E ∈ Filter.hyperfilter ℕ
+    · exact ⟨Eᶜ, hEcinf, by simpa using hE⟩
+    · exact ⟨E, hEinf, Ultrafilter.compl_mem_iff_notMem.mpr hE⟩
+  let W : B → Set (UltrafilterCap K) := fun b ↦ (UltrafilterCap.natPt '' (B \ {b.val}))ᶜ
+  have hWopen : ∀ b : B, IsOpen (W b) := fun b ↦ by
+    apply UltrafilterCap.isOpen_of_large
+    · rw [preimage_compl]
+      have hemp : UltrafilterCap.basePt (K := K) ⁻¹'
+          (UltrafilterCap.natPt '' (B \ {b.val})) = ∅ := by
+        ext d
+        simp only [mem_preimage, mem_image, mem_empty_iff_false, iff_false, not_exists, not_and]
+        intro _ _ h
+        exact Sum.inl_ne_inr h
+      rw [hemp, compl_empty]
+      exact isOpen_univ
+    · exact Filter.mem_of_superset hBc fun n hn ⟨m, hm, heq⟩ ↦ hn (Sum.inl.inj heq ▸ hm.1)
+  have hWcov : ⋃ b : B, W b = univ := by
+    obtain ⟨b₀, hb₀⟩ := hBinf.nonempty
+    refine eq_univ_of_forall fun x ↦ ?_
+    cases x with
+    | inr d =>
+      refine mem_iUnion.mpr ⟨⟨b₀, hb₀⟩, ?_⟩
+      rintro ⟨n, _, h⟩
+      exact Sum.inl_ne_inr h
+    | inl n =>
+      by_cases hn : n ∈ B
+      · refine mem_iUnion.mpr ⟨⟨n, hn⟩, ?_⟩
+        rintro ⟨m, ⟨_, hmn⟩, h⟩
+        exact hmn (Sum.inl.inj h)
+      · refine mem_iUnion.mpr ⟨⟨b₀, hb₀⟩, ?_⟩
+        rintro ⟨m, ⟨hmB, _⟩, h⟩
+        exact hn (Sum.inl.inj h ▸ hmB)
+  obtain ⟨V, hVo, hVcov, hVlf, hVW⟩ := precise_refinement W hWopen hWcov
+  have hmem (b : B) : UltrafilterCap.natPt b.val ∈ V b := by
+    obtain ⟨b', hb'⟩ := mem_iUnion.mp (hVcov.symm ▸ mem_univ (UltrafilterCap.natPt b.val))
+    have hbb' : b = b' := by
+      by_contra hne
+      exact hVW b' hb' ⟨b.val, ⟨b.property, fun h ↦ hne (Subtype.ext h)⟩, rfl⟩
+    simpa [hbb'] using hb'
+  obtain ⟨O, hOmem, hOfin⟩ := hVlf (UltrafilterCap.natPt 0)
+  obtain ⟨O', hO'sub, hO'open, h0O'⟩ := mem_nhds_iff.mp hOmem
+  have hall : {b : B | (V b ∩ O).Nonempty} = univ := eq_univ_of_forall fun b ↦ by
+    obtain ⟨x, hxV, hxO'⟩ := UltrafilterCap.meets_of_attached (x := UltrafilterCap.natPt b.val)
+      (y := UltrafilterCap.natPt 0) trivial trivial (hVo b) hO'open (hmem b) h0O'
+    exact ⟨x, hxV, hO'sub hxO'⟩
+  rw [hall] at hOfin
+  exact hBinf (Set.finite_coe_iff.mp (Set.finite_univ_iff.mp hOfin))
+
+/-- The ultrafilter attachment of the punctured Knaster–Kuratowski fan with a point is not
+paracompact. -/
+theorem ultrafilterAttachmentPuncturedFanPoint_not_paracompactSpace :
+    ¬ParacompactSpace UltrafilterCap.fanPoint :=
+  ultrafilterCap_not_paracompactSpace
 
 end TopologyByExample.CompactParacompactProfiles
