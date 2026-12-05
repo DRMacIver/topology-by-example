@@ -294,12 +294,86 @@ inclusion-minimal closed counterexample. Intersections of decreasing closed
 connected subspaces cannot be assumed to retain the required connectedness
 or absence of a dispersion point.
 
+## 9. The widely connected branch
+
+Suppose a candidate X is widely connected. Every subspace Y of X is then
+either totally disconnected or connected: if Y contains a nondegenerate
+connected subset C, wideness makes C dense in X and hence dense in Y.
+Every nondegenerate connected subspace is itself widely connected and has
+no dispersion point. Indeed, a dispersion point would give a proper closed
+nondegenerate connected subspace by adjoining the point to a nontrivial
+clopen part of its puncture.
+
+Every closed separator S of X is a dispersion set. The open sides of a
+separation of X∖S are nondense, hence totally disconnected; a connected
+subset of their disjoint union lies in one side. In particular the existing
+countable-closed-separator theorem gives a closed countable dispersion set D
+in this branch, without a minimality assumption.
+
+Put T=X∖D. For A⊂D, the space T∪A is connected precisely when A meets every
+closed separator of X contained in D. For the forward implication, a missed
+separator separates this dense subspace. Conversely, a clopen partition of
+T∪A has two ambient closures whose intersection is a closed separator
+contained in D∖A. When T∪A is not connected, it is totally disconnected by
+the preceding dichotomy.
+
+This isolates a splitting problem for the actual separators of an arbitrary
+widely connected candidate. It does not establish the needed splitting.
+Moreover, two connected spaces T∪A and T∪B can still share all of T even
+when A and B are disjoint. Their existence would not contradict
+biconnectedness.
+
+There is also a compact-trace restriction. For every nondegenerate connected
+C⊂X, the closure of C∩D is noncompact. Otherwise let K be that compact
+closure. Since D is closed and countable, so is K. The subspace Y=C∪K is
+connected and widely connected, and K disperses it. A nontrivial clopen
+partition of Y∖K has two closures covering Y; both are proper closed
+subspaces and hence totally disconnected. Their intersection is compact
+and countable. This contradicts the established obstruction to a nontrivial connected
+metrizable space being the union of two closed totally disconnected sets
+with compact countable intersection. Density of Y∖K here follows because
+a countable set has empty interior in a nontrivial connected metric space.
+
+Consequently, for every compact K⊂X, the space (X∖D)∪K is totally
+disconnected, and D∖K remains a dispersion set. This statement uses wideness;
+it is not asserted for arbitrary biconnected spaces without a dispersion
+point. The residual D∖K need not be closed.
+
+## 10. Removing countable sets with compact closure
+
+Apply the verified puncture reduction so that X has no compact countable
+closed separator. If A⊂X is countable and its ambient closure is compact,
+then X∖A remains Polish, biconnected and without a dispersion point.
+
+Here is the additional removal argument. Since X is a nontrivial connected
+Polish space, X∖A is dense. If P,Q formed a nonempty clopen partition of
+X∖A, their ambient closures would cover X, and
+
+    S = closure(P) ∩ closure(Q)
+
+would be a closed separator contained in A. It would be compact, as a
+closed subset of the compact set closure(A), and countable. This contradicts
+the reduction. The same argument applies to A∪F for every finite F. Thus
+every finite puncture of X∖A is connected. This space is uncountable, so a
+dispersion point would give a nontrivial connected totally disconnected
+puncture, which is impossible. Polishness follows because A is countable,
+and biconnectedness is inherited by connected subspaces.
+
+The compact closure of A need not be countable. In particular, for a
+countable dispersion set D and any compact K⊂X, deleting D∩K preserves a
+candidate and leaves the residual dispersion set D∖K. This does not justify
+a countable succession of such deletions: their union can contain a closed
+noncompact separator. For a closed discrete D, every relatively compact
+subset of D is finite, so this argument gives no extra reduction in that
+case.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
 been checked independently, as have the finite-change and conditional category
 arguments. The minimal-closed-subspace argument also received independent
-review. These are reductions of the impossibility
+review. The widely connected branch and compact-closure deletion argument
+received independent mathematical and prose review as well. These are reductions of the impossibility
 problem; none is substituted for its unresolved conclusion.
 
 This note was written by Codex (OpenAI's AI model), working under the
