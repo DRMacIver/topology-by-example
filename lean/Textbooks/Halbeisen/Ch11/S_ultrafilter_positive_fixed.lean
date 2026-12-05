@@ -28,6 +28,16 @@ open Set
 exactly when it belongs to `U`, so the positive sets of `U` are `U`. new. -/
 theorem positiveSets_ultrafilter_eq (U : Ultrafilter ℕ) :
     positiveSets (U : Filter ℕ) = {x : Set ℕ | x ∈ U} := by
-  sorry
+  ext x
+  -- `x` is positive exactly when its complement is not in `U`; for an ultrafilter, the complement of a
+  -- set is in `U` exactly when the set is not.
+  have h : xᶜ ∈ U ↔ x ∉ U := Ultrafilter.compl_mem_iff_notMem
+  change xᶜ ∉ (U : Filter ℕ) ↔ x ∈ U
+  constructor
+  · intro hc
+    by_contra hx
+    exact hc (h.2 hx)
+  · intro hx hc
+    exact (h.1 hc) hx
 
 end Halbeisen

@@ -25,6 +25,9 @@ namespace Halbeisen
 contains every set whose complement is finite (the Fréchet filter). -/
 theorem ultrafilter_is_free (U : Ultrafilter ℕ) (hU : IsFilterInInfSubsets (U : Filter ℕ)) :
     IsFreeUltrafilter U := by
-  sorry
+  refine ⟨hU, Filter.le_def.2 fun s hs => ?_⟩
+  by_contra hns
+  have hcompl : sᶜ ∈ (U : Filter ℕ) := (Ultrafilter.compl_mem_iff_notMem).2 hns
+  exact (hU sᶜ hcompl) (Filter.mem_cofinite.mp hs)
 
 end Halbeisen

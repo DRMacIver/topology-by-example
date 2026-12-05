@@ -31,6 +31,19 @@ then they contain `x` or `y`. -/
 theorem mem_positiveSets_of_union_mem_positiveSets (F : Filter ℕ) (hF : IsFilterInInfSubsets F)
     (x y : Set ℕ) (h : x ∪ y ∈ positiveSets F) :
     x ∈ positiveSets F ∨ y ∈ positiveSets F := by
-  sorry
+  -- The argument below does not use the restriction `hF` to infinite members; the line records that.
+  have _ := hF
+  by_contra hcon
+  -- If neither set is positive, both complements lie in `F`, and so does the complement of their union.
+  have hx : xᶜ ∈ F := by
+    by_contra h'
+    exact hcon (Or.inl h')
+  have hy : yᶜ ∈ F := by
+    by_contra h'
+    exact hcon (Or.inr h')
+  have hu : (x ∪ y)ᶜ ∈ F := by
+    rw [compl_union]
+    exact Filter.inter_mem hx hy
+  exact h hu
 
 end Halbeisen

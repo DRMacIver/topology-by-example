@@ -16,7 +16,7 @@ a proper filter: without it the claim fails for the improper filter, whose posit
 No degenerate-case hypothesis is added.
 
 The item has no deferred parts. Its proof is short: if `z ∈ F` and `zᶜ ∈ F`, the intersection `∅` lies in
-`F`, which is impossible for a filter of infinite sets.
+`F`, which is impossible for a filter of infinite sets; the Lean proof does exactly this step.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -30,6 +30,11 @@ open Set
 is a positive set of that filter, so the filter is contained in its family of positive sets. -/
 theorem filter_subset_positiveSets {F : Filter ℕ} (hF : IsFilterInInfSubsets F) :
     F.sets ⊆ positiveSets F := by
-  sorry
+  intro z hz
+  show zᶜ ∉ F
+  intro hzc
+  have hempty : z ∩ zᶜ ∈ F := F.inter_mem hz hzc
+  rw [Set.inter_compl_self] at hempty
+  exact (hF _ hempty) Set.finite_empty
 
 end Halbeisen

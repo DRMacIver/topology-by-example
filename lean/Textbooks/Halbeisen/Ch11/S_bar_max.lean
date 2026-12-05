@@ -25,13 +25,13 @@ namespace Halbeisen
 
 /-- Halbeisen 11.S.bar_max. For a nonempty finite set `s` of naturals, the bar `s̄` is the maximum of `s`. -/
 theorem bar_eq_max_of_nonempty {s : Finset ℕ} (hs : s.Nonempty) :
-    bar s = s.max' hs := by
-  sorry
+    bar s = s.max' hs :=
+  bar_eq_max' hs
 
 /-- Halbeisen 11.S.bar_max. For a nonempty finite set `s` of naturals, the successor `s̄⁺` of the bar
 of `s` is the maximum of `s` plus one. -/
 theorem bar_succ_eq_max_add_one_of_nonempty {s : Finset ℕ} (hs : s.Nonempty) :
     bar s + 1 = s.max' hs + 1 := by
-  sorry
+  rw [bar_eq_max' hs]
 
 end Halbeisen

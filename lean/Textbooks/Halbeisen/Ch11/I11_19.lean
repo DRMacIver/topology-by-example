@@ -16,7 +16,8 @@ ultrafilter. The book's function `f` is taken as a function `ℕ → ℕ`, and t
 `Ultrafilter ℕ`. The glossary bridge `mem_imageUltrafilter_iff` identifies the two descriptions, but is not used
 in this statement.
 
-The book's proof of this item is not formalized yet; the proof is pending a later proof stage.
+The proof identifies `imageFamily f V` with the image ultrafilter `Ultrafilter.map f V`: a set `x` lies in the
+image family exactly when its preimage `f ⁻¹' x` lies in `V`. The ultrafilter property then comes from Mathlib.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -37,6 +38,12 @@ def imageFamily (f : ℕ → ℕ) (V : Ultrafilter ℕ) : Set (Set ℕ) :=
 `ω`: it is exactly the family of members of some ultrafilter on `ω`. -/
 theorem imageFamily_is_ultrafilter (f : ℕ → ℕ) (V : Ultrafilter ℕ) :
     ∃ U : Ultrafilter ℕ, ∀ x : Set ℕ, x ∈ U ↔ x ∈ imageFamily f V := by
-  sorry
+  refine ⟨Ultrafilter.map f V, fun x => ?_⟩
+  rw [Ultrafilter.mem_map]
+  constructor
+  · intro hx
+    exact ⟨f ⁻¹' x, hx, image_preimage_subset f x⟩
+  · rintro ⟨y, hy, hyx⟩
+    exact Filter.mem_of_superset hy (fun z hz => hyx (mem_image_of_mem f hz))
 
 end Halbeisen
