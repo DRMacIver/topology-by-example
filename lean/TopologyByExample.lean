@@ -770,6 +770,7 @@ public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
