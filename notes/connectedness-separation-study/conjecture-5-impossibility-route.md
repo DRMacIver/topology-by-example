@@ -1142,6 +1142,99 @@ Two disjoint closed countable cores have not been ruled out, and no
 widely connected subcandidate has been obtained in the general case:
 the possible totally disconnected limit in §12 remains an obstruction.
 
+## 22. What failure of closed countable cores would force
+
+There is a further universal alternative for the closed-countable-core
+question. Assume that no nondegenerate connected Polish subspace of X
+without a dispersion point has a closed countable dispersion set. For
+every closed countable S⊂X, let Q_S be the unique nondegenerate component
+of X∖S and put
+
+    F_S = closure_X(Q_S),       K_X = ⋂_{S closed countable} F_S.
+
+These components exist and have no dispersion point. Otherwise S, or S
+together with the dispersion point of the unique possible nondegenerate
+component, would be a closed countable dispersion set of X.
+
+> Under the stated failure hypothesis, K_X is a proper closed uncountable
+> subset of X. After deleting at most one point outside K_X, it is a
+> dispersion set. In the residual space every closed countable deletion
+> S retains a nondegenerate component without a dispersion point containing
+> K_X∖S, and the canonical intersection defining K_X is unchanged.
+
+Moreover, for every nondegenerate connected Polish subspace Y⊂X without
+a dispersion point, its own canonical intersection K_Y is uncountable and
+
+    K_Y ⊂ Y ∩ K_X.
+
+Neither connectedness nor total disconnectedness of K_X is asserted.
+
+The key observation concerns a descent obtained by deleting closed
+countable sets. Suppose C_0=X and C_n are decreasing closed nondegenerate
+connected subspaces. Let R_n⊂C_n be closed and countable, and suppose
+C_(n+1) is the ambient closure of the unique nondegenerate component of
+C_n∖R_n. Put L=⋂_n C_n and R=⋃_n R_n. Then
+
+    R ∩ (X∖L) is closed in X∖L and disperses X∖L.
+
+Indeed, outside L some open neighborhood misses C_n and therefore misses
+every R_m with m≥n. Only a finite union of closed sets remains there,
+which proves relative closedness. If a nondegenerate connected set avoids
+R, induction puts it in every C_n: inside C_n∖R_n it must meet the
+specified nondegenerate component by biconnectedness, and therefore lie
+in that component. It is consequently contained in L. This proves the
+dispersion assertion. In particular, an empty-intersection descent of
+this form gives a closed countable dispersion set of X.
+
+Apply this observation to the family F_S. It is decreasing as S grows.
+Lindelöfness of the union of its open complements supplies a sequence of
+closed countable sets S_n such that K_X=⋂_n F_(S_n). Set
+
+    T_n = ⋃_{j≤n} S_j,       C_0=X,
+    C_(n+1)=F_(T_n),         R_n=T_n∩C_n.
+
+The sets C_n decrease, their intersection is exactly K_X, and Q_(T_n)
+is the unique nondegenerate component of C_n∖R_n. To check the last
+assertion, Q_(T_n) is contained in C_n, while C_n∖R_n is contained in
+X∖T_n; the components therefore agree. Each C_n has no dispersion point:
+a dispersion point of the closure of Q_(T_n) would also be a dispersion
+point of its dense connected subset Q_(T_n).
+
+Thus the open Polish space X∖K_X has a closed countable dispersion set.
+If it had a nondegenerate component Y without a dispersion point,
+restricting that set to Y would give the forbidden closed countable
+dispersion set in a connected Polish subspace. Otherwise its unique
+possible nondegenerate component has a dispersion point p. Delete p if
+necessary. Since p lies outside K_X, the set K_X is unchanged and now
+disperses the residual candidate. It cannot be countable, by the standing
+failure hypothesis. In particular it is nonempty.
+
+It is proper as well. Choose a countable closed separator S of X. The
+component Q_S lies on one side of a separation of X∖S, and F_S misses
+the nonempty ambient-open opposite side. Since K_X⊂F_S, K_X≠X.
+
+Relative closedness of components gives Q_S=F_S∖S, so the defining
+intersection already implies K_X∖S⊂Q_S. This conclusion persists under
+the possible puncture: if S is closed and countable in X∖{p}, then
+S∪{p} is closed and countable in X, and the two punctured spaces are
+identical. Taking relative closures proves one inclusion between their
+canonical intersections. For the reverse inclusion, restrict each
+original closed countable S to X∖{p} and use
+F_(S∪{p})⊂F_S. The canonical intersection is therefore still K_X.
+
+Finally, the failure hypothesis passes to every Y in the statement.
+For any ambient closed countable S, the component surviving deletion of
+S∩Y from Y is contained in Q_S. Its closure in Y is consequently
+contained in F_S∩Y. Intersecting over the relative closed countable sets
+defining K_Y proves K_Y⊂K_X∩Y. Applying the preceding argument to Y
+proves that K_Y is uncountable.
+
+This argument has received an independent mathematical check and remains
+informal. It controls descents obtained from closed countable deletions;
+it does not realize the arbitrary closed choices in §12 by such deletions.
+The resulting uncountable closed dispersion set has not been excluded,
+and the alternative of a closed countable core remains unresolved too.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
