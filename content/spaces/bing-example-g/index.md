@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.BingExampleG.Space"
-  module: TopologyByExample.Spaces.BingExtremal
+  module: TopologyByExample.Spaces.BingPart02
 references:
   - {source: steen-seebach-2e, locator: "Examples 142–143, pp. 157–158"}
 ---

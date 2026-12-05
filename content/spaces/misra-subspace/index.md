@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MisraSubspace
-  module: TopologyByExample.Spaces.MisraProperties
+  module: TopologyByExample.Spaces.MisraPart03
 references:
 - source: misra-1972
   locator: Example 3.1, p. 352

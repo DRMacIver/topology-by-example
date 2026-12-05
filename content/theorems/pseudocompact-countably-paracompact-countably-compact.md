@@ -1,6 +1,8 @@
 ---
-name: A countable compactness consequence of pseudocompactness
-kind: general
+name: Completely regular, pseudocompact, countably paracompact spaces are countably compact
+kind: implication
+hypotheses: [completely-regular, pseudocompact, countably-paracompact]
+conclusion: countably-compact
 status: lean
 lean: TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
 ---

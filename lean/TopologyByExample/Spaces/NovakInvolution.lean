@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Tactic
-
 /-!
 # The adjacent-integer involution on beta N
 

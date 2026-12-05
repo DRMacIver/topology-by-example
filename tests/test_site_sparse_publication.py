@@ -64,7 +64,7 @@ def test_incomplete_sparse_publication_and_conditional_browser(tmp_path, monkeyp
     assert model['answers']['011']['kind'] == 'unresolved'
     assert model['answers']['110']['kind'] == 'witness'
     assert model['outside']['kind'] == 'refuted'
-    page = (built.out / 'studies/toy.html').read_text()
+    page = (built.out / 'monographs/toy.html').read_text()
     assert 'Incomplete classification' in page
     assert 'Examples under additional assumptions' in page
     assert 'conditional-toy-001' in page

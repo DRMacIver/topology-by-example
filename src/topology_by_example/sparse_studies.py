@@ -645,7 +645,7 @@ namespace {ns}
         render_logic_pool(shared_logic_pool, private=False)
         + render_rules(c, shared_rules, private=False)
     )
-    core_imports = ["public import Mathlib", *[f"public import {m}" for m in needed_hand_written_modules(core_decls)]]
+    core_imports = ["public import TopologyByExample.Prelude", *[f"public import {m}" for m in needed_hand_written_modules(core_decls)]]
     sources: dict[str, str] = {
         core_mod: header_tpl.format(
             imports="\n".join(dict.fromkeys(core_imports)),
@@ -657,7 +657,7 @@ namespace {ns}
     for shard_idx, (body, extra_space_mods) in shard_bodies.items():
         shard_mod = f"{prefix}{shard_idx:02d}"
         shard_imports = [
-            "public import Mathlib",
+            "public import TopologyByExample.Prelude",
             "public meta import TopologyByExample.Crosswalk.AssertDecl",
             f"public import {core_mod}",
             *[f"public import {m}" for m in needed_hand_written_modules(body, extra_modules=extra_space_mods)],

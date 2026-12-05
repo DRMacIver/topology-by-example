@@ -7,8 +7,12 @@ module
 
 public import TopologyByExample.Theorems.MillerBoundaries
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Tauto
 /-!
 # Actual plane rectangles bounded by two continuous graphs
 

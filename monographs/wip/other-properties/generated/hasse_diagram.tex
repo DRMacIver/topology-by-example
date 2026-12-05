@@ -1,0 +1,74 @@
+% Auto-generated Hasse diagram of the 26 properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.95cm,
+  prop/.style={draw=boxrule,fill=boxbg,rounded corners=2pt,font=\footnotesize\sffamily,inner sep=3pt,minimum width=1.25cm,align=center},
+  grp/.style={font=\footnotesize\sffamily\bfseries\color{accentteal}},
+  arr/.style={-{Stealth[length=4pt]},thick,draw=linknavy}
+]
+% Column 1: Separation (9)
+\node[grp] (gsep) at (0, 7.6) {Separation};
+\node[prop] (p6) at (0, 6.9) {$T_6^*$};
+\node[prop] (p5) at (0, 6.0) {$T_5^*$};
+\node[prop] (p4) at (0, 5.1) {$T_4^*$};
+\node[prop] (p35) at (0, 4.2) {$T_{3\frac{1}{2}}^*$};
+\node[prop] (p3) at (0, 3.3) {$T_3^*$};
+\node[prop] (p25) at (0, 2.4) {$T_{2\frac{1}{2}}$};
+\node[prop] (p2) at (0, 1.5) {$T_2$};
+\node[prop] (p1) at (0, 0.6) {$T_1$};
+\node[prop] (p0) at (0, -0.3) {$T_0$};
+\draw[arr] (p6) -- (p5);
+\draw[arr] (p5) -- (p4);
+\draw[arr] (p6) to[out=-145,in=145] (p35);
+\draw[arr] (p35) -- (p3);
+\draw[arr] (p25) -- (p2);
+\draw[arr] (p2) -- (p1);
+\draw[arr] (p1) -- (p0);
+
+% Column 2: Connectedness (7)
+\node[grp] (gcon) at (3.7, 7.6) {Connectedness};
+\node[prop] (pc) at (3.0, 6.3) {$\mathrm{P}$};
+\node[prop] (c) at (3.0, 5.1) {$\mathrm{C}$};
+\node[prop] (lpc) at (4.6, 6.3) {$\mathrm{LP}$};
+\node[prop] (lc) at (4.6, 5.1) {$\mathrm{LC}$};
+\node[prop] (zd) at (3.8, 3.3) {$\mathrm{ZD}$};
+\node[prop] (ts) at (3.8, 2.1) {$\mathrm{TS}$};
+\node[prop] (td) at (3.8, 0.9) {$\mathrm{TD}$};
+\draw[arr] (pc) -- (c);
+\draw[arr] (lpc) -- (lc);
+\draw[arr] (ts) -- (td);
+\draw[arr] (zd) to[out=160,in=-15] (p35);
+\draw[arr] (ts) to[out=175,in=-5] (p25);
+\draw[arr] (td) to[out=185,in=5] (p1);
+
+% Column 3: Countability & Metrizability (5)
+\node[grp] (gcnt) at (7.6, 7.6) {Countability \& Met.};
+\node[prop] (met) at (7.6, 6.5) {$\mathrm{Met}$};
+\node[prop] (c2) at (7.6, 4.9) {$\mathrm{C}_2$};
+\node[prop] (c1) at (6.6, 3.3) {$\mathrm{C}_1$};
+\node[prop] (sep) at (7.6, 2.1) {$\mathrm{Sep}$};
+\node[prop] (lin) at (8.8, 3.3) {$\mathrm{Lin}$};
+\draw[arr] (c2) -- (c1);
+\draw[arr] (c2) -- (sep);
+\draw[arr] (c2) -- (lin);
+\draw[arr] (met) to[out=-115,in=75] (c1);
+\draw[arr] (met) to[out=170,in=10] (p6);
+\draw[arr] (met) to[out=215,in=15] (p25);
+
+% Column 4: Compactness (5)
+\node[grp] (gcmp) at (11.3, 7.6) {Compactness};
+\node[prop] (cmp) at (11.3, 6.3) {$\mathrm{Cmp}$};
+\node[prop] (scmp) at (10.5, 4.6) {$\sigma\text{-}\mathrm{Cmp}$};
+\node[prop] (wlc) at (12.1, 4.6) {$\mathrm{WLC}$};
+\node[prop] (seqc) at (12.1, 2.8) {$\mathrm{SeqC}$};
+\node[prop] (cc) at (11.3, 1.5) {$\mathrm{CC}$};
+\draw[arr] (cmp) -- (scmp);
+\draw[arr] (cmp) -- (wlc);
+\draw[arr] (cmp) to[out=-90,in=90] (cc);
+\draw[arr] (seqc) -- (cc);
+\draw[arr] (scmp) to[out=190,in=15] (lin);
+\end{tikzpicture}
+\caption{Single-property implications among the 26 properties of \emph{Other Properties}. Multi-hypothesis implications (such as Urysohn's metrization theorem, $\mathrm{C}_2 \land T_3^* \land T_2 \Rightarrow \mathrm{Met}$, $\mathrm{Lin} \land \mathrm{CC} \Rightarrow \mathrm{Cmp}$, and $\mathrm{ZD} \land T_0 \Rightarrow \mathrm{TS}$) are detailed in Chapter~\ref{ch:properties} and Appendix~\ref{app:theorems}.}
+\label{fig:wip-hasse}
+\end{figure}

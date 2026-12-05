@@ -1,0 +1,52 @@
+\chapter{Conditional Witnesses, Open Problems, and the Unresolved Frontier}
+\label{ch:frontier}
+
+This final chapter documents the $51$ conditional-only 26-property profiles currently verified under axioms beyond $\ZFC$, highlights the classical open problems from the literature that sit inside this twenty-six-property space, and maps the main structural regions of the $2{,}109$ unresolved candidates left for future work.
+
+\section{The 51 Conditional-Only Witnesses}
+
+Fifty-one candidate combinations not currently witnessed in $\ZFC$ are realised under explicit set-theoretic hypotheses (full list in Appendix~\ref{app:conditional}):
+
+\begin{itemize}
+  \item \textbf{Normal binary Souslin tree $\ST$ ($26$ profiles):} Built from the compact Suslin interval, the Suslin line, and the Cantor cone with Suslin height via disjoint sums (including with $[0,1]$), products with $\N$, closed-point wedges, uniform cones, and indiscrete loop blow-ups. These realise combinations pairing connectedness or compactness with first countability, Lindel\"of behaviour, and failure of separability.
+  \item \textbf{Diamond principle $\Diam$ ($10$ profiles):} Built from Nyikos's $\Diam$ Dowker space via disjoint sums, products, and indiscrete loop blow-ups, realising non-Lindel\"of, non-countably-compact combinations.
+  \item \textbf{Bounding number $\mathfrak{b}=\aleph_1$ ($8$ profiles):} Built from Todorcevic's strong $S$-space via indiscrete loop blow-ups, uniform cones, products, and disjoint sums, realising separable non-Lindel\"of combinations ($4$ regular $T_2$ and $4$ non-$T_0$).
+  \item \textbf{Tower number $\mathfrak{t}=\aleph_1$ ($7$ profiles):} Built from the countable power of the Franklin--Rajagopalan space via uniform cones, indiscrete loop blow-ups, and disjoint sums (including a sum with Sierpi\'nski space giving one non-regular profile alongside six regular and normal profiles bearing directly on Nyikos's Problem~1).
+\end{itemize}
+
+As in Volume~1, the presence of a conditional witness establishes consistency relative to $\ZFC$ (assuming the consistency of the stated axiom), and rules out any $\ZFC$ impossibility proof; it does \emph{not} establish non-existence in $\ZFC$.
+
+\section{Classical Open Problems Inside This Framework}
+
+Two central open problems from the literature---already tracked in the repository's open-problems catalogue---live directly in the countability--compactness--normality corner of these twenty-six properties:
+
+\begin{openproblem}[Nyikos's Problem~1~\cite{nyikos-2007}]
+\label{oq:nyikos-problem-1}
+Does there exist, provably in $\ZFC$, a separable, first countable, countably compact, non-compact Hausdorff space?
+\end{openproblem}
+
+Because every first countable, countably compact Hausdorff space is automatically regular and sequentially compact (\cref{thm:classical-obstructions}), any $\ZFC$ solution to \cref{oq:nyikos-problem-1} must lie in the narrow stratum
+\[
+  T_2 \land T_3^* \land \mathrm{C}_1 \land \mathrm{Sep} \land \mathrm{CC} \land \mathrm{SeqC} \land \neg\mathrm{Cmp} \land \neg\mathrm{Lin} \land \neg\mathrm{Met}.
+\]
+Under $\mathfrak{t}=\aleph_1$ (and in particular under $\CH$), the Franklin--Rajagopalan space realises this combination with $T_4^*$ and $\mathrm{WLC}$ (and its countable power realises it without $\mathrm{WLC}$), while Ostaszewski's space realises a hereditarily separable locally compact variant under $\Diam$. Whether any such space exists in $\ZFC$ alone remains open.
+
+\begin{openproblem}[Vaughan's Question~\cite{vaughan-1979}]
+\label{oq:vaughan-question}
+Does there exist, provably in $\ZFC$, a separable, first countable, countably compact, regular space that is not normal?
+\end{openproblem}
+
+A positive answer to \cref{oq:vaughan-question} implies a positive answer to \cref{oq:nyikos-problem-1} via the Kolmogorov quotient (since every regular space shares $\mathrm{C}_1$, $\mathrm{Sep}$, $\mathrm{CC}$, $\mathrm{Cmp}$, and $T_4^*$ with its $T_0$ reflection, which is Hausdorff). While Vaughan constructed a first countable, countably compact, regular non-normal space in $\ZFC$ (without separability), the separable version remains open in $\ZFC$.
+
+\section{Structure of the 2,109 Unresolved Candidates}
+
+Because this WIP monograph intentionally stops after harvesting operator-level low-hanging fruit, the $2{,}109$ unresolved candidates should \emph{not} be mistaken for open problems. They fall into four broad categories that suggest natural boundaries for future numbered volumes:
+
+\begin{enumerate}
+  \item \textbf{Missing exclusion theorems:} The three connected, weakly locally compact, non-$\sigma$-compact metrizable candidates noted in \cref{rem:pibase-diff} are provably impossible in $\ZFC$ and can be eliminated by formalising the classical theorem that connected locally compact metrizable spaces are $\sigma$-compact. Further interaction theorems between connectedness, compactness, and countability (for example, concerning locally connected continua or separable completely normal spaces) will likely trim additional candidates.
+  \item \textbf{Partial base-space profiles:} Nearly $200$ existing spaces in the repository currently have one or more unknown coordinates among the eight countability and compactness properties outside Volume~1 (many Volume~1 constructions were proved only for the thirty Volume~1 properties). Completing those coordinates on existing spaces will yield immediate ZFC gains without constructing new spaces.
+  \item \textbf{Connectedness $\times$ countable compactness ($970$ unresolved candidates in the $\mathrm{CC} \land \neg\mathrm{Cmp}$ stratum):} Combining countably compact non-compact behaviour with specific connectedness or local-connectedness profiles (e.g., path-connected vs.\ connected non-path-connected, locally connected vs.\ non-locally-connected) has not yet been systematically explored.
+  \item \textbf{Genuine set-theoretic frontiers:} Beyond Nyikos's Problem~1 and Vaughan's question, the $26$-property space also intersects classical set-theoretic questions on $S$-spaces, $L$-spaces, Dowker spaces, and first-countable compacta~\cite{handbook-set-theoretic-topology}.
+\end{enumerate}
+
+As future volumes of \emph{Topology by Example} are designed---for instance, a focused volume on countability, metrizability, and compactness, or a volume on covering properties beyond paracompactness---material from this WIP monograph will be split out, completed, and promoted into the numbered series.

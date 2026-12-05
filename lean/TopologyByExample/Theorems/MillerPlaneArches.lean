@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
 /-!
 # Disjoint polygonal arches with a retained vertical limit
 

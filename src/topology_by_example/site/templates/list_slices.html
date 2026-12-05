@@ -1,9 +1,50 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
-{% block title %}Studies{% endblock %}
+{% block title %}Monographs{% endblock %}
 {% block main %}
-<h1>Studies</h1>
-<p>A study investigates combinations of a fixed list of properties: for each way of choosing which of the properties a space has, it seeks a space with exactly that combination or a theorem showing that no space has it. Remaining questions are stated explicitly. Each study’s page lets you look up a combination and lists its verified examples, impossibility results or candidate cover, any conditional results, and any remaining open or unresolved combinations.</p>
+<h1>Monographs</h1>
+<p>Each monograph in the <cite>Topology by Example</cite> series investigates a chosen collection of topological properties: for each way of choosing which of the properties a space has, it seeks an example space with exactly that combination or a theorem ruling it out, with all verified results checked in Lean. Each monograph’s page lets you look up a combination and browse its verified examples, impossibility results or candidate cover, conditional results, and any remaining open or unresolved combinations alongside the PDF edition.</p>
+{% if site.monographs %}
+{% if site.series_monographs %}
+<section aria-labelledby="series-h">
+<h2 id="series-h">Series volumes</h2>
+<ol class="study-overview">
+{% for mono in site.series_monographs %}
+  <li class="study-card" id="monograph-{{ mono.id }}">
+    <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %}</h3>
+    <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
+    {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
+    <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p class="study-count">{{ m.study_line(sid) }}</p>
+    <p class="study-links"><a href="{{ root }}{{ site.href('slice', sid, 'imp-' ~ sid) }}">{{ "The candidate cover" if s.sparse else "The impossible combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'decide-' ~ sid) }}">Decide a combination<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'occ-' ~ sid) }}">{{ "Examples in ZFC" if s.sparse else "The combinations that occur" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% if (site.sparse_unresolved_rows(sid) if s.sparse else site.studies[sid].open) %} · <a href="{{ root }}{{ site.href('slice', sid, 'open-' ~ sid) }}">{{ "Unresolved combinations" if s.sparse else "Open combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% endif %}</p>
+    {% endif %}
+  </li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+{% if site.wip_monographs %}
+<section aria-labelledby="wip-h">
+<h2 id="wip-h">Work-in-progress monographs</h2>
+<p>Unnumbered drafts under active restructuring. These are versioned and Lean-verified like numbered volumes, but are expected to be split, merged, or retired rather than graduating directly into the numbered series.</p>
+<ol class="study-overview">
+{% for mono in site.wip_monographs %}
+  <li class="study-card" id="monograph-{{ mono.id }}">
+    <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %} <span class="draft-label">work in progress</span></h3>
+    <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
+    {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
+    <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p class="study-count">{{ m.study_line(sid) }}</p>
+    <p class="study-links"><a href="{{ root }}{{ site.href('slice', sid, 'imp-' ~ sid) }}">{{ "The candidate cover" if s.sparse else "The impossible combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'decide-' ~ sid) }}">Decide a combination<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'occ-' ~ sid) }}">{{ "Examples in ZFC" if s.sparse else "The combinations that occur" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% if (site.sparse_unresolved_rows(sid) if s.sparse else site.studies[sid].open) %} · <a href="{{ root }}{{ site.href('slice', sid, 'open-' ~ sid) }}">{{ "Unresolved combinations" if s.sparse else "Open combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% endif %}</p>
+    {% endif %}
+  </li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+{% else %}
 <ol class="study-overview">
 {% for sid in site.study_order(site.c.slices) %}{% set s = site.c.slices[sid] %}
   <li class="study-card" id="study-{{ sid }}">
@@ -14,4 +55,5 @@
   </li>
 {% endfor %}
 </ol>
+{% endif %}
 {% endblock %}

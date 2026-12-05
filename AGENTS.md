@@ -160,6 +160,12 @@ uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--as
 uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
 uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
 uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
+uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
+uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw textbook imports under lean/Textbooks/
+uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
+uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
+uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
+uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
 uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
 uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
@@ -265,3 +271,5 @@ Read the ones your task touches. Most hold, unabridged, sections that used to be
 | [`docs/agents/lean.md`](docs/agents/lean.md) | before writing Lean (with `lean/README.md`): build rules, slice framework, `Wip/` |
 | [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
 | [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |
+| [`docs/knowledge-tooling.md`](docs/knowledge-tooling.md) | before searching Lean signatures, resolving dialects, mining sharpness/conjectures, or generating field guides |
+| [`docs/textbook-imports.md`](docs/textbook-imports.md) | before importing, auditing, or bridging a Tier-2 raw textbook under `lean/Textbooks/` |

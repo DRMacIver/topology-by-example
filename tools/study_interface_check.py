@@ -141,7 +141,7 @@ def render(content, manifest, *, current_imports=None):
         "Authors: David R. MacIver",
         "-/",
         "module",
-        "import Mathlib",
+        "import TopologyByExample.Prelude",
         "import TopologyByExample.Crosswalk.AssertDecl",
         "import TopologyByExample.Slices.SparseDecision",
         f"import {prefix}.StudyClassification",

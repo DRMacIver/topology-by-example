@@ -333,3 +333,28 @@ manifest installation and verification. The verifier refuses stale canonical
 imports without rebuilding them, then checks the three generated modules in
 dependency order. Prepare the library once per changed batch and reuse matching
 verification evidence; do not run large certificates after prose-only edits.
+
+## Knowledge, serendipity, and bulk textbook tools
+
+Read [the knowledge-tooling guide](../knowledge-tooling.md) and [the textbook-imports guide](../textbook-imports.md) for full options:
+
+- `tools/lean_index.py` (`topology_by_example.lean_index`): incremental Lean signature
+  index across canonical, `Wip/`, and Tier-2 `lean/Textbooks/` modules (`build`, `search`,
+  `digest`, `resolve`, `harvest`); plus `tools/lean_env_export.lean` for kernel-exact
+  `.olean` exports.
+- `tools/textbook_import.py` (`topology_by_example.textbook_import`): `audit`, `scaffold`,
+  `check`, and `list` for Tier-2 raw textbook imports (`lean/Textbooks/<Book>/` with
+  `manifest.yaml` and `Bridge.lean`).
+- `tools/neighborhood.py` (`topology_by_example.neighborhood`): `nearest` (Hamming and
+  rarity-weighted space neighbors), `what-if` (consistency, SAT redundancy, and impact of
+  a hypothetical implication or transfer rule), and `cross-join` (target combination ×
+  nearest spaces × 2,828-entry literature index × Lean index).
+- `tools/sharpness.py` (`topology_by_example.sharpness`): automated hypothesis-necessity
+  analysis across implication theorems (`sharp`, `redundant`, `sharp_via_source`,
+  `candidate_sharpening`).
+- `tools/mine_conjectures.py` (`topology_by_example.mine_conjectures`): Role-SAT transfer
+  rule mining (`transfers`) and minimal implication mining (`implications`, with optional
+  `--try-refute` construction search).
+- `tools/gen_field_guides.py` (`topology_by_example.field_guides`): generates compact,
+  token-efficient orientation cheat-sheets (`operator-matrix.md`, `space-taxonomy.md`,
+  `property-atlas.md`, `gaps-and-serendipity.md`) in `work/field-guides/`.

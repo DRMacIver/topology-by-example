@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Order.Zorn
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Connected.Basic
 public import TopologyByExample.Theorems.MillerWideConnected
 
 /-!

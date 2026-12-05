@@ -144,11 +144,11 @@ def test_candidate_explicit_import_flags_and_required_framework(monkeypatch):
     monkeypatch.setattr(module, "render_topology", lambda *_: "")
     data = module.build_certificate(["a"], [0], [[1]], ["rule"])
     imports = [ImportSpec("public meta import", "Synthetic.Provider"),
-               ImportSpec("public import", "Mathlib"),
+               ImportSpec("public import", "TopologyByExample.Prelude"),
                ImportSpec("import", "TopologyByExample.Crosswalk.AssertDecl"),
                ImportSpec("import all", "TopologyByExample.Slices.Sparse")]
     source = module.render_complete(None, data, topology=True, imports=imports)
-    assert "public meta import Synthetic.Provider\npublic import Mathlib\n" in source
+    assert "public meta import Synthetic.Provider\npublic import TopologyByExample.Prelude\n" in source
     assert "import all TopologyByExample.Slices.Sparse\n" in source
     assert "import Synthetic.A\n" not in source
     with pytest.raises(ValueError, match="missing required imports"):

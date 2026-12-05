@@ -21,6 +21,65 @@ sys.path.insert(0, str(ROOT / "src"))
 from topology_by_example.yaml_load import safe_load_yaml
 
 
+def parse_semver(version: str) -> tuple[int, int, int]:
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", str(version).strip())
+    if not m:
+        raise ValueError(f"Invalid semver version {version!r}; expected MAJOR.MINOR.PATCH")
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+
+
+def check_monograph_versions(base_ref: str, *, root: Path = ROOT) -> list[str]:
+    """Verify that any existing monograph modified since ``base_ref`` bumped its semver version."""
+    diff = subprocess.run(
+        ["git", "diff", "--name-only", base_ref, "HEAD", "--", "monographs"],
+        cwd=root, capture_output=True, text=True, check=True,
+    )
+    changed_files = [line.strip() for line in diff.stdout.splitlines() if line.strip()]
+    if not changed_files:
+        return []
+
+    monographs_root = root / "monographs"
+    candidates = sorted(monographs_root.glob("*/monograph.yaml")) + sorted(
+        (monographs_root / "wip").glob("*/monograph.yaml")
+    )
+    errors: list[str] = []
+    for yml in candidates:
+        mdir = yml.parent
+        rel_dir = mdir.relative_to(root).as_posix()
+        prefix = rel_dir + "/"
+        touched = [f for f in changed_files if f.startswith(prefix)]
+        if not touched:
+            continue
+
+        rel_yml = yml.relative_to(root).as_posix()
+        base_show = subprocess.run(
+            ["git", "show", f"{base_ref}:{rel_yml}"],
+            cwd=root, capture_output=True, text=True,
+        )
+        if base_show.returncode != 0:
+            # Brand-new monograph not present in base_ref; initial version needs no bump.
+            continue
+
+        old_meta = safe_load_yaml(base_show.stdout)
+        new_meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
+        old_ver_str = str(old_meta.get("version", ""))
+        new_ver_str = str(new_meta.get("version", ""))
+        try:
+            old_ver = parse_semver(old_ver_str)
+            new_ver = parse_semver(new_ver_str)
+        except ValueError as exc:
+            errors.append(f"{rel_dir}: {exc}")
+            continue
+        if new_ver <= old_ver:
+            mid = new_meta.get("id", mdir.name)
+            errors.append(
+                f"{mid} ({rel_dir}) changed ({len(touched)} file(s)) without bumping "
+                f"monograph.yaml version (base: {old_ver_str}, head: {new_ver_str}). "
+                f"Bump version in {rel_yml} and re-run {rel_dir}/generate.py."
+            )
+    return errors
+
+
 def discover_monographs() -> list[tuple[dict, Path]]:
     """Return all (metadata, directory) pairs ordered by (status, volume, id)."""
     found: list[tuple[dict, Path]] = []
@@ -112,6 +171,8 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Operate on all discovered monographs")
     parser.add_argument("--check", action="store_true",
                         help="Only verify that every target monograph's generated files are up to date")
+    parser.add_argument("--check-versions-against", metavar="GIT_REF", default=None,
+                        help="Verify that every existing monograph modified since GIT_REF bumped its version")
     parser.add_argument("--no-generate", action="store_true", help="Skip running generate.py")
     parser.add_argument("--no-check-log", action="store_true", help="Skip LaTeX warning/cleveref log check")
     parser.add_argument("--out", type=Path, default=None,
@@ -119,6 +180,15 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=None,
                         help="Output directory receiving <id>.pdf for each built monograph")
     args = parser.parse_args()
+
+    if args.check_versions_against is not None:
+        errors = check_monograph_versions(args.check_versions_against)
+        if errors:
+            for err in errors:
+                print(err, file=sys.stderr)
+            sys.exit(1)
+        print(f"Monograph version check passed against {args.check_versions_against}.")
+        return
 
     all_m = discover_monographs()
     if not all_m:
