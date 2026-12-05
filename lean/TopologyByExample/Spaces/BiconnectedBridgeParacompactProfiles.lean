@@ -14,9 +14,9 @@ public import TopologyByExample.Theorems.CompactParacompactProfiles
 /-!
 # Paracompactness profiles of ultrafilter bridge trees
 
-This file settles paracompactness on the existing normal bridge trees (`OrdinalSeed`, `Point`,
-`Plank`) and adds the three remaining Hausdorff normal bridge-tree profiles needed for the
-30-property classification in ZFC:
+This file settles paracompactness on the existing normal bridge trees (`Point`, `Plank`) and adds
+the three remaining Hausdorff normal bridge-tree profiles needed for the 30-property classification
+in ZFC:
 
 * `ClosedOrdinal` (`BiconnectedBridgeTree (OnePoint OmegaOne)`): $T_5^*$, not $T_6^*$, paracompact.
 * `BingH` (`BiconnectedBridgeTree BingExampleH.Space`): $T_6^*$, not metrizable, not paracompact.
@@ -59,10 +59,6 @@ private instance : CountablyMetacompactSpace BingExampleH.Space :=
   countablyMetacompactSpace_of_closed_gdelta fun _ hs ↦ PerfectlyNormalSpace.closed_gdelta hs
 
 /-! ### Paracompactness on existing bridge trees -/
-
-/-- The bridge tree over `ω₁` is not paracompact, since `ω₁` embeds as a closed subspace. -/
-theorem OrdinalSeed.not_paracompactSpace : ¬ParacompactSpace OrdinalSeed :=
-  BiconnectedBridgeTree.not_paracompactSpace_of_not not_paracompactSpace_omegaOne
 
 /-- The bridge tree over a point is paracompact. -/
 theorem Point.paracompactSpace : ParacompactSpace Point :=

@@ -15029,15 +15029,15 @@ example : ¬(CompactSpace TopologyByExample.CollapsedBernstein.Space) :=
 -- collapsed-bernstein-set: connected = true
 example : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
+-- collapsed-bernstein-set: lindelof = true
+example : LindelofSpace TopologyByExample.CollapsedBernstein.Space :=
+    TopologyByExample.CollapsedBernstein.lindelofSpace
 -- collapsed-bernstein-set: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
 -- collapsed-bernstein-set: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) :=
     TopologyByExample.CollapsedBernstein.not_metrizableSpace
--- collapsed-bernstein-set: paracompact = true
-example : ParacompactSpace TopologyByExample.CollapsedBernstein.Space :=
-    TopologyByExample.CollapsedBernstein.paracompactSpace
 -- collapsed-bernstein-set: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
@@ -18326,6 +18326,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- metric-port-bouquet-ordinal: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.CHBouquet.Ordinal.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-ordinal: paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_paracompactSpace required_pos_ch
 -- metric-port-bouquet-ordinal: perfectly-normal = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.CHBouquet.Ordinal.not_perfectlyNormalSpace required_pos_ch

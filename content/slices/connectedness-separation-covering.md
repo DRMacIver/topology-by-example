@@ -100,6 +100,9 @@ sparse:
   - recipe: miller-diamond-sum-attachment
     axioms:
     - diamond
+  - recipe: metric-port-bouquet-ordinal
+    axioms:
+    - ch
   - recipe: miller-franklin-power-attachment
     axioms:
     - ch

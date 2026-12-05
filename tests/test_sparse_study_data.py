@@ -66,7 +66,7 @@ def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     assert manifest['candidate_count'] == 1467
     assert manifest['witness_count'] == 1446
     assert manifest['unresolved_candidate_count'] == 21  # conditional examples stay separate
-    assert len(study.sparse.conditional_recipes) == 107
+    assert len(study.sparse.conditional_recipes) == 108
     inventory = selected_inventory(manifest)
     assert inventory['properties'] == list(study.properties)
     witnesses = sorted(manifest['witnesses'], key=lambda w: w['proof_index'])
