@@ -53,6 +53,11 @@ from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, St
 LIBRARY = "TopologyByExample"
 CONTENT_CHECK = f"{LIBRARY}.Generated.ContentCheck"
 
+
+def is_content_check_module(name: str) -> bool:
+    """True for `Generated.ContentCheck` or any of its sharded submodules."""
+    return name == CONTENT_CHECK or name.startswith(CONTENT_CHECK + ".")
+
 DECL_KINDS = ("theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive",
               "opaque", "axiom", "example")
 WHOLE_KINDS = ("structure", "class", "inductive")
@@ -464,7 +469,7 @@ def parse_module(text: str, name: str, path: str, *,
                 else:
                     full = f"{scope.namespace}.{dname}" if scope.namespace else dname
             label = pending_label if kw == "example" else None
-            subject = _subject(label) if (label and name == CONTENT_CHECK) else None
+            subject = _subject(label) if (label and is_content_check_module(name)) else None
             if full:
                 anchor = anchor_for(full, line)
             elif subject:

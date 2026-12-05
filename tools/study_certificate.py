@@ -45,7 +45,7 @@ Authors: David R. MacIver
 -/
 """
 _FRAMEWORK = "TopologyByExample.Slices.Sparse"
-_TOPOLOGY_IMPORTS = ("Mathlib", "TopologyByExample.Crosswalk.AssertDecl")
+_TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl")
 
 
 def _render_body(d, *, topology_body=None):
@@ -56,7 +56,7 @@ def _render_body(d, *, topology_body=None):
     q = len(d["coordinates"])
     if not all((n, m, k, q)):
         raise ValueError("certificate tables must be nonempty")
-    fin = lambda x: f"⟨{x}, by decide⟩"
+    fin = lambda x: f"⟨{x}, of_decide_eq_true rfl⟩"
 
     def balanced(values, index, offset=0):
         if len(values) == 1:
@@ -315,7 +315,7 @@ def render_topology(c, d):
     )
     s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
     s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
-    fin = lambda i: f"⟨{i}, by decide⟩"
+    fin = lambda i: f"⟨{i}, of_decide_eq_true rfl⟩"
     for j, origin in enumerate(d["origins"]):
         if origin.startswith("condition:"):
             _, cid, p = origin.split(":")
@@ -342,20 +342,11 @@ def render_topology(c, d):
             lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
         s += ("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
               "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n")
+        raw_props = [prop(d["variables"][abs(l) - 1]) for l in d["clauses"][j]]
         terms = [
-            f"({prop(d['variables'][abs(l) - 1])})"
-            if l > 0
-            else f"¬({prop(d['variables'][abs(l) - 1])})"
-            for l in d["clauses"][j]
+            f"({p})" if l > 0 else f"¬({p})"
+            for l, p in zip(d["clauses"][j], raw_props)
         ]
-        s += f"theorem clause{j} (X : Type u) [TopologicalSpace X] : {' ∨ '.join(terms) or 'False'} := by\n  classical\n  by_contra hn\n"
-        for ix, term in enumerate(terms):
-            path = "hn"
-            for _ in range(ix):
-                path = f"(not_or.mp {path}).2"
-            if ix < len(terms) - 1:
-                path = f"(not_or.mp {path}).1"
-            s += f"  have hn{ix} : ¬({term}) := {path}\n"
         if origin.startswith("condition:"):
             args = [0]
             ci = 1
@@ -366,10 +357,27 @@ def render_topology(c, d):
             ci = len(t.hypotheses) if t.conclusion is not None else None
         proof = f"@rule{j} X ‹TopologicalSpace X›"
         for ix in args:
-            proof += " " + (
-                f"(not_not.mp hn{ix})" if d["clauses"][j][ix] < 0 else f"hn{ix}"
-            )
-        s += f"  exact " + (f"hn{ci} ({proof})" if ci is not None else proof) + "\n"
+            proof += f" h{ix}"
+
+        def _clause_term(ix):
+            l = d["clauses"][j][ix]
+            p = raw_props[ix]
+            if ix == len(terms) - 1:
+                if ci == ix:
+                    return proof
+                if l > 0:
+                    return f"(Classical.em ({p})).elim id (fun h{ix} ↦ False.elim ({f'h{ci} ({proof})' if ci is not None else proof}))"
+                return f"(Classical.em ({p})).elim (fun h{ix} ↦ False.elim ({f'h{ci} ({proof})' if ci is not None else proof})) id"
+            rest = _clause_term(ix + 1)
+            if l > 0:
+                return f"(Classical.em ({p})).elim Or.inl (fun h{ix} ↦ Or.inr ({rest}))"
+            return f"(Classical.em ({p})).elim (fun h{ix} ↦ Or.inr ({rest})) Or.inl"
+
+        if not terms:
+            clause_body = proof
+        else:
+            clause_body = _clause_term(0)
+        s += f"private theorem clause{j} (X : Type u) [TopologicalSpace X] : {' ∨ '.join(terms) or 'False'} :=\n  {clause_body}\n"
         cl = (
             "["
             + ", ".join(
@@ -377,9 +385,30 @@ def render_topology(c, d):
             )
             + "]"
         )
-        s += f"theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
-    s += "theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := by\n  intro i\n  fin_cases i\n"
-    s += "".join(f"  · exact satisfies{j} X\n" for j in range(len(d["clauses"])))
+        s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+
+    def _satisfies_tree(lo, hi, lower, upper, depth):
+        if hi - lo == 1:
+            pinned = (
+                f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
+                f"{lower or '(Nat.zero_le _)'})"
+            )
+            return (
+                f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
+                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} X)"
+            )
+        mid = lo + (hi - lo) // 2
+        h = f"h{depth}"
+        return (
+            f"if {h} : i.val < {mid} then {_satisfies_tree(lo, mid, lower, h, depth + 1)} "
+            f"else {_satisfies_tree(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+        )
+
+    s += (
+        "theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
+        + _satisfies_tree(0, len(d["clauses"]), None, None, 0)
+        + "\n"
+    )
     s += "theorem topology_coverage (X : Type u) [TopologicalSpace X] : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X)\n"
     return s
 

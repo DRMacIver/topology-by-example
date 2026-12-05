@@ -175,13 +175,13 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             plans[filename] = plan
             imports = imports_from_plan(plan)
         if filename == "CandidateCoverage.lean":
-            req = ["Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"]
+            req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"]
         elif filename == "WitnessCore.lean":
-            req = ["Mathlib"]
+            req = ["TopologyByExample.Prelude"]
         elif filename.startswith("WitnessShard"):
-            req = ["Mathlib", module_prefix + ".WitnessCore"]
+            req = ["TopologyByExample.Prelude", module_prefix + ".WitnessCore"]
         elif filename == "AllWitnessRows.lean":
-            req = ["Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds"]
+            req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds"]
             if sharded:
                 req += [module_prefix + ".WitnessCore", *(module_prefix + "." + s for s in shard_stems)]
         elif filename == "StudyClassification.lean":
