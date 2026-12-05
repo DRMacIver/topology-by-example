@@ -78,22 +78,19 @@ Parts~IV and~V):
         subsets of $S$ closed under finite intersections and supersets; it is
         \emph{free} (or \emph{non-principal}) if it contains no finite set.
   \item Beyond the standard Zermelo--Fraenkel axioms with Choice ($\ZFC$),
-        three classical consistent principles appear in our conditional
-        constructions:
+        only two classical consistent principles appear in our conditional
+        constructions (stronger combinatorial principles such as Jensen's
+        diamond $\Diam$ are not required anywhere in the classification):
         \begin{itemize}
           \item $\CH$, the \emph{Continuum Hypothesis} ($\cont = \aleph_1$,
                 proved consistent by G\"odel~\cite{godel-1940} and independent
-                by Cohen~\cite{cohen-1963});
-          \item $\Diam$, \emph{Jensen's diamond principle} (a combinatorial
-                guessing sequence $\langle A_\alpha : \alpha < \omega_1\rangle$
-                capturing every subset of $\omega_1$ on stationarily many
-                levels, which implies $\CH$ and holds in G\"odel's
-                constructible universe $L$~\cite{jensen-1972-fine-structure});
-                and
+                by Cohen~\cite{cohen-1963}); and
           \item $\ST$, the existence of a \emph{normal binary Souslin tree}
                 (a binary tree of height $\omega_1$ with no uncountable chains
                 and no uncountable antichains~\cite{suslin-1920}, implied by
-                $\Diam$ and independent of $\ZFC + \CH$).
+                Jensen's diamond principle
+                $\Diam$~\cite{jensen-1972-fine-structure} and independent of
+                $\ZFC + \CH$).
         \end{itemize}
 \end{itemize}
 
@@ -117,20 +114,21 @@ assignments in $\{0,1\}^{30}$:
         notions of Section~\ref{sec:auxiliary-notions}) proved in Part~II and
         tabulated in Appendix~\ref{app:theorems}.
   \item \textbf{Unconditional $\ZFC$ realisation.} Of the remaining $1{,}467$
-        consistent candidates, exactly $1{,}362$ are realised unconditionally
-        in $\ZFC$. Every one of these $1{,}362$ profiles is witnessed by an
-        explicit expression built from a simplified basis of $181$ $\ZFC$ base
-        spaces (Part~IV) using the $11$ topological operators of Part~III.
-  \item \textbf{Conditional realisation.} The remaining $105$ candidates are
-        realised under explicit set-theoretic assumptions beyond $\ZFC$:
+        consistent candidates, exactly $1{,}446$ ($98.57\%$) are realised
+        unconditionally in $\ZFC$. Every one of these $1{,}446$ profiles is
+        witnessed by an explicit expression built from a simplified basis of
+        $212$ $\ZFC$ base spaces (Part~IV) using the $11$ topological operators
+        of Part~III.
+  \item \textbf{Conditional realisation.} The remaining $21$ candidates
+        ($1.43\%$) are realised under just two explicit set-theoretic
+        assumptions beyond $\ZFC$ (with Jensen's diamond principle $\Diam$
+        completely eliminated):
         \begin{itemize}
-          \item $77$ under Jensen's diamond principle $\Diam$,
-          \item $15$ under the continuum hypothesis $\CH$, and
-          \item $13$ under the existence of a normal binary Souslin tree $\ST$,
+          \item $11$ under the continuum hypothesis $\CH$, and
+          \item $10$ under the existence of a normal binary Souslin tree $\ST$,
         \end{itemize}
-        all built from $33$ active conditional seed spaces (Part~V, which also
-        documents two historical $\CH$ spaces now superseded in $\ZFC$) together
-        with the same eleven operators.
+        all built from $8$ conditional seed spaces (Part~V, giving $220$ base
+        and seed spaces in total) together with the same eleven operators.
   \item \textbf{Global exhaustion.} Exactly $0$ truth assignments remain
         unresolved.
 \end{enumerate}
@@ -147,15 +145,15 @@ assignments in $\{0,1\}^{30}$:
   Ambient Boolean cube $2^{30}$ & $1{,}073{,}741{,}824$ \\
   Excluded combinations (by $104$ irredundant theorems) & $1{,}073{,}740{,}357$ \\
   Surviving realisable candidates ($990$ $\Tzero$, $477$ $\neg\Tzero$) & $1{,}467$ \\
-  \quad Realised unconditionally in $\ZFC$ ($181$ base spaces $+$ $11$ operators) & $1{,}362$ \\
-  \quad Realised conditionally ($33$ active seed spaces: $77$ $\Diam$, $15$ $\CH$, $13$ $\ST$) & $105$ \\
+  \quad Realised unconditionally in $\ZFC$ ($212$ base spaces $+$ $11$ operators) & $1{,}446$ \\
+  \quad Realised conditionally ($8$ seed spaces: $11$ $\CH$, $10$ $\ST$) & $21$ \\
   Unresolved combinations & $0$ \\
   \bottomrule
 \end{tabular}
 \end{summarybox}
 
 Every single component of \Cref{thm:main-classification}---the $104$ exclusion
-theorems, the property profiles of all $181$ $\ZFC$ base spaces and $33$ active
+theorems, the property profiles of all $212$ $\ZFC$ base spaces and $8$
 conditional seed spaces, the transfer laws of the $11$ operators, and the
 logical completeness check partitioning $\{0,1\}^{30}$---is backed by a
 machine-checked proof in Lean~4.
@@ -232,42 +230,51 @@ Chapter~5:
         all automatically $\Tsix$, countably metacompact, and paracompact,
         making the combined $43$-row metrizable slice an illuminating miniature
         of the entire monograph (Chapter~7).
-  \item \textbf{R2. Non-metrizable dispersion-point spaces} ($63$ combinations; $61$ $\ZFC$, $2$ conditional):
-        the Knaster--Kuratowski bouquets, Tychonoff corkscrew dispersion trees,
-        and non-Hausdorff dispersion tails (Chapter~12).
-  \item \textbf{R3. Non-metrizable dispersion-free biconnected spaces} ($40$ combinations; $19$ $\ZFC$, $21$ conditional):
-        the subtle regime separating Miller's $\CH$ constructions from
-        non-Hausdorff $\ZFC$ ultrafilter spaces (Chapters~13 and~15).
+  \item \textbf{R2. Non-metrizable dispersion-point spaces} ($63$ combinations; $63$ $\ZFC$, $0$ conditional---$100\%$ in $\ZFC$):
+        the Knaster--Kuratowski bouquets (including the Knaster--Balogh
+        bouquet), Tychonoff corkscrew dispersion trees, and non-Hausdorff
+        dispersion tails (Chapter~12).
+  \item \textbf{R3. Non-metrizable dispersion-free biconnected spaces} ($40$ combinations; $39$ $\ZFC$, $1$ $\CH$):
+        every Hausdorff combination is proved unconditionally in $\ZFC$ via
+        ultrafilter spaces, Swingle radial-graph dense-filter expansions, and
+        ultrafilter punctured-fan bridge trees, leaving only one non-Hausdorff
+        paracompact combination under $\CH$ (Chapters~13 and~15).
   \item \textbf{R4. Strongly connected non-biconnected spaces} ($309$ combinations; $309$ $\ZFC$, $0$ conditional):
         dominated by Hewitt condensations, cofinite and ultraconnected spaces,
         and indiscrete blow-ups (Chapters~10 and~11).
-  \item \textbf{R5. General connected spaces} ($573$ combinations; $529$ $\ZFC$, $44$ conditional):
+  \item \textbf{R5. General connected spaces} ($573$ combinations; $565$ $\ZFC$, $8$ conditional: $7$ $\ST$, $1$ $\CH$):
         the largest regime, spanning non-metrizable connected spaces that are
         neither biconnected nor strongly connected, heavily populated by wedges,
         cones, and extensions.
-  \item \textbf{R6. Non-metrizable disconnected totally disconnected spaces} ($95$ combinations; $74$ $\ZFC$, $21$ conditional):
-        all automatically $\Tone$ (hence $\Tzero$), including ordinals, Sorgenfrey and Michael
-        spaces, Bing's Example~H, Rudin's Dowker space, Solomon's scattered
-        space, and $\Diam$/$\ST$ spaces (Chapters~8, 9, and~14).
-  \item \textbf{R7. Non-metrizable disconnected non-totally-disconnected spaces} ($344$ combinations; $329$ $\ZFC$, $15$ conditional):
+  \item \textbf{R6. Non-metrizable disconnected totally disconnected spaces} ($95$ combinations; $89$ $\ZFC$, $6$ $\CH$):
+        all automatically $\Tone$ (hence $\Tzero$), including ordinals,
+        Sorgenfrey and Michael spaces, Bing's Example~H, Rudin's and Balogh's
+        $\ZFC$ Dowker spaces, Solomon's scattered space and its $\ZFC$
+        quotients, and six $\Tfive$/$\Tsix$ scattered-plane quotients under
+        $\CH$ (Chapters~8, 9, and~14).
+  \item \textbf{R7. Non-metrizable disconnected non-totally-disconnected spaces} ($344$ combinations; $340$ $\ZFC$, $4$ conditional: $3$ $\ST$, $1$ $\CH$):
         largely generated by disjoint unions $\oplus$ combining connected
         components with disconnected or non-$\Tzero$ components.
 \end{itemize}
 
 Two structural lessons emerge immediately from this partition. First,
-$181$ $\ZFC$ base spaces suffice to generate $1{,}362$ distinct $\ZFC$
-profiles---an amplification factor of more than seven---because eleven
-elementary topological operators ($\oplus$, $\times$, $\vee$, $\OpExt{\cdot}$,
-$\ClExt{\cdot}$, $\Opc{\cdot}$, $\UCone{\cdot}$, $\PCone{\cdot}$,
-$\TailB{\cdot}$, $\LoopB{\cdot}$, and $(-)^\omega$) systematically toggle
-global connectedness, compactness, $\Tzero$-ness, and local structure while
-preserving controlled subsets of the remaining properties. Second, set-theoretic
-sensitivity is tightly concentrated: regimes R0 and R4 are $100\%$ resolved in
-$\ZFC$, whereas conditional constructions cluster around dispersion-free
-biconnected spaces (R3, driven by Miller's $\CH$ method~\cite{miller-1932} and
-its $\Diam$ refinements), small first-countable or Dowker-like scattered and
-ordered constructions (R6, driven by $\Diam$ and $\ST$), and their operator
-descendants in R5 and R7.
+$212$ $\ZFC$ base spaces suffice to generate $1{,}446$ distinct $\ZFC$
+profiles---$98.57\%$ of the entire realisable universe, an amplification factor
+of nearly seven---because eleven elementary topological operators ($\oplus$,
+$\times$, $\vee$, $\OpExt{\cdot}$, $\ClExt{\cdot}$, $\Opc{\cdot}$,
+$\UCone{\cdot}$, $\PCone{\cdot}$, $\TailB{\cdot}$, $\LoopB{\cdot}$, and
+$(-)^\omega$) systematically toggle global connectedness, compactness,
+$\Tzero$-ness, and local structure while preserving controlled subsets of the
+remaining properties. Second, set-theoretic sensitivity is extraordinarily
+concentrated: regimes R0, R2, and R4 are $100\%$ resolved in $\ZFC$, every
+Hausdorff profile in R3 is proved in $\ZFC$, and $\Diam$ has been eliminated
+altogether. The remaining $21$ conditional profiles ($1.43\%$) cluster into
+four small pockets: three Miller-type dispersion-free biconnected spaces under
+$\CH$ ($2$ metrizable in R1 and $1$ non-Hausdorff paracompact in R3), six
+$\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ spaces in R6
+under $\CH$, two Filippov-disk profiles in R5 and R7 under $\CH$, and ten
+strictly compact Souslin-continuum profiles in R5 ($7$) and R7 ($3$) under
+$\ST$.
 
 \section{Formal Verification and the Lean~4 Certificate}
 \label{sec:lean-verification}
@@ -288,12 +295,11 @@ Concretely, the formal certificate rests on five machine-checked layers:
         Appendix~\ref{app:theorems} is proved in Lean~4 against those exact
         predicates (either directly from Mathlib instances or in the
         \texttt{TopologyByExample} library).
-  \item \textbf{Base and seed spaces.} Each of the $181$ $\ZFC$ base spaces
-        and $33$ active conditional seed spaces is constructed as a Lean type endowed
+  \item \textbf{Base and seed spaces.} Each of the $212$ $\ZFC$ base spaces
+        and $8$ conditional seed spaces is constructed as a Lean type endowed
         with a topology, and its required property values are proved without
         axioms beyond Lean's standard classical foundations (plus an explicit
-        hypothesis parameter for $\CH$, $\Diam$, or $\ST$ in the conditional
-        cases).
+        hypothesis parameter for $\CH$ or $\ST$ in the conditional cases).
   \item \textbf{Operator transfer theorems.} Every entry of the
         $30 \times 11$ operator transfer calculus (Chapter~6) is backed by a
         formal Lean theorem proving preservation, reflection, forcing, or
@@ -331,19 +337,30 @@ appendices:
         topological operators, explaining both their algebraic transfer laws
         and how they collapse $1{,}467$ combinations down to a compact basis
         of base spaces.
-  \item \textbf{Part~IV (Chapters~7--13)} constructs the $181$ $\ZFC$ base
+  \item \textbf{Part~IV (Chapters~7--13)} constructs the $212$ $\ZFC$ base
         spaces in thematic families: elementary and metrizable spaces
-        including the $43$-row metrizable study (Chapter~7); ordinal spaces
-        and classical counterexamples (Chapter~8); Erd\H{o}s spaces, Dowker
-        spaces, and Bing's Example~H (Chapter~9); tails, loops, and extensions
-        (Chapter~10); Hewitt condensations (Chapter~11); dispersion-point
-        constructions (Chapter~12); and $\ZFC$ dispersion-free biconnected
-        spaces (Chapter~13).
-  \item \textbf{Part~V (Chapters~14--15)} presents the $33$ active conditional
-        seed spaces (plus two historical $\CH$ spaces now superseded in
-        $\ZFC$)---Souslin intervals and $\Diam$ constructions in Chapter~14,
-        followed by Miller's $\CH$ biconnected spaces, Filippov's disk, and a
-        survey of genuine open $\ZFC$ problems in Chapter~15.
+        including the $43$-row metrizable study ($35$ spaces, Chapter~7);
+        ordinal spaces and classical counterexamples including five $\ZFC$
+        scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ spaces ($53$ spaces,
+        Chapter~8); Erd\H{o}s spaces, Rudin's and Balogh's $\ZFC$ Dowker
+        spaces, and Bing's Example~H ($22$ spaces, Chapter~9); tails, loops,
+        and extensions ($29$ spaces, Chapter~10); Hewitt condensations ($17$
+        spaces, Chapter~11); dispersion-point constructions including the
+        Knaster--Balogh bouquet, resolving $\mathrm{R2}$ $100\%$ in $\ZFC$
+        ($20$ spaces, Chapter~12); and $\ZFC$ dispersion-free biconnected
+        spaces, adding six Swingle radial-graph dense-filter expansions and
+        fourteen ultrafilter punctured-fan bridge trees to resolve $39$ of $40$
+        profiles in $\mathrm{R3}$, including every Hausdorff tier ($36$ spaces,
+        Chapter~13).
+  \item \textbf{Part~V (Chapters~14--15)} presents the $8$ conditional seed
+        spaces---compact Souslin continua under $\ST$ and $\CH$
+        scattered-plane line quotients ($4$ seeds generating $16$ combinations
+        in Chapter~14, \emph{Souslin Trees and the $\CH$ Scattered Plane}, with
+        $\Diam$ no longer needed), followed by Miller's $\CH$ biconnected
+        spaces, Filippov's blown-up disk, and a sharp four-question survey of
+        the $21$-row $\ZFC$ frontier ($4$ seeds generating the last $5$
+        combinations in Chapter~15, \emph{Miller's Biconnected Set, Continuum
+        Hypothesis Constructions, and Open Questions}).
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} house
         the complete master index of all $1{,}467$ combinations, the
         base-space property profiles with Lean cross-references, the exact

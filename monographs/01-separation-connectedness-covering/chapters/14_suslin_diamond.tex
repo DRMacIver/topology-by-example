@@ -1,41 +1,46 @@
-\chapter{Souslin Trees, Diamond, and the Conditional Non-Biconnected Frontier}
+\chapter{Souslin Trees and the $\CH$ Scattered Plane}
 \label{ch:suslin-diamond}
 
 \begin{summarybox}[Chapter Roadmap]
 Of the $1{,}467$ realisable truth assignments for our thirty topological properties,
-$1{,}362$ are witnessed unconditionally in $\ZFC$ (Part~IV). The remaining $105$
-combinations are witnessed under three standard, well-studied set-theoretic
-principles consistent with $\ZFC$: the existence of a normal binary Souslin tree
-($\ST$, contributing $13$ combinations), Jensen's diamond principle ($\Diam$,
-contributing $77$ combinations), and the continuum hypothesis ($\CH$, contributing
-$15$ combinations).
+$1{,}446$ are witnessed unconditionally in $\ZFC$ (Part~IV). Only $21$ combinations
+remain outside $\ZFC$, and they require just \emph{two} standard set-theoretic
+principles consistent with $\ZFC$: the continuum hypothesis ($\CH$, contributing
+$11$ combinations) and the existence of a normal binary Souslin tree ($\ST$,
+contributing $10$ combinations). Jensen's diamond principle $\Diam$ is completely
+eliminated ($0$ combinations), every previously $\Diam$-dependent profile having
+been resolved inside $\ZFC$ in Chapters~7--9 and~12--13 or weakened to $\CH$.
 
-This chapter introduces all three axioms cleanly and constructs the $9$ conditional
-seed spaces belonging to the Souslin and diamond non-biconnected/scattered/Dowker
-regimes, accounting for $80$ of the $105$ conditional combinations:
+This chapter introduces $\CH$ and $\ST$ cleanly (noting $\Diam$ only as a
+historical strengthening implying both) and constructs $4$ active conditional seed
+spaces accounting for $16$ of the $21$ conditional combinations ($10$ under $\ST$
+and $6$ under $\CH$):
 \begin{itemize}
-  \item \textbf{Section~\ref{sec:beyond-zfc-axioms}:} precise statements of $\ST$,
-        $\Diam$, and $\CH$, their relative consistency with $\ZFC$, and the
-        combinatorial implications $\Diam \Rightarrow \CH$ and $\Diam \Rightarrow \ST$.
+  \item \textbf{Section~\ref{sec:beyond-zfc-axioms}:} precise statements of $\CH$
+        and $\ST$, their relative consistency with $\ZFC$, and a brief note on
+        Jensen's diamond principle $\Diam$, which implies both $\CH$ and $\ST$ yet
+        is no longer needed anywhere in the classification.
   \item \textbf{Section~\ref{sec:suslin-regime}:} normal binary Souslin trees and
-        three seed spaces (\emph{nowhere-separable Suslin line}, \emph{compact Suslin
-        interval}, and \emph{Cantor cone with Suslin height}) generating all $13$
-        $\ST$ combinations ($9$ in Regime~R5 and $4$ in Regime~R7).
-  \item \textbf{Section~\ref{sec:nyikos-dowker}:} Nyikos's hereditarily normal
-        Dowker space under $\Diam$, together with its complete arc space, complete
-        Bernstein space, and Knaster--Kuratowski bouquet ($4$ seed spaces generating
-        $52$ pure Nyikos combinations and $6$ joint sums with the scattered quotients,
-        spanning Regimes~R2, R5, R6, and R7).
-  \item \textbf{Section~\ref{sec:diamond-scattered-quotients}:} an Ostaszewski-style
-        diamond scattered space over $\I$ whose single-fibre and double-fibre
-        quotients are perfectly normal ($\Tsix$) scattered spaces failing
-        zero-dimensionality and total separatedness ($2$ seed spaces generating $15$
-        $\Diam$ combinations in Regime~R6: $9$ pure plus the $6$ joint sums above).
+        the $2$ active $\ST$ seed spaces (\emph{compact Suslin interval} and
+        \emph{Cantor cone with Suslin height}) generating all $10$ strictly
+        \emph{compact} $\ST$ combinations ($7$ in Regime~R5 and $3$ in Regime~R7).
+        (The non-compact nowhere-separable Suslin line appears only as an
+        intermediate step to carve out the compact interval, its non-compact $\Tsix$
+        locally connected TPD profile having been realised in $\ZFC$ by the
+        collapsed Bernstein set of Chapter~7.)
+  \item \textbf{Section~\ref{sec:ch-scattered-plane}:} the Juh\'asz--Kunen--Rudin
+        $\CH$ scattered locally compact refinement of $\R^2$~\cite{juhasz-kunen-rudin-1976}
+        and its single-line and two-line quotients (\emph{scattered plane with one
+        line collapsed} and \emph{scattered plane with two lines collapsed}), the
+        $2$ active $\CH$ seed spaces generating all $6$ conditional combinations in
+        Regime~R6 ($3$ each, via themselves and disjoint sums with $\omega_1$ and
+        Balogh's $\ZFC$ Dowker space).
 \end{itemize}
-The remaining $25$ conditional combinations---driven by Miller's biconnected set,
-Filippov's blown-up disk, and a completely metrizable dispersion-free biconnected
-space---are constructed in Chapter~\ref{ch:miller-ch-open}, together with a
-critical survey of the open questions on the $\ZFC$ frontier.
+The remaining $5$ conditional combinations---all under $\CH$, driven by Miller's
+biconnected set, its two-limit attachment, Filippov's blown-up disk, and a
+completely metrizable dispersion-free biconnected space---are constructed in
+Chapter~\ref{ch:miller-ch-open}, together with a sharp survey of the open questions
+on the $\ZFC$ frontier.
 \end{summarybox}
 
 \section{Set-Theoretic Assumptions Beyond $\ZFC$}
@@ -43,12 +48,13 @@ critical survey of the open questions on the $\ZFC$ frontier.
 
 Every topological space constructed in Chapters~7--13 exists inside standard
 Zermelo--Fraenkel set theory with the axiom of choice ($\ZFC$). Beyond those
-$1{,}362$ unconditional profiles, however, lie classical topological phenomena---such
-as non-separable linear continua with the countable chain condition, hereditarily
-normal Dowker spaces, perfectly normal scattered spaces that are not
-zero-dimensional, and metrizable dispersion-free biconnected spaces---whose known
-constructions invoke combinatorial principles on $\omega_1$ or on the continuum
-$\cont = 2^{\aleph_0}$ that are independent of $\ZFC$.
+$1{,}446$ unconditional profiles lie only $21$ remaining combinations, driven by
+four classical phenomena---compact perfectly normal non-metrizable spaces that are
+locally connected or totally path-disconnected, perfectly normal scattered spaces
+that are not zero-dimensional, metrizable dispersion-free biconnected spaces, and
+one non-Hausdorff paracompact non-compact dispersion-free biconnected profile---whose
+known constructions invoke either the continuum hypothesis $\CH$ or a normal binary
+Souslin tree $\ST$.
 
 We keep the set-theoretic prerequisites entirely self-contained. Recall that
 $\omega_1$ denotes the first uncountable ordinal: its elements are precisely the
@@ -60,21 +66,14 @@ nonempty bounded subset $A \subseteq C$. A subset $S \subseteq \omega_1$ is
 \emph{stationary} if $S \cap C \ne \emptyset$ for every club subset
 $C \subseteq \omega_1$.
 
-\begin{definition}[The Three Conditional Principles]
-\label{def:three-axioms}
-We work with the following three set-theoretic assumptions beyond $\ZFC$:
+\begin{definition}[The Two Conditional Principles]
+\label{def:two-axioms}
+Across Part~V, we use only the following two set-theoretic assumptions beyond
+$\ZFC$:
 \begin{enumerate}
   \item \textbf{The Continuum Hypothesis ($\CH$).} Every infinite subset of $\R$ is
         either countable or has the cardinality of $\R$; equivalently,
         $\cont = 2^{\aleph_0} = \aleph_1$.
-  \item \textbf{Jensen's Diamond Principle ($\Diam$).} There exists a sequence
-        $(D_\alpha)_{\alpha < \omega_1}$ with $D_\alpha \subseteq \alpha$ for every
-        $\alpha < \omega_1$ such that, for every subset $A \subseteq \omega_1$, the
-        guessing set
-        \[
-          \{\alpha < \omega_1 : D_\alpha = A \cap \alpha\}
-        \]
-        is stationary in $\omega_1$.
   \item \textbf{Existence of a Normal Binary Souslin Tree ($\ST$).} There exists a
         nonempty set $T$ of binary transfinite sequences
         $t : \alpha \to \{0, 1\}$ of countable ordinal length $\alpha < \omega_1$,
@@ -102,103 +101,68 @@ properly extended by some $u \in C$, and all such $u$ agree at coordinate $\alph
 choosing for each $t \in C$ the one-letter extension of $t$ taking the opposite
 value at $\alpha$ yields an uncountable antichain in $T$, contradicting~(d).
 
-\begin{proposition}[Implications and Relative Consistency]
+\begin{proposition}[Relative Consistency and Relation to $\Diam$]
 \label{prop:axiom-relations}
-Within $\ZFC$:
+Assuming $\ZFC$ is consistent:
 \begin{enumerate}
-  \item $\Diam$ implies $\CH$.
-  \item $\Diam$ implies $\ST$ (indeed, $\Diam$ constructs a full normal binary
-        Souslin tree; see \cite[Chapter~6, Theorem~6.6]{handbook-set-theoretic-topology}
-        and \cite{jensen-1972-fine-structure}).
-  \item Assuming $\ZFC$ is consistent, each of $\CH$, $\Diam$, and $\ST$, as well as
-        each of their negations, is consistent with $\ZFC$.
+  \item Each of $\CH$ and $\ST$, as well as each of their negations, is consistent
+        with $\ZFC$.
+  \item Both $\CH$ and $\ST$ hold simultaneously in G\"odel's constructible
+        universe $L$. Indeed, Jensen's \emph{diamond principle} $\Diam$---which
+        asserts the existence of a sequence $(D_\alpha)_{\alpha < \omega_1}$ with
+        $D_\alpha \subseteq \alpha$ such that
+        $\{\alpha < \omega_1 : D_\alpha = A \cap \alpha\}$ is stationary in
+        $\omega_1$ for every $A \subseteq \omega_1$---holds in $L$ and implies both
+        $\CH$ and $\ST$ within $\ZFC$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-We prove~(1) directly and defer the forcing and constructibility proofs of~(2)
-and~(3) to the set-theoretic literature.
-
-For~(1), fix a $\Diam$-sequence $(D_\alpha)_{\alpha < \omega_1}$ and identify $\N$
-with the first infinite ordinal $\omega < \omega_1$. For each subset
-$A \subseteq \omega$, the tail $\{\alpha < \omega_1 : \omega < \alpha\}$ is club in
-$\omega_1$, so $\Diam$ furnishes an ordinal $\alpha_A > \omega$ such that
-$D_{\alpha_A} = A \cap \alpha_A = A$. The map $A \mapsto \alpha_A$ injects
-$\pow{\omega}$ into $\omega_1$, since $A = D_{\alpha_A}$ is recovered uniquely from
-$\alpha_A$. Thus $2^{\aleph_0} \le \aleph_1$; combining this with Cantor's theorem
-$\aleph_0 < 2^{\aleph_0}$ yields $2^{\aleph_0} = \aleph_1$.
-
-For~(3), G\"odel~\cite{godel-1940} proved that the constructible universe $L$ models
-$\ZFC + \CH$, and Jensen~\cite{jensen-1972-fine-structure} proved that $\Diam$ (and
-hence $\ST$) holds in $L$. Conversely, Cohen~\cite{cohen-1963} established the
-relative consistency of $\ZFC + \neg\CH$ (which immediately entails $\neg\Diam$),
-and the relative consistency of $\ZFC + \neg\ST$ (the Souslin hypothesis) was proved
-by Solovay and Tennenbaum via iterated forcing; see
+G\"odel~\cite{godel-1940} proved that $L$ models $\ZFC + \CH$, and
+Jensen~\cite{jensen-1972-fine-structure} proved that $\Diam$ holds in $L$ and
+constructs a full normal binary Souslin tree (see also
+\cite[Chapter~6, Theorem~6.6]{handbook-set-theoretic-topology}). To see directly
+that $\Diam$ implies $\CH$, identify $\N$ with $\omega < \omega_1$: for each
+$A \subseteq \omega$, stationarity of the guessing set meets the club tail
+$\{\alpha < \omega_1 : \omega < \alpha\}$ at some $\alpha_A > \omega$ with
+$D_{\alpha_A} = A \cap \alpha_A = A$; hence $A \mapsto \alpha_A$ injects
+$\pow{\omega}$ into $\omega_1$, giving $2^{\aleph_0} = \aleph_1$. Conversely,
+Cohen~\cite{cohen-1963} established the relative consistency of $\ZFC + \neg\CH$,
+and Solovay and Tennenbaum proved the relative consistency of $\ZFC + \neg\ST$ (the
+Souslin hypothesis) via iterated forcing; see
 \cite[Chapter~6]{handbook-set-theoretic-topology} and
 \cite{todorcevic-1989-partition}.
 \end{proof}
 
-Before turning to topological constructions, we record two elementary combinatorial
-consequences of $\Diam$ that drive Nyikos's Dowker space in
-Section~\ref{sec:nyikos-dowker}. A \emph{ladder} at a nonzero countable limit
-ordinal $\lambda < \omega_1$ is a strictly increasing sequence
-$L_\lambda : \N \to \lambda$ cofinal in $\lambda$ (i.e.\ $\sup_n L_\lambda(n) = \lambda$).
+\begin{remark}[Complete Elimination of $\Diam$]
+In classical set-theoretic topology, Jensen's diamond principle $\Diam$ has
+frequently been used to construct hereditarily normal Dowker spaces
+(Nyikos~\cite{nyikos-1999-dowker}), perfectly normal countably compact scattered
+spaces failing strong zero-dimensionality
+(Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered}), and
+non-countably-metacompact Miller-type biconnected spaces. Within our
+thirty-property classification, however, \emph{zero} combinations require $\Diam$:
+Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~9), the $\ZFC$ Swingle
+expansions and ultrafilter punctured-fan bridge trees (Chapter~13), and the
+Juh\'asz--Kunen--Rudin $\CH$ scattered plane below (Section~\ref{sec:ch-scattered-plane})
+eliminate $\Diam$ altogether.
+\end{remark}
 
-\begin{lemma}[Diamond Guessing Ladders and Delayed Enumerations]
-\label{lem:diamond-ladders}
-Assume $\Diam$.
-\begin{enumerate}
-  \item \emph{(Whole-ladder guessing system, \cite{nyikos-1999-dowker}.)} There
-        exists a family of ladders $(L_\lambda)$, indexed by nonzero countable limit
-        ordinals $\lambda < \omega_1$, such that every uncountable subset
-        $S \subseteq \omega_1$ contains the entire range $L_\lambda(\N)$ for some
-        $\lambda$.
-  \item \emph{(Delayed enumeration of countable subsets.)} There exists an
-        enumeration $(A_\lambda)$, indexed by nonzero countable limit ordinals
-        $\lambda < \omega_1$, of all countable subsets of $\omega_1 \times \N$ such
-        that for every $\lambda$ there is an ordinal $\beta_\lambda < \lambda$ with
-        $A_\lambda \subseteq \beta_\lambda \times \N$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For~(1), fix a $\Diam$-sequence $(D_\alpha)_{\alpha < \omega_1}$. Whenever $C$ is a
-cofinal subset of a nonzero countable limit ordinal $\lambda$, enumerating $\lambda$
-as $(\alpha_n)_{n \in \N}$ and inductively picking $\gamma_n \in C$ with
-$\gamma_n > \alpha_n$ and $\gamma_n > \gamma_{n-1}$ yields a ladder at $\lambda$
-contained in $C$. Define $L_\lambda$ to be such a ladder inside $D_\lambda$ whenever
-$D_\lambda$ is cofinal in $\lambda$, and an arbitrary ladder at $\lambda$ otherwise.
-Now let $S \subseteq \omega_1$ be uncountable, and let $E \subseteq \omega_1$ be the
-set of nonzero countable limit ordinals $\lambda$ in which $S \cap \lambda$ is
-cofinal. Clearly $E$ is closed in $\omega_1$, and it is unbounded: given any
-$\alpha < \omega_1$, pick $\alpha < s_0 < s_1 < \dots$ in $S$ and take
-$\sup_{n \in \N} s_n \in E$. Hence $E$ is club, so $\Diam$ produces $\lambda \in E$
-with $D_\lambda = S \cap \lambda$. Then $D_\lambda$ is cofinal in $\lambda$, whence
-$L_\lambda(\N) \subseteq D_\lambda \subseteq S$.
-
-For~(2), since $\Diam$ implies $\CH$ (Proposition~\ref{prop:axiom-relations}), the
-set of all countable subsets of $\omega_1 \times \N$ has cardinality
-$\aleph_1^{\aleph_0} = (2^{\aleph_0})^{\aleph_0} = 2^{\aleph_0} = \aleph_1$.
-Fix an enumeration $(B_\xi)_{\xi < \omega_1}$ of all countable subsets of
-$\omega_1 \times \N$. By regularity of $\omega_1$, each $B_\xi$ lies inside
-$\gamma_\xi \times \N$ for some $\gamma_\xi < \omega_1$. Enumerating the nonzero
-countable limit ordinals in increasing order as $(\lambda_\xi)_{\xi < \omega_1}$ and
-thinning if needed (or assigning each $B_\xi$ to a limit ordinal
-$\lambda > \max(\gamma_\xi, \lambda_\xi)$ and filling unused indices with
-$\emptyset$) produces the desired delayed enumeration $(A_\lambda)$.
-\end{proof}
-
-\section{Normal Binary Souslin Trees and the Suslin Regime}
+\section{Normal Binary Souslin Trees and the Compact Suslin Regime}
 \label{sec:suslin-regime}
 
 In 1920, Suslin~\cite{suslin-1920} asked whether every dense, conditionally complete
 linear order without endpoints satisfying the \emph{countable chain condition} (every
 family of pairwise disjoint nonempty open intervals is countable) must be separable
 (and hence order-isomorphic to $\R$). A counterexample is called a \emph{Suslin
-line}. Within our thirty-property classification, Suslin lines and their compact
-variants produce a striking phenomenon: compact, Hausdorff, perfectly normal
-($\Tsix$), connected spaces that are \emph{totally path-disconnected} and
-non-metrizable. We derive the complete Suslin line from $\ST$ in full detail.
+line}. Within our thirty-property classification, the non-compact perfectly normal
+locally connected totally path-disconnected profile is already realised
+unconditionally in $\ZFC$ by the collapsed Bernstein set (Chapter~7), so the
+non-compact Suslin line is no longer needed as a conditional seed. Its
+\emph{compact} closed subinterval $I_S = [a, b]$ and the Cantor cone over $I_S$,
+however, witness all $10$ $\ST$ combinations---every single one of which is
+\emph{compact}, Hausdorff, perfectly normal ($\Tsix$), and non-metrizable. We
+derive the compact Suslin interval from $\ST$ in full detail.
 
 \begin{theorem}[Tree-to-Line Construction under $\ST$]
 \label{thm:souslin-tree-to-line}
@@ -279,45 +243,35 @@ subspace $T \subseteq L$ would then also be second countable and hence separable
 contradiction.
 \end{proof}
 
-\subsection{A Nowhere-Separable Suslin Line}
-\spacelabel{suslin-line}
-
 A Suslin line produced by Theorem~\ref{thm:souslin-tree-to-line} could in principle
-contain isolated separable open intervals. Passing to the complement of the union
-of a maximal disjoint family of separable open sets removes them all at once.
+contain isolated separable open intervals. Passing to an open interval outside a
+maximal disjoint family of separable open sets removes them all at once, providing
+the nowhere-separable carrier from which our compact Suslin interval is carved.
 
-\begin{construction}[Nowhere-Separable Suslin Line]
-\label{con:suslin-line}
-Assume $\ST$, and let $L$ be the conditionally complete dense non-separable ccc
-linear order without endpoints from Theorem~\ref{thm:souslin-tree-to-line}. By
-Zorn's lemma, choose a maximal pairwise disjoint family $\mathcal{U}$ of nonempty
-separable open subsets of $L$. By the countable chain condition, $\mathcal{U}$ is
-countable; taking a countable dense subset of each $U \in \mathcal{U}$ shows that
-$\bigcup \mathcal{U}$ is separable. Since $L$ is non-separable,
-$\bigcup \mathcal{U}$ is not dense in $L$, so the open set
-$L \setminus \cl{\bigcup \mathcal{U}}$ is nonempty. As $L$ is densely ordered
-without endpoints, choose $a < b$ in $L$ with
-$(a, b) \subseteq L \setminus \cl{\bigcup \mathcal{U}}$, and set $S = (a, b)$ with
-its order topology (which equals the subspace topology from $L$).
-\end{construction}
-
-By maximality of $\mathcal{U}$, \emph{every} nonempty open subinterval of $S$ is
-non-separable. Since $S$ is an open interval in $L$, $S$ itself is a conditionally
-complete dense linear order without endpoints satisfying the countable chain
-condition.
-
-\begin{proposition}[Properties of the Nowhere-Separable Suslin Line]
-\label{prop:suslin-line}
-Under $\ST$, the nowhere-separable Suslin line $S$ is Hausdorff ($\Ttwo$),
-perfectly normal ($\Tsix$), connected, locally connected, totally
-path-disconnected, countably metacompact, and paracompact, yet not compact, not
-biconnected, not separable, and not metrizable.
-\end{proposition}
+\begin{lemma}[Nowhere-Separable Suslin Carrier]
+\label{lem:nowhere-separable-suslin}
+Assume $\ST$. Then there exists a conditionally complete dense linear order $S$
+without endpoints whose order topology is Hausdorff, perfectly normal ($\Tsix$),
+connected, locally connected, totally path-disconnected, and nowhere separable
+(every nonempty open subinterval of $S$ is non-separable).
+\end{lemma}
 
 \begin{proof}
-Because $S$ is a densely ordered conditionally complete linear order, every open
-interval is connected, so $S$ is connected and locally connected, and being linearly
-orderable it is Hausdorff and completely normal ($\Tfive$).
+Let $L$ be the conditionally complete dense non-separable ccc linear order without
+endpoints from Theorem~\ref{thm:souslin-tree-to-line}. By Zorn's lemma, choose a
+maximal pairwise disjoint family $\mathcal{U}$ of nonempty separable open subsets of
+$L$. By the countable chain condition, $\mathcal{U}$ is countable; taking a
+countable dense subset of each $U \in \mathcal{U}$ shows that $\bigcup \mathcal{U}$
+is separable. Since $L$ is non-separable, $\bigcup \mathcal{U}$ is not dense in $L$,
+so the open set $L \setminus \cl{\bigcup \mathcal{U}}$ is nonempty. As $L$ is
+densely ordered without endpoints, pick $u_0 < v_0$ in $L$ with
+$(u_0, v_0) \subseteq L \setminus \cl{\bigcup \mathcal{U}}$, and set $S = (u_0, v_0)$
+with its order topology (which equals the subspace topology from $L$).
+
+By maximality of $\mathcal{U}$, every nonempty open subinterval of $S$ is
+non-separable. Being an open interval in $L$, $S$ is a conditionally complete dense
+linear order without endpoints satisfying the countable chain condition; hence $S$
+is Hausdorff, completely normal ($\Tfive$), connected, and locally connected.
 
 \emph{Perfect normality ($\Tsix$).} It suffices to show that every open set
 $U \subseteq S$ is an $F_\sigma$ set. Because $S$ is locally connected, the
@@ -338,26 +292,12 @@ in $C$. By order-convexity of $C$,
 \]
 a countable union of closed intervals. Thus $U$ is $F_\sigma$, and $S$ is $\Tsix$.
 
-\emph{Paracompactness and non-compactness.} Applying the same maximal-interval
-argument to $C = S$ expresses $S$ as a countable union of closed bounded intervals
-$[l, r]$. In a conditionally complete linear order, every closed bounded interval
-$[l, r]$ is compact; hence $S$ is $\sigma$-compact, therefore Lindel\"of, and as a
-regular Lindel\"of space it is paracompact (and countably metacompact). Since $S$
-has no least or greatest element, the open cover $\{(x, y) : x < y \text{ in } S\}$
-has no finite subcover, so $S$ is not compact.
-
 \emph{Total path-disconnectedness.} Let $\gamma : \I \to S$ be a continuous path.
 Its image $\gamma(\I)$ is connected (hence order-convex) and separable (with
 countable dense subset $\gamma(\I \cap \Q)$). If $\gamma(\I)$ contained two distinct
 points $x < y$, then $(x, y) \subseteq \gamma(\I)$ would be a nonempty open subspace
 of a separable space, hence separable, contradicting the nowhere-separability of $S$.
 Thus $\gamma$ is constant.
-
-\emph{Non-biconnectedness and non-metrizability.} Pick $x < y < z < w$ in $S$; then
-$(x, y)$ and $(z, w)$ are disjoint nondegenerate connected subsets, so $S$ is not
-biconnected. Finally, a metrizable space satisfying the countable chain condition
-must be separable (taking a maximal $1/n$-separated subset for each $n \ge 1$ gives
-a countable dense set), whereas $S$ is not separable; hence $S$ is not metrizable.
 \end{proof}
 
 \subsection{A Compact Suslin Interval}
@@ -365,8 +305,8 @@ a countable dense set), whereas $S$ is not separable; hence $S$ is not metrizabl
 
 \begin{construction}[Compact Suslin Interval]
 \label{con:compact-suslin-interval}
-Assume $\ST$, let $S$ be the nowhere-separable Suslin line of
-Construction~\ref{con:suslin-line}, and fix two points $a < b$ in $S$. The
+Assume $\ST$, let $S$ be the nowhere-separable Suslin carrier of
+Lemma~\ref{lem:nowhere-separable-suslin}, and fix two points $a < b$ in $S$. The
 \emph{compact Suslin interval} is the closed interval $I_S = [a, b] \subseteq S$
 equipped with the subspace topology (which coincides with the order topology on
 $[a, b]$ because $[a, b]$ is order-convex in $S$).
@@ -480,940 +420,344 @@ non-separable space, $X$ is non-separable and hence not metrizable.
 \end{proof}
 
 \begin{remark}[Coverage of the $\ST$ Regime]
-Together with standard $\ZFC$ base spaces and the operators of Part~III, the three
-seed spaces of this section realise all $13$ conditional combinations under $\ST$:
-$9$ in Regime~R5---namely $S$, $I_S$, the Suslin Cantor cone $X$, $I_S \times \I$,
-$\UCone{I_S}$, $\LoopB{I_S}$, $\LoopB{\UCone{I_S}}$, $\TailB{\UCone{I_S}}$, and the
-wedge of $S$ with an arcless hereditarily decomposable continuum---and $4$ in
-Regime~R7, namely $S \oplus S$, $I_S \oplus I_S$, $I_S \oplus \I$, and
-$\LoopB{I_S \oplus \I}$.
+Together with $\I$ and the operators of Part~III, the two active $\ST$ seed spaces
+of this section realise all $10$ conditional combinations under $\ST$---every one of
+them \emph{compact}: $7$ in Regime~R5 (namely $I_S$, $I_S \times \I$, $\UCone{I_S}$,
+$\LoopB{I_S}$, $\LoopB{\UCone{I_S}}$, $\TailB{\UCone{I_S}}$, and the Cantor cone
+with Suslin height $X$) and $3$ in Regime~R7 (namely $I_S \oplus I_S$,
+$I_S \oplus \I$, and $\LoopB{I_S \oplus \I}$). Thus $I_S$ generates $9$ rows and
+$X$ generates $1$ row.
 \end{remark}
 
-\section{Jensen's Diamond Principle and Nyikos's Hereditarily Normal Dowker Spaces}
-\label{sec:nyikos-dowker}
+\section{The $\CH$ Scattered Plane and Its Line Quotients}
+\label{sec:ch-scattered-plane}
 
-By Dowker's theorem~\cite{dowker-1951}, a normal ($\Tfour$) space $X$ has normal
-product $X \times \I$ if and only if $X$ is countably paracompact, and for normal
-spaces countable paracompactness is equivalent to countable metacompactness. A
-normal Hausdorff space failing countable metacompactness is therefore called a
-\emph{Dowker space}. Mary Ellen Rudin's celebrated $\ZFC$ Dowker
-space~\cite{rudin-1971-dowker} (Chapter~9) settles the $\Tfour \wedge \neg\mathrm{CM}$
-stratum unconditionally, but Rudin's space is not completely normal ($\Tfive$).
-Whether a completely normal Dowker space exists in $\ZFC$ remains a famous open
-problem~\cite{nyikos-1999-dowker,good-1996-dowker-manifolds}. Under Jensen's
-diamond principle $\Diam$, however, Nyikos~\cite{nyikos-1999-dowker} constructed a
-locally compact, first-countable, scattered, hereditarily separable, completely
-normal Dowker space, which in turn feeds connected, arc-connected, Bernstein, and
-dispersion-point constructions accounting for $58$ of our $77$ $\Diam$ combinations.
+In Chapter~8, Solomon's space~\cite{solomon-1976-scattered} and its variants achieve
+$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ and $\neg\mathrm{TS}$ in
+$\ZFC$, answering Semadeni's question~\cite{semadeni-1959}, and the stationary-graph
+quotients push that $\ZFC$ barrier all the way up to \emph{normality} ($\Tfour \wedge
+\mathrm{Sc} \wedge \mathrm{CM}$ failing $\mathrm{ZD}$ and $\mathrm{TS}$). By
+Telg\'arsky's theorem~\cite{telgarsky-1968}, every paracompact Hausdorff scattered
+space is zero-dimensional, so any higher-separation scattered counterexample must
+fail paracompactness. Reaching \emph{complete normality} ($\Tfive$) and \emph{perfect
+normality} ($\Tsix$) without $\Diam$ is achieved under $\CH$ alone via the 1976
+locally compact scattered refinement of the Euclidean plane due to Juh\'asz, Kunen,
+and Rudin~\cite{juhasz-kunen-rudin-1976} (which weakens earlier $\Diam$ constructions
+of Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered} and
+Fedorchuk~\cite{fedorchuk-1976}). In this refined plane $X$, every closed set differs
+from its Euclidean closure by at most countably many points, forcing every clopen
+subset to have countable Euclidean boundary; consequently the two disjoint closed
+vertical lines $A = \{0\} \times \R$ and $B = \{1\} \times \R$ cannot be separated by
+any clopen set. Collapsing $A$ alone or collapsing $A$ and $B$ separately then yields
+our two perfectly normal scattered $\CH$ seeds.
 
-\subsection{Nyikos's Diamond Dowker Space}
-\spacelabel{nyikos-diamond-dowker}
+\subsection{The Juh\'asz--Kunen--Rudin $\CH$ Scattered Refinement of $\R^2$}
+\label{sec:jkr-scattered-plane}
 
-\begin{construction}[Nyikos's Diamond Dowker Space \cite{nyikos-1999-dowker}]
-\label{con:nyikos-dowker}
-Assume $\Diam$. The underlying set is $X = \omega_1 \times \N$. For a point
-$(\alpha, k) \in X$, call $k$ its \emph{height} and call $\omega_1 \times \{k\}$ the
-\emph{horizontal line} of height $k$. For each $k \in \N$ and $\lambda < \omega_1$,
-define the \emph{finite-height subspace} and the \emph{upper-right rectangle}
+\begin{construction}[Juh\'asz--Kunen--Rudin Scattered Refinement of $\R^2$ \cite{juhasz-kunen-rudin-1976}]
+\label{con:jkr-scattered-plane}
+Assume $\CH$. Because $\card{\R^2} = \cont = \aleph_1$, partition $\R^2$ into
+$\omega_1$ pairwise disjoint countably infinite \emph{layers}
+$(L_\alpha)_{\alpha < \omega_1}$, and put
 \[
-  H_k = \omega_1 \times \{0, \dots, k - 1\}, \qquad
-  R(\lambda, k) = [\lambda, \omega_1) \times \{k, k + 1, \dots\}.
+  X_{<\alpha} = \bigcup_{\beta < \alpha} L_\beta \qquad (\alpha < \omega_1),
 \]
-By Lemma~\ref{lem:diamond-ladders}, fix a whole-ladder guessing system $(L_\lambda)$
-on the nonzero countable limit ordinals $\lambda < \omega_1$, and a delayed
-enumeration $(A_\lambda)$ of all countable subsets of $X$ with
-$A_\lambda \subseteq \beta_\lambda \times \N$ for some $\beta_\lambda < \lambda$.
-Fix a bijection $e : \N^3 \to \N$ and split each ladder $L_\lambda$ into pairwise
-disjoint cofinal subsequences by setting
-\[
-  \xi_\lambda(p, q, n) = L_\lambda(e(p, q, n)) \qquad (p, q, n \in \N).
-\]
+so each $X_{<\alpha}$ is countable. Because the family of nonempty countable subsets
+of $\R^2$ has cardinality $\aleph_1^{\aleph_0} = (2^{\aleph_0})^{\aleph_0} =
+2^{\aleph_0} = \aleph_1$ under $\CH$, enumerate all nonempty countable subsets of
+$\R^2$ as $(A_\gamma)_{\gamma < \omega_1}$.
 
-Partition $\omega_1$ into ordinal blocks of length $\omega$: $[0, \omega)$ and
-$[\lambda, \lambda + \omega)$ for each nonzero countable limit ordinal
-$\lambda < \omega_1$. Write $X_\lambda = \lambda \times \N$. By transfinite
-recursion on countable limit ordinals $\lambda < \omega_1$, we construct a locally
-compact Hausdorff topology on $X_\lambda$ with a compact clopen neighbourhood basis
-$\{V_r(x) : r \in \N\}$ at every $x \in X_\lambda$, together with countable open
-envelopes $Z_\lambda$, $W_{\lambda, k}$, and $G_{\lambda, k}$ ($k \in \N$):
-
+By transfinite recursion on $\alpha < \omega_1$, we assign to each point
+$p \in L_\alpha$ a decreasing sequence of basic neighbourhoods
+$N(p, k) \subseteq X_{<\alpha} \cup \{p\}$ ($k \in \N$) such that $X_{<\alpha}$
+carries a locally compact, Hausdorff, zero-dimensional topology refining the
+Euclidean subspace topology on $X_{<\alpha}$, with $\{N(q, m) : m \in \N\}$ as a
+local base of compact open sets at every $q \in X_{<\alpha}$:
 \begin{itemize}
-  \item \emph{Initial stage ($\lambda = \omega$).} Give $X_\omega = \omega \times \N$
-        the discrete topology, with $V_r(p, q) = \{(p, q)\}$ for all $r \in \N$.
-  \item \emph{Limit stage.} If $\lambda$ is a limit of smaller nonzero countable
-        limit ordinals, declare $U \subseteq X_\lambda$ to be open if and only if
-        $U \cap X_\mu$ is open in $X_\mu$ for every countable limit ordinal
-        $\mu < \lambda$.
-  \item \emph{Successor stage ($\lambda$ to $\lambda + \omega$).} Given the
-        topology on $X_\lambda$, first select countable clopen envelopes inside
-        $X_\lambda$:
-        \begin{itemize}
-          \item If $A_\lambda$ is closed in $X_\lambda$, choose a clopen subset
-                $Z_\lambda \subseteq X_\lambda$ with
-                $A_\lambda \subseteq Z_\lambda \subseteq \beta_\lambda \times \N$;
-                otherwise put $Z_\lambda = \emptyset$.
-          \item For each $k \in \N$, if $A_\lambda$ is not closed in $X_\lambda$,
-                yet is contained and relatively closed in $X_\lambda \cap H_k$,
-                choose a clopen subset $W_{\lambda, k}$ of $X_\lambda \cap H_k$ with
-                $A_\lambda \subseteq W_{\lambda, k} \subseteq
-                \beta_\lambda \times \{0, \dots, k - 1\}$; otherwise put
-                $W_{\lambda, k} = \emptyset$.
-        \end{itemize}
-        (Because $A_\lambda \subseteq \beta_\lambda \times \N$ with
-        $\beta_\lambda < \lambda$, choosing $\beta_\lambda$ to be a countable limit
-        ordinal strictly below $\lambda$---possible in the delayed enumeration by
-        indexing $A_\lambda$ at a limit ordinal strictly above $\beta_\lambda + \omega$---ensures
-        that $X_{\beta_\lambda} = \beta_\lambda \times \N$ is open in $X_\lambda$.
-        Since $X_\lambda$ is countable, locally compact, Hausdorff, and
-        zero-dimensional, hence regular, Lindel\"of, and strongly zero-dimensional,
-        every closed subset of $X_\lambda$ (respectively of $X_\lambda \cap H_k$)
-        contained in $X_{\beta_\lambda}$ admits a clopen neighbourhood inside
-        $X_{\beta_\lambda}$.)
-
-        Next enumerate $Z_\lambda$, all $W_{\lambda, k}$ ($k \in \N$), and all
-        earlier sets $Z_\mu$, $W_{\mu, k}$, and $G_{\mu, k}$ ($\mu < \lambda$,
-        $k \in \N$) as a sequence $(E_m)_{m \in \N}$. The centres
-        $(\xi_\lambda(p, q, n), i)$ ($p, q, n \in \N$, $i \le q$) are pairwise
-        distinct and form a closed discrete subset of $X_\lambda$: every
-        $y = (\alpha, j) \in X_\lambda$ has a basic neighbourhood
-        $V_0(y) \subseteq (\alpha + 1) \times \N$, and because $L_\lambda$ is
-        strictly increasing with supremum $\lambda > \alpha$, only finitely many
-        centres have ordinal coordinate $\le \alpha$. Since $X_\lambda$ is countable,
-        locally compact, and Hausdorff, it is $\sigma$-compact and regular, hence
-        paracompact. Choose a discrete, pairwise disjoint family of compact clopen
-        basic neighbourhoods $K_{p,q,n,i}$ of $(\xi_\lambda(p, q, n), i)$ in
-        $X_\lambda$ satisfying:
-        \begin{enumerate}
-          \item[(i)] $K_{p,q,n,i} \subseteq H_{i+1}$ (all points have height
-                     $\le i$), and $K_{p,q,n,i}$ contains no point in the same
-                     ordinal block as its centre other than the centre itself, nor
-                     any point in a later block;
-          \item[(ii)] for every $m \le p + q + n$, $K_{p,q,n,i}$ is disjoint from
-                      $\cl{E_m}^{X_\lambda}$ whenever its centre lies outside
-                      $\cl{E_m}^{X_\lambda}$.
-        \end{enumerate}
-        Adjoin the new block $\{(\lambda + p, q) : p, q \in \N\}$ with basic
-        neighbourhoods
+  \item \emph{Initial stage ($\alpha = 0$).} Give $L_0$ the discrete topology,
+        setting $N(p, k) = \{p\}$ for all $p \in L_0$ and $k \in \N$.
+  \item \emph{Stage $\alpha > 0$.} The open union
+        $X_{<\alpha} = \bigcup_{\beta < \alpha} L_\beta$ is countable, locally
+        compact, Hausdorff, and zero-dimensional. Enumerate $X_{<\alpha}$ as
+        $(w_r)_{r \in \N}$ and form the increasing compact open exhaustion
         \[
-          V_r(\lambda + p, q) = \{(\lambda + p, q)\} \cup
-          \bigcup_{n \ge r} \bigcup_{i \le q} K_{p,q,n,i} \qquad (r \in \N),
+          C_m = \bigcup_{r < m} N(w_r, 0) \qquad (m \in \N),
         \]
-        retaining all open sets of $X_\lambda$. Finally, define for each $k \in \N$
-        the countable open set
-        \[
-          G_{\lambda, k} = \bigl(X_{\lambda + \omega} \setminus R(\lambda, k)\bigr)
-          \setminus \bigcup_{p \in \N,\, q < k} V_k(\lambda + p, q).
-        \]
-\end{itemize}
-Endow $X = \bigcup_\lambda X_\lambda$ with the direct-limit topology: $U \subseteq X$
-is open if and only if $U \cap X_\lambda$ is open in $X_\lambda$ for every countable
-limit ordinal $\lambda < \omega_1$.
-\end{construction}
-
-Let us verify carefully that every stage choice succeeds and yields all claimed
-properties of Nyikos's space.
-
-\begin{theorem}[Properties of Nyikos's Diamond Dowker Space \cite{nyikos-1999-dowker}]
-\label{thm:nyikos-dowker}
-Under $\Diam$, Nyikos's diamond Dowker space $X$ is Hausdorff ($\Ttwo$), completely
-normal ($\Tfive$), zero-dimensional, scattered, first-countable, locally compact,
-and hereditarily separable, yet not countably metacompact (hence a hereditarily
-normal Dowker space, and neither perfectly normal nor paracompact).
-\end{theorem}
-
-\begin{proof}
-We establish the properties in five modular steps.
-
-\emph{Step~1: Compact clopen bases, Hausdorffness, zero-dimensionality, and
-scatteredness.}
-By transfinite induction on countable limit ordinals $\lambda$, each $X_\lambda$ is
-Hausdorff, each earlier $X_\mu$ ($\mu < \lambda$) is an open subspace of
-$X_\lambda$, and $\{V_r(x) : r \in \N\}$ is a compact clopen neighbourhood basis at
-every $x \in X_\lambda$. At a successor stage $\lambda \to \lambda + \omega$, set
-$C_{p,q,n} = \bigcup_{i \le q} K_{p,q,n,i}$. Each $C_{p,q,n}$ is compact and clopen
-in $X_\lambda$, and $\{C_{p,q,n} : p, q, n \in \N\}$ is discrete and pairwise
-disjoint in $X_\lambda$. Thus $V_r(\lambda + p, q)$ is the one-point
-compactification of $\bigsqcup_{n \ge r} C_{p,q,n}$, hence compact and open. Two
-distinct new points $(\lambda + p, q)$ and $(\lambda + p', q')$ are separated by
-$V_0(\lambda + p, q)$ and $V_0(\lambda + p', q')$ (as the families $C_{p,q,n}$ are
-pairwise disjoint); a new point $(\lambda + p, q)$ and an old point $y \in X_\lambda$
-are separated by $V_r(\lambda + p, q)$ and an open neighbourhood of $y$ in
-$X_\lambda$ avoiding $\bigcup_{n \ge r} C_{p,q,n}$ (possible by discreteness of
-$\{C_{p,q,n}\}$). Hence $X_{\lambda + \omega}$ is Hausdorff, so each compact open
-$V_r(\lambda + p, q)$ is also closed. Passing to the direct limit $X$, every
-$X_\lambda$ is open in $X$, so $X$ is Hausdorff, first-countable, locally compact,
-and zero-dimensional. Moreover, every nonempty subset $S \subseteq X$ has a point
-$(\alpha, k)$ of minimal ordinal coordinate $\alpha$; by condition~(i),
-$V_0(\alpha, k)$ meets $S$ solely at $(\alpha, k)$, so $S$ has an isolated point.
-Thus $X$ is scattered (and hence totally separated, totally disconnected, and
-totally path-disconnected).
-
-\emph{Step~2: Avoidance preserves clopen envelopes.}
-Consider any set $E = Z_\mu$, $W_{\mu, k}$, or $G_{\mu, k}$. At any later successor
-stage $\lambda > \mu$, $E$ appears in the enumeration as $E_m$ for some $m$. By
-induction on $\lambda$, for any new point $(\lambda + p, q)$, if $E = Z_\mu$ (which
-is bounded below $\mu \le \lambda$ and closed in $X_\lambda$), every centre
-$(\xi_\lambda(p, q, n), i)$ with $p + q + n \ge m$ lies outside $Z_\mu$ (once
-$\xi_\lambda(p, q, n) \ge \mu$, which holds for all sufficiently large $n$), so
-$K_{p,q,n,i} \cap Z_\mu = \emptyset$; hence $V_r(\lambda + p, q) \cap Z_\mu = \emptyset$
-for large $r$, proving that $Z_\mu$ stays closed (hence clopen) in $X$. Similarly,
-for $E = W_{\mu, k}$ or $G_{\mu, k}$, any new point $(\lambda + p, q)$ of height
-$q < k$ has all its centres at heights $i \le q < k$, and for large $n$ those
-centres avoid $\cl{E}^{X_\lambda} \cap H_k = E \cap H_k$ (since $E$ is bounded in
-$X_\lambda$ or $X_{\mu + \omega}$), so $V_r(\lambda + p, q) \cap E = \emptyset$ for
-large $r$; hence $W_{\mu, k}$ and $G_{\mu, k}$ remain open in $X$ with clopen trace
-in $H_k$.
-
-\emph{Step~3: Upper-right rectangles in closures.}
-We claim that for every nonzero countable limit ordinal $\lambda$ and every
-$k \in \N$,
-\[
-  R(\lambda, k) \subseteq \cl{L_\lambda(\N) \times \{k\}}.
-\]
-Let $S = L_\lambda(\N) \times \{k\}$. We show by transfinite induction on countable
-limit ordinals $\mu \ge \lambda$ that every $(\mu + p, q)$ with $q \ge k$ lies in
-$\cl{S}$. For $\mu = \lambda$, every basic neighbourhood $V_r(\lambda + p, q)$
-contains the centre $(\xi_\lambda(p, q, r), k) \in S$ (as $k \le q$), so
-$(\lambda + p, q) \in \cl{S}$. For $\mu > \lambda$, assume
-$[\lambda, \mu) \times \{k, k+1, \dots\} \subseteq \cl{S}$. Given
-$V_r(\mu + p, q)$ with $q \ge k$, since $L_\mu$ is strictly increasing with supremum
-$\mu > \lambda$ and $e$ is bijective, there is $n \ge r$ with
-$\xi_\mu(p, q, n) \ge \lambda$. The centre $c = (\xi_\mu(p, q, n), k)$ belongs to
-$V_r(\mu + p, q)$ (since $k \le q$) and to $\cl{S}$ by the induction hypothesis; as
-$V_r(\mu + p, q)$ is an open neighbourhood of $c$, it meets $S$. Thus
-$R(\lambda, k) \subseteq \cl{S}$.
-
-Consequently, the closure of \emph{every} uncountable subset $A \subseteq X$ contains
-an upper-right rectangle $R(\lambda, k)$: some horizontal line $\omega_1 \times \{k\}$
-meets $A$ in an uncountable set, and the guessing ladder system supplies $\lambda$
-with $L_\lambda(\N) \times \{k\} \subseteq A$, whence
-$R(\lambda, k) \subseteq \cl{A}$. (Note this also gives hereditary separability: for
-any $A \subseteq X$, deleting countably many points from $A$ outside the rectangles
-cannot leave an uncountable right-separated subset.)
-
-\emph{Step~4: Normality of $X$, normality of $H_k$, and complete normality ($\Tfive$).}
-First, every countable closed subset $F \subseteq X$ is contained in a countable
-clopen subset of $X$: pick $\lambda$ with $A_\lambda = F$ in the delayed
-enumeration, so $F \subseteq Z_\lambda$ and $Z_\lambda$ stays clopen in $X$. Given
-disjoint closed subsets $A, B \subseteq X$, they cannot both be uncountable, for
-otherwise they would contain upper-right rectangles $R(\lambda_1, k_1)$ and
-$R(\lambda_2, k_2)$, which meet at $(\max(\lambda_1, \lambda_2), \max(k_1, k_2))$.
-Assuming without loss of generality that $A$ is countable, enclose $A$ in a
-countable clopen set $Z \subseteq X$. Since $Z$ is countable, locally compact, and
-Hausdorff, it is $\sigma$-compact and regular, hence Lindel\"of and normal;
-separating $A$ and $B \cap Z$ inside $Z$ and adding $X \setminus Z$ to the
-neighbourhood of $B \cap Z$ separates $A$ and $B$ in $X$. Thus $X$ is normal.
-
-By the exact same argument inside each finite-height subspace $H_k$: every countable
-relatively closed $F \subseteq H_k$ is enclosed in the countable clopen subset
-$Z_\lambda \cap H_k$ or $W_{\lambda, k}$ of $H_k$; any two disjoint relatively
-closed subsets of $H_k$ cannot both be uncountable (their closures in $X$ would
-contain $R(\lambda_1, i)$ and $R(\lambda_2, j)$ with $i, j < k$, meeting at
-$(\max(\lambda_1, \lambda_2), \max(i, j)) \in H_k$); hence every $H_k$ is normal.
-
-To prove complete normality ($\Tfive$), we show that every open subspace
-$U \subseteq X$ is normal. By Step~3, for each $k \in \N$, if
-$(X \setminus U) \cap (\omega_1 \times \{k\})$ is uncountable, then the closed set
-$X \setminus U$ contains some $R(\lambda, k)$, forcing $U \cap (\omega_1 \times \{k\})$
-to be countable.
-\begin{itemize}
-  \item \emph{Case~1: $U \cap (\omega_1 \times \{k\})$ is uncountable for every
-        $k \in \N$.} Then $X \setminus U$ is countable and closed, hence contained in
-        a countable clopen set $Z \subseteq X$. Thus $U = (U \cap Z) \sqcup (X \setminus Z)$
-        is a clopen partition into a countable locally compact Hausdorff space
-        $U \cap Z$ (hence Lindel\"of, regular, and normal) and a closed subspace
-        $X \setminus Z$ of the normal space $X$ (hence normal). Therefore $U$ is
-        normal.
-  \item \emph{Case~2: Some horizontal line meets $U$ in a countable set.} Let $k$ be
-        the least height such that $U \cap (\omega_1 \times \{k\})$ is countable.
-        Then $(X \setminus U) \cap (\omega_1 \times \{k\})$ is uncountable, so
-        $R(\lambda, k) \subseteq X \setminus U$ for some nonzero countable limit
-        ordinal $\lambda$. Every point of $U$ at height $\ge k$ has ordinal
-        coordinate $< \lambda$ and hence lies in $G_{\lambda, k}$, because every
-        deleted neighbourhood $V_k(\lambda + p, q)$ ($q < k$) is contained in $H_k$,
-        leaving all of $X_\lambda \setminus H_k$ inside $G_{\lambda, k}$.
-        Since $G_{\lambda, k}$ is open in $X$ and has clopen trace in the open set
-        $H_k$, both $U \cap G_{\lambda, k}$ and
-        $U \setminus G_{\lambda, k} = U \cap (H_k \setminus G_{\lambda, k})$ are
-        open in $U$, forming a clopen partition of $U$. The first piece
-        $U \cap G_{\lambda, k}$ is countable, locally compact, and Hausdorff, hence
-        normal. The second piece $U \setminus G_{\lambda, k}$ is an open subspace of
-        $H_k$ whose complement in $H_k$ is countable (as $G_{\lambda, k}$ is
-        countable and $U$ misses only countably many points on each horizontal line
-        of height $< k$); applying the Case~1 clopen-envelope decomposition inside
-        $H_k$ shows that $U \setminus G_{\lambda, k}$ is normal. Thus $U$ is normal.
-\end{itemize}
-Therefore $X$ is completely normal ($\Tfive$).
-
-\emph{Step~5: Failure of countable metacompactness.}
-Because every basic neighbourhood $V_r(\alpha, q)$ lies inside $H_{q + 1}$, the
-increasing sequence $(H_n)_{n \in \N}$ is a countable open cover of $X$. Every
-closed subset $F \subseteq H_n$ must be countable: if $F$ were uncountable, Step~3
-would place an upper-right rectangle $R(\lambda, k)$ inside $\cl{F} = F$,
-contradicting $F \subseteq H_n$. If $X$ were countably metacompact, the
-decreasing-closed-set characterisation of countable metacompactness would provide
-closed sets $F_n \subseteq H_n$ with $\bigcup_{n \in \N} F_n = X$, forcing
-$X$ to be countable and contradicting $\card{X} = \aleph_1$. Thus $X$ is not
-countably metacompact (and hence neither paracompact nor perfectly normal).
-\end{proof}
-
-\subsection{Complete Edge Spaces over Nyikos's Space: Arc and Bernstein Variants}
-\label{sec:nyikos-complete-edge}
-
-Nyikos's space $X$ is scattered and totally disconnected, yet we need completely
-normal ($\Tfive$) non-countably-metacompact spaces across the connected,
-arc-connected, locally connected, and totally path-disconnected regimes. A single
-uniform construction---gluing a metric edge model $(F, d)$ between \emph{every}
-ordered pair of distinct vertices of $X$---achieves this while preserving $\Ttwo$,
-$\Tfive$, and $\neg\mathrm{CM}$.
-
-\begin{construction}[Complete Edge Space $E_F(X)$]
-\label{con:nyikos-complete-edge-space}
-Let $X$ be a Hausdorff space (specifically, Nyikos's diamond Dowker space), and let
-$E(X) = \{(x, y) \in X \times X : x \ne y\}$ be the set of directed edges. Let
-$(F, d)$ be a connected metric space with two distinct distinguished endpoints
-$p_0, p_1 \in F$ at distance $d_0 = d(p_0, p_1) > 0$, and put
-$F^\circ = F \setminus \{p_0, p_1\}$. Define the underlying set
-\[
-  E_F(X) = X \sqcup \bigl(E(X) \times F^\circ\bigr),
-\]
-writing $v(x)$ for the vertex $x \in X$ and $e(x, y; s)$ for the interior edge point
-$((x, y), s) \in E(X) \times F^\circ$. Declare $W \subseteq E_F(X)$ to be open if
-and only if:
-\begin{enumerate}
-  \item $v^{-1}(W)$ is open in $X$;
-  \item for every $(x, y) \in E(X)$, the trace $\{s \in F^\circ : e(x, y; s) \in W\}$
-        is open in $F^\circ$;
-  \item for every $x \in v^{-1}(W)$ and every $y \in X \setminus \{x\}$, there exist
-        $\varepsilon_1, \varepsilon_2 > 0$ such that $e(x, y; s) \in W$ whenever
-        $d(s, p_0) < \varepsilon_1$, and $e(y, x; s) \in W$ whenever
-        $d(s, p_1) < \varepsilon_2$;
-  \item for every $x \in v^{-1}(W)$, there exists an open neighbourhood
-        $U \subseteq v^{-1}(W)$ of $x$ in $X$ such that $e(u, w; s) \in W$ for all
-        distinct $u, w \in U$ and all $s \in F^\circ$.
-\end{enumerate}
-For any open $U \subseteq X$ and $r > 0$, the \emph{collar lift}
-\[
-  L(U, r) = v(U) \cup \{e(u, w; s) : u, w \in U \text{, or } (u \in U,\; d(s, p_0) < r)
-  \text{, or } (w \in U,\; d(s, p_1) < r)\}
-\]
-is open in $E_F(X)$ with $v^{-1}(L(U, r)) = U$.
-\end{construction}
-
-\begin{theorem}[Master Transfer Theorem for Complete Edge Spaces]
-\label{thm:complete-edge-master}
-Let $X$ be a Hausdorff, completely normal ($\Tfive$), non-countably-metacompact
-space, and let $(F, d, p_0, p_1)$ be a connected metric edge model as in
-Construction~\ref{con:nyikos-complete-edge-space}. Then $E_F(X)$ is:
-\begin{enumerate}
-  \item Hausdorff ($\Ttwo$) and completely normal ($\Tfive$);
-  \item connected (and for every $x \in X$ and open $U \subseteq X$ containing $x$,
-        the collar lift $L(U, r)$ is connected provided every ball
-        $B_F(p_i, r) \subseteq F$ is connected, or more generally whenever $F$ is
-        locally connected at $p_0, p_1$);
-  \item not countably metacompact (hence neither paracompact nor perfectly normal).
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-The axioms~(1)--(4) evidently define a topology. Because $v^{-1}(L(U, r)) = U$ and
-$E_F(X) \setminus v(X)$ is open, $v : X \to E_F(X)$ is a closed embedding; since
-countable metacompactness is closed-hereditary, $E_F(X)$ is not countably
-metacompact. Likewise, each open edge $s \mapsto e(x, y; s)$ is an open embedding
-of $F^\circ$.
-
-\emph{Hausdorffness.} Two interior points on distinct edges are separated by their
-open edges; two on the same edge are separated in $F^\circ$. An interior point
-$e(x, y; s)$ and a vertex $v(z)$ are separated by a small metric ball around $s$ in
-$F^\circ$ avoiding $p_0, p_1$ and a collar lift $L(U, r)$ with $r$ smaller than
-$\min(d(s, p_0), d(s, p_1))$ and $U$ avoiding $\{x, y\} \setminus \{z\}$ (if
-$z \notin \{x, y\}$, simply choose $U$ missing $\{x, y\}$). Two distinct vertices
-$v(x)$ and $v(y)$ are separated by $L(U, d_0/3)$ and $L(V, d_0/3)$ where $U, V$ are
-disjoint open neighbourhoods of $x, y$ in $X$ (by the triangle inequality, no point
-$s \in F^\circ$ has both $d(s, p_0) < d_0/3$ and $d(s, p_1) < d_0/3$).
-
-\emph{Connectedness.} For every directed edge $(x, y) \in E(X)$, the map
-$\varphi_{x,y} : F \to E_F(X)$ sending $p_0 \mapsto v(x)$, $p_1 \mapsto v(y)$, and
-$s \mapsto e(x, y; s)$ for $s \in F^\circ$ is continuous by axioms~(2) and~(3). Its
-image $C_{x,y}$ is a connected subspace joining $v(x)$ and $v(y)$. Fixing $x_0 \in X$,
-$E_F(X)$ is the union of the connected subspaces $C_{x_0, y}$ and $C_{y, z}$ meeting
-the connected union $\bigcup_{y \ne x_0} C_{x_0, y}$, so $E_F(X)$ is connected.
-
-\emph{Complete normality ($\Tfive$).} Let $A, B \subseteq E_F(X)$ be separated
-($\cl{A} \cap B = A \cap \cl{B} = \emptyset$). By continuity of $v$, $v^{-1}(A)$
-and $v^{-1}(B)$ are separated in the completely normal space $X$, so there exist
-disjoint open sets $U_0, V_0 \subseteq X$ with $v^{-1}(A) \subseteq U_0$ and
-$v^{-1}(B) \subseteq V_0$. Shrink them to
-\[
-  U_A = U_0 \setminus v^{-1}(\cl{B}), \qquad U_B = V_0 \setminus v^{-1}(\cl{A}).
-\]
-Then $v(x) \notin \cl{B}$ for all $x \in U_A$. Because $E_F(X) \setminus \cl{B}$ is
-open, axiom~(4) gives for each $x \in U_A$ an open neighbourhood
-$N_x \subseteq U_A$ whose internal edges all miss $\cl{B}$, and axiom~(3) gives for
-each $u \in U_A$ and $w \in X \setminus \{u\}$ a radius
-$\varepsilon_A(u, w) \in (0, d_0 / 4]$ such that $e(u, w; s) \notin \cl{B}$ for
-$d(s, p_0) \le \varepsilon_A(u, w)$ and $e(w, u; s) \notin \cl{B}$ for
-$d(s, p_1) \le \varepsilon_A(u, w)$ (taking half of the open collar radius from~(3),
-capped at $d_0 / 4$). Symmetrically, obtain $M_y \subseteq U_B$ ($y \in U_B$) and
-radii $\varepsilon_B(w, u) \in (0, d_0 / 4]$ avoiding $\cl{A}$ on the closed collars.
-
-Let $O_A \subseteq E_F(X)$ consist of all vertices $v(x)$ ($x \in U_A$) together with
-all $e(u, w; s)$ such that either $u, w \in N_x$ for some $x \in U_A$, or
-$u \in U_A$ and $d(s, p_0) < \varepsilon_A(u, w)$, or $w \in U_A$ and
-$d(s, p_1) < \varepsilon_A(w, u)$. Define $O_B$ symmetrically. Both $O_A$ and $O_B$
-are open in $E_F(X)$, and they are disjoint because $U_A \cap U_B = \emptyset$ and
-the inequalities $d(s, p_0) < d_0 / 4$ and $d(s, p_1) < d_0 / 4$ are incompatible.
-
-For each directed edge $\alpha = (u, w) \in E(X)$, let $A_\alpha$, $B_\alpha$,
-$(O_A)_\alpha$, and $(O_B)_\alpha$ be the traces in $F^\circ$. If $u, w \in M_y$ for
-some $y \in U_B$, then $A_\alpha = \emptyset$ since every point on $\alpha$ avoids
-$\cl{A} \supseteq A$. Otherwise, $(O_B)_\alpha$ is contained in the closed subset of
-$F^\circ$ where ($u \in U_B$ and $d(s, p_0) \le \varepsilon_B(u, w)$) or ($w \in U_B$
-and $d(s, p_1) \le \varepsilon_B(w, u)$), which misses $A_\alpha$; hence
-$\cl{(O_B)_\alpha}^{F^\circ} \cap A_\alpha = \emptyset$, and symmetrically
-$\cl{(O_A)_\alpha}^{F^\circ} \cap B_\alpha = \emptyset$. Because $F^\circ$ is
-metrizable and hence completely normal, the separated sets $A_\alpha, B_\alpha$ have
-disjoint open neighbourhoods $P_\alpha^0, Q_\alpha^0 \subseteq F^\circ$. Setting
-\[
-  P_\alpha = P_\alpha^0 \setminus \cl{(O_B)_\alpha}^{F^\circ}, \qquad
-  Q_\alpha = Q_\alpha^0 \setminus \cl{(O_A)_\alpha}^{F^\circ},
-\]
-the sets
-\[
-  G_A = O_A \cup \bigcup_{\alpha \in E(X)} e(\alpha; P_\alpha), \qquad
-  G_B = O_B \cup \bigcup_{\alpha \in E(X)} e(\alpha; Q_\alpha)
-\]
-are disjoint open neighbourhoods of $A$ and $B$ in $E_F(X)$.
-\end{proof}
-
-We now instantiate Theorem~\ref{thm:complete-edge-master} with two contrasting edge
-models over Nyikos's diamond Dowker space $X$.
-
-\subsubsection{Complete Arc Space over Nyikos's Diamond Dowker Space}
-\spacelabel{nyikos-arc-space}
-
-\begin{construction}[Nyikos Arc Space]
-\label{con:nyikos-arc-space}
-Assume $\Diam$, let $X$ be Nyikos's diamond Dowker space, and take $F = \I$ with
-endpoints $p_0 = 0$, $p_1 = 1$, and $F^\circ = (0, 1)$. The \emph{complete arc space
-over Nyikos's diamond Dowker space} is $A(X) = E_{\I}(X)$.
-\end{construction}
-
-\begin{proposition}
-\label{prop:nyikos-arc-space}
-Under $\Diam$, $A(X)$ is Hausdorff ($\Ttwo$), completely normal ($\Tfive$),
-connected, path-connected, arc-connected, locally connected, locally path-connected,
-and locally arc-connected, yet not countably metacompact (hence not perfectly
-normal, not paracompact, and not metrizable).
-\end{proposition}
-
-\begin{proof}
-Theorem~\ref{thm:complete-edge-master} yields $\Ttwo$, $\Tfive$, connectedness, and
-$\neg\mathrm{CM}$. To verify local path-connectedness, note that every interior
-point $e(x, y; t)$ lies in an open embedded copy of $(0, 1)$, which is locally
-path-connected. For a vertex $v(x)$ and an open neighbourhood $W$ of $v(x)$, choose
-an open neighbourhood $U \subseteq v^{-1}(W)$ of $x$ in $X$ whose internal edges
-all lie in $W$ (axiom~(4)), and for every $y \in X \setminus U$ choose
-$\varepsilon_y > 0$ such that the collars $\{e(u, y; t) : t < \varepsilon_y\}$ and
-$\{e(y, u; t) : 1 - \varepsilon_y < t\}$ for $u \in U$ that meet $W$ are replaced
-vertex-by-vertex: more cleanly, define $V \subseteq W$ to consist of $v(U)$, all
-internal edges $e(u, w; t)$ ($u, w \in U$, $t \in (0, 1)$), and for each
-$u \in U$ and $y \in X \setminus U$ the maximal initial open interval
-$(0, a_{u, y})$ on $(u, y)$ and maximal terminal open interval $(b_{y, u}, 1)$ on
-$(y, u)$ contained in $W$. By axiom~(3), $a_{u, y} > 0$ and $b_{y, u} < 1$, so $V$
-is open in $A(X)$ with $v(x) \in V \subseteq W$. Every point of $V$ joins by a
-straight path inside $V$ to some vertex $v(u)$ ($u \in U$), and every $v(u)$ joins
-to $v(x)$ along the edge $(x, u) \subseteq V$; hence $V$ is path-connected. Since
-connected + locally path-connected implies path-connected, and Hausdorff +
-(locally) path-connected implies (locally) arc-connected, all six connectedness and
-local-connectedness properties hold.
-\end{proof}
-
-The Nyikos arc space $A(X)$ is the single most prolific conditional seed space in
-the entire classification, generating $37$ of the $77$ $\Diam$ combinations ($32$ in
-Regime~R5 and $5$ in Regime~R7) via wedges, products, sums, and indiscrete tail and
-loop blow-ups.
-
-\subsubsection{Complete Bernstein Space over Nyikos's Diamond Dowker Space}
-\spacelabel{nyikos-bernstein-space}
-
-\begin{construction}[Nyikos Bernstein Space]
-\label{con:nyikos-bernstein-space}
-Assume $\Diam$, let $X$ be Nyikos's diamond Dowker space, and let $A \subseteq \R^2$
-be Bernstein's connected set (Chapter~7), equipped with the $\ell_\infty$ metric
-$d((x_1, y_1), (x_2, y_2)) = \max(|x_1 - x_2|, |y_1 - y_2|)$. Because every vertical
-line meets $A$, fix $p_0 \in A \cap (\{0\} \times \R)$ and
-$p_1 \in A \cap (\{1\} \times \R)$, so $d_0 = d(p_0, p_1) \ge 1 > 0$. The
-\emph{complete Bernstein space over Nyikos's diamond Dowker space} is
-$B(X) = E_A(X)$.
-\end{construction}
-
-\begin{proposition}
-\label{prop:nyikos-bernstein-space}
-Under $\Diam$, $B(X)$ is Hausdorff ($\Ttwo$), completely normal ($\Tfive$),
-connected, locally connected, and totally path-disconnected, yet not path-connected,
-not locally path-connected, not biconnected, not strongly connected, and not
-countably metacompact.
-\end{proposition}
-
-\begin{proof}
-Theorem~\ref{thm:complete-edge-master} gives $\Ttwo$, $\Tfive$, connectedness, and
-$\neg\mathrm{CM}$.
-
-\emph{Local connectedness.} Every open edge $A^\circ \subseteq A$ is locally
-connected because Bernstein's connected set $A$ is locally connected (every open
-square in $\R^2$ has connected intersection with $A$, as $A$ meets every planar
-continuum). For a vertex $v(x)$ and an open neighbourhood $W$ of $v(x)$, choose
-$U \subseteq v^{-1}(W)$ satisfying axiom~(4). For each $u \in U$ and
-$y \in X \setminus U$, axiom~(3) yields $\varepsilon_1, \varepsilon_2 > 0$ such that
-the $\ell_\infty$ balls $B_A(p_0, \varepsilon_1) \setminus \{p_0\}$ on $(u, y)$ and
-$B_A(p_1, \varepsilon_2) \setminus \{p_1\}$ on $(y, u)$ lie inside $W$. Because each
-open $\ell_\infty$ square $B_A(p_i, \varepsilon)$ in $A$ is connected (meeting
-$p_i$), the union $V$ of $v(U)$, all internal edges among vertices of $U$, and these
-open square collars around each $u \in U$ is an open connected neighbourhood of
-$v(x)$ inside $W$. Thus $B(X)$ is locally connected.
-
-\emph{Total path-disconnectedness.} Let $\gamma : \I \to B(X)$ be a continuous path.
-Suppose for contradiction that $\gamma$ is non-constant. If $\gamma(\I)$ meets some
-open edge $e(\alpha; A^\circ)$, then the open set
-$G = \gamma^{-1}(e(\alpha; A^\circ)) \subseteq \I$ is nonempty. Choose a connected
-component $(a, b)$ of $G$ (or half-open at $0$ or $1$); on any nondegenerate closed
-subinterval $[c, d] \subseteq G$, $\gamma$ restricts to a continuous path into
-$A^\circ \subseteq A$, which is constant because Bernstein's connected set $A$ is
-totally path-disconnected. Hence $\gamma$ is locally constant on $G$, so $\gamma$ is
-constant on each connected component of $G$. If $G = \I$, $\gamma$ is constant;
-otherwise a component of $G$ has an endpoint $t_0 \in \I \setminus G$ where
-$\gamma(t_0) \in v(X)$, contradicting that $\gamma$ is constant on that component
-and $B(X)$ is Hausdorff. Therefore $\gamma(\I) \subseteq v(X)$. Because $v(X) \cong X$
-is scattered and Hausdorff, hence totally disconnected, $\gamma$ must be constant.
-
-All remaining negative properties follow immediately from our exclusion theorems: a
-nontrivial Hausdorff totally path-disconnected space is neither path-connected nor
-locally path-connected, and a nontrivial Hausdorff locally connected space is
-neither biconnected nor strongly connected.
-\end{proof}
-
-The complete Bernstein space $B(X)$ generates $3$ $\Diam$ combinations ($2$ in
-Regime~R5 and $1$ in Regime~R7).
-
-\subsection{Knaster--Kuratowski Bouquet over Nyikos's Diamond Dowker Space}
-\spacelabel{knaster-nyikos-bouquet}
-
-Finally, to realise the $\Tfive \wedge \neg\mathrm{CM}$ dispersion-point regime
-(Regime~R2), we arrange a bouquet of copies of the Knaster--Kuratowski fan indexed by
-Nyikos's space $D$.
-
-\begin{construction}[Knaster--Kuratowski Bouquet over Nyikos's Space]
-\label{con:knaster-nyikos-bouquet}
-Assume $\Diam$. Let $K$ be the Knaster--Kuratowski fan (Chapter~12) with its
-Euclidean metric $d$, apex $p = (\frac{1}{2}, \frac{1}{2})$, and a fixed foot point
-$b_0 = (c_0, 0) \in K \setminus \{p\}$ over an endpoint $c_0$ of a deleted interval
-of $\Cset$, at distance $d_0 = d(b_0, p) > 0$. Set $K^\circ = K \setminus \{p, b_0\}$,
-and let $D$ be Nyikos's diamond Dowker space. Define
-\[
-  \mathrm{Bq}(D) = \{a\} \sqcup D \sqcup (D \times K^\circ),
-\]
-writing $a$ for the \emph{apex}, $\beta(x)$ for $x \in D$, and $\pi(x, z)$ for the
-\emph{petal point} $(x, z) \in D \times K^\circ$. A subset $U \subseteq \mathrm{Bq}(D)$
-is open if and only if:
-\begin{enumerate}
-  \item if $a \in U$, then there exists $r > 0$ such that the \emph{apex ball}
-        $A(r) = \{a\} \cup \{\pi(x, z) : x \in D,\; d(z, p) < r\}$ is contained in
-        $U$;
-  \item for every $x \in D$ with $\beta(x) \in U$, there exist an open neighbourhood
-        $V \subseteq D$ of $x$ and $\varepsilon > 0$ such that the \emph{collar}
-        $N(V, \varepsilon) = \beta(V) \cup \{\pi(y, z) : y \in V,\; d(z, b_0) < \varepsilon\}$
-        is contained in $U$;
-  \item for every $x \in D$, the fibre trace $\{z \in K^\circ : \pi(x, z) \in U\}$
-        is open in $K^\circ$.
-\end{enumerate}
-\end{construction}
-
-For every open $V \subseteq D$, the \emph{strip}
-$S(V) = \beta(V) \cup \{\pi(x, z) : x \in V,\; z \in K^\circ\}$ is open in
-$\mathrm{Bq}(D)$. Moreover, $\beta : D \to \mathrm{Bq}(D)$ is a closed embedding,
-and each petal $z \mapsto \pi(x, z)$ is an open embedding of $K^\circ$.
-
-\begin{proposition}[Properties of the Knaster--Kuratowski Bouquet over Nyikos's Space]
-\label{prop:knaster-nyikos-bouquet}
-Under $\Diam$, $\mathrm{Bq}(D)$ is Hausdorff ($\Ttwo$), completely normal ($\Tfive$),
-connected, biconnected, totally path-disconnected, and has a dispersion point at $a$,
-yet is not countably metacompact (and not locally connected, strongly connected,
-perfectly normal, or paracompact).
-\end{proposition}
-
-\begin{proof}
-Hausdorffness is immediate from apex balls $A(d_0 / 3)$, collars
-$N(V, d_0 / 3)$ over disjoint open sets in $D$, and the open Hausdorff petals
-$K^\circ$. Since $\beta : D \to \mathrm{Bq}(D)$ is a closed embedding, $\mathrm{Bq}(D)$
-fails countable metacompactness.
-
-\emph{Dispersion point at $a$.} For each $x \in D$, the map $K \to \mathrm{Bq}(D)$
-sending $p \mapsto a$, $b_0 \mapsto \beta(x)$, and $z \mapsto \pi(x, z)$ for
-$z \in K^\circ$ is continuous, so each closed petal
-$P_x = \{a, \beta(x)\} \cup (\{x\} \times K^\circ)$ is connected. Since
-$\mathrm{Bq}(D) = \bigcup_{x \in D} P_x$ and all $P_x$ share $a$, $\mathrm{Bq}(D)$
-is connected. Conversely, let $C \subseteq \mathrm{Bq}(D) \setminus \{a\}$ be
-connected. Because $D$ is zero-dimensional, for any clopen $V \subseteq D$ the
-strips $S(V)$ and $S(D \setminus V)$ partition $\mathrm{Bq}(D) \setminus \{a\}$ into
-disjoint open sets; hence $C$ lies inside a single punctured petal
-$P_x \setminus \{a\}$. The map $P_x \setminus \{a\} \to K \setminus \{p\}$ sending
-$\beta(x) \mapsto b_0$ and $\pi(x, z) \mapsto z$ is a continuous bijection onto the
-totally disconnected space $K \setminus \{p\}$, so $C$ is at most a singleton. Thus
-$a$ is a dispersion point (implying biconnectedness and total path-disconnectedness).
-
-\emph{Complete normality ($\Tfive$).} Let $E, F \subseteq \mathrm{Bq}(D)$ be
-separated ($\cl{E} \cap F = E \cap \cl{F} = \emptyset$). By continuity of $\beta$
-and complete normality of $D$, choose disjoint open sets $U_0, V_0 \subseteq D$ with
-$\beta^{-1}(E) \subseteq U_0$ and $\beta^{-1}(F) \subseteq V_0$. We apply a
-one-sided half-collar lemma: given any $Y, Z \subseteq \mathrm{Bq}(D)$ with
-$Y \cap \cl{Z} = \emptyset$ and open $U \subseteq D$ containing $\beta^{-1}(Y)$, if
-$a \in Y$ choose $0 < r < d_0 / 2$ with $A(r) \cap \cl{Z} = \emptyset$ and set
-$O_a = A(r / 2)$ (otherwise $O_a = \emptyset$); for each $x \in \beta^{-1}(Y)$ pick
-open $W_x \subseteq U$ containing $x$ and $0 < \varepsilon_x < d_0 / 2$ with
-$N(W_x, \varepsilon_x) \cap \cl{Z} = \emptyset$; and put
-\[
-  O = O_a \cup \bigcup_{x \in \beta^{-1}(Y)} N(W_x, \varepsilon_x / 2).
-\]
-Then $O$ is open, contains $Y \cap (\{a\} \cup \beta(D))$, lies inside
-$A(d_0 / 4) \cup N(U, d_0 / 4)$ (with $A(d_0 / 4)$ present only when $a \in Y$), and
-for every $y \in D$ and $z \in K^\circ$ with $\pi(y, z) \in Z$, we have
-$d(z, p) \ge r$ (when $a \in Y$) and $\varepsilon_x \le d(z, b_0)$ whenever
-$y \in W_x$, so every point $w$ in the fibre trace of $O \setminus O_a$ over $y$
-satisfies $d(w, b_0) < d(z, b_0) / 2$. Consequently $z$ does not lie in the closure
-in $K^\circ$ of the fibre trace of $O$ over $y$.
-
-Applying this lemma to $(E, F, U_0)$ and $(F, E, V_0)$ produces disjoint open sets
-$O_E$ and $O_F$ (as $a$ cannot belong to both $E$ and $F$, $A(d_0 / 4)$ misses
-$N(D, d_0 / 4)$, and $U_0 \cap V_0 = \emptyset$). Separating the separated fibre
-traces $E_x, F_x \subseteq K^\circ$ in the metrizable space $K^\circ$ by disjoint
-open sets $P_x, Q_x \subseteq K^\circ$ and subtracting the fibre closures of $O_F$
-and $O_E$ respectively yields disjoint open neighbourhoods of $E$ and $F$ in
-$\mathrm{Bq}(D)$, exactly as in Theorem~\ref{thm:complete-edge-master}.
-\end{proof}
-
-Taking $\mathrm{Bq}(D)$ itself and its wedge with the rationals with a focal point
-accounts for both $\Diam$ combinations in Regime~R2.
-
-\section{Diamond Scattered-Interval Quotients}
-\label{sec:diamond-scattered-quotients}
-
-In Chapter~8, Solomon's $\ZFC$ space~\cite{solomon-1976-scattered} answered Semadeni's question~\cite{semadeni-1959} by demonstrating that
-a scattered, completely regular ($\Tthreehalf$) Hausdorff space need not be
-zero-dimensional. Pushing that separation up to normality, complete normality, or
-perfect normality is far subtler: every compact (and indeed every paracompact)
-Hausdorff scattered space is zero-dimensional~\cite{telgarsky-1968}. Under $\Diam$,
-Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered} constructed a
-perfectly normal countably compact scattered space that is not strongly
-zero-dimensional (see also Fedorchuk's fully closed $\Diam$ quotient
-machinery~\cite{fedorchuk-1976}). Here an Ostaszewski-style transfinite construction
-fibred continuously over the unit interval $\I$ produces a locally compact,
-Hausdorff, zero-dimensional, \emph{perfectly normal} ($\Tsix$) scattered space $X$
-whose closed endpoint fibres $\pi^{-1}(\{0\})$ and $\pi^{-1}(\{1\})$ cannot be
-separated by any clopen subset of $X$ (i.e.\ $X$ fails strong zero-dimensionality).
-Collapsing one or both endpoint fibres then yields perfectly normal scattered spaces
-failing zero-dimensionality and total separatedness.
-
-\subsection{The Base Diamond Scattered Space over $\I$}
-\label{sec:diamond-scattered-base}
-
-\begin{construction}[Diamond Scattered Space over $\I$]
-\label{con:diamond-scattered-base}
-Assume $\Diam$. Since $\Diam$ implies $\CH$ (Proposition~\ref{prop:axiom-relations}),
-fix a bijection $r : \omega_1 \to \I$. Define the underlying set
-\[
-  X = \{(\alpha, \xi, n) \in \omega_1 \times \omega_1 \times \N : \xi \le \alpha\},
-\]
-with continuous-to-be projection $\pi : X \to \I$ given by
-$\pi(\alpha, \xi, n) = r(\xi)$. For each $\alpha < \omega_1$, write
-\[
-  X_{<\alpha} = \{(\beta, \xi, n) \in X : \beta < \alpha\}, \qquad
-  L_\alpha = \{(\alpha, \xi, n) \in X : \xi \le \alpha,\; n \in \N\}.
-\]
-Since $\card{X} = \aleph_1$ and every $X_{<\alpha}$ is countable, transferring a
-$\Diam$-sequence along a bijection $X \leftrightarrow \omega_1$ produces a sequence
-$(A_\gamma)_{\gamma < \omega_1}$ with $A_\gamma \subseteq X_{<\gamma}$ such that for
-every $S \subseteq X$ the set
-$\{\gamma < \omega_1 : A_\gamma = S \cap X_{<\gamma}\}$ is stationary in $\omega_1$.
-
-By transfinite recursion on $\alpha < \omega_1$, we assign to each $p \in L_\alpha$
-a decreasing sequence of basic neighbourhoods
-$N(p, k) \subseteq X_{<\alpha} \cup \{p\}$ ($k \in \N$) such that $X_{<\alpha}$ is
-locally compact, Hausdorff, and zero-dimensional with compact clopen basic
-neighbourhoods $N(q, m)$ ($q \in X_{<\alpha}$, $m \in \N$) and $\pi$ is continuous on
-$X_{<\alpha}$:
-\begin{itemize}
-  \item For $\alpha = 0$, set $N(p, k) = \{p\}$ for all $p \in L_0$ and $k \in \N$.
-  \item For $\alpha > 0$, enumerate the countable set $X_{<\alpha}$ as
-        $(w_r)_{r \in \N}$ and form the compact clopen exhaustion
-        $C_m = \bigcup_{r < m} N(w_r, 0)$ of $X_{<\alpha}$. For each
-        $\gamma \le \alpha$, let $F_\gamma^{(\alpha)} = \cl{A_\gamma}^{X_{<\alpha}}$.
-        Say that $F_\gamma^{(\alpha)}$ is \emph{non-compact near $t \in \I$ in
-        $X_{<\alpha}$} if for every finite union $C$ of basic sets $N(w, 0)$
-        ($w \in X_{<\alpha}$) and every $k \in \N$, there exists
-        $a \in F_\gamma^{(\alpha)} \setminus C$ with
-        $|\pi(a) - t| < \frac{1}{k + 1}$.
+        which eventually contains every point of $X_{<\alpha}$. For each
+        $\gamma \le \alpha$, let $F_\gamma^{(\alpha)} = \cl{A_\gamma \cap X_{<\alpha}}^{X_{<\alpha}}$
+        be the closure of $A_\gamma \cap X_{<\alpha}$ in $X_{<\alpha}$. Say that a
+        pair $(p, \gamma) \in L_\alpha \times (\alpha + 1)$ is \emph{active at stage
+        $\alpha$} if every Euclidean neighbourhood of $p$ meets
+        $F_\gamma^{(\alpha)} \setminus C_m$ for every $m \in \N$.
 
         Enumerate $L_\alpha$ as $(z_i)_{i \in \N}$ and $\{\gamma : \gamma \le \alpha\}$
-        as $(\gamma_q)_{q \in \N}$, and decode each $j \in \N$ via a pairing
-        bijection as $(j_1, j_2) \in \N^2$. Proceeding by recursion over pairs
-        $(i, j) \in \N^2$ (in pairing order) while maintaining a rising exhaustion
-        bound $b$: whenever $F_{\gamma_{j_1}}^{(\alpha)}$ is non-compact near
-        $\pi(z_i)$ in $X_{<\alpha}$, choose a point
-        $a_{i, j} \in F_{\gamma_{j_1}}^{(\alpha)} \setminus C_b$ with
-        $|\pi(a_{i, j}) - \pi(z_i)| < \frac{1}{j + 1}$, choose $k_{i, j} \in \N$
-        large enough that the compact clopen neighbourhood
-        $U_{i, j} = N(a_{i, j}, k_{i, j}) \subseteq X_{<\alpha}$ is disjoint from
-        $C_b$ and maps under $\pi$ into
-        $(\pi(z_i) - \frac{1}{j + 1}, \pi(z_i) + \frac{1}{j + 1})$, and advance $b$
-        past the indices of $U_{i, j}$ and the step number; otherwise set
-        $U_{i, j} = \emptyset$. Define
+        as $(\gamma_q)_{q \in \N}$, and interleave all pairs $(z_i, \gamma_q)$ into
+        a single sequence $(z_{i_s}, \gamma_{q_s})_{s \in \N}$ that visits every
+        pair infinitely often. Proceeding inductively over $s = 0, 1, 2, \dots$ while
+        maintaining an exhaustion bound $b_s \in \N$ (starting at $b_0 = 0$):
+        \begin{itemize}
+          \item If $(z_{i_s}, \gamma_{q_s})$ is active at stage $\alpha$, pick a
+                point $a_s \in F_{\gamma_{q_s}}^{(\alpha)} \setminus C_{b_s}$ lying
+                in the Euclidean open ball $B_{\mathrm{Eucl}}(z_{i_s}, \frac{1}{s + 1})$.
+                Since $C_{b_s}$ is closed in $X_{<\alpha}$ and the topology of
+                $X_{<\alpha}$ refines the Euclidean topology, choose $k_s \in \N$
+                large enough that the compact open basic neighbourhood
+                $U_s = N(a_s, k_s) \subseteq X_{<\alpha}$ is disjoint from $C_{b_s}$
+                and satisfies $U_s \subseteq B_{\mathrm{Eucl}}(z_{i_s}, \frac{1}{s + 1})$.
+                Because $U_s$ is compact and $(C_m)_{m \in \N}$ is an increasing
+                open cover of $X_{<\alpha}$, pick $b_{s + 1} > b_s$ with
+                $U_s \subseteq C_{b_{s + 1}}$.
+          \item Otherwise set $U_s = \emptyset$ and $b_{s + 1} = b_s + 1$.
+        \end{itemize}
+        For each $z_i \in L_\alpha$ and each $k \in \N$, define
         \[
-          N(z_i, k) = \{z_i\} \cup \bigcup_{j \ge k} U_{i, j} \qquad (k \in \N).
+          N(z_i, k) = \{z_i\} \cup \bigcup_{\substack{s \ge k \\ i_s = i}} U_s.
         \]
 \end{itemize}
-Equip $X$ with the topology generated by taking $\{N(p, k) : k \in \N\}$ as a local
-base at every $p \in X$.
+Equip $X = \R^2$ with the topology generated by taking $\{N(p, k) : k \in \N\}$ as a
+local base at every $p \in X$.
 \end{construction}
 
-\begin{theorem}[Closed-Tail Theorem and Perfect Normality of $X$]
-\label{thm:diamond-scattered-base}
-Under $\Diam$, the base space $X$ of Construction~\ref{con:diamond-scattered-base}
+\begin{theorem}[Properties of the $\CH$ Scattered Plane \cite{juhasz-kunen-rudin-1976}]
+\label{thm:jkr-scattered-plane}
+Under $\CH$, the scattered plane $X$ of Construction~\ref{con:jkr-scattered-plane}
 satisfies:
 \begin{enumerate}
-  \item $X$ is locally compact, Hausdorff, zero-dimensional, and scattered, every
-        $X_{<\alpha}$ is countable and open in $X$, and $\pi : X \to \I$ is
-        continuous.
-  \item Every countable closed subset $E \subseteq X$ is compact.
-  \item \emph{(Closed-tail theorem.)} For every closed subset $F \subseteq X$, there
-        exist a closed set $K \subseteq \I$ and an ordinal $\alpha < \omega_1$ such
-        that
-        \[
-          F \setminus X_{<\alpha} = \pi^{-1}(K) \setminus X_{<\alpha}.
-        \]
+  \item $X$ is locally compact, Hausdorff, zero-dimensional, and scattered, refines
+        the Euclidean topology on $\R^2$, and has every initial segment
+        $X_{<\alpha}$ ($\alpha < \omega_1$) countable and open in $X$.
+  \item \emph{(Countable Euclidean-closure defect.)} For every closed subset
+        $F \subseteq X$, the difference $\cl{F}^{\mathrm{Eucl}} \setminus F$ is
+        countable.
   \item $X$ is perfectly normal ($\Tsix$).
-  \item The disjoint closed endpoint fibres $A = \pi^{-1}(\{0\})$ and
-        $B = \pi^{-1}(\{1\})$ cannot be separated by any clopen subset of $X$.
+  \item \emph{(Clopen non-separability of parallel vertical lines.)} The disjoint
+        closed vertical lines $A = \{0\} \times \R$ and $B = \{1\} \times \R$ cannot
+        be separated by any clopen subset of $X$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Part~(1).} Because the exhaustion bound $b$ advances past each chosen compact
-clopen set $U_{i, j}$ and past the step index, the family $\{U_{i, j}\}$ at stage
-$\alpha$ is pairwise disjoint and discrete in $X_{<\alpha}$. Just as in
-Theorem~\ref{thm:nyikos-dowker}, each $N(z_i, k)$ is the one-point compactification
-of $\bigsqcup_{j \ge k} U_{i, j}$ and is compact and clopen in $X_{<\alpha + 1}$,
-hence in $X$. Every nonempty subset $S \subseteq X$ contains a point $p$ of least
-level $\alpha$, and $N(p, 0) \cap S = \{p\}$, so $X$ is scattered. Continuity of
-$\pi$ holds because $\pi(N(z_i, k)) \subseteq (\pi(z_i) - \frac{1}{k+1},
-\pi(z_i) + \frac{1}{k+1})$.
+\emph{Part~(1).} We verify the inductive invariants at each stage $\alpha > 0$.
+Because $b_0 < b_1 < b_2 < \dots$ and each nonempty piece satisfies
+$U_s \subseteq C_{b_{s+1}} \setminus C_{b_s}$, the pieces $\{U_s : s \in \N\}$ are
+pairwise disjoint across all steps (in particular, across distinct new points
+$z_i \in L_\alpha$) and escape every exhaustion member $C_m$. Each $N(z_i, k)$ is
+open in $X_{<\alpha+1}$ and is compact: any open cover of $N(z_i, k)$ has a member
+containing $z_i$, hence containing $N(z_i, k')$ for some $k' \ge k$, leaving only
+finitely many compact pieces $U_s$ ($k \le s < k'$, $i_s = i$) to cover. Moreover,
+each $N(z_i, k)$ is closed in $X_{<\alpha+1}$: any other new point $z_j$ ($j \ne i$)
+has $N(z_j, 0) \cap N(z_i, k) = \emptyset$, while any old point
+$w_r \in X_{<\alpha} \setminus N(z_i, k)$ lies in $C_{r+1}$, which meets only
+finitely many pieces $U_s$ (each closed in $X_{<\alpha}$), so $w_r$ has an open
+neighbourhood in $X_{<\alpha}$ disjoint from $N(z_i, k)$. Thus $X_{<\alpha+1}$ is
+Hausdorff, locally compact, and zero-dimensional with compact clopen basic
+neighbourhoods $N(p, k)$, and $X_{<\alpha}$ is open in $X_{<\alpha+1}$. Since
+$N(z_i, k) \subseteq B_{\mathrm{Eucl}}(z_i, \frac{1}{k+1})$, the topology refines
+the Euclidean topology. Passing to $X = \bigcup_{\alpha < \omega_1} X_{<\alpha}$
+preserves all these local properties. Finally, every nonempty $S \subseteq X$ has a
+point $p \in S \cap L_\alpha$ of least layer index $\alpha$, and
+$N(p, 0) \cap S = \{p\}$ (as $N(p, 0) \setminus \{p\} \subseteq X_{<\alpha}$), so
+$X$ is scattered.
 
-\emph{Part~(2).} Let $E \subseteq X$ be countable and closed, and suppose for
-contradiction that $E$ is not compact. Then there must exist $t \in \I$ such that
-$E \cap \pi^{-1}([t - \varepsilon, t + \varepsilon])$ is non-compact for every
-$\varepsilon > 0$ (otherwise compactness of $\I$ would cover $E$ by finitely many
-compact closed subsets). Let $\xi = r^{-1}(t)$. Since $E$ is countable, choose
-$\beta < \omega_1$ with $E \subseteq X_{<\beta}$. Because
-$\{\gamma < \omega_1 : \gamma > \max(\beta, \xi)\}$ is club, $\Diam$ yields
-$\gamma > \max(\beta, \xi)$ with $A_\gamma = E \cap X_{<\gamma} = E$. Then
-$F_\gamma^{(\gamma)} = \cl{E}^{X_{<\gamma}} = E$. For any finite union $C$ of basic
-sets $N(w, 0)$ ($w \in X_{<\gamma}$) and any $k \in \N$, $C$ is compact while
-$E \cap \pi^{-1}([t - \frac{1}{2(k+1)}, t + \frac{1}{2(k+1)}])$ is closed and
-non-compact, so $E$ contains a point outside $C$ within distance $< \frac{1}{k+1}$
-of $t$. Thus $F_\gamma^{(\gamma)}$ is non-compact near $t$ in $X_{<\gamma}$. The
-point $p = (\gamma, \xi, 0) \in L_\gamma$ has $\pi(p) = t$, so every $N(p, k)$ meets
-$F_\gamma^{(\gamma)} = E$. Hence $p \in \cl{E} = E \subseteq X_{<\beta}$,
-contradicting $\beta < \gamma$.
+\emph{Part~(2).} Let $F \subseteq X$ be closed. If $F = \emptyset$, then
+$\cl{F}^{\mathrm{Eucl}} \setminus F = \emptyset$. Otherwise $F$ is nonempty; since
+$\R^2$ is hereditarily separable, pick a nonempty countable subset $A_\gamma \subseteq F$
+that is Euclidean-dense in $F$ (so $\cl{A_\gamma}^{\mathrm{Eucl}} = \cl{F}^{\mathrm{Eucl}}$).
+By regularity of $\omega_1$, choose $\alpha_0 < \omega_1$ with $\alpha_0 \ge \gamma$
+and $A_\gamma \subseteq X_{<\alpha_0}$. We claim that every point
+$p \in \cl{F}^{\mathrm{Eucl}} \setminus X_{<\alpha_0}$ belongs to $F$. Let
+$p \in L_\alpha$ with $\alpha \ge \alpha_0 \ge \gamma$. Then
+$A_\gamma \subseteq X_{<\alpha_0} \subseteq X_{<\alpha}$, so
+$A_\gamma = A_\gamma \cap X_{<\alpha} \subseteq F_\gamma^{(\alpha)}$. Given any
+Euclidean open neighbourhood $V$ of $p$ and any exhaustion member
+$C_m \subseteq X_{<\alpha}$, because $C_m$ is compact in $X_{<\alpha}$ and the
+topology of $X_{<\alpha}$ refines the Euclidean topology, $C_m$ is Euclidean compact
+(hence Euclidean closed) and misses $p$ (as $p \notin X_{<\alpha}$). Thus
+$V \setminus C_m$ is a Euclidean open neighbourhood of $p$; since
+$p \in \cl{F}^{\mathrm{Eucl}} = \cl{A_\gamma}^{\mathrm{Eucl}}$, $V \setminus C_m$
+contains a point of $A_\gamma \subseteq F_\gamma^{(\alpha)}$. Hence $(p, \gamma)$ is
+active at stage $\alpha$. Because $(p, \gamma)$ is visited infinitely often in the
+stage-$\alpha$ interleaving, every basic neighbourhood $N(p, k)$ contains a piece
+$U_s$ containing $a_s \in F_\gamma^{(\alpha)} \subseteq \cl{A_\gamma}^X \subseteq F$.
+Therefore $p \in \cl{F}^X = F$. Consequently
+$\cl{F}^{\mathrm{Eucl}} \setminus F \subseteq X_{<\alpha_0}$, which is countable.
 
-\emph{Part~(3).} Let $F \subseteq X$ be closed, and set
-$K_\alpha = \cl{\pi(F \setminus X_{<\alpha})}^{\I}$ and
-$K = \bigcap_{\alpha < \omega_1} K_\alpha$. Then $K$ is closed in $\I$, and the
-sets $K_\alpha$ are nested decreasing. If $K = \emptyset$, compactness of $\I$ gives
-a finite subcover of $\I = \bigcup_\alpha (\I \setminus K_\alpha)$, hence an
-$\alpha_0$ with $K_{\alpha_0} = \emptyset$, so $F \setminus X_{<\alpha_0} = \emptyset
-= \pi^{-1}(\emptyset) \setminus X_{<\alpha_0}$.
-
-Assume $K \ne \emptyset$. Because $\I$ is hereditarily Lindel\"of, the open cover
-$\{\I \setminus K_\alpha : \alpha < \omega_1\}$ of $\I \setminus K$ has a countable
-subcover; taking $\alpha_1 < \omega_1$ above all its indices gives
-$K_{\alpha_1} = K$, so $F \setminus X_{<\alpha_1} \subseteq \pi^{-1}(K) \setminus X_{<\alpha_1}$.
-For the reverse inclusion, fix a countable subset $Q \subseteq K$ dense in $K$, and
-let $\beta_0 < \omega_1$ bound $r^{-1}(Q)$. Let $C \subseteq \omega_1$ be the set of
-ordinals $\gamma > \max(\alpha_1, \beta_0)$ such that for every $t \in K$,
-$F \cap X_{<\gamma}$ is non-compact near $t$ in $X_{<\gamma}$. One checks directly
-that $C$ is club in $\omega_1$: given any $\delta \ge \max(\alpha_1, \beta_0)$, for
-each $q \in Q$ and $k \in \N$, since $q \in K = K_\delta$, the set
-$F \setminus X_{<\delta}$ contains points outside any finite basic compact union
-within distance $\frac{1}{k+1}$ of $q$ (otherwise taking $\delta'$ above the levels
-of all such points would exclude $q$ from $K_{\delta'}$, contradicting $q \in K$);
-interleaving this witness selection $\omega$ times builds an ordinal in $C$ above
-$\delta$, and $C$ is manifestly closed under countable suprema.
-
-By $\Diam$, pick $\gamma \in C$ with $A_\gamma = F \cap X_{<\gamma}$. Since $F$ is
-closed, $F_\gamma^{(\gamma)} = F \cap X_{<\gamma}$ is non-compact near every
-$t \in K$ in $X_{<\gamma}$. Now a straightforward transfinite induction on all
-$\alpha \ge \gamma$ shows simultaneously that (a) $F_\gamma^{(\alpha)}$ is
-non-compact near every $t \in K$ in $X_{<\alpha}$ and (b) every $p \in L_\alpha$
-with $\pi(p) \in K$ belongs to $\cl{A_\gamma} \subseteq F$:
-\begin{itemize}
-  \item At $\alpha = \gamma$, (a) holds by choice of $\gamma$, and then the
-        construction at stage $\gamma$ forces every $p \in L_\gamma$ with
-        $\pi(p) \in K$ into $\cl{A_\gamma}$, giving~(b).
-  \item For $\alpha > \gamma$, given $t \in K$, a finite set $s \subseteq X_{<\alpha}$,
-        and $k \in \N$, pick $\zeta < \gamma$ with $r(\zeta) \in K$ and
-        $|r(\zeta) - t| < \frac{1}{k+1}$ (using density of $Q$ and $\beta_0 < \gamma$).
-        If $\alpha$ is a limit ordinal, choose $\delta \in [\gamma, \alpha)$ strictly
-        above the levels of all points in $s$ and put $a = (\delta, \zeta, 0)$; if
-        $\alpha = \beta + 1$, pick $n$ strictly greater than the third coordinates of
-        all points in $s$ and put $a = (\beta, \zeta, n)$. In both cases
-        $a \in F_\gamma^{(\alpha)} \setminus \bigcup_{w \in s} N(w, 0)$ (by the
-        induction hypothesis~(b) at level $\delta$ or $\beta$), establishing~(a) at
-        stage $\alpha$, and hence~(b) at stage $\alpha$.
-\end{itemize}
-Therefore $\pi^{-1}(K) \setminus X_{<\gamma} \subseteq F \setminus X_{<\gamma}$,
-completing the proof of~(3) with $\alpha = \gamma$.
-
-\emph{Part~(4).} To show $X$ is normal, let $F_1, F_2 \subseteq X$ be disjoint
-closed sets. By~(3), find closed sets $K_1, K_2 \subseteq \I$ and a common
-$\alpha < \omega_1$ such that $F_i \setminus X_{<\alpha} = \pi^{-1}(K_i) \setminus X_{<\alpha}$.
-Then $K_1 \cap K_2 = \emptyset$: if $t \in K_1 \cap K_2$ with $\xi = r^{-1}(t)$,
-the point $(\max(\alpha, \xi), \xi, 0)$ would lie in $F_1 \cap F_2$. Choose open
-sets $W_1, W_2 \subseteq \I$ with $K_1 \subseteq W_1$, $K_2 \subseteq W_2$,
-$\cl{W_1} \cap K_2 = \emptyset$, and $\cl{W_2} \cap K_1 = \emptyset$. Because $\cl{W_1} \cap K_2 = \emptyset$, the closed set
-$E_2 = F_2 \cap \pi^{-1}(\cl{W_1})$ is contained in $X_{<\alpha}$, hence countable,
-and therefore compact by~(2). Since $E_2$ is disjoint from the closed set $F_1$ and
-$X$ is zero-dimensional, $E_2$ is covered by finitely many compact clopen basic sets
-disjoint from $F_1$; their union $C_2$ is clopen and disjoint from $F_1$. Thus
-$U_0 = \pi^{-1}(W_1) \setminus C_2$ is open in $X$, covers $F_1 \setminus X_{<\alpha}$,
-and satisfies $\cl{U_0} \cap F_2 \subseteq (\pi^{-1}(\cl{W_1}) \setminus C_2) \cap F_2
-= \emptyset$. Covering the countable remainder $F_1 \cap X_{<\alpha}$ by countably
-many compact clopen sets disjoint from $F_2$ yields a countable open cover of $F_1$
-whose members all have closures disjoint from $F_2$; symmetrically, $F_2$ has such a
-countable open cover avoiding $F_1$. Standard inductive differencing then produces
-disjoint open neighbourhoods of $F_1$ and $F_2$ in $X$.
-
-To see that every closed $F \subseteq X$ is $G_\delta$, take $K, \alpha$ from~(3)
-and write $K = \bigcap_{n \in \N} G_n$ with $G_n \subseteq \I$ open. Because
-$X_{<\alpha}$ is countable and open in $X$,
+\emph{Part~(3).} Let $F \subseteq X$ be closed. By Part~(2), the set
+$E = \cl{F}^{\mathrm{Eucl}} \setminus F$ is countable. Because $X$ is
+zero-dimensional and $F$ is closed, choose for each $x \in E$ a clopen neighbourhood
+$W_x \subseteq X$ of $x$ disjoint from $F$, with continuous indicator function
+$\mathbf{1}_{W_x} : X \to \{0, 1\}$. Since the topology of $X$ refines the Euclidean
+topology, the map
 \[
-  F = \Bigl(\bigcap_{n \in \N} \bigl(\pi^{-1}(G_n) \cup X_{<\alpha}\bigr)\Bigr)
-      \cap \bigcap_{x \in X_{<\alpha} \setminus F} (X \setminus \{x\})
+  \Phi : X \to \R^2 \times \{0, 1\}^E, \qquad
+  \Phi(y) = \bigl(y,\, (\mathbf{1}_{W_x}(y))_{x \in E}\bigr),
 \]
-expresses $F$ as a countable intersection of open sets in $X$. Thus $X$ is $\Tsix$.
+is continuous. Because $E$ is countable, the product $\R^2 \times \{0, 1\}^E$ is
+metrizable, so the closed subset $K = \cl{F}^{\mathrm{Eucl}} \times \{0\}^E$ is a
+zero set (the preimage of $\{0\}$ under the distance function to $K$). Moreover,
+$\Phi^{-1}(K) = F$: every $y \in F$ lies in $\cl{F}^{\mathrm{Eucl}}$ and misses
+every $W_x$, whereas every $y \in \cl{F}^{\mathrm{Eucl}} \setminus F = E$ satisfies
+$\mathbf{1}_{W_y}(y) = 1 \ne 0$. Hence every closed subset $F \subseteq X$ is a zero
+set $f_F^{-1}(\{0\})$ for a continuous function $f_F : X \to \I$. Immediately every
+closed set is $G_\delta$ (namely $\bigcap_{n \ge 1} f_F^{-1}([0, 1/n))$), and any
+two disjoint closed sets $F_1, F_2 \subseteq X$ are separated by the continuous
+function $f_{F_1} / (f_{F_1} + f_{F_2}) : X \to \I$. Thus $X$ is perfectly normal
+($\Tsix$).
 
-\emph{Part~(5).} Suppose for contradiction that $C \subseteq X$ is clopen with
-$A \subseteq C$ and $C \cap B = \emptyset$. Applying~(3) to the closed sets $C$ and
-$X \setminus C$ produces closed sets $K_1, K_2 \subseteq \I$ and a common
-$\alpha < \omega_1$ such that above $X_{<\alpha}$, $C$ agrees with $\pi^{-1}(K_1)$
-and $X \setminus C$ agrees with $\pi^{-1}(K_2)$. For every $t \in \I$ with
-$\xi = r^{-1}(t)$, evaluating membership of $p = (\max(\alpha, \xi), \xi, 0)$ in $C$
-shows that $t \in K_1 \iff t \notin K_2$, so $K_1$ and $K_2$ partition $\I$ into two
-disjoint closed subsets. Evaluating at $t = 0$ and $t = 1$ gives $0 \in K_1$ and
-$1 \in K_2$, contradicting the connectedness of $\I$.
+\emph{Part~(4).} Because $X$ refines the Euclidean plane, $A = \{0\} \times \R$ and
+$B = \{1\} \times \R$ are disjoint closed subsets of $X$. Suppose for contradiction
+that $H \subseteq X$ is clopen with $A \subseteq H$ and $H \cap B = \emptyset$.
+Applying Part~(2) to both closed sets $H$ and $X \setminus H$, the Euclidean
+boundary
+\[
+  \bd_{\mathrm{Eucl}} H = \bigl(\cl{H}^{\mathrm{Eucl}} \setminus H\bigr) \cup
+  \bigl(\cl{X \setminus H}^{\mathrm{Eucl}} \setminus (X \setminus H)\bigr)
+\]
+is countable. On the complement $P = \R^2 \setminus \bd_{\mathrm{Eucl}} H$, both
+$H \cap P = (\R^2 \setminus \cl{X \setminus H}^{\mathrm{Eucl}}) \cap P$ and
+$(X \setminus H) \cap P = (\R^2 \setminus \cl{H}^{\mathrm{Eucl}}) \cap P$ are
+relatively open in the Euclidean subspace topology, forming a Euclidean clopen
+partition of $P$. Yet $\R^2$ minus any countable set is path-connected (between any
+two distinct points $u, v \in P$, uncountably many two-segment polygonal paths
+$u \to w \to v$ meet pairwise only at $\{u, v\}$, so at least one avoids
+$\bd_{\mathrm{Eucl}} H$) and hence connected. Because both $A$ and $B$ are
+uncountable, both $A \cap P \subseteq H \cap P$ and
+$B \cap P \subseteq (X \setminus H) \cap P$ are nonempty, contradicting the
+connectedness of $P$. Thus no clopen subset of $X$ separates $A$ from $B$.
 \end{proof}
 
-\subsection{The Single-Fibre and Double-Fibre Quotients}
-\label{sec:diamond-scattered-quotients-inst}
+\subsection{The Single-Line and Two-Line Quotients}
+\label{sec:ch-scattered-plane-quotients}
 
-Collapsing one or both of the non-clopen-separable fibres $A = \pi^{-1}(\{0\})$ and
-$B = \pi^{-1}(\{1\})$ of $X$ converts the failure of strong zero-dimensionality into
-the failure of zero-dimensionality and total separatedness while retaining $\Ttwo$,
+Collapsing one or both of the vertical lines $A = \{0\} \times \R$ and
+$B = \{1\} \times \R$ in the $\CH$ scattered plane $X$ converts the failure of
+strong zero-dimensionality (Theorem~\ref{thm:jkr-scattered-plane}(4)) into the
+failure of zero-dimensionality and total separatedness while retaining $\Ttwo$,
 $\Tsix$, and scatteredness.
 
-\subsubsection{Diamond Scattered Interval Single-Fibre Quotient}
-\spacelabel{diamond-scattered-interval-quotient}
+\subsubsection{Scattered Plane with One Line Collapsed}
+\spacelabel{scattered-plane-line-quotient}
 
-\begin{construction}[Single-Fibre Quotient]
-\label{con:diamond-scattered-single}
-Assume $\Diam$, and let $X$ be the base space of
-Construction~\ref{con:diamond-scattered-base} with closed fibres
-$A = \pi^{-1}(\{0\})$ and $B = \pi^{-1}(\{1\})$. The \emph{diamond scattered
-interval single-fibre quotient} is $Y = X / A$, obtained by identifying $A$ to a
-single point $p_0$, with quotient map $q : X \to Y$.
+\begin{construction}[Scattered Plane with One Line Collapsed]
+\label{con:scattered-plane-line-quotient}
+Assume $\CH$, let $X$ be the scattered plane of
+Construction~\ref{con:jkr-scattered-plane}, and let $A = \{0\} \times \R$ and
+$B = \{1\} \times \R$. The \emph{scattered plane with one line collapsed} is the
+quotient space $Y = X / A$ obtained by identifying $A$ to a single point $p_0$, with
+quotient map $q : X \to Y$.
 \end{construction}
 
-\begin{proposition}
-\label{prop:diamond-scattered-single}
-Under $\Diam$, the single-fibre quotient $Y = X / A$ is Hausdorff ($\Ttwo$),
-perfectly normal ($\Tsix$), countably metacompact, scattered, and totally separated,
-yet not zero-dimensional (and hence neither paracompact nor metrizable).
+\begin{proposition}[Properties of the Single-Line Quotient]
+\label{prop:scattered-plane-line-quotient}
+Under $\CH$, the single-line quotient $Y = X / A$ is Hausdorff ($\Ttwo$), perfectly
+normal ($\Tsix$), countably metacompact, scattered, and totally separated, yet not
+zero-dimensional (and hence neither paracompact nor metrizable).
 \end{proposition}
 
 \begin{proof}
-\emph{Hausdorffness and normality.} Two distinct points of $Y$ have disjoint closed
-preimages in the normal space $X$, and any disjoint open sets $U, V \subseteq X$
-separating two disjoint closed preimages $q^{-1}(F_1), q^{-1}(F_2)$ can be made
-$q$-saturated: if $p_0 \in F_1$ then $A \subseteq U$ and $V \cap A = \emptyset$, so
-$U$ and $V$ are already $q$-saturated; symmetrically if $p_0 \in F_2$; and if
-$p_0 \notin F_1 \cup F_2$, then $U \setminus A$ and $V \setminus A$ are disjoint
-$q$-saturated open neighbourhoods. Hence $Y$ is Hausdorff and normal.
+\emph{Hausdorffness and normality.} Let $F_1, F_2 \subseteq Y$ be disjoint closed
+sets (or two distinct singletons for Hausdorffness, noting that $q^{-1}(\{p_0\}) = A$
+and all other point preimages are singletons, hence closed in $X$). By normality of
+$X$, separate the disjoint closed sets $q^{-1}(F_1)$ and $q^{-1}(F_2)$ by disjoint
+open sets $U, V \subseteq X$. If $p_0 \in F_1$, then $A \subseteq U$ and
+$V \cap A = \emptyset$, so $U$ and $V$ are already $q$-saturated; symmetrically if
+$p_0 \in F_2$; and if $p_0 \notin F_1 \cup F_2$, then $U \setminus A$ and
+$V \setminus A$ are disjoint $q$-saturated open neighbourhoods of $q^{-1}(F_1)$ and
+$q^{-1}(F_2)$. Their images under $q$ separate $F_1$ and $F_2$ in $Y$. Hence $Y$ is
+Hausdorff and normal.
 
 \emph{Perfect normality ($\Tsix$).} Let $F \subseteq Y$ be closed. Since $X$ is
 $\Tsix$, write $q^{-1}(F) = \bigcap_{n \in \N} U_n$ with $U_n \subseteq X$ open. If
 $p_0 \in F$, then $A \subseteq U_n$ for all $n$, so each $q(U_n)$ is open in $Y$ and
-$F = \bigcap_n q(U_n)$. If $p_0 \notin F$, normality of $X$ gives an open
-$G \supseteq q^{-1}(F)$ disjoint from an open neighbourhood of $A$; then each
+$F = \bigcap_{n \in \N} q(U_n)$. If $p_0 \notin F$, normality of $X$ provides
+disjoint open sets $G \supseteq q^{-1}(F)$ and $H \supseteq A$; then each
 $U_n \cap G$ is open and disjoint from $A$, hence $q$-saturated, and
-$F = \bigcap_n q(U_n \cap G)$. Thus $Y$ is $\Tsix$ (and hence countably metacompact).
+$F = \bigcap_{n \in \N} q(U_n \cap G)$. Thus $Y$ is $\Tsix$ (and hence countably
+metacompact).
 
 \emph{Scatteredness.} Let $S \subseteq Y$ be nonempty. If $S = \{p_0\}$, then $p_0$
-is isolated in $S$. Otherwise $S \setminus \{p_0\}$ corresponds to a nonempty subset
-of the open scattered subspace $X \setminus A$, which has an isolated point in
-$X \setminus A$ and hence in $S$.
+is isolated in $S$. Otherwise $T = \{x \in X \setminus A : q(x) \in S\}$ is nonempty,
+so scatteredness of $X$ gives $x \in T$ and an open $U \subseteq X$ with
+$U \cap T = \{x\}$; then $q(U \setminus A)$ is an open neighbourhood of $q(x)$ in
+$Y$ meeting $S$ solely at $q(x)$.
 
 \emph{Total separatedness.} Given distinct $u, v \in Y$, assume without loss of
 generality that $u = q(x)$ with $x \notin A$. The set $K = A \cup q^{-1}(\{v\})$ is
-closed in $X$ and misses $x$. Since $X$ is zero-dimensional, pick a clopen
+closed in $X$ and misses $x$. Since $X$ is zero-dimensional, choose a clopen
 $C \subseteq X$ with $x \in C$ and $C \cap K = \emptyset$. Because $C$ misses $A$,
 $q(C)$ is clopen in $Y$, contains $u$, and misses $v$.
 
 \emph{Failure of zero-dimensionality.} The set $W = Y \setminus q(B)$ is an open
-neighbourhood of $p_0$. Any clopen $K \subseteq Y$ with $p_0 \in K \subseteq W$
-would pull back to a clopen set $q^{-1}(K) \subseteq X$ containing $A$ and disjoint
-from $B$, contradicting Theorem~\ref{thm:diamond-scattered-base}(5). Since every
-paracompact Hausdorff scattered space is zero-dimensional~\cite{telgarsky-1968}, $Y$
-is neither paracompact nor metrizable.
+neighbourhood of $p_0$ in $Y$. Any clopen $K \subseteq Y$ with
+$p_0 \in K \subseteq W$ would pull back to a clopen set $q^{-1}(K) \subseteq X$
+containing $A$ and disjoint from $B$, contradicting
+Theorem~\ref{thm:jkr-scattered-plane}(4). Since every paracompact Hausdorff
+scattered space is zero-dimensional~\cite{telgarsky-1968}, $Y$ is neither
+paracompact nor metrizable.
 \end{proof}
 
-\subsubsection{Diamond Scattered Interval Double-Fibre Quotient}
-\spacelabel{diamond-scattered-interval-double-quotient}
+\subsubsection{Scattered Plane with Two Lines Collapsed}
+\spacelabel{scattered-plane-two-line-quotient}
 
-\begin{construction}[Double-Fibre Quotient]
-\label{con:diamond-scattered-double}
-Assume $\Diam$, and let $X$, $A = \pi^{-1}(\{0\})$, and $B = \pi^{-1}(\{1\})$ be as
-above. The \emph{diamond scattered interval double-fibre quotient} is
-$Y' = X / \{A, B\}$, obtained by collapsing $A$ to a point $p_A$ and $B$ to a
+\begin{construction}[Scattered Plane with Two Lines Collapsed]
+\label{con:scattered-plane-two-line-quotient}
+Assume $\CH$, and let $X$, $A = \{0\} \times \R$, and $B = \{1\} \times \R$ be as
+above. The \emph{scattered plane with two lines collapsed} is the quotient space
+$Y' = X / \{A, B\}$ obtained by collapsing $A$ to a point $p_A$ and $B$ to a
 distinct point $p_B$ while leaving $X \setminus (A \cup B)$ unchanged, with quotient
 map $q' : X \to Y'$.
 \end{construction}
 
-\begin{proposition}
-\label{prop:diamond-scattered-double}
-Under $\Diam$, the double-fibre quotient $Y' = X / \{A, B\}$ is Hausdorff ($\Ttwo$),
+\begin{proposition}[Properties of the Two-Line Quotient]
+\label{prop:scattered-plane-two-line-quotient}
+Under $\CH$, the two-line quotient $Y' = X / \{A, B\}$ is Hausdorff ($\Ttwo$),
 perfectly normal ($\Tsix$), countably metacompact, and scattered, yet not totally
 separated (and hence not zero-dimensional, not paracompact, and not metrizable).
 \end{proposition}
 
 \begin{proof}
-Hausdorffness, normality, perfect normality, and scatteredness follow by the exact
-two-point analogue of Proposition~\ref{prop:diamond-scattered-single} (when
-separating closed sets or writing $q'^{-1}(F) = \bigcap_n U_n$, intersect with open
-neighbourhoods avoiding whichever of $A$ and $B$ lies outside $q'^{-1}(F)$ so that
-every open set becomes $q'$-saturated). If $Y'$ were totally separated, there would
+\emph{Hausdorffness and normality.} Let $F_1, F_2 \subseteq Y'$ be disjoint closed
+sets (or two distinct singletons), with disjoint closed preimages
+$E_1 = (q')^{-1}(F_1)$ and $E_2 = (q')^{-1}(F_2)$ in $X$. Let
+$D \subseteq A \cup B$ be the union of whichever of $A$ and $B$ miss both $E_1$ and
+$E_2$. Then $D$ is closed in $X$ and disjoint from $E_1$, so normality of $X$ yields
+disjoint open sets $U \supseteq E_1$ and $V \supseteq E_2 \cup D$. Putting
+$V' = V \setminus D$, both $U$ and $V'$ are open, disjoint, contain $E_1$ and $E_2$,
+and each either contains or avoids $A$ and $B$; thus $U$ and $V'$ are $q'$-saturated,
+and $q'(U), q'(V')$ separate $F_1$ and $F_2$ in $Y'$.
+
+\emph{Perfect normality ($\Tsix$).} Let $F \subseteq Y'$ be closed, and write
+$(q')^{-1}(F) = \bigcap_{n \in \N} U_n$ with $U_n \subseteq X$ open. Let
+$D \subseteq A \cup B$ be the union of whichever of $A$ and $B$ are disjoint from
+$(q')^{-1}(F)$. By normality of $X$, choose an open set $G \supseteq (q')^{-1}(F)$
+disjoint from an open neighbourhood of $D$. Then each $U_n \cap G$ is open and
+$q'$-saturated, and $F = \bigcap_{n \in \N} q'(U_n \cap G)$. Hence $Y'$ is $\Tsix$
+(and countably metacompact).
+
+\emph{Scatteredness.} Let $S \subseteq Y'$ be nonempty. If $S$ contains a point
+outside $\{p_A, p_B\}$, scatteredness of $X$ isolates a point of
+$T = \{x \in X \setminus (A \cup B) : q'(x) \in S\}$ via an open set disjoint from
+$A \cup B$, hence $q'$-saturated. Otherwise $S \subseteq \{p_A, p_B\}$, and
+normality of $X$ separates $A$ and $B$ by disjoint $q'$-saturated open sets,
+isolating $p_A$ and $p_B$ in $S$.
+
+\emph{Failure of total separatedness.} If $Y'$ were totally separated, there would
 exist a clopen subset $U \subseteq Y'$ with $p_A \in U$ and $p_B \notin U$; then
-$(q')^{-1}(U)$ would be a clopen subset of $X$ separating $A$ and $B$, contradicting
-Theorem~\ref{thm:diamond-scattered-base}(5).
+$(q')^{-1}(U)$ would be a clopen subset of $X$ containing $A$ and disjoint from $B$,
+contradicting Theorem~\ref{thm:jkr-scattered-plane}(4).
 \end{proof}
 
-\begin{remark}[Coverage of the Diamond Scattered Regime]
-Together with Nyikos's diamond Dowker space $N$, the first uncountable ordinal
-$\omega_1$, the Tychonoff plank, and the deleted Tychonoff plank, the two quotients
-$Y$ and $Y'$ realise $15$ $\Diam$ combinations in Regime~R6 (specifically, $Y$ and
-$Y'$ alone realise the two $\Tsix$ scattered non-ZD/non-TS profiles; summing them
-with $\omega_1$, the Tychonoff plank, or the deleted Tychonoff plank lowers
-separation to $\Tfive$, $\Tfour$, or $\Tthreehalf$ while keeping countable
-metacompactness; and summing further with Nyikos's space $N$ drops countable
-metacompactness across $\Tfive$, $\Tfour$, and $\Tthreehalf$). Combined with the
-$6$ pure Nyikos sums in Regime~R6, these spaces resolve all $21$ conditional
-combinations in Regime~R6.
+\begin{remark}[Coverage of the $\CH$ Scattered Regime and Chapter Summary]
+The two line quotients $Y$ and $Y'$ generate all $6$ conditional combinations in
+Regime~R6 (all under $\CH$): $Y$ and $Y'$ themselves realise the two
+$\Tsix \wedge \mathrm{Sc} \wedge \mathrm{CM}$ profiles ($\mathrm{TS} \wedge
+\neg\mathrm{ZD}$ and $\neg\mathrm{TS}$); summing each with $\omega_1$ lowers
+separation to $\Tfive \wedge \neg\Tsix$ while preserving $\mathrm{CM}$; and summing
+each with Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~9) yields
+$\Tfive \wedge \neg\Tsix \wedge \neg\mathrm{CM}$. (Every $\Tthreehalf$ and $\Tfour$
+scattered non-ZD/non-TS combination is already realised unconditionally in $\ZFC$ in
+Chapter~8 via Solomon's space, its variants, and the stationary-graph quotients.)
+Combined with the two compact Suslin seeds of Section~\ref{sec:suslin-regime}, the
+$4$ active conditional seeds of this chapter account for $16$ of the $21$
+conditional combinations ($10$ under $\ST$ and $6$ under $\CH$).
 \end{remark}

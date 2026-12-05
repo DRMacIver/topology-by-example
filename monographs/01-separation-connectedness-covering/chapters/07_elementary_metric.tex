@@ -1,13 +1,14 @@
 \chapter{Elementary, Order-Ray, and Metric Building Blocks}
 \label{ch:elementary-metric}
 
-Part~IV constructs the $181$ $\ZFC$ base spaces that, together with the eleven
-topological operators of Chapter~6, generate all $1{,}362$
-$\ZFC$-realisable truth assignments over the thirty study properties. We begin
-at the base of the hierarchy with thirty-three spaces drawn from three
-foundational families: trivial, finite, indiscrete, and small poset topologies;
-cofinite, linear order-ray, and classical interval topologies; and the standard
-Euclidean, metric, and planar continua and counterexamples.
+Part~IV constructs the $\ZFC$ base spaces that, together with the eleven
+topological operators of Chapter~6, generate the $\ZFC$-realisable truth
+assignments over the thirty study properties. We begin at the base of the
+hierarchy with thirty-five spaces drawn from three foundational families:
+trivial, finite, indiscrete, and small poset topologies; cofinite, linear
+order-ray, and classical interval topologies; and the standard Euclidean,
+metric, and planar continua and counterexamples (together with the collapsed
+Bernstein quotient).
 
 Throughout Part~IV, every space is defined from first principles at its first
 appearance, and every property claim matches our unbundled conventions:
@@ -534,6 +535,91 @@ Proposition~\ref{prop:right-order}(6), the left ray topology on $\omega_1$ is
 neither arc-connected nor locally arc-connected.
 \end{example}
 
+\begin{example}[Real line with a lower-ray positive half]\spacelabel{mixed-ray}
+Equip $\R$ with the topology $\tau$ whose open sets are the Euclidean open
+subsets $U \subseteq \R$ satisfying
+\[
+  y \in U \text{ and } y \ge 0 \implies [0, y] \subseteq U.
+\]
+Clearly $\emptyset$ and $\R$ belong to $\tau$, and both Euclidean openness and
+the lower-ray condition on $[0, \infty)$ are preserved under arbitrary unions
+and finite intersections, so $\tau$ is a topology on $\R$. The open negative
+half-line $(-\infty, 0)$ inherits its usual Euclidean topology, whereas every
+$\tau$-open neighbourhood of a point $y \ge 0$ contains $[0, y]$ together with
+a Euclidean neighbourhood of $[0, y]$. We verify its full profile:
+\begin{enumerate}
+  \item \emph{$\Tzero$, closed point, and failure of $\Tone$.} For any $x < y$
+        in $\R$, the interval $(-\infty, y)$ is $\tau$-open and contains $x$
+        while missing $y$, so $(\R, \tau)$ is $\Tzero$. The complement
+        $\R \setminus \{-1\}$ is Euclidean open and contains $[0, \infty)$, so
+        $\{-1\}$ is a closed singleton. However, every $\tau$-open
+        neighbourhood of $1$ contains $[0, 1]$ and hence $0$, so
+        $1 \in \cl{\{0\}}^\tau$, refuting $\Tone$ (and therefore $\Rzero$,
+        $\Ttwo$--$\FH$, $\Tthree$, $\Tthreehalf$, $\Tsix$, and metrizability).
+  \item \emph{Completely normal ($\Tfive$, hence $\Tfour$).} Let $A, B
+        \subseteq \R$ be $\tau$-separated, i.e., $\cl{A}^\tau \cap B =
+        A \cap \cl{B}^\tau = \emptyset$. Because $\tau$ is coarser than the
+        Euclidean topology, $A$ and $B$ are also Euclidean separated. If both
+        $A$ and $B$ lie in $(-\infty, 0)$, choose disjoint Euclidean open
+        neighbourhoods $U \supseteq A$ and $V \supseteq B$ (since the
+        Euclidean line is completely normal); then $U \cap (-\infty, 0)$ and
+        $V \cap (-\infty, 0)$ are disjoint $\tau$-open neighbourhoods of $A$
+        and $B$. Otherwise, interchanging $A$ and $B$ if necessary, fix
+        $a \in A$ with $a \ge 0$. No $b \in B$ can satisfy $b \ge 0$, because
+        every $\tau$-open neighbourhood of $\max(a, b)$ contains $\min(a, b)$,
+        putting $\max(a, b)$ in the $\tau$-closure of $\{\min(a, b)\}$ and
+        contradicting $\tau$-separation of $A$ and $B$. Moreover, $0$ cannot
+        belong to the Euclidean closure $\cl{B}^{\mathrm{Euc}}$: every
+        $\tau$-open neighbourhood of $a$ contains $0$ and is Euclidean open,
+        hence contains a Euclidean neighbourhood of $0$ and would therefore
+        meet $B$, placing $a \in \cl{B}^\tau \cap A$, impossible. Since
+        $B \subseteq (-\infty, 0)$ and $0 \notin \cl{B}^{\mathrm{Euc}}$, we
+        have $\cl{B}^{\mathrm{Euc}} \cap [0, \infty) = \emptyset$, while
+        $\cl{A \cup [0, \infty)}^{\mathrm{Euc}} \cap B =
+        (\cl{A}^{\mathrm{Euc}} \cup [0, \infty)) \cap B = \emptyset$. Thus
+        $A \cup [0, \infty)$ and $B$ are Euclidean separated. Choosing disjoint
+        Euclidean open sets $U \supseteq A \cup [0, \infty)$ and
+        $V \supseteq B$, the set $U$ contains all of $[0, \infty)$ while $V$
+        misses $[0, \infty)$, so both $U$ and $V$ are $\tau$-open.
+  \item \emph{Arc-connected and locally arc-connected.} Because the identity
+        map from the Euclidean real line to $(\R, \tau)$ is continuous and
+        bijective, straight line segments remain continuous injective paths,
+        giving arc connectedness (hence path connectedness and connectedness).
+        For local arc connectedness (hence local path connectedness and local
+        connectedness), let $U$ be a $\tau$-open neighbourhood of $x \in \R$,
+        and let $V$ be the Euclidean connected component of $x$ in $U$. Then
+        $V$ is a Euclidean open interval containing $x$. If $y \ge 0$ lies in
+        $V$, then the Euclidean connected set $[0, y] \subseteq U$ meets $V$ at
+        $y$, so $[0, y] \subseteq V$; hence $V$ is $\tau$-open, and straight
+        segments inside the interval $V$ join any two distinct points of $V$ by
+        arcs in $V$.
+  \item \emph{Failure of countable metacompactness.} The bounded initial
+        intervals $(-\infty, n)$ ($n \in \N$) form a countable $\tau$-open
+        cover of $\R$. Let $\mathcal{V}$ be any $\tau$-open refinement covering
+        $\R$. Each $V \in \mathcal{V}$ lies inside some $(-\infty, n)$ and is
+        therefore bounded above, so finitely many members of $\mathcal{V}$
+        cannot cover $[0, \infty)$; yet every $V \in \mathcal{V}$ meeting
+        $[0, \infty)$ must contain $0$ by the lower-ray condition. Hence
+        infinitely many distinct members of $\mathcal{V}$ contain $0$,
+        contradicting point-finiteness. Thus $(\R, \tau)$ is not countably
+        metacompact (and hence neither compact nor paracompact).
+  \item \emph{Remaining failures.} The map $f(x) = \min(x, 0)$ is continuous
+        into $\R$ (for $c < 0$, $f^{-1}((-\infty, c)) = (-\infty, c)$ and
+        $f^{-1}((c, \infty)) = (c, \infty)$ are $\tau$-open; for $c \ge 0$,
+        $f^{-1}((-\infty, c))$ is $(-\infty, 0)$ when $c = 0$ and $\R$ when
+        $c > 0$, while $f^{-1}((c, \infty)) = \emptyset$) and nonconstant,
+        so $(\R, \tau)$ is not strongly connected (hence not ultraconnected).
+        The partition into $(-\infty, -1]$ and $(-1, \infty)$ refutes
+        biconnectedness (and the existence of a dispersion point), and because
+        nonempty $\tau$-open sets are Euclidean open, $(\R, \tau)$ has no
+        isolated points and is not scattered (nor totally path-disconnected).
+\end{enumerate}
+Together with the operator calculus of Chapter~6, this single elementary $\ZFC$
+space eliminates eighteen formerly $\Diam$-dependent truth assignments in
+Regime~R5 (non-$\Tone$, non-strongly-connected, completely normal spaces
+failing countable metacompactness).
+\end{example}
+
 \subsection{The Three Classical Interval Topologies}
 
 Steen and Seebach~\cite[Examples~52--54, pp.~76--77]{steen-seebach-2e}
@@ -634,7 +720,9 @@ theorem, every metrizable space is paracompact and hence countably
 metacompact; see~\cite[Theorem~20.9]{willard}). The eight metrizable spaces
 below populate the core metric regimes of connectedness, local connectedness,
 total path-disconnectedness, total disconnectedness, completeness, and
-compactness; we close the chapter with the integer broom, a non-$\Tone$
+compactness; alongside Bernstein's connected set we also construct its
+non-metrizable perfectly normal quotient (the collapsed Bernstein set), and
+we close the chapter with the integer broom, a non-$\Tone$
 polar-coordinate planar space that combines right-order geometry with a
 convergent sequence.
 
@@ -696,9 +784,10 @@ finite subcover).
 
 \subsection{Connected Metric Counterexamples}
 
-Three planar subspaces realise the three non-trivial combinations of
-connectedness, local connectedness, arc connectedness, and complete
-metrizability that fail to match $\I$ or $\R$.
+Three planar subspaces---together with a non-metrizable quotient of
+Bernstein's connected set---realise the key combinations of connectedness,
+local connectedness, arc connectedness, total path-disconnectedness,
+paracompactness, compactness, and complete metrizability beyond $\I$ and $\R$.
 
 \begin{example}[Warsaw circle]\spacelabel{warsaw-circle}
 Let $G = \{(x, \sin(1/x)) : 0 < x \le 1\}$ be the graph of $\sin(1/x)$ and let
@@ -811,6 +900,115 @@ path connectedness, arc connectedness, local path connectedness, local arc
 connectedness, biconnectedness (locally connected biconnected spaces are
 strongly connected, whereas $A$ embeds in $\R^2$), total disconnectedness,
 compactness, and complete metrizability.
+\end{example}
+
+\begin{example}[Collapsed Bernstein set]\spacelabel{collapsed-bernstein-set}
+Let $A \subseteq \R^2$ be Bernstein's connected set
+(Example~\ref{sp:bernstein-connected-set}). We first show that $A$ is \emph{not
+$\sigma$-compact}. Every compact subset $K \subseteq A$ is totally
+disconnected: if $C \subseteq K$ were connected with at least two points, then
+its closure $\cl{C}^{\R^2} = \cl{C}^K \subseteq K \subseteq A$ would be a
+nondegenerate closed connected subset of $\R^2$ missing $\R^2 \setminus A$,
+contradicting the Bernstein construction. Suppose $A = \bigcup_{n \in \N} K_n$
+with each $K_n$ compact. In the complete metric space $C_b(A)$ of bounded
+continuous real-valued functions on $A$ with the uniform norm
+$\|f\|_\infty = \sup_{x \in A} |f(x)|$, put
+$G_n = \{f \in C_b(A) : 0 \notin f(K_n)\}$. Each $G_n$ is open in $C_b(A)$
+(since $|f|$ attains a positive minimum on compact $K_n$). Each $G_n$ is also
+dense in $C_b(A)$: given $f \in C_b(A)$ and $\varepsilon > 0$, set
+$d = \varepsilon/2$, $F = \{x \in A : f(x) \le -d/2\}$, and
+$H = \{x \in A : f(x) \ge d/2\}$. Because $K_n$ is compact, Hausdorff, and
+totally disconnected, it is zero-dimensional, so compactness yields a clopen
+subset $C \subseteq K_n$ containing $F \cap K_n$ and missing $H \cap K_n$.
+Then $F \cup C$ and $H \cup (K_n \setminus C)$ are disjoint closed subsets of
+the normal space $A$, so Urysohn's lemma supplies a continuous
+$u \colon A \to \I$ equal to $0$ on $F \cup C$ and $1$ on
+$H \cup (K_n \setminus C)$; setting $g = f + d(2u - 1)$ gives
+$\|g - f\|_\infty \le d < \varepsilon$ with $g < -d/2 < 0$ on $C$ and
+$g > d/2 > 0$ on $K_n \setminus C$, so $g \in G_n$. By the Baire Category
+Theorem, $\bigcap_{n \in \N} G_n$ is dense in $C_b(A)$. Picking distinct
+points $x_0, x_1 \in A$ (say on $\{0\} \times \R$ and $\{1\} \times \R$) and
+$f_0 \in C_b(A)$ with $f_0(x_0) = -\tfrac{1}{2}$ and $f_0(x_1) = \tfrac{1}{2}$,
+any $h \in \bigcap_{n \in \N} G_n$ with $\|h - f_0\|_\infty < \tfrac{1}{4}$
+takes both negative and positive values on $A$ without vanishing anywhere on
+$A$, contradicting connectedness of $A$.
+
+Because $A$ is second countable (hence Lindel\"of) and not $\sigma$-compact
+(in particular not compact), $A$ is not countably compact, and therefore
+contains an infinite closed discrete subset. Fix a countably infinite closed
+discrete subset $D \subseteq A$. The \emph{collapsed Bernstein set} is the
+quotient space $Y = A / D$ obtained by identifying all points of $D$ to a
+single point $p_*$, equipped with the quotient topology and quotient map
+$q \colon A \to Y$. We verify its complete profile:
+\begin{enumerate}
+  \item \emph{$\Tone$ and perfectly normal ($\Tsix$, hence $\Tzero$--$\Tsix$).}
+        Because $D$ is closed in $A$, the saturation $q^{-1}(q(F))$ of any
+        closed subset $F \subseteq A$ is either $F$ or $F \cup D$, hence
+        closed; thus $q$ is a closed continuous surjection. Every fibre of $q$
+        is closed, so $Y$ is $\Tone$. Given disjoint closed sets $K_1, K_2
+        \subseteq Y$, separate their disjoint closed preimages in the normal
+        space $A$ by disjoint open sets $U_1, U_2 \subseteq A$; then
+        $Y \setminus q(A \setminus U_1)$ and $Y \setminus q(A \setminus U_2)$
+        are disjoint open neighbourhoods of $K_1$ and $K_2$ in $Y$, proving
+        normality ($\Tfour$). Moreover, every closed $F \subseteq Y$ is
+        $G_\delta$: in the metrizable space $A$, write $q^{-1}(F) =
+        \bigcap_{n \in \N} U_n$ with each $U_n \subseteq A$ open (replacing
+        $U_n$ by $U_n \setminus D$ when $p_* \notin F$); then the sets
+        $W_n = Y \setminus q(A \setminus U_n)$ are open in $Y$ with
+        $F = \bigcap_{n \in \N} W_n$. Thus $Y$ is perfectly normal ($\Tsix$).
+  \item \emph{Paracompact (hence countably metacompact).} Because $A$ is second
+        countable, it is Lindel\"of, so its continuous image $Y = q(A)$ is
+        Lindel\"of. Since $Y$ is $\Tsix$ and $\Tone$, it is regular, and every
+        regular Lindel\"of space is paracompact.
+  \item \emph{Non-compact.} Suppose $Y$ were compact. Since $A$ is metrizable,
+        the open complement $A \setminus D$ is an $F_\sigma$ set in $A$: write
+        $A \setminus D = \bigcup_{n \in \N} F_n$ with each $F_n$ closed in $A$
+        and disjoint from $D$. Each image $q(F_n)$ has saturated preimage
+        $F_n$, so $q(F_n)$ is closed in $Y$ and therefore compact. Because $q$
+        restricts to an open embedding of $A \setminus D$ onto
+        $Y \setminus \{p_*\}$, each $F_n$ is compact in $A$. Covering $D$ by
+        its countably many singletons then writes
+        $A = D \cup \bigcup_{n \in \N} F_n$ as a $\sigma$-compact space,
+        contradicting that $A$ is not $\sigma$-compact.
+  \item \emph{Connected and locally connected.} Connectedness passes from $A$
+        to its continuous image $Y$. Local connectedness passes to every
+        quotient: for any open $U \subseteq Y$ and any connected component $C$
+        of $U$, each connected component $K$ of the open set $q^{-1}(U)$
+        meeting $q^{-1}(C)$ has connected image $q(K) \subseteq U$ meeting $C$,
+        whence $q(K) \subseteq C$ and $K \subseteq q^{-1}(C)$; thus $q^{-1}(C)$
+        is a union of open components in the locally connected space $A$, so
+        $C$ is open in $Y$.
+  \item \emph{Totally path-disconnected.} Let $\gamma \colon \I \to Y$ be a
+        continuous path. If $\gamma(\I) = \{p_*\}$, then $\gamma$ is constant.
+        Otherwise pick $t_0 \in \I$ with $y_0 = \gamma(t_0) \in
+        Y \setminus \{p_*\}$, and put $E = \gamma^{-1}(\{y_0\})$. Since $Y$ is
+        $\Tone$, $E$ is closed in $\I$. For any $t \in E$, openness of
+        $Y \setminus \{p_*\}$ gives an interval neighbourhood $J$ of $t$ in
+        $\I$ with $\gamma(J) \subseteq Y \setminus \{p_*\}$; composing with the
+        homeomorphism $(q|_{A \setminus D})^{-1}$ produces a continuous path in
+        the totally path-disconnected space $A$, which is constant, so
+        $J \subseteq E$. Hence $E$ is nonempty and clopen in $\I$, forcing
+        $E = \I$ and $\gamma$ constant. Consequently $Y$ is neither
+        path-connected nor locally path-connected.
+  \item \emph{Non-metrizable (not first countable).} Because $A$ is connected,
+        $\Tone$, and nontrivial, it has no isolated points; since $D$ is
+        discrete, $\Int_A(D) = \emptyset$. Enumerate $D = \{d_n : n \in \N\}$
+        and choose pairwise disjoint open balls $B_n$ about $d_n$ in $A$ of
+        radius $< \min((n + 1)^{-1}, \tfrac{1}{2}\dist(d_n, D \setminus
+        \{d_n\}))$. If $\{W_n : n \in \N\}$ were a countable neighbourhood base
+        at $p_*$ in $Y$, choosing $a_n \in (q^{-1}(W_n) \cap B_n) \setminus
+        \{d_n\}$ yields a set $F = \{a_n : n \in \N\}$ disjoint from $D$ with
+        no cluster point in $A$ (any cluster point of $(a_n)$ would also be a
+        cluster point of $(d_n)$, contradicting that $D$ is closed discrete).
+        Hence $F$ is closed in $A$, and $Y \setminus q(F)$ is an open
+        neighbourhood of $p_*$ containing no $W_n$, refuting first countability
+        and therefore metrizability. Finally, being $\Tsix$, Hausdorff, and
+        locally connected, $Y$ is neither strongly connected nor biconnected.
+\end{enumerate}
+This $\ZFC$ space is $\Tsix$, paracompact, non-compact, connected, locally
+connected, totally path-disconnected, and non-metrizable, completely
+eliminating the non-compact Souslin line from the thirty-property
+classification.
 \end{example}
 
 \begin{example}[Pseudo-arc]\spacelabel{pseudo-arc}
@@ -927,14 +1125,15 @@ building block:
 \end{example}
 
 \begin{summarybox}[Chapter~\ref{ch:elementary-metric} Summary]
-The thirty-three spaces of this chapter furnish the baseline of our $\ZFC$
+The thirty-five spaces of this chapter furnish the baseline of our $\ZFC$
 witness library: the degenerate singletons and discrete spaces; the three
 cardinal regimes of indiscrete spaces; finite and Alexandrov posets separating
-$\Tfour$ from $\Tfive$ and $\Tzero$ from $\Tfour$; cofinite, order-ray, and
-classical interval topologies probing $\Tone$ non-Hausdorffness, arc
-connectedness, scatteredness, and countable metacompactness; and the benchmark
-metric and planar spaces (including the Warsaw circle, Bernstein's connected
-set, and the pseudo-arc) realising all standard metrizable combinations of
-connectedness, local connectedness, total path-disconnectedness, completeness,
-and compactness.
+$\Tfour$ from $\Tfive$ and $\Tzero$ from $\Tfour$; cofinite, order-ray
+(including the real line with a lower-ray positive half), and classical
+interval topologies probing $\Tone$ non-Hausdorffness, arc connectedness,
+scatteredness, and countable metacompactness; and the benchmark metric, planar,
+and quotient spaces (including the Warsaw circle, Bernstein's connected set,
+the collapsed Bernstein set, and the pseudo-arc) realising the core
+combinations of connectedness, local connectedness, total path-disconnectedness,
+paracompactness, compactness, and complete metrizability.
 \end{summarybox}

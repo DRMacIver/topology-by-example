@@ -2,13 +2,13 @@
 % Pure ASCII LaTeX.
 
 A classification spanning $104$ obstruction theorems, $11$ topological
-operators, $181$ $\ZFC$ base spaces, and $35$ conditional spaces draws on more
-than a century of general topology alongside many bridging constructions built
-specifically to close residual combinations in the $2^{30}$ Boolean cube. This
-appendix provides an explicit, candid map separating classical and published
-results from adaptations and project-specific constructions, and records closely
-related work from the literature even where our formalised construction takes a
-different route.
+operators, $212$ $\ZFC$ base spaces, and $8$ active conditional seeds ($220$ spaces
+in total, with zero $\Diam$ seeds) draws on more than a century of general topology
+alongside many bridging constructions built specifically to close residual
+combinations in the $2^{30}$ Boolean cube. This appendix provides an explicit,
+candid map separating classical and published results from adaptations and
+project-specific constructions, and records closely related work from the literature
+even where our formalised construction takes a different route.
 
 \begin{remark}[On Provenance Tiers and Priority]
 We classify items into three provenance tiers:
@@ -19,8 +19,8 @@ We classify items into three provenance tiers:
   \item[Tier~V (Literature Variant / Adaptation)] Results or spaces obtained by
         systematically adapting, generalising, or iterating a published
         mechanism (such as unbundled non-$\Tzero$ formulations of classical
-        theorems, bouquets over published bases, Hewitt condensations, Miller
-        attachments, or Ostaszewski-style quotients).
+        theorems, bouquets over published bases, Hewitt condensations, Swingle
+        expansions, or line quotients of a published scattered plane).
   \item[Tier~P (Project Construction / Formulation)] Constructions, operators,
         or sharpest-hypothesis theorem formulations designed specifically for
         the \emph{Topology by Example} $30$-property study, for which we did
@@ -136,13 +136,13 @@ Open extension $\OpExt{\cdot}$, Closed extension $\ClExt{\cdot}$ & L & Classical
 One-point compactification $\Opc{\cdot}$ & L & Alexandroff compactification~\cite{alexandroff-urysohn-1929,willard,engelking}, used here in its unbundled form for arbitrary (possibly non-Hausdorff or non-locally-compact) spaces. \\
 Uniform-height cone $\UCone{\cdot}$ & V & Standard metric/uniform cone topology (as distinct from the quotient cone $(X \times \I)/(X \times \{0\})$), chosen so that the apex remains first countable and $\Tthree$, $\Tthreehalf$, $\Tsix$, and $\mathrm{Par}$ transfer even for non-compact $X$. \\
 Pathless cone $\PCone{\cdot}$ & V & Replaces the height interval $\I$ in $\UCone{\cdot}$ by the lexicographically ordered Hilbert cube $\I^\omega_{\mathrm{lex}}$~\cite{pi-base}, preserving $\mathrm{TPD}$ while retaining connectedness, $\Tzero$--$\Tthreehalf$, $\mathrm{LC}$, $\mathrm{CM}/\mathrm{Cmp}/\mathrm{Par}$, and Dowker's normal-product obstruction~\cite{dowker-1951}. \\
-Indiscrete tail blow-up $\TailB{\cdot}$, Indiscrete loop blow-up $\LoopB{\cdot}$ & P & Project-engineered initial-topology point-doubling lifts of $X \vee \I$ and $X \vee S^1$ that kill $\Tzero$ and $\mathrm{LA}$ while preserving $\Tthree$--$\Tsix$ and $\mathrm{CM}/\mathrm{Cmp}/\mathrm{Par}$ and cleanly separating $\neg\mathrm{A}$ ($\TailB{\cdot}$) from $\mathrm{A} \leftrightarrow$ ($\LoopB{\cdot}$); conceptually inverse to the classical Kolmogorov ($T_0$) quotient. \\
+Indiscrete tail blow-up $\TailB{\cdot}$, Indiscrete loop blow-up $\LoopB{\cdot}$ & P & Project-engineered initial-topology point-doubling lifts of $X \vee \I$ and $X \vee S^1$ that kill $\Tzero$ and $\mathrm{LA}$ while preserving $\Tthree$--$\Tsix$ and $\mathrm{CM}/\mathrm{Cmp}/\mathrm{Par}$ and cleanly separating $\neg\mathrm{A}$ ($\TailB{\cdot}$) from $\mathrm{A}$ ($\LoopB{\cdot}$); conceptually inverse to the classical Kolmogorov ($T_0$) quotient. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % ============================================================================
-\section{Provenance of the 181 ZFC Base Spaces and 35 Conditional Seeds}
+\section{Provenance of the 212 ZFC Base Spaces and 8 Conditional Seeds}
 \label{sec:prov-spaces}
 % ============================================================================
 
@@ -153,7 +153,7 @@ every non-classical paradigm.
 
 \begin{table}[htbp]
 \centering
-\caption{Chapter-by-chapter provenance breakdown of the $181$ $\ZFC$ base spaces and $35$ documented conditional spaces ($33$ active + $2$ superseded).}
+\caption{Chapter-by-chapter provenance breakdown of the $212$ $\ZFC$ base spaces and $8$ active conditional seeds ($220$ spaces total; zero $\Diam$ seeds).}
 \label{tab:prov-spaces-summary}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -161,33 +161,39 @@ every non-classical paradigm.
 \toprule
 Chapter & Spaces & Tier~L & Tier~V & Tier~P \\
 \midrule
-Ch.~7. Elementary, Order, and Metric Spaces & 33 & 32 & 1 & 0 \\
-Ch.~8. Ordinals and Classical Non-Metrizable Counterexamples & 48 & 36 & 6 & 6 \\
-Ch.~9. Erd\H{o}s Spaces, Dowker Spaces, Bing's Example~H, and Corkscrews & 19 & 5 & 10 & 4 \\
+Ch.~7. Elementary, Order-Ray, and Metric Building Blocks & 35 & 32 & 2 & 1 \\
+Ch.~8. Ordinals, Doubled Spaces, and Classical Counterexamples & 53 & 36 & 9 & 8 \\
+Ch.~9. Erd\H{o}s Spaces, Dowker Spaces, Bing's Example~H, and Corkscrews & 22 & 6 & 12 & 4 \\
 Ch.~10. Right-Order Tails and Countable Extensions & 29 & 0 & 0 & 29 \\
 Ch.~11. Hewitt Condensations and Compactifications & 17 & 0 & 17 & 0 \\
-Ch.~12. Dispersion-Point Spaces & 19 & 1 & 13 & 5 \\
-Ch.~13. Dispersion-Free Biconnected Spaces in $\ZFC$ & 16 & 0 & 6 & 10 \\
-Ch.~14. Souslin Trees, Diamond, and Conditional Non-Biconnected Spaces & 9 & 3 & 6 & 0 \\
-Ch.~15. Miller's Biconnected Set, $\CH$ Constructions, and Open Questions & 26 & 2 & 23 & 1 \\
+Ch.~12. Dispersion-Point Spaces & 20 & 1 & 14 & 5 \\
+Ch.~13. Dispersion-Free Biconnected Spaces in $\ZFC$ & 36 & 0 & 12 & 24 \\
+Ch.~14. Souslin Trees and the $\CH$ Scattered Plane & 4 & 1 & 3 & 0 \\
+Ch.~15. Miller's Biconnected Set, $\CH$ Constructions, and Open Questions & 4 & 2 & 1 & 1 \\
 \midrule
-\textbf{Total} & \textbf{216} & \textbf{79} & \textbf{82} & \textbf{55} \\
+\textbf{Total} & \textbf{220} & \textbf{78} & \textbf{70} & \textbf{72} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Chapter~7 (Elementary, Order, and Metric Spaces; $33$ spaces: $32$~L, $1$~V).}
-Virtually every space in Chapter~7 is classical: the discrete, indiscrete,
-cofinite, Sierpi\'nski, odd--even, right-order, left-ray, nested/overlapping/interlocking
-interval, and integer-broom topologies appear in Steen and Seebach~\cite{steen-seebach-2e}
-and $\pi$-Base~\cite{pi-base}; McCord's four-point pseudocircle is~\cite{mccord-1966};
+\paragraph{Chapter~7 (Elementary, Order-Ray, and Metric Building Blocks; $35$ spaces: $32$~L, $2$~V, $1$~P).}
+Thirty-two spaces are classical: the discrete, indiscrete, cofinite, Sierpi\'nski,
+odd--even, right-order, left-ray, nested/overlapping/interlocking interval, and
+integer-broom topologies appear in Steen and Seebach~\cite{steen-seebach-2e} and
+$\pi$-Base~\cite{pi-base}; McCord's four-point pseudocircle is~\cite{mccord-1966};
 and the metric benchmarks are $\R$, $\I$, $\Q$, the Cantor set, Baire space, the
 Warsaw circle, Bernstein's connected set~\cite{bernstein-1908}, and the
 pseudo-arc~\cite{bing-1948-pseudoarc,moise-1948,bing-1951-continua,nadler-continuum-theory}.
-Only the \emph{cofinite line with a discrete tail} (\ref{sp:cofinite-with-discrete-tail})
-is a minor Tier~V modification.
+Two spaces are Tier~V modifications of classical spaces: the \emph{cofinite line
+with a discrete tail} (\ref{sp:cofinite-with-discrete-tail}) and the \emph{collapsed
+Bernstein set} (\ref{sp:collapsed-bernstein-set}, collapsing an infinite closed
+discrete subset of Bernstein's connected set to retire the non-compact Suslin line
+in $\ZFC$). One space---the \emph{real line with a lower-ray positive half}
+(\ref{sp:mixed-ray})---is a Tier~P construction built to realise a non-$\Tone$,
+completely normal ($\Tfive$), arc-connected, locally arc-connected,
+non-countably-metacompact space in $\ZFC$.
 
-\paragraph{Chapter~8 (Ordinals and Classical Counterexamples; $48$ spaces: $36$~L, $6$~V, $6$~P).}
+\paragraph{Chapter~8 (Ordinals, Doubled Spaces, and Classical Counterexamples; $53$ spaces: $36$~L, $9$~V, $8$~P).}
 Thirty-six spaces are standard textbook, paper, or $\pi$-Base benchmarks:
 $\omega_1$, the long line and closed long ray, the double arrow space and
 Alexandroff square (\cite{alexandroff-urysohn-1929,steen-seebach-2e});
@@ -206,25 +212,37 @@ Gao's space~\cite{gao-2024}, the Khalimsky
 line~\cite{khalimsky-kopperman-meyer-1990}, the lexicographically ordered
 Hilbert cube~\cite{pi-base}, $\Opc{\Q}$, the free ultrafilter topology, and
 the continuum powers $\I^\cont$, $\N^\cont$, $\R^\cont$ (\cite{steen-seebach-2e,stone-1948-products}).
-Six spaces are direct Tier~V variants of classical constructions: the
+Nine spaces are direct Tier~V variants of classical constructions: the
 \emph{eventually-zero real sequences} (a classic functional-analysis subspace of
 $\ell^2$), the \emph{one-point compactification of the rational sequence topology},
 the \emph{cone over the lexicographic square}, the \emph{long lexicographic ray}
-and \emph{long lexicographic product}, and the \emph{complete Bernstein space over
-the irregular lattice}. Six spaces are Tier~P project gadgets: the
-\emph{compact uncountable star}, the \emph{Sierpi\'nski circle}, the
-\emph{Khalimsky $\omega_1$} and \emph{Khalimsky sequence interval} spaces, and
-the \emph{scattered products of $[0, 1]$ and $\omega_1$} (with and without a
-natural tail).
+and \emph{long lexicographic product}, the \emph{complete Bernstein space over
+the irregular lattice}, and three variants of Solomon's scattered space---the
+\emph{double of Solomon's scattered space} (\ref{sp:double-solomon}), the
+\emph{Solomon space with repeated isolated levels}
+(\ref{sp:solomon-repeated-isolated-levels}), and its \emph{double}
+(\ref{sp:double-solomon-repeated-isolated-levels}). Eight spaces are Tier~P project
+gadgets: the \emph{compact uncountable star}, the \emph{Sierpi\'nski circle}, the
+\emph{Khalimsky $\omega_1$} and \emph{Khalimsky sequence interval} spaces, the
+\emph{scattered products of $[0, 1]$ and $\omega_1$} (with and without a natural
+tail), and the two \emph{stationary-graph quotients}
+(\ref{sp:stationary-graph-single-quotient},
+\ref{sp:stationary-graph-double-quotient}), which use stationary-set splitting on
+$\kappa = (\cont^+)^+$ to realise normal ($\Tfour$) Hausdorff countably metacompact
+scattered spaces failing $\mathrm{ZD}$ and $\mathrm{TS}$ unconditionally in $\ZFC$.
 
-\paragraph{Chapter~9 (Erd\H{o}s, Dowker, Bing, and Corkscrews; $19$ spaces: $5$~L, $10$~V, $4$~P).}
-Five foundational spaces are Tier~L: \emph{complete Erd\H{o}s space}
+\paragraph{Chapter~9 (Erd\H{o}s, Dowker, Bing, and Corkscrews; $22$ spaces: $6$~L, $12$~V, $4$~P).}
+Six foundational spaces are Tier~L: \emph{complete Erd\H{o}s space}
 (\cite{erdos-1940,dijkstra-2005,dijkstra-van-mill-2010}), the
 \emph{punctured Knaster--Kuratowski fan}~\cite{knaster-kuratowski-1921},
 \emph{Rudin's Dowker space}~\cite{rudin-1971-dowker,simon-1971-rudin,mathse-5013612},
+\emph{Balogh's $\ZFC$ hereditarily normal Dowker
+space}~\cite{balogh-1996-dowker,hart-balogh-dowker} (\ref{sp:balogh-dowker},
+which resolves the $\Tfive$ Dowker frontier in $\ZFC$ and retires Nyikos's $\Diam$
+Dowker space~\cite{nyikos-1999-dowker}),
 \emph{Bing's Example~H}~\cite{bing-1951-metrization}, and \emph{Thomas's
 corkscrew}~\cite{thomas-1968,steen-seebach-2e}.
-Ten spaces are Tier~V adaptations of classical techniques:
+Twelve spaces are Tier~V adaptations of classical techniques:
 \begin{itemize}
   \item The \emph{Erd\H{o}s norm-graph extension} (\ref{sp:erdos-norm-extension})
         adapts Engelking~\cite[Example~1.4.7 and Problem~1.4.B(b)]{engelking-dimension-1978};
@@ -239,10 +257,12 @@ Ten spaces are Tier~V adaptations of classical techniques:
         (see also Lipham~\cite{lipham-2020} for completely metrizable
         dispersion-point curves in the plane);
   \item The \emph{complete arc} and \emph{complete Bernstein} edge-spaces over
-        Bing's Example~H, Rudin's Dowker space, and the deleted Tychonoff
-        corkscrew (plus the \emph{deleted Bernstein--Niemytzki corkscrew}) adapt
-        the classical complete-graph edge-replacement paradigm (connecting a
-        totally disconnected base via metric arcs or Bernstein fibres).
+        Balogh's Dowker space (\ref{sp:balogh-arc-space},
+        \ref{sp:balogh-bernstein-space}), Bing's Example~H, Rudin's Dowker space,
+        and the deleted Tychonoff corkscrew (plus the \emph{deleted
+        Bernstein--Niemytzki corkscrew}) adapt the classical complete-graph
+        edge-replacement paradigm (connecting a totally disconnected base via metric
+        arcs or Bernstein fibres).
 \end{itemize}
 The remaining four spaces---the three \emph{right-order real ray extensions}
 (\ref{sp:ray-extension-comb}, \ref{sp:ray-extension-bernstein-cone},
@@ -276,76 +296,74 @@ Regime~R4 through two explicit corkscrew bridges (the Bernstein--Niemytzki and
 Bernstein--TPD corkscrews), $K$-modifications, split origins, star condensations,
 and one-point compactifications.
 
-\paragraph{Chapter~12 (Dispersion-Point Spaces; $19$ spaces: $1$~L, $13$~V, $5$~P).}
+\paragraph{Chapter~12 (Dispersion-Point Spaces; $20$ spaces: $1$~L, $14$~V, $5$~P).}
 The \emph{Knaster--Kuratowski fan} (\ref{sp:knaster-kuratowski-fan}) is the
 foundational Tier~L space~\cite{knaster-kuratowski-1921} (related classical
 dispersion-point spaces include Wilder~\cite{wilder-1927},
 Roberts~\cite{roberts-1956}, Roy~\cite{roy-1966},
 Cobb and Voxman~\cite{cobb-voxman-1980},
 Abry--Dijkstra--van Mill~\cite{abry-dijkstra-van-mill-2007}, and
-Lipham~\cite{lipham-2020}). The eight \emph{Knaster--Kuratowski bouquets} and
-five \emph{Tychonoff corkscrew dispersion trees} are Tier~V adaptations that
-glue copies of the fan or the Tychonoff corkscrew over classical bases
-(Bing's Example~H, Rudin's Dowker space, the Tychonoff plank, $[0, \omega_1]$,
-and the irregular lattice). The three \emph{scattered dispersion tails} and the
-two \emph{Cantor-fibre $\Tone$ dispersion spaces} (\ref{sp:compact-dispersion-cantor},
+Lipham~\cite{lipham-2020}). The nine \emph{Knaster--Kuratowski bouquets}---including
+the bouquet over Balogh's $\ZFC$ Dowker space (\ref{sp:knaster-balogh-bouquet}),
+which makes Regime~R2 $100\%$ unconditional in $\ZFC$---and five \emph{Tychonoff
+corkscrew dispersion trees} are Tier~V adaptations that glue copies of the fan or
+the Tychonoff corkscrew over classical bases (Balogh's Dowker space, Bing's
+Example~H, Rudin's Dowker space, the Tychonoff plank, $[0, \omega_1]$, and the
+irregular lattice). The three \emph{scattered dispersion tails} and the two
+\emph{Cantor-fibre $\Tone$ dispersion spaces} (\ref{sp:compact-dispersion-cantor},
 \ref{sp:dispersion-cantor-chain}) are Tier~P constructions built to resolve the
 non-Hausdorff compact, paracompact, and scattered dispersion-point cells.
 
-\paragraph{Chapter~13 (Dispersion-Free Biconnected Spaces in $\ZFC$; $16$ spaces: $6$~V, $10$~P).}
+\paragraph{Chapter~13 (Dispersion-Free Biconnected Spaces in $\ZFC$; $36$ spaces: $12$~V, $24$~P).}
 Knaster and Kuratowski~\cite{knaster-kuratowski-1921} posed the existence of
-dispersion-free biconnected spaces; Swingle~\cite{swingle-1931} studied widely
-connected sets; Guthrie, Stone, and Wage~\cite{guthrie-stone-wage-1978} built
-maximal connected expansions of $\R$; and Tzannes~\cite{tzannes-1999-biconnected}
-constructed countable $\ZFC$ Hausdorff and Urysohn (almost regular)
-dispersion-free biconnected spaces that are \emph{not} strongly connected using
-a countable condensation method. Within Chapter~13, the six \emph{ultrafilter
-corkscrew trees} (combining Tychonoff--Hewitt corkscrew links with a free
-ultrafilter on $\N$) are Tier~V adaptations producing strongly connected regular,
-Urysohn, and Hausdorff dispersion-free biconnected spaces in $\ZFC$. The
-remaining ten spaces---the two \emph{ultrafilter punctured-fan attachments}
-(contributed to the repository to eliminate $\CH$/$\Diam$ from the $\Tone$
-non-paracompact non-strongly-connected regime), the \emph{ultrafilter doubled
-rationals}, the three \emph{compactified ultrafilter spaces}, the
-\emph{ultrafilter Cantor chain}, and the two \emph{cofinite $\Z$-chains}---are
-Tier~P constructions engineered for this study.
+dispersion-free biconnected spaces; Swingle~\cite{swingle-1931} constructed widely
+connected sets in $\ZFC$; Guthrie, Stone, and Wage~\cite{guthrie-stone-wage-1978}
+built maximal connected expansions of $\R$; and Tzannes~\cite{tzannes-1999-biconnected}
+constructed countable $\ZFC$ Hausdorff and Urysohn dispersion-free biconnected
+spaces that are not strongly connected. Within Chapter~13, twelve spaces are Tier~V
+adaptations: the six \emph{ultrafilter corkscrew trees} (combining Tychonoff--Hewitt
+corkscrew links with a free ultrafilter on $\N$ for strongly connected $\Ttwo$,
+$\Ttwohalf$, and $\Tthree$ profiles) and the six \emph{global and local Swingle
+dense-filter expansions} (combining Swingle's widely connected planar
+carrier~\cite{swingle-1931} with maximal dense-set filters and classical fibres to
+resolve the non-regular Hausdorff, Urysohn, and functionally Hausdorff
+non-strongly-connected profiles in $\ZFC$, both $\mathrm{CM}$ and $\neg\mathrm{CM}$).
+The remaining twenty-four spaces are Tier~P constructions engineered for this study:
+the fourteen \emph{ultrafilter punctured-fan bridge trees} (attaching punctured
+Knaster--Kuratowski fans via a free ultrafilter on $\N$ and transferring
+paracompactness via Michael's criterion~\cite{michael-1953} over classical bases
+from the Tychonoff corkscrew up to Bing's Example~H, $[0, \omega_1]$, Balogh's
+Dowker space, and a singleton, resolving every regular, Tychonoff, normal, $\Tfive$,
+and $\Tsix$ non-metrizable dispersion-free biconnected profile unconditionally in
+$\ZFC$), together with the two \emph{ultrafilter punctured-fan attachments}, the two
+\emph{ultrafilter doubled rational spaces}, the three \emph{compactified ultrafilter
+spaces}, the \emph{ultrafilter Cantor chain}, and the two \emph{cofinite $\Z$-chains}.
 
-\paragraph{Chapter~14 (Souslin Trees, Diamond, and Conditional Non-Biconnected Spaces; $9$ spaces: $3$~L, $6$~V).}
-Three spaces are directly Tier~L: the \emph{nowhere-separable Suslin line} and
-\emph{compact Suslin interval}~\cite{suslin-1920,jensen-1972-fine-structure,handbook-set-theoretic-topology,todorcevic-1989-partition}
-and \emph{Nyikos's $\Diam$ hereditarily normal Dowker
-space}~\cite{nyikos-1999-dowker} (cf.\ also the broader Dowker-space literature
-of Rudin~\cite{rudin-1971-dowker}, Good~\cite{good-1995-dowker,good-1996-dowker-manifolds},
-and Balogh~\cite{balogh-1996-dowker}). Six spaces are Tier~V: the \emph{Cantor
-cone with Suslin height}, the \emph{complete arc}, \emph{complete Bernstein},
-and \emph{Knaster--Kuratowski bouquet} constructions over Nyikos's Dowker space,
-and the two \emph{$\Diam$ scattered-interval quotients}
-(Section~\ref{sec:diamond-scattered-quotients-inst}), which directly adapt
-Ostaszewski's $\Diam$ scattered construction~\cite{ostaszewski-1976,ostaszewski-1976-scattered}
-(and relate closely to Fedorchuk's fully closed $\Diam$ quotient
-machinery~\cite{fedorchuk-1976} and Semadeni's question~\cite{semadeni-1959}).
+\paragraph{Chapter~14 (Souslin Trees and the $\CH$ Scattered Plane; $4$ spaces: $1$~L, $3$~V).}
+One space is directly Tier~L: the \emph{compact Suslin interval}
+(\ref{sp:compact-suslin-interval},
+\cite{suslin-1920,jensen-1972-fine-structure,handbook-set-theoretic-topology,todorcevic-1989-partition}).
+Three spaces are Tier~V: the \emph{Cantor cone with Suslin height}
+(\ref{sp:suslin-cantor-cone}) and the two \emph{$\CH$ scattered-plane line quotients}
+(\ref{sp:scattered-plane-line-quotient}, \ref{sp:scattered-plane-two-line-quotient},
+Section~\ref{sec:ch-scattered-plane-quotients}), which collapse one or two vertical
+lines in the Juh\'asz--Kunen--Rudin 1976 $\CH$ locally compact scattered refinement
+of $\R^2$~\cite{juhasz-kunen-rudin-1976} (weakening earlier $\Diam$ constructions of
+Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered} and
+Fedorchuk~\cite{fedorchuk-1976}).
 
-\paragraph{Chapter~15 (Miller's Biconnected Set, $\CH$ Constructions, and Open Questions; $26$ spaces: $2$~L, $23$~V, $1$~P).}
+\paragraph{Chapter~15 (Miller's Biconnected Set, $\CH$ Constructions, and Open Questions; $4$ spaces: $2$~L, $1$~V, $1$~P).}
 Two landmark spaces are Tier~L: \emph{Miller's biconnected set} under
 $\CH$~\cite{miller-1932,steen-seebach-2e} (later strengthened in the plane by
 M.~E.~Rudin~\cite{rudin-1958-biconnected}) and \emph{Filippov's blown-up disk}
 under $\CH$~\cite{filippov-1969,encyclopedia-general-topology} (related to the
 Rudin--Zenor $\CH$ perfectly normal non-metrizable
-manifold~\cite{rudin-zenor-1976}). Twenty-three spaces are Tier~V: the
-\emph{$K$-modified Miller set}, the thirteen \emph{Miller separable-fibre
-attachments} (attaching classical fibres including $\beta\N$~\cite{stone-1937,cech-1937},
-the Franklin--Rajagopalan space~\cite{franklin-rajagopalan-1971},
-Todor\v{c}evi\'c's strong S-space~\cite{todorcevic-1989-partition},
-Mr\'owka's $\Psi$-space~\cite{mrowka-1954}, and Scott's modified Arens square),
-and the nine \emph{Miller--Nyikos cone blow-ups} combining Miller's set with
-Nyikos's $\Diam$ Dowker space~\cite{nyikos-1999-dowker}. (As noted in
-Section~\ref{sec:open-questions}, Tzannes's countable $\ZFC$ Hausdorff and
-Urysohn dispersion-free biconnected spaces~\cite{tzannes-1999-biconnected}
-offer an alternative $\ZFC$ route for the non-strongly-connected $\Ttwo$ and
-$\Ttwohalf$ countably metacompact profiles currently witnessed here by Miller
-attachments under $\CH$.) Finally, the non-separable \emph{completely metrizable
-dispersion-free biconnected space} under $\CH$
-(\ref{sp:complete-metric-biconnected-space}) is a Tier~P construction built
+manifold~\cite{rudin-zenor-1976}). One space is Tier~V: the \emph{Miller attachment
+of the convergent sequence with two limits} (\ref{sp:miller-two-limit-attachment}),
+the sole surviving collar attachment over Miller's set (witnessing the single
+remaining non-metrizable conditional profile in Regime~R3). Finally, the
+non-separable \emph{completely metrizable dispersion-free biconnected space} under
+$\CH$ (\ref{sp:complete-metric-biconnected-space}) is a Tier~P construction built
 specifically to settle the remaining metrizable cell in Regime~R1 (adapting the
 Polish strip mechanism of Dijkstra and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}
 in response to the unrestricted non-separable form of Lipham's Polish
@@ -358,38 +376,45 @@ biconnectedness question~\cite[\S7, Question~1]{lipham-2018}).
 
 While the mathematical backbone of this monograph rests on classical general
 topology and set-theoretic topology, attempting to close \emph{every single
-cell} of a $2^{30}$ classification under uniform unbundled conventions forced
-a number of genuinely substantive constructions and sharp obstruction theorems
-out of the boundary cases. Below we highlight the most mathematically notable
-results that emerged in the course of this programme (using the same honest
-provenance standard as above: designed and proved for this study, with closest
-related prior work cited explicitly).
+cell} of a $2^{30}$ classification under uniform unbundled conventions---and pushing
+the $\ZFC$ frontier as far as possible---forced a number of genuinely substantive
+constructions and sharp obstruction theorems out of the boundary cases. Below we
+highlight the most mathematically notable results that emerged in the course of this
+programme (using the same honest provenance standard as above: designed and proved
+for this study, with closest related prior work cited explicitly).
 
 \begin{enumerate}
   \item \textbf{A completely metrizable dispersion-free biconnected space under
-        $\CH$ (Section~\ref{sec:complete-metric-biconnected},
-        Construction~\ref{con:complete-metric-biconnected}).}
+        $\CH$ and the Polish Countable Dispersion Set Theorem
+        (Sections~\ref{sec:complete-metric-biconnected}
+        and~\ref{sec:open-questions},
+        Construction~\ref{con:complete-metric-biconnected},
+        Proposition~\ref{prop:complete-metric-separable-obstruction},
+        Theorem~\ref{thm:polish-countable-dispersion-set}).}
         Lipham~\cite[\S7, Question~1]{lipham-2018} asked whether every
         \emph{separable} completely metrizable (Polish) biconnected space must
         have a dispersion point. Because separability is not among our thirty
         study properties, the final unresolved metrizable row of Regime~R1
         posed the unrestricted question for arbitrary completely metrizable
-        spaces (our local ``Conjecture~5''). Construction~\ref{con:complete-metric-biconnected}
+        spaces. Construction~\ref{con:complete-metric-biconnected}
         refutes that unrestricted conjecture under $\CH$: it builds a
-        \emph{non-separable} completely metrizable biconnected space that
+        \emph{non-separable} completely metrizable biconnected space $X$ that
         remains connected after deleting any finite subset, by combining an
-        enhanced Miller-type planar carrier $M$ (carrying compact Cantor
-        witnesses for every non-constant two-colouring of its countable dense
-        core) with an uncountable complete metric amalgam of totally
-        disconnected Polish strip pieces adapted from Dijkstra and
-        Lipham~\cite[\S5.1]{dijkstra-lipham-2021}. While Lipham's original
-        separable Polish question remains open, this construction shows that
-        complete metrizability alone does \emph{not} force a dispersion point
-        in a biconnected space (at least under $\CH$).
+        enhanced Miller-type planar carrier $M$ with an uncountable complete metric
+        amalgam of totally disconnected Polish strip pieces adapted from Dijkstra
+        and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}. Pushing the structural
+        analysis further yields two complementary verified results: in $\ZFC$,
+        every \emph{Polish} biconnected space must contain a \emph{countable
+        dispersion set} (Theorem~\ref{thm:polish-countable-dispersion-set}), and in
+        the amalgam $X$ itself the countable core $D$ is a countable dispersion set
+        while \emph{every separable subspace of $X$ is totally disconnected}
+        (Proposition~\ref{prop:complete-metric-separable-obstruction}), explaining
+        precisely why no separable connected subspace of $X$ yields a Polish
+        counterexample.
 
   \item \textbf{The exact three-point collapse for non-$\Tone$ dispersion-free
         biconnected spaces
-        (Theorem~\ref{thm:not-t1-biconnected-not-dispersion-implies-finite}--\ref{thm:not-t1-biconnected-not-dispersion-implies-completely-normal}).}
+        (Theorems~\ref{thm:not-t1-biconnected-not-dispersion-implies-finite}--\ref{thm:not-t1-biconnected-not-dispersion-implies-completely-normal}).}
         Clontz~\cite{clontz-biconnected-t0} observed that every biconnected
         space with at least four points is $\Tzero$. Pushing the cut-point
         splitting and continuous-transport analysis further yields a far
@@ -400,33 +425,53 @@ related prior work cited explicitly).
         collapses the non-$\Tone$ dispersion-free biconnected regime to just
         three three-point spaces.
 
-  \item \textbf{Pure-$\ZFC$ ultrafilter dispersion-free biconnected
-        constructions (Chapter~\ref{ch:dispersion-free-biconnected}).}
-        Replacing a single dispersion point by a copy of $\N$ governed by a
-        free ultrafilter $\mathcal{U}$ yields three distinct $\ZFC$ families:
+  \item \textbf{The $\ZFC$ dispersion-free biconnected breakthrough and complete
+        elimination of $\Diam$ (Chapter~\ref{ch:dispersion-free-biconnected}).}
+        Every non-metrizable Hausdorff dispersion-free biconnected profile in our
+        classification---all $26$ Hausdorff combinations across $\Ttwo$, $\Ttwohalf$,
+        $\FH$, $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, and $\Tsix$, both
+        strongly connected and non-strongly-connected, and across all covering tiers
+        ($\neg\mathrm{CM}$, $\mathrm{CM} \wedge \neg\mathrm{Par}$, and
+        $\mathrm{Par}$)---is now resolved unconditionally in $\ZFC$ via three
+        complementary engines:
         \begin{itemize}
-          \item \emph{Ultrafilter corkscrew trees}
-                (Section~\ref{sec:ultrafilter-corkscrew-trees}): iterating an
-                ultrafilter variant of the Tychonoff half-corkscrew in an
-                $\omega$-tree produces strongly connected \emph{regular
-                Hausdorff} ($\Tthree$), Urysohn, and Hausdorff dispersion-free
-                biconnected spaces in $\ZFC$ (both countably metacompact and
-                not countably metacompact);
-          \item \emph{Ultrafilter punctured-fan attachments}
-                (Section~\ref{sec:ultrafilter-caps}): attaching a free
-                ultrafilter cap to the upper half of the punctured
-                Knaster--Kuratowski fan realises the $\Tone$ non-Hausdorff,
-                non-paracompact, \emph{non-strongly-connected} dispersion-free
-                biconnected profiles unconditionally in $\ZFC$, removing $\CH$
-                and $\Diam$ from two rows originally witnessed by Miller
-                attachments;
-          \item \emph{Compact and paracompact non-compact $\Tone$ biconnected
-                spaces} (Section~\ref{sec:ultrafilter-doubled-compact-chain}):
-                compactified ultrafilter spaces (both strongly connected and
-                non-strongly-connected) together with the paracompact
-                non-compact \emph{ultrafilter Cantor chain} (and its locally
-                connected companion, the \emph{cofinite $\Z$-chains}).
+          \item \emph{Swingle dense-filter expansions} combining Swingle's widely
+                connected planar set~\cite{swingle-1931} with maximal dense-set
+                filters to settle all non-regular Hausdorff, Urysohn, and
+                functionally Hausdorff non-strongly-connected profiles;
+          \item \emph{Ultrafilter punctured-fan bridge trees} with Michael
+                paracompactness transfer~\cite{michael-1953}, resolving all
+                regular, Tychonoff, normal, $\Tfive$, and $\Tsix$ non-metrizable
+                profiles (both $\mathrm{CM}$, $\neg\mathrm{CM}$, and paracompact)
+                over classical bases including Balogh's Dowker space and Bing's
+                Example~H;
+          \item \emph{Ultrafilter corkscrew trees, punctured-fan caps, and compact
+                / paracompact $\Tone$ ultrafilter chains}, covering all strongly
+                connected Hausdorff and non-Hausdorff $\ZFC$ dispersion-free
+                biconnected profiles.
         \end{itemize}
+        Paired with Balogh's $\ZFC$ hereditarily normal Dowker
+        space~\cite{balogh-1996-dowker,hart-balogh-dowker} (Chapters~9 and~12) and
+        the Juh\'asz--Kunen--Rudin $\CH$ scattered plane
+        (Chapter~\ref{ch:suslin-diamond}), this eliminated $\Diam$ completely ($0$
+        combinations across the entire $2^{30}$ grid).
+
+  \item \textbf{Pure-$\ZFC$ normal scattered non-ZD quotients, the mixed ray, and
+        the collapsed Bernstein set (Chapters~\ref{ch:elementary-metric}
+        and~\ref{ch:ordinals-classic}).}
+        Three targeted $\ZFC$ constructions closed additional long-standing
+        conditional cells: the \emph{stationary-graph single- and double-fibre
+        quotients} (\ref{sp:stationary-graph-single-quotient},
+        \ref{sp:stationary-graph-double-quotient}) and the \emph{Solomon variants}
+        (\ref{sp:double-solomon}, \ref{sp:solomon-repeated-isolated-levels},
+        \ref{sp:double-solomon-repeated-isolated-levels}) settled all $\Tthreehalf$
+        and normal ($\Tfour$) Hausdorff scattered non-ZD and non-TS combinations in
+        $\ZFC$; the \emph{real line with a lower-ray positive half}
+        (\ref{sp:mixed-ray}) settled the non-$\Tone$ $\Tfive$ non-$\mathrm{CM}$
+        arc-connected regime in $\ZFC$; and the \emph{collapsed Bernstein set}
+        (\ref{sp:collapsed-bernstein-set}) settled the non-compact $\Tsix$ locally
+        connected totally path-disconnected regime in $\ZFC$, retiring the
+        non-compact Suslin line.
 
   \item \textbf{Sharp unbundled obstructions in covering, scatteredness, and
         biconnectedness (Part~II).}
@@ -464,23 +509,23 @@ related prior work cited explicitly).
                 $\mathrm{LA} \wedge \mathrm{Sc} \Rightarrow \mathrm{Disc}$.
         \end{itemize}
 
-  \item \textbf{Unified operator, condensation, and quotient engines
-        (Chapters~\ref{ch:operators}, \ref{ch:tails-extensions},
-        \ref{ch:hewitt}, \ref{ch:suslin-diamond}, and~\ref{ch:miller-ch-open}).}
+  \item \textbf{Reusable operator, condensation, and edge-space engines
+        (Chapters~\ref{ch:operators}, \ref{ch:erdos-dowker-bing},
+        \ref{ch:tails-extensions}, \ref{ch:hewitt},
+        \ref{ch:dispersion-free-biconnected}, and~\ref{ch:suslin-diamond}).}
         Rather than solving hundreds of non-metrizable profiles by isolated
-        constructions, this programme developed several reusable engines: the
+        constructions, this programme developed reusable engines: the
         \emph{indiscrete tail and loop blow-ups} ($\TailB{\cdot}, \LoopB{\cdot}$)
         separating $\mathrm{A}$ from $\neg\mathrm{A}$ across the regular
         non-$\Tzero$ shadow; the \emph{pathless cone} $\PCone{\cdot}$ lifting
         $\mathrm{TPD}$ spaces into connected $\mathrm{TPD}$ spaces while
-        triggering Dowker's normal-product obstruction; the two-bridge
-        \emph{Hewitt condensation and compactification machinery} unifying all
-        $17$ strongly connected spaces of Chapter~\ref{ch:hewitt}; the
-        \emph{Ostaszewski-style $\Diam$ scattered-interval quotients} realising
-        all $15$ non-paracompact $\Tfour/\Tfive/\Tsix$ scattered
-        non-zero-dimensional profiles in Regime~R6; and the
-        \emph{Miller--Nyikos cone blow-ups} coupling Miller's set with Nyikos's
-        $\Diam$ Dowker space across $9$ separation and covering profiles.
+        triggering Dowker's normal-product obstruction; the \emph{complete-arc and
+        complete-Bernstein edge spaces} lifting totally disconnected $\Tfour/\Tfive/\Tsix$
+        bases (such as Rudin's and Balogh's Dowker spaces and Bing's Example~H);
+        the two-bridge \emph{Hewitt condensation and compactification machinery}
+        unifying all $17$ strongly connected spaces of Chapter~\ref{ch:hewitt}; and
+        the \emph{Swingle and bridge-tree engines} unifying the $\ZFC$
+        dispersion-free biconnected spectrum.
 
   \item \textbf{Machine-verified global exhaustion and simplified witness
         basis (Chapters~\ref{ch:introduction} and~\ref{ch:macro-reductions}).}
@@ -489,6 +534,7 @@ related prior work cited explicitly).
         exhaustion certificate covering all $2^{30} = 1{,}073{,}741{,}824$
         truth assignments, an $8$-regime / $5$-reduction structural
         decomposition of the $1{,}467$ surviving profiles, and a simplified
-        basis compressing all $1{,}362$ $\ZFC$ combinations onto $181$ base
-        spaces and $11$ operators.
+        basis compressing all $1{,}446$ $\ZFC$ combinations onto $212$ base spaces
+        and $11$ operators alongside just $8$ conditional seeds covering the final
+        $21$ combinations ($11$ $\CH$, $10$ $\ST$, $0$ $\Diam$).
 \end{enumerate}

@@ -2,10 +2,11 @@
 \label{ch:erdos-dowker-bing}
 
 \begin{summarybox}[Chapter Roadmap]
-This chapter develops nineteen $\ZFC$ counterexamples organised around four deep geometric and set-theoretic engines:
+This chapter develops twenty-two $\ZFC$ counterexamples organised around five deep geometric and set-theoretic engines:
 \begin{enumerate}
   \item \textbf{Erd\H{o}s-type spaces and the punctured fan} (six spaces): complete Erd\H{o}s space $E_c$ and its dyadic presentation $E_d$, the norm-graph extension, the punctured Knaster--Kuratowski fan, and three dispersion-point spaces obtained from $E_d$ by compactification-at-infinity, dense-open refinement, and closed discrete collapse.
   \item \textbf{Rudin's Dowker space and its descendants} (four spaces): M.~E.\ Rudin's $\ZFC$ normal non-countably-paracompact box-product space, its connected complete-arc and complete-Bernstein extensions, and its hyperconnected biconnected ultrafilter extension.
+  \item \textbf{Balogh's $\ZFC$ hereditarily normal Dowker space and its connected edge spaces} (three spaces): Z.~Balogh's continuum-sized $\ZFC$ hereditarily normal, zero-dimensional, scattered Dowker space, together with its hereditarily normal connected complete-arc and complete-Bernstein extensions---eliminating Nyikos's $\Diam$ Dowker space completely from the thirty-property classification.
   \item \textbf{Bing's Example~H and its connected descendants} (three spaces): R.~H.\ Bing's perfectly normal, zero-dimensional, non-collectionwise-normal space, together with its perfectly normal connected complete-arc and complete-Bernstein extensions.
   \item \textbf{Corkscrews and right-order real extensions} (six spaces): Thomas's regular non-functionally-Hausdorff corkscrew, the connected deleted Bernstein--Niemytzki corkscrew, the complete Bernstein space over the deleted Tychonoff corkscrew, and three right-order real extensions separating normality, complete normality, arc connectedness, and local connectedness in the non-countably-metacompact ultraconnected regime.
 \end{enumerate}
@@ -431,6 +432,179 @@ We show that every connected subset $S \subseteq X$ with $|S| \ge 2$ satisfies $
 
 Finally, for any $p \in X$, the set $S = \iota_\N(\N) \setminus \{p\} \subseteq X \setminus \{p\}$ is infinite, and for any open $U, V \subseteq X$ meeting $S$, the set $\iota_\N^{-1}(U) \cap \iota_\N^{-1}(V) \cap \iota_\N^{-1}(X \setminus \{p\})$ lies in $\mathcal{F}$ and is therefore nonempty, showing $S \cap U \cap V \ne \emptyset$. Thus $S$ is a nondegenerate connected subset of $X \setminus \{p\}$, so $X$ has no dispersion point.
 \end{proof}
+
+% ============================================================================
+\section{Balogh's \texorpdfstring{$\ZFC$}{ZFC} Hereditarily Normal Dowker Space and Its Connected Edge Spaces}
+\label{sec:balogh-dowker}
+% ============================================================================
+
+Rudin's Dowker space $R$ fails complete normality ($\neg\Tfive$), so it cannot witness non-countably-metacompact spaces at the $\Tfive$ tier. In 1996, Zolt\'an Balogh~\cite{balogh-1996-dowker} (see also the exposition by Hart~\cite[Chapter~5, \S 2, pp.~31--34]{hart-balogh-dowker}) constructed in $\ZFC$ a continuum-sized, \emph{hereditarily normal} ($\Tfive$), zero-dimensional, scattered Dowker space. Together with its complete-arc and complete-Bernstein edge spaces below---and its Knaster--Kuratowski bouquet in Chapter~\ref{ch:dispersion}---Balogh's space eliminates Nyikos's $\Diam$ Dowker space completely from the thirty-property classification.
+
+\subsection{Balogh's Combinatorial Map and Dowker Space}
+
+The entire construction rests on a single purely set-theoretic diagonal map $d : \pow{I} \to \pow{I}$ on $I = \pow{\N}$, whose existence requires nothing beyond $\ZFC$.
+
+\begin{lemma}[Balogh's combinatorial map]
+\label{lem:balogh-diagonal}
+Let $I = \pow{\N}$. There exists a map $d : \pow{I} \to \pow{I}$ with the following property: whenever each $a \in I$ is assigned a number $f(a) \in \N$, a finite family $g(a) \subseteq \pow{I}$ of subsets of $I$, and a finite exclusion set $h(a) \subseteq I$, there exist distinct $a, b \in I$ such that $f(a) = f(b)$, $b \notin h(a)$, and
+\[
+b \in d(S) \iff a \in S \qquad \text{for every } S \in g(a).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Coding countable catalogues).}
+Call a pair $k = (E_k, \Omega_k)$ a \emph{catalogue} if $E_k \subseteq I$ is countable and $\Omega_k \subseteq [I]^{\le \aleph_0} \times I$ is countable (where $[I]^{\le \aleph_0}$ denotes the collection of all countable subsets of $I$). Let $\mathcal{C}$ be the set of all catalogues. Because $|I| = \cont$ and $\cont^{\aleph_0} = \cont$, we have $|[I]^{\le \aleph_0}| = \cont$, hence $|[I]^{\le \aleph_0} \times I| = \cont$, hence $|\mathcal{C}| = \cont$ and $|\mathcal{C} \times I| = \cont = |I|$. Fix an injection $\mathrm{code} : \mathcal{C} \times I \hookrightarrow I$.
+
+For a catalogue $k = (E_k, \Omega_k)$, an index $b \in I$, and a subset $S \subseteq I$, declare the predicate $\Phi(k, b, S)$ to hold if and only if
+\[
+\bigl(\exists a \in I,\; (E_k \cap S, a) \in \Omega_k \land a \in S\bigr)
+\;\lor\;
+\Bigl(\bigl(\neg\,\exists a \in I,\; (E_k \cap S, a) \in \Omega_k\bigr) \land b \in S\Bigr).
+\]
+Define $d : \pow{I} \to \pow{I}$ by
+\[
+d(S) = \bigl\{b \in I : \exists k \in \mathcal{C},\; \exists t \in I,\; b = \mathrm{code}(k, t) \land \Phi(k, b, S)\bigr\}.
+\]
+Because $\mathrm{code}$ is injective, for every $k \in \mathcal{C}$ and $t \in I$, putting $b = \mathrm{code}(k, t)$ yields $b \in d(S) \iff \Phi(k, b, S)$ for every $S \subseteq I$.
+
+\emph{Step 2 (Countable closure and disjoint petals).}
+Now fix arbitrary $f : I \to \N$, $g : I \to [\pow{I}]^{<\omega}$, and $h : I \to [I]^{<\omega}$. Call a triple $\sigma = (R, R^+, m)$ a \emph{key} if $R \subseteq \pow{I}$ is finite, $R^+ \subseteq R$, and $m \in \N$. Say that $a \in I$ \emph{fits} $\sigma$ if $f(a) = m$, $R \subseteq g(a)$, and $a \in S \iff S \in R^+$ for all $S \in R$; call $g(a) \setminus R$ the \emph{petal} of $a$ over $\sigma$. By Zorn's lemma (the union of a chain of sets with pairwise disjoint petals still has pairwise disjoint petals), for each key $\sigma$ fix a maximal subset $K(\sigma) \subseteq I$ of indices fitting $\sigma$ whose petals $g(a) \setminus R$ ($a \in K(\sigma)$) are pairwise disjoint.
+
+Recursively build an increasing sequence $M_0 \subseteq M_1 \subseteq \dots \subseteq \pow{I}$ of countable families by putting $M_0 = \emptyset$ and letting $M_{r+1}$ be the union of $M_r$ with $\bigcup \{g(a) : a \in K(\sigma)\}$ taken over all keys $\sigma = (R, R^+, m)$ with $R \subseteq M_r$ such that $K(\sigma)$ is countable. Because a countable set has only countably many finite subsets, each $M_{r+1}$ is countable. Put $M = \bigcup_{r \in \N} M_r$, which is countable; whenever a key $\sigma = (R, R^+, m)$ has $R \subseteq M$ and $K(\sigma)$ countable, finiteness of $R$ puts $R \subseteq M_r$ for some $r$, whence $g(a) \subseteq M_{r+1} \subseteq M$ for all $a \in K(\sigma)$.
+
+Let $\mathcal{G}$ be the set of all keys $\sigma = (R, R^+, m)$ with $R \subseteq M$ such that $K(\sigma)$ is \emph{uncountable}. Clearly $\mathcal{G}$ is countable. Note that for any $\sigma = (R, R^+, m) \in \mathcal{G}$ and any countable family $N \subseteq \pow{I}$, there exists $a \in K(\sigma)$ whose petal $g(a) \setminus R$ is disjoint from $N$ (otherwise each $a \in K(\sigma)$ would pick a member of $N$ inside its petal, injecting the uncountable set $K(\sigma)$ into the countable set $N$ by pairwise disjointness of petals). Enumerating $\mathcal{G}$ in order type at most $\omega$ and choosing recursively, select for each $\sigma = (R, R^+, m) \in \mathcal{G}$ a representative $a_\sigma \in K(\sigma)$ whose petal $g(a_\sigma) \setminus R$ is disjoint from $M$ and from $g(a_{\sigma'})$ for every previously chosen $\sigma' \in \mathcal{G}$. Put $A = \{a_\sigma : \sigma \in \mathcal{G}\}$. Then $A$ is countable, the sets $g(a) \setminus M$ ($a \in A$) are pairwise disjoint, and the set
+\[
+X = A \cup \bigcup_{a \in A} h(a) \cup \bigcup \bigl\{K(\sigma) : \sigma = (R, R^+, m),\; R \subseteq M,\; K(\sigma) \text{ countable}\bigr\}
+\]
+is a countable subset of $I$.
+
+We claim that for every $b \in I \setminus X$, there exists $a \in A$ with $f(a) = f(b)$ such that $b \in S \iff a \in S$ for all $S \in g(a) \cap M$. Given $b \notin X$, form the key $\sigma = (E, E^+, f(b))$ where $E = g(b) \cap M$ and $E^+ = \{S \in E : b \in S\}$. Clearly $b$ fits $\sigma$ and $E \subseteq M$. If $K(\sigma)$ were countable, then every $a \in K(\sigma)$ would satisfy $g(a) \subseteq M$, so the petal $g(b) \setminus E = g(b) \setminus M$ would be disjoint from $g(a) \setminus E$ for all $a \in K(\sigma)$; maximality of $K(\sigma)$ would then force $b \in K(\sigma) \subseteq X$, contradiction. Thus $\sigma \in \mathcal{G}$, and $a = a_\sigma \in A$ satisfies $f(a) = f(b)$ and $(g(a) \setminus E) \cap M = \emptyset$. For every $S \in g(a) \cap M$, the latter disjointness forces $S \in E$, and since both $a$ and $b$ fit $\sigma$, we obtain $b \in S \iff S \in E^+ \iff a \in S$.
+
+\emph{Step 3 (Evaluating $d$ via a local catalogue).}
+Let $\mathcal{F} = M \cup \bigcup_{a \in A} g(a)$, a countable subset of $\pow{I}$. For each ordered pair of distinct sets $S, T \in \mathcal{F}$, pick one point in their symmetric difference $(S \setminus T) \cup (T \setminus S)$, and let $E_k \subseteq I$ be the countable set of all chosen points; then the trace map $S \mapsto E_k \cap S$ is injective on $\mathcal{F}$. Set
+\[
+\Omega_k = \bigl\{(E_k \cap S, a) : a \in A,\; S \in g(a) \setminus M\bigr\},
+\]
+which is countable, and form the catalogue $k = (E_k, \Omega_k) \in \mathcal{C}$. Because $X$ is countable while $|I| = \cont$ and $t \mapsto \mathrm{code}(k, t)$ is injective, choose $t \in I$ such that $b = \mathrm{code}(k, t) \notin X$. By Step~2, pick $a \in A$ with $f(a) = f(b)$ and $b \in S \iff a \in S$ for all $S \in g(a) \cap M$. Since $A \subseteq X$, $h(a) \subseteq X$, and $b \notin X$, we have $a \ne b$ and $b \notin h(a)$. Finally, let $S \in g(a) \subseteq \mathcal{F}$:
+\begin{itemize}
+  \item If $S \in M$, then by injectivity of $T \mapsto E_k \cap T$ on $\mathcal{F}$, no pair $(E_k \cap S, z)$ belongs to $\Omega_k$, so $b \in d(S) \iff \Phi(k, b, S) \iff b \in S \iff a \in S$.
+  \item If $S \notin M$, then $(E_k \cap S, a) \in \Omega_k$. Moreover, if $(E_k \cap S, z) \in \Omega_k$, then injectivity on $\mathcal{F}$ yields $S \in g(z) \setminus M$, and pairwise disjointness of $g(z) \setminus M$ over $z \in A$ forces $z = a$. Thus $a$ is the unique witness for $(E_k \cap S, \cdot) \in \Omega_k$, giving $b \in d(S) \iff \Phi(k, b, S) \iff a \in S$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{construction}[Balogh's Dowker space]
+\spacelabel{balogh-dowker}
+Fix $I = \pow{\N}$ and a combinatorial map $d : \pow{I} \to \pow{I}$ supplied by Lemma~\ref{lem:balogh-diagonal}. For each $a \in I$ and $S \subseteq I$, set
+\[
+C_a(S) = \{b \in I : b \in d(S) \iff a \in S\},
+\]
+and let $\mathcal{F}_a$ be the filter on $I$ (possibly the improper filter $\pow{I}$) generated by all cofinite subsets of $I$ together with $\{C_a(S) : S \subseteq I\}$. Thus $B \in \mathcal{F}_a$ if and only if there exist a finite family $g \subseteq \pow{I}$ and a finite set $h \subseteq I$ such that $(I \setminus h) \cap \bigcap_{S \in g} C_a(S) \subseteq B$.
+
+\emph{Balogh's Dowker space}~\cite{balogh-1996-dowker,hart-balogh-dowker} is the set $D_{\mathrm{B}} = I \times \N$, in which a subset $U \subseteq I \times \N$ is declared open if and only if for every $a \in I$ and $n \in \N$,
+\[
+(a, n + 1) \in U \implies \{b \in I : (b, n) \in U\} \in \mathcal{F}_a.
+\]
+Because each $\mathcal{F}_a$ is a filter on $I$, this family contains $\emptyset$ and $D_{\mathrm{B}}$ and is closed under arbitrary unions and finite intersections, defining a topology on $D_{\mathrm{B}}$.
+\end{construction}
+
+\begin{theorem}[Properties of Balogh's Dowker space]
+\label{thm:balogh-dowker}
+Balogh's Dowker space $D_{\mathrm{B}}$ is Hausdorff ($\Ttwo$), zero-dimensional, scattered, and hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), yet not countably metacompact ($\neg\mathrm{CM}$, and hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{theorem}
+
+\begin{proof}
+\emph{Scatteredness.}
+Given a nonempty subset $Y \subseteq D_{\mathrm{B}}$, choose $(a, n) \in Y$ with least second coordinate $n$. The set $\{(a, n)\} \cup (I \times \{0, \dots, n - 1\})$ is open in $D_{\mathrm{B}}$ (whenever $k \le n$ and $(b, k)$ lies in this set, its lower slice at level $k - 1$ is all of $I \in \mathcal{F}_b$) and intersects $Y$ solely in $\{(a, n)\}$. Hence $D_{\mathrm{B}}$ is scattered.
+
+\emph{Zero-dimensionality and Hausdorffness.}
+Fix an open set $U \subseteq D_{\mathrm{B}}$ and a point $(a, n) \in U$. For $0 \le j \le n$, put $U_j = \{b \in I : (b, j) \in U\}$. Recursively define $S_n = \{a\}$ and $S_j = d(S_{j+1}) \cap U_j$ for $0 \le j < n$, and set $V = \bigcup_{j=0}^n (S_j \times \{j\})$. Clearly $(a, n) \in V \subseteq U$. If $j < n$ and $b \in S_{j+1}$, then $d(S_{j+1}) = C_b(S_{j+1}) \in \mathcal{F}_b$ and $U_j \in \mathcal{F}_b$ (since $(b, j + 1) \in U$), so $S_j = d(S_{j+1}) \cap U_j \in \mathcal{F}_b$; hence $V$ is open. For the complement $D_{\mathrm{B}} \setminus V$: at height $n + 1$, every $b \in I$ has lower slice $I \setminus S_n = I \setminus \{a\} \in \mathcal{F}_b$ (cofinite); at height $j + 1 \le n$, every $b \notin S_{j+1}$ has $I \setminus d(S_{j+1}) = C_b(S_{j+1}) \in \mathcal{F}_b$ and $I \setminus d(S_{j+1}) \subseteq I \setminus S_j$, so $I \setminus S_j \in \mathcal{F}_b$; above height $n + 1$, every lower slice is all of $I$. Thus $V$ is clopen, proving zero-dimensionality. Because every singleton $\{(a, n)\}$ is closed (at $(b, n + 1)$ the lower slice $I \setminus \{a\}$ is cofinite, hence in $\mathcal{F}_b$), given distinct $x, y \in D_{\mathrm{B}}$, a clopen neighbourhood of $x$ inside $D_{\mathrm{B}} \setminus \{y\}$ and its complement separate $x$ from $y$, proving $\Ttwo$.
+
+\emph{Hereditary normality ($\Tfive$).}
+For any $S \subseteq I$ and $n \in \N$, define
+\[
+V_n(S) = \bigcup_{k=0}^n \bigl(d^{n-k}(S) \times \{k\}\bigr),
+\]
+where $d^0(S) = S$ and $d^{r+1}(S) = d(d^r(S))$. Then $V_n(S)$ is open: for $0 \le k < n$ and $b \in d^{n-(k+1)}(S)$, the slice at level $k$ is $d(d^{n-(k+1)}(S)) = C_b(d^{n-(k+1)}(S)) \in \mathcal{F}_b$. Next define $W_n(S) \subseteq D_{\mathrm{B}}$ to agree with $(I \times \{0, \dots, n\}) \setminus V_n(S)$ on levels $k \le n$, and with $D_{\mathrm{B}} \setminus \cl{S \times \{n\}}$ on levels $k > n$. We check that $W_n(S)$ is also open:
+\begin{itemize}
+  \item at $(b, k) \in W_n(S)$ with $0 < k \le n$, we have $b \notin d^{n-k}(S)$, so the $(k - 1)$-slice of $W_n(S)$ is $I \setminus d(d^{n-k}(S)) = C_b(d^{n-k}(S)) \in \mathcal{F}_b$;
+  \item at $(b, n + 1) \in W_n(S)$, we have $(b, n + 1) \notin \cl{S \times \{n\}}$, so some open neighbourhood of $(b, n + 1)$ misses $S \times \{n\}$, forcing its $n$-slice---and hence the $n$-slice $I \setminus S$ of $W_n(S)$---to belong to $\mathcal{F}_b$;
+  \item at $(b, k) \in W_n(S)$ with $k \ge n + 2$, openness of $D_{\mathrm{B}} \setminus \cl{S \times \{n\}}$ puts its $(k - 1)$-slice (which agrees with the $(k - 1)$-slice of $W_n(S)$) in $\mathcal{F}_b$.
+\end{itemize}
+Observe that $V_n(S) \cap W_n(S) = \emptyset$ (since $V_n(S)$ lies in levels $\le n$, where $W_n(S)$ is its complement).
+
+Now let $H, K \subseteq D_{\mathrm{B}}$ be separated ($\cl{H} \cap K = H \cap \cl{K} = \emptyset$), and write $H_n = \{a \in I : (a, n) \in H\}$ and $K_n = \{a \in I : (a, n) \in K\}$ for their horizontal traces. Define the open sets
+\[
+U_H = \bigcup_{n \in \N} \Bigl(V_n(H_n) \cap \bigcap_{k \le n} W_k(K_k)\Bigr), \qquad
+U_K = \bigcup_{m \in \N} \Bigl(V_m(K_m) \cap \bigcap_{j \le m} W_j(H_j)\Bigr).
+\]
+If $(a, n) \in H$, then $(a, n) \in H_n \times \{n\} \subseteq V_n(H_n)$, and for every $k \le n$, since $(a, n) \notin \cl{K} \supseteq \cl{K_k \times \{k\}}$, we have $(a, n) \in W_k(K_k)$ (directly for $k < n$, and for $k = n$ because $V_n(K_n) \cap (I \times \{n\}) = K_n \times \{n\}$ misses $(a, n)$). Thus $H \subseteq U_H$, and symmetrically $K \subseteq U_K$. Finally, $U_H \cap U_K = \emptyset$: if a point $z$ belonged to the $n$-th term of $U_H$ and the $m$-th term of $U_K$, then either $m \le n$, putting $z \in W_m(K_m) \cap V_m(K_m) = \emptyset$, or $n \le m$, putting $z \in V_n(H_n) \cap W_n(H_n) = \emptyset$. Therefore $D_{\mathrm{B}}$ is hereditarily normal ($\Tfive$).
+
+\emph{Failure of countable metacompactness ($\neg\mathrm{CM}$).}
+Suppose the countable open cover $\{I \times \{0, \dots, n\} : n \in \N\}$ of $D_{\mathrm{B}}$ admitted a point-finite open refinement $\mathcal{V}$. For each $n \in \N$, put $F_n = I \times \{k \in \N : k \ge n\}$ and $G_n = \bigcup \{V \in \mathcal{V} : V \cap F_n \ne \emptyset\}$. Each $G_n$ is open with $F_n \subseteq G_n$, and $\bigcap_{n \in \N} G_n = \emptyset$: every $V \in \mathcal{V}$ lies inside some $I \times \{0, \dots, m\}$ and therefore misses $F_{m+1}$, so any point in $\bigcap_n G_n$ would belong to infinitely many distinct members of $\mathcal{V}$, contradicting point-finiteness.
+
+For each $a \in I$, since $(a, 0) \notin \bigcap_n G_n$, choose $n(a) \in \N$ with $(a, 0) \notin G_{n(a)}$. Because $(a, n(a)) \in F_{n(a)} \subseteq G_{n(a)}$, there is a height $k(a) < n(a)$ such that $(a, k(a)) \notin G_{n(a)}$ and $(a, k(a) + 1) \in G_{n(a)}$. By openness of $G_{n(a)}$, the slice $\{b \in I : (b, k(a)) \in G_{n(a)}\}$ belongs to $\mathcal{F}_a$, yielding a finite family $g(a) \subseteq \pow{I}$ and a finite set $h(a) \subseteq I$ such that every $b \in I \setminus h(a)$ satisfying $(b \in d(S) \iff a \in S)$ for all $S \in g(a)$ must satisfy $(b, k(a)) \in G_{n(a)}$. Fix any bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ and put $f(a) = \langle n(a), k(a) \rangle$. Applying Lemma~\ref{lem:balogh-diagonal} to $(f, g, h)$ gives distinct $a, b \in I$ with $n(a) = n(b)$, $k(a) = k(b)$, $b \notin h(a)$, and $(b \in d(S) \iff a \in S)$ for all $S \in g(a)$. Then on the one hand $(b, k(a)) \in G_{n(a)}$, while on the other $(b, k(a)) = (b, k(b)) \notin G_{n(b)} = G_{n(a)}$, a contradiction. Because every perfectly normal space and every paracompact space is countably metacompact, $D_{\mathrm{B}}$ fails $\Tsix$, paracompactness, compactness, and metrizability.
+\end{proof}
+
+\subsection{Connected Edge Spaces over Balogh's Dowker Space}
+
+To transfer Balogh's hereditary normality to the connected, locally (path-)connected regimes via Construction~\ref{con:complete-edge-space}, we first supplement Theorem~\ref{thm:edge-space-transfers} with complete normality.
+
+\begin{lemma}[Transfer of complete normality to edge spaces]
+\label{lem:edge-space-t5}
+Let $X$ be a nontrivial completely normal ($\Tfive$) space, and let $\mathcal{E}_F(X)$ be either $A(X)$ or $B(X)$ (Construction~\ref{con:complete-edge-space}). Then $\mathcal{E}_F(X)$ is completely normal ($\Tfive$).
+\end{lemma}
+
+\begin{proof}
+Let $A, B \subseteq \mathcal{E}_F(X)$ be separated, i.e., $\cl{A} \cap B = A \cap \cl{B} = \emptyset$. By continuity of $v : X \to \mathcal{E}_F(X)$, $v^{-1}(A)$ and $v^{-1}(B)$ are separated in $X$, so complete normality of $X$ gives disjoint open sets $U_0, V_0 \subseteq X$ with $v^{-1}(A) \subseteq U_0$ and $v^{-1}(B) \subseteq V_0$. Shrink them to the disjoint open sets
+\[
+U_A = U_0 \setminus v^{-1}(\cl{B}), \qquad U_B = V_0 \setminus v^{-1}(\cl{A}),
+\]
+which still contain $v^{-1}(A)$ and $v^{-1}(B)$ respectively, and satisfy $v(U_A) \cap \cl{B} = \emptyset$ and $v(U_B) \cap \cl{A} = \emptyset$.
+
+Because $\mathcal{E}_F(X) \setminus \cl{B}$ is open, condition~(4) of Construction~\ref{con:complete-edge-space} yields for each $x \in U_A$ an open neighbourhood $N_A(x) \subseteq U_A$ of $x$ whose internal edges all miss $\cl{B}$, and condition~(3) yields for each $u \in U_A$ and $w \in X \setminus \{u\}$ a radius $\varepsilon_A(u, w) \in (0, d_0/4]$ such that $e(u, w; s) \notin \cl{B}$ whenever $d(s, p_0) \le \varepsilon_A(u, w)$ and $e(w, u; s) \notin \cl{B}$ whenever $d(s, p_1) \le \varepsilon_A(u, w)$. Symmetrically, working with $\mathcal{E}_F(X) \setminus \cl{A}$ yields open neighbourhoods $N_B(y) \subseteq U_B$ ($y \in U_B$) and radii $\varepsilon_B(w, u) \in (0, d_0/4]$ avoiding $\cl{A}$. The open collar sets $O_A = H(U_A, N_A, \varepsilon_A)$ and $O_B = H(U_B, N_B, \varepsilon_B)$ are disjoint because $U_A \cap U_B = \emptyset$ and whenever $u \in U_A$ and $w \in U_B$, the inequalities $d(s, p_0) < d_0/4$ and $d(s, p_1) < d_0/4$ contradict $d(s, p_0) + d(s, p_1) \ge d_0$.
+
+For each edge $\alpha = (u, w) \in E(X)$, let $A_\alpha, B_\alpha, (O_A)_\alpha, (O_B)_\alpha \subseteq F^\circ$ be the traces of $A, B, O_A, O_B$ in $F^\circ$. If $u, w \in N_B(y)$ for some $y \in U_B$, then $A_\alpha = \emptyset$ (every point of $\alpha$ avoids $\cl{A} \supseteq A$). Otherwise, $(O_B)_\alpha$ lies inside the closed subset of $F^\circ$ consisting of those $s \in F^\circ$ with either $u \in U_B$ and $d(s, p_0) \le \varepsilon_B(u, w)$ or $w \in U_B$ and $d(s, p_1) \le \varepsilon_B(w, u)$; by choice of $\varepsilon_B$, this closed set misses $A_\alpha$, so $\cl{(O_B)_\alpha}^{F^\circ} \cap A_\alpha = \emptyset$. Symmetrically, $\cl{(O_A)_\alpha}^{F^\circ} \cap B_\alpha = \emptyset$.
+
+Because $F^\circ$ is metrizable (hence completely normal), the separated sets $A_\alpha, B_\alpha \subseteq F^\circ$ admit disjoint open neighbourhoods $P_\alpha^0, Q_\alpha^0 \subseteq F^\circ$. Put $P_\alpha = P_\alpha^0 \setminus \cl{(O_B)_\alpha}^{F^\circ}$ and $Q_\alpha = Q_\alpha^0 \setminus \cl{(O_A)_\alpha}^{F^\circ}$. Then
+\[
+G_A = O_A \cup \bigcup_{\alpha \in E(X)} e(\alpha; P_\alpha), \qquad
+G_B = O_B \cup \bigcup_{\alpha \in E(X)} e(\alpha; Q_\alpha)
+\]
+are disjoint open neighbourhoods of $A$ and $B$ in $\mathcal{E}_F(X)$.
+\end{proof}
+
+\begin{construction}[Complete arc space over Balogh's Dowker space]
+\spacelabel{balogh-arc-space}
+Apply Construction~\ref{con:complete-edge-space} with the arc fibre $\I$ to Balogh's Dowker space $D_{\mathrm{B}}$ (Construction~\ref{sp:balogh-dowker}) to form $A(D_{\mathrm{B}})$.
+\end{construction}
+
+\begin{proposition}[Properties of $A(D_{\mathrm{B}})$]
+\label{prop:balogh-arc}
+The complete arc space $A(D_{\mathrm{B}})$ over Balogh's Dowker space is Hausdorff ($\Ttwo$), hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), connected, path connected, arc connected, locally connected, locally path connected, and locally arc connected, yet not countably metacompact ($\neg\mathrm{CM}$, and hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{proposition}
+
+\begin{proof}
+By Theorems~\ref{thm:balogh-dowker} and~\ref{thm:edge-space-transfers} together with Lemma~\ref{lem:edge-space-t5}, $A(D_{\mathrm{B}})$ is Hausdorff, completely normal, connected, path connected, and locally path connected (and hence arc connected and locally arc connected, being Hausdorff). Since $D_{\mathrm{B}}$ embeds as a closed subspace of $A(D_{\mathrm{B}})$ and countable metacompactness is closed-hereditary, $A(D_{\mathrm{B}})$ fails countable metacompactness (and therefore $\Tsix$, paracompactness, compactness, and metrizability).
+\end{proof}
+
+\begin{construction}[Complete Bernstein space over Balogh's Dowker space]
+\spacelabel{balogh-bernstein-space}
+Apply Construction~\ref{con:complete-edge-space} with the Bernstein fibre $A_{\mathrm{B}}$ to Balogh's Dowker space $D_{\mathrm{B}}$ (Construction~\ref{sp:balogh-dowker}) to form $B(D_{\mathrm{B}})$.
+\end{construction}
+
+\begin{proposition}[Properties of $B(D_{\mathrm{B}})$]
+\label{prop:balogh-bernstein}
+The complete Bernstein space $B(D_{\mathrm{B}})$ over Balogh's Dowker space is Hausdorff ($\Ttwo$), hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), connected, locally connected, and totally path disconnected ($\mathrm{TPD}$), yet neither path connected, nor locally path connected, nor strongly connected, nor biconnected, nor countably metacompact ($\neg\mathrm{CM}$, hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{proposition}
+
+\begin{proof}
+Since $D_{\mathrm{B}}$ is Hausdorff, completely normal, and scattered (hence totally disconnected), Theorems~\ref{thm:balogh-dowker} and~\ref{thm:edge-space-transfers} together with Lemma~\ref{lem:edge-space-t5} show that $B(D_{\mathrm{B}})$ is Hausdorff, completely normal, connected, locally connected, and totally path disconnected. As $B(D_{\mathrm{B}})$ is nontrivial and totally path disconnected, it is neither path connected nor locally path connected; being normal and Hausdorff, it is not strongly connected; and being locally connected and not strongly connected, it is not biconnected. Closed embedding of $D_{\mathrm{B}}$ refutes countable metacompactness (and hence $\Tsix$, paracompactness, compactness, and metrizability).
+\end{proof}
+
+\begin{remark}[Elimination of Nyikos's $\Diam$ Dowker space]
+Every $\Tfive \land \neg\mathrm{CM}$ truth assignment in the thirty-property classification formerly witnessed by Nyikos's $\Diam$-dependent hereditarily normal Dowker space and its connected edge and bouquet extensions is now realised unconditionally in $\ZFC$ by $D_{\mathrm{B}}$, $A(D_{\mathrm{B}})$, $B(D_{\mathrm{B}})$, and the Knaster--Kuratowski bouquet over $D_{\mathrm{B}}$ (Example~\ref{sp:knaster-balogh-bouquet}).
+\end{remark}
 
 % ============================================================================
 \section{Bing's Example~H and Its Connected Descendants}

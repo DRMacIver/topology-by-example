@@ -1,15 +1,16 @@
 \chapter{Ordinals, Doubled Spaces, and Classical Counterexamples}
 \label{ch:ordinals-classic}
 
-The forty-eight spaces of this chapter form the classical backbone of the
+The fifty-three spaces of this chapter form the classical backbone of the
 $\ZFC$ witness basis beyond elementary and metric spaces. They fall into six
 natural families: linearly ordered spaces built from $\omega_1$ and
 lexicographic products; non-Hausdorff lines, circles, and doubled spaces;
 point-refinement, ultrafilter, tangent-disc, and compactification spaces;
 uncountable powers and sequence spaces; Khalimsky and scattered
-non-zero-dimensional constructions; and the separation-ladder spaces that
-pry apart every step between $\Tzero$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$,
-and $\Tthreehalf$.
+non-zero-dimensional constructions (including Solomon's variants and the
+stationary-graph quotients); and the separation-ladder spaces that pry apart
+every step between $\Tzero$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, and
+$\Tthreehalf$.
 
 % ============================================================================
 \section{Ordinals, Long Lines, and Lexicographic Orders}
@@ -912,9 +913,9 @@ Category Theorem for complete metric spaces.
 % ============================================================================
 
 Connected scattered spaces must fail $\Tone$ (every $\Tone$ scattered space is
-totally disconnected), while even completely regular totally separated
-scattered spaces need not be zero-dimensional. Six spaces in our basis explore
-this exact boundary.
+totally disconnected), while even normal, Hausdorff, countably metacompact
+scattered spaces need neither be zero-dimensional nor totally separated. Eleven
+spaces in our basis explore this exact boundary.
 
 \begin{example}[Khalimsky line]\spacelabel{khalimsky-line}
 The \emph{Khalimsky line}~\cite{khalimsky-kopperman-meyer-1990} is $\Z$ with
@@ -1159,6 +1160,386 @@ dense subsets of $(\tfrac{1}{4}, \tfrac{1}{2})$ of cardinality $\cont$ lift to
 disjoint closed middle-layer subsets whose open neighbourhoods both contain
 co-meagre Euclidean traces in $(\tfrac{1}{4}, \tfrac{1}{2})$ and therefore
 intersect, refuting normality ($\Tfour$).
+\end{example}
+
+\begin{example}[Double of Solomon's scattered space]\spacelabel{double-solomon}
+Let $S$ be Solomon's scattered space (Example~\ref{sp:solomon-scattered}), with
+continuous height function $h \colon S \to (0, 1]$ (denoted $f$ above) and apex
+$o$. Define the continuous separation profile $d \colon S \to [0, \tfrac{1}{2}]$
+by $d(x) = \max(h(x) - \tfrac{1}{2}, 0)$. The \emph{double of Solomon's
+scattered space} is the subspace
+\[
+  X = \{(x, 0) : x \in S\} \cup \{(x, d(x)) : x \in S\} \subseteq S \times \R.
+\]
+We establish its properties:
+\begin{itemize}
+  \item \emph{Hausdorff ($\Ttwo$) and completely regular ($\Tthreehalf$).} Both
+        $S$ and $\R$ are Hausdorff and completely regular, and both properties
+        pass to products and subspaces (giving $\Tzero$--$\Tthreehalf$).
+  \item \emph{Scattered (hence totally disconnected and totally
+        path-disconnected).} The first-coordinate projection $\pi_1 \colon
+        X \to S$ is continuous and has fibres of size at most $2$. For any
+        nonempty $A \subseteq X$, scatteredness of $S$ gives an isolated point
+        $x_0 \in \pi_1(A)$ witnessed by an open $U \subseteq S$ with
+        $U \cap \pi_1(A) = \{x_0\}$. Then $\pi_1^{-1}(U) \cap A$ is nonempty
+        and contains at most two points; since $X$ is Hausdorff, intersecting
+        with a further open neighbourhood isolates a point of $A$.
+  \item \emph{Not totally separated (hence not zero-dimensional).} The two
+        lifts $(o, 0)$ and $(o, \tfrac{1}{2})$ of the apex admit no clopen
+        separation. Suppose $C \subseteq X$ were clopen with
+        $(o, \tfrac{1}{2}) \in C$ and $(o, 0) \notin C$, and consider the two
+        continuous sections $\sigma_0(x) = (x, 0)$ and
+        $\sigma_1(x) = (x, d(x))$ from $S$ to $X$. Then
+        $U = \sigma_1^{-1}(C) \setminus \sigma_0^{-1}(C)$ is a clopen
+        neighbourhood of $o$ in $S$. Whenever $h(x) \le \tfrac{1}{2}$ we have
+        $d(x) = 0$ and thus $\sigma_1(x) = \sigma_0(x)$, forcing $x \notin U$.
+        Therefore $U \subseteq h^{-1}((\tfrac{1}{2}, 1])$, contradicting the
+        clopen obstruction at the apex of $S$ established in
+        Example~\ref{sp:solomon-scattered}.
+  \item \emph{Not normal ($\neg\Tfour$) and not countably metacompact
+        ($\neg\mathrm{CM}$).} The zero graph $S \times \{0\}$ is closed in $X$
+        (as the zero set of the continuous second projection) and homeomorphic
+        to $S$ via $\pi_1$. Since normality and countable metacompactness pass
+        to closed subspaces and both fail in $S$, both fail in $X$ (hence $X$
+        is also neither paracompact, compact, nor metrizable).
+\end{itemize}
+\end{example}
+
+\begin{example}[Solomon space with repeated isolated levels]\spacelabel{solomon-repeated-isolated-levels}
+Let $S$ be Solomon's scattered space (Example~\ref{sp:solomon-scattered}), with
+isolated interval layer $D = (0, 1)$, continuous height
+$h \colon S \to (0, 1]$, and apex $o$. Let $K = \N \cup \{\infty\}$ be the
+one-point compactification of discrete $\N$. The \emph{Solomon space with
+repeated isolated levels} is the subspace
+\[
+  Y = (D \times \N) \cup \bigl((S \setminus D) \times \{\infty\}\bigr)
+  \subseteq S \times K,
+\]
+with height function $h_Y(x, t) = h(x)$ and apex $(o, \infty)$. We verify its
+properties:
+\begin{itemize}
+  \item \emph{Hausdorff ($\Ttwo$), completely regular ($\Tthreehalf$), and
+        totally separated.} Each property holds in both factors $S$ and $K$ and
+        passes to products and subspaces (two distinct points of $Y$ differ in
+        at least one coordinate, so pulling back a clopen separator from that
+        factor separates them in $Y$).
+  \item \emph{Scattered.} Both $S$ and $K$ are scattered. In any nonempty
+        subset $A \subseteq S \times K$, isolating a point $x_0$ in the first
+        projection $\pi_1(A)$ by an open $U \subseteq S$ and then isolating a
+        point $t_0$ in $\{t \in K : (x_0, t) \in A\}$ by an open
+        $V \subseteq K$ yields $(U \times V) \cap A = \{(x_0, t_0)\}$. Thus
+        $S \times K$ is scattered, and hence so is its subspace $Y$.
+  \item \emph{Countably metacompact ($\mathrm{CM}$).} For each $n \in \N$, the
+        horizontal level $L_n = D \times \{n\} = Y \cap (S \times \{n\})$ is
+        closed in $Y$ and discrete (as $D$ is discrete in $S$). The level at
+        infinity $L_\infty = (S \setminus D) \times \{\infty\} =
+        Y \cap (S \times \{\infty\})$ is likewise closed in $Y$. Every point of
+        $L_\infty$ other than $(o, \infty)$ is isolated in $L_\infty$, since
+        the basic neighbourhood $\{p_{r, s}\} \cup (s \cup s^*)$ meets
+        $S \setminus D$ only at $p_{r, s}$. Any open cover $\mathcal{U}$ of
+        $L_\infty$ is therefore refined by taking one member $U_0 \in
+        \mathcal{U}$ containing $(o, \infty)$ together with the singletons
+        $\{z\}$ for $z \in L_\infty \setminus U_0$, which has order at most
+        $2$. Thus $L_\infty$ and every $L_n$ are countably metacompact, and
+        since $Y = L_\infty \cup \bigcup_{n \in \N} L_n$ is a countable closed
+        cover by countably metacompact subspaces, $Y$ is countably metacompact.
+  \item \emph{Clopen obstruction at $(o, \infty)$ and failure of
+        zero-dimensionality ($\neg\mathrm{ZD}$).} Fix a free ultrafilter
+        $\mathcal{U}$ on $\N$. For any clopen subset $C \subseteq Y$, define
+        \[
+          A = \{x \in S \setminus D : (x, \infty) \in C\}
+              \cup \{x \in D : \{n \in \N : (x, n) \in C\} \in \mathcal{U}\}
+          \subseteq S.
+        \]
+        We claim $A$ is clopen in $S$. Every point of $D$ is isolated in $S$,
+        so it suffices to check openness of $A$ and $S \setminus A$ at points
+        of $S \setminus D$. If $x \in (S \setminus D) \cap A$, then
+        $(x, \infty) \in C$; openness of $C$ yields an open neighbourhood
+        $U \subseteq S$ of $x$ and a cofinite subset $F \subseteq \N$ such that
+        $(U \times (F \cup \{\infty\})) \cap Y \subseteq C$. Then every
+        $y \in U \setminus D$ satisfies $(y, \infty) \in C$ (hence $y \in A$),
+        and every $y \in U \cap D$ has $F \subseteq \{n \in \N : (y, n) \in C\}
+        \in \mathcal{U}$ (since $\mathcal{U}$ is free and therefore contains
+        every cofinite set), so $y \in A$. Hence $U \subseteq A$. Applying the
+        same argument to the clopen complement $Y \setminus C$---using that
+        $\mathcal{U}$ is an ultrafilter, so
+        $\{n : (y, n) \notin C\} \in \mathcal{U} \iff
+        \{n : (y, n) \in C\} \notin \mathcal{U}$---shows that $S \setminus A$
+        is open as well. Therefore $A$ is clopen in $S$. If $C \subseteq
+        h_Y^{-1}((\tfrac{1}{2}, 1])$ were a clopen neighbourhood of
+        $(o, \infty)$ in $Y$, then $A$ would be a clopen neighbourhood of $o$
+        in $S$ contained in $h^{-1}((\tfrac{1}{2}, 1])$, contradicting the
+        clopen obstruction in Solomon's space
+        (Example~\ref{sp:solomon-scattered}). Consequently $Y$ is not
+        zero-dimensional (and hence neither paracompact, compact, nor
+        metrizable, since every paracompact Hausdorff scattered space is
+        zero-dimensional).
+\end{itemize}
+\end{example}
+
+\begin{example}[Double of the Solomon space with repeated isolated levels]\spacelabel{double-solomon-repeated-isolated-levels}
+Let $Y$ be the Solomon space with repeated isolated levels
+(Example~\ref{sp:solomon-repeated-isolated-levels}), with continuous height
+$h_Y \colon Y \to (0, 1]$ and apex $(o, \infty)$. Put
+$d(y) = \max(h_Y(y) - \tfrac{1}{2}, 0)$ and take the subspace
+\[
+  Z = \{(y, 0) : y \in Y\} \cup \{(y, d(y)) : y \in Y\} \subseteq Y \times \R.
+\]
+The space $Z$ is Hausdorff ($\Ttwo$) and completely regular ($\Tthreehalf$, as a
+subspace of $Y \times \R$), and \emph{scattered} by the same $2$-to-$1$
+projection argument onto the scattered space $Y$ as in
+Example~\ref{sp:double-solomon}. Both sections $\sigma_0(y) = (y, 0)$ and
+$\sigma_1(y) = (y, d(y))$ are continuous with closed graphs homeomorphic to the
+countably metacompact space $Y$, so $Z = \sigma_0(Y) \cup \sigma_1(Y)$ is
+\emph{countably metacompact} as a finite union of closed countably metacompact
+subspaces. Finally, $Z$ is \emph{not totally separated} (and hence neither
+zero-dimensional, paracompact, compact, nor metrizable): if a clopen set
+$C \subseteq Z$ contained $((o, \infty), \tfrac{1}{2})$ and missed
+$((o, \infty), 0)$, then $U = \sigma_1^{-1}(C) \setminus \sigma_0^{-1}(C)$
+would be a clopen neighbourhood of $(o, \infty)$ in $Y$ contained in
+$h_Y^{-1}((\tfrac{1}{2}, 1])$ (since $\sigma_0$ and $\sigma_1$ agree wherever
+$h_Y \le \tfrac{1}{2}$), contradicting the clopen obstruction proved in
+Example~\ref{sp:solomon-repeated-isolated-levels}.
+\end{example}
+
+\begin{construction}[Stationary graph $G$ on $\kappa = (\cont^+)^+$]\label{con:stationary-graph}
+Let $\tau = \cont^+$ and $\kappa = \tau^+ = (\cont^+)^+$. Both $\tau$ and
+$\kappa$ are regular uncountable cardinals, and the set
+\[
+  S = \{\alpha < \kappa : \cf(\alpha) = \tau\}
+\]
+is stationary in $\kappa$ (given any club $C \subseteq \kappa$, the limit of
+the first $\tau$-many elements of $C$ belongs to $C$ and has cofinality $\tau$,
+hence lies in $C \cap S$). We partition $S$ into $\cont$-many pairwise disjoint
+stationary subsets in $\ZFC$ via Ulam's matrix: for each $\beta < \kappa$,
+since $\card{\beta} \le \tau$, fix an injection $\phi_\beta \colon \beta
+\hookrightarrow \tau$, and for each $\alpha < \kappa$ and $\xi < \tau$ set
+\[
+  A_{\alpha, \xi} = \{\beta \in S : \alpha < \beta \text{ and } \phi_\beta(\alpha) = \xi\}.
+\]
+For any fixed $\alpha < \kappa$, the union $\bigcup_{\xi < \tau} A_{\alpha, \xi}
+= S \cap (\alpha, \kappa)$ is stationary in $\kappa$; since $\tau < \kappa$ and
+$\kappa$ is regular, there is $\xi(\alpha) < \tau$ for which
+$A_{\alpha, \xi(\alpha)}$ is stationary. By the pigeonhole principle on
+$\kappa \to \tau$, some single $\xi_0 < \tau$ occurs for $\kappa$-many
+$\alpha < \kappa$. For distinct $\alpha \neq \alpha'$, injectivity of
+$\phi_\beta$ ensures $A_{\alpha, \xi_0} \cap A_{\alpha', \xi_0} = \emptyset$.
+Since $\cont < \kappa$, choosing $\cont$-many such indices yields a map
+$h \colon S \to \I$ whose fibres $S_t = h^{-1}(\{t\})$ ($t \in \I$) are all
+stationary in $\kappa$.
+
+Let $G = \{(\alpha, h(\alpha)) : \alpha \in S\} \subseteq \kappa \times \I$
+carry the subspace topology, where $\kappa$ has the order topology and $\I$ the
+Euclidean topology. A neighbourhood base at $(\alpha, h(\alpha)) \in G$ is
+given by the rectangles
+\[
+  G \cap \bigl((\beta, \alpha] \times V\bigr), \qquad \beta < \alpha,\quad
+  V \subseteq \I \text{ open with } h(\alpha) \in V.
+\]
+For $\delta < \kappa$, put $G_{\le \delta} = \{(\alpha, h(\alpha)) \in G :
+\alpha \le \delta\}$ and $G_{>\delta} = G \setminus G_{\le \delta}$; each
+$G_{\le \delta}$ is clopen in $G$. Write $A = \{(\alpha, 0) : \alpha \in S_0\}$
+and $B = \{(\alpha, 1) : \alpha \in S_1\}$ for the closed fibres over $0$ and
+$1$.
+\end{construction}
+
+\begin{proposition}[Properties of the stationary graph $G$]\label{prop:stationary-graph}
+Let $G$ be the stationary graph of Construction~\ref{con:stationary-graph}.
+\begin{enumerate}
+  \item \emph{Tail stabilization.} For every countable open cover
+        $(U_n)_{n \in \N}$ of $G$ and every $t \in \I$, there exist
+        $n_t \in \N$, an open neighbourhood $V_t \subseteq \I$ of $t$, and an
+        ordinal $\beta_t < \kappa$ such that
+        $G \cap ((\beta_t, \kappa) \times V_t) \subseteq U_{n_t}$.
+  \item \emph{Bounded clopen refinements.} For every $\delta < \kappa$ and
+        every countable open cover $(U_n)_{n \in \N}$ of $G_{\le \delta}$,
+        there exists a partition of $G_{\le \delta}$ into pairwise disjoint
+        clopen subsets $(C_n)_{n \in \N}$ of $G$ with $C_n \subseteq U_n$.
+  \item \emph{Normality, scatteredness, and countable metacompactness.} The
+        graph $G$ is Hausdorff, normal ($\Tfour$), scattered, and countably
+        metacompact ($\mathrm{CM}$).
+  \item \emph{Endpoint non-separation.} No clopen subset $C \subseteq G$
+        satisfies $A \subseteq C$ and $C \cap B = \emptyset$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Fix $t \in \I$ and a countable base $\mathcal{B}$ for $\I$. For each
+$\alpha \in S_t$, choose $n(\alpha) \in \N$, $V(\alpha) \in \mathcal{B}$ with
+$t \in V(\alpha)$, and $\beta(\alpha) < \alpha$ such that
+$G \cap ((\beta(\alpha), \alpha] \times V(\alpha)) \subseteq U_{n(\alpha)}$.
+Since $\N \times \mathcal{B}$ is countable and $S_t$ is stationary in the
+regular uncountable cardinal $\kappa$, there exist $n_t \in \N$ and
+$V_t \in \mathcal{B}$ such that $T = \{\alpha \in S_t : n(\alpha) = n_t,\;
+V(\alpha) = V_t\}$ is stationary. By Fodor's pressing-down lemma applied to the
+regressive map $\alpha \mapsto \beta(\alpha)$ on $T$, there is
+$\beta_t < \kappa$ such that $T' = \{\alpha \in T : \beta(\alpha) = \beta_t\}$
+is stationary, hence unbounded in $\kappa$. Given any $(\gamma, h(\gamma)) \in G$
+with $\gamma > \beta_t$ and $h(\gamma) \in V_t$, picking $\alpha \in T'$ with
+$\alpha \ge \gamma$ places $(\gamma, h(\gamma)) \in
+G \cap ((\beta_t, \alpha] \times V_t) \subseteq U_{n_t}$.
+
+(2) Call a map $\lambda \colon G_{\le \delta} \to \N$ a \emph{locally constant
+selector} for $(U_n)$ on $G_{\le \delta}$ if $x \in U_{\lambda(x)}$ for every
+$x \in G_{\le \delta}$ and every fibre $\{x \in G_{\le \delta} : \lambda(x) = n\}$
+is open in $G$ (hence clopen in $G$, as the fibres partition the clopen set
+$G_{\le \delta}$). We prove the existence of a locally constant selector by
+transfinite induction on $\delta < \kappa$. Fix $\delta < \kappa$, and assume
+the claim holds for every $\gamma < \delta$.
+
+First we show how to patch selectors over $G_{<\delta} = \{(\alpha, h(\alpha))
+\in G : \alpha < \delta\}$ for any countable open cover $(W_n)_{n \in \N}$ of
+$G_{<\delta}$. If $\delta = 0$, $G_{<\delta} = \emptyset$ and there is nothing
+to show. Otherwise $\card{\delta} \le \tau$, so choose a surjection
+$g \colon \tau \twoheadrightarrow [0, \delta)$. For each $\alpha \in S$ with
+$\alpha < \delta$, let $k(\alpha) < \tau$ be least with $\alpha \le g(k(\alpha))$,
+and put $c(\alpha) = g(k(\alpha)) < \delta$. Then for every $j < k(\alpha)$ we
+have $g(j) < \alpha$; since $\card{k(\alpha)} < \tau = \cf(\alpha)$, the set
+$\{g(j) : j < k(\alpha)\}$ is bounded below $\alpha$ by some $\ell < \alpha$.
+For every $\gamma \in S \cap (\ell, \alpha]$, no $j < k(\alpha)$ satisfies
+$\gamma \le g(j)$ while $\gamma \le \alpha \le g(k(\alpha))$, so
+$k(\gamma) = k(\alpha)$ and hence $c(\gamma) = c(\alpha)$. By the inductive
+hypothesis, for each $\gamma < \delta$ pick a locally constant selector
+$\lambda_\gamma$ for $(W_n)$ on $G_{\le \gamma}$. Setting
+$\lambda(\alpha, h(\alpha)) = \lambda_{c(\alpha)}(\alpha, h(\alpha))$ yields a
+locally constant selector for $(W_n)$ on $G_{<\delta}$ (locally at
+$(\alpha, h(\alpha))$, intersect the constant neighbourhood of
+$\lambda_{c(\alpha)}$ with $G \cap ((\ell, \alpha] \times \I)$).
+
+If $\delta \notin S$, then $G_{\le \delta} = G_{<\delta}$ and applying the
+patching step directly to $(U_n)$ completes the induction. If $\delta \in S$,
+put $p = (\delta, h(\delta)) \in G$, pick $i \in \N$ with $p \in U_i$, choose a
+basic rectangle $G \cap ((\ell, \delta] \times V) \subseteq U_i$ around $p$,
+and pick a closed neighbourhood $K \subseteq V$ of $h(\delta)$ in $\I$. The set
+$R = G_{\le \ell} \cup h^{-1}(\I \setminus K)$ is open in $G$. Define
+$W_i = U_i$ and $W_n = U_n \cap R$ for $n \neq i$; this family still covers
+$G_{<\delta}$, because every point of $G_{<\delta} \setminus R$ lies in
+$G \cap ((\ell, \delta] \times K) \subseteq U_i$. Let $a$ be a locally constant
+selector for $(W_n)$ on $G_{<\delta}$, and extend it to $G_{\le \delta}$ by
+setting $a(p) = i$. On the open neighbourhood
+$G \cap ((\ell, \delta] \times \Int(K))$ of $p$, every point $y \neq p$ misses
+$R$, so $y \in W_{a(y)}$ forces $a(y) = i$. Hence $a$ is a locally constant
+selector for $(U_n)$ on $G_{\le \delta}$.
+
+(3) Every nonempty subset of $G$ has a point of least ordinal coordinate
+$\alpha_0$, isolated in it by $G_{\le \alpha_0}$, so $G$ is scattered (and
+Hausdorff, as distinct points are separated by $G_{\le \alpha}$). For any open
+$U \subseteq G$, define its \emph{tail zone}
+\[
+  Z(U) = \{t \in \I : \exists \beta < \kappa,\; \exists V \subseteq \I
+  \text{ open with } t \in V \text{ and }
+  G \cap ((\beta, \kappa) \times V) \subseteq U\}.
+\]
+Clearly $Z(U)$ is open in $\I$, and if $U \cap W = \emptyset$ then
+$Z(U) \cap Z(W) = \emptyset$ (because every height $t \in \I$ occurs on $S_t$
+past $\max(\beta_1, \beta_2)$). Moreover, if $K \subseteq Z(U)$ is compact,
+covering $K$ by finitely many witnesses $V_j$ and taking $\beta = \max_j
+\beta_j < \kappa$ gives $G \cap ((\beta, \kappa) \times K) \subseteq U$.
+
+To prove normality of $G$, let $C, D \subseteq G$ be disjoint closed sets.
+Applying~(1) to the two-set open cover $\{G \setminus C, G \setminus D\}$ shows
+that $Z(G \setminus C) \cup Z(G \setminus D) = \I$, so the closed sets
+$F_C = \I \setminus Z(G \setminus C)$ and $F_D = \I \setminus Z(G \setminus D)$
+are disjoint in $\I$. Choose disjoint open sets $O, P \subseteq \I$ with
+$F_C \subseteq O$ and $F_D \subseteq P$. By compactness of
+$\I \setminus O \subseteq Z(G \setminus C)$ and
+$\I \setminus P \subseteq Z(G \setminus D)$, choose $\delta < \kappa$ such that
+$G_{>\delta} \cap C \subseteq h^{-1}(O)$ and
+$G_{>\delta} \cap D \subseteq h^{-1}(P)$. By~(2), partition $G_{\le \delta}$
+into two disjoint clopen sets $K \subseteq G \setminus D$ and
+$G_{\le \delta} \setminus K \subseteq G \setminus C$. Then
+$K \cup (G_{>\delta} \cap h^{-1}(O))$ and
+$(G_{\le \delta} \setminus K) \cup (G_{>\delta} \cap h^{-1}(P))$ are disjoint
+open neighbourhoods of $C$ and $D$ in $G$.
+
+To prove countable metacompactness of $G$, let $(U_n)_{n \in \N}$ be a
+countable open cover of $G$. By~(1) and compactness of $\I$, finitely many open
+sets $V_{t_1}, \dots, V_{t_m}$ cover $\I$ with corresponding indices
+$n_{t_j} \in \N$ and ordinals $\beta_{t_j} < \kappa$; setting
+$\delta = \max_{1 \le j \le m} \beta_{t_j} < \kappa$, the finite open family
+$\{G_{>\delta} \cap h^{-1}(V_{t_j}) : 1 \le j \le m\}$ covers $G_{>\delta}$ and
+refines $(U_n)$. Combining it with a disjoint clopen refinement of $(U_n)$ on
+the clopen initial segment $G_{\le \delta}$ from~(2) produces a point-finite
+open refinement of $(U_n)$ on $G$.
+
+(4) Suppose $C \subseteq G$ were clopen with $A \subseteq C$ and
+$C \cap B = \emptyset$. Applying~(1) to the clopen cover $\{C, G \setminus C\}$
+gives $\I = Z(C) \sqcup Z(G \setminus C)$, a partition of $\I$ into two
+disjoint open sets. Because $A \subseteq C$ and $S_0$ is unbounded in $\kappa$,
+we have $0 \notin Z(G \setminus C)$ and hence $0 \in Z(C)$; symmetrically
+$1 \in Z(G \setminus C)$, contradicting connectedness of $\I$.
+\end{proof}
+
+\begin{example}[Stationary graph single-fibre quotient]\spacelabel{stationary-graph-single-quotient}
+Let $G$ be the stationary graph of Construction~\ref{con:stationary-graph} with
+closed endpoint fibres $A = h^{-1}(\{0\})$ and $B = h^{-1}(\{1\})$. The
+\emph{stationary graph single-fibre quotient} is the quotient space $X_1 = G / A$
+obtained by identifying all points of $A$ to a single point $q_0$, with
+quotient map $q \colon G \to X_1$. We establish its properties from
+Proposition~\ref{prop:stationary-graph}:
+\begin{itemize}
+  \item \emph{Normal ($\Tfour$) and Hausdorff ($\Ttwo$, hence
+        $\Tzero$--$\Tfour$).} Because $A$ is closed in $G$, the saturation of
+        any closed $F \subseteq G$ is either $F$ or $F \cup A$, both closed;
+        hence $q$ is a closed continuous surjection. Pulling disjoint closed
+        sets of $X_1$ back to the normal space $G$, separating them by disjoint
+        open sets $U, V \subseteq G$, and taking $X_1 \setminus q(G \setminus U)$
+        and $X_1 \setminus q(G \setminus V)$ shows that $X_1$ is normal. Every
+        fibre of $q$ is closed in $G$, so $X_1$ is $\Tone$, and normal $\Tone$
+        implies Hausdorff.
+  \item \emph{Scattered (hence totally disconnected and totally
+        path-disconnected).} On the open subspace $G \setminus A$, $q$
+        restricts to a homeomorphism onto the open subspace
+        $X_1 \setminus \{q_0\}$, so every subset of $X_1$ meeting
+        $X_1 \setminus \{q_0\}$ inherits an isolated point from the scattered
+        space $G$; the only remaining nonempty subset is $\{q_0\}$ itself.
+  \item \emph{Countably metacompact ($\mathrm{CM}$).} Given a countable open
+        cover $\mathcal{W}$ of $X_1$, pull it back to $G$ and take a
+        point-finite open refinement $\mathcal{V}$ in $G$
+        (Proposition~\ref{prop:stationary-graph}(3)). Because $q$ restricts to
+        an open homeomorphism on $G \setminus A$, the family
+        $\{q(V \setminus A) : V \in \mathcal{V}\}$ consists of open sets
+        refining $\mathcal{W}$, is point-finite, and covers
+        $X_1 \setminus \{q_0\}$; adjoining one member of $\mathcal{W}$
+        containing $q_0$ yields a point-finite open refinement of $\mathcal{W}$.
+  \item \emph{Totally separated ($\mathrm{TS}$).} Of any two distinct points
+        $u, v \in X_1$, at least one---say $u$---has the form $u = q(x)$ with
+        $x = (\alpha, h(\alpha)) \in G \setminus A$. Since $x \notin A$ and
+        $q^{-1}(\{v\})$ is closed in $G$ and misses $x$, applying
+        Proposition~\ref{prop:stationary-graph}(2) to the two-set open cover
+        $\{G \setminus (A \cup q^{-1}(\{v\})),\; G \setminus \{x\}\}$ of
+        $G_{\le \alpha}$ produces a clopen neighbourhood $C \subseteq
+        G_{\le \alpha}$ of $x$ disjoint from $A \cup q^{-1}(\{v\})$. Then $C$
+        is $q$-saturated, so $q(C)$ is clopen in $X_1$, contains $u$, and
+        misses $v$.
+  \item \emph{Not zero-dimensional ($\neg\mathrm{ZD}$, hence neither
+        paracompact, compact, nor metrizable).} Because $q$ is closed and $B$
+        is closed and disjoint from $A$, $X_1 \setminus q(B)$ is an open
+        neighbourhood of $q_0$ in $X_1$. Any clopen neighbourhood $W \subseteq
+        X_1 \setminus q(B)$ of $q_0$ would pull back to a clopen subset
+        $q^{-1}(W) \subseteq G$ containing $A$ and missing $B$, contradicting
+        Proposition~\ref{prop:stationary-graph}(4).
+\end{itemize}
+\end{example}
+
+\begin{example}[Stationary graph double-fibre quotient]\spacelabel{stationary-graph-double-quotient}
+In the stationary graph $G$ of Construction~\ref{con:stationary-graph},
+separately collapse the closed fibre $A = h^{-1}(\{0\})$ to a point $q_0$ and
+the disjoint closed fibre $B = h^{-1}(\{1\})$ to a distinct point $q_1$. The
+resulting quotient space $X_2$ with quotient map $q \colon G \to X_2$ is the
+\emph{stationary graph double-fibre quotient}. The saturation of any closed
+$F \subseteq G$ is $F$ together with whichever of the closed fibres $A, B$ it
+meets, so $q$ is closed with closed fibres; exactly as in
+Example~\ref{sp:stationary-graph-single-quotient}, $X_2$ is \emph{normal
+($\Tfour$), Hausdorff ($\Ttwo$, hence $\Tzero$--$\Tfour$), scattered, and
+countably metacompact ($\mathrm{CM}$)} (adjoining two cover members for $q_0$
+and $q_1$, and noting that $\{q_0, q_1\}$ is finite Hausdorff). However, $X_2$
+is \emph{not totally separated} ($\neg\mathrm{TS}$, and hence neither
+zero-dimensional, paracompact, compact, nor metrizable): any clopen subset
+$W \subseteq X_2$ containing $q_0$ and missing $q_1$ would pull back to a
+clopen set $q^{-1}(W) \subseteq G$ satisfying $A \subseteq q^{-1}(W)$ and
+$q^{-1}(W) \cap B = \emptyset$, contradicting
+Proposition~\ref{prop:stationary-graph}(4).
 \end{example}
 
 % ============================================================================
@@ -1494,13 +1875,15 @@ $B((\sqrt{2}, 0), r)$.
 \end{example}
 
 \begin{summarybox}[Chapter~\ref{ch:ordinals-classic} Summary]
-The forty-eight spaces of this chapter populate the classical heart of the
+The fifty-three spaces of this chapter populate the classical heart of the
 classification: order spaces over $\omega_1$ and lexicographic cubes separating
 $\Tfive$ from $\Tsix$, compactness from countable compactness, and local
 connectedness from path connectedness; doubled lines, circles, and sequences
 isolating $\Tone$ non-Hausdorff behaviour and local vs.\ global arc
 connectedness; point-refinement, ultrafilter, tangent-disc, and compactification
 constructions; uncountable powers and sequence spaces; Khalimsky and scattered
-spaces (including Solomon's non-zero-dimensional scattered space); and the
-separation-ladder benchmarks of Gao, Kirch, Roy, Misra, Mysior, and Scott.
+spaces (including Solomon's non-zero-dimensional scattered space, its doubles
+and repeated-level variants, and the normal countably metacompact
+stationary-graph quotients); and the separation-ladder benchmarks of Gao,
+Kirch, Roy, Misra, Mysior, and Scott.
 \end{summarybox}

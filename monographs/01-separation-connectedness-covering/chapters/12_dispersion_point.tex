@@ -5,15 +5,15 @@ A connected space $X$ has a \emph{dispersion point} $p \in X$ if the deleted spa
 
 Despite these severe constraints, dispersion-point spaces populate an astonishingly rich region of the thirty-property classification. They span every separation tier from $\Tzero \land \neg\Tone$ through $\Tone \land \neg\Ttwo$, $\Ttwo \land \neg\Ttwohalf$, $\Ttwohalf \land \neg\Tthree$, $\Tthree \land \neg\FH$, $\Tthree \land \FH \land \neg\Tthreehalf$, $\Tthreehalf \land \neg\Tfour$, $\Tfour \land \neg\Tfive$, $\Tfive \land \neg\Tsix$, all the way to perfectly normal non-paracompact ($\Tsix \land \neg\mathrm{Par}$) and metrizable ($\mathrm{Met}$); they occur both strongly connected and not strongly connected; and at the $\Tone$ and $\Tzero$ levels they can even be \emph{compact} or \emph{paracompact and strongly connected}---phenomena strictly forbidden under Hausdorffness.
 
-This chapter constructs all nineteen dispersion-point spaces of Part~IV through four unified mechanisms:
+This chapter constructs all twenty dispersion-point spaces of Part~IV through four unified mechanisms, completing Regime~R2 unconditionally in $\ZFC$---all $63/63$ non-metrizable dispersion-point profiles are now realised without extra set-theoretic axioms:
 \begin{enumerate}
-  \item Section~\ref{sec:kk-bouquets} constructs the classical Knaster--Kuratowski fan~\cite{knaster-kuratowski-1921} and proves the Master Bouquet Theorem (\cref{thm:master-bouquet}), instantiating eight bouquets that realise the core $\ZFC$ staircase of separation and covering tiers for non-strongly-connected Hausdorff dispersion-point spaces.
+  \item Section~\ref{sec:kk-bouquets} constructs the classical Knaster--Kuratowski fan~\cite{knaster-kuratowski-1921} and proves the Master Bouquet Theorem (\cref{thm:master-bouquet}), instantiating nine bouquets (including the bouquet over Balogh's $\ZFC$ hereditarily normal Dowker space) that realise the complete $\ZFC$ staircase of separation and covering tiers for non-strongly-connected Hausdorff dispersion-point spaces.
   \item Section~\ref{sec:corkscrew-trees} builds the Tychonoff corkscrew dispersion tree over an arbitrary totally disconnected Hausdorff base and proves the Master Corkscrew Dispersion Tree Theorem (\cref{thm:master-corkscrew-tree}), yielding five strongly connected Hausdorff dispersion-point spaces across $\Tthree$, $\Ttwohalf \land \neg\Tthree$, $\Ttwo \land \neg\Ttwohalf$, and countable metacompactness.
   \item Section~\ref{sec:dispersion-tails} develops the scattered dispersion-tail construction (\cref{thm:master-dispersion-tail}), producing three $\Tzero$ non-$\Tone$ scattered strongly connected dispersion-point spaces separating compactness, countable metacompactness, and failure of countable metacompactness.
   \item Section~\ref{sec:cantor-dispersion} constructs two delicate $\Tone$ non-Hausdorff dispersion-point spaces built directly on the Cantor set $\Cset = \{0, 1\}^\N$: one compact and not strongly connected, and the other non-compact, paracompact, and strongly connected.
 \end{enumerate}
 
-\begin{summarybox}[Overview of the Nineteen Spaces in Chapter~\ref{ch:dispersion}]
+\begin{summarybox}[Overview of the Twenty Spaces in Chapter~\ref{ch:dispersion}]
 Every space in this chapter is nontrivial, connected, biconnected, has a dispersion point, and fails path connectedness and local connectedness. The table below records the distinguishing coordinates: separation tier, strong connectedness ($\mathrm{SC}$), total path disconnectedness ($\mathrm{TPD}$), scatteredness ($\mathrm{Sc}$), metrizability ($\mathrm{Met}$), and the three covering bits $(\mathrm{CM},\mathrm{Cmp},\mathrm{Par})$.
 \begin{center}
 \scriptsize
@@ -29,6 +29,7 @@ Bouquet over deleted Tychonoff plank (\ref{sp:knaster-deleted-plank-bouquet}) & 
 Bouquet over Rudin's Dowker space (\ref{sp:knaster-rudin-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
 Bouquet over $\omega_1 \sqcup T$ (\ref{sp:knaster-omega-one-tychonoff-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
 Bouquet over Tychonoff plank (\ref{sp:knaster-tychonoff-plank-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{101} \\
+Bouquet over Balogh's Dowker space (\ref{sp:knaster-balogh-bouquet}) & $\Tfive, \neg\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
 Bouquet over $[0, \omega_1]$ (\ref{sp:knaster-omega-one-plus-one-bouquet}) & $\Tfive, \neg\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{101} \\
 Bouquet over Bing's Example~H (\ref{sp:knaster-bing-h-bouquet}) & $\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
 \midrule
@@ -217,9 +218,9 @@ For each $x \in D$, the open cover $\{K^{\circ} \setminus F\} \cup \{\pi_x^{-1}(
 is an open cover of $B(D)$ refining $\mathcal{U}$. It is locally finite: the first two parts are finite, while for $\mathcal{V}' = \bigcup_{x \in D} \{\pi_x(W) : W \in \mathcal{W}_x\}$, the open sets $A(r/2)$ (around $a$) and $N(D, \varepsilon/2)$ (around every $\beta(x)$) miss $\mathcal{V}'$ entirely, and around $\pi(x, z)$ an open neighbourhood $O \subseteq K^{\circ}$ meeting only finitely many members of $\mathcal{R}_x$ maps to $\pi_x(O)$ meeting only finitely many members of $\mathcal{V}'$. Thus $B(D)$ is paracompact.
 \end{proof}
 
-\subsection{The Eight Bouquet Instantiations}
+\subsection{The Nine Bouquet Instantiations}
 
-Instantiating \cref{thm:master-bouquet} across eight classic totally disconnected Hausdorff base spaces $D$ produces the core $\ZFC$ staircase of non-strongly-connected Hausdorff dispersion-point spaces across separation ($\Ttwo$ up to $\Tsix$) and covering ($\neg\mathrm{CM}$, $\mathrm{CM} \land \neg\mathrm{Par}$, $\mathrm{Par}$) without metrizability. Note that none of these eight spaces is metrizable: the first seven fail $\Tsix$, while the eighth fails paracompactness.
+Instantiating \cref{thm:master-bouquet} across nine totally disconnected Hausdorff base spaces $D$ produces the complete $\ZFC$ staircase of non-strongly-connected Hausdorff dispersion-point spaces across separation ($\Ttwo$ up to $\Tsix$) and covering ($\neg\mathrm{CM}$, $\mathrm{CM} \land \neg\mathrm{Par}$, $\mathrm{Par}$) without metrizability. Note that none of these nine spaces is metrizable: the first eight fail $\Tsix$, while the ninth fails paracompactness.
 
 \begin{example}[Knaster--Kuratowski Bouquet over the Countable Non-Urysohn Space]
 \spacelabel{knaster-non-urysohn-bouquet}
@@ -249,6 +250,11 @@ Take $D = \omega_1 \sqcup T$, the disjoint sum of the first uncountable ordinal 
 \begin{example}[Knaster--Kuratowski Bouquet over the Tychonoff Plank]
 \spacelabel{knaster-tychonoff-plank-bouquet}
 Take $D = [0, \omega_1] \times [0, \omega]$ to be the Tychonoff plank (\cite[Example~86]{steen-seebach-2e}), which is \emph{compact} Hausdorff (hence normal and countably metacompact), totally disconnected, and \emph{not completely normal} ($\neg\Tfive$). By \cref{thm:master-bouquet}---using part~(4) for compactness of $D$---$B(D)$ is \emph{normal Hausdorff ($\Tfour, \Ttwo$), not completely normal ($\neg\Tfive$), paracompact (hence countably metacompact), not compact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over Balogh's Dowker Space]
+\spacelabel{knaster-balogh-bouquet}
+Take $D = D_{\mathrm{B}}$ to be Balogh's $\ZFC$ Dowker space (\cref{sp:balogh-dowker}, \cite{balogh-1996-dowker,hart-balogh-dowker}), which is Hausdorff ($\Ttwo$), zero-dimensional and scattered (hence totally disconnected), \emph{hereditarily normal} ($\Tfive$), and \emph{not countably metacompact} ($\neg\mathrm{CM}$, hence neither perfectly normal $\neg\Tsix$ nor paracompact). By \cref{thm:master-bouquet}, $B(D_{\mathrm{B}})$ is \emph{completely normal Hausdorff ($\Tfive, \Ttwo$), not perfectly normal ($\neg\Tsix$), not countably metacompact ($\neg\mathrm{CM}$, hence not paracompact and not compact), not strongly connected, and has a dispersion point at $a$} (hence connected, biconnected, totally path disconnected, and not locally connected). Eliminating the former $\Diam$-dependent bouquet over Nyikos's Dowker space, this single $\ZFC$ bouquet completes all $63$ non-metrizable dispersion-point profiles of Regime~R2 unconditionally in $\ZFC$ ($63/63$).
 \end{example}
 
 \begin{example}[Knaster--Kuratowski Bouquet over {$[0, \omega_1]$}]

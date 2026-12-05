@@ -2,56 +2,60 @@
 \label{ch:miller-ch-open}
 
 \begin{summarybox}[Chapter Roadmap]
-This final chapter completes Part~V by constructing the remaining $26$ conditional
-seed spaces---accounting for the last $25$ of the $105$ conditional-only
-combinations ($15$ under $\CH$ and $10$ under $\Diam$), together with $2$
-historically conditional constructions now superseded in $\ZFC$---and by surveying
-the mathematical open questions that lie along the $\ZFC$ frontier:
+This final chapter completes Part~V by constructing the remaining $4$ active
+conditional seed spaces---all under $\CH$, accounting for the final $5$ of the $21$
+conditional-only combinations ($2$ in Regime~R1, $1$ in Regime~R3, $1$ in Regime~R5,
+and $1$ in Regime~R7)---and by surveying the sharp mathematical open questions along
+the $\ZFC$ frontier:
 \begin{itemize}
   \item \textbf{Section~\ref{sec:miller-biconnected}:} Miller's 1937 planar
-        dispersion-free biconnected set under $\CH$~\cite{miller-1932} and its
-        $K$-modification ($2$ spaces realising $1$ combination in Regime~R1 and
-        $1$ in Regime~R3).
-  \item \textbf{Section~\ref{sec:miller-attachments}:} the unified separable-fibre
-        attachment template $M^\circ \sqcup D$ and its Master Transfer Theorem,
-        instantiated across $13$ fibres to cover the countably metacompact
-        dispersion-free biconnected spectrum ($10$ $\CH$ and $2$ $\Diam$
-        combinations in Regime~R3, plus $1$ superseded $\CH$ space).
-  \item \textbf{Section~\ref{sec:miller-nyikos-blowups}:} the unified
-        Miller--Nyikos cone blow-up template $X(D) \subseteq M \times \UCone{D}$
-        under $\Diam$ and its Master Transfer Theorem, instantiated across $9$
-        fibres to cover the non-countably-metacompact dispersion-free biconnected
-        spectrum ($8$ $\Diam$ combinations in Regime~R3, plus $1$ superseded
-        $\Diam$ space).
+        dispersion-free biconnected set under $\CH$~\cite{miller-1932} ($1$
+        combination in Regime~R1) and its single surviving collar attachment, the
+        \emph{Miller attachment of the convergent sequence with two limits} ($1$
+        combination in Regime~R3: the sole remaining non-metrizable conditional
+        dispersion-free biconnected profile, $\Tone \wedge \neg\Ttwo \wedge
+        \mathrm{Par} \wedge \neg\mathrm{Cmp} \wedge \neg\mathrm{SC}$). All
+        non-metrizable Hausdorff dispersion-free biconnected profiles are now
+        realised unconditionally in $\ZFC$ in Chapter~13.
   \item \textbf{Section~\ref{sec:filippov-disk}:} Filippov's blown-up disk under
         $\CH$~\cite{filippov-1969}, a compact, perfectly normal ($\Tsix$),
         arc-connected, locally arc-connected, non-metrizable space ($1$ space
         generating $2$ $\CH$ combinations, in Regimes~R5 and~R7).
   \item \textbf{Section~\ref{sec:complete-metric-biconnected}:} a non-separable
-        completely metrizable dispersion-free biconnected space under $\CH$,
-        resolving the remaining metrizable combination in Regime~R1.
-  \item \textbf{Section~\ref{sec:open-questions}:} a sharp, honest survey of the
-        $105$ conditional-only combinations and the open questions separating
-        established set-theoretic independence from potential $\ZFC$ constructions.
+        completely metrizable dispersion-free biconnected space under $\CH$ ($1$
+        combination in Regime~R1), together with its structural properties: its
+        gluing core $D$ is a countable dispersion set, and every separable subspace
+        is totally disconnected.
+  \item \textbf{Section~\ref{sec:open-questions}:} the collapsed $21$-row
+        conditional frontier ($11$ $\CH$, $10$ $\ST$, $0$ $\Diam$), the $\ZFC$
+        landmarks that eliminated $\Diam$ altogether, and the four sharp remaining
+        open questions---including a self-contained proof of the \emph{Countable
+        Dispersion Set Theorem} for Polish biconnected spaces.
 \end{itemize}
 \end{summarybox}
 
-\section{Miller's Biconnected Set under $\CH$ and Its $K$-Modification}
+\section{Miller's Biconnected Set and the Two-Limit Attachment under $\CH$}
 \label{sec:miller-biconnected}
 
 Knaster and Kuratowski~\cite{knaster-kuratowski-1921} introduced biconnected spaces
 in 1921 via their celebrated fan (Chapter~12) and immediately asked whether every
 biconnected space must possess a dispersion point. In 1937, Edwin
 Miller~\cite{miller-1932} answered this question in the negative under the continuum
-hypothesis $\CH$ (later strengthened in the plane by M.~E.~Rudin~\cite{rudin-1958-biconnected};
-see also Tzannes~\cite{tzannes-1999-biconnected} for countable $\ZFC$ Hausdorff and
-Urysohn non-strongly-connected examples).
-hypothesis $\CH$ by carving a dense biconnected subset $M$ out of a planar
-indecomposable continuum (specifically, the bucket-handle continuum). Every
-nondegenerate connected subset of $M$ is dense in the ambient continuum---that is,
-$M$ is \emph{widely connected}---which immediately precludes a dispersion point,
-while a transfinite family of planar separating curves destroys every possible
-partition of $M$ into two disjoint nondegenerate connected subsets.
+hypothesis $\CH$ (later strengthened in the plane by M.~E.~Rudin~\cite{rudin-1958-biconnected})
+by carving a dense biconnected subset $M$ out of a planar indecomposable continuum
+(specifically, the bucket-handle continuum). Every nondegenerate connected subset of
+$M$ is dense in the ambient continuum---that is, $M$ is \emph{widely connected}---which
+immediately precludes a dispersion point, while a transfinite family of planar
+separating curves destroys every possible partition of $M$ into two disjoint
+nondegenerate connected subsets.
+
+Whereas every non-metrizable Hausdorff dispersion-free biconnected profile in our
+classification is now realised unconditionally in $\ZFC$ by the Swingle dense-filter
+expansions and ultrafilter punctured-fan bridge trees of Chapter~13, Miller's planar
+set $M$ remains essential for two $\CH$ combinations: the non-completely-metrizable
+dispersion-free biconnected profile in Regime~R1 ($M$ itself) and the sole remaining
+non-metrizable conditional profile in Regime~R3, obtained by replacing one point of
+$M$ with the convergent sequence with two limits.
 
 \subsection{Miller's Biconnected Set}
 \spacelabel{miller-biconnected-set}
@@ -246,690 +250,145 @@ composant of $K$, and $M$ meets every composant in only countably many points---
 contradiction. Hence $M$ is not completely metrizable.
 \end{proof}
 
-\subsection{$K$-Modified Miller Biconnected Set}
-\spacelabel{k-modified-miller-biconnected-set}
+\subsection{Miller Attachment of the Convergent Sequence with Two Limits}
+\label{sec:miller-two-limit-attachment}
+\spacelabel{miller-two-limit-attachment}
 
-Refining the topology of Miller's set by declaring a convergent sequence closed
-drops regularity while retaining functional Hausdorffness, biconnectedness,
-dispersion-freeness, and countable metacompactness.
+Across all of Regime~R3 (non-metrizable dispersion-free biconnected spaces), only a
+\emph{single} combination remains outside $\ZFC$: a $\Tone$, non-Hausdorff,
+\emph{paracompact}, \emph{non-compact}, \emph{non-strongly-connected} dispersion-free
+biconnected space. Under $\CH$, replacing one point $p_0 \in M$ by the compact
+non-Hausdorff two-limit sequence via a uniformly scaled collar topology realises this
+profile cleanly.
 
-\begin{construction}[$K$-Modified Miller Biconnected Set]
-\label{con:k-modified-miller}
-Assume $\CH$, let $M$ be Miller's biconnected set with its Euclidean metric $d$,
-and fix $p_0 \in M \setminus \Delta_0$ and $q_0 \in M \setminus \{p_0\}$ with
-$d_0 = d(p_0, q_0) > 0$. By connectedness of $M$ and the intermediate value theorem
-applied to $z \mapsto d(z, p_0)$, each open annulus
-\[
-  A_n = \Bigl\{z \in M : \frac{d_0}{2n + 4} < d(z, p_0) < \frac{d_0}{2n + 3}\Bigr\}
-  \qquad (n \in \N)
-\]
-is nonempty. Pick $c_n \in A_n$ for each $n \in \N$ and put
-$K = \{c_n : n \in \N\}$, so $c_n \to p_0$ in $M$ and $K$ has empty interior in $M$.
-The \emph{$K$-modified Miller biconnected set} $M_K$ is the set $M$ endowed with the
-finer topology whose open sets are all sets of the form $V \cup (W \setminus K)$
-for $V, W \subseteq M$ open in $M$.
-\end{construction}
-
-\begin{proposition}
-\label{prop:k-modified-miller}
-Under $\CH$, $M_K$ is functionally Hausdorff ($\FH$), biconnected, dispersion-free,
-totally path-disconnected, and countably metacompact, yet not regular (and hence
-not completely regular, normal, paracompact, or metrizable).
-\end{proposition}
-
-\begin{proof}
-Because the topology of $M_K$ refines the metrizable topology of $M$, the identity
-map $\iota : M_K \to M$ is a continuous bijection, so $M_K$ inherits functional
-Hausdorffness (hence $\Ttwo$, $\Ttwohalf$, and non-strong-connectedness).
-
-\emph{Connectedness, biconnectedness, and absence of dispersion points.} If
-$M_K = U_1 \cup U_2$ with $U_i = V_i \cup (W_i \setminus K)$ nonempty and open in
-$M_K$, then $O_i = V_i \cup W_i$ are nonempty open sets covering $M$. Since $M$ is
-connected and $M \setminus K$ is dense in $M$ (as $K$ has empty interior),
-$(O_1 \cap O_2) \setminus K$ is nonempty, and any point in it lies in
-$U_1 \cap U_2$; hence $M_K$ is connected. Because $\iota : M_K \to M$ is a
-continuous bijection and $M$ is biconnected, $M_K$ is biconnected (and hence
-totally path-disconnected and not locally connected). Moreover, for any $p \in M_K$,
-the exact same dense-complement argument on the connected space $M \setminus \{p\}$
-shows that $M_K \setminus \{p\}$ is connected, so $M_K$ has no dispersion point.
-
-\emph{Failure of regularity.} The set $K$ is closed in $M_K$ and misses $p_0$. If
-$M_K$ were regular, there would exist an open neighbourhood $U = V_1 \cup
-(V_2 \setminus K)$ of $p_0$ and a closed neighbourhood $C \supseteq U$ disjoint
-from $K$, with $M_K \setminus C = W_1 \cup (W_2 \setminus K)$. Then
-$p_0 \in V_1 \cup V_2$ and $K \subseteq W_1$. Since $c_n \to p_0$ in $M$, some
-$c_N$ lies in the open set $(V_1 \cup V_2) \cap W_1$ of $M$. Density of
-$M \setminus K$ yields $y \in ((V_1 \cup V_2) \cap W_1) \setminus K \subseteq
-U \cap (M_K \setminus C) = \emptyset$, a contradiction.
-
-\emph{Countable metacompactness.} Because $K \cup \{p_0\}$ is compact and hence
-closed in $M$, the topologies of $M_K$ and $M$ coincide on the open complement
-$M_K \setminus \{p_0\} \cong M \setminus \{p_0\}$, which is metrizable and hence
-countably metacompact. Given any countable open cover $\mathcal{U}$ of $M_K$, pick
-one member $U_0 \in \mathcal{U}$ covering $p_0$ and adjoin a point-finite open
-refinement of $\{U \cap (M_K \setminus \{p_0\}) : U \in \mathcal{U}\}$ on
-$M_K \setminus \{p_0\}$.
-\end{proof}
-
-\section{Unified Separable-Fibre Attachments of Miller's Set}
-\label{sec:miller-attachments}
-
-In Regime~R3 (non-metrizable dispersion-free biconnected spaces), we must realise
-every combination of separation axioms ($\Tone$ through $\Tsix$) and covering
-behaviour ($\mathrm{CM}$ with and without paracompactness). Rather than re-building
-twelve separate ad-hoc spaces, we introduce a single \emph{separable-fibre
-attachment template} that grafts an arbitrary nonempty separable totally
-disconnected fibre space $D$ onto the punctured Miller set $M^\circ = M \setminus \{p_0\}$
-in place of the deleted point $p_0$.
-
-\begin{construction}[Separable-Fibre Miller Attachment $M^\circ \sqcup D$]
-\label{con:miller-attachment-template}
-Assume $\CH$. Let $M$ be Miller's biconnected set with Euclidean metric $d$, fix
-$p_0 \in M \setminus \Delta_0$, put $M^\circ = M \setminus \{p_0\}$, pick
-$q_0 \in M^\circ$, and set $d_0 = d(p_0, q_0) > 0$. For each $j \in \N$, choose a
-centre $c_j$ and radius $r_j > 0$ inside the nonempty open annulus
+\begin{construction}[Miller Attachment of the Convergent Sequence with Two Limits]
+\label{con:miller-two-limit-attachment}
+Assume $\CH$. Let $M$ be Miller's biconnected set with its Euclidean metric $d$, fix
+a point $p_0 \in M \setminus \Delta_0$, put $M^\circ = M \setminus \{p_0\}$, choose
+$q_0 \in M^\circ$, and set $d_0 = d(p_0, q_0) > 0$. By connectedness of $M$ and the
+intermediate value theorem applied to $z \mapsto d(z, p_0)$, each open annulus
 \[
   A_j = \Bigl\{z \in M^\circ : \frac{d_0}{2j + 4} < d(z, p_0) < \frac{d_0}{2j + 3}\Bigr\}
+  \qquad (j \in \N)
 \]
+is nonempty. For each $j \in \N$, choose a centre $c_j \in A_j$ and radius $r_j > 0$
 such that $\cl{B_M(c_j, 2 r_j)} \subseteq A_j$. Note that the closed balls
 $\cl{B_M(c_j, 2 r_j)}$ are pairwise disjoint, form a locally finite family in
 $M^\circ$, and shrink to $p_0$ as $j \to \infty$.
 
-Let $D$ be a nonempty separable, $\Tone$, totally disconnected space with a fixed
-dense sequence $(d_n)_{n \in \N}$, and index the annuli by Cantor pairs
-$\langle n, k \rangle \in \N$. Define the underlying set
+Let $D$ be the \emph{convergent sequence with two limits} (Chapter~8), which is
+countable, compact, $\Tone$, totally disconnected, and not Hausdorff. Fix a dense
+sequence $(d_n)_{n \in \N}$ in $D$ (e.g.\ an enumeration of $D$), and index the
+annuli by Cantor pairs $\langle n, k \rangle \in \N$. The \emph{Miller attachment of
+the convergent sequence with two limits} is the disjoint union
 \[
-  X(D) = M^\circ \sqcup D.
+  X = M^\circ \sqcup D,
 \]
-We consider two closely related collar topologies on $X(D)$, in both of which a
-subset $W \subseteq X(D)$ is open if and only if $W \cap M^\circ$ is open in
-$M^\circ$ and every $x \in W \cap D$ admits an open neighbourhood $U \subseteq D$,
-a radius $\varepsilon > 0$, and a collar scale such that the corresponding collar
-lies in $W$:
-\begin{enumerate}
-  \item \emph{Function-scaled collar:} for $s : \N^2 \to (0, 1]$,
-        \[
-          C(U, \varepsilon, s) = U \cup
-          \bigcup_{\substack{n, k \in \N \\ d_n \in U \\ d(c_{\langle n, k \rangle}, p_0) < \varepsilon}}
-          B_M\bigl(c_{\langle n, k \rangle},\, s(n, k)\, r_{\langle n, k \rangle}\bigr).
-        \]
-  \item \emph{Uniformly scaled collar:} for a constant scale $s \in (0, 1]$,
-        \[
-          C_{\mathrm{unif}}(U, \varepsilon, s) = U \cup
-          \bigcup_{\substack{n, k \in \N \\ d_n \in U}}
-          \Bigl(B_M(p_0, \varepsilon) \cap B_M\bigl(c_{\langle n, k \rangle},\, s\, r_{\langle n, k \rangle}\bigr)\Bigr).
-        \]
-\end{enumerate}
-In both variants, pairwise disjointness of the annuli $A_j$ and shrinkage to $p_0$
-ensure closure under finite intersections and arbitrary unions, making $M^\circ$ an
-open dense metrizable subspace and $D$ a closed embedded subspace of $X(D)$.
+where a subset $W \subseteq X$ is declared open if and only if $W \cap M^\circ$ is
+open in $M^\circ$ and every $x \in W \cap D$ admits an open neighbourhood
+$U \subseteq D$ and real numbers $\varepsilon > 0$ and $0 < s \le 1$ such that the
+uniformly scaled collar
+\[
+  C(U, \varepsilon, s) = U \cup
+  \bigcup_{\substack{n, k \in \N \\ d_n \in U}}
+  \Bigl(B_M(p_0, \varepsilon) \cap B_M\bigl(c_{\langle n, k \rangle},\, s\, r_{\langle n, k \rangle}\bigr)\Bigr)
+\]
+is contained in $W$.
 \end{construction}
 
-Note that every uniform collar $C_{\mathrm{unif}}(U, \varepsilon, s)$ is open in
-both topologies, and shrinking $\varepsilon$ or $s$ by a factor of $\frac{1}{2}$
-controls closures cleanly in $M^\circ$ because the ball family is locally finite
-away from $p_0$.
+Because $C(U_1, \varepsilon_1, s_1) \cap C(U_2, \varepsilon_2, s_2) =
+C(U_1 \cap U_2, \min(\varepsilon_1, \varepsilon_2), \min(s_1, s_2))$ (by pairwise
+disjointness of the annuli $A_j$), these sets define a topology on $X$ in which
+$M^\circ$ is an open dense metrizable subspace and $D$ is a closed embedded subspace.
 
-\begin{theorem}[Master Transfer Theorem for Miller Attachments]
-\label{thm:miller-attachment-master}
-Under $\CH$, let $D$ be a nonempty separable, $\Tone$, totally disconnected space,
-and let $X = X(D) = M^\circ \sqcup D$ carry either the function-scaled or uniformly
-scaled collar topology of Construction~\ref{con:miller-attachment-template}. Then:
-\begin{enumerate}
-  \item \emph{(Biconnectedness and dispersion-freeness.)} $X$ is connected,
-        biconnected, totally path-disconnected, not locally connected, not strongly
-        connected, and has no dispersion point.
-  \item \emph{(Closed embedding and failure transfer.)} $D$ embeds as a closed
-        subspace of $X$; consequently, $X$ fails every closed-hereditary property
-        that $D$ fails ($\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$,
-        $\Tfour$, $\Tfive$, $\Tsix$, $\mathrm{CM}$, paracompactness, and
-        metrizability).
-  \item \emph{(Positive separation transfer.)} Every separation axiom in the list
-        $\{\Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix\}$
-        that holds in $D$ also holds in $X$.
-  \item \emph{(Covering transfer.)}
-        \begin{enumerate}
-          \item[(a)] If $D$ is countably metacompact, then $X$ is countably
-                     metacompact.
-          \item[(b)] If $D$ is compact (in the uniformly scaled topology) or
-                     regular and Lindel\"of (in either topology), then $X$ is
-                     paracompact.
-        \end{enumerate}
-\end{enumerate}
-\end{theorem}
+\begin{proposition}[Properties of the Miller Two-Limit Attachment]
+\label{prop:miller-two-limit-attachment}
+Under $\CH$, the Miller attachment $X = M^\circ \sqcup D$ of the convergent sequence
+with two limits is $\Tone$, connected, biconnected, dispersion-free, totally
+path-disconnected, countably metacompact, and paracompact, yet not Hausdorff
+($\neg\Ttwo$), not strongly connected, not locally connected, not compact, and not
+metrizable.
+\end{proposition}
 
 \begin{proof}
-\emph{Part~(1).} By Theorem~\ref{thm:miller-biconnected}(1), $M^\circ = M \setminus \{p_0\}$
-is connected. Every nonempty collar $C(U, \varepsilon, s)$ or
-$C_{\mathrm{unif}}(U, \varepsilon, s)$ meets $M^\circ$ because $(d_n)$ is dense in
-$D$ (giving $n$ with $d_n \in U$) and $d(c_{\langle n, k \rangle}, p_0) \to 0$ as
-$k \to \infty$. Thus $M^\circ$ is a dense connected subset of $X$, so $X$ is
-connected.
+\emph{Separation.} Because $D$ embeds as a closed subspace of $X$ and is not
+Hausdorff, $X$ is not Hausdorff (hence not regular, normal, or metrizable). Every
+singleton $\{z\}$ ($z \in M^\circ$) is closed in $X$ because its complement contains
+the collar $C(D, d(z, p_0)/2, 1)$ together with $M^\circ \setminus \{z\}$, and every
+singleton $\{x\}$ ($x \in D$) is closed in $D$ and hence closed in $X$. Thus $X$ is
+$\Tone$.
+
+\emph{Connectedness, biconnectedness, and dispersion-freeness.} By
+Theorem~\ref{thm:miller-biconnected}(1), $M^\circ = M \setminus \{p_0\}$ is
+connected. Every nonempty collar $C(U, \varepsilon, s)$ meets $M^\circ$ because
+$(d_n)$ is dense in $D$ (giving $n$ with $d_n \in U$) and
+$d(c_{\langle n, k \rangle}, p_0) \to 0$ as $k \to \infty$. Thus $M^\circ$ is dense
+in $X$, so $X$ is connected.
 
 Define the collapse map $\pi : X \to M$ by $\pi(z) = z$ for $z \in M^\circ$ and
-$\pi(x) = p_0$ for $x \in D$. Because $d(z, p_0) < \frac{3}{2} d(c_j, p_0)$ for all
-$z \in A_j$, the collar $C(D, \delta / 2, 1)$ (or $C_{\mathrm{unif}}(D, \delta, 1)$)
-maps into $B_M(p_0, \delta)$, so $\pi$ is continuous. Since $M$ is nontrivial and
-metrizable, composing $\pi$ with a non-constant continuous function $M \to \R$ shows
-that $X$ is not strongly connected. Every fibre of $\pi$ is either a singleton in
-$M^\circ$ or the totally disconnected space $D$. Now suppose $A, B \subseteq X$ are
-disjoint nondegenerate connected subsets. Since $\pi$ has totally disconnected
-fibres, $\pi(A)$ and $\pi(B)$ are nondegenerate connected subsets of $M$; since
-$\pi$ is injective on $M^\circ$, $\pi(A) \cap \pi(B) \subseteq \{p_0\}$. This
-contradicts Theorem~\ref{thm:miller-biconnected}(2) (indeed, even more directly,
-since $p_0 \notin \Delta_0$, $\pi(A) \cap \pi(B) \cap \Delta_0 = \emptyset$, so one
-of $\pi(A) \cap \Delta_0$ or $\Delta_0 \setminus \pi(A)$ is a good trace
-$\delta_\alpha$ whose separating curve trace $S_\alpha \subseteq \delta_\alpha$
-misses one of $\pi(A)$ or $\pi(B)$, contradicting wide connectedness of $M$).
-Hence $X$ is biconnected.
-
+$\pi(x) = p_0$ for $x \in D$. For any $\delta > 0$, the collar
+$C(D, \delta, 1)$ maps into $B_M(p_0, \delta)$, so $\pi$ is continuous and
+surjective. Composing $\pi$ with a non-constant continuous real-valued function on
+the nontrivial metrizable space $M$ shows that $X$ is not strongly connected.
+Because $M$ is not completely metrizable (Theorem~\ref{thm:miller-biconnected}), $M$
+is not compact, so $X$ cannot be compact either. Every fibre of $\pi$ is either a
+singleton in $M^\circ$ or the totally disconnected space $D$. If $A, B \subseteq X$
+were disjoint nondegenerate connected subsets, then $\pi(A)$ and $\pi(B)$ would be
+nondegenerate connected subsets of $M$ with $\pi(A) \cap \pi(B) \subseteq \{p_0\}$,
+contradicting Theorem~\ref{thm:miller-biconnected}(2). Hence $X$ is biconnected.
 For any $p \in X$, the set $M \setminus \{p_0, \pi(p)\}$ is a nondegenerate
 connected subset of $M^\circ \setminus \{p\} \subseteq X \setminus \{p\}$ by
-Theorem~\ref{thm:miller-biconnected}(1), so $X \setminus \{p\}$ is not totally
-disconnected; thus $X$ has no dispersion point. Being nontrivial, $\Tone$,
-biconnected, and not strongly connected, $X$ is totally path-disconnected and not
-locally connected.
+Theorem~\ref{thm:miller-biconnected}(1), so $X$ has no dispersion point. Being
+nontrivial, $\Tone$, biconnected, and not strongly connected, $X$ is totally
+path-disconnected and not locally connected.
 
-\emph{Part~(2).} Immediate since $M^\circ$ is open in $X$ and the trace of any
-collar $C(U, \varepsilon, s)$ or $C_{\mathrm{unif}}(U, \varepsilon, s)$ on $D$ is
-precisely $U$.
+\emph{Paracompactness (and countable metacompactness).} We first verify that for
+every $\varepsilon > 0$ and $0 < s \le 1$,
+\[
+  \cl{C(D, \varepsilon / 2, s / 2)} \subseteq C(D, \varepsilon, s).
+\]
+Indeed, every point of $D$ already lies in $C(D, \varepsilon, s)$. Take
+$z \in M^\circ \cap \cl{C(D, \varepsilon / 2, s / 2)}$ and set
+$\delta = d(z, p_0) > 0$. Choose $N \in \N$ such that
+$\frac{d_0}{2j + 3} < \delta / 2$ for all $j \ge N$. By the triangle inequality,
+every $w \in B_M(z, \delta / 2) \cap M^\circ$ satisfies $d(w, p_0) > \delta / 2$ and
+thus avoids $A_j$ for all $j \ge N$. Consequently $B_M(z, \delta / 2) \cap M^\circ$
+meets $C(D, \varepsilon / 2, s / 2)$ inside the finite union over
+$j = \langle n, k \rangle < N$ of the sets
+$B_M(p_0, \varepsilon / 2) \cap B_M(c_j, \frac{s}{2} r_j)$. Hence $z$ belongs to the
+closure in $M$ of one of those sets, giving $d(z, p_0) \le \varepsilon / 2 < \varepsilon$
+and $d(z, c_j) \le \frac{s}{2} r_j < s r_j$, so $z \in C(D, \varepsilon, s)$.
 
-\emph{Part~(3).} Every point $z \in M^\circ$ has a neighbourhood base of metric
-balls whose closures in $X$ lie inside $M^\circ$ (for $\delta < d(z, p_0)/2$,
-$B_M(z, \delta)$ is disjoint from $C(D, \delta / 2, 1)$). Moreover, for any open
-$V \subseteq D$, $\varepsilon > 0$, and scale $s$, the closure in $X$ of the
-half-collar $C(V, \varepsilon / 2, s / 2)$ (or $C_{\mathrm{unif}}(V, \varepsilon / 2, s / 2)$)
-meets $D$ inside $\cl{V}^D$ and meets $M^\circ$ inside the union of the closed
-balls $\cl{B_M(c_{\langle n, k \rangle}, \frac{1}{2} s\, r_{\langle n, k \rangle})}$
-over $d_n \in V$ (by local finiteness of the annuli in $M^\circ$). From these two
-facts:
-\begin{itemize}
-  \item $\Tone$, $\Ttwo$, $\Ttwohalf$, and $\Tthree$ transfer directly from $D$ by
-        separating points/closed sets in $D$ by open sets (with disjoint closures
-        for $\Ttwohalf$ and $\Tthree$) and passing to half-collars, while points of
-        $M^\circ$ are separated from $D$ by metric balls and small collars around
-        $D$.
-  \item For $\FH$ and $\Tthreehalf$: any continuous $f : D \to \I$ extends to a
-        continuous $\tilde{f} : X \to \I$ by defining a radial bump on each ball
-        $B_M(c_{\langle n, k \rangle}, r_{\langle n, k \rangle})$ equal to
-        $f(d_n)$ at the centre $c_{\langle n, k \rangle}$ and tapering linearly to
-        $0$ on the boundary of the ball (and $0$ outside the balls); combined with
-        continuous functions on $M^\circ$ vanishing on a collar of $D$ (via $\pi$),
-        this transfers both $\FH$ and $\Tthreehalf$.
-  \item For $\Tfour$ and $\Tfive$: given disjoint closed (or separated) sets
-        $A, B \subseteq X$, separate $A \cap D$ and $B \cap D$ in $D$ by disjoint
-        open sets $U_0, V_0 \subseteq D$. Covering each $x \in A \cap D$ by a
-        half-collar inside $C(U_0, \varepsilon_x, s_x)$ whose full collar misses
-        $\cl{B}$ (and symmetrically for $B \cap D$ inside $V_0$) produces disjoint
-        open neighbourhoods $O_A \supseteq A \cap D$ and $O_B \supseteq B \cap D$
-        whose closures in $M^\circ$ miss $B \cap M^\circ$ and $A \cap M^\circ$
-        respectively (by local finiteness of the annuli in $M^\circ$). Separating
-        $A \cap M^\circ$ and $B \cap M^\circ$ in the metrizable space $M^\circ$ by
-        disjoint open sets $P, Q \subseteq M^\circ$ and forming
-        $O_A \cup (P \setminus \cl{O_B})$ and $O_B \cup (Q \setminus \cl{O_A})$
-        separates $A$ and $B$ in $X$.
-  \item For $\Tsix$: if $D$ is $\Tsix$ and $F \subseteq X$ is closed, write
-        $F \cap D = \bigcap_{m \in \N} U_m$ ($U_m$ open in $D$) and
-        $F \cap M^\circ = \bigcap_{m \in \N} O_m$ ($O_m$ open in $M^\circ$ with
-        $O_m$ decreasing); then
-        $F = \bigcap_{m \in \N} \bigl(C(U_m, \frac{1}{m + 1}, 1) \cup O_m\bigr)$
-        (and identically with $C_{\mathrm{unif}}$) is a $G_\delta$ set in $X$,
-        because every $z \in M^\circ \setminus F$ misses $C(U_m, \frac{1}{m+1}, 1)$
-        once $\frac{3}{2(m + 1)} < d(z, p_0)$ and misses some $O_m$.
-\end{itemize}
+Now let $\mathcal{U}$ be any open cover of $X$. Because $D$ is compact, a finite
+subfamily $\mathcal{F} \subseteq \mathcal{U}$ has union $W = \bigcup \mathcal{F}$
+containing $D$. For each $x \in D$, pick an open neighbourhood $V_x \subseteq D$,
+$\varepsilon_x > 0$, and $0 < s_x \le 1$ with $C(V_x, \varepsilon_x, s_x) \subseteq W$.
+By compactness of $D$, finitely many sets $V_{x_1}, \dots, V_{x_m}$ cover $D$. Put
+$\varepsilon = \min_i \varepsilon_{x_i} > 0$ and $s = \min_i s_{x_i} \in (0, 1]$;
+then $G_2 = C(D, \varepsilon, s) \subseteq W$. Setting
+$G_1 = C(D, \varepsilon / 2, s / 2)$, the shrinking claim yields
+$D \subseteq G_1 \subseteq \cl{G_1} \subseteq G_2 \subseteq W$.
 
-\emph{Part~(4).} For~(a), let $\mathcal{U}$ be a countable open cover of $X$. Take
-a point-finite open refinement $\mathcal{V}_D$ of $\{U \cap D : U \in \mathcal{U}\}$
-covering $D$. For each $V \in \mathcal{V}_D$, pick $U_V \in \mathcal{U}$ with
-$V \subseteq U_V$, and cover each $x \in V$ by a collar inside $U_V$ whose base
-lies in $V$; taking the union over $x \in V$ gives an open set $G_V \subseteq U_V$
-with $G_V \cap D = V$ such that any $z \in M^\circ \cap G_V$ lies in the unique
-annulus $A_{\langle n, k \rangle}$ containing $z$ and satisfies $d_n \in V$. Hence
-$\{G_V : V \in \mathcal{V}_D\}$ is point-finite in $X$. Adjoining a point-finite
-open refinement of $\{U \cap M^\circ : U \in \mathcal{U}\}$ in the metrizable open
-subspace $M^\circ$ yields a point-finite open refinement of $\mathcal{U}$.
-
-For~(b), if $D$ is regular and Lindel\"of, then $X$ is regular (by Part~(3)) and
-Lindel\"of (as the union of the second-countable subspace $M^\circ$ and the
-Lindel\"of subspace $D$), hence paracompact. If $D$ is compact (not necessarily
-regular) in the uniformly scaled topology, cover $D$ by finitely many
-$U_1, \dots, U_m \in \mathcal{U}$ with union $W$; compactness of $D$ yields a
-single uniform collar $G_2 = C_{\mathrm{unif}}(D, \varepsilon, s) \subseteq W$ and
-a half-collar $G_1 = C_{\mathrm{unif}}(D, \varepsilon / 2, s / 2)$ with
-$\cl{G_1} \subseteq G_2$. Refining the open cover
-$\{M^\circ \cap G_2\} \cup \{U \cap (M^\circ \setminus \cl{G_1}) : U \in \mathcal{U}\}$
-of the metrizable space $M^\circ$ by a locally finite open refinement $\mathcal{R}$
-and keeping $\mathcal{R}' = \{R \in \mathcal{R} : R \subseteq M^\circ \setminus \cl{G_1}\}$
-gives the locally finite open refinement
-$\{U_i \cap G_2 : 1 \le i \le m\} \cup \mathcal{R}'$ of $\mathcal{U}$.
+The open sets $O_1 = M^\circ \setminus \cl{G_1}$ and $O_2 = M^\circ \cap G_2$ cover
+the metrizable space $M^\circ$, so the open cover
+$\mathcal{C} = \{O_2\} \cup \{U \cap O_1 : U \in \mathcal{U}\}$ of $M^\circ$ admits
+a locally finite open refinement $\mathcal{R}$ in $M^\circ$ (by Stone's theorem).
+Let $\mathcal{R}' = \{R \in \mathcal{R} : R \subseteq O_1 \text{ and } (\exists U
+\in \mathcal{U})\, R \subseteq U\}$, and define
+\[
+  \mathcal{V} = \{U \cap G_2 : U \in \mathcal{F}\} \cup \mathcal{R}'.
+\]
+Every member of $\mathcal{V}$ is open in $X$ and contained in a member of
+$\mathcal{U}$. Points in $G_2 \subseteq \bigcup \mathcal{F}$ are covered by
+$\{U \cap G_2 : U \in \mathcal{F}\}$; any $x \notin G_2$ lies in
+$M^\circ \setminus O_2$, so any $R \in \mathcal{R}$ covering $x$ cannot lie in $O_2$
+and must therefore belong to $\mathcal{R}'$. Finally, $\mathcal{V}$ is locally
+finite: $\{U \cap G_2 : U \in \mathcal{F}\}$ is finite, every $x \in D$ has the open
+neighbourhood $G_1$ disjoint from every $R \in \mathcal{R}'$ (since
+$R \subseteq M^\circ \setminus \cl{G_1}$), and every $z \in M^\circ$ has an open
+neighbourhood in $M^\circ$ meeting only finitely many members of $\mathcal{R}$. Thus
+$X$ is paracompact (and hence countably metacompact).
 \end{proof}
-
-\subsection{Instantiation of the Thirteen Miller Attachment Spaces}
-\label{sec:miller-attachment-catalogue}
-
-Table~\ref{tab:miller-attachments} summarises all $13$ separable-fibre Miller
-attachments in ascending order of separation strength, followed by brief notes on
-each fibre $D$ that place the space labels. All $13$ spaces are nontrivial,
-connected, biconnected, dispersion-free, totally path-disconnected, not locally
-connected, not strongly connected, countably metacompact, and non-metrizable.
-
-\begin{table}[htbp]
-\centering
-\caption{The $13$ separable-fibre Miller attachment spaces $X(D) = M^\circ \sqcup D$.}
-\label{tab:miller-attachments}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llllcc@{}}
-\toprule
-Space & Axiom & Fibre $D$ & Max sep. & Par & Status \\
-\midrule
-Two-limit attachment & $\CH$ & Two-limit sequence & $\Tone$ & Yes & Active \\
-Two-limit + $\Psi$ attachment & $\CH$ & Two-limit seq.\ $\oplus$ MAD $\Psi$ & $\Tone$ & No & Superseded ($\ZFC$) \\
-Arens square attachment & $\CH$ & Arens square & $\Ttwo$ & No & Active \\
-Scott--Arens attachment & $\CH$ & Scott's modified Arens square & $\Ttwohalf$ & No & Active \\
-Rat.\ Niemytzki corkscrew att. & $\CH$ & Rational Niemytzki corkscrew & $\Tthree$ & No & Active \\
-Del.\ rat.\ Niemytzki cork.\ att. & $\CH$ & Deleted rat.\ Niemytzki corkscrew & $\FH, \Tthree$ & No & Active \\
-MAD $\Psi$ attachment & $\CH$ & Mr\'owka--Isbell MAD $\Psi$-space & $\Tthreehalf$ & No & Active \\
-Franklin--Rajagopalan pow.\ att. & $\CH$ & Franklin--Rajagopalan power & $\Tfour$ & No & Active \\
-$\beta\N$ attachment & $\CH$ & Stone--{\v{C}}ech $\beta\N$ & $\Tfour$ & Yes & Active \\
-Diamond scattered sum att. & $\Diam$ & $(Y \cup \{\infty\}) \oplus Y$ & $\Tfive$ & No & Active \\
-Diamond scattered compact.\ att. & $\Diam$ & One-point compact.\ $Y \cup \{\infty\}$ & $\Tfive$ & Yes & Active \\
-Todor\v{c}evi\'c strong S att. & $\CH$ & Todor\v{c}evi\'c strong S-space & $\Tsix$ & No & Active \\
-Arens--Fort attachment & $\CH$ & Arens--Fort space & $\Tsix$ & Yes & Active \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{enumerate}
-  \item \textbf{Miller attachment of the convergent sequence with two limits}
-        \spacelabel{miller-two-limit-attachment} ($\CH$, uniform collar).
-        Take $D$ to be the convergent sequence with two limits (Chapter~8), which
-        is countable, compact, $\Tone$, totally disconnected, and not $\Ttwo$. By
-        Theorem~\ref{thm:miller-attachment-master}, $X(D)$ is $\Tone$, $\neg\Ttwo$,
-        biconnected, dispersion-free, countably metacompact, and \emph{paracompact}.
-
-  \item \textbf{Miller attachment of the two-limit sequence and Mr\'owka--Isbell
-        space} \spacelabel{miller-two-limit-mad-psi} ($\CH$, uniform collar).
-        Take $D = T \sqcup \Psi$, the disjoint sum of the two-limit sequence and
-        the Mr\'owka--Isbell MAD $\Psi$-space~\cite{mrowka-1954} (Chapter~8). Then
-        $D$ is separable, $\Tone$, totally disconnected, countably metacompact,
-        not $\Ttwo$, and not paracompact (as $\Psi$ is not normal, hence not
-        paracompact). Thus $X(D)$ realises $\Tone \wedge \neg\Ttwo \wedge
-        \mathrm{Bic} \wedge \neg\mathrm{DP} \wedge \mathrm{CM} \wedge
-        \neg\mathrm{Par}$. \emph{Note:} this combination is now realised
-        unconditionally in $\ZFC$ by the ultrafilter attachment onto the punctured
-        Knaster--Kuratowski fan with a point remainder (Chapter~13); the Miller
-        attachment is retained in the conditional catalogue as a natural member of
-        this family.
-
-  \item \textbf{Miller attachment of the Arens square}
-        \spacelabel{miller-arens-square-attachment} ($\CH$, function-scaled collar).
-        Take $D$ to be the Arens square~\cite[Example~80]{steen-seebach-2e}, which
-        is countable, $\Ttwo$, totally disconnected, and not Urysohn. By
-        Theorem~\ref{thm:miller-attachment-master}, $X(D)$ is $\Ttwo$,
-        $\neg\Ttwohalf$, $\mathrm{CM}$, and not paracompact (a paracompact $\Ttwo$
-        space is normal).
-
-  \item \textbf{Miller attachment of Scott's modified Arens square}
-        \spacelabel{miller-scott-arens-attachment} ($\CH$, function-scaled collar).
-        Take $D$ to be Scott's modified Arens square (Chapter~8), which is
-        countable, Urysohn ($\Ttwohalf$), totally disconnected, not $\FH$, and not
-        $\Tthree$. Thus $X(D)$ is $\Ttwohalf$, $\neg\FH$, $\neg\Tthree$,
-        $\mathrm{CM}$, and non-paracompact.
-
-  \item \textbf{Miller attachment of the rational Niemytzki corkscrew}
-        \spacelabel{miller-rational-niemytzki-corkscrew-attachment} ($\CH$,
-        function-scaled collar).
-        Let $P$ be the subspace of the Niemytzki plane (Chapter~8) consisting of
-        the real axis $\R \times \{0\}$ together with all rational points
-        $\Q \times (\Q \cap (0, \infty))$ in the upper half-plane, and fix a
-        Bernstein subset $B \subseteq \R$~\cite{bernstein-1908} with
-        $H = B \times \{0\}$ and $K = (\R \setminus B) \times \{0\}$. Form the
-        double Jones corkscrew $D = C(P, H, K)$ on $\Z \times P$ with ideal ends
-        $a^-$ and $a^+$ (identifying $(2k, h) \sim (2k+1, h)$ for $h \in H$ and
-        $(2k-1, w) \sim (2k, w)$ for $w \in K$). Then $D$ is separable, $\Ttwo$,
-        $\Tthree$, totally disconnected, and $\mathrm{CM}$, while every continuous
-        real function takes equal values at $a^-$ and $a^+$. Thus $X(D)$ is
-        $\Tthree$, $\neg\FH$, $\mathrm{CM}$, and non-paracompact.
-
-  \item \textbf{Miller attachment of the deleted rational Niemytzki corkscrew}
-        \spacelabel{miller-deleted-rational-niemytzki-corkscrew-attachment} ($\CH$,
-        function-scaled collar).
-        Take $D = C(P, H, K) \setminus \{a^-\}$ from the previous item. Deleting
-        $a^-$ makes $D$ functionally Hausdorff ($\FH$) while leaving it regular,
-        separable, totally disconnected, $\mathrm{CM}$, and not completely regular
-        ($\neg\Tthreehalf$). Thus $X(D)$ is $\FH \wedge \Tthree \wedge
-        \neg\Tthreehalf \wedge \mathrm{CM}$.
-
-  \item \textbf{Miller attachment of the MAD $\Psi$-space}
-        \spacelabel{miller-mad-psi-attachment} ($\CH$, function-scaled collar).
-        Take $D$ to be the Mr\'owka--Isbell MAD $\Psi$-space (Chapter~8), which is
-        separable, $\Ttwo$, zero-dimensional (hence $\Tthreehalf$ and totally
-        disconnected), $\mathrm{CM}$, and not normal. Thus $X(D)$ is $\Tthreehalf$,
-        $\neg\Tfour$, $\mathrm{CM}$, and non-paracompact.
-
-  \item \textbf{Miller attachment of the countable power of the
-        Franklin--Rajagopalan space}
-        \spacelabel{miller-franklin-power-attachment} ($\CH$, function-scaled
-        collar).
-        Take $D$ to be the countable power of the Franklin--Rajagopalan space~\cite{franklin-rajagopalan-1971},
-        which is separable, $\Ttwo$, sequentially compact (hence $\mathrm{CM}$),
-        totally disconnected, normal ($\Tfour$), not completely normal
-        ($\neg\Tfive$), and not paracompact. Thus $X(D)$ is $\Tfour$, $\neg\Tfive$,
-        $\mathrm{CM}$, and non-paracompact.
-
-  \item \textbf{Miller attachment of $\beta\N$}
-        \spacelabel{miller-stone-cech-naturals-attachment} ($\CH$, uniform collar).
-        Take $D = \beta\N$, the Stone--{\v{C}}ech compactification of $\N$, which is
-        compact, $\Ttwo$, separable, totally disconnected, normal ($\Tfour$), and
-        not completely normal ($\neg\Tfive$, since $\beta\N \setminus \{p\}$ is not
-        normal for a point $p \in \beta\N \setminus \N$; see
-        \cite{van-mill-1986-puncture}). By Theorem~\ref{thm:miller-attachment-master},
-        $X(\beta\N)$ is $\Tfour$, $\neg\Tfive$, and \emph{paracompact}.
-
-  \item \textbf{Miller attachment of the diamond scattered sum}
-        \spacelabel{miller-diamond-sum-attachment} ($\Diam$, uniform collar).
-        Let $Y$ be the locally compact, Hausdorff, zero-dimensional, scattered,
-        perfectly normal, non-compact base space over $\I$ constructed under $\Diam$
-        in Construction~\ref{con:diamond-scattered-base}. Notice that $Y$ is
-        \emph{separable}: a stationary set of limit ordinals $\gamma_0$ satisfies
-        $A_{\gamma_0} = Y_{<\gamma_0}$ with $\{r(\xi) : \xi < \gamma_0\}$ dense in
-        $\I$, and transfinite persistence (Theorem~\ref{thm:diamond-scattered-base}(3)
-        applied to $F = \cl{Y_{<\gamma_0}}$) forces $Y_{<\gamma_0}$ to be dense in
-        $Y$. Let $K = Y \cup \{\infty\}$ be the one-point compactification of $Y$;
-        then $K$ is compact, $\Ttwo$, separable, totally disconnected, completely
-        normal ($\Tfive$, since every open subset of $K$ either lies in the $\Tsix$
-        space $Y$ or has compact complement in $Y$, hence is normal), yet
-        $\{\infty\}$ is not $G_\delta$ (as $Y$ is not $\sigma$-compact, every
-        countable closed subset being compact), so $K$ is not $\Tsix$. Moreover, $Y$
-        is not paracompact (as a locally compact non-$\sigma$-compact space in
-        which every countable closed subset is compact, or directly because it is
-        countably compact and non-compact). Set $D = K \sqcup Y$; then $D$ is
-        separable, $\Ttwo$, totally disconnected, $\Tfive$, $\neg\Tsix$,
-        $\mathrm{CM}$, and non-paracompact. Hence $X(D)$ realises $\Tfive \wedge
-        \neg\Tsix \wedge \mathrm{CM} \wedge \neg\mathrm{Par}$.
-
-  \item \textbf{Miller attachment of the diamond scattered compactification}
-        \spacelabel{miller-diamond-compact-attachment} ($\Diam$, function-scaled
-        collar).
-        Take $D = K = Y \cup \{\infty\}$ alone from the previous item. Since $K$ is
-        compact, $\Ttwo$, separable, totally disconnected, $\Tfive$, and
-        $\neg\Tsix$, Theorem~\ref{thm:miller-attachment-master} makes $X(K)$ a
-        \emph{paracompact}, $\Tfive$, $\neg\Tsix$, biconnected, dispersion-free
-        space.
-
-  \item \textbf{Miller attachment of Todor\v{c}evi\'c's strong S-space}
-        \spacelabel{miller-todorcevic-strong-s-attachment} ($\CH$, uniform collar).
-        Under $\CH$ (in fact under $\mathfrak{b} = \aleph_1$),
-        Todor\v{c}evi\'c~\cite[Chapter~2, Theorems~2.4--2.5]{todorcevic-1989-partition}
-        constructs a \emph{strong S-space} $D$: a separable, $\Ttwo$,
-        zero-dimensional, perfectly normal ($\Tsix$), non-Lindel\"of (hence
-        non-paracompact) space. By Theorem~\ref{thm:miller-attachment-master},
-        $X(D)$ is $\Tsix$, $\mathrm{CM}$, biconnected, dispersion-free, and
-        \emph{not paracompact}.
-
-  \item \textbf{Miller attachment of the Arens--Fort space}
-        \spacelabel{miller-arens-fort-attachment} ($\CH$, function-scaled collar).
-        Take $D$ to be the Arens--Fort space~\cite[Example~26]{steen-seebach-2e},
-        which is countable, $\Ttwo$, zero-dimensional, $\Tsix$ (as a countable
-        regular space), paracompact, and not first countable at its non-isolated
-        point (hence not metrizable). By Theorem~\ref{thm:miller-attachment-master},
-        $X(D)$ is $\Tsix$, \emph{paracompact}, biconnected, dispersion-free, and
-        \emph{not metrizable}.
-\end{enumerate}
-
-\section{Unified Miller--Nyikos Cone Blow-Ups under $\Diam$}
-\label{sec:miller-nyikos-blowups}
-
-To realise the \emph{non-countably-metacompact} dispersion-free biconnected
-combinations across the full separation ladder ($\Tone$ through $\Tfive$), we
-replace the collar attachment of Section~\ref{sec:miller-attachments} by a clean
-geometric \emph{cone blow-up} inside the product $M \times \UCone{D}$, feeding in
-Nyikos's hereditarily normal Dowker space $N$ (Construction~\ref{con:nyikos-dowker})
-together with an auxiliary separable fibre carrying the desired separation failure.
-The advantage of the cone blow-up over the collar topology is that it sits directly
-inside the product $M \times \UCone{D}$, making regularity, complete regularity,
-normality, and complete normality transfer cleanly from the fibre $D$.
-
-\begin{construction}[Miller Cone Blow-Up $X(D)$]
-\label{con:miller-cone-blowup-template}
-Assume $\Diam$ (which implies $\CH$ by Proposition~\ref{prop:axiom-relations}). Let
-$M$ be Miller's biconnected set with its Euclidean metric $d$, and fix a point
-$p \in M$. Let $D$ be a nonempty separable, $\Tone$, totally disconnected space
-with a dense sequence $(q_m)_{m \in \N}$, and let
-$\UCone{D} = \{a\} \sqcup (D \times (0, 1])$ be the uniform-height cone over $D$
-(Chapter~6), where $D \times (0, 1]$ is open with the product topology and basic
-neighbourhoods of the apex $a$ are $\{a\} \cup (D \times (0, \varepsilon))$ for
-$\varepsilon > 0$.
-
-Fix a sequence $(v_k)_{k \in \N}$ of natural numbers taking every value infinitely
-often (e.g.\ the first coordinate of the Cantor unpairing of $k$). For each
-$k \in \N$, define the continuous tent function $h_k : \R \to \I$ supported on
-$[\frac{1}{k + 2}, \frac{1}{k + 1}]$, rising linearly from $0$ at $\frac{1}{k + 2}$
-to $1$ at the midpoint $\frac{1}{2}(\frac{1}{k + 2} + \frac{1}{k + 1})$ and falling
-linearly back to $0$ at $\frac{1}{k + 1}$. Define $\gamma : (0, \infty) \to \UCone{D}$
-by
-\[
-  \gamma(t) = \begin{cases}
-    (q_{v_k}, h_k(t)) & \text{if } \frac{1}{k + 2} < t < \frac{1}{k + 1},\\
-    a                 & \text{if } t = \frac{1}{k + 1} \text{ or } t \ge 1.
-  \end{cases}
-\]
-Because $h_k$ vanishes at the endpoints and neighbourhoods of $a$ in $\UCone{D}$
-are uniform height strips, $\gamma$ is continuous on $(0, \infty)$. Put
-$g(x) = \gamma(d(x, p))$ for $x \in M \setminus \{p\}$. The \emph{Miller cone
-blow-up} of $D$ is the subspace
-\[
-  X(D) = \Gamma \cup \bigl(\{p\} \times (D \times \{1\})\bigr)
-  \subseteq M \times \UCone{D},
-\]
-where $\Gamma = \{(x, g(x)) : x \in M \setminus \{p\}\}$.
-\end{construction}
-
-\begin{theorem}[Master Transfer Theorem for Miller Cone Blow-Ups]
-\label{thm:miller-cone-blowup-master}
-Under $\Diam$, let $D$ be a nonempty separable, $\Tone$, totally disconnected space,
-and let $X(D)$ be the Miller cone blow-up of
-Construction~\ref{con:miller-cone-blowup-template}. Then:
-\begin{enumerate}
-  \item The map $d \mapsto (p, (d, 1))$ embeds $D$ as a closed subspace of $X(D)$,
-        while $x \mapsto (x, g(x))$ embeds $M \setminus \{p\}$ as an open dense
-        subspace $\Gamma \subseteq X(D)$.
-  \item $X(D)$ is connected, biconnected, totally path-disconnected, not locally
-        connected, not strongly connected, and has no dispersion point.
-  \item Every separation axiom in $\{\Tone, \Ttwo, \Ttwohalf, \FH, \Tthree,
-        \Tthreehalf, \Tfour, \Tfive\}$ holds in $X(D)$ if and only if it holds in
-        $D$.
-  \item If $D$ contains Nyikos's diamond Dowker space $N$ as a closed subspace,
-        then $X(D)$ is not countably metacompact (and hence neither paracompact nor
-        perfectly normal).
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-\emph{Part~(1).} Since $M$ is $\Tone$, $\{p\} \times \UCone{D}$ is closed in
-$M \times \UCone{D}$, so its intersection $\{p\} \times (D \times \{1\}) \cong D$
-with $X(D)$ is closed in $X(D)$, and $\Gamma$ is open in $X(D)$ and homeomorphic to
-$M \setminus \{p\}$ (being the graph of the continuous map $g$). Because $M$ is
-connected and nontrivial, $d(\cdot, p)$ maps $M \setminus \{p\}$ onto an interval
-$(0, \delta)$ for some $\delta > 0$. Given any basic neighbourhood of $(p, (y, 1))$
-in $M \times \UCone{D}$---say $B_M(p, \varepsilon) \times (V \times (1 - \varepsilon, 1])$
-with $y \in V \subseteq D$ open---choose $m$ with $q_m \in V$ (density of $(q_m)$)
-and $k$ large enough that $v_k = m$ and $\frac{1}{k + 1} < \min(\varepsilon, \delta)$.
-Picking $x \in M \setminus \{p\}$ with $d(x, p) = \frac{1}{2}(\frac{1}{k+2} +
-\frac{1}{k+1})$ gives $g(x) = (q_m, 1) \in V \times (1 - \varepsilon, 1]$, so
-$(x, g(x)) \in \Gamma$ meets the neighbourhood. Hence $\Gamma$ is dense in $X(D)$.
-
-\emph{Part~(2).} By Theorem~\ref{thm:miller-biconnected}(1), $\Gamma \cong
-M \setminus \{p\}$ is connected and dense in $X(D)$, so $X(D)$ is connected. Let
-$\pi : X(D) \to M$ be the first projection; it is continuous, surjective onto the
-nontrivial metrizable space $M$ (so $X(D)$ is not strongly connected), injective on
-$\Gamma$, and has fibre $\pi^{-1}(\{p\}) \cong D$. Thus every fibre of $\pi$ is
-totally disconnected. If $A, B \subseteq X(D)$ were disjoint nondegenerate
-connected subsets, then $\pi(A)$ and $\pi(B)$ would be nondegenerate connected
-subsets of $M$ with $\pi(A) \cap \pi(B) \subseteq \{p\}$, contradicting
-Theorem~\ref{thm:miller-biconnected}(2). Hence $X(D)$ is biconnected. For any
-$z \in X(D)$, the set $M \setminus \{p, \pi(z)\}$ is nondegenerate and connected
-(Theorem~\ref{thm:miller-biconnected}(1)), and its graph image lies inside
-$X(D) \setminus \{z\}$; thus $X(D)$ has no dispersion point. Total
-path-disconnectedness and failure of local connectedness follow immediately.
-
-\emph{Part~(3).} Since $D$ embeds as a closed subspace, necessity is automatic. For
-sufficiency, the properties $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, and
-$\Tthreehalf$ are all hereditary and productive, and are preserved by the
-uniform-height cone $\UCone{D}$ (Chapter~6), so they hold in $M \times \UCone{D}$
-and therefore in its subspace $X(D)$.
-
-It remains to transfer $\Tfour$ and $\Tfive$. Let $A, B \subseteq X(D)$ be disjoint
-closed sets (for $\Tfour$) or separated sets with $\cl{A} \cap B = A \cap \cl{B} =
-\emptyset$ (for $\Tfive$). Their traces $A_D, B_D$ in the closed fibre $D$ are
-disjoint closed (respectively separated) in $D$, so pick disjoint open sets
-$U_0, V_0 \subseteq D$ with $A_D \subseteq U_0$ and $B_D \subseteq V_0$. For each
-$y \in A_D$, since $(p, (y, 1)) \notin \cl{B}$, choose an open neighbourhood
-$V_y \subseteq U_0$ of $y$ in $D$ and $\varepsilon_y \in (0, \frac{1}{2})$ such
-that the collar
-\[
-  O_y = \{(x, (d, t)) \in X(D) : d(x, p) < \varepsilon_y,\; d \in V_y,\;
-        t > 1 - \varepsilon_y\}
-\]
-is disjoint from $B$, and let $G_A^0$ be the union of the half-radius collars with
-$\varepsilon_y / 2$ in place of $\varepsilon_y$. Define $G_B^0$ symmetrically from
-$B_D$ and $V_0$. Then $G_A^0$ and $G_B^0$ are disjoint open sets covering $A \cap D$
-and $B \cap D$.
-
-We verify that $\cl{G_A^0} \cap (B \cap \Gamma) = \emptyset$. Every point of $G_A^0$
-has radius $d(x, p) < \frac{1}{4}$ and cone height $> \frac{3}{4}$. Thus any
-$z = (x, g(x)) \in \cl{G_A^0} \cap \Gamma$ has $0 < t = d(x, p) \le \frac{1}{4} < 1$
-and cone height $h \ge \frac{3}{4} > 0$, forcing $t$ to lie strictly inside a
-single open interval $(\frac{1}{k + 2}, \frac{1}{k + 1})$ where $g$ stays on the
-single ray $q_{v_k}$. An open neighbourhood of $z$ in $\Gamma$ staying inside that
-interval with $d(x', p) > t / 2$, positive height, and (when $h < 1$) height
-$< 1 - (1 - h) / 2$ must meet $G_A^0$ at some $z' = (x', g(x'))$ on the same ray
-$q_{v_k}$. The witness $y \in A_D$ for $z' \in G_A^0$ then satisfies
-$q_{v_k} \in V_y$, $t < 2 d(x', p) < \varepsilon_y$, and $h > 1 - \varepsilon_y$,
-which places $z \in O_y$ and contradicts $z \in B$. Symmetrically,
-$\cl{G_B^0} \cap (A \cap \Gamma) = \emptyset$. Finally, separating $A \cap \Gamma$
-and $B \cap \Gamma$ in the metrizable space $\Gamma$ by disjoint open sets
-$P, Q \subseteq \Gamma$ and taking
-$G_A = G_A^0 \cup (P \setminus \cl{G_B^0})$ and
-$G_B = G_B^0 \cup (Q \setminus \cl{G_A^0})$ separates $A$ and $B$ in $X(D)$.
-
-\emph{Part~(4).} Immediate from Part~(1) and closed-heredity of countable
-metacompactness.
-\end{proof}
-
-\subsection{Instantiation of the Nine Miller--Nyikos Blow-Up Spaces}
-\label{sec:miller-nyikos-catalogue}
-
-Let $N$ denote Nyikos's diamond Dowker space (Construction~\ref{con:nyikos-dowker}),
-which is separable, $\Ttwo$, $\Tfive$, totally disconnected, and not countably
-metacompact. For each separation profile below, we form $D = N \sqcup E$ (or
-$D = N$) where $E$ is a separable, $\Tone$, totally disconnected space with the
-desired separation failure; Table~\ref{tab:miller-nyikos-blowups} records all $9$
-instances, every one of which is nontrivial, connected, biconnected,
-dispersion-free, totally path-disconnected, not locally connected, not strongly
-connected, and not countably metacompact (hence non-paracompact and
-non-metrizable).
-
-\begin{table}[htbp]
-\centering
-\caption{The $9$ Miller--Nyikos cone blow-ups $X(D) \subseteq M \times \UCone{D}$ under $\Diam$.}
-\label{tab:miller-nyikos-blowups}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Space & Fibre $D$ & Max separation & Status \\
-\midrule
-Two-limit blow-up & $N \sqcup (\text{two-limit seq.})$ & $\Tone$ & Superseded ($\ZFC$) \\
-Non-Urysohn blow-up & $N \sqcup (\text{ctbl.\ non-Urysohn})$ & $\Ttwo$ & Active \\
-Urysohn blow-up & $N \sqcup K_{\mathrm{Sorg}} \sqcup \Q_K$ & $\Ttwohalf$ & Active \\
-Corkscrew blow-up & $N \sqcup K_{\mathrm{Sorg}}$ & $\Tthree$ & Active \\
-Rational $K$-blow-up & $N \sqcup \Q_K$ & $\FH$ & Active \\
-Deleted corkscrew blow-up & $N \sqcup K_{\mathrm{Sorg}}^\circ$ & $\FH, \Tthree$ & Active \\
-Sorgenfrey blow-up & $N \sqcup (\text{Sorgenfrey plane})$ & $\Tthreehalf$ & Active \\
-Cantor blow-up & $N \sqcup \{0, 1\}^\R$ & $\Tfour$ & Active \\
-Pure Nyikos blow-up & $N$ & $\Tfive$ & Active \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{enumerate}
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        convergent sequence with two limits}
-        \spacelabel{miller-nyikos-two-limit-blowup}.
-        Take $D = N \sqcup L$, where $L$ is the convergent sequence with two limits.
-        Then $X(D)$ is $\Tone$, $\neg\Ttwo$, biconnected, dispersion-free, and
-        $\neg\mathrm{CM}$. \emph{Note:} this combination is now realised
-        unconditionally in $\ZFC$ by the ultrafilter attachment onto the punctured
-        Knaster--Kuratowski fan with remainder $\N^\cont$ (Chapter~13); the
-        blow-up is retained in the conditional catalogue as part of this uniform
-        family.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        countable non-Urysohn space}
-        \spacelabel{miller-nyikos-non-urysohn-blowup}.
-        Take $D = N \sqcup U$, where $U$ is the countable non-Urysohn Hausdorff
-        totally disconnected space. By Theorem~\ref{thm:miller-cone-blowup-master},
-        $X(D)$ is $\Ttwo$, $\neg\Ttwohalf$, and $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space, the
-        Sorgenfrey corkscrew, and the rational $K$-space}
-        \spacelabel{miller-nyikos-urysohn-blowup}.
-        Let $K_{\mathrm{Sorg}}$ be the double Jones corkscrew over the Sorgenfrey
-        plane glued alternately along disjoint anti-diagonal subsets $A, B \subseteq \R$
-        that are non-meagre in every nonempty open interval, with ideal ends
-        $a^-, a^+$ (so $K_{\mathrm{Sorg}}$ is separable, $\Tthree$, $\Ttwo$, totally
-        disconnected, and $\neg\FH$). Let $\Q_K$ be $\Q$ with Euclidean
-        neighbourhoods at nonzero points and deleted-sequence neighbourhoods
-        $(-\varepsilon, \varepsilon) \cap \Q \setminus \{\frac{1}{n + 1} : n \in \N\}$
-        at $0$ (so $\Q_K$ is countable, $\FH$, totally disconnected, and
-        $\neg\Tthree$). Setting $D = N \sqcup K_{\mathrm{Sorg}} \sqcup \Q_K$ yields
-        $X(D)$ with $\Ttwohalf$, $\neg\FH$, $\neg\Tthree$, and $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        Sorgenfrey corkscrew}
-        \spacelabel{miller-nyikos-corkscrew-blowup}.
-        Take $D = N \sqcup K_{\mathrm{Sorg}}$; then $X(D)$ is $\Tthree$, $\neg\FH$,
-        and $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        rational $K$-space}
-        \spacelabel{miller-nyikos-rational-k-blowup}.
-        Take $D = N \sqcup \Q_K$; then $X(D)$ is $\FH$, $\neg\Tthree$, and
-        $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        deleted Sorgenfrey corkscrew}
-        \spacelabel{miller-nyikos-deleted-corkscrew-blowup}.
-        Take $D = N \sqcup K_{\mathrm{Sorg}}^\circ$, where
-        $K_{\mathrm{Sorg}}^\circ = K_{\mathrm{Sorg}} \setminus \{a^-\}$ is
-        separable, $\Tthree$, $\FH$, totally disconnected, and $\neg\Tthreehalf$.
-        Then $X(D)$ is $\FH \wedge \Tthree \wedge \neg\Tthreehalf \wedge
-        \neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        Sorgenfrey plane}
-        \spacelabel{miller-nyikos-sorgenfrey-blowup}.
-        Take $D = N \sqcup S$, where $S$ is the Sorgenfrey plane (separable,
-        $\Tthreehalf$, totally disconnected, $\neg\Tfour$). Then $X(D)$ is
-        $\Tthreehalf$, $\neg\Tfour$, and $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space and the
-        Cantor cube}
-        \spacelabel{miller-nyikos-cantor-blowup}.
-        Take $D = N \sqcup \{0, 1\}^\R$, where $\{0, 1\}^\R$ is compact Hausdorff
-        (hence $\Tfour$), totally disconnected, separable (by the
-        Hewitt--Marczewski--Pondiczery theorem, using finite unions of rational
-        half-open intervals), and not completely normal (embedding the non-normal
-        Sorgenfrey plane via half-line indicator functions). Then $X(D)$ is
-        $\Tfour$, $\neg\Tfive$, and $\neg\mathrm{CM}$.
-
-  \item \textbf{Miller cone blow-up over Nyikos's diamond Dowker space}
-        \spacelabel{miller-nyikos-blowup}.
-        Take $D = N$ alone. By Theorem~\ref{thm:miller-cone-blowup-master}, $X(N)$
-        is $\Ttwo$, $\Tfive$, biconnected, dispersion-free, and $\neg\mathrm{CM}$.
-\end{enumerate}
 
 \section{Filippov's Blown-Up Disk under $\CH$}
 \label{sec:filippov-disk}
@@ -1313,115 +772,191 @@ uncountable family of pairwise disjoint nonempty open subsets of $X$, preventing
 from being separable.
 \end{proof}
 
+In view of Lipham's open problem for \emph{Polish} (separable completely metrizable)
+biconnected spaces (Open Question~\ref{oq:polish-biconnected}), one might naturally
+ask whether a suitable separable connected subspace of $(X, d)$ yields a Polish
+dispersion-free biconnected space. The next result reveals a sharp structural
+obstruction: $(X, d)$ itself admits a countable dispersion set (matching the
+necessary condition proved for all Polish biconnected spaces in
+Theorem~\ref{thm:polish-countable-dispersion-set}), yet \emph{no} separable subspace
+of $(X, d)$ contains a nondegenerate connected subset at all.
+
+\begin{proposition}[Countable Dispersion Set and Separable-Subspace Obstruction]
+\label{prop:complete-metric-separable-obstruction}
+In the completely metrizable dispersion-free biconnected amalgam $(X, d)$ of
+Construction~\ref{con:complete-metric-biconnected}:
+\begin{enumerate}
+  \item The countable gluing core $D \subseteq X$ is a \emph{countable dispersion
+        set}: its complement $X \setminus D$ is totally disconnected.
+  \item Every separable subspace $A \subseteq X$ is totally disconnected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(1).} The complement $X \setminus D = \bigsqcup_{i \in I} (Y_i \setminus D)$
+is the topological disjoint union of the open bulk interiors $Y_i \setminus D$. Any
+connected subset of $X \setminus D$ must lie inside a single piece $Y_i \setminus D$,
+and since each $Y_i$ is totally disconnected, it has at most one point.
+
+\emph{Part~(2).} Let $A \subseteq X$ be separable. Because the open bulk interiors
+$\{Y_i \setminus D : i \in I\}$ are pairwise disjoint, $A$ meets at most countably
+many of them, say for $i \in I_0$ with $I_0 \subseteq I$ countable. Each piece $Y_i$
+projects under $\pi : X \to M$ into $D \cup C_{\alpha(i)}$, so $\pi(A)$ lies inside
+the $\sigma$-compact subspace
+\[
+  H = D \cup \bigcup_{i \in I_0} C_{\alpha(i)} \subseteq M
+\]
+of the metrizable biconnected carrier $M$.
+
+We claim that every $\sigma$-compact normal Hausdorff biconnected space $E$ has at
+most one point. Write $E = \bigcup_{n \in \N} K_n$ with each $K_n$ compact. For
+every connected subset $C \subseteq K_n$, its closure $\cl{C}^{K_n}$ inside $K_n$ is
+compact, Hausdorff (hence normal), connected, and therefore biconnected (every
+connected subspace of a biconnected space is biconnected), so $\cl{C}^{K_n}$---and
+hence $C$---has at most one point
+(Theorem~\ref{thm:compact-normal-biconnected-implies-strongly-connected});
+thus each $K_n$ is compact Hausdorff and totally disconnected, hence
+zero-dimensional. If $E$ contained two distinct points $x \ne y$, we could
+recursively build open sets $U_0 \subseteq U_1 \subseteq \dots$ and
+$V_0 \subseteq V_1 \subseteq \dots$ in $E$ with $x \in U_0$, $y \in V_0$,
+$\cl{U_n} \cap \cl{V_n} = \emptyset$, and $K_n \subseteq U_{n+1} \cup V_{n+1}$: at
+step $n$, the disjoint closed subsets $K_n \cap \cl{U_n}$ and $K_n \cap \cl{V_n}$ of
+the compact zero-dimensional space $K_n$ are separated by a clopen partition
+$K_n = P_n \sqcup Q_n$ of $K_n$, and normality of $E$ separates the disjoint closed
+sets $\cl{U_n} \cup P_n$ and $\cl{V_n} \cup Q_n$ by open sets $U_{n+1}, V_{n+1}$
+with disjoint closures. Then $\bigcup_n U_n$ and $\bigcup_n V_n$ would partition $E$
+into two disjoint nonempty open sets, contradicting connectedness of $E$.
+
+Now let $B \subseteq A$ be connected. Then $\pi(B) \subseteq H$ is connected, so its
+connected component $E$ in $H$ is closed in the $\sigma$-compact space $H$ and is
+therefore a $\sigma$-compact, metrizable (hence normal Hausdorff), biconnected
+subspace of $M$. By the claim above, $E$---and hence $\pi(B)$---has at most one
+point. Thus $B$ lies in a single fibre of $\pi$. Because every fibre of $\pi$ is
+totally disconnected (Theorem~\ref{thm:complete-metric-biconnected}), $B$ has at
+most one point. Therefore $A$ is totally disconnected.
+\end{proof}
+
 \section{Open Questions on the Frontier of $\ZFC$}
 \label{sec:open-questions}
 
 Our global classification of the thirty study properties leaves \emph{zero}
 combinations unresolved: every one of the $1{,}073{,}741{,}824$ truth assignments
 is either ruled out by one of the $104$ $\ZFC$ exclusion theorems (Part~II),
-witnessed unconditionally in $\ZFC$ ($1{,}362$ combinations, Part~IV), or witnessed
-under one of the three consistent extensions $\ST$, $\Diam$, or $\CH$ ($105$
-combinations, Part~V). Table~\ref{tab:conditional-frontier} organises those $105$
-conditional-only combinations by macro-regime and axiom.
+witnessed unconditionally in $\ZFC$ ($1{,}446$ combinations, Part~IV), or witnessed
+under one of the two consistent extensions $\CH$ or $\ST$ ($21$ combinations,
+Part~V), with \emph{zero} combinations requiring $\Diam$.
+Table~\ref{tab:conditional-frontier} organises those $21$ conditional-only
+combinations by macro-regime and axiom; Regimes~R0, R2, and~R4 are $100\%$
+unconditional in $\ZFC$.
 
 \begin{table}[htbp]
 \centering
-\caption{Distribution of the $105$ conditional-only combinations by macro-regime and axiom.}
+\caption{Distribution of the $21$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R2, and~R4 are $100\%$ $\ZFC$; $\Diam$ accounts for $0$ combinations).}
 \label{tab:conditional-frontier}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Macro-Regime & $\ST$ & $\Diam$ & $\CH$ & Total \\
+Macro-Regime & $\ST$ & $\CH$ & $\Diam$ & Total \\
 \midrule
-R1. Non-Discrete Metrizable & $0$ & $0$ & $2$ & $2$ \\
-R2. Non-Metrizable Dispersion-Point & $0$ & $2$ & $0$ & $2$ \\
-R3. Non-Metrizable Dispersion-Free Biconnected & $0$ & $10$ & $11$ & $21$ \\
-R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $9$ & $34$ & $1$ & $44$ \\
-R6. Non-Metrizable Disconnected Totally Disconnected & $0$ & $21$ & $0$ & $21$ \\
-R7. Disconnected Non-Totally-Disconnected & $4$ & $10$ & $1$ & $15$ \\
+R1. Non-Discrete Metrizable & $0$ & $2$ & $0$ & $2$ \\
+R3. Non-Metrizable Dispersion-Free Biconnected & $0$ & $1$ & $0$ & $1$ \\
+R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $7$ & $1$ & $0$ & $8$ \\
+R6. Non-Metrizable Disconnected Totally Disconnected & $0$ & $6$ & $0$ & $6$ \\
+R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $0$ & $4$ \\
 \midrule
-\textbf{Total} & \textbf{13} & \textbf{77} & \textbf{15} & \textbf{105} \\
+\textbf{Total} & \textbf{10} & \textbf{11} & \textbf{0} & \textbf{21} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Crucially, having a conditional witness under $\ST$, $\Diam$, or $\CH$ does
-\emph{not} mean that the corresponding thirty-property combination is proved to be
-independent of $\ZFC$. Proving independence requires \emph{two} consistency results:
-one model of $\ZFC$ containing a witness (which Part~V supplies) and a second model
-of $\ZFC$ (typically under forcing axioms such as Martin's axiom $\mathsf{MA} +
-\neg\CH$ or the proper forcing axiom $\mathsf{PFA}$) in which \emph{no} topological
-space satisfies the combination. Distinguishing genuine independence from mere
-reliance on a convenient set-theoretic construction is one of the deepest themes of
+Crucially, having a conditional witness under $\CH$ or $\ST$ does \emph{not} mean
+that the corresponding thirty-property combination is proved to be independent of
+$\ZFC$. Proving independence requires \emph{two} consistency results: one model of
+$\ZFC$ containing a witness (which Part~V supplies) and a second model of $\ZFC$
+(typically under forcing axioms such as Martin's axiom $\mathsf{MA} + \neg\CH$ or
+the proper forcing axiom $\mathsf{PFA}$) in which \emph{no} topological space
+satisfies the combination. Distinguishing genuine independence from mere reliance on
+a convenient set-theoretic construction is one of the deepest themes of
 set-theoretic topology~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,nyikos-antidiamond-draft}.
 
-Indeed, this monograph's own classification already contains a vivid cautionary
-precedent. The two $\Tone$ non-Hausdorff non-paracompact dispersion-free biconnected
-combinations---one countably metacompact, one not---were initially realised using
-$\CH$ and $\Diam$ via the Miller attachment of $T \sqcup \Psi$
-(Section~\ref{sec:miller-attachment-catalogue}) and the Miller--Nyikos two-limit
-cone blow-up (Section~\ref{sec:miller-nyikos-catalogue}). Both combinations were
-subsequently realised unconditionally in $\ZFC$ by ultrafilter attachments onto the
-punctured Knaster--Kuratowski fan (Chapter~13), removing them from the conditional
-column altogether.
+\begin{remark}[Landmarks Resolved Inside $\ZFC$ and Elimination of $\Diam$]
+The history of this classification itself offers a dramatic illustration of how
+conditional frontiers can collapse into $\ZFC$: an earlier stage of the study left
+$105$ conditional combinations ($77$ under $\Diam$, $15$ under $\CH$, and $13$
+under $\ST$). Four $\ZFC$ breakthroughs subsequently resolved $84$ of those rows
+unconditionally and eliminated $\Diam$ altogether:
+\begin{enumerate}
+  \item \emph{The hereditarily normal Dowker frontier:} Balogh's 1996 $\ZFC$
+        hereditarily normal ($\Tfive$) scattered Dowker
+        space~\cite{balogh-1996-dowker,hart-balogh-dowker} (Chapter~9), together
+        with its complete-arc, complete-Bernstein, and Knaster--Kuratowski bouquet
+        constructions (Chapters~9 and~12) and the non-$\Tone$ $\Tfive$
+        non-countably-metacompact real line with a lower-ray positive half
+        (Chapter~7), settled the entire former $\Diam$ Dowker frontier in $\ZFC$
+        and made Regime~R2 $100\%$ unconditional.
+  \item \emph{The normal ($\Tfour$) scattered non-zero-dimensional frontier:}
+        stationary-graph single- and double-fibre quotients (Chapter~8) achieved
+        $\Tfour \wedge \mathrm{Sc} \wedge \mathrm{CM}$ failing $\mathrm{ZD}$ and
+        $\mathrm{TS}$ in $\ZFC$ (complementing Solomon's $\Tthreehalf$ space and
+        its variants), while the Juh\'asz--Kunen--Rudin scattered plane
+        (Section~\ref{sec:ch-scattered-plane}) lowered the remaining $\Tfive/\Tsix$
+        scattered quotients from $\Diam$ to $\CH$.
+  \item \emph{The non-compact $\Tsix$ locally connected TPD frontier:} collapsing
+        an infinite closed discrete subset of Bernstein's connected set
+        (Chapter~7) realised the non-compact $\Tsix$ locally connected totally
+        path-disconnected profile in $\ZFC$, retiring the non-compact Suslin line
+        and leaving only strictly \emph{compact} Suslin and Filippov rows.
+  \item \emph{The entire non-metrizable Hausdorff dispersion-free biconnected
+        frontier:} Swingle dense-filter expansions~\cite{swingle-1931} and
+        ultrafilter punctured-fan bridge trees with Michael paracompactness
+        transfer~\cite{michael-1953} (Chapter~13) resolved every single
+        non-metrizable Hausdorff dispersion-free biconnected combination---across
+        all separation tiers from $\Ttwo$ through $\Tsix$ and all covering tiers
+        ($\neg\mathrm{CM}$, $\mathrm{CM} \wedge \neg\mathrm{Par}$, and
+        $\mathrm{Par}$)---unconditionally in $\ZFC$, eliminating all Hausdorff
+        Miller attachments and all Miller--Nyikos $\Diam$ cone blow-ups.
+\end{enumerate}
+\end{remark}
 
-With that lesson firmly in mind, the $105$ conditional-only combinations naturally
-cluster into five classical mathematical frontiers. None of these problems is new
-to this monograph; each reflects a well-known question from the general-topology
-literature.
+With those four landmarks resolved in $\ZFC$, the $21$ remaining conditional-only
+combinations cluster into just three sharp mathematical frontiers inside our
+thirty-property grid, together with one compelling structural frontier immediately
+beyond it. None of these problems is new to this monograph; each reflects a
+well-known question from the general-topology literature.
 
-\begin{openproblem}[Hereditarily Normal Dowker Spaces: $52 + 6$ $\Diam$ Combinations]
-\label{oq:t5-dowker}
-Does there exist in $\ZFC$ a completely normal ($\Tfive$) Hausdorff space that is
-not countably metacompact (i.e.\ a hereditarily normal Dowker space)?
-\end{openproblem}
-
-This is one of the most celebrated open problems in general topology
-\cite{nyikos-1999-dowker,good-1995-dowker,good-1996-dowker-manifolds,handbook-set-theoretic-topology}.
-In $\ZFC$, Rudin's Dowker space~\cite{rudin-1971-dowker} gives $\Tfour \wedge
-\neg\mathrm{CM}$, and Balogh~\cite{balogh-1996-dowker} constructed a $\ZFC$ Dowker space of cardinality
-$\cont$, yet every known $\Tfive$ Dowker space relies on an extra axiom such as
-$\Diam$ (as in Nyikos's space, Section~\ref{sec:nyikos-dowker}) or a weaker
-combinatorial principle. Notice the enormous leverage of Open
-Question~\ref{oq:t5-dowker} within our thirty-property classification: a $\ZFC$
-hereditarily normal Dowker space (especially a scattered or zero-dimensional one)
-would immediately feed the $\ZFC$ complete-edge and Knaster--Kuratowski bouquet
-operators of Section~\ref{sec:nyikos-dowker}, potentially eliminating up to $58$ of
-the $77$ $\Diam$ combinations in Regimes~R2, R5, R6, and~R7. On the other hand,
-while forcing axioms such as $\mathsf{PFA}$ rule out \emph{first-countable} or
-\emph{locally compact} hereditarily normal Dowker spaces of small character in
-specific settings~\cite{nyikos-1999-dowker,nyikos-antidiamond-draft}, no model of
-$\ZFC$ is known in which \emph{all} $\Tfive$ Dowker spaces fail to exist.
-
-\begin{openproblem}[Perfectly Normal and Normal Scattered Non-Zero-Dimensional Spaces: $15$ $\Diam$ Combinations]
+\begin{openproblem}[Completely and Perfectly Normal Scattered Non-Zero-Dimensional Spaces: $6$ $\CH$ Combinations]
 \label{oq:scattered-zd}
-Does there exist in $\ZFC$ a normal ($\Tfour$), completely normal ($\Tfive$), or
-perfectly normal ($\Tsix$) Hausdorff scattered space that is not zero-dimensional
-(or not totally separated)?
+Does there exist in $\ZFC$ a completely normal ($\Tfive$) or perfectly normal
+($\Tsix$) Hausdorff scattered space that is not zero-dimensional (or not totally
+separated)?
 \end{openproblem}
 
 In $\ZFC$, Solomon's space~\cite{solomon-1976-scattered} achieves
-$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ (answering Semadeni~\cite{semadeni-1959}), while Telg\'arsky's
+$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ (answering
+Semadeni~\cite{semadeni-1959}), and the stationary-graph quotients of Chapter~8
+now achieve \emph{normal} ($\Tfour$) Hausdorff scattered spaces failing $\mathrm{ZD}$
+and $\mathrm{TS}$ unconditionally in $\ZFC$, while Telg\'arsky's
 theorem~\cite{telgarsky-1968} forces every paracompact Hausdorff scattered space to
-be zero-dimensional. Under $\Diam$, Ostaszewski~\cite{ostaszewski-1976-scattered}
-constructed a perfectly normal countably compact scattered space failing strong
-zero-dimensionality, and our diamond scattered-interval quotients
-(Section~\ref{sec:diamond-scattered-quotients}) witness all $15$ non-paracompact
-$\Tfour / \Tfive / \Tsix$ scattered non-ZD and non-TS profiles in Regime~R6 under
-$\Diam$ (and the remaining $6$ $\Diam$ profiles in Regime~R6 belong to Open
-Question~\ref{oq:t5-dowker}). Whether $\ZFC$ alone suffices to build a normal (let
-alone perfectly normal) Hausdorff scattered space that is not zero-dimensional
-remains open.
+be zero-dimensional. Under $\CH$, the Juh\'asz--Kunen--Rudin scattered-plane line
+quotients of Section~\ref{sec:ch-scattered-plane} (together with their disjoint sums
+with $\omega_1$ and Balogh's Dowker space) realise all $6$ remaining $\Tfive$ and
+$\Tsix$ scattered non-ZD and non-TS profiles in Regime~R6. Whether $\ZFC$ alone
+suffices to build a completely normal (let alone perfectly normal) Hausdorff
+scattered space that fails zero-dimensionality or total separatedness remains open.
 
-\begin{openproblem}[Compact Perfectly Normal Locally Connected or TPD Non-Metrizable Spaces: $13$ $\ST$ + $2$ $\CH$ Combinations]
+\begin{openproblem}[Compact Perfectly Normal Locally Connected or TPD Non-Metrizable Spaces: $10$ $\ST$ + $2$ $\CH$ Combinations]
 \label{oq:compact-t6-connected}
-Does there exist in $\ZFC$ a compact, Hausdorff, perfectly normal ($\Tsix$),
+Does there exist in $\ZFC$ a \emph{compact}, Hausdorff, perfectly normal ($\Tsix$),
 non-metrizable space that is \emph{locally connected} (either totally
 path-disconnected, as in the compact Suslin interval, or arc-connected and locally
 arc-connected, as in Filippov's blown-up disk), or one that is \emph{connected and
 totally path-disconnected}?
 \end{openproblem}
 
+Every single remaining Suslin and Filippov combination ($10$ under $\ST$ and $2$
+under $\CH$, totalling $12$ of our $21$ conditional rows across Regimes~R5 and~R7)
+is now strictly \emph{compact}: the non-compact $\Tsix$ locally connected TPD
+analogue is already settled in $\ZFC$ by the collapsed Bernstein set of Chapter~7.
 It is vital to distinguish the \emph{order-theoretic} Suslin problem from the
 thirty-property profile. The existence of a Suslin line (a non-separable ccc linear
 continuum) is genuinely independent of $\ZFC$ by the theorems of Jensen and
@@ -1429,79 +964,135 @@ Solovay--Tennenbaum~\cite{handbook-set-theoretic-topology,todorcevic-1989-partit
 However, neither linear orderability nor the countable chain condition belongs to
 our thirty study properties. Indeed, compact $\Tsix$ non-metrizable spaces---even
 connected (arc-connected or non-path-connected) ones that fail local connectedness
-and total path disconnectedness---already exist unconditionally in $\ZFC$: the
+and total path-disconnectedness---already exist unconditionally in $\ZFC$: the
 double arrow space (Chapter~8) is compact, $\Tsix$, totally disconnected, and
-non-metrizable, and its uniform-height cone $\mathrm{Cone}(\I \oplus \text{Double arrow})$
-is compact, $\Tsix$, arc-connected, and non-metrizable (Appendix~\ref{app:combinations}).
-Once \emph{local connectedness} or \emph{connectedness with total path disconnectedness}
-is demanded, however, the picture changes dramatically: under $\mathsf{MA} +
-\neg\CH$ (and under $\mathsf{PFA}$), compact perfectly normal spaces satisfy strong
-structural constraints (for instance, every compact hereditarily Lindel\"of space
-has a dense metrizable subspace, and Gruenhage's and Rudin's results severely
-restrict compact $\Tsix$ locally connected spaces; see
-\cite{rudin-zenor-1976,handbook-set-theoretic-topology,encyclopedia-general-topology}). Whether any
-of the $15$ combinations witnessed here by Suslin continua and Filippov's disk can
-be realised in $\ZFC$, or whether some are genuinely independent of $\ZFC$, sits at
-the heart of the theory of compact perfectly normal spaces.
+non-metrizable, and $\UCone{\I \oplus \text{Double arrow}}$ is compact, $\Tsix$,
+arc-connected, and non-metrizable (Appendix~\ref{app:combinations}). Once
+\emph{local connectedness} or \emph{connectedness with total path-disconnectedness}
+is demanded alongside compactness and $\Tsix$, however, strong constraints emerge
+under $\mathsf{MA} + \neg\CH$ and $\mathsf{PFA}$ (see
+\cite{rudin-zenor-1976,handbook-set-theoretic-topology,encyclopedia-general-topology}).
+Whether any of these $12$ compact combinations can be realised in $\ZFC$, or whether
+some are genuinely independent of $\ZFC$, sits at the heart of the theory of compact
+perfectly normal spaces.
 
-\begin{openproblem}[Regular, Tychonoff, Normal, and Metrizable Dispersion-Free Biconnected Spaces: $23$ $\CH$/$\Diam$ Combinations]
+\begin{openproblem}[Metrizable and Non-Hausdorff Paracompact Dispersion-Free Biconnected Spaces: $3$ $\CH$ Combinations]
 \label{oq:dispersion-free-biconnected}
-Does there exist in $\ZFC$ a \emph{regular} ($\Tthree$, non-strongly-connected),
-\emph{functionally Hausdorff} ($\FH$), \emph{completely regular} ($\Tthreehalf$),
-\emph{normal} ($\Tfour$), \emph{paracompact Hausdorff}, or \emph{metrizable}
-biconnected space with no dispersion point?
+Does there exist in $\ZFC$ a \emph{metrizable} (or \emph{completely metrizable})
+biconnected space with no dispersion point, or a $\Tone$, non-Hausdorff,
+\emph{paracompact}, \emph{non-compact}, \emph{non-strongly-connected} biconnected
+space with no dispersion point?
 \end{openproblem}
 
-Ever since Miller's 1937 paper~\cite{miller-1932} and Rudin's planar
-refinement~\cite{rudin-1958-biconnected}, it has remained a classic open problem
-whether $\CH$ (or another set-theoretic assumption such as $\cont =
-\operatorname{cov}(\mathcal{M})$) can be removed from the construction of a
-metrizable---or even merely functionally Hausdorff or completely
-regular---dispersion-free biconnected space. At the lower Hausdorff and Urysohn
-tiers, two important $\ZFC$ landmarks exist: Chapter~13 constructs \emph{strongly
-connected} regular Hausdorff dispersion-free biconnected spaces (as well as compact
-and paracompact strongly connected $\Tone$ non-Hausdorff ones) in $\ZFC$, and
-Tzannes~\cite{tzannes-1999-biconnected} constructed countable \emph{non-strongly-connected}
-Hausdorff and Urysohn (almost regular) dispersion-free biconnected spaces in $\ZFC$
-(which, once formalised, would move the corresponding $\Ttwo \land \neg\Ttwohalf$
-and $\Ttwohalf \land \neg\Tthree$ countably metacompact profiles out of our
-conditional column!). In our current formalised classification, both conditional
-combinations in Regime~R1 (Miller's biconnected set and the complete metric
-dispersion-free biconnected space) and all $21$ remaining conditional combinations
-in Regime~R3 (the $1$ $\Tone$ paracompact non-compact non-strongly-connected
-attachment, $12$ Hausdorff $\mathrm{CM}$ attachments and modifications, and $8$
-Hausdorff $\neg\mathrm{CM}$ Miller--Nyikos blow-ups) stem from Miller's set. Note
-that even the single remaining non-Hausdorff conditional combination in
-Regime~R3---$\Tone$, $\neg\Ttwo$, \emph{paracompact, non-compact, not strongly
-connected}, biconnected, dispersion-free (the Miller attachment of the two-limit
-sequence)---has so far resisted the $\ZFC$ ultrafilter-fan techniques of Chapter~13
-because paracompactness clashes with free ultrafilters on the punctured fan.
+With Chapter~13 resolving every non-metrizable Hausdorff dispersion-free biconnected
+combination unconditionally in $\ZFC$, only $3$ $\CH$ rows remain across the entire
+biconnected frontier: the $2$ metrizable profiles in Regime~R1 (Miller's biconnected
+set~\cite{miller-1932,rudin-1958-biconnected} and the completely metrizable amalgam
+of Section~\ref{sec:complete-metric-biconnected}) and the $1$ non-Hausdorff $\Tone$
+paracompact non-compact non-strongly-connected profile in Regime~R3 (the Miller
+two-limit attachment of Section~\ref{sec:miller-two-limit-attachment}). Removing
+$\CH$ from Miller's metrizable construction has remained open since 1937; similarly,
+the single surviving non-Hausdorff paracompact non-compact profile has so far
+resisted the $\ZFC$ ultrafilter-fan techniques of Chapter~13 because paracompactness
+without strong connectedness clashes with free ultrafilters on the punctured fan.
 
-\begin{openproblem}[Completely Metrizable Dispersion-Free Biconnected Spaces and Separability]
+\begin{openproblem}[Polish Dispersion-Free Biconnected Spaces --- Beyond the Thirty-Property Grid]
 \label{oq:polish-biconnected}
-Can the completely metrizable dispersion-free biconnected space of
+Can the non-separable completely metrizable dispersion-free biconnected space of
 Section~\ref{sec:complete-metric-biconnected} be constructed in $\ZFC$?
 Independently of $\CH$, does there exist a \emph{separable} completely metrizable
-(i.e.\ Polish) biconnected space with no dispersion point?
+(i.e.\ Polish) biconnected space with no dispersion point
+(Lipham~\cite[\S7, Question~1]{lipham-2018})?
 \end{openproblem}
 
-The construction of Section~\ref{sec:complete-metric-biconnected} resolves the
-thirty-property combination $\mathrm{CMet} \wedge \mathrm{Bic} \wedge
-\neg\mathrm{DP}$ under $\CH$ by passing to a \emph{non-separable} metric amalgam of
-uncountably many Polish pieces over a Miller-type carrier. Because separability is
-not among our thirty study properties, the complete classification of those thirty
-properties is unaffected, yet Lipham's question~\cite[\S7, Question~1]{lipham-2018}
-of whether a \emph{Polish} dispersion-free biconnected space exists remains a
-compelling mathematical boundary beyond the scope of the thirty-property grid.
+Because separability is not among our thirty study properties,
+Construction~\ref{con:complete-metric-biconnected} settles the thirty-property
+combination $\mathrm{CMet} \wedge \mathrm{Bic} \wedge \neg\mathrm{DP}$ under $\CH$
+via a \emph{non-separable} metric amalgam. For \emph{Polish} spaces, however,
+biconnectedness imposes a remarkably tight structural constraint: even if a
+dispersion \emph{point} is not yet forced, a \emph{countable dispersion set} always
+exists in $\ZFC$.
+
+\begin{theorem}[Countable Dispersion Set Theorem for Polish Biconnected Spaces]
+\label{thm:polish-countable-dispersion-set}
+Every separable completely metrizable (Polish) biconnected space $X$ contains a
+countable subset $A \subseteq X$ whose complement $X \setminus A$ is totally
+disconnected.
+\end{theorem}
+
+\begin{proof}
+\emph{Step~1: Every nondegenerate Polish biconnected space has a countable closed
+separator.} Suppose for contradiction that $Y$ is a nondegenerate Polish biconnected
+space every closed separator of which is uncountable. Because every uncountable
+closed subset of a Polish space has cardinality $\cont$ (the perfect set theorem)
+and a second-countable space has at most $\cont$ closed subsets (while a
+nondegenerate connected metric space admits $\cont$-many closed separators via
+concentric spheres), we may enumerate
+all closed separators of $Y$ as $(F_\alpha)_{\alpha < \cont}$ (with repetition if
+necessary). By transfinite recursion on $\alpha < \cont$, pick two
+distinct fresh points $a_\alpha, b_\alpha \in F_\alpha \setminus
+\{a_\beta, b_\beta : \beta < \alpha\}$ (possible since
+$\card{\{a_\beta, b_\beta : \beta < \alpha\}} < \cont = \card{F_\alpha}$). Setting
+$A = \{a_\alpha : \alpha < \cont\}$ and $B = \{b_\alpha : \alpha < \cont\}$ yields
+two disjoint nondegenerate subsets of $Y$ that both meet every closed separator of
+$Y$. Each of $A$ and $B$ is connected: if $A = A_1 \cup A_2$ were a separation into
+nonempty separated subsets, then by complete normality of the metrizable space $Y$
+there would exist disjoint open sets $U, V \subseteq Y$ with $A_1 \subseteq U$ and
+$A_2 \subseteq V$, making $Y \setminus (U \cup V)$ a closed separator of $Y$
+disjoint from $A$, a contradiction. Thus $A$ and $B$ are disjoint nondegenerate
+connected subsets of $Y$, contradicting biconnectedness.
+
+\emph{Step~2: Minimal closure over countable deletions.} Suppose for contradiction
+that no countable subset of $X$ has totally disconnected complement. For every
+countable subset $A \subseteq X$, $X \setminus A$ has a nondegenerate connected
+component $C_A$; moreover, $C_A$ is \emph{unique} because any two nondegenerate
+connected subsets of the biconnected space $X$ must intersect. Since $A$ is
+countable and $X$ is $\Tone$, $X \setminus A$ is a $G_\delta$ subset of the Polish
+space $X$, hence Polish, and the component $C_A$ is closed in $X \setminus A$, hence
+Polish (and biconnected). Put $K_A = \cl{C_A}^X$. Whenever $A \subseteq B$ are
+countable, $C_B \subseteq X \setminus B \subseteq X \setminus A$ is connected and
+nondegenerate, forcing $C_B \subseteq C_A$ and hence $K_B \subseteq K_A$.
+
+Because $X$ is second countable (hence hereditarily Lindel\"of), the open cover
+$\{X \setminus K_A : A \subseteq X \text{ countable}\}$ of
+$X \setminus \bigcap_A K_A$ has a countable subcover indexed by a countable family
+$\mathcal{J}$ of countable subsets of $X$. Set $A_* = \bigcup_{A \in \mathcal{J}} A$,
+which is countable. By monotonicity, $K_{A_*} \subseteq K_A$ for every
+$A \in \mathcal{J}$, whence
+\[
+  K_{A_*} = \bigcap_{A \subseteq X \text{ countable}} K_A
+\]
+is the least member of the family $\{K_A\}$.
+
+\emph{Step~3: Contradiction via Step~1.} Applying Step~1 to the nondegenerate Polish
+biconnected space $C_{A_*}$ produces a countable closed separator
+$S \subseteq C_{A_*}$, so $C_{A_*} \setminus S = U \sqcup V$ for disjoint nonempty
+relatively open subsets $U, V$ of $C_{A_*}$. Put $B = A_* \cup S$ (countable). Since
+$C_B$ is a connected subset of $C_{A_*} \setminus S$, it lies entirely in one side,
+say $C_B \subseteq U$. The other side $V$ is nonempty and relatively open in
+$C_{A_*}$, so there exists an open set $W \subseteq X$ with $W \cap C_{A_*} \ne \emptyset$
+and $W \cap C_B = \emptyset$. Then $W \cap K_B = \emptyset$, contradicting
+$C_{A_*} \subseteq K_{A_*} \subseteq K_B$.
+\end{proof}
+
+Notice the striking contrast with our non-separable completely metrizable space
+$(X, d)$ of Section~\ref{sec:complete-metric-biconnected}: $(X, d)$ likewise admits
+a countable dispersion set (its gluing core $D$,
+Proposition~\ref{prop:complete-metric-separable-obstruction}(1)), yet every
+separable subspace of $(X, d)$ is totally disconnected
+(Proposition~\ref{prop:complete-metric-separable-obstruction}(2)), blocking any
+direct extraction of a Polish dispersion-free biconnected counterexample. Thus
+Lipham's Polish question~\cite[\S7, Question~1]{lipham-2018} stands as a compelling
+boundary just beyond the thirty-property grid.
 
 \begin{remark}[A Complete Map, Not a Closed Subject]
 Taken together, Parts~I--V achieve complete logical resolution of the billion truth
-assignments generated by thirty core properties of general topology: $1{,}073{,}740{,}357$
-impossible assignments eliminated by $104$ theorems, $1{,}362$ realised in $\ZFC$,
-and $105$ realised under $\ST$, $\Diam$, or $\CH$. Yet as Open
-Questions~\ref{oq:t5-dowker}--\ref{oq:polish-biconnected} make plain, the boundary
-between the $1{,}362$ unconditional rows and the $105$ conditional rows is not an
-artefact of our bookkeeping---it traces out the genuine, living frontier of
+assignments generated by thirty core properties of general topology:
+$1{,}073{,}740{,}357$ impossible assignments eliminated by $104$ theorems, $1{,}446$
+realised unconditionally in $\ZFC$, and only $21$ realised under $\CH$ ($11$) or
+$\ST$ ($10$), with $\Diam$ eliminated altogether. Yet as Open
+Questions~\ref{oq:scattered-zd}--\ref{oq:polish-biconnected} make plain, the
+boundary between the $1{,}446$ unconditional rows and the $21$ conditional rows is
+not an artefact of our bookkeeping---it traces out the genuine, living frontier of
 set-theoretic topology.
 \end{remark}
-
