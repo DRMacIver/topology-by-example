@@ -1014,14 +1014,16 @@ ranks supplies no replacement for that hypothesis.
 
 ## 20. Clopen subsets give closed connected subspaces in the exact form
 
-Assume the exact restoration conclusion of §19: Z is Polish and
-biconnected, E is a closed discrete countable dispersion set, V is a free
+Assume the exact restoration property from §19: Z is Polish and
+biconnected, E is a closed countable dispersion set, V is a free
 ultrafilter on E, and, with T=Z∖E,
 
     T∪A is connected without a dispersion point when A∈V,
     T∪A is totally disconnected when A∉V.
 
-The conclusions below do not require that V be a P-point.
+The conclusions below require neither discreteness of E nor that V be a
+P-point. Closedness of E makes T open; countability makes T dense in the
+crowded Polish space Z.
 
 > For every nonempty proper clopen H⊂T, its closure in Z is a proper
 > closed nondegenerate connected Polish subspace without a dispersion
@@ -1059,7 +1061,8 @@ the subspace H∪A is totally disconnected because it lies in Y_A.
 
 Taking A=E_H proves the claim. The closure is proper because it misses
 the nonempty ambient-open set T∖H. It is Polish because it is closed
-in Z, and E_H remains closed discrete. The restricted ultrafilter retains
+in Z, and E_H remains closed countable. If E was discrete, E_H remains
+discrete as well. The restricted ultrafilter retains
 exact restoration; if V was a P-point, its restriction still is one.
 
 There is also a precise obstruction to a countable refinement of clopen
@@ -1096,6 +1099,48 @@ A pseudointersection of their E-traces does not supply that conclusion:
 the subspaces also have different totally disconnected parts H, so the
 least-hull argument of §19 does not apply to them. The exact form and
 the main separable question remain unresolved.
+
+## 21. The widely connected case has two closed countable cores
+
+The closed-cell argument eliminates the ultrafilter alternative in a
+widely connected space, without the P-point hypothesis of §19.
+
+> Every nontrivial Polish widely connected biconnected space without a
+> dispersion point has a co-countable connected Polish subspace with two
+> disjoint closed countable dispersion sets. This subspace remains widely
+> connected and has no dispersion point.
+
+Start with a countable dispersion set, supplied by §2. As in §19 it
+contains a closed countable separator D. In a widely connected space
+every closed separator is a dispersion set: any connected subset of its
+complement lies on one side of the separation and therefore misses the
+other nonempty ambient-open side. Such a subset cannot be nondegenerate,
+since every nondegenerate connected subset is dense. Thus D is a closed
+countable core.
+
+Apply §17 using D. Every nondegenerate component C_A of a restoration
+Y_A=(X∖D)∪A is dense in X by wideness. It is also closed in Y_A, so
+C_A=Y_A. Consequently, in either construction of two disjoint countable
+cores in §17, the resulting candidate is co-countable in X: it is a
+finite puncture either of an entire restoration or of X itself. Wideness
+passes to this connected subspace. Replace each of its two countable
+cores by a closed separator contained in it. Those separators still
+disperse the subspace by wideness, and they remain disjoint.
+
+It remains to exclude the ultrafilter branch. After its possible
+one-point normalization puncture, D remains closed in the residual
+space Z. Wideness again makes every positive restoration connected in
+its entirety. Thus Z,D and the ultrafilter satisfy §20, with no need
+for §19. The complement T=Z∖D is nontrivial and totally disconnected,
+so it has a nonempty proper clopen subset H. Section 20 makes the
+closure of H a proper closed nondegenerate connected subset of Z.
+This contradicts wideness and excludes that branch.
+
+This reduction and the weakening of §20 to a closed countable core
+have received an independent mathematical check. They remain informal.
+Two disjoint closed countable cores have not been ruled out, and no
+widely connected subcandidate has been obtained in the general case:
+the possible totally disconnected limit in §12 remains an obstruction.
 
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
