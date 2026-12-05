@@ -140,6 +140,9 @@ and condition implications, enumerates their study projections with SAT, and
 emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
 tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
+its root written as two numeric bit masks (coordinates fixed true, fixed false);
+clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
 Run the generated file with `lake env lean` from `lean/`.
 
 The default coverage theorem assumes the encoded clauses. `--topology` additionally
@@ -175,6 +178,17 @@ below connects these bounds to the candidate cover; the standalone witness tool
 does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
+
+A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
+modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic
+script has the engine's usual shape is rewritten as an equivalent term (other facts keep
+the tactic proof), and the per-command style linters for hand-written source are off;
+the facade proves `witnessRows_realised` by a balanced split on the index instead of
+`fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
+time; the statements are unchanged. The list of style linters switched off is
+`GENERATED_STYLE_LINTERS` in `content_lean.py`; `CandidateCoverage` and
+`Generated/ContentCheck.lean` switch them off too, which saves 13–18% of their CPU time.
+In the other generated files they cost under 10% and stay on.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving
@@ -252,9 +266,22 @@ data, real frontier/report checks, certificate integration and real site builds.
 `-m integration` runs just the real-data group. Do not routinely run both the fast selector
 and then the full suite. Use `--durations=20` when investigating iteration speed.
 
+pytest runs in parallel by default: `addopts` in `pyproject.toml` passes
+`-n auto --dist loadgroup` to pytest-xdist (one worker per CPU core), so pytest-xdist must be
+installed (it is a dev dependency). Add `-n 0` to run serially in one process (for `--pdb`, to
+rule out parallelism, or to run a single test or a small file without starting a worker per
+core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts="-ra"` (or
+other options without `-n`/`--dist`). `tests/conftest.py`
+supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
+a module-scoped fixture is built once), except that the published-build and drafts-build tests
+of `test_site_data.py` form two groups (so the two builds run in parallel) and a few single
+slow tests get groups of their own; the heavy groups start first. (`xdist_group` marks have no
+effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
+
 The full suite includes real-data frontier enumeration and one strict published and
 one draft site build; keep both modes. The real published-site fixture records the
-builder's actual HTML/link check instead of scanning the same output again. The suite
+builder's actual HTML/link check, with the external-resource scan made from the same
+parse, instead of scanning the same output again. The suite
 also covers canonical validation, prose lint, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on

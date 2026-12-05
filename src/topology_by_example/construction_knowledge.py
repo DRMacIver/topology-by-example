@@ -8,8 +8,7 @@ computed. The returned view is for deduction, not publication or content export.
 """
 from __future__ import annotations
 
-from copy import deepcopy
-from dataclasses import fields, replace
+from dataclasses import replace
 
 from .content import Content
 
@@ -27,9 +26,7 @@ def lean_only_content(content: Content) -> Content:
     derived independence cases. Subsequent edits to either view are isolated.
     This selects recorded verification status; it does not run the Lean kernel.
     """
-    recorded = {field.name: getattr(content, field.name)
-                for field in fields(Content) if field.init}
-    view = Content(**deepcopy(recorded))
+    view = content.scratch_copy()
     view.theorems = {tid: theorem for tid, theorem in view.theorems.items()
                      if theorem.status == 'lean'}
     for space in view.spaces.values():

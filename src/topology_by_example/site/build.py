@@ -22,7 +22,6 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import urlsplit
 
-import yaml
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
 from markupsafe import Markup, escape
 
@@ -64,6 +63,7 @@ from .lean_pages import (CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, 
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
+from ..yaml_load import safe_load_yaml
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -261,7 +261,7 @@ def load_sources() -> Sources:
     refs = load_references()
     pinned = load_pinned()
     notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
-    bib = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
     return Sources(
@@ -272,8 +272,8 @@ def load_sources() -> Sources:
         pinned_notes=notes,
         pinned_differences=pinned,
         pibase_disagreements=load_pibase_disagreements(STEEN_SEEBACH_PIBASE / DISAGREEMENTS_FILE),
-        pibase_snapshot=yaml.safe_load(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
-        mathlib_snapshot=yaml.safe_load(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
+        pibase_snapshot=safe_load_yaml(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
+        mathlib_snapshot=safe_load_yaml(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
         ref_ctx=load_reference_context(),
     )
 
