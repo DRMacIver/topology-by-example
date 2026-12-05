@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.PseudoArc
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UnitInterval
 
 /-!
 # Small-fiber maps from the constructed continuum to the interval

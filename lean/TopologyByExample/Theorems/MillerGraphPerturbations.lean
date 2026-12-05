@@ -8,8 +8,8 @@ module
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Piecewise
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 /-!
 # Finite graph perturbations on a compact zero-dimensional space
 

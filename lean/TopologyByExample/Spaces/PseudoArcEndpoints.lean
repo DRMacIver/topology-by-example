@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.PseudoArcArcLike
 public import TopologyByExample.Spaces.PseudoArcProperties
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Operator.NNNorm
 
 /-!
 # Prescribing the two endpoints of the plane construction

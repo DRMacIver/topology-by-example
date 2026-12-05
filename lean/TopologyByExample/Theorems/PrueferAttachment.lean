@@ -8,8 +8,10 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
 public import Mathlib.Topology.Order.Basic
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 /-!
 # An explicit planar attachment along a slit
 

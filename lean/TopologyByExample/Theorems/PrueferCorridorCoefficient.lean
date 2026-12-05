@@ -9,8 +9,8 @@ public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 /-!
 # A flat coefficient on escaping longitude bands
 

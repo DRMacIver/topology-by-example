@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 /-!
 # Analytic kernels for a strip with dense completed jumps
 

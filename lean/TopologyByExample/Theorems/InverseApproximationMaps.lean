@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic
-
 /-!
 # Approximate coordinate maps for interval inverse sequences
 
