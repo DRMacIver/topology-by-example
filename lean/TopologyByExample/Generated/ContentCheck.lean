@@ -79,6 +79,8 @@ public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.ClopenDispersionTree
+public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
@@ -116,6 +118,7 @@ public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
+public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
@@ -149,6 +152,7 @@ public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
@@ -465,6 +469,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
+public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.Plane
@@ -724,8 +729,18 @@ public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClopenAvoidance
 public import TopologyByExample.Theorems.ClopenBackAndForth
 public import TopologyByExample.Theorems.ClopenCorrespondence
+public import TopologyByExample.Theorems.ClopenDispersionTreeCore
+public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
+public import TopologyByExample.Theorems.ClopenDispersionTreePorts
+public import TopologyByExample.Theorems.ClopenDispersionTreeTopology
+public import TopologyByExample.Theorems.ClopenFunctionSpaceCover
+public import TopologyByExample.Theorems.ClopenFunctionSpaceReflection
+public import TopologyByExample.Theorems.ClopenFunctionSpaceSeed
+public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClopenHomeomorphism
 public import TopologyByExample.Theorems.ClopenPatterns
+public import TopologyByExample.Theorems.ClopenPiBaseObstruction
+public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
 public import TopologyByExample.Theorems.ClosedClopenSeparation
 public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -737,6 +752,7 @@ public import TopologyByExample.Theorems.ClosedImageNormality
 public import TopologyByExample.Theorems.ClosedPPointCopies
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedSetCollapse
+public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.ClosureCardinality
 public import TopologyByExample.Theorems.ClosureComplementWords
 public import TopologyByExample.Theorems.ClosuresMeet
@@ -869,6 +885,7 @@ public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
+public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
@@ -1170,6 +1187,9 @@ public import TopologyByExample.Theorems.OrdinalOpenRefinement
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OrdinalSquareCorner
 public import TopologyByExample.Theorems.OriginsMetacompact
+public import TopologyByExample.Theorems.OscillatoryGraphApproach
+public import TopologyByExample.Theorems.OscillatoryGraphSeries
+public import TopologyByExample.Theorems.OscillatoryGraphTopology
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PPointClosedConstruction
 public import TopologyByExample.Theorems.PPointClosedIntersection
@@ -1215,6 +1235,7 @@ public import TopologyByExample.Theorems.PointedClopenBackAndForth
 public import TopologyByExample.Theorems.PointedClopenCorrespondence
 public import TopologyByExample.Theorems.PointedClopenExtension
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
+public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PortAdjunctionSeparation
 public import TopologyByExample.Theorems.PortBouquet
@@ -1645,6 +1666,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- has-closed-point
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HasClosedPoint X
+-- has-countable-dispersion-set
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.HasCountableDispersionSet X
 -- has-dispersion-point
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HasDispersionPoint X
@@ -1932,6 +1956,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HasClosedPoint X) ↔ (TopologyByExample.HasClosedPoint Y) :=
     TopologyByExample.Homeomorph.hasClosedPoint_iff e
+-- has-countable-dispersion-set
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.HasCountableDispersionSet X) ↔ (TopologyByExample.HasCountableDispersionSet Y) :=
+    TopologyByExample.Homeomorph.hasCountableDispersionSet_iff e
 -- has-dispersion-point
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HasDispersionPoint X) ↔ (TopologyByExample.HasDispersionPoint Y) :=
@@ -2784,6 +2812,8 @@ noncomputable example : TopologicalSpace Circle := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.CircleDoubledSequence := inferInstance
 -- circle-two-origins
 noncomputable example : TopologicalSpace TopologyByExample.CircleTwoOrigins := inferInstance
+-- clopen-dispersion-tree
+noncomputable example : TopologicalSpace TopologyByExample.ClopenDispersionTree.Space := inferInstance
 -- closed-half-plane
 noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferInstance
 -- closed-infinite-broom
@@ -2826,6 +2856,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CollapsedBernstein.Sp
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
+-- compact-clopen-transversal
+noncomputable example : TopologicalSpace TopologyByExample.ClopenTransversalSeed.Space := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
 -- compact-dispersion-cantor
@@ -2918,6 +2950,8 @@ noncomputable example : TopologicalSpace TopologyByExample.DiscreteRationalExten
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
 -- dispersion-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.DispersionCantorChain := inferInstance
+-- dispersion-point-double
+noncomputable example : TopologicalSpace TopologyByExample.DispersionDouble.Space := inferInstance
 -- dispersion-tail-nat
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailNat := inferInstance
 -- dispersion-tail-one-point-nat
@@ -3374,6 +3408,8 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenNatKhalimskyOmega
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatSierpinskiCircle := inferInstance
 -- open-nat-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatTychonoffPlank := inferInstance
+-- oscillatory-punctiform-graph
+noncomputable example : TopologicalSpace TopologyByExample.OscillatoryGraph.Space := inferInstance
 -- overlapping-interval
 noncomputable example : TopologicalSpace TopologyByExample.OverlappingInterval := inferInstance
 -- particular-point-countable
@@ -6911,6 +6947,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [FirstCountableTopology 
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     Cardinal.mk X < Cardinal.continuum :=
     TopologyByExample.countable_cardinalityLessThanContinuum
+-- countable-implies-countable-dispersion-set: Countable spaces have countable dispersion sets
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    inferInstance
 -- countable-implies-lindelof: Countable spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     LindelofSpace X :=
@@ -7397,6 +7437,10 @@ assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_t
 -- dispersion-point-implies-biconnected: A dispersion point implies biconnectedness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
+    inferInstance
+-- dispersion-point-implies-countable-dispersion-set: A dispersion point gives a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.HasCountableDispersionSet X :=
     inferInstance
 -- dispersion-point-locally-connected-implies-locally-path-connected: Locally connected spaces with a dispersion point are locally path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
@@ -9090,6 +9134,10 @@ assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
 -- point-in-every-closure-hyperconnected: A space with a point whose closure is the whole space is hyperconnected
 noncomputable example := @TopologyByExample.preirreducibleSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.preirreducibleSpace_of_forall_specializes
+-- polish-biconnected-implies-countable-dispersion-set: Polish biconnected spaces have countable dispersion sets
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    inferInstance
 -- preconnected-between-closure: A set between a preconnected set and its closure is preconnected
 noncomputable example := @IsPreconnected.subset_closure
 assert_standard_axioms IsPreconnected.subset_closure
@@ -10484,6 +10532,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace 
 -- t2-weakly-locally-compact-implies-regular: Weakly locally compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
     RegularSpace X :=
+    inferInstance
+-- totally-disconnected-implies-countable-dispersion-set: Totally disconnected spaces have countable dispersion sets
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
     inferInstance
 -- totally-disconnected-implies-t1: Totally disconnected spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
@@ -11948,6 +12000,39 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ has-countable-dispersion-set
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.HasCountableDispersionSet X := by
+  have s1 : TopologyByExample.HasCountableDispersionSet Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_2 v_finite)
+    have i_3 : (Countable Empty) → TopologyByExample.HasCountableDispersionSet Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.HasCountableDispersionSet Empty)
+    have v_has_countable_dispersion_set : TopologyByExample.HasCountableDispersionSet Empty := (i_3 v_countable)
+    exact v_has_countable_dispersion_set
+  have s2 : TopologyByExample.HasCountableDispersionSet Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasDispersionPoint Unit := by
+      intro h1 c1
+      exact (inferInstance : TopologyByExample.HasDispersionPoint Unit)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Unit := (i_1 v_subsingleton c_nonempty)
+    have i_2 : (TopologyByExample.HasDispersionPoint Unit) → TopologyByExample.HasCountableDispersionSet Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.HasCountableDispersionSet Unit)
+    have v_has_countable_dispersion_set : TopologyByExample.HasCountableDispersionSet Unit := (i_2 v_has_dispersion_point)
+    exact v_has_countable_dispersion_set
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ hereditarily-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HereditarilyConnectedSpace X := by
@@ -14579,6 +14664,15 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CircleTw
 -- circle-two-origins: t1 = true
 example : T1Space TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.t1Space
+-- clopen-dispersion-tree: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
+-- clopen-dispersion-tree: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
+-- clopen-dispersion-tree: second-countable = true
+example : SecondCountableTopology TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
 -- closed-infinite-broom: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
@@ -14906,6 +15000,18 @@ example : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) :=
 -- comb-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.metrizableSpace
+-- compact-clopen-transversal: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClopenTransversalSeed.Space :=
+    inferInstance
+-- compact-clopen-transversal: second-countable = true
+example : SecondCountableTopology TopologyByExample.ClopenTransversalSeed.Space :=
+    inferInstance
+-- compact-clopen-transversal: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.ClopenTransversalSeed.Space :=
+    inferInstance
+-- compact-clopen-transversal: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.ClopenTransversalSeed.Space) :=
+    TopologyByExample.ClopenTransversalSeed.not_totallySeparatedSpace
 -- compact-complement: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactComplement :=
     TopologyByExample.ArcExampleCoverage.compactComplement_arc
@@ -15068,6 +15174,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- complete-metric-biconnected-space: completely-metrizable = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
     TopologyByExample.CompleteMetricBiconnected.isCompletelyMetrizableSpace required_pos_ch
+-- complete-metric-biconnected-space: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.Conj5Complete.hasCountableDispersionSet required_pos_ch
 -- complete-metric-biconnected-space: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
     TopologyByExample.CompleteMetricBiconnected.not_hasDispersionPoint required_pos_ch
@@ -15749,6 +15858,18 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.DispersionC
 -- dispersion-cantor-chain: t1 = true
 example : T1Space TopologyByExample.DispersionCantorChain :=
     TopologyByExample.DispersionCantorChain.t1Space
+-- dispersion-point-double: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DispersionDouble.Space :=
+    inferInstance
+-- dispersion-point-double: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionDouble.Space :=
+    inferInstance
+-- dispersion-point-double: second-countable = true
+example : SecondCountableTopology TopologyByExample.DispersionDouble.Space :=
+    inferInstance
+-- dispersion-point-double: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.DispersionDouble.not_sigmaCompactSpace
 -- dispersion-tail-nat: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailNat :=
     TopologyByExample.DispersionTailNat.countablyMetacompactSpace
@@ -20272,6 +20393,27 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.OpenNatTychonoffPla
 -- open-nat-tychonoff-plank: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.ultraconnectedSpace
+-- oscillatory-punctiform-graph: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OscillatoryGraph.Space) :=
+    TopologyByExample.OscillatoryGraph.not_biconnectedSpace
+-- oscillatory-punctiform-graph: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
+-- oscillatory-punctiform-graph: connected = true
+example : PreconnectedSpace TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
+-- oscillatory-punctiform-graph: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
+-- oscillatory-punctiform-graph: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.OscillatoryGraph.Space) :=
+    TopologyByExample.OscillatoryGraph.not_pseudocompactSpace
+-- oscillatory-punctiform-graph: second-countable = true
+example : SecondCountableTopology TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
+-- oscillatory-punctiform-graph: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
 -- overlapping-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.arcConnectedSpace
@@ -23344,6 +23486,12 @@ assert_standard_axioms TopologyByExample.CircleTwoOrigins.inter_nonempty_of_mem_
 -- Result circle-two-origins/one-point-compactification: The one-point compactification of the line with two origins
 noncomputable example := @TopologyByExample.CircleTwoOrigins.nonempty_homeomorph_onePoint
 assert_standard_axioms TopologyByExample.CircleTwoOrigins.nonempty_homeomorph_onePoint
+-- Result clopen-dispersion-tree/polish-binary-function-group: A Polish binary function group on the puncture
+noncomputable example := @TopologyByExample.ClopenDispersionTree.polish_binary_function_group_puncture
+assert_standard_axioms TopologyByExample.ClopenDispersionTree.polish_binary_function_group_puncture
+-- Result clopen-dispersion-tree/puncture-clopen-pi-base: No countable clopen refinement family in the puncture
+noncomputable example := @TopologyByExample.ClopenDispersionTree.puncture_no_countable_clopen_pi_base
+assert_standard_axioms TopologyByExample.ClopenDispersionTree.puncture_no_countable_clopen_pi_base
 -- Result closed-half-plane/homeomorphic-to-half-plane: Homeomorphic to a closed half-plane
 noncomputable example := @TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
 assert_standard_axioms TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
@@ -23416,6 +23564,9 @@ assert_standard_axioms TopologyByExample.CombSpace.isConnected_deletedComb
 -- Result comb-space/deleted-comb-not-path-connected: The deleted comb is not path connected
 noncomputable example := @TopologyByExample.DeletedCombSpace.not_joined_top_origin
 assert_standard_axioms TopologyByExample.DeletedCombSpace.not_joined_top_origin
+-- Result compact-clopen-transversal/compact-transversal: A proper compact Cantor clopen transversal
+noncomputable example := @TopologyByExample.ClopenTransversalSeed.exists_compact_cantor_transversal
+assert_standard_axioms TopologyByExample.ClopenTransversalSeed.exists_compact_cantor_transversal
 -- Result compact-complement/closed-sets: The closed sets
 noncomputable example := @TopologyByExample.CompactComplement.isClosed_iff
 assert_standard_axioms TopologyByExample.CompactComplement.isClosed_iff
@@ -23425,6 +23576,9 @@ assert_standard_axioms TopologyByExample.CompactComplement.tendsto_atTop_nhds_of
 -- Result compact-complement/open-sets-path-connected: Every nonempty open set is path connected
 noncomputable example := @TopologyByExample.CompactComplement.isPathConnected_of_isOpen
 assert_standard_axioms TopologyByExample.CompactComplement.isPathConnected_of_isOpen
+-- Result complete-erdos-dispersion-space/puncture-clopen-pi-base: The puncture has no countable clopen refinement family
+noncomputable example := @TopologyByExample.CompleteErdosInfinity.puncture_no_countable_clopen_pi_base
+assert_standard_axioms TopologyByExample.CompleteErdosInfinity.puncture_no_countable_clopen_pi_base
 -- Result complete-erdos-space/clopen-unbounded: Nonempty clopen sets are unbounded
 noncomputable example := @TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
 assert_standard_axioms TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
@@ -23434,6 +23588,9 @@ assert_standard_axioms TopologyByExample.CompleteErdos.interior_eq_empty_of_isCo
 -- Result complete-erdos-space/dimension-one: Small inductive dimension one
 noncomputable example := @TopologyByExample.CompleteErdos.smallInductiveDimension_eq_one
 assert_standard_axioms TopologyByExample.CompleteErdos.smallInductiveDimension_eq_one
+-- Result complete-erdos-space/no-countable-clopen-pi-base: No countable clopen refinement family
+noncomputable example := @TopologyByExample.CompleteErdosSpace.no_countable_clopen_pi_base
+assert_standard_axioms TopologyByExample.CompleteErdosSpace.no_countable_clopen_pi_base
 -- Result complete-erdos-space/no-isolated-points: Absence of isolated points
 noncomputable example := @TopologyByExample.CompleteErdos.not_isOpen_singleton
 assert_standard_axioms TopologyByExample.CompleteErdos.not_isOpen_singleton
@@ -23449,6 +23606,12 @@ assert_standard_axioms TopologyByExample.CompleteErdos.sphere_zeroDimensional
 -- Result complete-erdos-space/square: A homeomorphism with the square
 noncomputable example := @TopologyByExample.CompleteErdos.squareHomeomorph
 assert_standard_axioms TopologyByExample.CompleteErdos.squareHomeomorph
+-- Result complete-metric-biconnected-space/separable-subspaces: Every separable subspace is totally disconnected
+noncomputable example := @TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
+assert_standard_axioms TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
+-- Result complete-metric-biconnected-space/finite-complements: Every finite complement is connected
+noncomputable example := @TopologyByExample.Conj5Complete.isConnected_compl_finite
+assert_standard_axioms TopologyByExample.Conj5Complete.isConnected_compl_finite
 -- Result concentric-circles/neighbourhoods: Neighbourhoods
 noncomputable example := @TopologyByExample.AlexandroffDuplicate.isOpen_singleton_outer_and_mem_nhds_inner_iff
 assert_standard_axioms TopologyByExample.AlexandroffDuplicate.isOpen_singleton_outer_and_mem_nhds_inner_iff
@@ -23587,6 +23750,12 @@ assert_standard_axioms TopologyByExample.DiscreteSourceCardinalities.ordinalSpac
 -- Result discrete-rational-extension/closed-embedding: A closed embedding into $\mathbb{R} \times \mathbb{R}^{\mathbb{Q}}$
 noncomputable example := @TopologyByExample.DiscreteRationalExtension.isClosedEmbedding_embedding
 assert_standard_axioms TopologyByExample.DiscreteRationalExtension.isClosedEmbedding_embedding
+-- Result dispersion-point-double/two-closed-copies: Two closed copies meeting at two points
+noncomputable example := @TopologyByExample.DispersionDouble.closed_copy_description
+assert_standard_axioms TopologyByExample.DispersionDouble.closed_copy_description
+-- Result dispersion-point-double/nonliftable-circle-map: A circle map without a continuous real lift
+noncomputable example := @TopologyByExample.DispersionDouble.circleMap_continuous_no_lift
+assert_standard_axioms TopologyByExample.DispersionDouble.circleMap_continuous_no_lift
 -- Result divisor-topology/closure-of-point: The closure of a point is the set of its multiples
 noncomputable example := @TopologyByExample.DivisorTopology.closure_singleton
 assert_standard_axioms TopologyByExample.DivisorTopology.closure_singleton
@@ -24343,6 +24512,24 @@ assert_standard_axioms TopologyByExample.OpenLongRay.not_sigmaLocallyFiniteBase_
 -- Result open-long-ray/positive-ordinals-embed: The space contains a copy of the positive countable ordinals
 noncomputable example := @TopologyByExample.OpenLongRay.isInducing_ofIoi
 assert_standard_axioms TopologyByExample.OpenLongRay.isInducing_ofIoi
+-- Result oscillatory-punctiform-graph/projection: A continuous bijection onto the real line
+noncomputable example := @TopologyByExample.OscillatoryGraph.continuous_bijective_projection
+assert_standard_axioms TopologyByExample.OscillatoryGraph.continuous_bijective_projection
+-- Result oscillatory-punctiform-graph/continuity-points: Continuity points of the oscillatory sum
+noncomputable example := @TopologyByExample.OscillatoryGraph.continuousAt_oscillation_iff
+assert_standard_axioms TopologyByExample.OscillatoryGraph.continuousAt_oscillation_iff
+-- Result oscillatory-punctiform-graph/compact-subsets: Compact subsets are totally disconnected
+noncomputable example := @TopologyByExample.OscillatoryGraph.isTotallyDisconnected_of_isCompact
+assert_standard_axioms TopologyByExample.OscillatoryGraph.isTotallyDisconnected_of_isCompact
+-- Result oscillatory-punctiform-graph/cut-points: Every point is a cut point
+noncomputable example := @TopologyByExample.OscillatoryGraph.not_isPreconnected_compl_singleton
+assert_standard_axioms TopologyByExample.OscillatoryGraph.not_isPreconnected_compl_singleton
+-- Result oscillatory-punctiform-graph/interval-portions: Graph portions over open intervals are connected
+noncomputable example := @TopologyByExample.OscillatoryGraph.isPreconnected_preimage_projection
+assert_standard_axioms TopologyByExample.OscillatoryGraph.isPreconnected_preimage_projection
+-- Result oscillatory-punctiform-graph/bilateral-approach: Bilateral approach to every graph point
+noncomputable example := @TopologyByExample.OscillatoryGraph.bilateral_approach
+assert_standard_axioms TopologyByExample.OscillatoryGraph.bilateral_approach
 -- Result overlapping-interval/open-sets-star-shaped: Open sets are star-shaped about $0$
 noncomputable example := @TopologyByExample.OverlappingInterval.scale_mem
 assert_standard_axioms TopologyByExample.OverlappingInterval.scale_mem
@@ -25096,6 +25283,12 @@ example : Nontrivial TopologyByExample.CircleDoubledSequence :=
 -- Condition nonempty of circle-two-origins
 example : Nonempty TopologyByExample.CircleTwoOrigins :=
     inferInstance
+-- Condition nonempty of clopen-dispersion-tree
+example : Nonempty TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
+-- Condition nontrivial of clopen-dispersion-tree
+example : Nontrivial TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
 -- Condition nonempty of closed-infinite-broom
 example : Nonempty TopologyByExample.ClosedInfiniteBroom :=
     inferInstance
@@ -25158,6 +25351,12 @@ example : Nontrivial TopologyByExample.CollapsedErdosInfinity :=
     TopologyByExample.CollapsedErdosInfinity.nontrivial
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
+    inferInstance
+-- Condition nonempty of compact-clopen-transversal
+example : Nonempty TopologyByExample.ClopenTransversalSeed.Space :=
+    inferInstance
+-- Condition nontrivial of compact-clopen-transversal
+example : Nontrivial TopologyByExample.ClopenTransversalSeed.Space :=
     inferInstance
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
@@ -25332,6 +25531,9 @@ example : Nonempty TopologyByExample.DispersionCantorChain :=
     inferInstance
 -- Condition nontrivial of dispersion-cantor-chain
 example : Nontrivial TopologyByExample.DispersionCantorChain :=
+    inferInstance
+-- Condition nonempty of dispersion-point-double
+example : Nonempty TopologyByExample.DispersionDouble.Space :=
     inferInstance
 -- Condition nonempty of dispersion-tail-nat
 example : Nonempty TopologyByExample.DispersionTailNat :=
@@ -26302,6 +26504,12 @@ example : Nonempty TopologyByExample.OpenNatTychonoffPlank :=
 -- Condition nontrivial of open-nat-tychonoff-plank
 example : Nontrivial TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nontrivial
+-- Condition nonempty of oscillatory-punctiform-graph
+example : Nonempty TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
+-- Condition nontrivial of oscillatory-punctiform-graph
+example : Nontrivial TopologyByExample.OscillatoryGraph.Space :=
+    inferInstance
 -- Condition nonempty of overlapping-interval
 example : Nonempty TopologyByExample.OverlappingInterval :=
     inferInstance

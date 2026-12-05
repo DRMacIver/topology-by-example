@@ -57,6 +57,7 @@
 - sigma-locally-finite-base
 - biconnected
 - has-dispersion-point
+- has-countable-dispersion-set
 - arc-connected
 - locally-arc-connected
 - cardinality-less-than-c

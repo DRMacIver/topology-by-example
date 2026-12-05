@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "9d4cfb12c5888f701ed211b38fbda2ad6ca8ed97f13b64cf0ffeda921994eacc",
+  "input_sha256": "5ae99663f2fb41f00874a518e704b2e626d334cc09383b2cacc44ace35ebca98",
   "properties": [
     "t0",
     "t1",
@@ -8713,7 +8713,7 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "b5e5c92c3e6a9243e577d5946453fc124b1ffe6b4caf85f80fd598c03423b780",
+    "CandidateCoverage.lean": "52d7b92769ff8ee30e29876c851a9ee3b53e4fb77816c82c595737fd4e6ac7b3",
     "WitnessCore.lean": "163ff8df8a9a63923e90cd1b1e8ca65f4d6a48880a5662cd67508ff5949f5218",
     "WitnessShard00.lean": "0c5bbb57dd83e3cde14e7fed903d321a82cbb7510731d2a7aa3756de1d4dae1e",
     "WitnessShard01.lean": "334ad21f9f022aefbbc7fd6f51d4c5656406de18d895963faebb0a71087cacf1",
@@ -8740,7 +8740,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b1446eb0514159d5589a3364de4981014533b4163ecd391340390fbe3b180f16",
+        "body_sha256": "b8102d6435730aebb2b40be5ebeea0e8a54cfd73e1ea86d9f89ad91049e70216",
         "imports": [
           {
             "kind": "public import",
@@ -8872,6 +8872,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -8956,6 +8960,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CountableExtent"
           },
           {
@@ -8969,6 +8977,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CountablyCompactRegular"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -9184,6 +9196,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -9265,6 +9289,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
           },
           {
             "kind": "public import",

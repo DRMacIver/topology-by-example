@@ -1,0 +1,27 @@
+# Conjecture 5 working notes
+
+The [research account](research-account.md) is the entry point: results,
+examples, unsuccessful constructions, corrected arguments, and remaining
+questions. The broader conjecture has a CH counterexample. The existence
+of a separable counterexample remains unresolved in this investigation.
+
+The [formal proof index](formal-proof-index.md) identifies the completed
+Lean proofs and distinguishes them from arguments retained only in prose.
+The [archive index](archive-index.md) gives the contents of 36 intermediate
+notebooks. Those notebooks are historical records: their proposals and
+status claims must be read alongside the later account and corrections.
+
+Published mathematical pages are under `content/`. This directory and the
+auxiliary proofs under `TopologyByExample/Wip/` are excluded from the main
+site. The proof collection has a separate build target:
+
+```sh
+cd lean
+lake build --wfail TopologyByExample.Wip.Conjecture5Research
+```
+
+The [publication plan](../publication/plan.md) records integration and
+validation of the examples and the countable-dispersion theorem.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.

@@ -921,7 +921,7 @@ def test_grid_columns_are_grouped_by_study(built):
     assert groups[2][1] == expected
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "2", "25", "3", "3", "6", "1", "3", "3"]
+        "11", "2", "25", "3", "3", "6", "1", "4", "3"]
 
 
 @pytest.mark.integration
