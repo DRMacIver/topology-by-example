@@ -24,6 +24,7 @@ from topology_by_example.content_lean import (
     SLICE_GENERATED,
     SLICE_GENERATED_MODULE,
     render,
+    render_content_files,
     render_slice_files,
     slice_module_path,
 )
@@ -426,10 +427,23 @@ def test_s1_basis_equivalent_not_equal_to_pibase_projection(content, refs):
 
 
 def test_generated_lean_up_to_date(content, refs):
-    expected = render(content, refs.mathlib_crosswalk)
+    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk)
     assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"
     assert GENERATED.read_text(encoding="utf-8") == expected, (
         f"{GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+    )
+    shard_dir = GENERATED.with_suffix("")
+    expected_shard_paths = set()
+    for mod, text in sorted(content_shards.items()):
+        path = shard_dir / (mod.rsplit(".", 1)[-1] + ".lean")
+        expected_shard_paths.add(path)
+        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
+        assert path.read_text(encoding="utf-8") == text, (
+            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+        )
+    actual_shard_paths = set(shard_dir.glob("*.lean")) if shard_dir.is_dir() else set()
+    assert actual_shard_paths == expected_shard_paths, (
+        f"stale content check shard files; run `uv run {GENERATOR}`"
     )
 
 

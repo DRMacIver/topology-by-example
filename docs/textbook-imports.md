@@ -12,11 +12,9 @@ upfront to Mathlib polish.
 | Tier | Location | Lake target & lint | Role |
 | --- | --- | --- | --- |
 | **Tier 1 (canonical)** | `lean/TopologyByExample/` | In `defaultTargets`; full Mathlib linter set (`lake build --wfail`, `lake lint`) | Published spaces, operators, theorems, and study certificates |
-| **Tier 2 (bulk textbooks)** | `lean/Textbooks/<Book>.lean` + `lean/Textbooks/<Book>/` | Separate `[[lean_lib]]` with `srcDir = "Textbooks"`, `weak.linter.mathlibStandardSet = false`, **outside** `defaultTargets`; **zero `sorry`/axioms** | High-volume verified theorem & construction foundation |
+| **Tier 2 (bulk textbooks)** | `lean/Textbooks/<Book>.lean` + `lean/Textbooks/<Book>/` | Separate Lake package in `lean/Textbooks/lakefile.toml` (`weak.linter.mathlibStandardSet = false`, **zero `sorry`/axioms**) | High-volume verified theorem & construction foundation |
 
-Using `srcDir = "Textbooks"` with `name = "<Book>"` lets the raw textbook keep its exact
-internal module paths (`import Engelking.Glossary`, `import Engelking.Ch5.S5_1`, …) with
-**zero import rewrites**.
+Keeping Tier-2 textbooks in their own `lean/Textbooks/lakefile.toml` (which requires `..` to reuse the pinned Mathlib and `TopologyByExample` checkout) lets raw textbooks keep their exact internal module paths (`import Engelking.Glossary`, `import Engelking.Ch5.S5_1`, …) with **zero import rewrites**, while never touching `lean/lakefile.toml` or invalidating the canonical CI build cache.
 
 Proof quality in Tier 2 does not block downstream reuse once Lean's kernel accepts it;
 only **statement signatures**, **definition alignment**, and **universe polymorphism**
@@ -124,17 +122,15 @@ uv run tools/textbook_import.py check lean/Textbooks/<Book>/manifest.yaml
 
 ### Step 4 — Register the isolated Lake library
 
-Add the printed stanza to `lean/lakefile.toml` (outside `defaultTargets`):
+Add the printed stanza to `lean/Textbooks/lakefile.toml` (never `lean/lakefile.toml`, so adding a book never invalidates the canonical CI build cache):
 
 ```toml
 [[lean_lib]]
 name = "<Book>"
-srcDir = "Textbooks"
-leanOptions = { weak.linter.mathlibStandardSet = false }
 ```
 
 This keeps `lake build` and `lake lint` on canonical `TopologyByExample` completely
-unaffected; build the textbook on demand via `(cd lean && lake build <Book>)`.
+unaffected; build the textbook on demand via `(cd lean/Textbooks && lake build <Book>)`.
 
 ### Step 5 — Index, search, harvest, and mine
 

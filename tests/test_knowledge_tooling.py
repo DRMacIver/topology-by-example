@@ -208,7 +208,7 @@ def test_textbook_audit_scaffold_and_manifest_check(tmp_path, toy_content):
     assert manifest_path.is_file()
     assert Path(info["bridge"]).is_file()
     assert 'name = "ToyBook"' in info["lakefile_stanza"]
-    assert 'srcDir = "Textbooks"' in info["lakefile_stanza"]
+    assert "lean/Textbooks/lakefile.toml" in info["lakefile_stanza"]
 
     # Manifest validates cleanly against toy_content
     assert check_manifest(manifest_path, content=toy_content) == []

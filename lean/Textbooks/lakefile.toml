@@ -1,0 +1,19 @@
+name = "TopologyByExampleTextbooks"
+version = "0.1.0"
+
+# Separate Lake package for Tier-2 bulk textbook formalizations so registering new
+# textbooks never modifies `lean/lakefile.toml` or invalidates the canonical CI cache.
+# Inherits `lean/lean-toolchain` from the parent directory and reuses its Mathlib checkout.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = false
+
+[[require]]
+name = "TopologyByExample"
+path = ".."
+
+[[lean_lib]]
+name = "Engelking"

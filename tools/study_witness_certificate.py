@@ -74,7 +74,7 @@ def counting_declarations(witnesses, n):
             pinned = (f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
                       f"{lower or '(Nat.zero_le _)'})")
             return (f"Eq.subst (motive := fun j ↦ witnessRows j ∈ realisedRows) "
-                    f"({pinned} : i = ⟨{lo}, by decide⟩).symm existsRow{words[lo][1]}")
+                    f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm existsRow{words[lo][1]}")
         mid = lo + (hi - lo) // 2
         h = f"h{depth}"
         return (f"if {h} : i.val < {mid} then {realised(lo, mid, lower, h, depth + 1)} "
@@ -109,9 +109,9 @@ Authors: David R. MacIver
 -/
 """
 _REQUIRED_IMPORTS = (
-    "Mathlib", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
+    "TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
 )
-_CORE_REQUIRED_IMPORTS = ("Mathlib",)
+_CORE_REQUIRED_IMPORTS = ("TopologyByExample.Prelude",)
 
 
 def _balanced(values, offset=0):
@@ -328,6 +328,42 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
             ]
         shared_rules.update(prover.rules)
         shard_ns = f"Shard{shard_idx:02d}"
+        # Factor repeated compound carrier types inside private intermediate facts so Lean
+        # parses and prints shorter terms while keeping every public theorem signature verbatim.
+        private_decls = [
+            ("private " + d if d.startswith("theorem ") else d)
+            for d in prover.declarations
+        ]
+        import re as _re
+        shard_types = {
+            scratch.spaces[s].lean["type"]
+            for _, _, _, _, s in buckets[shard_idx]
+            if scratch.spaces[s].lean and scratch.spaces[s].lean.get("type")
+        }
+        cand_types = sorted(
+            (t for t in shard_types if " " in t and len(t) >= 24),
+            key=lambda t: (-len(t), t),
+        )
+        private_text = "\n".join(private_decls)
+        # Single-pass deterministic aliasing: count occurrences once, then substitute longest-first.
+        frequent = [t for t in cand_types if private_text.count(t) >= 3]
+        abbrev_decls = []
+        if frequent:
+            combined = _re.compile(
+                r"(?<![A-Za-z0-9_.])(?:" + "|".join(_re.escape(t) for t in frequent) + r")(?![A-Za-z0-9_.])"
+            )
+            counts: dict[str, int] = {}
+            for m in combined.finditer(private_text):
+                s_match = m.group(0)
+                counts[s_match] = counts.get(s_match, 0) + 1
+            chosen = [t for t in frequent if counts.get(t, 0) >= 3]
+            if chosen:
+                repl = {t: f"sp{i}" for i, t in enumerate(chosen)}
+                abbrev_decls = [f"private noncomputable abbrev {repl[t]} := {t}" for t in chosen]
+                sub_re = _re.compile(
+                    r"(?<![A-Za-z0-9_.])(?:" + "|".join(_re.escape(t) for t in chosen) + r")(?![A-Za-z0-9_.])"
+                )
+                private_text = sub_re.sub(lambda m: repl[m.group(0)], private_text)
         shard_body = (
             f"/-!\nGenerated witness proof shard {shard_idx:02d} for explicit study spaces.\n\n"
             "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
@@ -341,13 +377,13 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
             + "set_option linter.unusedTactic false\n"
             + "set_option linter.unreachableTactic false\n"
             + _GENERATED_LINTERS
-            + f"namespace StudyWitnessCertificate.{shard_ns}\n"
+            + "namespace StudyWitnessCertificate\n"
             + "open StudyWitnessCertificate.Core\n"
-            + "\n".join(prover.declarations + shard_bodies)
-            + f"\nend StudyWitnessCertificate.{shard_ns}\n"
+            + "\n".join(abbrev_decls + ([private_text] if private_text else []) + shard_bodies)
+            + "\nend StudyWitnessCertificate\n"
         )
         shard_mods = [
-            "Mathlib",
+            "TopologyByExample.Prelude",
             "WitnessCore",
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
@@ -375,15 +411,14 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         )
         + "\nend StudyWitnessCertificate.Core\n"
     )
-    core_mods = ["Mathlib", *needed_hand_written_modules(core_body)]
+    core_mods = ["TopologyByExample.Prelude", *needed_hand_written_modules(core_body)]
     core_part = SourceParts(
         _PREAMBLE,
         tuple(ImportSpec("import", m) for m in dict.fromkeys(core_mods)),
         scoped_heartbeats(core_body),
     )
 
-    witnesses = []
-    facade_bodies = []
+    witnesses = [dict(pattern=pattern, recipe=recipe) for _, pattern, recipe, _, _ in selected]
     n = len(properties)
     facade_defs = [
         "universe u",
@@ -393,21 +428,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         "/-- The truth values of the ordered study properties on a topological space. -/",
         f"noncomputable abbrev studyRow (X : Type u) [TopologicalSpace X] : Fin {n} → Bool := Core.studyRow X",
     ]
-    for index, pattern, recipe, _, sid in selected:
-        typ = scratch.spaces[sid].lean["type"]
-        terms = [_lit(scratch, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
-        conjunction = " ∧ ".join("(" + term + ")" for term in terms)
-        word = sum((bit == "1") << i for i, bit in enumerate(pattern))
-        encoded = f"fun i ↦ ({word} : Nat).testBit i.val"
-        shard_ns = f"Shard{witness_shard[index]:02d}"
-        facade_bodies += [
-            f"-- {pattern}: {recipe}",
-            f"theorem witness{index} : {conjunction} := {shard_ns}.witness{index}",
-            f"theorem realises{index} : studyRow ({typ}) = ({encoded}) := {shard_ns}.realises{index}",
-            f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) := {shard_ns}.existsRow{index}",
-        ]
-        witnesses.append(dict(pattern=pattern, recipe=recipe))
-    facade_bodies += counting_declarations(witnesses, n)
+    facade_bodies = counting_declarations(witnesses, n)
     facade_body = (
         "/-!\nGenerated proofs of the signed study properties for explicit witness spaces.\n\n"
         "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
