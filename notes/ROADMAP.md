@@ -47,9 +47,12 @@ The separate [Conjecture 5 formalization](connectedness-separation-study/conject
 constructs, under CH, a nontrivial nonseparable complete metric biconnected
 space with no dispersion point and connected complements of every finite set.
 `Conj5Complete.exists_counterexample` has CH as its sole hypothesis and uses
-only the standard Lean axioms. The construction remains in `Wip/`; canonical
-publication and study counts have not been changed. The separable question
-remains outside this result.
+only the standard Lean axioms. The construction is now canonical in
+`Spaces/CompleteMetricBiconnected` and `Theorems/CompleteBiconnected*`.
+The [publication pass](connectedness-separation-study/publication/plan.md)
+adds the interesting Polish examples, the countable-dispersion property and
+theorem, and a [working research account](connectedness-separation-study/working-notes/README.md)
+outside the site. The separable question remains outside the CH result.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need

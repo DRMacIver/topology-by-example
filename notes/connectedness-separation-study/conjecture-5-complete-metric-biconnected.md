@@ -6,13 +6,26 @@ false under CH. The complete construction and proofs are in
 The example is nonseparable, completely metrizable and biconnected, and remains
 connected after every finite deletion, so it has no dispersion point. The
 construction is formalized in
-[`Conj5Complete.lean`](../../lean/TopologyByExample/Wip/Conj5Complete.lean),
+[`Conj5Complete.lean`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnected.lean),
 with `TopologyByExample.Conj5Complete.exists_counterexample` as its final theorem.
 CH is its sole hypothesis; the theorem uses only the standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`. The
 [formalization record](conjecture-5-formalization.md) describes the checked
-construction. No canonical study resolution has been registered. It does not
-settle the separable question.
+construction. The CH example is now in the canonical library and on the site.
+It does not settle the separable question. The
+[working research account](working-notes/research-account.md) and
+[formal proof index](working-notes/formal-proof-index.md) describe the later
+publication and formalization pass.
+
+**Separable continuation, 4 December 2026:** the owner has now requested a
+resolution of the separable question itself. It remains unresolved. A further
+verified theorem in
+[`Conj5CompleteNonseparablyConnected.lean`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnectedSeparable.lean)
+shows that every separable subspace of the existing CH example is totally
+disconnected. Thus this example contains no nontrivial separable connected
+subspace, even without requiring the subspace to be closed or complete.
+The [formalization record](conjecture-5-formalization.md#separable-continuation)
+records this boundary and a checked obstruction to a countable gluing approach.
 
 The earlier handoff and audit below are retained as research history; their
 statements that the main problem remains unresolved describe the earlier stage.
@@ -167,8 +180,14 @@ formalise Lipham's constructions or introduce their existence as an axiom.
 The endpoint build and lint pass; all four declarations use only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-The **compact countable** transversal variant is not settled by these examples:
-their boundaries are infinite closed discrete sets. Also, bounded $F$ in the
+The **compact countable** transversal variant is now ruled out by the direct
+Lean proof in
+[`Conj5CompactCountableTransversal.lean`](../../lean/TopologyByExample/Wip/Conj5CompactCountableTransversal.lean):
+in a normal totally disconnected space, a compact countable clopen transversal
+must be the whole space. The associated two-closed-set obstruction rules out
+a nontrivial connected normal space covered by two closed totally disconnected
+sets with compact countable intersection. The examples above instead have
+infinite closed discrete boundaries. Also, bounded $F$ in the
 standard complete Erdős space is not an unresolved case: if $\|f\|\le R$ for
 all $f\in F$, choose an integer $k>R^2$. The nonempty clopen cylinder requiring
 the first $k$ coordinates to equal $1$ misses $F$.
@@ -220,7 +239,7 @@ Do **not** waste time re-testing these dead ends:
    - Look closely at **dimension theory / almost zero-dimensional Polish spaces** (Dijkstra & van Mill, *Erdős space and homeomorphism groups of manifolds*; Oversteegen–Tymchatyn; Lipham 2018 & later Lipham papers on widely-connected / biconnected / punctiform / almost zero-dimensional spaces).
    - P1 itself cannot be an impossibility lemma; see §3. Any replacement obstruction
      must use further consequences of biconnectedness. The compact countable
-     transversal variant is a separate question.
+     transversal variant is now ruled out by the Lean theorem recorded in §3.
    - In **P2**, $K$ is countable Polish, hence scattered. A Cantor–Bendixson
      approach would need an additional, unproved splitting lemma: that suitable
      clopen splits of $Y\setminus K$ yield two closed nontrivial Polish

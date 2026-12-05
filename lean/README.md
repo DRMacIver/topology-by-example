@@ -1916,3 +1916,45 @@ non-countably-metacompact dispersion-free biconnected spaces under $\diamondsuit
 and `Spaces/MillerDiamondCompactAttachment` build the `K`-modified Miller space and eight
 separable-fibre `MillerAttach` dispersion-free biconnected spaces across the countably
 metacompact separation ladder.
+
+## Conjecture 5 examples and working proofs
+
+`Theorems/CountableDispersionSet` defines `HasCountableDispersionSet`, without
+requiring the removed set to be closed or nonempty, and proves its basic
+implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
+proves that every Polish biconnected space has this property.
+
+`Spaces/OscillatoryGraph` constructs the connected Polish punctiform graph of
+an explicit sum of rational-pole sine functions. `Spaces/ClopenTransversalSeed`
+constructs a totally disconnected Polish space with a proper compact Cantor
+clopen transversal. `Spaces/DispersionDouble` constructs a Polish
+dispersion-point double with a continuous circle map having no real lift.
+The supporting graph lemmas are in `Theorems/OscillatoryGraph*`, and
+`Theorems/ClopenPiBaseObstruction` also proves the clopen π-base obstruction
+for complete Erdős space and the puncture of its dispersion-point extension.
+
+`Spaces/ClopenDispersionTree` constructs the Polish dispersion-point space
+whose puncture has no countable clopen algebra π-base but has a Polish binary
+function group in the compact-open topology. `Theorems/ClopenDispersionTree*`
+and `ClopenTransversalSeedPorts` build its complete metric seed tree;
+`ClosedSetMetricCollapse` supplies the continuous metric identification and
+puncture homeomorphism. `ClopenFunctionSpace*` proves the compact-reflection
+and locally finite closed-cover theorems and applies them to the actual tree.
+
+The CH example is canonical in `Spaces/CompleteMetricBiconnected`, with
+construction modules under `Theorems/CompleteBiconnected*`.
+`Spaces/CompleteMetricBiconnectedSeparable` proves that every separable
+subspace is totally disconnected and that its countable core disperses it.
+The superseded, identical working copies of the construction have been removed.
+
+Completed auxiliary proofs are deliberately kept out of the library root and
+the main site. Build their entry point separately:
+
+```sh
+lake build --wfail TopologyByExample.Wip.Conjecture5Research
+```
+
+The [formal proof index](../notes/connectedness-separation-study/working-notes/formal-proof-index.md)
+and [research account](../notes/connectedness-separation-study/working-notes/research-account.md)
+record the exact endpoints, informal arguments, corrected attempts, and
+remaining separable question.

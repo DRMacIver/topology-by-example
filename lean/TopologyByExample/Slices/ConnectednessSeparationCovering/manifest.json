@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "bdda1c993c1c1e298c1bdc7708dfb89f0190a9b6c2a48edbd2f3d936e8f4342c",
+  "input_sha256": "1a90af97f45c54a78c0db7c2f398e9928327a7bd7758dee78613a98222aa3efd",
   "properties": [
     "t0",
     "t1",
@@ -8728,19 +8728,19 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "b5e5c92c3e6a9243e577d5946453fc124b1ffe6b4caf85f80fd598c03423b780",
+    "CandidateCoverage.lean": "52d7b92769ff8ee30e29876c851a9ee3b53e4fb77816c82c595737fd4e6ac7b3",
     "WitnessCore.lean": "163ff8df8a9a63923e90cd1b1e8ca65f4d6a48880a5662cd67508ff5949f5218",
     "WitnessShard00.lean": "0c5bbb57dd83e3cde14e7fed903d321a82cbb7510731d2a7aa3756de1d4dae1e",
-    "WitnessShard01.lean": "585ac6bae55edebcdf600781d9ddfdab76d74eeb0d53ed2d9b89b69d3b25d08c",
+    "WitnessShard01.lean": "f464eba6abd90e517521a846647f667451fe35765f57c4cbc745c941af2f6c78",
     "WitnessShard02.lean": "62fdcd45c875ba068116d238872a953ffad2b699a2f4eb6ec02d58602dd23c66",
     "WitnessShard03.lean": "ed1bd1d0b27895a12c96ca27548cbd9765120c7d8df9842346ccdf0bb2419569",
     "WitnessShard04.lean": "5fb939e47cf356d9ac47200f7a7df242f40fb5440e43be882d4857b61ae8d283",
-    "WitnessShard05.lean": "e30b1c3096474e160509130511478e2a3529d3e937c04d562f438c3d8bb78105",
+    "WitnessShard05.lean": "00263407f3b4c60d3aa6a461ca3e5d8387304577febb472c9a449cb4997fa3f3",
     "WitnessShard06.lean": "a3b604742f46a517c39bf8d95cb9aa4e998d230e91ada528abd1f30fddd7248e",
     "WitnessShard07.lean": "f6387a60927cc8848237a4f7d34c863c0ec8c5c190e3f9a8b0b6706787d2f3cd",
     "WitnessShard08.lean": "cd89171c84ffc9a041ca65ba99ee9ce79198128b7c2ce308840776bafd89e616",
     "WitnessShard09.lean": "c823daa055ba444b19d2d168c60d8c3865a130002c19da7abce0404ca23c8d7b",
-    "WitnessShard10.lean": "06595335cb21d5d750c83c6a18a0106301a92af4bc75a70872cf65345d4064e6",
+    "WitnessShard10.lean": "72e32c50731324e6892b21fd836aa6da7a414af6c5f7cea29034bea0f925353c",
     "WitnessShard11.lean": "3ddd0da02e38be541bc3f4b98d6d162a72b7db9cc93d6e8507c1ffc0b59ed3e5",
     "WitnessShard12.lean": "7912f8663b1fba069c4969c4d05367acbe2dcd2f47cc961aee0d1bf5a79ebce0",
     "WitnessShard13.lean": "fe4acf9272903463d299f8293d8385b965197c0442a8edd48548294d44c3a2ad",
@@ -8755,7 +8755,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b1446eb0514159d5589a3364de4981014533b4163ecd391340390fbe3b180f16",
+        "body_sha256": "b8102d6435730aebb2b40be5ebeea0e8a54cfd73e1ea86d9f89ad91049e70216",
         "imports": [
           {
             "kind": "public import",
@@ -8887,6 +8887,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -8971,6 +8975,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CountableExtent"
           },
           {
@@ -8984,6 +8992,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CountablyCompactRegular"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -9199,6 +9211,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -9280,6 +9304,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
           },
           {
             "kind": "public import",
@@ -11560,6 +11596,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -11625,6 +11665,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConvexLocalArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
           },
           {
             "kind": "public import",
@@ -11797,6 +11841,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PathlessCone"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
             "kind": "public import",
@@ -15228,6 +15276,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -15285,6 +15337,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
           },
           {
             "kind": "public import",
@@ -15449,6 +15505,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.Paracompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
             "kind": "public import",
@@ -19775,6 +19835,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountablePointMetacompact"
           },
           {
@@ -19836,6 +19900,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
           },
           {
             "kind": "public import",
@@ -20008,6 +20076,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.Paracompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
             "kind": "public import",
