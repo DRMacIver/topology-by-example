@@ -144,7 +144,7 @@
 {# ``groups`` (optional): the columns in groups, (``ColumnGroup``, properties), labelled above them. #}
 {% macro matrix(spaces, props, caption, cap_id, groups=none) %}
 {% set ns = namespace(open=false, expected=false) %}
-{% for sid in spaces %}{% for p in props %}{% set cell = site.cell[(sid, p)] %}{% if cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
+{% for sid in spaces %}{% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% if cell is none or cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
 {% if ns.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: no verified value is recorded. Researched questions link to the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>.</p>{% endif %}
 {{ nv_legend(false, ns.expected) }}
 <div class="table-scroll{% if groups %} matrix-scroll{% endif %}" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
@@ -160,8 +160,8 @@
     {% else %}
     <tr{% if site.is_member(sid) %} class="member-row"{% endif %}>
       <th scope="row">{{ site.link("space", sid, root) }}</th>
-      {% for p in props %}{% set cell = site.cell[(sid, p)] %}
-      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "currently unknown", "independent": "independent of ZFC"}.get(cell.value, cell.value) }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
+      {% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% set val = cell.value if cell is not none else "unknown" %}{% set has_anchor = site.c.properties[p].main or (cell is not none and site.has_fact_anchor(sid, p)) %}
+      <td class="cell v-{{ val }}"><a href="{{ root }}{{ site.href('space', sid, ('p-' ~ p) if has_anchor else none) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "currently unknown", "independent": "independent of ZFC"}.get(val, val) }}{% if val != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(val, compact=True) }}{% if val != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
       {% endfor %}
     </tr>
     {% endif %}

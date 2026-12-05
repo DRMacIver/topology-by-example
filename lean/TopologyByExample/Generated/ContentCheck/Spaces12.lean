@@ -69,6 +69,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -322,9 +324,18 @@ example : ¬(PreconnectedSpace TopologyByExample.ConcentricCircles) :=
 -- concentric-circles: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ConcentricCircles), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ConcentricCircles.not_countableChainCondition
+-- concentric-circles: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.ConcentricCircles :=
+    TopologyByExample.CompactHausdorff.concentricCircles_eberleinCompact
 -- concentric-circles: first-countable = true
 example : FirstCountableTopology TopologyByExample.ConcentricCircles :=
     TopologyByExample.ConcentricCircles.firstCountableTopology
+-- concentric-circles: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ConcentricCircles :=
+    TopologyByExample.CompactHausdorff.concentricCircles_hereditarilyParacompact
+-- concentric-circles: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.ConcentricCircles, @OrderTopology TopologyByExample.ConcentricCircles _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.concentricCircles_not_linearlyOrderable
 -- concentric-circles: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ConcentricCircles) :=
     TopologyByExample.ConcentricCircles.not_locallyConnectedSpace
@@ -1004,6 +1015,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.StoneCechRemainder), (∀ s ∈ 
 -- stone-cech-remainder: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.StoneCechRemainder) :=
     TopologyByExample.StoneCechRemainder.not_extremallyDisconnected
+-- stone-cech-remainder: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.StoneCechRemainder :=
+    TopologyByExample.CompactHausdorff.stoneCechRemainder_fSpace
 -- stone-cech-remainder: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.StoneCechRemainder) :=
     TopologyByExample.StoneCechRemainder.not_scatteredSpace
@@ -1016,6 +1030,9 @@ example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.StoneCec
 -- stone-cech-remainder: t2 = true
 example : T2Space TopologyByExample.StoneCechRemainder :=
     inferInstance
+-- stone-cech-remainder: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechRemainder :=
+    TopologyByExample.CompactHausdorff.stoneCechRemainder_weightAtMostContinuum
 -- stone-cech-remainder: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.StoneCechRemainder :=
     inferInstance

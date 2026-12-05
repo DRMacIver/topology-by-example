@@ -417,7 +417,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
 @pytest.mark.integration
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
-    assert {p for st in c.slices.values() for p in st.properties} <= set(c.main_properties)
+    assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
     for sid in c.spaces:
         html = space_html(built, sid)
         for pid in c.main_properties:

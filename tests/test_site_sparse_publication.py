@@ -178,3 +178,71 @@ def test_complete_sparse_recipe_accepts_partial_ingredients_but_dense_study_does
         'base_spaces: [top, s011, s110, s001]\ntop_space: top\n---\nDense toy study.\n')
     with pytest.raises(SiteError, match='s011/gamma'):
         build_site(tmp_path / 'dense-site', root, SiteConfig(strict=True), with_sources=False)
+
+
+def test_ambient_sparse_study_with_secondary_property(tmp_path, monkeypatch):
+    """Ambient hypotheses scope candidate coverage, reject non-ambient witnesses, and permit secondary properties."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+    import study_interface_check
+
+    root, _, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    from study_fixtures import secondary
+    # Add a secondary property 'delta' known on s110 (beta=true) and unknown on s011 (beta=true)
+    secondary(root, 'delta', 'Toy.Delta X')
+    (root / 'spaces/s110/delta.md').write_text(
+        '---\nvalue: true\nstatus: lean\nlean: Toy.s110_delta\n---\nDelta holds.\n'
+    )
+    (root / 'spaces/top/delta.md').write_text(
+        '---\nvalue: true\nstatus: lean\nlean: Toy.top_delta\n---\nDelta holds.\n'
+    )
+    refresh_bundle(root, tmp_path)
+    content = load_content(root)
+
+    # Witness failing ambient beta (s001 has beta=false) must be rejected.
+    with pytest.raises(ValueError, match="ambient hypothesis 'beta'"):
+        bundle.generate(
+            content, ['alpha', 'delta'],
+            {'properties': ['alpha', 'delta'], 'rows': [{'pattern': '01', 'verified_witnesses': ['s001']}]},
+            module_prefix='TopologyByExample.Slices.AmbientToy',
+            ambient=['beta'],
+        )
+
+    # Valid ambient study with secondary property delta.
+    sources, manifest = bundle.generate(
+        content, ['alpha', 'delta'],
+        {'properties': ['alpha', 'delta'], 'rows': [{'pattern': '11', 'verified_witnesses': ['s110']}]},
+        module_prefix='TopologyByExample.Slices.AmbientToy',
+        ambient=['beta'],
+    )
+    assert manifest['ambient'] == ['beta']
+    assert 'h_amb_0' in sources['CandidateCoverage.lean']
+    assert 'def ambient' in sources['AllWitnessRows.lean']
+    assert '@ambient X t' in sources['AllWitnessRows.lean']
+    assert 'h_amb_0' in sources['StudyClassification.lean']
+
+    # Fresh-context interface check renders cleanly with ambient predicates.
+    iface = study_interface_check.render(content, manifest, current_imports=[])
+    assert 'def ambient' in iface and 'h_amb_0' in iface
+
+    # Write bundle + slice and build strict site.
+    dest = tmp_path / 'lean' / 'TopologyByExample' / 'Slices' / 'AmbientToy'
+    bundle.write_bundle(sources, manifest, dest)
+    (root / 'certificates/amb.json').write_text(json.dumps(manifest))
+    (root / 'slices/amb.md').write_text(
+        '---\nname: Ambient toy study\nambient: [beta]\nproperties: [alpha, delta]\n'
+        'sparse:\n  certificate: certificates/amb.json\n  allow_unresolved: true\n'
+        f"lean:\n  module: {manifest['lean']['module']}\n  correctness: {manifest['lean']['correctness']}\n"
+        f"  coverage: {manifest['lean']['coverage']}\n  bounds: {manifest['lean']['bounds']}\n"
+        '---\nAmbient study body.\n'
+    )
+    content2 = load_content(root)
+    rep = sparse.check_sparse(content2, content2.slices['amb'])
+    assert rep.ok, rep.problems
+    check_lean = '\n'.join(sparse.render_check(content2, content2.slices['amb']))
+    assert 'AmbientToy.Witnesses.ambient' in check_lean and 'h_amb_0' in check_lean
+
+    built = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
+    page = (built.out / 'monographs/amb.html').read_text()
+    assert 'Ambient hypotheses:' in page and 'Beta' in page

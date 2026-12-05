@@ -65,7 +65,7 @@ variable {α : Ordinal.{0}}
 /-- The ordinal space `[0, α)` is linearly orderable: its topology is the order topology of the
 order of the ordinals. -/
 theorem linearlyOrderable :
-    ∃ o : LinearOrder (Set.Iio α), letI := o; OrderTopology (Set.Iio α) :=
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- In the ordinal space `[0, α)`, every closed initial segment `[0, β]` is open: it is the

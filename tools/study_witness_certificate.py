@@ -44,13 +44,17 @@ from topology_by_example.sparse_studies import register_recipe, recipe_type
 _term_mode = term_mode_declaration
 
 
-def counting_declarations(witnesses, n):
+def counting_declarations(witnesses, n, *, ambient=()):
     """Prove distinctness and a numerical lower bound without scanning all rows."""
     m = len(witnesses)
+    if ambient:
+        realised_body = "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = r}"
+    else:
+        realised_body = "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}"
     lines = [
         "/-- The study assignments realised by topological spaces with carriers in `Type`. -/",
         f"def realisedRows : Set (Fin {n} → Bool) :=",
-        "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
+        realised_body,
     ]
     if m == 0:
         return lines + ["theorem lower_bound : 0 ≤ realisedRows.ncard := Nat.zero_le _"]
@@ -124,9 +128,9 @@ def _balanced(values, offset=0):
     )
 
 
-def _study_row_defs(content, properties):
+def _study_row_defs(content, properties, *, ambient=()):
     n = len(properties)
-    return [
+    defs = [
         "universe u",
         "/-- The topological proposition at each coordinate of the ordered study. -/",
         f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if n > 1 else '_i'} : Fin {n}) : Prop := "
@@ -135,6 +139,13 @@ def _study_row_defs(content, properties):
         f"noncomputable def studyRow (X : Type u) [TopologicalSpace X] : Fin {n} → Bool := "
         "fun i ↦ @decide (studyProperty X i) (Classical.propDecidable _)",
     ]
+    if ambient:
+        amb_prop = " ∧ ".join(f"({_expr(content, pid, 'X')})" for pid in ambient)
+        defs += [
+            "/-- The ambient hypotheses assumed for every space in this study. -/",
+            f"def ambient (X : Type u) [TopologicalSpace X] : Prop := {amb_prop}",
+        ]
+    return defs
 
 
 def _mk_realises_helpers(content, properties, *, private=True):
@@ -156,12 +167,15 @@ def _mk_realises_helpers(content, properties, *, private=True):
     ]
 
 
-def _select_witnesses(content, inventory):
+def _select_witnesses(content, inventory, *, ambient=()):
     properties = inventory["properties"]
     if not properties or len(set(properties)) != len(properties):
         raise ValueError("study properties must be nonempty and distinct")
     if any(p not in content.properties for p in properties):
         raise ValueError("unknown study property")
+    ambient = tuple(ambient)
+    if any(p not in content.properties for p in ambient):
+        raise ValueError("unknown ambient property")
     # Anonymous construction nodes and proof caches belong to this rendering only.
     scratch = replace(content, spaces=dict(content.spaces))
     selected, seen = [], set()
@@ -188,6 +202,10 @@ def _select_witnesses(content, inventory):
         raw_row = evaluate(scratch, expression, ())
         if raw_row.contradictions:
             raise ValueError(f"contradictory witness recipe: {recipe}")
+        for ap in ambient:
+            aval = raw_row.derivations.get(ap)
+            if aval is None or aval.status != "lean" or aval.value is not True:
+                raise ValueError(f"inventory witness fails ambient hypothesis {ap!r}: {recipe}")
         for pid, bit in zip(properties, pattern):
             value = raw_row.derivations.get(pid)
             if value is None or value.status != "lean" or value.value != (bit == "1"):
@@ -195,6 +213,10 @@ def _select_witnesses(content, inventory):
         recipe = expr_str(expression)
         sid = register_recipe(scratch, expression)
         current = space_row(scratch, sid)
+        for ap in ambient:
+            aval = current.derivations.get(ap)
+            if aval is None or aval.status != "lean" or aval.value is not True:
+                raise ValueError(f"inventory witness fails ambient hypothesis {ap!r}: {recipe}")
         for pid, bit in zip(properties, pattern):
             value = current.derivations.get(pid)
             if value is None or value.status != "lean" or value.value != (bit == "1"):
@@ -210,13 +232,15 @@ def _realises_args(pattern, names):
     )
 
 
-def render_parts(content, inventory, *, include_rows=False):
+def render_parts(content, inventory, *, include_rows=False, ambient=()):
     """Reconstruct witnesses and return source with an explicit structural import block."""
-    scratch, properties, selected = _select_witnesses(content, inventory)
+    ambient = tuple(ambient)
+    scratch, properties, selected = _select_witnesses(content, inventory, ambient=ambient)
     prover = SharedProof(scratch)
     bodies, witnesses = [], []
     for index, pattern, recipe, _, sid in selected:
         names = [prover.prove(sid, pid) for pid in properties]
+        amb_names = [prover.prove(sid, pid) for pid in ambient]
         typ = scratch.spaces[sid].lean["type"]
         terms = [
             _lit(scratch, pid, bit == "1", typ)
@@ -236,9 +260,18 @@ def render_parts(content, inventory, *, include_rows=False):
             bodies += [
                 f"theorem realises{index} : studyRow ({typ}) = ({encoded}) :=",
                 f"  mk_realises {word} {_realises_args(pattern, names)}",
-                f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) :=",
-                f"  ⟨({typ}), inferInstance, realises{index}⟩",
             ]
+            if ambient:
+                amb_proof = amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩"
+                bodies += [
+                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = ({encoded}) :=",
+                    f"  ⟨({typ}), inferInstance, {amb_proof}, realises{index}⟩",
+                ]
+            else:
+                bodies += [
+                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) :=",
+                    f"  ⟨({typ}), inferInstance, realises{index}⟩",
+                ]
         witnesses.append(dict(pattern=pattern, recipe=recipe))
     modules = [*_REQUIRED_IMPORTS, *hand_written_modules()]
     header = """/-!
@@ -256,8 +289,8 @@ set_option Elab.async false
 namespace StudyWitnessCertificate
 """
     if include_rows:
-        header += "\n".join(_study_row_defs(scratch, properties) + _mk_realises_helpers(scratch, properties)) + "\n"
-        bodies += counting_declarations(witnesses, len(properties))
+        header += "\n".join(_study_row_defs(scratch, properties, ambient=ambient) + _mk_realises_helpers(scratch, properties)) + "\n"
+        bodies += counting_declarations(witnesses, len(properties), ambient=ambient)
     source = header + "\n".join(
         render_rules(scratch, prover.rules)
         + render_logic_pool(prover.logic_pool)
@@ -282,7 +315,7 @@ def _shard_for_pattern(pattern: str, shard_count: int) -> int:
     return int(hashlib.sha256(pattern.encode("utf-8")).hexdigest(), 16) % shard_count
 
 
-def render_sharded_parts(content, inventory, *, shard_count: int = 16):
+def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=()):
     """Reconstruct witnesses across parallel, stably partitioned shard modules.
 
     ``WitnessCore.lean`` holds the shared study definitions, deduplicated propositional
@@ -290,7 +323,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
     proofs with minimal per-shard imports; ``AllWitnessRows.lean`` re-exports the exact
     public declarations and proves the cardinality lower bound.
     """
-    scratch, properties, selected = _select_witnesses(content, inventory)
+    ambient = tuple(ambient)
+    scratch, properties, selected = _select_witnesses(content, inventory, ambient=ambient)
     buckets: dict[int, list] = {}
     for item in selected:
         _, pattern, _, _, _ = item
@@ -312,6 +346,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
                 if sp.lean and sp.lean.get("module"):
                     extra_space_mods.add(sp.lean["module"])
             names = [prover.prove(sid, pid) for pid in properties]
+            amb_names = [prover.prove(sid, pid) for pid in ambient]
             typ = scratch.spaces[sid].lean["type"]
             terms = [_lit(scratch, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
             conjunction = " ∧ ".join("(" + term + ")" for term in terms)
@@ -323,9 +358,18 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
                 f"theorem witness{index} : {conjunction} := {proof}",
                 f"theorem realises{index} : Core.studyRow ({typ}) = ({encoded}) :=",
                 f"  Core.mk_realises {word} {_realises_args(pattern, names)}",
-                f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = ({encoded}) :=",
-                f"  ⟨({typ}), inferInstance, realises{index}⟩",
             ]
+            if ambient:
+                amb_proof = amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩"
+                shard_bodies += [
+                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = ({encoded}) :=",
+                    f"  ⟨({typ}), inferInstance, {amb_proof}, realises{index}⟩",
+                ]
+            else:
+                shard_bodies += [
+                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = ({encoded}) :=",
+                    f"  ⟨({typ}), inferInstance, realises{index}⟩",
+                ]
         shared_rules.update(prover.rules)
         shard_ns = f"Shard{shard_idx:02d}"
         # Factor repeated compound carrier types inside private intermediate facts so Lean
@@ -404,7 +448,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         + "set_option maxRecDepth 20000\n"
         + "namespace StudyWitnessCertificate.Core\n"
         + "\n".join(
-            _study_row_defs(scratch, properties)
+            _study_row_defs(scratch, properties, ambient=ambient)
             + _mk_realises_helpers(scratch, properties, private=False)
             + render_logic_pool(shared_logic_pool, private=False)
             + render_rules(scratch, shared_rules, private=False)
@@ -428,7 +472,12 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         "/-- The truth values of the ordered study properties on a topological space. -/",
         f"noncomputable abbrev studyRow (X : Type u) [TopologicalSpace X] : Fin {n} → Bool := Core.studyRow X",
     ]
-    facade_bodies = counting_declarations(witnesses, n)
+    if ambient:
+        facade_defs += [
+            "/-- The ambient hypotheses assumed for every space in this study. -/",
+            "abbrev ambient (X : Type u) [TopologicalSpace X] : Prop := Core.ambient X",
+        ]
+    facade_bodies = counting_declarations(witnesses, n, ambient=ambient)
     facade_body = (
         "/-!\nGenerated proofs of the signed study properties for explicit witness spaces.\n\n"
         "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"

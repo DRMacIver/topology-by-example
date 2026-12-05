@@ -887,6 +887,10 @@ class Site:
             listed = self.listed_facts[sid]
             rest = [x for x in by_space[sid] if (sid, x.property) in shown and x not in listed]
             self.shown_facts[sid] = listed + rest
+        self._shown_fact_keys = {(sid, x.property) for sid, xs in self.shown_facts.items() for x in xs}
+
+    def has_fact_anchor(self, sid: str, pid: str) -> bool:
+        return (sid, pid) in self._shown_fact_keys
 
     # ----- citations: which shown prose links to which record
 

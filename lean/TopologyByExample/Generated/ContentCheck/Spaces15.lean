@@ -67,6 +67,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -377,6 +378,9 @@ example : CompactSpace Circle :=
 -- circle: finite = false
 example : ¬(Finite Circle) :=
     TopologyByExample.Circle.not_finite
+-- circle: linearly-orderable = false
+example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 -- circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace Circle :=
     TopologyByExample.locallyArcConnectedSpace_circle
@@ -624,7 +628,7 @@ example : ∃ s : Set TopologyByExample.LexicographicIntegerOmegaOne, IsClosed s
 example : ¬(ExtremallyDisconnected TopologyByExample.LexicographicIntegerOmegaOne) :=
     TopologyByExample.LexicographicIntegerOmegaOne.not_extremallyDisconnected
 -- lexicographic-integer-omega-one: linearly-orderable = true
-example : ∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, letI := o; OrderTopology TopologyByExample.LexicographicIntegerOmegaOne :=
+example : ∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder :=
     TopologyByExample.LexicographicIntegerOmegaOne.linearlyOrderable
 -- lexicographic-integer-omega-one: paracompact = true
 example : ParacompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
@@ -703,7 +707,7 @@ example : ¬(∀ S : Set (Set TopologyByExample.OmegaOne), (∀ s ∈ S, IsOpen 
 example : FirstCountableTopology TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.instFirstCountableTopology
 -- omega-one: linearly-orderable = true
-example : ∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne :=
+example : ∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder :=
     TopologyByExample.OmegaOne.exists_linearOrder_orderTopology
 -- omega-one: omega-bounded = true
 example : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s) :=
