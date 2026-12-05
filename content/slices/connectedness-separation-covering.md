@@ -444,7 +444,7 @@ and every perfectly normal space is countably metacompact, since
 and
 [countably paracompact spaces are countably metacompact](../theorems/countably-paracompact-implies-countably-metacompact.md).
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
-every metrizable space is paracompact and countably metacompact as well.
+every metrizable space is countably metacompact; [metrizable spaces are also paracompact](../theorems/metrizable-implies-paracompact.md).
 
 Together, the implications among these properties rule out 1,073,740,357 of the 1,073,741,824
 combinations, leaving a cover of 1,467 candidate combinations. Every topological space has one of
@@ -482,13 +482,14 @@ fails countable metacompactness.
 Balogh’s [hereditarily normal Dowker space](../spaces/balogh-dowker/index.md) supplies a
 zero-dimensional scattered example that fails countable metacompactness. Its complete
 [arc space](../spaces/balogh-arc-space/index.md), complete
-[Bernstein space](../spaces/balogh-bernstein-space/index.md), and
-[Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) preserve that failure
-while giving different connectedness properties. The [real line with a lower-ray positive
-half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same covering
-obstruction.
-In the [Solomon space with repeated isolated levels](../spaces/solomon-repeated-isolated-levels/index.md),
-countable metacompactness holds despite the failure of a clopen base. Its
+[Bernstein space](../spaces/balogh-bernstein-space/index.md) and
+[Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) keep that failure
+while being, respectively, arc connected and locally arc connected; connected and locally
+connected with every path constant; and biconnected with a dispersion point. The [real line with a lower-ray positive
+half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same failure.
+
+The [Solomon space with repeated isolated levels](../spaces/solomon-repeated-isolated-levels/index.md)
+is totally separated and countably metacompact but has no base of clopen sets. Its
 [double](../spaces/double-solomon-repeated-isolated-levels/index.md) has two points that no
 clopen set separates.
 
@@ -496,8 +497,8 @@ The [local](../spaces/swingle-power-local/index.md) and
 [global](../spaces/swingle-power-global/index.md) refinements of the Swingle graph with a power fibre
 are both biconnected and have no dispersion point. The global refinement is countably metacompact,
 and the local refinement contains a closed copy of the continuum power of the discrete naturals.
-For scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
-of a stationary graph preserves total separation, while collapsing
+Among scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
+of a stationary graph gives a totally separated space, while collapsing
 [both fibres to distinct points](../spaces/stationary-graph-double-quotient/index.md)
 produces two points that no clopen set separates. The disjoint sum of either quotient with the
 one-point compactification of the [Thomas plank](../spaces/thomas-plank/index.md) is normal,
@@ -515,10 +516,10 @@ is hereditarily normal and fails countable metacompactness.
 Twenty-nine further candidate combinations are realised under additional set-theoretic
 assumptions:
 
-- two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from the
+- two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, realised by the
   [Miller attachment of the diamond scattered compactification](../spaces/miller-diamond-compact-attachment/index.md)
   and the [Miller attachment of the diamond scattered sum](../spaces/miller-diamond-sum-attachment/index.md),
-  separable-fibre attachments of [Miller's biconnected set](../spaces/miller-biconnected-set/index.md);
+  both separable-fibre attachments of [Miller's biconnected set](../spaces/miller-biconnected-set/index.md);
 - fifteen under [the continuum hypothesis](../axioms/ch.md), built from
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), separable-fibre point
   attachments of Miller's set (including
@@ -535,11 +536,12 @@ assumptions:
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md),
   [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), together with
-  disjoint sums, binary products, uniform-height cones and indiscrete blow-ups formed with ZFC
-  spaces.
+  disjoint sums of these spaces with themselves or with the unit interval, the product of the
+  compact Suslin interval with the unit interval, and uniform-height cones and indiscrete
+  blow-ups.
 
-Some combinations realised by these conditional constructions also have examples in ZFC.
-A combination with both kinds of example is counted once, among the 1,438 realised in ZFC.
+Some combinations realised by these constructions also have examples in ZFC; each such
+combination is counted once, among the 1,438 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
@@ -548,5 +550,6 @@ establish existence in ZFC or independence from ZFC.
 
 Every one of the 1,467 candidate combinations is realised either in ZFC (1,438 combinations) or
 under an explicit set-theoretic assumption beyond ZFC (29 combinations). No candidate combination
-remains unresolved, though removing the additional set-theoretic assumptions for the 29
-conditional combinations — or establishing their independence from ZFC — remains open.
+is left without an example, but for the 29
+conditional combinations this page gives no example in ZFC and does not establish independence
+from ZFC.
