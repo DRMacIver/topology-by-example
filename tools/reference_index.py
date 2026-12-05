@@ -70,6 +70,62 @@ TELLTALES = [re.compile(p, re.I) for p in (
     r"\.pdf\b", r"\.djvu?\b", r"\.epub\b", r"anna.s archive", r"\b[0-9a-f]{32}\b")]
 
 
+KIND_WORDS = {"theorem": "theorem", "proposition": "proposition", "lemma": "lemma", "corollary": "corollary",
+              "definition": "definition", "example": "example", "problem": "problem", "exercise": "exercise",
+              "question": "problem", "conjecture": "problem"}
+WARN_CAP = 12
+REREAD = "re-read that page; add an item for anything missed; if nothing is missing, ignore this warning"
+
+
+def phrase_regex(phrases):
+    return re.compile("|".join(r"\b" + r"\s+".join(map(re.escape, p.split())) for p in phrases), re.I)
+
+
+DEFINITION_CUES = phrase_regex(["is called", "are called", "we say that", "is said to be", "are said to be",
+                                "is defined", "by definition", "we call", "denoted by"])
+QUESTION_CUES = re.compile(phrase_regex(["it is not known", "is not known whether", "it is unknown", "remains open",
+                                         "is still open", "open problem", "open question", "we do not know",
+                                         "asked whether", "asks whether", "the question whether"]).pattern
+                           + r"|^\s*(?:Question|Problem)\s*(?:\d|\.)", re.I | re.M)
+SUSPICIOUS = ("less than aleph", "less than omega", "raised to the successor", "to the power of the successor")
+
+
+def label_kind(label):
+    """The kind a label's first word demands (None if it names no kind)."""
+    match = re.search(r"[A-Za-z]+", label or "")
+    if not match:
+        return None
+    word = match.group().lower()
+    return KIND_WORDS.get(word) or KIND_WORDS.get(word.removesuffix("s"))
+
+
+def cue_context(text, match):
+    a, b = max(0, match.start() - 30), min(len(text), match.end() + 30)
+    return " ".join(text[a:b].split())
+
+
+def cue_warnings(report, pages, items, headings, regex, wanted, what, advice):
+    """Warn about pages with a cue and no item of a wanted kind on or next to the page."""
+    near = defaultdict(set)
+    for it in items:
+        if isinstance(it, dict) and it.get("kind") in wanted and type(it.get("pdf_page")) is int:
+            near[it["pdf_page"]].add(it["kind"])
+    found = []
+    quiet = not items and not headings
+    for n in sorted(pages):
+        matches = list(regex.finditer(pages[n]))
+        if not matches or (quiet and len(matches) < 3):
+            continue
+        if any(m in near for m in ((n - 1, n, n + 1) if advice == "q" else (n - 1, n))):
+            continue
+        found.append(f"PDF page {n} has the phrase \"{cue_context(pages[n], matches[0])}\" "
+                     f"but no {what} item; {REREAD}")
+    for line in found[:WARN_CAP]:
+        report.warn(line)
+    if len(found) > WARN_CAP:
+        report.warn(f"{len(found) - WARN_CAP} more pages like the above were suppressed ({what} check)")
+
+
 # ---------------------------------------------------------------- utilities
 
 def die(message):
@@ -938,10 +994,36 @@ def validate_chunk(data, pages, expected, chunk_id=None):
         keywords = need(report, item, "keywords", list, f"items[{i}].")
         if keywords is not None and not all(isinstance(k, str) for k in keywords):
             report.error(f"{where}: \"keywords\" must be a list of strings")
+        want = label_kind(label) if label else None
+        if want and kind in ITEM_KINDS and kind != want:
+            report.error(f"{where}: the label starts with \"{want}\" (or a word meaning it) but \"kind\" is "
+                         f"{kind!r}; set kind to {want!r}")
+        if isinstance(text, str):
+            low = " ".join(text.lower().split())
+            for phrase in SUSPICIOUS:
+                if phrase in low:
+                    report.warn(f"{where}: \"summary\" says \"{phrase}\"; the extracted text often shows \"≤\" as "
+                                "\"<\" and the successor cardinal κ⁺ as a power. State the result as the source "
+                                "means it, or describe it qualitatively")
+                    break
         if label:
             key = label_key(label, kind or "")
             if key:
                 covered.add(key)
+    seen = {}
+    for i, item in enumerate(items, 1):
+        if not (isinstance(item, dict) and isinstance(item.get("label"), str) and item["label"].strip()):
+            continue
+        if type(item.get("pdf_page")) is not int:
+            continue
+        ident = (label_key(item["label"], item.get("kind", "")) or " ".join(item["label"].lower().split()),
+                 item["pdf_page"])
+        if ident in seen:
+            report.error(f"items[{seen[ident]}] and items[{i}] both have the label \"{item['label']}\" on PDF "
+                         f"page {item['pdf_page']}; merge them into one item, or give items[{i}] an empty label "
+                         "if it is a different statement")
+        else:
+            seen[ident] = i
     if len(items) > 6 and quoted * 2 > len(items):
         report.error(f"{quoted} of {len(items)} items carry a quote; at most half may. Keep quotes only "
                      "where exact wording matters and set the others to \"\"")
@@ -961,6 +1043,9 @@ def validate_chunk(data, pages, expected, chunk_id=None):
             report.error(f"label \"{exp['label']}\" appears at the start of a line on PDF page {exp['pdf_page']} "
                          "but no item has it: add an item for it, or add it to dismissed_labels with a "
                          "reason such as 'cross-reference only' or 'OCR artefact'")
+    heads = [h for h in data.get("headings") or [] if isinstance(h, dict)]
+    cue_warnings(report, pages, items, heads, DEFINITION_CUES, {"definition", "notation"}, "definition", "d")
+    cue_warnings(report, pages, items, heads, QUESTION_CUES, {"problem"}, "problem (open question)", "q")
     if not items and len(full) > 3000:
         report.warn("no items in a chunk with substantial text; check that nothing was missed")
     return report

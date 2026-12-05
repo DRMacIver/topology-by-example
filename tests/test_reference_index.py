@@ -88,6 +88,21 @@ def test_page_range_and_verbatim_summary():
     assert any("own words" in e for e in errors(chunk([item(summary=copied), EXAMPLE])))
 
 
+def test_kind_must_match_label_and_duplicates_rejected():
+    bad = errors(chunk([item(kind="lemma"), EXAMPLE]))
+    assert any("set kind to 'theorem'" in e for e in bad)
+    dup = errors(chunk([item(), item(name="again"), EXAMPLE]))
+    assert any("merge them" in e for e in dup)
+
+
+def test_definition_cue_warns_without_failing():
+    pages = {11: "Sets are called open if they are unions of basic sets.\n" * 3}
+    report = ri.validate_chunk(chunk([]), pages, [], "fabc-c001")
+    assert not report.errors and any("definition item" in w for w in report.warnings)
+    covered = chunk([item(kind="definition", label="", pdf_page=11)])
+    assert not any("definition item" in w for w in ri.validate_chunk(covered, pages, [], "fabc-c001").warnings)
+
+
 def test_ident_ids():
     ident = dict(key="fabc", source_id="engelking", existing_id=True, title="General Topology",
                  authors=["R. Engelking"], year=1989, kind="book", edition="Revised and completed edition",
