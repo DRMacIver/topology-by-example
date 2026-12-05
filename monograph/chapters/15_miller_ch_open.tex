@@ -43,6 +43,9 @@ Knaster and Kuratowski~\cite{knaster-kuratowski-1921} introduced biconnected spa
 in 1921 via their celebrated fan (Chapter~12) and immediately asked whether every
 biconnected space must possess a dispersion point. In 1937, Edwin
 Miller~\cite{miller-1932} answered this question in the negative under the continuum
+hypothesis $\CH$ (later strengthened in the plane by M.~E.~Rudin~\cite{rudin-1958-biconnected};
+see also Tzannes~\cite{tzannes-1999-biconnected} for countable $\ZFC$ Hausdorff and
+Urysohn non-strongly-connected examples).
 hypothesis $\CH$ by carving a dense biconnected subset $M$ out of a planar
 indecomposable continuum (specifically, the bucket-handle continuum). Every
 nondegenerate connected subset of $M$ is dense in the ambient continuum---that is,
@@ -609,7 +612,7 @@ Arens--Fort attachment & $\CH$ & Arens--Fort space & $\Tsix$ & Yes & Active \\
         Franklin--Rajagopalan space}
         \spacelabel{miller-franklin-power-attachment} ($\CH$, function-scaled
         collar).
-        Take $D$ to be the countable power of the Franklin--Rajagopalan space,
+        Take $D$ to be the countable power of the Franklin--Rajagopalan space~\cite{franklin-rajagopalan-1971},
         which is separable, $\Ttwo$, sequentially compact (hence $\mathrm{CM}$),
         totally disconnected, normal ($\Tfour$), not completely normal
         ($\neg\Tfive$), and not paracompact. Thus $X(D)$ is $\Tfour$, $\neg\Tfive$,
@@ -1372,9 +1375,9 @@ not countably metacompact (i.e.\ a hereditarily normal Dowker space)?
 \end{openproblem}
 
 This is one of the most celebrated open problems in general topology
-\cite{nyikos-1999-dowker,good-1996-dowker-manifolds,handbook-set-theoretic-topology}.
+\cite{nyikos-1999-dowker,good-1995-dowker,good-1996-dowker-manifolds,handbook-set-theoretic-topology}.
 In $\ZFC$, Rudin's Dowker space~\cite{rudin-1971-dowker} gives $\Tfour \wedge
-\neg\mathrm{CM}$, and Balogh constructed a $\ZFC$ Dowker space of cardinality
+\neg\mathrm{CM}$, and Balogh~\cite{balogh-1996-dowker} constructed a $\ZFC$ Dowker space of cardinality
 $\cont$, yet every known $\Tfive$ Dowker space relies on an extra axiom such as
 $\Diam$ (as in Nyikos's space, Section~\ref{sec:nyikos-dowker}) or a weaker
 combinatorial principle. Notice the enormous leverage of Open
@@ -1396,9 +1399,11 @@ perfectly normal ($\Tsix$) Hausdorff scattered space that is not zero-dimensiona
 \end{openproblem}
 
 In $\ZFC$, Solomon's space~\cite{solomon-1976-scattered} achieves
-$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$, while Telg\'arsky's
+$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ (answering Semadeni~\cite{semadeni-1959}), while Telg\'arsky's
 theorem~\cite{telgarsky-1968} forces every paracompact Hausdorff scattered space to
-be zero-dimensional. Our diamond scattered-interval quotients
+be zero-dimensional. Under $\Diam$, Ostaszewski~\cite{ostaszewski-1976-scattered}
+constructed a perfectly normal countably compact scattered space failing strong
+zero-dimensionality, and our diamond scattered-interval quotients
 (Section~\ref{sec:diamond-scattered-quotients}) witness all $15$ non-paracompact
 $\Tfour / \Tfive / \Tsix$ scattered non-ZD and non-TS profiles in Regime~R6 under
 $\Diam$ (and the remaining $6$ $\Diam$ profiles in Regime~R6 belong to Open
@@ -1432,36 +1437,43 @@ is demanded, however, the picture changes dramatically: under $\mathsf{MA} +
 structural constraints (for instance, every compact hereditarily Lindel\"of space
 has a dense metrizable subspace, and Gruenhage's and Rudin's results severely
 restrict compact $\Tsix$ locally connected spaces; see
-\cite{handbook-set-theoretic-topology,encyclopedia-general-topology}). Whether any
+\cite{rudin-zenor-1976,handbook-set-theoretic-topology,encyclopedia-general-topology}). Whether any
 of the $15$ combinations witnessed here by Suslin continua and Filippov's disk can
 be realised in $\ZFC$, or whether some are genuinely independent of $\ZFC$, sits at
 the heart of the theory of compact perfectly normal spaces.
 
-\begin{openproblem}[Non-Strongly-Connected Hausdorff and Metrizable Dispersion-Free Biconnected Spaces: $23$ $\CH$/$\Diam$ Combinations]
+\begin{openproblem}[Regular, Tychonoff, Normal, and Metrizable Dispersion-Free Biconnected Spaces: $23$ $\CH$/$\Diam$ Combinations]
 \label{oq:dispersion-free-biconnected}
-Does there exist in $\ZFC$ a \emph{non-strongly-connected} Hausdorff (or functionally
-Hausdorff, completely regular, normal, paracompact Hausdorff, or metrizable)
+Does there exist in $\ZFC$ a \emph{regular} ($\Tthree$, non-strongly-connected),
+\emph{functionally Hausdorff} ($\FH$), \emph{completely regular} ($\Tthreehalf$),
+\emph{normal} ($\Tfour$), \emph{paracompact Hausdorff}, or \emph{metrizable}
 biconnected space with no dispersion point?
 \end{openproblem}
 
-Ever since Miller's 1937 paper~\cite{miller-1932}, it has remained a classic open
-problem whether $\CH$ (or another set-theoretic assumption such as $\cont =
+Ever since Miller's 1937 paper~\cite{miller-1932} and Rudin's planar
+refinement~\cite{rudin-1958-biconnected}, it has remained a classic open problem
+whether $\CH$ (or another set-theoretic assumption such as $\cont =
 \operatorname{cov}(\mathcal{M})$) can be removed from the construction of a
-metrizable---or even merely non-strongly-connected Hausdorff (or functionally
-Hausdorff)---dispersion-free biconnected space. (By contrast, strongly connected
-regular Hausdorff dispersion-free biconnected spaces, as well as compact and
-paracompact strongly connected $\Tone$ non-Hausdorff ones, do exist in $\ZFC$, as
-constructed in Chapter~13.) In our classification, both conditional combinations in
-Regime~R1 (Miller's biconnected set and the complete metric dispersion-free
-biconnected space) and all $21$ remaining conditional combinations in Regime~R3 (the
-$1$ $\Tone$ paracompact non-compact non-strongly-connected attachment, $12$
-Hausdorff $\mathrm{CM}$ attachments and modifications, and $8$ Hausdorff $\neg\mathrm{CM}$
-Miller--Nyikos blow-ups) stem from Miller's set. Note that even the single remaining
-non-Hausdorff conditional combination in Regime~R3---$\Tone$, $\neg\Ttwo$,
-\emph{paracompact, non-compact, not strongly connected}, biconnected,
-dispersion-free (the Miller attachment of the two-limit sequence)---has so far
-resisted the $\ZFC$ ultrafilter-fan techniques of Chapter~13 because paracompactness
-clashes with free ultrafilters on the punctured fan.
+metrizable---or even merely functionally Hausdorff or completely
+regular---dispersion-free biconnected space. At the lower Hausdorff and Urysohn
+tiers, two important $\ZFC$ landmarks exist: Chapter~13 constructs \emph{strongly
+connected} regular Hausdorff dispersion-free biconnected spaces (as well as compact
+and paracompact strongly connected $\Tone$ non-Hausdorff ones) in $\ZFC$, and
+Tzannes~\cite{tzannes-1999-biconnected} constructed countable \emph{non-strongly-connected}
+Hausdorff and Urysohn (almost regular) dispersion-free biconnected spaces in $\ZFC$
+(which, once formalised, would move the corresponding $\Ttwo \land \neg\Ttwohalf$
+and $\Ttwohalf \land \neg\Tthree$ countably metacompact profiles out of our
+conditional column!). In our current formalised classification, both conditional
+combinations in Regime~R1 (Miller's biconnected set and the complete metric
+dispersion-free biconnected space) and all $21$ remaining conditional combinations
+in Regime~R3 (the $1$ $\Tone$ paracompact non-compact non-strongly-connected
+attachment, $12$ Hausdorff $\mathrm{CM}$ attachments and modifications, and $8$
+Hausdorff $\neg\mathrm{CM}$ Miller--Nyikos blow-ups) stem from Miller's set. Note
+that even the single remaining non-Hausdorff conditional combination in
+Regime~R3---$\Tone$, $\neg\Ttwo$, \emph{paracompact, non-compact, not strongly
+connected}, biconnected, dispersion-free (the Miller attachment of the two-limit
+sequence)---has so far resisted the $\ZFC$ ultrafilter-fan techniques of Chapter~13
+because paracompactness clashes with free ultrafilters on the punctured fan.
 
 \begin{openproblem}[Completely Metrizable Dispersion-Free Biconnected Spaces and Separability]
 \label{oq:polish-biconnected}

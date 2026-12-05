@@ -1,0 +1,375 @@
+% Appendix D: Provenance, Literature Map, and Relation to Prior Work
+% Pure ASCII LaTeX.
+
+A classification spanning $104$ obstruction theorems, $11$ topological
+operators, $181$ $\ZFC$ base spaces, and $35$ conditional spaces draws on more
+than a century of general topology alongside many bridging constructions built
+specifically to close residual combinations in the $2^{30}$ Boolean cube. This
+appendix provides an explicit, candid map separating classical and published
+results from adaptations and project-specific constructions, and records closely
+related work from the literature even where our formalised construction takes a
+different route.
+
+\begin{remark}[On Provenance Tiers and Priority]
+We classify items into three provenance tiers:
+\begin{description}
+  \item[Tier~L (Literature / Classical)] Results, operators, or spaces taken
+        directly from standard textbooks (\cite{steen-seebach-2e,engelking,willard,handbook-set-theoretic-topology,encyclopedia-general-topology}),
+        the $\pi$-Base catalogue~\cite{pi-base}, or primary published papers.
+  \item[Tier~V (Literature Variant / Adaptation)] Results or spaces obtained by
+        systematically adapting, generalising, or iterating a published
+        mechanism (such as unbundled non-$\Tzero$ formulations of classical
+        theorems, bouquets over published bases, Hewitt condensations, Miller
+        attachments, or Ostaszewski-style quotients).
+  \item[Tier~P (Project Construction / Formulation)] Constructions, operators,
+        or sharpest-hypothesis theorem formulations designed specifically for
+        the \emph{Topology by Example} $30$-property study, for which we did
+        not locate an exact match in the references checked.
+\end{description}
+Assigning an item to Tier~P is a statement about provenance within this
+project, \emph{not} a claim of absolute historical priority: point-set topology
+has a vast folklore, and equivalent spaces or closely related lemmas may well
+appear in earlier papers under different terminology or separation conventions.
+\end{remark}
+
+% ============================================================================
+\section{Provenance of the 104 Obstruction Theorems}
+\label{sec:prov-theorems}
+% ============================================================================
+
+Of the $104$ unconditional exclusion theorems proved in Part~II (and indexed in
+Appendix~\ref{app:theorems}), approximately $85$ belong directly to \textbf{Tier~L}:
+they are either definitional or elementary implications (the separation ladders
+$\FH \Rightarrow \Ttwohalf \Rightarrow \Ttwo \Rightarrow \Tone \Rightarrow \Tzero$,
+$\Tsix \Rightarrow \Tfive \Rightarrow \Tfour$, $\mathrm{ZD} \Rightarrow \Tthreehalf
+\Rightarrow \Tthree$, $\mathrm{A} \Rightarrow \mathrm{P} \Rightarrow \mathrm{C}$,
+$\mathrm{LA} \Rightarrow \mathrm{LP} \Rightarrow \mathrm{LC}$,
+$\mathrm{DP} \Rightarrow \mathrm{Bic} \Rightarrow \mathrm{C}$,
+$\mathrm{Disc} \Rightarrow \mathrm{Sc} \Rightarrow \Tzero$,
+$\mathrm{TD} \Rightarrow \mathrm{TPD} \Rightarrow \Tone$, and the elementary
+auxiliary implications involving $\Rzero$, $\mathrm{Hyp}$, $\mathrm{Ult}$,
+$\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Alex}$, and $|X| \le 1$) or celebrated
+textbook theorems:
+\begin{itemize}
+  \item \emph{Separation and covering:} Urysohn's lemma and Tietze extension
+        (\cite{urysohn-1925,tietze-1915,willard,engelking}); paracompact
+        Hausdorff (or regular) $\Rightarrow$ normal
+        (\cite{dieudonne-1944,michael-1953,willard}); paracompact countably
+        compact $\Rightarrow$ compact (\cite{steen-seebach-2e,engelking});
+        perfectly normal $\Rightarrow$ countably paracompact
+        (\cite{dowker-1951,willard}); A.\ H.\ Stone's theorem that every
+        metrizable space is paracompact (\cite{stone-1948-products,willard}).
+  \item \emph{Metrizability, completeness, and scatteredness:} weakly locally
+        compact metrizable $\Rightarrow$ completely metrizable, and scattered
+        metrizable $\Rightarrow$ completely metrizable (via $G_\delta$ embedding
+        in the completion~\cite{engelking}); Telg\'arsky's theorem that every
+        paracompact Hausdorff scattered space is zero-dimensional
+        (\cite{telgarsky-1968}); compact $\Tsix$ scattered $\Rightarrow$
+        metrizable (combining countable scattered compacta with Urysohn
+        metrization~\cite{mazurkiewicz-sierpinski-1920,semadeni-1959,kannan-rajagopalan-1974});
+        weakly locally compact $\Ttwo$ totally disconnected $\Rightarrow$
+        zero-dimensional (\cite{willard,engelking}).
+  \item \emph{Paths, arcs, and local connectedness:} Moore--Mazurkiewicz arc
+        extraction $\Ttwo \wedge \mathrm{P} \Rightarrow \mathrm{A}$ and
+        $\Ttwo \wedge \mathrm{LP} \Rightarrow \mathrm{LA}$
+        (\cite{mazurkiewicz-1920,moore-1920,whyburn-1942,willard}); the
+        Mazurkiewicz--Moore--Menger theorem $\mathrm{CMet} \wedge \mathrm{LC}
+        \Rightarrow \mathrm{LP}$
+        (\cite{mazurkiewicz-1920,moore-1920,fremlin-1992-finite-length});
+        $\mathrm{C} \wedge \mathrm{LP} \Rightarrow \mathrm{P}$ (\cite{willard});
+        $\mathrm{LC} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc}$
+        (\cite{steen-seebach-2e}).
+\end{itemize}
+
+The remaining $19$ theorems are sharper \textbf{Tier~V} (unbundled, non-$\Tzero$,
+or strengthened-hypothesis formulations of known phenomena) or \textbf{Tier~P}
+(theorems formulated specifically to close residual cells in our unbundled
+study), collected in Table~\ref{tab:prov-theorems}.
+
+\begin{table}[htbp]
+\centering
+\caption{Non-routine, unbundled, and project-formulated theorems among the $104$ exclusion theorems.}
+\label{tab:prov-theorems}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}cl>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Theorem & Tier & Ref. & Provenance and relation to prior work \\
+\midrule
+$\Tthree \wedge \mathrm{P} \wedge \mathrm{LA} \Rightarrow \mathrm{A}$;\quad $\Tfour \wedge \mathrm{C} \wedge \mathrm{LA} \Rightarrow \mathrm{A}$ & V & \ref{thm:regular-path-connected-locally-arc-connected-implies-arc-connected}, \ref{thm:normal-connected-locally-arc-connected-implies-arc-connected} & Kolmogorov-quotient lifts of Moore--Mazurkiewicz~\cite{mazurkiewicz-1920,moore-1920,whyburn-1942} to non-$\Tzero$ spaces. \\
+$\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow \mathrm{LP},\, \mathrm{Par},\, \Tsix$ & V & \ref{thm:locally-connected-zero-dimensional-implies-locally-path-connected}--\ref{thm:locally-connected-zero-dimensional-implies-perfectly-normal} & Folklore unbundled partition-topology collapse: every $\mathrm{LC} \wedge \mathrm{ZD}$ space is a disjoint sum of indiscrete components. \\
+$\mathrm{Cmp} \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$;\quad $\mathrm{P} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$;\quad $\mathrm{Bic} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & V & \ref{thm:compact-connected-scattered-implies-strongly-connected}, \ref{thm:path-connected-scattered-implies-strongly-connected}, \ref{thm:biconnected-scattered-implies-strongly-connected} & Unbundled extensions of classical scattered-space connectedness obstructions~\cite{semadeni-1959,kannan-rajagopalan-1974}. \\
+$\mathrm{C} \wedge \mathrm{LC} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$;\quad $\Tfive \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$;\quad $\Tfour \wedge \mathrm{Par} \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & V/P & \ref{thm:connected-locally-connected-scattered-implies-strongly-connected}, \ref{thm:completely-normal-connected-scattered-implies-strongly-connected}, \ref{thm:normal-paracompact-connected-scattered-implies-strongly-connected} & Scattered strong-connectedness collapses without $\Tone$; the $\Tfour \wedge \mathrm{Par}$ proof adapts Telg\'arsky's ultranormality sum theorem~\cite{telgarsky-1968}. \\
+$\Tfive \wedge \mathrm{LC} \wedge \mathrm{Sc} \Rightarrow \mathrm{LP}$;\quad $\mathrm{LA} \wedge \mathrm{Sc} \Rightarrow \mathrm{Disc}$ & P & \ref{thm:completely-normal-locally-connected-scattered-implies-locally-path-connected}, \ref{thm:locally-arc-connected-scattered-implies-discrete} & Sharp unbundled scatteredness obstructions formulated for this study. \\
+$\Tone \wedge \mathrm{Bic} \Rightarrow \mathrm{TPD}$ & V & \ref{thm:t1-biconnected-implies-totally-path-disconnected} & Baire-category argument extending the classical Hausdorff/planar fact of Knaster--Kuratowski~\cite{knaster-kuratowski-1921} to all $\Tone$ spaces. \\
+$\mathrm{Cmp} \wedge \Tfour \wedge \mathrm{Bic} \Rightarrow \mathrm{SC}$ & V & \ref{thm:compact-normal-biconnected-implies-strongly-connected} & Unbundled non-Hausdorff generalisation of the classical theorem that no nondegenerate continuum is biconnected~\cite{knaster-kuratowski-1921}. \\
+$\mathrm{DP} \wedge \neg\Tzero \Rightarrow \mathrm{Ind}$;\quad $\mathrm{P} \wedge \mathrm{DP} \wedge \neg\mathrm{Hyp} \Rightarrow \mathrm{Ult}$ & V & \ref{thm:dispersion-point-not-t0-implies-indiscrete}, \ref{thm:path-dispersion-not-hyperconnected-implies-ultraconnected} & Drawn from Math.\ Stack Exchange arguments by PatrickR~\cite{patrickr-dispersion-t0} and David Gao~\cite{gao-path-dispersion}. \\
+$\neg\Tone \wedge \mathrm{Bic} \wedge \neg\mathrm{DP} \Rightarrow \mathrm{Fin},\, \Tfive$ & V/P & \ref{thm:not-t1-biconnected-not-dispersion-implies-finite}, \ref{thm:not-t1-biconnected-not-dispersion-implies-completely-normal} & Exact $|X| = 3$ collapse for non-$\Tone$ dispersion-free biconnected spaces; sharpens Clontz's $\card{X} \ge 4 \Rightarrow \Tzero$ result~\cite{clontz-biconnected-t0}. \\
+$\mathrm{Par} \wedge \mathrm{Sc} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$;\quad $\mathrm{Ult} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$ & P & \ref{thm:paracompact-scattered-dispersion-point-implies-compact}, \ref{thm:ultraconnected-dispersion-implies-compact} & Sharp covering collapses at dispersion points formulated for the $30$-property study. \\
+$\mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$;\quad $\Tzero \wedge \Tfour \wedge \mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{Sc},\, \Tfive$ & P & \ref{thm:dispersion-point-locally-connected-implies-locally-path-connected}, \ref{thm:t0-normal-dispersion-point-locally-connected-implies-completely-normal}--\ref{thm:t0-normal-dispersion-point-locally-connected-implies-scattered} & Local-connectedness collapses at dispersion points formulated to eliminate impossible non-$\Tone$ dispersion profiles. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Provenance of the 11 Topological Operators}
+\label{sec:prov-operators}
+% ============================================================================
+
+Seven of the eleven operators in Chapter~\ref{ch:operators} are completely
+classical; two adapt standard cone constructions; and two are project-specific
+non-$\Tzero$ blow-up operators (Table~\ref{tab:prov-operators}).
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance of the eleven topological operators of Part~III.}
+\label{tab:prov-operators}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}c>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+Operator & Tier & Provenance and relation to prior work \\
+\midrule
+Disjoint sum $\oplus$, Binary product $\times$, Countable power $(-)^\omega$ & L & Universal textbook constructions~\cite{willard,engelking}; countable-power normality/paracompactness obstructions trace to Sorgenfrey~\cite{sorgenfrey-1947} and Stone~\cite{stone-1948-products}. \\
+Closed-point wedge sum $\vee$ & L & Classical one-point union / bouquet; here restricted to closed basepoints (preferring a closed dispersion point when one exists) to achieve universal $28$-property transfer. \\
+Open extension $\OpExt{\cdot}$, Closed extension $\ClExt{\cdot}$ & L & Classical single-point extensions~\cite[pp.~13--14]{steen-seebach-2e} (generalising excluded-point and particular-point topologies). \\
+One-point compactification $\Opc{\cdot}$ & L & Alexandroff compactification~\cite{alexandroff-urysohn-1929,willard,engelking}, used here in its unbundled form for arbitrary (possibly non-Hausdorff or non-locally-compact) spaces. \\
+Uniform-height cone $\UCone{\cdot}$ & V & Standard metric/uniform cone topology (as distinct from the quotient cone $(X \times \I)/(X \times \{0\})$), chosen so that the apex remains first countable and $\Tthree$, $\Tthreehalf$, $\Tsix$, and $\mathrm{Par}$ transfer even for non-compact $X$. \\
+Pathless cone $\PCone{\cdot}$ & V & Replaces the height interval $\I$ in $\UCone{\cdot}$ by the lexicographically ordered Hilbert cube $\I^\omega_{\mathrm{lex}}$~\cite{pi-base}, preserving $\mathrm{TPD}$ while retaining connectedness, $\Tzero$--$\Tthreehalf$, $\mathrm{LC}$, $\mathrm{CM}/\mathrm{Cmp}/\mathrm{Par}$, and Dowker's normal-product obstruction~\cite{dowker-1951}. \\
+Indiscrete tail blow-up $\TailB{\cdot}$, Indiscrete loop blow-up $\LoopB{\cdot}$ & P & Project-engineered initial-topology point-doubling lifts of $X \vee \I$ and $X \vee S^1$ that kill $\Tzero$ and $\mathrm{LA}$ while preserving $\Tthree$--$\Tsix$ and $\mathrm{CM}/\mathrm{Cmp}/\mathrm{Par}$ and cleanly separating $\neg\mathrm{A}$ ($\TailB{\cdot}$) from $\mathrm{A} \leftrightarrow$ ($\LoopB{\cdot}$); conceptually inverse to the classical Kolmogorov ($T_0$) quotient. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Provenance of the 181 ZFC Base Spaces and 35 Conditional Seeds}
+\label{sec:prov-spaces}
+% ============================================================================
+
+Table~\ref{tab:prov-spaces-summary} summarises the provenance distribution
+across all nine space-construction chapters (Parts~IV and~V). The chapter-by-chapter
+notes below give exact citations and identify closely related prior papers for
+every non-classical paradigm.
+
+\begin{table}[htbp]
+\centering
+\caption{Chapter-by-chapter provenance breakdown of the $181$ $\ZFC$ base spaces and $35$ documented conditional spaces ($33$ active + $2$ superseded).}
+\label{tab:prov-spaces-summary}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Chapter & Spaces & Tier~L & Tier~V & Tier~P \\
+\midrule
+Ch.~7. Elementary, Order, and Metric Spaces & 33 & 32 & 1 & 0 \\
+Ch.~8. Ordinals and Classical Non-Metrizable Counterexamples & 48 & 36 & 6 & 6 \\
+Ch.~9. Erd\H{o}s Spaces, Dowker Spaces, Bing's Example~H, and Corkscrews & 19 & 5 & 10 & 4 \\
+Ch.~10. Right-Order Tails and Countable Extensions & 29 & 0 & 0 & 29 \\
+Ch.~11. Hewitt Condensations and Compactifications & 17 & 0 & 17 & 0 \\
+Ch.~12. Dispersion-Point Spaces & 19 & 1 & 13 & 5 \\
+Ch.~13. Dispersion-Free Biconnected Spaces in $\ZFC$ & 16 & 0 & 6 & 10 \\
+Ch.~14. Souslin Trees, Diamond, and Conditional Non-Biconnected Spaces & 9 & 3 & 6 & 0 \\
+Ch.~15. Miller's Biconnected Set, $\CH$ Constructions, and Open Questions & 26 & 2 & 23 & 1 \\
+\midrule
+\textbf{Total} & \textbf{216} & \textbf{79} & \textbf{82} & \textbf{55} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Chapter~7 (Elementary, Order, and Metric Spaces; $33$ spaces: $32$~L, $1$~V).}
+Virtually every space in Chapter~7 is classical: the discrete, indiscrete,
+cofinite, Sierpi\'nski, odd--even, right-order, left-ray, nested/overlapping/interlocking
+interval, and integer-broom topologies appear in Steen and Seebach~\cite{steen-seebach-2e}
+and $\pi$-Base~\cite{pi-base}; McCord's four-point pseudocircle is~\cite{mccord-1966};
+and the metric benchmarks are $\R$, $\I$, $\Q$, the Cantor set, Baire space, the
+Warsaw circle, Bernstein's connected set~\cite{bernstein-1908}, and the
+pseudo-arc~\cite{bing-1948-pseudoarc,moise-1948,bing-1951-continua,nadler-continuum-theory}.
+Only the \emph{cofinite line with a discrete tail} (\ref{sp:cofinite-with-discrete-tail})
+is a minor Tier~V modification.
+
+\paragraph{Chapter~8 (Ordinals and Classical Counterexamples; $48$ spaces: $36$~L, $6$~V, $6$~P).}
+Thirty-six spaces are standard textbook, paper, or $\pi$-Base benchmarks:
+$\omega_1$, the long line and closed long ray, the double arrow space and
+Alexandroff square (\cite{alexandroff-urysohn-1929,steen-seebach-2e});
+the Niemytzki plane, butterfly space, half-disc, irregular lattice, double-pointed
+reals, rational extension of the plane, radial plane, telophase, line/circle with
+two or countably many origins, everywhere doubled line, and convergent sequence
+with two limits (\cite{steen-seebach-2e,engelking,willard,pi-base});
+Fort's uncountable space~\cite{fort-1955}, Appert's space~\cite{appert-1934},
+Mr\'owka's MAD $\Psi$-space~\cite{mrowka-1954,gillman-jerison},
+Misra's $E_0$~\cite{misra-1972}, Mysior's regular non-Tychonoff
+space~\cite{mysior-1981}, Solomon's scattered non-ZD
+space~\cite{solomon-1976-scattered}, Kirch's space~\cite{kirch-1969},
+Roy's lattice space~\cite{roy-1966,tzannes-1994-roy},
+Scott's modified Arens square (\cite{arens-1950,pi-base}),
+Gao's space~\cite{gao-2024}, the Khalimsky
+line~\cite{khalimsky-kopperman-meyer-1990}, the lexicographically ordered
+Hilbert cube~\cite{pi-base}, $\Opc{\Q}$, the free ultrafilter topology, and
+the continuum powers $\I^\cont$, $\N^\cont$, $\R^\cont$ (\cite{steen-seebach-2e,stone-1948-products}).
+Six spaces are direct Tier~V variants of classical constructions: the
+\emph{eventually-zero real sequences} (a classic functional-analysis subspace of
+$\ell^2$), the \emph{one-point compactification of the rational sequence topology},
+the \emph{cone over the lexicographic square}, the \emph{long lexicographic ray}
+and \emph{long lexicographic product}, and the \emph{complete Bernstein space over
+the irregular lattice}. Six spaces are Tier~P project gadgets: the
+\emph{compact uncountable star}, the \emph{Sierpi\'nski circle}, the
+\emph{Khalimsky $\omega_1$} and \emph{Khalimsky sequence interval} spaces, and
+the \emph{scattered products of $[0, 1]$ and $\omega_1$} (with and without a
+natural tail).
+
+\paragraph{Chapter~9 (Erd\H{o}s, Dowker, Bing, and Corkscrews; $19$ spaces: $5$~L, $10$~V, $4$~P).}
+Five foundational spaces are Tier~L: \emph{complete Erd\H{o}s space}
+(\cite{erdos-1940,dijkstra-2005,dijkstra-van-mill-2010}), the
+\emph{punctured Knaster--Kuratowski fan}~\cite{knaster-kuratowski-1921},
+\emph{Rudin's Dowker space}~\cite{rudin-1971-dowker,simon-1971-rudin,mathse-5013612},
+\emph{Bing's Example~H}~\cite{bing-1951-metrization}, and \emph{Thomas's
+corkscrew}~\cite{thomas-1968,steen-seebach-2e}.
+Ten spaces are Tier~V adaptations of classical techniques:
+\begin{itemize}
+  \item The \emph{Erd\H{o}s norm-graph extension} (\ref{sp:erdos-norm-extension})
+        adapts Engelking~\cite[Example~1.4.7 and Problem~1.4.B(b)]{engelking-dimension-1978};
+  \item The \emph{complete Erd\H{o}s dispersion space}
+        (\ref{sp:complete-erdos-dispersion-space}) and its collapsed and
+        dense-open refinements (\ref{sp:collapsed-erdos-dispersion-space},
+        \ref{sp:refined-erdos-infinity}) sit directly in the tradition of
+        Roberts's one-point connectification of rational Hilbert
+        space~\cite{roberts-1956} and Abry, Dijkstra, and van Mill's
+        characterisations of one-point connectifications of Erd\H{o}s
+        spaces~\cite{abry-dijkstra-van-mill-2007,dijkstra-van-mill-2010}
+        (see also Lipham~\cite{lipham-2020} for completely metrizable
+        dispersion-point curves in the plane);
+  \item The \emph{complete arc} and \emph{complete Bernstein} edge-spaces over
+        Bing's Example~H, Rudin's Dowker space, and the deleted Tychonoff
+        corkscrew (plus the \emph{deleted Bernstein--Niemytzki corkscrew}) adapt
+        the classical complete-graph edge-replacement paradigm (connecting a
+        totally disconnected base via metric arcs or Bernstein fibres).
+\end{itemize}
+The remaining four spaces---the three \emph{right-order real ray extensions}
+(\ref{sp:ray-extension-comb}, \ref{sp:ray-extension-bernstein-cone},
+\ref{sp:ray-extension-rudin-arc}) and the \emph{ultrafilter closed extension of
+Rudin's Dowker space} (\ref{sp:ultrafilter-rudin-dowker})---are Tier~P
+constructions built to control non-normality, strong connectedness, and failure
+of countable metacompactness simultaneously.
+
+\paragraph{Chapter~10 (Right-Order Tails and Countable Extensions; $29$ spaces: $29$~P).}
+All twenty-nine spaces of Chapter~10 are Tier~P project constructions built by
+three systematic tail-adjunction recipes ($\omega_1$-tail extensions, open-$\N$
+extensions, and reverse-$\N$ extensions) over classical and Hewitt bases. While
+the underlying ingredients (right-order topologies on $\omega_1$ and $\N$ from
+Steen--Seebach~\cite{steen-seebach-2e}) are elementary, the systematic family
+designed to fill out the strongly connected non-biconnected regime~R4 across
+all separation and covering tiers was created specifically for this study.
+
+\paragraph{Chapter~11 (Hewitt Condensations and Compactifications; $17$ spaces: $17$~V).}
+All seventeen spaces of Chapter~11 are Tier~V developments of Edwin Hewitt's
+1946 condensation paradigm~\cite{hewitt-1946} (which grew out of Tychonoff's
+1930 regular non-completely-regular corkscrew~\cite{tychonoff-1930}). Readers
+consulting the wider literature on nontrivial regular or Hausdorff spaces on
+which every continuous real-valued function is constant ($\R$-rigid spaces)
+should also note the independent construction of Nov\'ak~\cite{novak-1948},
+Gustin's countable connected Hausdorff spaces~\cite{gustin-1946}, Herrlich's
+general $Y$-rigidity theorem~\cite{herrlich-1965}, Brandenburg and Mysior's
+nontrivial $\R$-rigid Moore spaces~\cite{brandenburg-mysior-1984}, and the
+systematic theory of Iliadis and Tzannes~\cite{iliadis-tzannes-1986}. Our
+presentation unifies all seventeen strongly connected profiles needed in
+Regime~R4 through two explicit corkscrew bridges (the Bernstein--Niemytzki and
+Bernstein--TPD corkscrews), $K$-modifications, split origins, star condensations,
+and one-point compactifications.
+
+\paragraph{Chapter~12 (Dispersion-Point Spaces; $19$ spaces: $1$~L, $13$~V, $5$~P).}
+The \emph{Knaster--Kuratowski fan} (\ref{sp:knaster-kuratowski-fan}) is the
+foundational Tier~L space~\cite{knaster-kuratowski-1921} (related classical
+dispersion-point spaces include Wilder~\cite{wilder-1927},
+Roberts~\cite{roberts-1956}, Roy~\cite{roy-1966},
+Cobb and Voxman~\cite{cobb-voxman-1980},
+Abry--Dijkstra--van Mill~\cite{abry-dijkstra-van-mill-2007}, and
+Lipham~\cite{lipham-2020}). The eight \emph{Knaster--Kuratowski bouquets} and
+five \emph{Tychonoff corkscrew dispersion trees} are Tier~V adaptations that
+glue copies of the fan or the Tychonoff corkscrew over classical bases
+(Bing's Example~H, Rudin's Dowker space, the Tychonoff plank, $[0, \omega_1]$,
+and the irregular lattice). The three \emph{scattered dispersion tails} and the
+two \emph{Cantor-fibre $\Tone$ dispersion spaces} (\ref{sp:compact-dispersion-cantor},
+\ref{sp:dispersion-cantor-chain}) are Tier~P constructions built to resolve the
+non-Hausdorff compact, paracompact, and scattered dispersion-point cells.
+
+\paragraph{Chapter~13 (Dispersion-Free Biconnected Spaces in $\ZFC$; $16$ spaces: $6$~V, $10$~P).}
+Knaster and Kuratowski~\cite{knaster-kuratowski-1921} posed the existence of
+dispersion-free biconnected spaces; Swingle~\cite{swingle-1931} studied widely
+connected sets; Guthrie, Stone, and Wage~\cite{guthrie-stone-wage-1978} built
+maximal connected expansions of $\R$; and Tzannes~\cite{tzannes-1999-biconnected}
+constructed countable $\ZFC$ Hausdorff and Urysohn (almost regular)
+dispersion-free biconnected spaces that are \emph{not} strongly connected using
+a countable condensation method. Within Chapter~13, the six \emph{ultrafilter
+corkscrew trees} (combining Tychonoff--Hewitt corkscrew links with a free
+ultrafilter on $\N$) are Tier~V adaptations producing strongly connected regular,
+Urysohn, and Hausdorff dispersion-free biconnected spaces in $\ZFC$. The
+remaining ten spaces---the two \emph{ultrafilter punctured-fan attachments}
+(contributed to the repository to eliminate $\CH$/$\Diam$ from the $\Tone$
+non-paracompact non-strongly-connected regime), the \emph{ultrafilter doubled
+rationals}, the three \emph{compactified ultrafilter spaces}, the
+\emph{ultrafilter Cantor chain}, and the two \emph{cofinite $\Z$-chains}---are
+Tier~P constructions engineered for this study.
+
+\paragraph{Chapter~14 (Souslin Trees, Diamond, and Conditional Non-Biconnected Spaces; $9$ spaces: $3$~L, $6$~V).}
+Three spaces are directly Tier~L: the \emph{nowhere-separable Suslin line} and
+\emph{compact Suslin interval}~\cite{suslin-1920,jensen-1972-fine-structure,handbook-set-theoretic-topology,todorcevic-1989-partition}
+and \emph{Nyikos's $\Diam$ hereditarily normal Dowker
+space}~\cite{nyikos-1999-dowker} (cf.\ also the broader Dowker-space literature
+of Rudin~\cite{rudin-1971-dowker}, Good~\cite{good-1995-dowker,good-1996-dowker-manifolds},
+and Balogh~\cite{balogh-1996-dowker}). Six spaces are Tier~V: the \emph{Cantor
+cone with Suslin height}, the \emph{complete arc}, \emph{complete Bernstein},
+and \emph{Knaster--Kuratowski bouquet} constructions over Nyikos's Dowker space,
+and the two \emph{$\Diam$ scattered-interval quotients}
+(\ref{sp:diamond-scattered-interval-quotient},
+\ref{sp:diamond-scattered-interval-double-quotient}), which directly adapt
+Ostaszewski's $\Diam$ scattered construction~\cite{ostaszewski-1976,ostaszewski-1976-scattered}
+(and relate closely to Fedorchuk's fully closed $\Diam$ quotient
+machinery~\cite{fedorchuk-1976} and Semadeni's question~\cite{semadeni-1959}).
+
+\paragraph{Chapter~15 (Miller's Biconnected Set, $\CH$ Constructions, and Open Questions; $26$ spaces: $2$~L, $23$~V, $1$~P).}
+Two landmark spaces are Tier~L: \emph{Miller's biconnected set} under
+$\CH$~\cite{miller-1932,steen-seebach-2e} (later strengthened in the plane by
+M.~E.~Rudin~\cite{rudin-1958-biconnected}) and \emph{Filippov's blown-up disk}
+under $\CH$~\cite{filippov-1969,encyclopedia-general-topology} (related to the
+Rudin--Zenor $\CH$ perfectly normal non-metrizable
+manifold~\cite{rudin-zenor-1976}). Twenty-three spaces are Tier~V: the
+\emph{$K$-modified Miller set}, the thirteen \emph{Miller separable-fibre
+attachments} (attaching classical fibres including $\beta\N$~\cite{stone-1937,cech-1937},
+the Franklin--Rajagopalan space~\cite{franklin-rajagopalan-1971},
+Todor\v{c}evi\'c's strong S-space~\cite{todorcevic-1989-partition},
+Mr\'owka's $\Psi$-space~\cite{mrowka-1954}, and Scott's modified Arens square),
+and the nine \emph{Miller--Nyikos cone blow-ups} combining Miller's set with
+Nyikos's $\Diam$ Dowker space~\cite{nyikos-1999-dowker}. (As noted in
+Section~\ref{sec:open-questions}, Tzannes's countable $\ZFC$ Hausdorff and
+Urysohn dispersion-free biconnected spaces~\cite{tzannes-1999-biconnected}
+offer an alternative $\ZFC$ route for the non-strongly-connected $\Ttwo$ and
+$\Ttwohalf$ countably metacompact profiles currently witnessed here by Miller
+attachments under $\CH$.) Finally, the non-separable \emph{completely metrizable
+dispersion-free biconnected space} under $\CH$
+(\ref{sp:complete-metric-biconnected-space}) is a Tier~P construction built
+specifically to settle the remaining metrizable cell in Regime~R1.
+
+% ============================================================================
+\section{What Is Specific to This Monograph}
+\label{sec:prov-synthesis}
+% ============================================================================
+
+In sum, the mathematical core of this monograph stands firmly on classical
+general topology and set-theoretic topology: almost all of the deep exclusion
+theorems and benchmark counterexamples come from the published literature cited
+throughout Parts~II, IV, and~V. What is specific to the \emph{Topology by
+Example} project is the \emph{synthesis and completion}:
+\begin{enumerate}
+  \item fixing a single uniform, unbundled formal semantics for thirty core
+        topological properties and ten auxiliary notions in Lean~4;
+  \item proving and formally verifying an exact irredundant $104$-theorem
+        exhaustion bound across all $2^{30} = 1{,}073{,}741{,}824$ truth
+        assignments;
+  \item constructing the Tier~V and Tier~P bridging spaces and non-$\Tzero$
+        operators needed to realise every single one of the $1{,}467$ surviving
+        combinations ($1{,}362$ in $\ZFC$ and $105$ under $\ST$, $\Diam$, or
+        $\CH$, leaving zero unresolved rows); and
+  \item compressing the full $\ZFC$ witness set to a simplified, human-navigable
+        basis of $181$ base spaces and $11$ operators organised into eight
+        macro-regimes.
+\end{enumerate}
