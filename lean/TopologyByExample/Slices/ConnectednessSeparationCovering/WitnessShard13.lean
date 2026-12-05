@@ -22,7 +22,7 @@ public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingHConnectedSpaces
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CantorSet
@@ -84,7 +84,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.RudinArcSpace
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.Sierpinski
@@ -117,11 +117,6 @@ public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ConvexLocalArcs
@@ -168,9 +163,8 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealRayArcs

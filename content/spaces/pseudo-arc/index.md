@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PseudoArcConstruction.Space
-  module: TopologyByExample.Spaces.PseudoArcEndpoints
+  module: TopologyByExample.Spaces.PseudoArc
 references:
   - {source: steen-seebach-2e, locator: "130, pp. 147–148"}
   - {source: bing-1951-continua, locator: "pp. 43–45, Example 1 and Theorem 1"}

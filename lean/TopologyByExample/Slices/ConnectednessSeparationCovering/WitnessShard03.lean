@@ -80,8 +80,6 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.PseudoArcEndpoints
-public import TopologyByExample.Spaces.PseudoArcProperties
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalSequence
@@ -120,11 +118,6 @@ public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -169,9 +162,8 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact

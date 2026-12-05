@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
-public import Mathlib.Tactic
-
 /-!
 # Restricting inverse systems and hereditary unicoherence
 

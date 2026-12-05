@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Spaces.RudinStatements
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.PSpaces

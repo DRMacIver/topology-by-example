@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
+public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 
 /-!
 # Marked ports in the compact-transversal seed

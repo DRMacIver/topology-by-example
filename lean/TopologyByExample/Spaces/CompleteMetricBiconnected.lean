@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompleteBiconnectedCompleteObstructions
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormula
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNonseparable
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedNontrivial
+public import TopologyByExample.Theorems.CompleteBiconnectedPart07
+public import TopologyByExample.Theorems.CompleteBiconnectedPart06
+public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 
 /-!
 # A complete metric biconnected space without a dispersion point under CH

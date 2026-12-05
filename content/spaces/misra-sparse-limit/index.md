@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MisraSparse.EnumeratedLimit
-  module: TopologyByExample.Spaces.MisraEnumeratedLimit
+  module: TopologyByExample.Spaces.MisraPart05
 references:
 - source: misra-1972
   locator: Example 5.3 and Theorem 5.4, pp. 358–360

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamMaps
+public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 
 /-!
 # A complete metric tree of compact-transversal seeds

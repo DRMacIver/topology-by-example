@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Spaces.NyikosPublicationResults
+public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion

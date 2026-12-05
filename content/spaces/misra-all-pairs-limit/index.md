@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MisraAllPairs.Limit
-  module: TopologyByExample.Spaces.MisraLimitMetacompactness
+  module: TopologyByExample.Spaces.MisraPart03
 references:
 - source: misra-1972
   locator: Example 5.3 and Theorem 5.4, pp. 358–360
