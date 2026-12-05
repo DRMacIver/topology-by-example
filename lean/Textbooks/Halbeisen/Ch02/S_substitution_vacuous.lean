@@ -13,7 +13,8 @@ substitution `φ(ν/τ)`, for a formula `φ`, a variable `ν` and a term `τ`, u
 `ν` does not occur free in `φ`: the substitution is admissible, and it returns `φ` itself (the
 book's identity `φ ≡ φ(x/τ)`). Both claims are stated for the glossary notions
 `Halbeisen.Formula.subst` and `Halbeisen.Formula.IsAdmissibleSubst`, over an arbitrary type of
-variables with decidable equality. The glossary's bridge lemmas give the proofs later.
+variables with decidable equality. The proofs are the glossary's lemmas for vacuous substitution,
+which go by induction on the formula.
 
 No claim of the item is deferred, and no hypothesis is added beyond the book's own.
 
@@ -29,14 +30,14 @@ namespace Halbeisen
 any term `τ` for `ν` in `φ` is admissible. -/
 theorem substitution_vacuous_isAdmissible {L : FirstOrder.Language.{u, v}} {V : Type w}
     [DecidableEq V] (φ : Formula L V) (ν : V) (τ : L.Term V) (h : ν ∉ Formula.free φ) :
-    Formula.IsAdmissibleSubst φ ν τ := by
-  sorry
+    Formula.IsAdmissibleSubst φ ν τ :=
+  Formula.isAdmissibleSubst_of_notMem_free ν τ φ h
 
 /-- Halbeisen 2.S.substitution_vacuous. If `ν` does not occur free in `φ`, then the substitution of
 any term `τ` for `ν` in `φ` returns `φ` itself. -/
 theorem substitution_vacuous_eq {L : FirstOrder.Language.{u, v}} {V : Type w}
     [DecidableEq V] (φ : Formula L V) (ν : V) (τ : L.Term V) (h : ν ∉ Formula.free φ) :
-    Formula.subst φ ν τ = φ := by
-  sorry
+    Formula.subst φ ν τ = φ :=
+  Formula.subst_eq_self_of_notMem_free ν τ φ h
 
 end Halbeisen

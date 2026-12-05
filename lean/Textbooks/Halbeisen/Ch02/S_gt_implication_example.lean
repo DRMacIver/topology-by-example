@@ -31,6 +31,15 @@ universe u
 for all elements `x` and `y`. -/
 theorem gt_right_inverse_of_left_inverse_eq {α : Type u} (op : α → α → α) (e : α)
     (h : IsGTModel op e) : ∀ x y : α, op y x = e → op x y = e := by
-  sorry
+  obtain ⟨hassoc, hneut, hinv⟩ := h
+  intro x y hxy
+  -- take a left-inverse `ȳ` of `y`, then rewrite `x ∘ y` as `ȳ ∘ (y ∘ x) ∘ y`
+  obtain ⟨z, hz⟩ := hinv y
+  calc op x y = op (op z y) (op x y) := by rw [hz, hneut]
+    _ = op z (op y (op x y)) := (hassoc z y (op x y)).symm
+    _ = op z (op (op y x) y) := by rw [hassoc y x y]
+    _ = op z (op e y) := by rw [hxy]
+    _ = op z y := by rw [hneut y]
+    _ = e := hz
 
 end Halbeisen

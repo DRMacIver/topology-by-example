@@ -30,12 +30,20 @@ namespace Halbeisen
 commutative, that is, a structure satisfying the three group axioms and the commutativity sentence. -/
 theorem exists_abelian_gtModel :
     ∃ (α : Type) (op : α → α → α) (e : α), IsGTModel op e ∧ ∀ x y, op x y = op y x := by
-  sorry
+  -- The integers under addition, written multiplicatively, form a group that is commutative.
+  exact ⟨Multiplicative ℤ, fun x y => x * y, 1, isGTModel_of_group (Multiplicative ℤ),
+    fun x y => mul_comm x y⟩
 
 /-- Halbeisen 2.S.commutativity_independent_of_gt. There is a model of GT in which the operation is
 not commutative, so the commutativity sentence fails in that model. -/
 theorem exists_nonabelian_gtModel :
     ∃ (α : Type) (op : α → α → α) (e : α), IsGTModel op e ∧ ¬ ∀ x y, op x y = op y x := by
-  sorry
+  -- The permutations of a three-element set form a group, and the transpositions (0 1) and (1 2)
+  -- do not commute.
+  refine ⟨Equiv.Perm (Fin 3), fun x y => x * y, 1, isGTModel_of_group (Equiv.Perm (Fin 3)),
+    fun h => ?_⟩
+  have h2 := h (Equiv.swap 0 1) (Equiv.swap 1 2)
+  revert h2
+  decide
 
 end Halbeisen

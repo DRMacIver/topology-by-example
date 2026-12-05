@@ -28,12 +28,13 @@ namespace Halbeisen
 
 /-- Halbeisen 2.S.s7_model_of_gt. The permutations of seven items, with composition as the binary
 operation and the identity permutation as the neutral element, satisfy the sentences of GT. -/
-theorem perm_seven_isGTModel : IsGTModel (fun x y : Equiv.Perm (Fin 7) => x * y) 1 := by
-  sorry
+theorem perm_seven_isGTModel : IsGTModel (fun x y : Equiv.Perm (Fin 7) => x * y) 1 :=
+  isGTModel_of_group (Equiv.Perm (Fin 7))
 
 /-- Halbeisen 2.S.s7_model_of_gt (the count of the permutations of seven items). There are 5040
 permutations of a seven-element set. -/
 theorem perm_seven_card : Fintype.card (Equiv.Perm (Fin 7)) = 5040 := by
-  sorry
+  rw [Fintype.card_perm, Fintype.card_fin]
+  rfl
 
 end Halbeisen
