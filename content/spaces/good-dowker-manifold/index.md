@@ -6,7 +6,7 @@ requires:
 - club-guessing-star
 lean:
   type: TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star
-  module: TopologyByExample.Spaces.GoodManifoldProperties
+  module: TopologyByExample.Spaces.GoodManifoldPart05
 forms:
   subject: Good’s Dowker manifold
 references:

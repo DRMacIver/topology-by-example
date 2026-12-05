@@ -302,7 +302,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         "% Auto-generated regime and projection summary tables",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Coverage of the 5,245 candidate profiles by compactness/metrizability, connectedness, and separation regimes.}",
+        f"\\caption{{Coverage of the {len(cands):,} candidate profiles by compactness/metrizability, connectedness, and separation regimes.}}",
         r"\label{tab:wip-regimes}",
         r"\small",
         r"\begin{tabular}{@{}lrrrrr@{}}",
@@ -594,7 +594,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"The 26-property candidate cover uses the full canonical Lean~4 implication library to restrict every topological space to 5,245 candidate combinations. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact, and are checked automatically in \\texttt{{TopologyByExample.Slices.OtherProperties.CandidateCoverage}}).",
+        f"The 26-property candidate cover uses the full canonical Lean~4 implication library to restrict every topological space to {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact, and are checked automatically in \\texttt{{TopologyByExample.Slices.OtherProperties.CandidateCoverage}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.0cm} p{5.8cm} p{2.8cm}@{}}",

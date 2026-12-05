@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinArcSpace
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.RayExtensions
 
 /-!

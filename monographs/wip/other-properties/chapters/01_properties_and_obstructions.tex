@@ -1,7 +1,7 @@
 \chapter{The Twenty-Six Properties and Obstruction Theory}
 \label{ch:properties}
 
-This chapter specifies the twenty-six topological properties covered by this WIP monograph, summarises the eight properties not already defined in Volume~1, and outlines the unconditional implication theory that reduces $2^{26} = 67{,}108{,}864$ assignments to $5{,}245$ candidates. Definitions follow our repository's Mathlib-aligned conventions (see Engelking~\cite{engelking}, Willard~\cite{willard}, Steen and Seebach~\cite{steen-seebach-2e}, and $\pi$-Base~\cite{pi-base} for classical background), with separation axioms kept decoupled from regularity, normality, and compactness (so $T_3^*$, $T_{3\frac{1}{2}}^*$, $T_4^*$, $T_5^*$, $T_6^*$ carry no implicit $T_0$ or $T_1$ requirement, and weak local compactness requires a compact neighbourhood at each point without assuming Hausdorffness).
+This chapter specifies the twenty-six topological properties covered by this WIP monograph, summarises the eight properties not already defined in Volume~1, and outlines the unconditional implication theory that restricts every topological space to $5{,}233$ candidate combinations. Definitions follow our repository's Mathlib-aligned conventions (see Engelking~\cite{engelking}, Willard~\cite{willard}, Steen and Seebach~\cite{steen-seebach-2e}, and $\pi$-Base~\cite{pi-base} for classical background), with separation axioms kept decoupled from regularity, normality, and compactness (so $T_3^*$, $T_{3\frac{1}{2}}^*$, $T_4^*$, $T_5^*$, $T_6^*$ carry no implicit $T_0$ or $T_1$ requirement, and weak local compactness requires a compact neighbourhood at each point without assuming Hausdorffness).
 
 \section{The Four Property Groups}
 
@@ -53,7 +53,7 @@ together with $\mathrm{Met} \Rightarrow \mathrm{C}_1, T_6^*, T_{2\frac{1}{2}}$ (
 
 \section{Classical Multi-Hypothesis Obstructions}
 
-Beyond the single-property arrows of \cref{fig:wip-hasse}, the reduction from $67{,}108{,}864$ assignments to $5{,}245$ candidates rests on classical multi-hypothesis theorems of general topology (all proved in Lean~4; see Appendix~\ref{app:theorems} for the complete list of direct 26-property implications). The most influential multi-hypothesis obstructions linking countability, compactness, metrizability, and separation are:
+Beyond the single-property arrows of \cref{fig:wip-hasse}, the $5{,}233$-element candidate cover rests on classical multi-hypothesis theorems of general topology (all proved in Lean~4; see Appendix~\ref{app:theorems} for the complete list of direct 26-property implications). The most influential multi-hypothesis obstructions linking countability, compactness, metrizability, and separation are:
 
 \begin{theorem}[Classical countability--compactness--metrizability obstructions]
 \label{thm:classical-obstructions}
@@ -73,9 +73,9 @@ In addition, all separation--connectedness obstructions from Volume~1 apply verb
 
 \begin{remark}[Comparison with $\pi$-Base]
 \label{rem:pibase-diff}
-Comparing our Lean-verified candidate cover ($5{,}245$ candidates) against the $\pi$-Base theorem database~\cite{pi-base} reveals an asymmetric difference:
+Comparing our Lean-verified candidate cover ($5{,}233$ candidates) against the $\pi$-Base theorem database~\cite{pi-base} reveals an asymmetric difference:
 \begin{itemize}
-  \item Our Lean-verified implication theory rules out $671$ combinations that $\pi$-Base's theorem database leaves open: $370$ non-$T_0$ $\mathrm{ZD} \land \mathrm{C}$ combinations (ruled out by $\mathrm{ZD} \land \mathrm{C} \Rightarrow \mathrm{Ind}$), $237$ non-$T_0$ $\mathrm{ZD} \land \neg\mathrm{C} \land \mathrm{LC}$ combinations (ruled out by $\mathrm{LC} \land \mathrm{ZD} \Rightarrow T_6^*$), $32$ non-$T_0$ $\mathrm{CC} \land T_6^* \land \neg\mathrm{C}_1$ combinations, $26$ $T_0 \land \mathrm{TD} \land \sigma\text{-}\mathrm{Cmp} \land T_4^* \land \neg\mathrm{ZD}$ combinations, and $6$ $\mathrm{Met} \land \mathrm{WLC} \land \mathrm{LC} \land \neg\mathrm{LP}$ combinations (two of which are compact).
+  \item Our Lean-verified implication theory rules out $683$ combinations that $\pi$-Base's theorem database leaves open: $370$ non-$T_0$ $\mathrm{ZD} \land \mathrm{C}$ combinations (ruled out by $\mathrm{ZD} \land \mathrm{C} \Rightarrow \mathrm{Ind}$), $245$ non-$T_0$ $\mathrm{ZD} \land \neg\mathrm{C} \land \mathrm{LC}$ combinations (ruled out by $\mathrm{LC} \land \mathrm{ZD} \Rightarrow T_6^*$), $36$ non-$T_0$ $\mathrm{CC} \land T_6^* \land \neg\mathrm{C}_1$ combinations, $26$ $T_0 \land \mathrm{TD} \land \sigma\text{-}\mathrm{Cmp} \land T_4^* \land \neg\mathrm{ZD}$ combinations, and $6$ $\mathrm{Met} \land \mathrm{WLC} \land \mathrm{LC} \land \neg\mathrm{LP}$ combinations (two of which are compact).
   \item Conversely, $\pi$-Base rules out $3$ connected, weakly locally compact, non-$\sigma$-compact metrizable combinations via the classical theorem that every connected locally compact metrizable space is $\sigma$-compact (hence Lindel\"of and second countable). That implication has not yet been formalised in our Lean library, so those $3$ combinations remain among the $6$ unresolved metrizable candidates in this WIP draft.
 \end{itemize}
 \end{remark}

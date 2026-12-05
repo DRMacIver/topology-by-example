@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import TopologyByExample.Prelude
 public meta import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Generated.SliceCheckConditionalOtherPropertiesCore
 public import TopologyByExample.Axioms.BinarySouslinTree
@@ -24,9 +24,11 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.NyikosDowker
-public import TopologyByExample.Spaces.NyikosPublicationResults
+public import TopologyByExample.Spaces.NyikosPart03
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
@@ -42,11 +44,6 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -81,9 +78,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.Separation
@@ -584,7 +580,9 @@ theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
       clear * -
       let X : Type _ := TopologyByExample.SuslinLine.Space branchAxiom1
       intro h1
-      exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space (TopologyByExample.SuslinLine.Space branchAxiom1))
+      first
+      | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space (TopologyByExample.SuslinLine.Space branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : T2Space (TopologyByExample.SuslinLine.Space branchAxiom1))
     have h14 : T2Space (TopologyByExample.SuslinLine.Space branchAxiom1) := propLogic4 (∃ o : LinearOrder (TopologyByExample.SuslinLine.Space branchAxiom1), letI := o; OrderTopology (TopologyByExample.SuslinLine.Space branchAxiom1)) (T2Space (TopologyByExample.SuslinLine.Space branchAxiom1)) h15 (fact5 branchAxiom1)
     exact h14
 @[nolint unusedArguments]
@@ -660,7 +658,9 @@ theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
       let X : Type _ := TopologyByExample.SuslinLine.Space branchAxiom1
       intro h1 h2
       let : PreconnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1) := h2
-      exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1))
+      first
+      | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyConnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1))
     have h53 : LocallyConnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1) := propLogic35 (PreconnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinLine.Space branchAxiom1), letI := o; OrderTopology (TopologyByExample.SuslinLine.Space branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.SuslinLine.Space branchAxiom1)) h54 (fact5 branchAxiom1) (fact28 branchAxiom1)
     exact h53
 @[nolint unusedArguments]
@@ -934,289 +934,295 @@ theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic5 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (NormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (R0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact13 branchAxiom1) (fact14 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic0 (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact17 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic56 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ _ ↦ («conditional_rule.completely-regular-t0-lindelof-implies-realcompact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact15 branchAxiom1) (fact2 branchAxiom1) (fact18 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.realcompact-implies-hausdorff» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact19 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T2Space ℕ) (fun _ _ ↦ («conditional_rule.product-t2.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact20 branchAxiom1) (fact8 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic25 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact15 branchAxiom1) (fact2 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact22 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic0 (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact17 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T2Space ℕ) (fun _ _ ↦ («conditional_rule.product-t2.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact18 branchAxiom1) (fact8 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace ℕ :=
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace ℕ :=
   propLogic4 (TopologicalSpace.MetrizableSpace ℕ) (RegularSpace ℕ) (fun _ ↦ («conditional_rule.metrizable-implies-regular» (X := (ℕ)) : RegularSpace ℕ)) (fact7 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space ℕ :=
-  propLogic35 (RegularSpace ℕ) (T0Space ℕ) (T25Space ℕ) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (ℕ)) : T25Space ℕ)) (fact5 branchAxiom1) (fact20 branchAxiom1)
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space ℕ :=
+  propLogic35 (RegularSpace ℕ) (T0Space ℕ) (T25Space ℕ) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (ℕ)) : T25Space ℕ)) (fact5 branchAxiom1) (fact24 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space ℕ) (fun _ _ ↦ («conditional_rule.product-urysohn.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact17 branchAxiom1) (fact21 branchAxiom1)
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space ℕ) (fun _ _ ↦ («conditional_rule.product-urysohn.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact23 branchAxiom1) (fact25 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic4 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact15 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (RegularSpace ℕ) (fun _ _ ↦ («conditional_rule.product-regular.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact23 branchAxiom1) (fact20 branchAxiom1)
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (RegularSpace ℕ) (fun _ _ ↦ («conditional_rule.product-regular.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact27 branchAxiom1) (fact24 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ZeroDimensionalSpace ℕ :=
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ZeroDimensionalSpace ℕ :=
   propLogic4 (DiscreteTopology ℕ) (ZeroDimensionalSpace ℕ) (fun _ ↦ («conditional_rule.discrete-implies-zero-dimensional» (X := (ℕ)) : ZeroDimensionalSpace ℕ)) (fact3 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace ℕ :=
-  propLogic0 (CompletelyRegularSpace ℕ) (ZeroDimensionalSpace ℕ) (fun _ ↦ («conditional_rule.zero-dimensional-implies-completely-regular» (X := (ℕ)) : CompletelyRegularSpace ℕ)) (fact25 branchAxiom1)
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace ℕ :=
+  propLogic0 (CompletelyRegularSpace ℕ) (ZeroDimensionalSpace ℕ) (fun _ ↦ («conditional_rule.zero-dimensional-implies-completely-regular» (X := (ℕ)) : CompletelyRegularSpace ℕ)) (fact29 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CompletelyRegularSpace ℕ) (fun _ _ ↦ («conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact15 branchAxiom1) (fact26 branchAxiom1)
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CompletelyRegularSpace ℕ) (fun _ _ ↦ («conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact15 branchAxiom1) (fact30 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : NormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  have h54 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h54
-  have _h53 : Nonempty ℕ := (by
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : NormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  have h60 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h60
+  have _h59 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h54
+    let h_infinite := h60
     exact (inferInstance))
   propLogic24 _ _ _ ((«conditional_rule.product-with-discrete-second-factor-normal» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((DiscreteTopology ℕ) → (NormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (NormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ ((DiscreteTopology ℕ) → (NormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (NormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact3 branchAxiom1) (fact13 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  have h58 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h58
-  have _h57 : Nonempty ℕ := (by
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  have h64 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h64
+  have _h63 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h58
+    let h_infinite := h64
     exact (inferInstance))
   propLogic27 _ _ _ ((«conditional_rule.product-with-discrete-second-factor-completely-normal» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((DiscreteTopology ℕ) → (CompletelyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ ((DiscreteTopology ℕ) → (CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (CompletelyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact3 branchAxiom1) (fact12 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  have h62 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h62
-  have _h61 : Nonempty ℕ := (by
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  have h68 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h68
+  have _h67 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h62
+    let h_infinite := h68
     exact (inferInstance))
   propLogic24 _ _ _ ((«conditional_rule.product-with-discrete-second-factor-perfectly-normal» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((DiscreteTopology ℕ) → (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ ((DiscreteTopology ℕ) → (PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact3 branchAxiom1) (fact11 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite ℕ) :=
-  have h68 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h68
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite ℕ) :=
+  have h74 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h74
   (by
     let X := ℕ
-    let h_infinite := h68
+    let h_infinite := h74
     exact (Infinite.not_finite))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Subsingleton ℕ) :=
-  propLogic3 (Finite ℕ) (Subsingleton ℕ) (fun _ ↦ («conditional_rule.subsingleton-implies-finite» (X := (ℕ)) : Finite ℕ)) (fact31 branchAxiom1)
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Subsingleton ℕ) :=
+  propLogic3 (Finite ℕ) (Subsingleton ℕ) (fun _ ↦ («conditional_rule.subsingleton-implies-finite» (X := (ℕ)) : Finite ℕ)) (fact35 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ℕ) :=
-  propLogic56 (PreconnectedSpace ℕ) (DiscreteTopology ℕ) (Subsingleton ℕ) (fun _ _ ↦ («conditional_rule.discrete-connected-implies-subsingleton» (X := (ℕ)) : Subsingleton ℕ)) (fact3 branchAxiom1) (fact32 branchAxiom1)
+theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ℕ) :=
+  propLogic57 (PreconnectedSpace ℕ) (DiscreteTopology ℕ) (Subsingleton ℕ) (fun _ _ ↦ («conditional_rule.discrete-connected-implies-subsingleton» (X := (ℕ)) : Subsingleton ℕ)) (fact3 branchAxiom1) (fact36 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h71 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h73 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h73
-  have _h72 : Nonempty ℕ := (by
+theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h77 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h79 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h79
+  have _h78 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h73
+    let h_infinite := h79
     exact (inferInstance))
-  propLogic9 _ _ _ ((«conditional_rule.product-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (PreconnectedSpace ℕ))) (fact33 branchAxiom1)
+  propLogic9 _ _ _ ((«conditional_rule.product-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (PreconnectedSpace ℕ))) (fact37 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace ℕ) :=
-  propLogic3 (PreconnectedSpace ℕ) (TopologyByExample.PathPreconnectedSpace ℕ) (fun _ ↦ («conditional_rule.path-connected-implies-connected» (X := (ℕ)) : PreconnectedSpace ℕ)) (fact33 branchAxiom1)
+theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace ℕ) :=
+  propLogic3 (PreconnectedSpace ℕ) (TopologyByExample.PathPreconnectedSpace ℕ) (fun _ ↦ («conditional_rule.path-connected-implies-connected» (X := (ℕ)) : PreconnectedSpace ℕ)) (fact37 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h78 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h80 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h80
-  have _h79 : Nonempty ℕ := (by
+theorem fact40 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h84 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h86 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h86
+  have _h85 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h80
+    let h_infinite := h86
     exact (inferInstance))
-  propLogic9 _ _ _ ((«conditional_rule.product-path-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.PathPreconnectedSpace ℕ))) (fact35 branchAxiom1)
+  propLogic9 _ _ _ ((«conditional_rule.product-path-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.PathPreconnectedSpace ℕ))) (fact39 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
+theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
 @[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h83 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h85 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h85
-  have _h84 : Nonempty ℕ := (by
+theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h89 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h91 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h91
+  have _h90 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h85
+    let h_infinite := h91
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (LocallyConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (LocallyConnectedSpace ℕ))) (fact37 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (LocallyConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (LocallyConnectedSpace ℕ))) (fact41 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic3 (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact37 branchAxiom1)
+theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic3 (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact41 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact40 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h90 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h92 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h92
-  have _h91 : Nonempty ℕ := (by
+theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h96 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h98 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h98
+  have _h97 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h92
+    let h_infinite := h98
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-locally-path-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (LocallyPathConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (LocallyPathConnectedSpace ℕ))) (fact39 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-locally-path-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (LocallyPathConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (LocallyPathConnectedSpace ℕ))) (fact43 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
 @[nolint unusedArguments]
-theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact37 branchAxiom1)
+theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact41 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact41 branchAxiom1) (fact42 branchAxiom1)
+theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact45 branchAxiom1) (fact46 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h99 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h101 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h101
-  have _h100 : Nonempty ℕ := (by
+theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h105 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h107 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h107
+  have _h106 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h101
+    let h_infinite := h107
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TotallyDisconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TotallyDisconnectedSpace ℕ))) (fact43 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TotallyDisconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TotallyDisconnectedSpace ℕ))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic3 (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact43 branchAxiom1)
+theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic3 (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h106 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h108 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h108
-  have _h107 : Nonempty ℕ := (by
+theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h112 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h114 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h114
+  have _h113 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h108
+    let h_infinite := h114
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-totally-separated» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TotallySeparatedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TotallySeparatedSpace ℕ))) (fact45 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-totally-separated» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TotallySeparatedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TotallySeparatedSpace ℕ))) (fact49 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_separableSpace
+theorem fact51 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_separableSpace
 @[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact47 branchAxiom1)
+theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact51 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact48 branchAxiom1)
+theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact52 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact41 branchAxiom1) (fact49 branchAxiom1)
+theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact45 branchAxiom1) (fact53 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h117 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h119 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h119
-  have _h118 : Nonempty ℕ := (by
+theorem fact55 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h123 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h125 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h125
+  have _h124 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h119
+    let h_infinite := h125
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-zero-dimensional» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (ZeroDimensionalSpace ℕ))) (fact50 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-zero-dimensional» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (ZeroDimensionalSpace ℕ))) (fact54 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+theorem fact56 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact52 branchAxiom1)
+theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic25 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact56 branchAxiom1) (fact11 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic25 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact53 branchAxiom1) (fact11 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ℕ :=
+theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ℕ :=
   propLogic0 (FirstCountableTopology ℕ) (TopologicalSpace.MetrizableSpace ℕ) (fun _ ↦ («conditional_rule.metrizable-implies-first-countable» (X := (ℕ)) : FirstCountableTopology ℕ)) (fact7 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology ℕ) (fun _ _ ↦ («conditional_rule.product-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact54 branchAxiom1) (fact55 branchAxiom1)
+theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology ℕ) (fun _ _ ↦ («conditional_rule.product-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact57 branchAxiom1) (fact58 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have h131 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h131
-  have _h130 : Nonempty ℕ := (by
+theorem fact60 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have h137 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h137
+  have _h136 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h131
+    let h_infinite := h137
     exact (inferInstance))
-  propLogic46 _ _ ((«conditional_rule.product-second-countable-first-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((SecondCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact48 branchAxiom1)
+  propLogic46 _ _ ((«conditional_rule.product-second-countable-first-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((SecondCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact52 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have h135 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h135
-  have _h134 : Nonempty ℕ := (by
+theorem fact61 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have h141 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h141
+  have _h140 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h135
+    let h_infinite := h141
     exact (inferInstance))
-  propLogic46 _ _ ((«conditional_rule.product-separable-first-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact47 branchAxiom1)
+  propLogic46 _ _ ((«conditional_rule.product-separable-first-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))))) (fact51 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Countable ℕ :=
-  have h140 : Countable ℕ := inferInstance
-  let : Countable ℕ := h140
+theorem fact62 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Countable ℕ :=
+  have h146 : Countable ℕ := inferInstance
+  let : Countable ℕ := h146
   (by
     let X := ℕ
-    let h_countable := h140
+    let h_countable := h146
     exact (inferInstance))
 @[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace ℕ :=
-  propLogic4 (Countable ℕ) (LindelofSpace ℕ) (fun _ ↦ («conditional_rule.countable-implies-lindelof» (X := (ℕ)) : LindelofSpace ℕ)) (fact59 branchAxiom1)
+theorem fact63 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace ℕ :=
+  propLogic4 (Countable ℕ) (LindelofSpace ℕ) (fun _ ↦ («conditional_rule.countable-implies-lindelof» (X := (ℕ)) : LindelofSpace ℕ)) (fact62 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic57 _ _ _ _ _ ((«conditional_rule.product-lindelof-compact-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (CompactSpace ℕ) → (LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ ((CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (LindelofSpace ℕ) → (LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))))) (fact52 branchAxiom1) (fact60 branchAxiom1)
+theorem fact64 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic58 _ _ _ _ _ ((«conditional_rule.product-lindelof-compact-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (CompactSpace ℕ) → (LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ ((CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) → (LindelofSpace ℕ) → (LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))))) (fact16 branchAxiom1) (fact63 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact53 branchAxiom1) (fact48 branchAxiom1)
+theorem fact65 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact56 branchAxiom1) (fact52 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact63 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact62 branchAxiom1)
+theorem fact66 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact65 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact64 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h148 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h150 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h150
-  have _h149 : Nonempty ℕ := (by
+theorem fact67 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h154 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h156 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h156
+  have _h155 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h150
+    let h_infinite := h156
     exact (inferInstance))
-  propLogic16 _ _ _ ((«conditional_rule.product-metrizable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace ℕ))) (fact63 branchAxiom1)
+  propLogic16 _ _ _ ((«conditional_rule.product-metrizable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace ℕ))) (fact66 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact65 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompactSpace ℕ) :=
-  propLogic56 (CompactSpace ℕ) (DiscreteTopology ℕ) (Finite ℕ) (fun _ _ ↦ («conditional_rule.discrete-compact-implies-finite» (X := (ℕ)) : Finite ℕ)) (fact3 branchAxiom1) (fact31 branchAxiom1)
+theorem fact68 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompactSpace ℕ) :=
+  propLogic57 (CompactSpace ℕ) (DiscreteTopology ℕ) (Finite ℕ) (fun _ _ ↦ («conditional_rule.discrete-compact-implies-finite» (X := (ℕ)) : Finite ℕ)) (fact3 branchAxiom1) (fact35 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact66 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h155 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  have h157 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h157
-  have _h156 : Nonempty ℕ := (by
+theorem fact69 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h161 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  have h163 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h163
+  have _h162 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h157
+    let h_infinite := h163
     exact (inferInstance))
-  propLogic9 _ _ _ ((«conditional_rule.product-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CompactSpace ℕ))) (fact65 branchAxiom1)
+  propLogic9 _ _ _ ((«conditional_rule.product-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ↔ (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CompactSpace ℕ))) (fact68 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact67 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact52 branchAxiom1)
+theorem fact70 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace ℕ :=
+  propLogic4 (Countable ℕ) (SigmaCompactSpace ℕ) (fun _ ↦ («conditional_rule.countable-implies-sigma-compact» (X := (ℕ)) : SigmaCompactSpace ℕ)) (fact62 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact68 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace ℕ :=
-  propLogic4 (Countable ℕ) (SigmaCompactSpace ℕ) (fun _ ↦ («conditional_rule.countable-implies-sigma-compact» (X := (ℕ)) : SigmaCompactSpace ℕ)) (fact59 branchAxiom1)
+theorem fact71 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace ℕ) (fun _ _ ↦ («conditional_rule.product-sigma-compact.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact17 branchAxiom1) (fact70 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact69 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace ℕ) (fun _ _ ↦ («conditional_rule.product-sigma-compact.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact67 branchAxiom1) (fact68 branchAxiom1)
+theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CountablyCompactSpace ℕ) :=
+  propLogic17 (CompactSpace ℕ) (CountablyCompactSpace ℕ) (LindelofSpace ℕ) (fun _ _ ↦ («conditional_rule.lindelof-countably-compact-implies-compact» (X := (ℕ)) : CompactSpace ℕ)) (fact63 branchAxiom1) (fact68 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact70 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CountablyCompactSpace ℕ) :=
-  propLogic17 (CompactSpace ℕ) (CountablyCompactSpace ℕ) (LindelofSpace ℕ) (fun _ _ ↦ («conditional_rule.lindelof-countably-compact-implies-compact» (X := (ℕ)) : CompactSpace ℕ)) (fact60 branchAxiom1) (fact65 branchAxiom1)
+theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  have _h172 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+  propLogic46 _ _ ((«conditional_rule.product-countably-compact-second-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (CountablyCompactSpace ℕ)))) (fact72 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact71 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  have _h168 : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
-  propLogic46 _ _ ((«conditional_rule.product-countably-compact-second-factor» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : ((CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) → (CountablyCompactSpace ℕ)))) (fact70 branchAxiom1)
+theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
+  propLogic3 (CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (fun _ ↦ («conditional_rule.sequentially-compact-implies-countably-compact» (X := ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) : CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact73 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  propLogic3 (CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (fun _ ↦ («conditional_rule.sequentially-compact-implies-countably-compact» (X := ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) : CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact71 branchAxiom1)
+theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact52 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace ℕ :=
+theorem fact76 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace ℕ :=
   propLogic4 (DiscreteTopology ℕ) (WeaklyLocallyCompactSpace ℕ) (fun _ ↦ («conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℕ)) : WeaklyLocallyCompactSpace ℕ)) (fact3 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
-  propLogic5 (WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace ℕ) (fun _ _ ↦ («conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact73 branchAxiom1) (fact74 branchAxiom1)
+theorem fact77 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)) :=
+  propLogic5 (WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace ℕ) (fun _ _ ↦ («conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Y := (ℕ)) : WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) (fact75 branchAxiom1) (fact76 branchAxiom1)
 end conditionalProof19
 open conditionalProof19 in
 theorem conditionalWitness19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (T0Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (T1Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (T25Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (RegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (CompletelyRegularSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (NormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (¬(SecondCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (LindelofSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (SigmaCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) ∧ (¬(CountablyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ)))) ∧ (WeaklyLocallyCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) × (ℕ))) :=
-  ⟨(fact6 branchAxiom1), (fact10 branchAxiom1), (fact19 branchAxiom1), (fact22 branchAxiom1), (fact24 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact34 branchAxiom1), (fact36 branchAxiom1), (fact38 branchAxiom1), (fact40 branchAxiom1), (fact44 branchAxiom1), (fact46 branchAxiom1), (fact51 branchAxiom1), (fact56 branchAxiom1), (fact57 branchAxiom1), (fact58 branchAxiom1), (fact61 branchAxiom1), (fact64 branchAxiom1), (fact66 branchAxiom1), (fact69 branchAxiom1), (fact71 branchAxiom1), (fact72 branchAxiom1), (fact75 branchAxiom1)⟩
+  ⟨(fact6 branchAxiom1), (fact10 branchAxiom1), (fact21 branchAxiom1), (fact26 branchAxiom1), (fact28 branchAxiom1), (fact31 branchAxiom1), (fact32 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact38 branchAxiom1), (fact40 branchAxiom1), (fact42 branchAxiom1), (fact44 branchAxiom1), (fact48 branchAxiom1), (fact50 branchAxiom1), (fact55 branchAxiom1), (fact59 branchAxiom1), (fact60 branchAxiom1), (fact61 branchAxiom1), (fact64 branchAxiom1), (fact67 branchAxiom1), (fact69 branchAxiom1), (fact71 branchAxiom1), (fact73 branchAxiom1), (fact74 branchAxiom1), (fact77 branchAxiom1)⟩
 
 namespace conditionalProof27
 @[nolint unusedArguments]
@@ -1237,13 +1243,13 @@ theorem fact2 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) 
   propLogic30 (IndiscreteTopology (WithTopology Bool ⊤)) (Subsingleton (WithTopology Bool ⊤)) (T0Space (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.indiscrete-t0-implies-subsingleton» (X := (WithTopology Bool ⊤)) : Subsingleton (WithTopology Bool ⊤))) (fact0 branchAxiom1) (fact1 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T0Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-t0» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T0Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T0Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T0Space (WithTopology Bool ⊤)))) (fact2 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-t0» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T0Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T0Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T0Space (WithTopology Bool ⊤)))) (fact2 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T1Space (WithTopology Bool ⊤)) :=
   propLogic3 (T0Space (WithTopology Bool ⊤)) (T1Space (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (WithTopology Bool ⊤)) : T0Space (WithTopology Bool ⊤))) (fact2 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T1Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-t1» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T1Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T1Space (WithTopology Bool ⊤)))) (fact4 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-t1» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T1Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T1Space (WithTopology Bool ⊤)))) (fact4 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.PathPreconnectedSpace (WithTopology Bool ⊤) :=
   propLogic4 (IndiscreteTopology (WithTopology Bool ⊤)) (TopologyByExample.PathPreconnectedSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.indiscrete-implies-path-connected» (X := (WithTopology Bool ⊤)) : TopologyByExample.PathPreconnectedSpace (WithTopology Bool ⊤))) (fact0 branchAxiom1)
@@ -1251,19 +1257,19 @@ theorem fact6 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) 
 theorem fact7 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : Countable (WithTopology Bool ⊤) := inferInstance
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.ArcConnectedSpace (WithTopology Bool ⊤)) :=
-  propLogic56 (TopologyByExample.ArcConnectedSpace (WithTopology Bool ⊤)) (Countable (WithTopology Bool ⊤)) (Subsingleton (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.countable-arc-connected-implies-subsingleton» (X := (WithTopology Bool ⊤)) : Subsingleton (WithTopology Bool ⊤))) (fact7 branchAxiom1) (fact1 branchAxiom1)
+  propLogic57 (TopologyByExample.ArcConnectedSpace (WithTopology Bool ⊤)) (Countable (WithTopology Bool ⊤)) (Subsingleton (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.countable-arc-connected-implies-subsingleton» (X := (WithTopology Bool ⊤)) : Subsingleton (WithTopology Bool ⊤))) (fact7 branchAxiom1) (fact1 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T2Space (WithTopology Bool ⊤)) :=
   propLogic52 (TopologyByExample.ArcConnectedSpace (WithTopology Bool ⊤)) (TopologyByExample.PathPreconnectedSpace (WithTopology Bool ⊤)) (T2Space (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (WithTopology Bool ⊤)) : TopologyByExample.ArcConnectedSpace (WithTopology Bool ⊤))) (fact6 branchAxiom1) (fact8 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T2Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-t2» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T2Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T2Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T2Space (WithTopology Bool ⊤)))) (fact9 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-t2» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T2Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T2Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T2Space (WithTopology Bool ⊤)))) (fact9 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T25Space (WithTopology Bool ⊤)) :=
   propLogic3 (T2Space (WithTopology Bool ⊤)) (T25Space (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (WithTopology Bool ⊤)) : T2Space (WithTopology Bool ⊤))) (fact9 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T25Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-urysohn» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T25Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T25Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T25Space (WithTopology Bool ⊤)))) (fact11 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-urysohn» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (T25Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (T25Space (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (T25Space (WithTopology Bool ⊤)))) (fact11 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : T2Space TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instT2Space
 @[nolint unusedArguments]
@@ -1285,7 +1291,7 @@ theorem fact19 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (CompletelyRegularSpace (WithTopology Bool ⊤)) (RegularSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (WithTopology Bool ⊤)) : RegularSpace (WithTopology Bool ⊤))) (fact18 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : RegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-regular» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (RegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (RegularSpace (WithTopology Bool ⊤)))) (fact16 branchAxiom1) (fact19 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-regular» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (RegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (RegularSpace (WithTopology Bool ⊤)))) (fact16 branchAxiom1) (fact19 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact21 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CompletelyRegularSpace TopologyByExample.FranklinRajagopalan :=
   propLogic5 (CompletelyRegularSpace TopologyByExample.FranklinRajagopalan) (RegularSpace TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) (fun _ _ ↦ («conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (TopologyByExample.FranklinRajagopalan)) : CompletelyRegularSpace TopologyByExample.FranklinRajagopalan)) (fact15 branchAxiom1) (fact14 branchAxiom1)
@@ -1294,7 +1300,7 @@ theorem fact22 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic29 _ _ ((«conditional_rule.countable-power-completely-regular» (X := (TopologyByExample.FranklinRajagopalan)) : (CompletelyRegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (CompletelyRegularSpace TopologyByExample.FranklinRajagopalan))) (fact21 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CompletelyRegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-completely-regular» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompletelyRegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompletelyRegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompletelyRegularSpace (WithTopology Bool ⊤)))) (fact22 branchAxiom1) (fact18 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-completely-regular» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompletelyRegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompletelyRegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompletelyRegularSpace (WithTopology Bool ⊤)))) (fact22 branchAxiom1) (fact18 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalanPower.instNormalSpace
 @[nolint unusedArguments]
@@ -1305,18 +1311,18 @@ theorem fact26 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic0 (NormalSpace (WithTopology Bool ⊤)) (TopologyByExample.UltraconnectedSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.ultraconnected-implies-normal» (X := (WithTopology Bool ⊤)) : NormalSpace (WithTopology Bool ⊤))) (fact25 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : NormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (NormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (NormalSpace (WithTopology Bool ⊤)))) (fact24 branchAxiom1) (fact26 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (NormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (NormalSpace (WithTopology Bool ⊤)))) (fact24 branchAxiom1) (fact26 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompletelyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompletelyNormalSpace (WithTopology Bool ⊤)))) (fact28 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompletelyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompletelyNormalSpace (WithTopology Bool ⊤)))) (fact28 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic3 (CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (PerfectlyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan))) (fact28 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (PerfectlyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (PerfectlyNormalSpace (WithTopology Bool ⊤)))) (fact30 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (PerfectlyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (PerfectlyNormalSpace (WithTopology Bool ⊤)))) (fact30 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TotallySeparatedSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instTotallySeparatedSpace
 @[nolint unusedArguments]
@@ -1324,13 +1330,13 @@ theorem fact33 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic0 (TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan) (TotallySeparatedSpace TopologyByExample.FranklinRajagopalan) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.FranklinRajagopalan)) : TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan)) (fact32 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan :=
-  propLogic61 (T2Space TopologyByExample.FranklinRajagopalan) (TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) (ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan) (fun _ _ _ ↦ («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)) : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan)) (fact13 branchAxiom1) (fact33 branchAxiom1) (fact14 branchAxiom1)
+  propLogic62 (T2Space TopologyByExample.FranklinRajagopalan) (TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) (ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan) (fun _ _ _ ↦ («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)) : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan)) (fact13 branchAxiom1) (fact33 branchAxiom1) (fact14 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
   propLogic29 _ _ ((«conditional_rule.countable-power-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)) : (ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan))) (fact34 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-zero-dimensional» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (ZeroDimensionalSpace (WithTopology Bool ⊤)))) (fact35 branchAxiom1) (fact17 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-zero-dimensional» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (ZeroDimensionalSpace (WithTopology Bool ⊤)))) (fact35 branchAxiom1) (fact17 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(IndiscreteTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
   propLogic18 (IndiscreteTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) (PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) : PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) (fact31 branchAxiom1)
@@ -1356,7 +1362,7 @@ theorem fact44 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic48 _ _ _ ((«conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.FranklinRajagopalan)) : ((LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (LocallyConnectedSpace TopologyByExample.FranklinRajagopalan)) ∧ ((LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (PreconnectedSpace TopologyByExample.FranklinRajagopalan)) ∧ ((LocallyConnectedSpace TopologyByExample.FranklinRajagopalan) → (PreconnectedSpace TopologyByExample.FranklinRajagopalan) → (LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact43 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-locally-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LocallyConnectedSpace (WithTopology Bool ⊤)))) (fact44 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-locally-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LocallyConnectedSpace (WithTopology Bool ⊤)))) (fact44 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact46 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
   propLogic4 (TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalan)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan)) (fact33 branchAxiom1)
@@ -1376,25 +1382,25 @@ theorem fact51 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic49 _ _ _ ((«conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.FranklinRajagopalan)) : ((LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (LocallyPathConnectedSpace TopologyByExample.FranklinRajagopalan)) ∧ ((LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.FranklinRajagopalan)) ∧ ((LocallyPathConnectedSpace TopologyByExample.FranklinRajagopalan) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.FranklinRajagopalan) → (LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact50 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact52 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-locally-path-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LocallyPathConnectedSpace (WithTopology Bool ⊤)))) (fact51 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-locally-path-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LocallyPathConnectedSpace (WithTopology Bool ⊤)))) (fact51 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : PreconnectedSpace (WithTopology Bool ⊤) :=
   propLogic0 (PreconnectedSpace (WithTopology Bool ⊤)) (IndiscreteTopology (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.indiscrete-connected» (X := (WithTopology Bool ⊤)) : PreconnectedSpace (WithTopology Bool ⊤))) (fact0 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(DiscreteTopology (WithTopology Bool ⊤)) :=
-  propLogic62 (DiscreteTopology (WithTopology Bool ⊤)) (IndiscreteTopology (WithTopology Bool ⊤)) (Subsingleton (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.discrete-indiscrete-implies-subsingleton» (X := (WithTopology Bool ⊤)) : Subsingleton (WithTopology Bool ⊤))) (fact0 branchAxiom1) (fact1 branchAxiom1)
+  propLogic63 (DiscreteTopology (WithTopology Bool ⊤)) (IndiscreteTopology (WithTopology Bool ⊤)) (Subsingleton (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.discrete-indiscrete-implies-subsingleton» (X := (WithTopology Bool ⊤)) : Subsingleton (WithTopology Bool ⊤))) (fact0 branchAxiom1) (fact1 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact55 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (WithTopology Bool ⊤)) :=
   propLogic30 (PreconnectedSpace (WithTopology Bool ⊤)) (DiscreteTopology (WithTopology Bool ⊤)) (TotallyDisconnectedSpace (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (WithTopology Bool ⊤)) : DiscreteTopology (WithTopology Bool ⊤))) (fact53 branchAxiom1) (fact54 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-totally-disconnected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TotallyDisconnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TotallyDisconnectedSpace (WithTopology Bool ⊤)))) (fact55 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-totally-disconnected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TotallyDisconnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TotallyDisconnectedSpace (WithTopology Bool ⊤)))) (fact55 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact57 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (WithTopology Bool ⊤)) :=
   propLogic3 (T2Space (WithTopology Bool ⊤)) (TotallySeparatedSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (WithTopology Bool ⊤)) : T2Space (WithTopology Bool ⊤))) (fact9 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-totally-separated» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TotallySeparatedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TotallySeparatedSpace (WithTopology Bool ⊤)))) (fact57 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-totally-separated» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TotallySeparatedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TotallySeparatedSpace (WithTopology Bool ⊤)))) (fact57 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) :=
   (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
@@ -1408,7 +1414,7 @@ theorem fact61 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic0 (FirstCountableTopology (WithTopology Bool ⊤)) (SecondCountableTopology (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.second-countable-implies-first-countable» (X := (WithTopology Bool ⊤)) : FirstCountableTopology (WithTopology Bool ⊤))) (fact60 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-first-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FirstCountableTopology (WithTopology Bool ⊤)))) (fact59 branchAxiom1) (fact61 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-first-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FirstCountableTopology (WithTopology Bool ⊤)))) (fact59 branchAxiom1) (fact61 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology TopologyByExample.FranklinRajagopalan) :=
   propLogic51 (TopologicalSpace.MetrizableSpace TopologyByExample.FranklinRajagopalan) (RegularSpace TopologyByExample.FranklinRajagopalan) (SecondCountableTopology TopologyByExample.FranklinRajagopalan) (T2Space TopologyByExample.FranklinRajagopalan) (fun _ _ _ ↦ («conditional_rule.regular-t2-second-countable-implies-metrizable» (X := (TopologyByExample.FranklinRajagopalan)) : TopologicalSpace.MetrizableSpace TopologyByExample.FranklinRajagopalan)) (fact15 branchAxiom1) (fact13 branchAxiom1) (fact41 branchAxiom1)
@@ -1417,7 +1423,7 @@ theorem fact64 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic33 _ _ ((«conditional_rule.countable-power-second-countable» (X := (TopologyByExample.FranklinRajagopalan)) : (SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (SecondCountableTopology TopologyByExample.FranklinRajagopalan))) (fact63 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact65 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-second-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SecondCountableTopology (WithTopology Bool ⊤)))) (fact64 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-second-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SecondCountableTopology (WithTopology Bool ⊤)))) (fact64 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeparableSpace
 @[nolint unusedArguments]
@@ -1428,7 +1434,7 @@ theorem fact68 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (SecondCountableTopology (WithTopology Bool ⊤)) (TopologicalSpace.SeparableSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (WithTopology Bool ⊤)) : TopologicalSpace.SeparableSpace (WithTopology Bool ⊤))) (fact60 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact69 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-separable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TopologicalSpace.SeparableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologicalSpace.SeparableSpace (WithTopology Bool ⊤)))) (fact67 branchAxiom1) (fact68 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-separable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TopologicalSpace.SeparableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologicalSpace.SeparableSpace (WithTopology Bool ⊤)))) (fact67 branchAxiom1) (fact68 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact70 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeqCompactSpace
 @[nolint unusedArguments]
@@ -1442,25 +1448,25 @@ theorem fact73 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic31 _ _ ((«conditional_rule.countable-power-lindelof» (X := (TopologyByExample.FranklinRajagopalan)) : ((LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (LindelofSpace TopologyByExample.FranklinRajagopalan)))) (fact72 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact74 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-lindelof» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LindelofSpace (WithTopology Bool ⊤)))) (fact73 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-lindelof» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (LindelofSpace (WithTopology Bool ⊤)))) (fact73 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact75 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic33 _ _ ((«conditional_rule.countable-power-metrizable» (X := (TopologyByExample.FranklinRajagopalan)) : (TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.FranklinRajagopalan))) (fact41 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact76 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-metrizable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologicalSpace.MetrizableSpace (WithTopology Bool ⊤)))) (fact75 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-metrizable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologicalSpace.MetrizableSpace (WithTopology Bool ⊤)))) (fact75 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact77 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic33 _ _ ((«conditional_rule.countable-power-compact» (X := (TopologyByExample.FranklinRajagopalan)) : (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (CompactSpace TopologyByExample.FranklinRajagopalan))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact78 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompactSpace (WithTopology Bool ⊤)))) (fact77 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CompactSpace (WithTopology Bool ⊤)))) (fact77 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact79 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic53 _ _ ((«conditional_rule.countable-power-sigma-compact» (X := (TopologyByExample.FranklinRajagopalan)) : ((SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (CompactSpace TopologyByExample.FranklinRajagopalan)) ∧ ((CompactSpace TopologyByExample.FranklinRajagopalan) → (SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact80 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-sigma-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SigmaCompactSpace (WithTopology Bool ⊤)))) (fact79 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-sigma-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SigmaCompactSpace (WithTopology Bool ⊤)))) (fact79 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact81 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
   propLogic29 _ _ ((«conditional_rule.countable-power-sequentially-compact» (X := (TopologyByExample.FranklinRajagopalan)) : (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (SeqCompactSpace TopologyByExample.FranklinRajagopalan))) (fact70 branchAxiom1)
@@ -1477,19 +1483,19 @@ theorem fact84 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (CompactSpace (WithTopology Bool ⊤)) (CountablyCompactSpace (WithTopology Bool ⊤)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (WithTopology Bool ⊤)) : CountablyCompactSpace (WithTopology Bool ⊤))) (fact83 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact85 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CountablyCompactSpace (WithTopology Bool ⊤)))) (fact82 branchAxiom1) (fact84 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (CountablyCompactSpace (WithTopology Bool ⊤)))) (fact82 branchAxiom1) (fact84 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact86 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (WithTopology Bool ⊤) :=
   propLogic36 (CompactSpace (WithTopology Bool ⊤)) (Countable (WithTopology Bool ⊤)) (SeqCompactSpace (WithTopology Bool ⊤)) (fun _ _ ↦ («conditional_rule.compact-countable-implies-sequentially-compact» (X := (WithTopology Bool ⊤)) : SeqCompactSpace (WithTopology Bool ⊤))) (fact83 branchAxiom1) (fact7 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-sequentially-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SeqCompactSpace (WithTopology Bool ⊤)))) (fact81 branchAxiom1) (fact86 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-sequentially-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SeqCompactSpace (WithTopology Bool ⊤)))) (fact81 branchAxiom1) (fact86 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact88 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic53 _ _ ((«conditional_rule.countable-power-weakly-locally-compact» (X := (TopologyByExample.FranklinRajagopalan)) : ((WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (CompactSpace TopologyByExample.FranklinRajagopalan)) ∧ ((CompactSpace TopologyByExample.FranklinRajagopalan) → (WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact89 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-weakly-locally-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (WeaklyLocallyCompactSpace (WithTopology Bool ⊤)))) (fact88 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-weakly-locally-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)) : (WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ↔ (WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (WeaklyLocallyCompactSpace (WithTopology Bool ⊤)))) (fact88 branchAxiom1)
 end conditionalProof27
 open conditionalProof27 in
 theorem conditionalWitness27 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : (¬(T0Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T1Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T2Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T25Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (RegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (NormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(CompletelyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) :=
@@ -1511,39 +1517,39 @@ theorem fact3 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) 
 theorem fact4 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : T0Space Prop := inferInstance
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : T0Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-t0» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T0Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T0Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T0Space Prop))) (fact3 branchAxiom1) (fact4 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-t0» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T0Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T0Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T0Space Prop))) (fact3 branchAxiom1) (fact4 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T1Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-t1» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T1Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T1Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T1Space Prop))) (fact6 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-t1» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T1Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T1Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T1Space Prop))) (fact6 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T2Space Prop) :=
   propLogic3 (T1Space Prop) (T2Space Prop) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (Prop)) : T1Space Prop)) (fact6 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T2Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-t2» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T2Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T2Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T2Space Prop))) (fact8 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-t2» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T2Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T2Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T2Space Prop))) (fact8 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T25Space Prop) :=
   propLogic3 (T2Space Prop) (T25Space Prop) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (Prop)) : T2Space Prop)) (fact8 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(T25Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-urysohn» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T25Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T25Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T25Space Prop))) (fact10 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-urysohn» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (T25Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (T25Space (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (T25Space Prop))) (fact10 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(R0Space Prop) :=
-  propLogic62 (R0Space Prop) (T0Space Prop) (T1Space Prop) (fun _ _ ↦ («conditional_rule.r0-t0-implies-t1» (X := (Prop)) : T1Space Prop)) (fact4 branchAxiom1) (fact6 branchAxiom1)
+  propLogic63 (R0Space Prop) (T0Space Prop) (T1Space Prop) (fun _ _ ↦ («conditional_rule.r0-t0-implies-t1» (X := (Prop)) : T1Space Prop)) (fact4 branchAxiom1) (fact6 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(RegularSpace Prop) :=
   propLogic3 (R0Space Prop) (RegularSpace Prop) (fun _ ↦ («conditional_rule.regular-implies-r0» (X := (Prop)) : R0Space Prop)) (fact12 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(RegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-regular» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (RegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (RegularSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (RegularSpace Prop))) (fact13 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-regular» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (RegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (RegularSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (RegularSpace Prop))) (fact13 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyRegularSpace Prop) :=
   propLogic18 (CompletelyRegularSpace Prop) (RegularSpace Prop) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (Prop)) : RegularSpace Prop)) (fact13 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyRegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-completely-regular» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompletelyRegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompletelyRegularSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompletelyRegularSpace Prop))) (fact15 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-completely-regular» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompletelyRegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompletelyRegularSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompletelyRegularSpace Prop))) (fact15 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalanPower.instNormalSpace
 @[nolint unusedArguments]
@@ -1567,7 +1573,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (CompletelyNormalSpace Prop) (NormalSpace Prop) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (Prop)) : NormalSpace Prop)) (fact23 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : NormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (NormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (NormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (NormalSpace Prop))) (fact22 branchAxiom1) (fact24 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (NormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (NormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (NormalSpace Prop))) (fact22 branchAxiom1) (fact24 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
 @[nolint unusedArguments]
@@ -1575,13 +1581,13 @@ theorem fact27 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic46 _ _ ((«conditional_rule.uniform-cone-completely-normal-reflection» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((CompletelyNormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact26 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompletelyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompletelyNormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompletelyNormalSpace Prop))) (fact27 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompletelyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompletelyNormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompletelyNormalSpace Prop))) (fact27 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace Prop) :=
   propLogic18 (PerfectlyNormalSpace Prop) (R0Space Prop) (fun _ ↦ («conditional_rule.perfectly-normal-implies-r0» (X := (Prop)) : R0Space Prop)) (fact12 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (PerfectlyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (PerfectlyNormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (PerfectlyNormalSpace Prop))) (fact29 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (PerfectlyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (PerfectlyNormalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (PerfectlyNormalSpace Prop))) (fact29 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PreconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
   have _h50 : Nonempty (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) := inferInstance
@@ -1616,7 +1622,7 @@ theorem fact40 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic46 _ _ ((«conditional_rule.uniform-cone-locally-connected-reflection» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((LocallyConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact39 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact41 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-locally-connected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LocallyConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LocallyConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LocallyConnectedSpace Prop))) (fact40 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-locally-connected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LocallyConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LocallyConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LocallyConnectedSpace Prop))) (fact40 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact42 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
   propLogic4 (TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalan)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan)) (fact34 branchAxiom1)
@@ -1639,25 +1645,25 @@ theorem fact48 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic46 _ _ ((«conditional_rule.uniform-cone-locally-path-connected-reflection» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((LocallyPathConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact47 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LocallyPathConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LocallyPathConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LocallyPathConnectedSpace Prop))) (fact48 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LocallyPathConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LocallyPathConnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LocallyPathConnectedSpace Prop))) (fact48 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace Prop) :=
   propLogic3 (T1Space Prop) (TotallyDisconnectedSpace Prop) (fun _ ↦ («conditional_rule.totally-disconnected-implies-t1» (X := (Prop)) : T1Space Prop)) (fact6 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TotallyDisconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TotallyDisconnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TotallyDisconnectedSpace Prop))) (fact50 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TotallyDisconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TotallyDisconnectedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TotallyDisconnectedSpace Prop))) (fact50 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact52 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace Prop) :=
   propLogic3 (T2Space Prop) (TotallySeparatedSpace Prop) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (Prop)) : T2Space Prop)) (fact8 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-totally-separated» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TotallySeparatedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TotallySeparatedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TotallySeparatedSpace Prop))) (fact52 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-totally-separated» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TotallySeparatedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TotallySeparatedSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TotallySeparatedSpace Prop))) (fact52 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace Prop) :=
   propLogic20 (T0Space Prop) (TotallySeparatedSpace Prop) (ZeroDimensionalSpace Prop) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (Prop)) : TotallySeparatedSpace Prop)) (fact4 branchAxiom1) (fact52 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact55 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (ZeroDimensionalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (ZeroDimensionalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (ZeroDimensionalSpace Prop))) (fact54 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (ZeroDimensionalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (ZeroDimensionalSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (ZeroDimensionalSpace Prop))) (fact54 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) :=
   (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
@@ -1674,7 +1680,7 @@ theorem fact60 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic0 (FirstCountableTopology Prop) (SecondCountableTopology Prop) (fun _ ↦ («conditional_rule.second-countable-implies-first-countable» (X := (Prop)) : FirstCountableTopology Prop)) (fact59 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact61 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-first-countable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (FirstCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (FirstCountableTopology (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (FirstCountableTopology Prop))) (fact57 branchAxiom1) (fact60 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-first-countable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (FirstCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (FirstCountableTopology (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (FirstCountableTopology Prop))) (fact57 branchAxiom1) (fact60 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : T2Space TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instT2Space
 @[nolint unusedArguments]
@@ -1693,7 +1699,7 @@ theorem fact67 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic46 _ _ ((«conditional_rule.uniform-cone-second-countable-reflection» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((SecondCountableTopology (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact66 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact68 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-second-countable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SecondCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SecondCountableTopology (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SecondCountableTopology Prop))) (fact67 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-second-countable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SecondCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SecondCountableTopology (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SecondCountableTopology Prop))) (fact67 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact69 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeparableSpace
 @[nolint unusedArguments]
@@ -1707,7 +1713,7 @@ theorem fact72 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (SecondCountableTopology Prop) (TopologicalSpace.SeparableSpace Prop) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (Prop)) : TopologicalSpace.SeparableSpace Prop)) (fact59 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-separable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TopologicalSpace.SeparableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TopologicalSpace.SeparableSpace Prop))) (fact71 branchAxiom1) (fact72 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-separable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TopologicalSpace.SeparableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TopologicalSpace.SeparableSpace Prop))) (fact71 branchAxiom1) (fact72 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact74 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace TopologyByExample.FranklinRajagopalan :=
   propLogic0 (CountablyCompactSpace TopologyByExample.FranklinRajagopalan) (SeqCompactSpace TopologyByExample.FranklinRajagopalan) (fun _ ↦ («conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.FranklinRajagopalan)) : CountablyCompactSpace TopologyByExample.FranklinRajagopalan)) (fact18 branchAxiom1)
@@ -1722,13 +1728,13 @@ theorem fact77 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic47 _ _ ((«conditional_rule.uniform-cone-lindelof» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : (LindelofSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ↔ (LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)))) (fact76 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact78 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-lindelof» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LindelofSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LindelofSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LindelofSpace Prop))) (fact77 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-lindelof» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (LindelofSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (LindelofSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (LindelofSpace Prop))) (fact77 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact79 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace Prop) :=
   propLogic18 (TopologicalSpace.MetrizableSpace Prop) (T2Space Prop) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (Prop)) : T2Space Prop)) (fact8 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact80 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic58 _ _ _ ((«conditional_rule.sum-metrizable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TopologicalSpace.MetrizableSpace Prop))) (fact79 branchAxiom1)
+  propLogic59 _ _ _ ((«conditional_rule.sum-metrizable» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (TopologicalSpace.MetrizableSpace Prop))) (fact79 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact81 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic33 _ _ ((«conditional_rule.countable-power-compact» (X := (TopologyByExample.FranklinRajagopalan)) : (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (CompactSpace TopologyByExample.FranklinRajagopalan))) (fact43 branchAxiom1)
@@ -1737,7 +1743,7 @@ theorem fact82 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic46 _ _ ((«conditional_rule.uniform-cone-compact-reflection» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((CompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact81 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact83 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompactSpace Prop))) (fact82 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CompactSpace Prop))) (fact82 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact84 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic53 _ _ ((«conditional_rule.countable-power-sigma-compact» (X := (TopologyByExample.FranklinRajagopalan)) : ((SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (CompactSpace TopologyByExample.FranklinRajagopalan)) ∧ ((CompactSpace TopologyByExample.FranklinRajagopalan) → (SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact43 branchAxiom1)
@@ -1746,7 +1752,7 @@ theorem fact85 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic47 _ _ ((«conditional_rule.uniform-cone-sigma-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : (SigmaCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ↔ (SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)))) (fact84 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact86 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-sigma-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SigmaCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SigmaCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SigmaCompactSpace Prop))) (fact85 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-sigma-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SigmaCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SigmaCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SigmaCompactSpace Prop))) (fact85 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic50 _ _ ((«conditional_rule.uniform-cone-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : (CountablyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ↔ (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)))) (fact20 branchAxiom1)
@@ -1758,7 +1764,7 @@ theorem fact89 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic4 (CompactSpace Prop) (CountablyCompactSpace Prop) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (Prop)) : CountablyCompactSpace Prop)) (fact88 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact90 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-countably-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CountablyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CountablyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CountablyCompactSpace Prop))) (fact87 branchAxiom1) (fact89 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-countably-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (CountablyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (CountablyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (CountablyCompactSpace Prop))) (fact87 branchAxiom1) (fact89 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact91 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) :=
   propLogic50 _ _ ((«conditional_rule.uniform-cone-sequentially-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : (SeqCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ↔ (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)))) (fact19 branchAxiom1)
@@ -1770,13 +1776,13 @@ theorem fact93 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic36 (CompactSpace Prop) (Countable Prop) (SeqCompactSpace Prop) (fun _ _ ↦ («conditional_rule.compact-countable-implies-sequentially-compact» (X := (Prop)) : SeqCompactSpace Prop)) (fact88 branchAxiom1) (fact92 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact94 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)) :=
-  propLogic59 _ _ _ ((«conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SeqCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SeqCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SeqCompactSpace Prop))) (fact91 branchAxiom1) (fact93 branchAxiom1)
+  propLogic60 _ _ _ ((«conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (SeqCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (SeqCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (SeqCompactSpace Prop))) (fact91 branchAxiom1) (fact93 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact95 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) :=
   propLogic38 _ _ ((«conditional_rule.uniform-cone-weakly-locally-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) : ((CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)))) ∧ ((WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) → (CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan))))) (fact81 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact96 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) :=
-  propLogic60 _ _ _ ((«conditional_rule.sum-weakly-locally-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (WeaklyLocallyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (WeaklyLocallyCompactSpace Prop))) (fact95 branchAxiom1)
+  propLogic61 _ _ _ ((«conditional_rule.sum-weakly-locally-compact» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)) : (WeaklyLocallyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ↔ (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) ∧ (WeaklyLocallyCompactSpace Prop))) (fact95 branchAxiom1)
 end conditionalProof36
 open conditionalProof36 in
 theorem conditionalWitness36 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : (T0Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (¬(T1Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(T2Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(T25Space ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(RegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (NormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (FirstCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (¬(SecondCountableTopology ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (¬(LindelofSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(CompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (¬(SigmaCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) ∧ (CountablyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (SeqCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop))) ∧ (¬(WeaklyLocallyCompactSpace ((TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan)) ⊕ (Prop)))) :=
@@ -1806,87 +1812,90 @@ theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
 theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic5 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (NormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (R0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact5 branchAxiom1) (fact6 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact8 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic0 (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact9 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic56 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ _ ↦ («conditional_rule.completely-regular-t0-lindelof-implies-realcompact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact7 branchAxiom1) (fact2 branchAxiom1) (fact10 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.realcompact-implies-hausdorff» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact11 branchAxiom1)
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic25 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact7 branchAxiom1) (fact2 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact8 branchAxiom1)
+theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact13 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic0 (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact9 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
   propLogic4 (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact7 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
 @[nolint unusedArguments]
-theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_biconnectedSpace
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_biconnectedSpace
 @[nolint unusedArguments]
-theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic3 (TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact13 branchAxiom1)
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic3 (TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact17 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic19 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact0 branchAxiom1) (fact14 branchAxiom1)
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic19 (TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : Subsingleton (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact0 branchAxiom1) (fact18 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
 @[nolint unusedArguments]
-theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic3 (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic3 (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact20 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1)
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact20 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact12 branchAxiom1) (fact18 branchAxiom1)
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : DiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1) (fact22 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic3 (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact19 branchAxiom1)
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic3 (TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact23 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_separableSpace
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) := TopologyByExample.SuslinCantorCone.Conditional.not_separableSpace
 @[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact21 branchAxiom1)
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact25 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact22 branchAxiom1)
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact26 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact12 branchAxiom1) (fact23 branchAxiom1)
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : IndiscreteTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact16 branchAxiom1) (fact27 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) := inferInstance
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact8 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact25 branchAxiom1)
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic25 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact29 branchAxiom1) (fact3 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic25 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact26 branchAxiom1) (fact3 branchAxiom1)
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic30 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact29 branchAxiom1) (fact26 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact25 branchAxiom1)
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  propLogic18 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact31 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic0 (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact28 branchAxiom1)
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact30 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic30 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact26 branchAxiom1) (fact22 branchAxiom1)
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact33 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  propLogic18 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact30 branchAxiom1)
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic35 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact34 branchAxiom1) (fact29 branchAxiom1)
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact27 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact32 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic35 (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ _ ↦ («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact33 branchAxiom1) (fact26 branchAxiom1)
-@[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
-  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact25 branchAxiom1)
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) :=
+  propLogic4 (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) (fun _ ↦ («conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) (fact8 branchAxiom1)
 end conditionalProof41
 open conditionalProof41 in
 theorem conditionalWitness41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (T0Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (T1Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (T25Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (RegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CompletelyRegularSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (NormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CompletelyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(SecondCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (LindelofSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (SigmaCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CountablyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (WeaklyLocallyCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
-  ⟨(fact2 branchAxiom1), (fact1 branchAxiom1), (fact10 branchAxiom1), (fact9 branchAxiom1), (fact11 branchAxiom1), (fact7 branchAxiom1), (fact5 branchAxiom1), (fact4 branchAxiom1), (fact3 branchAxiom1), (fact12 branchAxiom1), (fact15 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact19 branchAxiom1), (fact20 branchAxiom1), (fact24 branchAxiom1), (fact27 branchAxiom1), (fact22 branchAxiom1), (fact21 branchAxiom1), (fact29 branchAxiom1), (fact31 branchAxiom1), (fact25 branchAxiom1), (fact28 branchAxiom1), (fact26 branchAxiom1), (fact34 branchAxiom1), (fact35 branchAxiom1)⟩
+  ⟨(fact2 branchAxiom1), (fact1 branchAxiom1), (fact12 branchAxiom1), (fact14 branchAxiom1), (fact15 branchAxiom1), (fact7 branchAxiom1), (fact5 branchAxiom1), (fact4 branchAxiom1), (fact3 branchAxiom1), (fact16 branchAxiom1), (fact19 branchAxiom1), (fact20 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact24 branchAxiom1), (fact28 branchAxiom1), (fact30 branchAxiom1), (fact26 branchAxiom1), (fact25 branchAxiom1), (fact10 branchAxiom1), (fact32 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact29 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1)⟩
 
 end TopologyByExample.Generated.SliceCheckConditionalOtherProperties01

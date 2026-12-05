@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import TopologyByExample.Prelude
 public meta import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Generated.SliceCheckConditionalConnectednessSeparationCoveringCore
 public import TopologyByExample.Axioms.Diamond
@@ -20,11 +20,11 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerPowerBlowUps
-public import TopologyByExample.Spaces.NyikosArcSpace
-public import TopologyByExample.Spaces.NyikosBernsteinSpace
+public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -37,11 +37,6 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -76,9 +71,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.Realcompact
@@ -956,7 +950,7 @@ theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     let X := ℕ
     let h_infinite := h185
     exact (inferInstance))
-  propLogic24 _ _ _ ((«conditional_rule.product-with-discrete-second-factor-paracompact» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)) : ((DiscreteTopology ℕ) → (ParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) → (ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ ((DiscreteTopology ℕ) → (ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) → (ParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))))) (fact3 branchAxiom1) (fact75 branchAxiom1)
+  propLogic35 _ _ ((«conditional_rule.product-paracompact-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)) : ((ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) → (ParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))))) (fact75 branchAxiom1)
 end conditionalProof45
 open conditionalProof45 in
 theorem conditionalWitness45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (NormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(CompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) :=

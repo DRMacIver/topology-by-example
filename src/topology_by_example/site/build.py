@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import hashlib
 import json
 import os
 import re
@@ -59,7 +60,7 @@ from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
 from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
-                         fragment, highlight, load_library, write_certificate_sources)
+                         fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
@@ -2161,7 +2162,7 @@ class Site:
         self.lean_modules: list[Module] = []
         self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
         self.lean_module: dict[str, Module] = {}
-        self.check_anchor: dict[tuple[str, str], str] = {}  # content subject -> anchor in the check
+        self.check_anchor: dict[tuple[str, str], tuple[str, str]] = {}  # content subject -> (page, anchor)
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
@@ -2173,9 +2174,21 @@ class Site:
             prefix, d = m['module_prefix'], m['declarations']
             base = prefix.replace('.', '/') + '/'
             certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
-            certificates[base + 'AllWitnessRows.lean'] = {
-                d['row'], d['realised'], d['witness_rows'],
-                *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
+            shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
+            if shard_files:
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows']}
+                shard_count = len(shard_files)
+                for sf in shard_files:
+                    certificates[base + sf] = set()
+                for w in m['witnesses']:
+                    shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % shard_count
+                    certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
+                        f"{prefix}.Witnesses.realises{w['proof_index']}")
+            else:
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows'],
+                    *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
             certificates[base + 'StudyClassification.lean'] = {
                 d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
             for extra in m['source_sha256']:
@@ -2187,8 +2200,8 @@ class Site:
             for d in m.decls:
                 if d.name:
                     self.lean_decl.setdefault(d.name, (m, d))
-                if m.name == CONTENT_CHECK and d.subject is not None:
-                    self.check_anchor[d.subject] = d.anchor
+                if is_content_check_module(m.name) and d.subject is not None:
+                    self.check_anchor[d.subject] = (m.page, d.anchor)
 
     def _compact_lean_modules(self) -> None:
         """Present each generated check module (:data:`.lean_pages.COMPACT_PREFIX`) compactly
@@ -2253,8 +2266,8 @@ class Site:
             return m.page, d.anchor
         if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
-        if subject is not None and subject in self.check_anchor and CONTENT_CHECK in self.lean_module:
-            return self.lean_module[CONTENT_CHECK].page, self.check_anchor[subject]
+        if subject is not None and subject in self.check_anchor:
+            return self.check_anchor[subject]
         raise SiteError(f"{where}: no Lean declaration {name!r} and no statement of it in {CONTENT_CHECK} "
                         "(regenerate it with tools/gen_content_check.py)")
 

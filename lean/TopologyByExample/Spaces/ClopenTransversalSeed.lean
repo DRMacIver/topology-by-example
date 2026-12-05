@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedFormula
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossingRays
+public import TopologyByExample.Theorems.CompleteBiconnectedPart06
+public import TopologyByExample.Theorems.CompleteBiconnectedPart07
 public import Mathlib.Topology.Clopen
 
 /-!

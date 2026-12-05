@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Int.Basic
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Ring
 /-!
 # Finite crooked traversals
 

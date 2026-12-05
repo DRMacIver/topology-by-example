@@ -9,8 +9,6 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Tactic
-
 /-!
 # Small fibers and approximate factorization through an interval
 

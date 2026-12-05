@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Theorems.PlaneChainCharts
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.ContinuousMap.Basic
 /-!
 # Approximating interval traversals by ambient plane charts
 

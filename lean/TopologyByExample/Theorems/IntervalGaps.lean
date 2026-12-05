@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Tactic
-
 /-!
 # Endpoints of gaps in a closed subset of the interval
 

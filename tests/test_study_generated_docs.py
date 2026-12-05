@@ -136,9 +136,11 @@ _DISABLED = re.compile(r'^set_option (?:weak\.)?linter\.(\S+) false(?: in)?$', r
 
 
 def approved_linters(name):
-    """Linters a generated file may switch off. Only `ContentCheck` (family conditions bound by
-    name) and the conditional shards (uniform axiom contexts) also switch off `unusedVariables`."""
-    if name == 'ContentCheck.lean' or name.startswith('SliceCheckConditional'):
+    """Linters a generated file may switch off. Only `ContentCheck` (and its shards: family
+    conditions bound by name) and the conditional shards (uniform axiom contexts) also switch off
+    `unusedVariables`."""
+    if (name == 'ContentCheck.lean' or name.startswith('ContentCheck/')
+            or name.startswith('SliceCheckConditional')):
         return APPROVED_LINTERS | {'unusedVariables'}
     return APPROVED_LINTERS
 
@@ -158,10 +160,12 @@ def test_generated_style_linters_are_only_style_linters():
 def test_committed_generated_lean_switches_off_only_approved_linters():
     lean = Path(__file__).parents[1] / 'lean/TopologyByExample'
     files = [*lean.glob('Generated/*.lean'),
+             *lean.glob('Generated/ContentCheck/*.lean'),
              *lean.glob('Slices/ConnectednessSeparationCovering/*.lean')]
     assert files
     for path in files:
-        check_disabled_linters(path.name, path.read_text(encoding='utf-8'))
+        key = path.relative_to(lean / 'Generated').as_posix() if path.is_relative_to(lean / 'Generated') else path.name
+        check_disabled_linters(key, path.read_text(encoding='utf-8'))
 
 
 def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):

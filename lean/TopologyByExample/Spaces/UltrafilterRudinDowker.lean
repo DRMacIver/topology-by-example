@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import TopologyByExample.Spaces.RudinStatements
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NormalCountablyMetacompact

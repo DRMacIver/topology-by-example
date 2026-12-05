@@ -8,8 +8,10 @@ module
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 /-!
 # The bucket-handle continuum
 

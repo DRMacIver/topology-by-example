@@ -216,11 +216,11 @@ This work-in-progress collection considers twenty-six properties together, organ
   [weakly locally compact](../properties/weakly-locally-compact.md).
 
 Implications among these twenty-six properties restrict every topological space to a cover of
-5,245 candidate combinations.
+5,233 candidate combinations.
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 3,073 of the 5,245 candidate combinations are realised by the examples listed below,
+In ZFC, 3,073 of the 5,233 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -244,7 +244,7 @@ existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 3,073 of the 5,245 candidate combinations are
+This is a work-in-progress partial classification: 3,073 of the 5,233 candidate combinations are
 realised in ZFC, 51 further combinations are realised under explicit additional set-theoretic
-assumptions, and 2,121 candidate combinations remain unresolved. An unresolved candidate records
+assumptions, and 2,109 candidate combinations remain unresolved. An unresolved candidate records
 only the absence of an example or refutation here, not an open problem in the literature.

@@ -139,11 +139,11 @@ def test_witness_explicit_imports_preserve_order_and_cannot_bypass_validation(mo
 
     monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A"])
     imports = [ImportSpec("public meta import", "Synthetic.Provider"),
-               ImportSpec("public import", "Mathlib"),
+               ImportSpec("public import", "TopologyByExample.Prelude"),
                ImportSpec("import", "TopologyByExample.Crosswalk.AssertDecl"),
                ImportSpec("import all", "TopologyByExample.Slices.SparseBounds")]
     source, _ = module.render(load_content(), inventory(), imports=imports)
-    assert "public meta import Synthetic.Provider\npublic import Mathlib\n" in source
+    assert "public meta import Synthetic.Provider\npublic import TopologyByExample.Prelude\n" in source
     assert "import all TopologyByExample.Slices.SparseBounds\n" in source
     assert "import Synthetic.A\n" not in source
     with pytest.raises(ValueError, match="missing required imports"):
@@ -265,4 +265,4 @@ def test_realised_rows_split_on_the_index_without_fin_cases(m):
     assert "fin_cases" not in text
     assert text.count("Eq.subst (motive := fun j ↦ witnessRows j ∈ realisedRows)") == m
     for i in range(m):
-        assert f"i = ⟨{i}, by decide⟩).symm existsRow{i}" in text
+        assert f"i = ⟨{i}, of_decide_eq_true rfl⟩).symm existsRow{i}" in text
