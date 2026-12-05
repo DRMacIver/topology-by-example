@@ -1122,8 +1122,9 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index,
     lines.append("    ]")
     lines.append("")
     lines.append("-- The table lists every row exactly once, in the order of `Row.all`.")
-    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by")
-    lines.append("  decide +kernel")
+    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList :=")
+    lines.append("  -- Compared through the numbers of the rows, which kernel evaluation computes faster.")
+    lines.append("  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)")
     lines.append("-- The Lean algorithm agrees with the Python one on every row.")
     lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by")
     lines.append("  decide +kernel")
@@ -1166,6 +1167,8 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index,
     lines.append("-- (`Row.all` lists the rows in Python's order, as the table of a study without open rows checks).")
     lines.append(f"example : (Row.all {n}).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =")
     lines.append(f"    {table} := by")
+    lines.append("  -- Rows as the binary digits of numbers, which kernel evaluation handles faster.")
+    lines.append("  rw [SliceData.map_code_solveExcept_all]")
     lines.append("  decide +kernel")
     return lines
 

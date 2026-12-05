@@ -230,7 +230,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   order), base rows and top space against the content, and that `SliceData.solve` returns
   exactly the Python `decide` result on every row. For a study with open rows it checks the
   module's `openRows` against the content's and compares `SliceData.solveExcept` with Python on
-  every row through a compact table of outcome codes (by `decide +kernel`). If the slice's `lean` field names correctness and completeness theorems, it imports
+  every row through a compact table of outcome codes (by `decide +kernel`, after
+  `SliceData.map_code_solveExcept_all` rewrites the rows to numbers). If the slice's `lean` field names correctness and completeness theorems, it imports
   their module and checks their statements and axioms; likewise the `count` theorem (the number
   of realised rows), and each entry of the slice's `conditional` list (completeness and the count
   with the recorded axioms' statements as hypotheses). It imports every module under
@@ -259,9 +260,15 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   nonempty spaces and product-conjunctive properties (`SpaceProperty.ProdConjunctive`,
   `solve_correct_prod`, `exists_realises_iff_consistent_prod`). `realises_of_determines`
   completes a space's row from a few of its values; its side condition `SliceData.Determines`
-  is decided by `decide +kernel` through `determinesB`, which enumerates the rows as the bit
-  masks of the numbers below `2 ^ n` (`Row.ofNat`) and checks the values and the clause
-  hypotheses against masks (`Row.mask`, `Clause.evalNat`), so the kernel evaluates it quickly.
+  is decided by `decide +kernel` through `determinesB`. The boolean checks behind `Covers`,
+  `Determines` and (in `Slices/Open.lean`) `CoversExcept` and `ConsistentExtensions` read the
+  row `Row.ofNat n s` off the binary digits of `s` and hold a set of rows as a number of `2 ^ n`
+  bits (`Row.bitsTrue`, `Clause.bits`, `SliceData.consistentBits`: every consistent row at
+  once, in a few bitwise operations); witness expressions are checked on the numbers of the base
+  rows (`SliceData.witnessCoversNat`). Counts of consistent rows are rewritten to
+  `countBelowNat` over the same numbers (`SliceData.length_filter_consistent`), and the per-row
+  table checks of `SliceCheck.lean` to numbers through `Row.all_eq_map_ofNat`. The kernel
+  evaluates all of these in well under a second each.
 - `TopologyByExample/Slices/S1.lean`: the slice S1. `S1.valid`, `S1.sumConjunctive`,
   `S1.covers` (by `decide`); `S1.not_realises_of_solve_eq_refuted` (unconditional, every
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any

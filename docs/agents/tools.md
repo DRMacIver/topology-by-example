@@ -185,10 +185,12 @@ script has the engine's usual shape is rewritten as an equivalent term (other fa
 the tactic proof), and the per-command style linters for hand-written source are off;
 the facade proves `witnessRows_realised` by a balanced split on the index instead of
 `fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
-time; the statements are unchanged. The list of style linters switched off is
-`GENERATED_STYLE_LINTERS` in `content_lean.py`; `CandidateCoverage` and
-`Generated/ContentCheck.lean` switch them off too, which saves 13–18% of their CPU time.
-In the other generated files they cost under 10% and stay on.
+time; the statements are unchanged. The rewriting into terms is part of the proof engine
+(`term_mode_declaration` and `SharedProof(term_mode=True)` in `construction_lean.py`), and
+the conditional witness shards `Generated/SliceCheckConditional*` use it too. The list of
+style linters switched off is `GENERATED_STYLE_LINTERS` in `content_lean.py`;
+`CandidateCoverage` and `Generated/ContentCheck.lean` switch them off too, which saves 13–18%
+of their CPU time. In the other generated files they cost under 10% and stay on.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving

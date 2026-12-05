@@ -587,7 +587,7 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
                 typ,
             )
             index_to_info[i] = (shard_mod, qualified_typ)
-            pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool)
+            pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool, term_mode=True)
             names = [pr.prove(sid, pid) for pid in s.properties]
             shared_rules.update(pr.rules)
             hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
