@@ -1,0 +1,139 @@
+% Auto-generated Appendix C: Exact irredundant 104-theorem exclusion core
+Together, these 104 unconditional theorems (over the 30 study properties and the 10 elementary auxiliary notions of Section~\ref{sec:auxiliary-notions}) eliminate all $1{,}073{,}740{,}357$ impossible combinations, leaving precisely the $1{,}467$ realisable candidates (including $\emptyset$ and $\{*\}$).
+
+\section{Pure 30-Property Theorems (65 theorems)}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.8cm}l>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\# & Implication & Ref. & Lean declaration \\
+\midrule
+\endfirsthead
+\toprule
+\# & Implication & Ref. & Lean declaration \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\mathrm{A} \Rightarrow \mathrm{P}$ & \ref{thm:arc-connected-implies-path-connected} & \texttt{instance} \\
+2 & $\mathrm{Bic} \Rightarrow \mathrm{C}$ & \ref{thm:biconnected-implies-connected} & \texttt{instance} \\
+3 & $\mathrm{Bic} \wedge \mathrm{LA} \Rightarrow \mathrm{Disc}$ & \ref{thm:biconnected-locally-arc-connected-implies-discrete} & \texttt{Biconnected\allowbreak{}Space.\allowbreak{}discrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Arc\allowbreak{}Connected\allowbreak{}Space} \\
+4 & $\mathrm{Bic} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:biconnected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}biconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+5 & $\mathrm{Cmp} \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:compact-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+6 & $\mathrm{Cmp} \Rightarrow \mathrm{Par}$ & \ref{thm:compact-implies-paracompact} & \texttt{paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}compact\allowbreak{}Space} \\
+7 & $\mathrm{Cmp} \wedge T_4^* \wedge \mathrm{Bic} \Rightarrow \mathrm{SC}$ & \ref{thm:compact-normal-biconnected-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}biconnected\allowbreak{}Space} \\
+8 & $\mathrm{CMet} \Rightarrow \mathrm{Met}$ & \ref{thm:completely-metrizable-implies-metrizable} & \texttt{metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space} \\
+9 & $\mathrm{CMet} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$ & \ref{thm:completely-metrizable-locally-connected-implies-locally-path-connected} & \texttt{locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}completely\allowbreak{}Metrizable\_\allowbreak{}locally\allowbreak{}Connected} \\
+10 & $T_5^* \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:completely-normal-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}preconnected\allowbreak{}Space\_\allowbreak{}scattered\allowbreak{}Space} \\
+11 & $T_5^* \Rightarrow T_4^*$ & \ref{thm:completely-normal-implies-normal} & \texttt{instance} \\
+12 & $T_5^* \wedge \mathrm{LC} \wedge \mathrm{Sc} \Rightarrow \mathrm{LP}$ & \ref{thm:completely-normal-locally-connected-scattered-implies-locally-path-connected} & \texttt{locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}locally\allowbreak{}Connected\_\allowbreak{}scattered} \\
+13 & $T_{3\frac{1}{2}}^* \Rightarrow T_3^*$ & \ref{thm:completely-regular-implies-regular} & \texttt{instance} \\
+14 & $T_{3\frac{1}{2}}^* \wedge T_0 \Rightarrow \mathrm{FH}$ & \ref{thm:completely-regular-t0-implies-functionally-hausdorff} & \texttt{instance} \\
+15 & $\mathrm{C} \wedge \mathrm{LC} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:connected-locally-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}preconnected\allowbreak{}Space\_\allowbreak{}locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}scattered\allowbreak{}Space} \\
+16 & $\mathrm{C} \wedge \mathrm{LP} \Rightarrow \mathrm{P}$ & \ref{thm:connected-locally-path-connected-implies-path-connected} & \texttt{path\allowbreak{}Preconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space} \\
+17 & $\mathrm{C} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc}$ & \ref{thm:connected-totally-disconnected-implies-discrete} & \texttt{discrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}preconnected\allowbreak{}Space} \\
+18 & $\mathrm{Disc} \Rightarrow \mathrm{CMet}$ & \ref{thm:discrete-implies-completely-metrizable} & \texttt{is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}discrete\allowbreak{}Topology} \\
+19 & $\mathrm{Disc} \Rightarrow \mathrm{LA}$ & \ref{thm:discrete-implies-locally-arc-connected} & \texttt{instance} \\
+20 & $\mathrm{Disc} \Rightarrow \mathrm{Sc}$ & \ref{thm:discrete-implies-scattered} & \texttt{instance} \\
+21 & $\mathrm{DP} \Rightarrow \mathrm{Bic}$ & \ref{thm:dispersion-point-implies-biconnected} & \texttt{instance} \\
+22 & $\mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$ & \ref{thm:dispersion-point-locally-connected-implies-locally-path-connected} & \texttt{locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
+23 & $\mathrm{FH} \Rightarrow T_{2\frac{1}{2}}$ & \ref{thm:functionally-hausdorff-implies-urysohn} & \texttt{instance} \\
+24 & $T_2 \wedge \mathrm{LP} \Rightarrow \mathrm{LA}$ & \ref{thm:hausdorff-locally-path-connected-implies-locally-arc-connected} & \texttt{locally\allowbreak{}Arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2\_\allowbreak{}locally\allowbreak{}Path\allowbreak{}Connected} \\
+25 & $T_2 \wedge \mathrm{P} \Rightarrow \mathrm{A}$ & \ref{thm:hausdorff-path-connected-implies-arc-connected} & \texttt{arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2\_\allowbreak{}path\allowbreak{}Preconnected} \\
+26 & $\mathrm{LA} \Rightarrow \mathrm{LP}$ & \ref{thm:locally-arc-connected-implies-locally-path-connected} & \texttt{instance} \\
+27 & $\mathrm{LA} \wedge \mathrm{Sc} \Rightarrow \mathrm{Disc}$ & \ref{thm:locally-arc-connected-scattered-implies-discrete} & \texttt{discrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+28 & $\mathrm{LC} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc}$ & \ref{thm:locally-connected-totally-disconnected-implies-discrete} & \texttt{discrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Connected\allowbreak{}Space} \\
+29 & $\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow \mathrm{LP}$ & \ref{thm:locally-connected-zero-dimensional-implies-locally-path-connected} & \texttt{locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}zero\allowbreak{}Dimensional\allowbreak{}Space} \\
+30 & $\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow \mathrm{Par}$ & \ref{thm:locally-connected-zero-dimensional-implies-paracompact} & \texttt{paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}zero\allowbreak{}Dimensional\allowbreak{}Space} \\
+31 & $\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow T_6^*$ & \ref{thm:locally-connected-zero-dimensional-implies-perfectly-normal} & \texttt{perfectly\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Connected\_\allowbreak{}zero\allowbreak{}Dimensional} \\
+32 & $\mathrm{LP} \Rightarrow \mathrm{LC}$ & \ref{thm:locally-path-connected-implies-locally-connected} & \texttt{instance} \\
+33 & $\mathrm{Met} \Rightarrow \mathrm{Par}$ & \ref{thm:metrizable-implies-paracompact} & \texttt{paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}pseudo\allowbreak{}Metrizable\allowbreak{}Space} \\
+34 & $\mathrm{Met} \Rightarrow T_6^*$ & \ref{thm:metrizable-implies-perfectly-normal} & \texttt{instance} \\
+35 & $\mathrm{Met} \Rightarrow T_2$ & \ref{thm:metrizable-implies-t2} & \texttt{instance} \\
+36 & $T_4^* \wedge \mathrm{C} \wedge \mathrm{LA} \Rightarrow \mathrm{A}$ & \ref{thm:normal-connected-locally-arc-connected-implies-arc-connected} & \texttt{arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}normal\_\allowbreak{}preconnected\_\allowbreak{}locally\allowbreak{}Arc\allowbreak{}Connected} \\
+37 & $T_4^* \wedge \mathrm{Par} \wedge \mathrm{C} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:normal-paracompact-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+38 & $\neg T_1 \wedge \mathrm{Bic} \wedge \neg \mathrm{DP} \Rightarrow T_5^*$ & \ref{thm:not-t1-biconnected-not-dispersion-implies-completely-normal} & \texttt{completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}t1\_\allowbreak{}biconnected\_\allowbreak{}not\_\allowbreak{}dispersion} \\
+39 & $\mathrm{Par} \wedge T_3^* \Rightarrow T_4^*$ & \ref{thm:paracompact-regular-implies-normal} & \texttt{normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}regular\allowbreak{}Space} \\
+40 & $\mathrm{Par} \wedge \mathrm{Sc} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$ & \ref{thm:paracompact-scattered-dispersion-point-implies-compact} & \texttt{compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point} \\
+41 & $\mathrm{Par} \wedge T_2 \Rightarrow T_4^*$ & \ref{thm:paracompact-t2-implies-normal} & \texttt{normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2Space} \\
+42 & $\mathrm{Par} \wedge T_2 \wedge \mathrm{Sc} \Rightarrow \mathrm{ZD}$ & \ref{thm:paracompact-t2-scattered-implies-zero-dimensional} & \texttt{zero\allowbreak{}Dimensional\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+43 & $\mathrm{P} \Rightarrow \mathrm{C}$ & \ref{thm:path-connected-implies-connected} & \texttt{instance} \\
+44 & $\mathrm{P} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:path-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}path\allowbreak{}Preconnected\allowbreak{}Space\_\allowbreak{}scattered\allowbreak{}Space} \\
+45 & $T_6^* \Rightarrow T_5^*$ & \ref{thm:perfectly-normal-implies-completely-normal} & \texttt{instance} \\
+46 & $T_3^* \wedge \mathrm{P} \wedge \mathrm{LA} \Rightarrow \mathrm{A}$ & \ref{thm:regular-path-connected-locally-arc-connected-implies-arc-connected} & \texttt{arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}regular\_\allowbreak{}path\allowbreak{}Preconnected\_\allowbreak{}locally\allowbreak{}Arc\allowbreak{}Connected} \\
+47 & $\mathrm{Sc} \Rightarrow T_0$ & \ref{thm:scattered-implies-t0} & \texttt{instance} \\
+48 & $\mathrm{Sc} \wedge \mathrm{Met} \Rightarrow \mathrm{CMet}$ & \ref{thm:scattered-metrizable-implies-completely-metrizable} & \texttt{is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+49 & $\mathrm{Sc} \wedge T_1 \Rightarrow \mathrm{TD}$ & \ref{thm:scattered-t1-implies-totally-disconnected} & \texttt{instance} \\
+50 & $\mathrm{SC} \Rightarrow \mathrm{C}$ & \ref{thm:strongly-connected-implies-connected} & \texttt{instance} \\
+51 & $T_0 \wedge T_4^* \wedge \mathrm{DP} \wedge \mathrm{LC} \Rightarrow T_5^*$ & \ref{thm:t0-normal-dispersion-point-locally-connected-implies-completely-normal} & \texttt{completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t0\_\allowbreak{}normal\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
+52 & $T_0 \wedge T_4^* \wedge \mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{Sc}$ & \ref{thm:t0-normal-dispersion-point-locally-connected-implies-scattered} & \texttt{scattered\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t0\_\allowbreak{}normal\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
+53 & $T_0 \wedge T_3^* \Rightarrow T_{2\frac{1}{2}}$ & \ref{thm:t0-regular-implies-urysohn} & \texttt{t25Space\_\allowbreak{}of\_\allowbreak{}t0Space\_\allowbreak{}of\_\allowbreak{}regular\allowbreak{}Space} \\
+54 & $T_1 \wedge \mathrm{Bic} \Rightarrow \mathrm{TPD}$ & \ref{thm:t1-biconnected-implies-totally-path-disconnected} & \texttt{totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t1Space\_\allowbreak{}of\_\allowbreak{}biconnected\allowbreak{}Space} \\
+55 & $T_1 \Rightarrow T_0$ & \ref{thm:t1-implies-t0} & \texttt{instance} \\
+56 & $T_2 \Rightarrow T_1$ & \ref{thm:t2-implies-t1} & \texttt{instance} \\
+57 & $\mathrm{TD} \Rightarrow \mathrm{TPD}$ & \ref{thm:totally-disconnected-implies-totally-path-disconnected} & \texttt{instance} \\
+58 & $\mathrm{TPD} \Rightarrow T_1$ & \ref{thm:totally-path-disconnected-implies-t1} & \texttt{instance} \\
+59 & $\mathrm{TPD} \wedge \mathrm{LP} \Rightarrow \mathrm{Disc}$ & \ref{thm:totally-path-disconnected-locally-path-connected-implies-discrete} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}discrete\allowbreak{}Topology} \\
+60 & $\mathrm{TS} \Rightarrow \mathrm{FH}$ & \ref{thm:totally-separated-implies-functionally-hausdorff} & \texttt{instance} \\
+61 & $\mathrm{TS} \Rightarrow \mathrm{TD}$ & \ref{thm:totally-separated-implies-totally-disconnected} & \texttt{instance} \\
+62 & $T_{2\frac{1}{2}} \Rightarrow T_2$ & \ref{thm:urysohn-implies-t2} & \texttt{instance} \\
+63 & $\mathrm{ZD} \Rightarrow T_{3\frac{1}{2}}^*$ & \ref{thm:zero-dimensional-implies-completely-regular} & \texttt{instance} \\
+64 & $\mathrm{ZD} \wedge T_0 \Rightarrow \mathrm{TS}$ & \ref{thm:zero-dimensional-t0-implies-totally-separated} & \texttt{instance} \\
+65 & $\mathrm{Cmp} \wedge T_6^* \wedge \mathrm{Sc} \Rightarrow \mathrm{Met}$ & \ref{thm:compact-perfectly-normal-scattered-implies-metrizable} & derived via Urysohn metrization (CandidateCoverage) \\
+\end{longtable}
+\endgroup
+
+\section{Auxiliary-Bridge Theorems (39 theorems)}
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.8cm}l>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\# & Implication & Ref. & Lean declaration \\
+\midrule
+\endfirsthead
+\toprule
+\# & Implication & Ref. & Lean declaration \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\mathrm{Alex} \Rightarrow \mathrm{LP}$ & \ref{thm:alexandrov-implies-locally-path-connected} & \texttt{instance} \\
+2 & $\mathrm{A} \wedge \mathrm{Sc} \Rightarrow |X|\le 1$ & \ref{thm:arc-connected-scattered-implies-subsingleton} & \texttt{subsingleton\_\allowbreak{}of\_\allowbreak{}arc\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
+3 & $\mathrm{Bic} \wedge \mathrm{A} \Rightarrow |X|\le 1$ & \ref{thm:biconnected-arc-connected-implies-subsingleton} & \texttt{Biconnected\allowbreak{}Space.\allowbreak{}subsingleton\_\allowbreak{}of\_\allowbreak{}arc\allowbreak{}Connected\allowbreak{}Space} \\
+4 & $\mathrm{Cmp} \Rightarrow \mathrm{WLC}$ & \ref{thm:compact-implies-weakly-locally-compact} & \texttt{instance} \\
+5 & $\mathrm{C} \wedge \mathrm{ZD} \Rightarrow \mathrm{Ind}$ & \ref{thm:connected-zero-dimensional-implies-indiscrete} & \texttt{indiscrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}preconnected\allowbreak{}Space} \\
+6 & $\mathrm{CP} \wedge \mathrm{Hyp} \Rightarrow \mathrm{CC}$ & \ref{thm:countably-paracompact-hyperconnected-implies-countably-compact} & \texttt{countably\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countably\allowbreak{}Paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}preirreducible\allowbreak{}Space} \\
+7 & $\mathrm{CP} \Rightarrow \mathrm{CM}$ & \ref{thm:countably-paracompact-implies-countably-metacompact} & \texttt{instance} \\
+8 & $\mathrm{DP} \wedge \neg T_0 \Rightarrow \mathrm{Ind}$ & \ref{thm:dispersion-point-not-t0-implies-indiscrete} & \texttt{indiscrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}not\_\allowbreak{}t0} \\
+9 & $\mathrm{Fin} \Rightarrow \mathrm{Alex}$ & \ref{thm:finite-implies-alexandrov} & \texttt{Finite.\allowbreak{}to\allowbreak{}Alexandrov\allowbreak{}Discrete} \\
+10 & $\mathrm{Fin} \Rightarrow \mathrm{Cmp}$ & \ref{thm:finite-implies-compact} & \texttt{Finite.\allowbreak{}compact\allowbreak{}Space} \\
+11 & $\mathrm{Fin} \wedge T_0 \Rightarrow \mathrm{Sc}$ & \ref{thm:finite-t0-implies-scattered} & \texttt{instance} \\
+12 & $\mathrm{Hyp} \Rightarrow \mathrm{SC}$ & \ref{thm:hyperconnected-implies-strongly-connected} & \texttt{instance} \\
+13 & $\mathrm{Hyp} \wedge T_2 \Rightarrow |X|\le 1$ & \ref{thm:hyperconnected-t2-implies-subsingleton} & \texttt{subsingleton\_\allowbreak{}of\_\allowbreak{}preirreducible\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2Space} \\
+14 & $\mathrm{Ind} \wedge \mathrm{A} \Rightarrow \mathrm{LA}$ & \ref{thm:indiscrete-arc-connected-implies-locally-arc-connected} & \texttt{Arc\allowbreak{}Example\allowbreak{}Coverage.\allowbreak{}indiscrete\_\allowbreak{}local\_\allowbreak{}general} \\
+15 & $\mathrm{Ind} \Rightarrow \mathrm{Hyp}$ & \ref{thm:indiscrete-implies-hyperconnected} & \texttt{preirreducible\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}indiscrete\allowbreak{}Topology} \\
+16 & $\mathrm{Ind} \Rightarrow \mathrm{ZD}$ & \ref{thm:indiscrete-implies-zero-dimensional} & \texttt{instance} \\
+17 & $\mathrm{Met} \wedge \mathrm{WLC} \Rightarrow \mathrm{CMet}$ & \ref{thm:metrizable-weakly-locally-compact-implies-completely-metrizable} & \texttt{is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}weakly\allowbreak{}Locally\allowbreak{}Compact\allowbreak{}Space} \\
+18 & $T_4^* \wedge R_0 \Rightarrow T_{3\frac{1}{2}}^*$ & \ref{thm:normal-r0-implies-completely-regular} & \texttt{instance} \\
+19 & $T_4^* \wedge \mathrm{SC} \Rightarrow \mathrm{Ult}$ & \ref{thm:normal-strongly-connected-implies-ultraconnected} & \texttt{ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}strongly\allowbreak{}Connected\allowbreak{}Space} \\
+20 & $\neg T_1 \wedge \mathrm{Bic} \wedge \neg \mathrm{DP} \Rightarrow \mathrm{Fin}$ & \ref{thm:not-t1-biconnected-not-dispersion-implies-finite} & \texttt{finite\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}t1\_\allowbreak{}biconnected\_\allowbreak{}not\_\allowbreak{}dispersion} \\
+21 & $\mathrm{Hyp} \Rightarrow \mathrm{LC}$ & \ref{thm:open-sets-meet-locally-connected} & \texttt{locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}preirreducible\allowbreak{}Space} \\
+22 & $\mathrm{Par} \wedge \mathrm{CC} \Rightarrow \mathrm{Cmp}$ & \ref{thm:paracompact-countably-compact-implies-compact} & \texttt{compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countably\allowbreak{}Compact\allowbreak{}Space} \\
+23 & $\mathrm{Par} \Rightarrow \mathrm{CP}$ & \ref{thm:paracompact-implies-countably-paracompact} & \texttt{instance} \\
+24 & $\mathrm{P} \wedge \mathrm{DP} \wedge \neg \mathrm{Hyp} \Rightarrow \mathrm{Ult}$ & \ref{thm:path-dispersion-not-hyperconnected-implies-ultraconnected} & \texttt{ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}path\_\allowbreak{}dispersion\_\allowbreak{}not\_\allowbreak{}preirreducible} \\
+25 & $T_6^* \Rightarrow \mathrm{CP}$ & \ref{thm:perfectly-normal-implies-countably-paracompact} & \texttt{countably\allowbreak{}Paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}perfectly\allowbreak{}Normal\allowbreak{}Space} \\
+26 & $T_6^* \Rightarrow R_0$ & \ref{thm:perfectly-normal-implies-r0} & \texttt{r0Space\_\allowbreak{}of\_\allowbreak{}perfectly\allowbreak{}Normal\allowbreak{}Space} \\
+27 & $T_3^* \Rightarrow R_0$ & \ref{thm:regular-implies-r0} & \texttt{r0Space\_\allowbreak{}of\_\allowbreak{}regular\allowbreak{}Space} \\
+28 & $\mathrm{SC} \wedge T_{3\frac{1}{2}}^* \Rightarrow \mathrm{Ind}$ & \ref{thm:strongly-connected-completely-regular-implies-indiscrete} & \texttt{indiscrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}completely\allowbreak{}Regular\allowbreak{}Space} \\
+29 & $\mathrm{SC} \wedge \mathrm{FH} \Rightarrow |X|\le 1$ & \ref{thm:strongly-connected-functionally-hausdorff-implies-subsingleton} & \texttt{subsingleton\_\allowbreak{}of\_\allowbreak{}strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}functionally\allowbreak{}Hausdorff\allowbreak{}Space} \\
+30 & $|X|\le 1 \Rightarrow \mathrm{Bic}$ & \ref{thm:subsingleton-implies-biconnected} & \texttt{instance} \\
+31 & $|X|\le 1 \Rightarrow \mathrm{Disc}$ & \ref{thm:subsingleton-implies-discrete} & \texttt{instance} \\
+32 & $T_1 \Rightarrow R_0$ & \ref{thm:t1-implies-r0} & \texttt{r0Space\_\allowbreak{}of\_\allowbreak{}t1Space} \\
+33 & $T_1 \wedge \mathrm{LC} \wedge \mathrm{Bic} \Rightarrow \mathrm{Hyp}$ & \ref{thm:t1-locally-connected-biconnected-implies-hyperconnected} & \texttt{preirreducible\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t1Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}biconnected\allowbreak{}Space} \\
+34 & $T_2 \wedge \mathrm{TD} \wedge \mathrm{WLC} \Rightarrow \mathrm{ZD}$ & \ref{thm:t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional} & \texttt{instance} \\
+35 & $\mathrm{TPD} \wedge \mathrm{P} \Rightarrow |X|\le 1$ & \ref{thm:totally-path-disconnected-path-connected-implies-subsingleton} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}subsingleton} \\
+36 & $\mathrm{Ult} \wedge \mathrm{CM} \Rightarrow \mathrm{CC}$ & \ref{thm:ultraconnected-countably-metacompact-implies-countably-compact} & \texttt{countably\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countably\allowbreak{}Metacompact\allowbreak{}Space} \\
+37 & $\mathrm{Ult} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$ & \ref{thm:ultraconnected-dispersion-implies-compact} & \texttt{compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point} \\
+38 & $\mathrm{Ult} \Rightarrow T_4^*$ & \ref{thm:ultraconnected-implies-normal} & \texttt{instance} \\
+39 & $\mathrm{Ult} \Rightarrow \mathrm{P}$ & \ref{thm:ultraconnected-implies-path-connected} & \texttt{instance} \\
+\end{longtable}
+\endgroup
+

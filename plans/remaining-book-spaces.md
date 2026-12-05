@@ -178,8 +178,8 @@ Before claiming the full goal complete:
    `--wfail` and run `lake lint` serially. Never rebuild Mathlib from source,
    change its pin or run `lake update` for this work.
 5. Commit coherent units with explicit paths; merge into main without losing
-   other work. Push the fully integrated checkpoint and confirm both Checks
-   and Pages. Keep Wip construction work clearly distinct from published results.
+   other work, through a pull request (`main` is protected; AGENTS.md, Git).
+   Land the fully integrated checkpoint and confirm both Checks and Pages. Keep Wip construction work clearly distinct from published results.
 
 This handoff does not authorise resuming the paused goal automatically. Resume
 when the owner requests it. The current instruction is to wrap up and merge.

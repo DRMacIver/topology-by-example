@@ -323,7 +323,9 @@ theorem mem_openRows_iff {r : Row 11} :
   simp [Row.Extends, nyikosCells]
 
 /-- Both open rows are consistent. -/
-theorem openRows_consistent : ∀ r ∈ openRows, data.Consistent r := by decide +kernel
+theorem openRows_consistent : ∀ r ∈ openRows, data.Consistent r := fun r hr ↦
+  of_decide_eq_true <| List.all_eq_true.1
+    (by decide +kernel : openRows.all fun r ↦ decide (data.Consistent r)) r hr
 
 /-- Every consistent row of S3 other than the two open ones is the row of its witness
 expression: the meet of the base rows above it. Checked by kernel evaluation over all 2048
@@ -333,12 +335,14 @@ theorem coversExcept : data.CoversExcept openRows := by decide +kernel
 /-- Exactly 88 of the 2048 rows of S3 are consistent. -/
 theorem card_consistent :
     ((Row.all 11).filter fun r ↦ decide (data.Consistent r)).length = 88 := by
+  rw [data.length_filter_consistent]
   decide +kernel
 
 /-- Exactly 86 of the 2048 rows of S3 are consistent and not open. -/
 theorem card_consistent_not_mem :
     ((Row.all 11).filter fun r ↦ decide (data.Consistent r) && !Row.memB openRows r).length =
       86 := by
+  rw [data.length_filter_consistent_not_memB]
   decide +kernel
 
 /-- **The open rows are Nyikos's problem.** Some space realises one of the two open rows if and

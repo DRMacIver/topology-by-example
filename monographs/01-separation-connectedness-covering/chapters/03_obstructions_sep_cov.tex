@@ -1,0 +1,556 @@
+\chapter{Separation, Covering, Metrizability, and Scatteredness}
+\label{ch:obstructions-sep-cov}
+
+\begin{summarybox}[Scope of Part~II and Chapter~3]
+The thirty binary topological properties investigated in this monograph admit $2^{30} = 1{,}073{,}741{,}824$ formal truth assignments, yet only $1{,}467$ of them are realised by actual topological spaces. The remaining $1{,}073{,}740{,}357$ combinations are impossible: each violates one or more general theorems of point-set topology. Together, Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} establish an exact irredundant core of $104$ unconditional obstruction theorems---$65$ stated purely in terms of the thirty properties and $39$ passing through ten elementary auxiliary notions (being a subsingleton $\card{X} \le 1$, indiscreteness, finiteness, hyperconnectedness, ultraconnectedness, countable compactness, countable paracompactness, $\Rzero$, weak local compactness, and the Alexandrov property)---whose deductive closure eliminates every impossible combination (see Appendix~\ref{app:theorems}).
+
+This chapter proves the $40$ obstructions governing separation axioms, covering properties, metrizability, complete metrizability, and scatteredness. Because we do not build $\Tzero$ or $\Tone$ into regularity, normality, or paracompactness, the separation hierarchy splits into two parallel ladders---point separation ($\Tzero$ through $\FH$) and closed-set separation ($\Tthree$ through $\Tsix$)---linked by the symmetry axiom $\Rzero$ and by covering conditions.
+\end{summarybox}
+
+\noindent Throughout Part~II, all spaces are arbitrary topological spaces unless a hypothesis (such as nonemptiness) is stated explicitly. Following our convention, regularity ($\Tthree$), complete regularity ($\Tthreehalf$), normality ($\Tfour$), complete normality ($\Tfive$), perfect normality ($\Tsix$), paracompactness, compactness, weak local compactness, and zero-dimensionality do \emph{not} include $\Tzero$ or $\Tone$.
+
+% ============================================================================
+\section{The Separation Hierarchy and Symmetry}
+\label{sec:sep-hierarchy}
+% ============================================================================
+
+We begin by recording the direct implication chains along both separation ladders, together with the bridges from zero-dimensionality and total separatedness.
+
+\begin{proposition}[Elementary separation hierarchy]
+\label{prop:elem-sep-hierarchy}
+For every topological space $X$, the following implications hold:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{totally-separated-implies-functionally-hausdorff}
+    If $X$ is totally separated, then $X$ is functionally Hausdorff ($\FH$).
+  \item\thmlabel{functionally-hausdorff-implies-urysohn}
+    If $X$ is functionally Hausdorff ($\FH$), then $X$ is Urysohn ($\Ttwohalf$).
+  \item\thmlabel{urysohn-implies-t2}
+    If $X$ is Urysohn ($\Ttwohalf$), then $X$ is Hausdorff ($\Ttwo$).
+  \item\thmlabel{t2-implies-t1}
+    If $X$ is Hausdorff ($\Ttwo$), then $X$ is $\Tone$.
+  \item\thmlabel{t1-implies-t0}
+    If $X$ is $\Tone$, then $X$ is $\Tzero$.
+  \item\thmlabel{indiscrete-implies-zero-dimensional}
+    If $X$ is indiscrete, then $X$ is zero-dimensional.
+  \item\thmlabel{zero-dimensional-implies-completely-regular}
+    If $X$ is zero-dimensional, then $X$ is completely regular ($\Tthreehalf$).
+  \item\thmlabel{completely-regular-implies-regular}
+    If $X$ is completely regular ($\Tthreehalf$), then $X$ is regular ($\Tthree$).
+  \item\thmlabel{completely-normal-implies-normal}
+    If $X$ is completely normal ($\Tfive$), then $X$ is normal ($\Tfour$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $x, y \in X$ be distinct. Total separatedness supplies a clopen set $U \subseteq X$ with $x \in U$ and $y \notin U$. Define $f : X \to \I$ by $f(z) = 0$ for $z \in U$ and $f(z) = 1$ for $z \in X \setminus U$. The preimage under $f$ of any subset of $\I$ is one of $\emptyset$, $U$, $X \setminus U$, or $X$, all of which are open; hence $f$ is continuous with $f(x) = 0$ and $f(y) = 1$.
+
+(ii) Let $x, y \in X$ be distinct and choose a continuous map $f : X \to \I$ with $f(x) = 0$ and $f(y) = 1$. The sets $U = f^{-1}([0, 1/3))$ and $V = f^{-1}((2/3, 1])$ are open neighbourhoods of $x$ and $y$. Because $f^{-1}([0, 1/3])$ and $f^{-1}([2/3, 1])$ are disjoint closed sets containing $U$ and $V$ respectively, we obtain $\cl{U} \cap \cl{V} = \emptyset$.
+
+(iii) If $U \ni x$ and $V \ni y$ are open neighbourhoods with $\cl{U} \cap \cl{V} = \emptyset$, then $U \cap V \subseteq \cl{U} \cap \cl{V} = \emptyset$.
+
+(iv) Fix $y \in X$. For every $x \ne y$, the Hausdorff property provides disjoint open neighbourhoods $U_x \ni x$ and $V_x \ni y$; in particular $y \notin U_x$. Hence $X \setminus \{y\} = \bigcup_{x \ne y} U_x$ is open, so $\{y\}$ is closed.
+
+(v) If $x \ne y$, then $\{y\}$ is closed by $\Tone$, so $X \setminus \{y\}$ is an open set containing $x$ and not $y$.
+
+(vi) In an indiscrete space the only open sets are $\emptyset$ and $X$, both of which are also closed; thus the clopen sets form a base.
+
+(vii) Let $F \subseteq X$ be closed and let $x \in X \setminus F$. Zero-dimensionality provides a clopen set $U$ with $x \in U \subseteq X \setminus F$. Defining $f : X \to \I$ to be $0$ on $U$ and $1$ on $X \setminus U$ yields a continuous map (as in~(i)) with $f(x) = 0$ and $f(F) \subseteq \{1\}$.
+
+(viii) Let $F \subseteq X$ be closed and $x \notin F$, and choose a continuous function $f : X \to \I$ with $f(x) = 0$ and $f(F) \subseteq \{1\}$. Then $f^{-1}([0, 1/2))$ and $f^{-1}((1/2, 1])$ are disjoint open sets containing $x$ and $F$, respectively.
+
+(ix) Any two disjoint closed sets $A, B \subseteq X$ satisfy $\cl{A} \cap B = A \cap B = \emptyset$ and $A \cap \cl{B} = A \cap B = \emptyset$, so they are separated and hence have disjoint open neighbourhoods by complete normality.
+\end{proof}
+
+Without $\Tzero$, the closed-set separation axioms ($\Tthree$ through $\Tsix$) do not distinguish points: every indiscrete space is zero-dimensional, completely regular, and perfectly normal. The symmetry axiom $\Rzero$---which demands that $x \in \cl{\{y\}}$ imply $y \in \cl{\{x\}}$, or equivalently that every open neighbourhood of $x$ contain $\cl{\{x\}}$---captures the exact point-closure symmetry shared by $\Tone$, regularity, and perfect normality, and turns $\Tzero$ into strong point-separation properties.
+
+\begin{proposition}[Symmetry $\Rzero$ and bridges with $\Tzero$]
+\label{prop:r0-t0-bridges}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{t1-implies-r0}
+    If $X$ is $\Tone$, then $X$ is $\Rzero$.
+  \item\thmlabel{regular-implies-r0}
+    If $X$ is regular ($\Tthree$), then $X$ is $\Rzero$.
+  \item\thmlabel{perfectly-normal-implies-r0}
+    If $X$ is perfectly normal ($\Tsix$), then $X$ is $\Rzero$.
+  \item\thmlabel{t0-regular-implies-urysohn}
+    If $X$ is $\Tzero$ and regular ($\Tthree$), then $X$ is Urysohn ($\Ttwohalf$).
+  \item\thmlabel{completely-regular-t0-implies-functionally-hausdorff}
+    If $X$ is completely regular ($\Tthreehalf$) and $\Tzero$, then $X$ is functionally Hausdorff ($\FH$).
+  \item\thmlabel{zero-dimensional-t0-implies-totally-separated}
+    If $X$ is zero-dimensional and $\Tzero$, then $X$ is totally separated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) In a $\Tone$ space $\cl{\{y\}} = \{y\}$ for every $y \in X$, so $x \in \cl{\{y\}}$ forces $x = y$ and hence $y \in \cl{\{x\}}$.
+
+(ii) Suppose $X$ is regular and $x \in \cl{\{y\}}$. If $y \notin \cl{\{x\}}$, regularity yields disjoint open sets $U \ni y$ and $V \supseteq \cl{\{x\}}$. Because $V$ is open and contains $x \in \cl{\{y\}}$, we must have $y \in V$, contradicting $U \cap V = \emptyset$.
+
+(iii) Suppose $X$ is perfectly normal and $x \in \cl{\{y\}}$. The closed set $\cl{\{x\}}$ is a $G_\delta$ set, so $\cl{\{x\}} = \bigcap_{n=0}^{\infty} W_n$ with each $W_n$ open. For every $n$, $W_n$ is an open neighbourhood of $x \in \cl{\{y\}}$, so $y \in W_n$. Thus $y \in \bigcap_{n=0}^{\infty} W_n = \cl{\{x\}}$. (Notice that only the $G_\delta$ condition on closed sets was used.)
+
+(iv) Let $X$ be $\Tzero$ and regular, and let $x, y \in X$ be distinct. By $\Tzero$, some open set $W$ contains exactly one of $x$ and $y$; by symmetry we may assume $x \in W$ and $y \notin W$. The closed set $X \setminus W$ contains $y$ and misses $x$, so regularity provides disjoint open sets $U \ni x$ and $V \supseteq X \setminus W$ (in particular $y \in V$). Since $U$ is open and disjoint from $V$, we have $U \cap \cl{V} = \emptyset$. Applying regularity a second time to $x \in U$ (separating $x$ from $X \setminus U$) yields an open neighbourhood $U'$ of $x$ with $\cl{U'} \subseteq U$. Then $U'$ and $V$ are open neighbourhoods of $x$ and $y$ with $\cl{U'} \cap \cl{V} \subseteq U \cap \cl{V} = \emptyset$.
+
+(v) Let $X$ be completely regular and $\Tzero$, and let $x \ne y$. Choose an open set $W$ containing exactly one of the two points. If $x \in W$ and $y \notin W$, then $F = X \setminus W$ is closed with $y \in F$ and $x \notin F$, so complete regularity supplies a continuous $f : X \to \I$ with $f(x) = 0$ and $f(F) \subseteq \{1\}$, giving $f(y) = 1$. If $y \in W$ and $x \notin W$, the same argument yields a continuous $g : X \to \I$ with $g(y) = 0$ and $g(x) = 1$, and $f = 1 - g$ satisfies $f(x) = 0$ and $f(y) = 1$.
+
+(vi) Let $X$ be zero-dimensional and $\Tzero$, and let $x \ne y$. Choose an open set $W$ containing one of $x, y$ and not the other. If $x \in W$ and $y \notin W$, zero-dimensionality gives a clopen set $U$ with $x \in U \subseteq W$, so $y \notin U$. If $y \in W$ and $x \notin W$, zero-dimensionality gives a clopen $U$ with $y \in U \subseteq W$, and then $X \setminus U$ is clopen, contains $x$, and misses $y$. In either case $x$ and $y$ are separated by a clopen partition, so $X$ is totally separated.
+\end{proof}
+
+Normality ($\Tfour$) does \emph{not} imply $\Rzero$: a two-point space with open sets $\emptyset, \{1\}, \{0,1\}$ is vacuously normal (it has no pair of disjoint nonempty closed sets) yet fails $\Rzero$. When combined with $\Rzero$, however, normality forces complete regularity via Urysohn's lemma. Because Urysohn's lemma is used repeatedly across Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} in non-$\Tone$ settings, we include a complete self-contained proof.
+
+\begin{lemma}[Urysohn's Lemma \cite{urysohn-1925,willard}]
+\label{lem:urysohn}
+Let $X$ be a normal space and let $A, B \subseteq X$ be disjoint closed subsets. Then there exists a continuous function $f : X \to \I$ such that $f(a) = 0$ for all $a \in A$ and $f(b) = 1$ for all $b \in B$.
+\end{lemma}
+
+\begin{proof}
+Recall that $X$ is normal if and only if for every closed set $C$ and open set $W \supseteq C$, there exists an open set $U$ with $C \subseteq U \subseteq \cl{U} \subseteq W$ (apply normality to $C$ and $X \setminus W$).
+
+For each $n \ge 0$, let $D_n = \{k / 2^n : 0 \le k \le 2^n\}$, and let $D = \bigcup_{n=0}^{\infty} D_n$ be the dyadic rationals in $\I$. We construct open sets $U_r$ ($r \in D$) recursively on $n$ such that
+\begin{equation}
+\label{eq:urysohn-chain}
+A \subseteq U_0, \qquad U_1 = X \setminus B, \qquad \text{and} \qquad \cl{U_r} \subseteq U_s \quad \text{whenever } r < s \text{ in } D.
+\end{equation}
+For $D_0 = \{0, 1\}$, set $U_1 = X \setminus B$ (which is open and contains $A$) and choose an open set $U_0$ with $A \subseteq U_0 \subseteq \cl{U_0} \subseteq U_1$. Assuming $U_r$ has been constructed for $r \in D_n$ satisfying~\eqref{eq:urysohn-chain} on $D_n$, each new dyadic rational $r \in D_{n+1} \setminus D_n$ has the form $r = (2k+1)/2^{n+1}$ between the consecutive elements $r_- = k/2^n$ and $r_+ = (k+1)/2^n$ of $D_n$. Since $\cl{U_{r_-}} \subseteq U_{r_+}$, normality supplies an open set $U_r$ with $\cl{U_{r_-}} \subseteq U_r \subseteq \cl{U_r} \subseteq U_{r_+}$. Then $\cl{U_t} \subseteq U_{t'}$ holds for every consecutive pair $t < t'$ in $D_{n+1}$, and hence for all $r < s$ in $D_{n+1}$ by chaining along the finite list of points between them. This completes the construction of $\{U_r : r \in D\}$.
+
+Define $f : X \to \I$ by setting
+\[
+f(x) = \inf \{r \in D : x \in U_r\},
+\]
+with the convention $\inf \emptyset = 1$. Clearly $f(x) \in \I$ for all $x \in X$. Since $A \subseteq U_0$, we have $f = 0$ on $A$; since $B$ misses $U_1$ and therefore misses every $U_r$ ($r \in D$), we have $f = 1$ on $B$. We observe two basic bounds for every $r \in D$:
+\begin{enumerate}[label=(\alph*)]
+  \item If $x \in \cl{U_r}$, then $f(x) \le r$. Indeed, if $r = 1$ this is automatic, while if $r < 1$ then $x \in \cl{U_r} \subseteq U_s$ for every $s \in D$ with $s > r$, whence $f(x) \le s$ for all such $s$, so $f(x) \le r$.
+  \item If $x \notin U_r$, then $f(x) \ge r$. Indeed, if $x \in U_s$ for some $s \in D$, then $s > r$ (since $s \le r$ would imply $x \in U_s \subseteq U_r$); hence every element of $\{s \in D : x \in U_s\}$ exceeds $r$, and if the set is empty then $f(x) = 1 \ge r$.
+\end{enumerate}
+
+To check continuity, it suffices to verify that the preimages of the subbasic open sets $[0, a)$ ($0 < a \le 1$) and $(b, 1]$ ($0 \le b < 1$) are open:
+\[
+f^{-1}([0, a)) = \bigcup_{\substack{r \in D \\ r < a}} U_r, \qquad
+f^{-1}((b, 1]) = \bigcup_{\substack{s \in D \\ s > b}} (X \setminus \cl{U_s}).
+\]
+For the first equality, $f(x) < a \le 1$ holds if and only if $x \in U_r$ for some $r \in D$ with $r < a$ (by definition of infimum and~(a)). For the second, if $f(x) > b$, choose $s \in D$ with $b < s < f(x)$; then $x \notin \cl{U_s}$ by~(a). Conversely, if $x \notin \cl{U_s}$ for some $s \in D$ with $s > b$, then $x \notin U_s$, so $f(x) \ge s > b$ by~(b). Both preimages are unions of open sets, so $f$ is continuous.
+\end{proof}
+
+\begin{corollary}
+\thmlabel{normal-r0-implies-completely-regular}
+Every normal $\Rzero$ space is completely regular ($\Tthreehalf$).
+\end{corollary}
+
+\begin{proof}
+Let $F \subseteq X$ be closed and let $x \in X \setminus F$. Because $X \setminus F$ is an open neighbourhood of $x$ and $X$ is $\Rzero$, we have $\cl{\{x\}} \subseteq X \setminus F$. Thus $\cl{\{x\}}$ and $F$ are disjoint closed subsets of $X$, and Lemma~\ref{lem:urysohn} provides a continuous function $f : X \to \I$ equal to $0$ on $\cl{\{x\}}$ (in particular $f(x) = 0$) and $1$ on $F$.
+\end{proof}
+
+We now establish the two deeper consequences of perfect normality ($\Tsix$): complete normality and countable paracompactness. Neither requires $\Tone$.
+
+\begin{theorem}
+\thmlabel{perfectly-normal-implies-completely-normal}
+Every perfectly normal space ($\Tsix$) is completely normal ($\Tfive$).
+\end{theorem}
+
+\begin{proof}
+Let $A, B \subseteq X$ be separated subsets, so $\cl{A} \cap B = \emptyset$ and $A \cap \cl{B} = \emptyset$. Because $X$ is perfectly normal, the closed sets $\cl{B}$ and $\cl{A}$ are $G_\delta$ sets; taking complements expresses the open sets $X \setminus \cl{B}$ and $X \setminus \cl{A}$ as countable unions of closed sets:
+\[
+A \subseteq X \setminus \cl{B} = \bigcup_{n=0}^{\infty} F_n, \qquad
+B \subseteq X \setminus \cl{A} = \bigcup_{n=0}^{\infty} G_n,
+\]
+with every $F_n$ and $G_n$ closed in $X$.
+
+For each $n \ge 0$, the closed set $F_n$ is disjoint from $\cl{B}$, so normality provides an open set $U_n$ with $F_n \subseteq U_n$ and $\cl{U_n} \cap \cl{B} = \emptyset$. Symmetrically, normality provides an open set $V_n$ with $G_n \subseteq V_n$ and $\cl{V_n} \cap \cl{A} = \emptyset$. Define
+\[
+U = \bigcup_{n=0}^{\infty} \Bigl(U_n \setminus \bigcup_{k=0}^{n} \cl{V_k}\Bigr), \qquad
+V = \bigcup_{n=0}^{\infty} \Bigl(V_n \setminus \bigcup_{k=0}^{n} \cl{U_k}\Bigr).
+\]
+Both $U$ and $V$ are open, each being a union of open sets minus finite unions of closed sets. Every $a \in A$ belongs to some $F_n \subseteq U_n$ and to no $\cl{V_k}$ (since $\cl{V_k} \cap \cl{A} = \emptyset$), so $A \subseteq U$; symmetrically $B \subseteq V$. Finally, $U \cap V = \emptyset$: if $z$ lay in the $n$-th summand of $U$ and the $m$-th summand of $V$, then $n \le m$ would give $z \in U_n$ and $z \notin \cl{U_n}$, while $m \le n$ would give $z \in V_m$ and $z \notin \cl{V_m}$, both impossible.
+\end{proof}
+
+\begin{theorem}[Dowker's Criterion and Perfect Normality \cite{dowker-1951,willard}]
+\thmlabel{perfectly-normal-implies-countably-paracompact}
+Every perfectly normal space ($\Tsix$) is countably paracompact.
+\end{theorem}
+
+\begin{proof}
+We first establish a general sufficient criterion for countable paracompactness (half of Dowker's characterisation \cite{dowker-1951}): \emph{if for every decreasing sequence $F_0 \supseteq F_1 \supseteq \cdots$ of closed subsets of $X$ with $\bigcap_{n=0}^{\infty} F_n = \emptyset$, there exist open sets $G_n \supseteq F_n$ with $\bigcap_{n=0}^{\infty} \cl{G_n} = \emptyset$, then $X$ is countably paracompact.}
+
+To prove this claim, let $\mathcal{U}$ be a countable open cover of $X$. If $\mathcal{U} = \emptyset$, then $X = \emptyset$ and the empty family refines $\mathcal{U}$. Otherwise enumerate $\mathcal{U} = \{U_0, U_1, \dots\}$, repeating a member if $\mathcal{U}$ is finite. Put $F_n = X \setminus (U_0 \cup \cdots \cup U_n)$. Then $F_0 \supseteq F_1 \supseteq \cdots$ is a decreasing sequence of closed sets with $\bigcap_{n=0}^{\infty} F_n = \emptyset$. Choose open sets $G_n \supseteq F_n$ with $\bigcap_{n=0}^{\infty} \cl{G_n} = \emptyset$, and define
+\[
+W_0 = U_0, \qquad W_{k+1} = U_{k+1} \cap G_0 \cap \cdots \cap G_k \quad (k \ge 0).
+\]
+Each $W_n$ is open and satisfies $W_n \subseteq U_n$. To see that $\{W_n\}$ covers $X$, take any $x \in X$ and let $n$ be the least index with $x \in U_n$. If $n = 0$ then $x \in W_0$; if $n = k + 1$ then $x \notin U_0 \cup \cdots \cup U_k$, so $x \in F_k \subseteq F_i \subseteq G_i$ for all $i \le k$, giving $x \in W_{k+1}$. To see that $\{W_n\}$ is locally finite, take any $x \in X$ and pick $m$ with $x \notin \cl{G_m}$. For every $k \ge m$ we have $W_{k+1} \subseteq G_m$, so the open neighbourhood $X \setminus \cl{G_m}$ of $x$ meets $W_n$ only for $n \le m$. This proves the claim.
+
+Now suppose $X$ is perfectly normal, and let $F_0 \supseteq F_1 \supseteq \cdots$ be closed sets with $\bigcap_{i=0}^{\infty} F_i = \emptyset$. Write each $F_i = \bigcap_{k=0}^{\infty} W_{i,k}$ with every $W_{i,k}$ open, and fix a bijection $m \mapsto (i(m), k(m))$ from $\N$ to $\N \times \N$ satisfying $i(m) \le m$ for all $m$ (for example, the inverse of Cantor's pairing bijection $(i, k) \mapsto (i+k)(i+k+1)/2 + k$). Set
+\[
+H_n = \bigcap_{m=0}^{n} W_{i(m), k(m)}.
+\]
+Each $H_n$ is a finite intersection of open sets, hence open. For every $m \le n$, we have $i(m) \le m \le n$, so $F_n \subseteq F_{i(m)} \subseteq W_{i(m), k(m)}$; hence $F_n \subseteq H_n$. Moreover, $\bigcap_{n=0}^{\infty} H_n = \emptyset$: any point in every $H_n$ lies in every $W_{i,k}$ (taking $n$ to be the code $m$ of $(i,k)$), hence in every $F_i$. By normality, for each $n$ there is an open set $G_n$ with $F_n \subseteq G_n \subseteq \cl{G_n} \subseteq H_n$. Then $\bigcap_{n=0}^{\infty} \cl{G_n} \subseteq \bigcap_{n=0}^{\infty} H_n = \emptyset$, so $X$ is countably paracompact by the claim.
+\end{proof}
+
+% ============================================================================
+\section{Compactness, Paracompactness, and Normality}
+\label{sec:cov-paracompact}
+% ============================================================================
+
+We turn next to covering properties and their interplay with separation axioms.
+
+\begin{proposition}[Elementary covering hierarchy]
+\label{prop:elem-covering}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{compact-implies-paracompact}
+    If $X$ is compact, then $X$ is paracompact.
+  \item\thmlabel{compact-implies-weakly-locally-compact}
+    If $X$ is compact, then $X$ is weakly locally compact.
+  \item\thmlabel{paracompact-implies-countably-paracompact}
+    If $X$ is paracompact, then $X$ is countably paracompact.
+  \item\thmlabel{countably-paracompact-implies-countably-metacompact}
+    If $X$ is countably paracompact, then $X$ is countably metacompact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every open cover $\mathcal{U}$ of a compact space $X$ has a finite subcover $\mathcal{V}$, which is an open refinement of $\mathcal{U}$ and is locally finite (every point has neighbourhood $X$, meeting only the finitely many members of $\mathcal{V}$).
+
+(ii) For every $x \in X$, the whole space $X$ is an open compact set containing $x$, hence a compact neighbourhood of $x$.
+
+(iii) Every countable open cover is in particular an open cover, so it admits a locally finite open refinement.
+
+(iv) Every locally finite family is point-finite: if $x$ has a neighbourhood meeting only finitely many members of the family, then only finitely many members contain $x$.
+\end{proof}
+
+Before proving the normality theorems for paracompact spaces, we collect three short standard tools that will be invoked repeatedly throughout Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn}.
+
+\begin{lemma}[Locally finite unions and closed subspaces]
+\label{lem:lf-closed-subspaces}
+Let $X$ be a topological space.
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\label{lem:lf-closure}
+    If $\mathcal{W}$ is a locally finite family of subsets of $X$, then $\cl{\bigcup \mathcal{W}} = \bigcup_{W \in \mathcal{W}} \cl{W}$. In particular, the union of any locally finite family of closed sets is closed, and the family $\{\cl{W} : W \in \mathcal{W}\}$ is also locally finite.
+  \item\label{lem:closed-subspace-paracompact}
+    Every closed subspace of a paracompact space is paracompact.
+  \item\label{lem:closed-subspace-normal}
+    Every closed subspace of a normal space is normal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Clearly $\bigcup_{W \in \mathcal{W}} \cl{W} \subseteq \cl{\bigcup \mathcal{W}}$. Conversely, if $x \notin \bigcup_{W \in \mathcal{W}} \cl{W}$, pick an open neighbourhood $N$ of $x$ meeting only finitely many members $W_1, \dots, W_k$ of $\mathcal{W}$. Then $N \setminus (\cl{W_1} \cup \cdots \cup \cl{W_k})$ is an open neighbourhood of $x$ disjoint from every member of $\mathcal{W}$, so $x \notin \cl{\bigcup \mathcal{W}}$. Moreover, an open set $N$ meets $\cl{W}$ if and only if $N$ meets $W$, so $\{\cl{W} : W \in \mathcal{W}\}$ is locally finite whenever $\mathcal{W}$ is.
+
+(ii) Let $C \subseteq X$ be closed and let $\mathcal{U}$ be an open cover of $C$. For each $U \in \mathcal{U}$, choose an open set $U' \subseteq X$ with $U' \cap C = U$. The family $\{U' : U \in \mathcal{U}\} \cup \{X \setminus C\}$ is an open cover of $X$, so it has a locally finite open refinement $\mathcal{V}$ covering $X$. Every $V \in \mathcal{V}$ meeting $C$ cannot lie inside $X \setminus C$, so $V \subseteq U'$ for some $U \in \mathcal{U}$, giving $V \cap C \subseteq U$. Thus $\{V \cap C : V \in \mathcal{V},\, V \cap C \ne \emptyset\}$ is a locally finite open refinement of $\mathcal{U}$ covering $C$.
+
+(iii) Let $C \subseteq X$ be closed and let $A, B \subseteq C$ be disjoint sets closed in $C$. Because $C$ is closed in $X$, both $A$ and $B$ are closed in $X$. Disjoint open sets $U \supseteq A$ and $V \supseteq B$ in $X$ restrict to disjoint open sets $U \cap C \supseteq A$ and $V \cap C \supseteq B$ in $C$.
+\end{proof}
+
+The heart of Dieudonn\'e's normality theorem for paracompact spaces is the following separation lemma, which works without any separation axiom on $X$ itself.
+
+\begin{lemma}[Paracompact separation lemma]
+\label{lem:paracompact-sep}
+Let $X$ be a paracompact space, and let $A, B \subseteq X$ be closed subsets such that every point $b \in B$ has an open neighbourhood $O_b$ with $\cl{O_b} \cap A = \emptyset$. Then there exist disjoint open sets $U \supseteq A$ and $V \supseteq B$.
+\end{lemma}
+
+\begin{proof}
+The family $\{O_b : b \in B\} \cup \{X \setminus B\}$ is an open cover of $X$. Let $\mathcal{W}$ be a locally finite open refinement of it covering $X$, and let $\mathcal{W}_B = \{W \in \mathcal{W} : W \cap B \ne \emptyset\}$. Every $W \in \mathcal{W}_B$ is not contained in $X \setminus B$, so $W \subseteq O_b$ for some $b \in B$, whence $\cl{W} \subseteq \cl{O_b}$ is disjoint from $A$. Set $V = \bigcup \mathcal{W}_B$. Then $V$ is open and contains $B$ (since every $b \in B$ lies in some $W \in \mathcal{W}$, which then belongs to $\mathcal{W}_B$). Because $\mathcal{W}_B$ is locally finite, Lemma~\ref{lem:lf-closure} gives $\cl{V} = \bigcup_{W \in \mathcal{W}_B} \cl{W}$, which is disjoint from $A$. Setting $U = X \setminus \cl{V}$ yields disjoint open sets $U \supseteq A$ and $V \supseteq B$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{paracompact-regular-implies-normal}
+Every paracompact regular space is normal ($\Tfour$).
+\end{theorem}
+
+\begin{proof}
+Let $A, B \subseteq X$ be disjoint closed sets. For every $b \in B$, we have $b \in X \setminus A$, so regularity yields an open neighbourhood $O_b$ of $b$ with $\cl{O_b} \subseteq X \setminus A$, i.e., $\cl{O_b} \cap A = \emptyset$. Lemma~\ref{lem:paracompact-sep} immediately supplies disjoint open sets $U \supseteq A$ and $V \supseteq B$.
+\end{proof}
+
+\begin{theorem}[Paracompact Hausdorff spaces are normal \cite{dieudonne-1944,michael-1953,willard}]
+\thmlabel{paracompact-t2-implies-normal}
+Every paracompact Hausdorff space is normal ($\Tfour$).
+\end{theorem}
+
+\begin{proof}
+We first show that $X$ is regular; normality then follows from Theorem~\ref{thm:paracompact-regular-implies-normal}. Let $C \subseteq X$ be closed and let $x \in X \setminus C$. Because $X$ is Hausdorff, $\{x\}$ is closed, and for each $c \in C$ there exist disjoint open neighbourhoods $P_c \ni x$ and $O_c \ni c$. Since $X \setminus P_c$ is closed and contains $O_c$, we have $x \notin \cl{O_c}$, i.e., $\cl{O_c} \cap \{x\} = \emptyset$. Applying Lemma~\ref{lem:paracompact-sep} to the closed sets $A = \{x\}$ and $B = C$ yields disjoint open sets containing $x$ and $C$. Thus $X$ is regular, and hence normal.
+\end{proof}
+
+\begin{theorem}[Paracompact countably compact spaces are compact \cite{steen-seebach-2e}]
+\thmlabel{paracompact-countably-compact-implies-compact}
+Every paracompact, countably compact space is compact.
+\end{theorem}
+
+\begin{proof}
+We first show that in any countably compact space $X$, every locally finite family $\mathcal{V}$ of subsets has only finitely many nonempty members. Suppose instead that $\mathcal{V}$ contains a sequence $V_0, V_1, \dots$ of distinct nonempty members, and choose $x_n \in V_n$ for each $n \ge 0$. By countable compactness, the sequence $(x_n)$ has a cluster point $y \in X$ (if not, the open sets $G_m = \{z \in X : z \text{ has a neighbourhood containing } x_n \text{ for no } n \ge m\}$ would form a countable open cover of $X$ with no finite subcover). Because $\mathcal{V}$ is locally finite, $y$ has a neighbourhood $N$ meeting only finitely many members of $\mathcal{V}$. Yet $N$ contains $x_n \in V_n$ for infinitely many $n$, so $N$ meets infinitely many distinct members of $\mathcal{V}$, a contradiction.
+
+Now let $\mathcal{U}$ be an open cover of $X$, and let $\mathcal{V}$ be a locally finite open refinement of $\mathcal{U}$ covering $X$. By the preceding paragraph, only finitely many members $V_1, \dots, V_k$ of $\mathcal{V}$ are nonempty, and they still cover $X$. Choosing $U_i \in \mathcal{U}$ with $V_i \subseteq U_i$ for each $i$ yields a finite subcover $\{U_1, \dots, U_k\}$ of $\mathcal{U}$.
+\end{proof}
+
+% ============================================================================
+\section{Metrizability, Stone's Theorem, and Complete Metrizability}
+\label{sec:metrizability-complete}
+% ============================================================================
+
+Metrizable spaces sit near the top of both the separation and covering hierarchies. We first record the elementary implications from subsingleton, discrete, and metrizable spaces, and then give full proofs of A.\ H.\ Stone's paracompactness theorem and the complete metrizability of $G_\delta$ and weakly locally compact metrizable spaces.
+
+\begin{proposition}[Elementary discreteness and metrizability implications]
+\label{prop:elem-metric}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{subsingleton-implies-discrete}
+    If $\card{X} \le 1$, then $X$ is discrete.
+  \item\thmlabel{discrete-implies-completely-metrizable}
+    If $X$ is discrete, then $X$ is completely metrizable.
+  \item\thmlabel{completely-metrizable-implies-metrizable}
+    If $X$ is completely metrizable, then $X$ is metrizable.
+  \item\thmlabel{metrizable-implies-t2}
+    If $X$ is metrizable, then $X$ is Hausdorff ($\Ttwo$).
+  \item\thmlabel{metrizable-implies-perfectly-normal}
+    If $X$ is metrizable, then $X$ is perfectly normal ($\Tsix$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every subset of a space with at most one point is either $\emptyset$ or $X$, both of which are open.
+
+(ii) Define $d(x, y) = 0$ if $x = y$ and $d(x, y) = 1$ if $x \ne y$. This is clearly a metric whose open balls $B(x, 1/2) = \{x\}$ generate the discrete topology. Every $d$-Cauchy sequence $(x_n)$ satisfies $d(x_m, x_n) < 1$---hence $x_m = x_n$---for all sufficiently large $m, n$, so it is eventually constant and therefore converges.
+
+(iii) Immediate from the definitions.
+
+(iv) Let $d$ be a compatible metric and let $x \ne y$, so $r = d(x, y) > 0$. By the triangle inequality, the open balls $B(x, r/2)$ and $B(y, r/2)$ are disjoint open neighbourhoods of $x$ and $y$.
+
+(v) Let $d$ be a compatible metric. For any nonempty subset $S \subseteq X$, the distance function $d(x, S) = \inf_{s \in S} d(x, s)$ satisfies $|d(x, S) - d(y, S)| \le d(x, y)$, so it is continuous, and $d(x, S) = 0$ if and only if $x \in \cl{S}$. Given disjoint closed sets $A, B \subseteq X$, if either is empty then $\emptyset$ and $X$ separate them; otherwise $U = \{x \in X : d(x, A) < d(x, B)\}$ and $V = \{x \in X : d(x, B) < d(x, A)\}$ are disjoint open sets containing $A$ and $B$, respectively. Thus $X$ is normal. Moreover, every closed set $F \subseteq X$ is a $G_\delta$ set: if $F = \emptyset$ it is open, and otherwise $F = \bigcap_{n=0}^{\infty} \{x \in X : d(x, F) < 1/(n+1)\}$.
+\end{proof}
+
+\begin{theorem}[A.\ H.\ Stone's Theorem \cite{stone-1948-products,willard}]
+\thmlabel{metrizable-implies-paracompact}
+Every metrizable space is paracompact.
+\end{theorem}
+
+\begin{proof}
+Let $d$ be a metric inducing the topology of $X$, and let $\mathcal{U}$ be an open cover of $X$. Fix a well-ordering $\prec$ of $\mathcal{U}$, and for each $x \in X$ let $U(x)$ denote the $\prec$-least member of $\mathcal{U}$ containing $x$.
+
+By recursion on $n = 1, 2, 3, \dots$, define for each $U \in \mathcal{U}$ the open set $V_{U,n}$ to be the union of all open balls $B(p, 2^{-n})$ over those points $p \in X$ (the \emph{centres} of $V_{U,n}$) satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U(p) = U$,
+  \item $p \notin V_{W,j}$ for every $W \in \mathcal{U}$ and every $1 \le j < n$, and
+  \item $B(p, 3 \cdot 2^{-n}) \subseteq U$.
+\end{enumerate}
+Each $V_{U,n}$ is open and satisfies $V_{U,n} \subseteq U$ by~(3). Let $\mathcal{V} = \{V_{U,n} : U \in \mathcal{U},\, n \ge 1\}$. We verify that $\mathcal{V}$ covers $X$ and is locally finite.
+
+\emph{Claim 1: $\mathcal{V}$ covers $X$.} Given $x \in X$, put $U = U(x)$ and choose $n \ge 1$ such that $B(x, 3 \cdot 2^{-n}) \subseteq U$. If $x \in V_{W,j}$ for some $W \in \mathcal{U}$ and some $j < n$, we are done; otherwise $x$ satisfies~(1)--(3) for $(U, n)$, so $x$ is a centre of $V_{U,n}$ and $x \in B(x, 2^{-n}) \subseteq V_{U,n}$.
+
+\emph{Claim 2: for each fixed $n \ge 1$ and distinct $U, W \in \mathcal{U}$, if $x \in V_{U,n}$ and $y \in V_{W,n}$, then $d(x, y) > 2^{-n}$.} Pick centres $p$ of $V_{U,n}$ and $q$ of $V_{W,n}$ with $x \in B(p, 2^{-n})$ and $y \in B(q, 2^{-n})$. Exchanging $(U, x, p)$ and $(W, y, q)$ if necessary, assume $U \prec W$. Since $W = U(q)$ is the $\prec$-least member of $\mathcal{U}$ containing $q$, we have $q \notin U$. Because $B(p, 3 \cdot 2^{-n}) \subseteq U$, it follows that $d(p, q) \ge 3 \cdot 2^{-n}$, and hence
+\[
+d(x, y) \ge d(p, q) - d(p, x) - d(q, y) > 3 \cdot 2^{-n} - 2^{-n} - 2^{-n} = 2^{-n}.
+\]
+In particular, any subset of $X$ of diameter at most $2^{-n}$ meets at most one set $V_{W,n}$ ($W \in \mathcal{U}$).
+
+\emph{Claim 3: $\mathcal{V}$ is locally finite.} Fix $x \in X$. By Claim~1, choose $U \in \mathcal{U}$ and $n \ge 1$ with $x \in V_{U,n}$, and since $V_{U,n}$ is open, pick $j \ge 1$ with $B(x, 2^{-j}) \subseteq V_{U,n}$. Consider the open neighbourhood $B = B(x, 2^{-n-j})$ of $x$.
+\begin{itemize}
+  \item For every $i \ge n + j$ and $W \in \mathcal{U}$, any centre $q$ of $V_{W,i}$ satisfies $q \notin V_{U,n}$ by~(2) (since $i > n$), so $q \notin B(x, 2^{-j})$, i.e., $d(x, q) \ge 2^{-j}$. If a point $z$ lay in $B \cap B(q, 2^{-i})$, then because $n + j \ge j + 1$ and $i \ge j + 1$,
+  \[
+  d(x, q) \le d(x, z) + d(z, q) < 2^{-n-j} + 2^{-i} \le 2^{-j-1} + 2^{-j-1} = 2^{-j},
+  \]
+  a contradiction. Thus $B$ misses $V_{W,i}$ whenever $i \ge n + j$.
+  \item For each $1 \le i \le n + j - 1$, every pair of points in $B$ has distance less than $2 \cdot 2^{-n-j} \le 2^{-i}$, so by Claim~2 the ball $B$ meets at most one set $V_{W,i}$ ($W \in \mathcal{U}$).
+\end{itemize}
+Consequently $B$ meets at most $n + j - 1$ members of $\mathcal{V}$, proving that $\mathcal{V}$ is a locally finite open refinement of $\mathcal{U}$.
+\end{proof}
+
+We now turn to complete metrizability. Both weakly locally compact metrizable spaces and scattered metrizable spaces (Section~\ref{sec:scattered-telgarsky}) inherit complete metrizability via Alexandroff's classical theorem that $G_\delta$ subsets of completely metrizable spaces are completely metrizable.
+
+\begin{theorem}[Complete metrizability of $G_\delta$ subsets \cite{engelking}]
+\label{thm:g-delta-completely-metrizable}
+Let $X$ be a completely metrizable space and let $S \subseteq X$ be a $G_\delta$ subset. Then $S$, with the subspace topology, is completely metrizable.
+\end{theorem}
+
+\begin{proof}
+Let $d$ be a complete metric inducing the topology of $X$, and write $S = \bigcap_{n=1}^{\infty} U_n$ with each $U_n$ open in $X$ (taking $U_n = X$ if needed). For each $n \ge 1$, define a continuous function $\varphi_n : S \to \R$ as follows: if $U_n = X$, put $\varphi_n = 0$; otherwise $F_n = X \setminus U_n$ is closed and nonempty, $x \mapsto d(x, F_n)$ is continuous and strictly positive on $U_n \supseteq S$, and we put $\varphi_n(x) = 1 / d(x, F_n)$. Define $d' : S \times S \to [0, \infty)$ by
+\[
+d'(x, y) = d(x, y) + \sum_{n=1}^{\infty} 2^{-n} \min\bigl(1,\, |\varphi_n(x) - \varphi_n(y)|\bigr).
+\]
+The series converges absolutely since its $n$-th term is at most $2^{-n}$. Clearly $d'$ is symmetric and nonnegative, and $d'(x, y) = 0$ implies $d(x, y) = 0$, hence $x = y$. Because $\min(1, a + b) \le \min(1, a) + \min(1, b)$ for all $a, b \ge 0$, each summand satisfies the triangle inequality, so $d'$ is a metric on $S$.
+
+\emph{Compatibility with the subspace topology.} Since $d \le d'$, every $d$-ball in $S$ contains the $d'$-ball of the same centre and radius. Conversely, fix $x \in S$ and $\varepsilon > 0$. Choose $N \ge 1$ with $2^{-N} < \varepsilon/3$. By continuity of $\varphi_1, \dots, \varphi_N$ at $x$, there exists $\delta \in (0, \varepsilon/3]$ such that $|\varphi_n(x) - \varphi_n(y)| < \varepsilon/3$ for all $1 \le n \le N$ whenever $y \in S$ and $d(x, y) < \delta$. For every such $y$,
+\[
+d'(x, y) < \frac{\varepsilon}{3} + \sum_{n=1}^{N} 2^{-n} \frac{\varepsilon}{3} + \sum_{n=N+1}^{\infty} 2^{-n}
+< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon,
+\]
+so $B_d(x, \delta) \cap S \subseteq B_{d'}(x, \varepsilon)$. Hence $d'$ induces the subspace topology on $S$.
+
+\emph{Completeness of $d'$.} Let $(x_k)$ be a $d'$-Cauchy sequence in $S$. Since $d \le d'$, $(x_k)$ is $d$-Cauchy and therefore converges in $(X, d)$ to some point $p \in X$. Fix any $n \ge 1$ with $U_n \ne X$. Whenever $k, l$ are large enough that $d'(x_k, x_l) < 2^{-n}$, the $n$-th term forces $\min(1, |\varphi_n(x_k) - \varphi_n(x_l)|) < 1$, whence $|\varphi_n(x_k) - \varphi_n(x_l)| \le 2^n d'(x_k, x_l)$. Thus $(\varphi_n(x_k))_k$ is a Cauchy sequence in $\R$, and is therefore bounded by some constant $M > 0$. This gives $d(x_k, F_n) \ge 1/M$ for all $k$, so by continuity $d(p, F_n) \ge 1/M > 0$ and hence $p \in U_n$. Since this holds for every $n \ge 1$, we obtain $p \in S$. Finally, $x_k \to p$ for $d$ implies $x_k \to p$ for $d'$ because the two metrics induce the same topology on $S$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{metrizable-weakly-locally-compact-implies-completely-metrizable}
+Every weakly locally compact metrizable space is completely metrizable.
+\end{theorem}
+
+\begin{proof}
+Choose a compatible metric $d$ on $X$, and let $(\widehat{X}, \widehat{d})$ be the metric completion of $(X, d)$, so that $\widehat{X}$ is complete and contains $X$ as a dense subspace. We show that $X$ is open in $\widehat{X}$; since every open set is in particular a $G_\delta$ set, Theorem~\ref{thm:g-delta-completely-metrizable} then implies that $X$ is completely metrizable.
+
+Let $x \in X$. By weak local compactness, there exist a compact set $K \subseteq X$ and an open set $W \subseteq X$ with $x \in W \subseteq K$. Write $W = O \cap X$ for an open set $O \subseteq \widehat{X}$. Because $K$ is compact in the Hausdorff space $\widehat{X}$, $K$ is closed in $\widehat{X}$. Moreover, every point $z \in O$ belongs to $\cl{O \cap X}^{\widehat{X}}$: any open neighbourhood $N$ of $z$ in $\widehat{X}$ yields a nonempty open set $N \cap O$, which meets the dense set $X$. Therefore
+\[
+O \subseteq \cl{O \cap X}^{\widehat{X}} = \cl{W}^{\widehat{X}} \subseteq \cl{K}^{\widehat{X}} = K \subseteq X,
+\]
+so $O$ is an open neighbourhood of $x$ in $\widehat{X}$ contained in $X$. Hence $X$ is open in $\widehat{X}$.
+\end{proof}
+
+% ============================================================================
+\section{Scatteredness, Finite Bridges, and Telg\'arsky's Theorem}
+\label{sec:scattered-telgarsky}
+% ============================================================================
+
+Recall that a space $X$ is \emph{scattered} if every nonempty subset $S \subseteq X$ has an isolated point in $S$. We begin with the elementary implications connecting finiteness, the Alexandrov property, discreteness, $\Tzero$, and scatteredness.
+
+\begin{proposition}[Finite, Alexandrov, and scattered basics]
+\label{prop:finite-scattered-basics}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{finite-implies-alexandrov}
+    If $X$ is finite, then $X$ is Alexandrov.
+  \item\thmlabel{finite-implies-compact}
+    If $X$ is finite, then $X$ is compact.
+  \item\thmlabel{discrete-implies-scattered}
+    If $X$ is discrete, then $X$ is scattered.
+  \item\thmlabel{scattered-implies-t0}
+    If $X$ is scattered, then $X$ is $\Tzero$.
+  \item\thmlabel{finite-t0-implies-scattered}
+    If $X$ is finite and $\Tzero$, then $X$ is scattered.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A finite space has only finitely many open subsets, so any intersection of open subsets reduces to a finite intersection and is open.
+
+(ii) Similarly, every open cover of a finite space is finite and serves as its own finite subcover.
+
+(iii) In a discrete space, for any nonempty $S \subseteq X$ and $x \in S$, the open set $\{x\}$ satisfies $\{x\} \cap S = \{x\}$, so $x$ is isolated in $S$.
+
+(iv) Let $X$ be scattered and let $x, y \in X$ be distinct. Applying scatteredness to the nonempty subset $S = \{x, y\}$ yields a point of $S$ isolated in $S$, hence an open set $U$ such that $U \cap \{x, y\}$ is either $\{x\}$ or $\{y\}$. Thus $U$ contains one of $x, y$ and not the other, so $X$ is $\Tzero$.
+
+(v) Let $X$ be finite and $\Tzero$, and let $S \subseteq X$ be nonempty. Define a strict relation on $X$ by writing $y \prec x$ if $y \ne x$ and $x \in \cl{\{y\}}$. Clearly $\prec$ is irreflexive. It is also transitive: if $y \prec x$ and $x \prec w$, then $w \in \cl{\{x\}} \subseteq \cl{\{y\}}$, and we cannot have $w = y$ because then $\cl{\{x\}} = \cl{\{y\}}$, contradicting $\Tzero$ (since $x \ne y$). Because $S$ is finite, $S$ cannot contain an infinite descending chain $\cdots \prec s_2 \prec s_1 \prec s_0$ (a repetition $s_i = s_j$ with $i < j$ would give $s_j \prec s_j$ by transitivity). Thus some $x \in S$ has no $y \in S$ with $y \prec x$. For every $y \in S \setminus \{x\}$ we therefore have $x \notin \cl{\{y\}}$, so there exists an open set $W_y$ containing $x$ and not $y$. The finite intersection $W = \bigcap_{y \in S \setminus \{x\}} W_y$ (taking $W = X$ if $S = \{x\}$) is open and satisfies $W \cap S = \{x\}$, isolating $x$ in $S$.
+\end{proof}
+
+Two general tools govern scattered spaces across the remainder of Part~II: the pullback of scatteredness along continuous injections, and the transfinite Cantor--Bendixson hierarchy.
+
+\begin{lemma}[Pullback of scatteredness and Cantor--Bendixson derivatives]
+\label{lem:cb-derivatives}
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\label{lem:inj-scattered}
+    If $f : X \to Y$ is a continuous injection and $Y$ is scattered, then $X$ is scattered. In particular, every subspace of a scattered space is scattered.
+  \item\label{lem:cb-exhaustion}
+    For any space $X$, define its \emph{Cantor--Bendixson derivatives} $X^{(\alpha)}$ recursively for ordinals $\alpha$ by $X^{(0)} = X$,
+    \[
+    X^{(\alpha+1)} = \{x \in X^{(\alpha)} : x \text{ is not isolated in } X^{(\alpha)}\},
+    \]
+    and $X^{(\lambda)} = \bigcap_{\beta < \lambda} X^{(\beta)}$ for limit ordinals $\lambda$. Then the sets $X^{(\alpha)}$ form a decreasing transfinite sequence, $C^{(\alpha)} \subseteq X^{(\alpha)}$ for every subspace $C \subseteq X$, and $X$ is scattered if and only if $X^{(\alpha)} = \emptyset$ for some ordinal $\alpha$. When $X$ is scattered, every $x \in X$ has a unique \emph{Cantor--Bendixson rank} $\rho(x)$ such that $x \in X^{(\rho(x))} \setminus X^{(\rho(x)+1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $S \subseteq X$ be nonempty. Because $Y$ is scattered, $f(S)$ contains an isolated point $f(x)$ with $x \in S$: there exists an open set $V \subseteq Y$ with $V \cap f(S) = \{f(x)\}$. Then $f^{-1}(V)$ is open in $X$, contains $x$, and satisfies $f^{-1}(V) \cap S = \{x\}$ by injectivity of $f$.
+
+(ii) Monotonicity ($X^{(\beta)} \subseteq X^{(\alpha)}$ for $\alpha \le \beta$) and subspace monotonicity ($C^{(\alpha)} \subseteq X^{(\alpha)}$) follow immediately by transfinite induction on $\alpha$. Because strict inclusions $X^{(\alpha+1)} \subsetneq X^{(\alpha)}$ remove at least one point at each step, there must exist an ordinal $\alpha$ with $X^{(\alpha+1)} = X^{(\alpha)}$ (otherwise the map sending $\alpha$ to a point of $X^{(\alpha)} \setminus X^{(\alpha+1)}$ would inject arbitrarily large ordinals into $X$). At such a stage $\alpha$, the set $X^{(\alpha)}$ has no isolated points. If $X$ is scattered, this forces $X^{(\alpha)} = \emptyset$. Conversely, if $X^{(\alpha)} = \emptyset$ and $S \subseteq X$ is nonempty, let $\gamma$ be the least ordinal with $S \not\subseteq X^{(\gamma+1)}$ (equivalently, the largest ordinal with $S \subseteq X^{(\gamma)}$, noting that at limit ordinals $\lambda$, $S \subseteq X^{(\beta)}$ for all $\beta < \lambda$ implies $S \subseteq X^{(\lambda)}$). Any point $x \in S \setminus X^{(\gamma+1)}$ is isolated in $X^{(\gamma)}$ and hence isolated in $S \subseteq X^{(\gamma)}$. Finally, when $X^{(\alpha)} = \emptyset$, for each $x \in X$ the least ordinal $\delta$ with $x \notin X^{(\delta)}$ cannot be $0$ or a limit ordinal, so $\delta = \rho(x) + 1$ for a unique ordinal $\rho(x)$ with $x \in X^{(\rho(x))} \setminus X^{(\rho(x)+1)}$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{scattered-metrizable-implies-completely-metrizable}
+Every scattered metrizable space is completely metrizable.
+\end{theorem}
+
+\begin{proof}
+Choose a compatible metric $d$ on $X$ and embed $(X, d)$ isometrically into its metric completion $(\widehat{X}, \widehat{d})$. By Theorem~\ref{thm:g-delta-completely-metrizable}, it suffices to prove that every scattered subspace $A$ of a metric space $(Y, \widehat{d})$ is a $G_\delta$ subset of $Y$.
+
+Let $\rho(x)$ denote the Cantor--Bendixson rank of each $x \in A$ inside $A$ (Lemma~\ref{lem:cb-exhaustion}). Since $x$ is isolated in $A^{(\rho(x))}$, we may choose $\varepsilon_x > 0$ such that
+\[
+B_Y(x, \varepsilon_x) \cap A^{(\rho(x))} = \{x\}.
+\]
+Notice that if $y \in A \setminus \{x\}$ satisfies $\widehat{d}(y, x) < \varepsilon_x$, then $\rho(y) < \rho(x)$: otherwise $\rho(y) \ge \rho(x)$ would place $y \in A^{(\rho(y))} \subseteq A^{(\rho(x))}$, contradicting $B_Y(x, \varepsilon_x) \cap A^{(\rho(x))} = \{x\}$.
+
+For each $n \in \N$, define the open subset of $Y$
+\[
+U_n = \bigcup_{x \in A} B_Y\Bigl(x,\, \min\Bigl\{\varepsilon_x,\, \frac{1}{n+1}\Bigr\}\Bigr).
+\]
+Clearly $A \subseteq \bigcap_{n=0}^{\infty} U_n$. Suppose for contradiction that there exists a point $z \in \bigcap_{n=0}^{\infty} U_n \setminus A$. Since $z \in U_0$, the set $\{x \in A : \widehat{d}(z, x) < \varepsilon_x\}$ is nonempty; pick an element $x$ in this set of minimal Cantor--Bendixson rank $\rho(x)$. Because $z \notin A$ and $\widehat{d}(z, x) < \varepsilon_x$, both $\widehat{d}(z, x)$ and $\varepsilon_x - \widehat{d}(z, x)$ are strictly positive, so we may choose $n \in \N$ with
+\[
+\frac{1}{n+1} < \min\bigl\{\varepsilon_x - \widehat{d}(z, x),\, \widehat{d}(z, x)\bigr\}.
+\]
+Because $z \in U_n$, some $y \in A$ satisfies $\widehat{d}(z, y) < \min\{\varepsilon_y, 1/(n+1)\}$. Then $\widehat{d}(z, y) < 1/(n+1) < \widehat{d}(z, x)$, so $y \ne x$, and by the triangle inequality
+\[
+\widehat{d}(y, x) \le \widehat{d}(y, z) + \widehat{d}(z, x) < \frac{1}{n+1} + \widehat{d}(z, x) < \varepsilon_x.
+\]
+It follows that $\rho(y) < \rho(x)$, contradicting the minimality of $\rho(x)$ because $\widehat{d}(z, y) < \varepsilon_y$. Hence $A = \bigcap_{n=0}^{\infty} U_n$ is a $G_\delta$ set in $Y$, and taking $A = X$, $Y = \widehat{X}$ completes the proof.
+\end{proof}
+
+Our final theorem of this chapter is Telg\'arsky's theorem that every paracompact Hausdorff scattered space is zero-dimensional. The proof passes through \emph{ultranormality} (also called strong zero-dimensionality in the finite-cover sense): call a topological space $Y$ \emph{ultranormal} if for every pair of disjoint closed subsets $A, B \subseteq Y$, there exists a clopen subset $U \subseteq Y$ with $A \subseteq U$ and $U \cap B = \emptyset$. Note immediately that any closed subspace $C$ of an ultranormal space $Y$ is ultranormal (separate disjoint closed sets of $C$ by a clopen set in $Y$ and intersect with $C$). We first prove the locally finite closed sum theorem for ultranormality, which will be used both here and again in Chapter~\ref{ch:obstructions-conn-biconn} (Theorem~\ref{thm:normal-paracompact-connected-scattered-implies-strongly-connected}).
+
+\begin{lemma}[Locally finite closed sum theorem for ultranormality]
+\label{lem:lf-closed-sum-ultranormal}
+Let $\{F_i\}_{i \in I}$ be a locally finite cover of a topological space $Y$ by closed ultranormal subspaces. Then $Y$ is ultranormal.
+\end{lemma}
+
+\begin{proof}
+Let $A, B \subseteq Y$ be disjoint closed sets, and fix a well-ordering $<$ on the index set $I$. By transfinite recursion on $i \in I$, we construct closed subsets $C_i, D_i \subseteq F_i$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $C_i \cap D_i = \emptyset$ and $C_i \cup D_i = F_i$,
+  \item $A \cap F_i \subseteq C_i$ and $B \cap F_i \subseteq D_i$,
+  \item for every $j < i$, $C_j \cap F_i \subseteq C_i$ and $D_j \cap F_i \subseteq D_i$.
+\end{enumerate}
+
+At step $i \in I$, assume $C_j, D_j$ have been defined for all $j < i$, and put
+\[
+A_i = A \cup \bigcup_{j < i} C_j, \qquad B_i = B \cup \bigcup_{j < i} D_j.
+\]
+Since $C_j, D_j \subseteq F_j$ are closed and $\{F_j\}_{j \in I}$ is locally finite, Lemma~\ref{lem:lf-closure} ensures that $A_i$ and $B_i$ are closed in $Y$. Moreover, $A_i \cap B_i = \emptyset$: indeed, $A \cap B = \emptyset$; if $x \in A \cap D_k$ for some $k < i$, then $x \in A \cap F_k \subseteq C_k$ by~(2), contradicting $C_k \cap D_k = \emptyset$; symmetrically $C_j \cap B = \emptyset$; and if $x \in C_j \cap D_k$ with $j, k < i$, then $j = k$ contradicts $C_j \cap D_j = \emptyset$, $j < k$ gives $x \in C_j \cap F_k \subseteq C_k$ by~(3), and $k < j$ gives $x \in D_k \cap F_j \subseteq D_j$ by~(3), again contradicting disjointness. Because $F_i$ is ultranormal, there exists a clopen subset $C_i$ of $F_i$ with $A_i \cap F_i \subseteq C_i$ and $C_i \cap B_i = \emptyset$. Setting $D_i = F_i \setminus C_i$ produces closed subsets of $F_i$---hence closed subsets of $Y$---satisfying~(1)--(3).
+
+Once the recursion is complete, define
+\[
+U = A \cup \bigcup_{i \in I} C_i, \qquad V = B \cup \bigcup_{i \in I} D_i.
+\]
+By local finiteness of $\{F_i\}_{i \in I}$ and Lemma~\ref{lem:lf-closure}, both $U$ and $V$ are closed in $Y$. The exact same case check as at step $i$ shows that $U \cap V = \emptyset$, and $U \cup V \supseteq \bigcup_{i \in I} (C_i \cup D_i) = \bigcup_{i \in I} F_i = Y$. Therefore $V = Y \setminus U$, so $U$ is clopen in $Y$ with $A \subseteq U$ and $U \cap B = \emptyset$.
+\end{proof}
+
+\begin{theorem}[Telg\'arsky's Theorem \cite{telgarsky-1968}]
+\thmlabel{paracompact-t2-scattered-implies-zero-dimensional}
+Every paracompact, Hausdorff, scattered space is zero-dimensional.
+\end{theorem}
+
+\begin{proof}
+We prove that $X$ is ultranormal. Because $X$ is Hausdorff, every singleton $\{x\}$ is closed; separating $\{x\}$ from $X \setminus V$ by a clopen set for each open neighbourhood $V$ of $x$ immediately shows that $X$ is zero-dimensional.
+
+Define the locally ultranormal locus
+\[
+O = \{x \in X : \text{there exists an open set } U \subseteq X \text{ with } x \in U \text{ and } \cl{U} \text{ ultranormal}\}.
+\]
+Clearly $O$ is open in $X$.
+
+\emph{Claim 1: every closed subset $C \subseteq O$ of $X$ is ultranormal.} By Lemma~\ref{lem:closed-subspace-paracompact}, $C$ is paracompact. For each $x \in C$, pick an open set $U_x \subseteq X$ with $x \in U_x$ and $\cl{U_x}$ ultranormal. The open cover $\{U_x \cap C : x \in C\}$ of $C$ admits a locally finite open refinement $\{W_j\}_{j \in J}$ covering $C$. By Lemma~\ref{lem:lf-closure}, $\{\cl{W_j}^C\}_{j \in J}$ is a locally finite closed cover of $C$. Each $W_j$ lies in $U_x \cap C$ for some $x \in C$, so $\cl{W_j}^C$ is a closed subset of the ultranormal space $\cl{U_x}$ and is hence ultranormal. Lemma~\ref{lem:lf-closed-sum-ultranormal} therefore implies that $C$ is ultranormal.
+
+\emph{Claim 2: $O = X$.} By Theorem~\ref{thm:paracompact-t2-implies-normal}, $X$ is normal and $\Tone$, hence regular (Corollary~\ref{thm:normal-r0-implies-completely-regular} and Proposition~\ref{prop:elem-sep-hierarchy}). Suppose for contradiction that the closed set $K = X \setminus O$ is nonempty. Because $X$ is scattered, $K$ has an isolated point $p \in K$: choose an open set $W \subseteq X$ with $W \cap K = \{p\}$. By regularity, pick an open set $G \subseteq X$ with $p \in G \subseteq \cl{G} \subseteq W$.
+
+We show that $\cl{G}$ is ultranormal, contradicting $p \in K$. Let $A, B \subseteq \cl{G}$ be disjoint closed sets. Since $A \cap B = \emptyset$, at most one of them contains $p$. Assume first that $p \notin A$. By regularity of $X$, there exists an open neighbourhood $H$ of $p$ in $X$ with $\cl{H} \cap A = \emptyset$. Set $C = \cl{G} \setminus H$. Then $C$ is closed in $X$, and every point of $C$ belongs to $W \setminus \{p\} \subseteq X \setminus K = O$; thus $C$ is ultranormal by Claim~1. Inside $C$, the sets
+\[
+A \qquad \text{and} \qquad B' = \bigl(B \cup (\cl{G} \cap \cl{H})\bigr) \cap C
+\]
+are closed and disjoint (note $A \subseteq \cl{G} \setminus \cl{H} \subseteq C$, $A \cap B = \emptyset$, and $A \cap \cl{H} = \emptyset$). By ultranormality of $C$, there exists a clopen subset $U$ of $C$ with $A \subseteq U$ and $U \cap B' = \emptyset$. Because $C$ is closed in $\cl{G}$, $U$ is closed in $\cl{G}$. Moreover, $U$ is disjoint from $\cl{G} \cap \cl{H}$ (points of $H$ lie outside $C \supseteq U$, while points of $(\cl{G} \cap \cl{H}) \cap C$ belong to $B'$), so
+\[
+\cl{G} \setminus U = (C \setminus U) \cup (\cl{G} \cap \cl{H}),
+\]
+which is a union of two closed subsets of $\cl{G}$ and hence closed in $\cl{G}$. Thus $U$ is clopen in $\cl{G}$ with $A \subseteq U$ and $U \cap B = \emptyset$. If instead $p \in A$, then $p \notin B$; applying the same argument with $A$ and $B$ exchanged yields a clopen set $V \subseteq \cl{G}$ containing $B$ and missing $A$, and $\cl{G} \setminus V$ separates $A$ from $B$.
+
+Thus $\cl{G}$ is ultranormal, forcing $p \in O$ and contradicting $p \in K$. Therefore $K = \emptyset$, so $O = X$. Applying Claim~1 to $C = X$ shows that $X$ is ultranormal, and hence zero-dimensional.
+\end{proof}
+
+We close this chapter with a metrization obstruction linking compactness, perfect normality, and scatteredness: no compact, perfectly normal, scattered space can fail to be metrizable.
+
+\begin{theorem}[Compact perfectly normal scattered spaces are metrizable \cite{mazurkiewicz-sierpinski-1920,semadeni-1959,kannan-rajagopalan-1974}]
+\thmlabel{compact-perfectly-normal-scattered-implies-metrizable}
+Every compact, perfectly normal ($\Tsix$), scattered space is metrizable.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be compact, perfectly normal, and scattered. First, $X$ is $\Tzero$: for any distinct $x, y \in X$, the nonempty two-point subset $\{x, y\}$ has an isolated point, supplying an open set containing one point and missing the other. Because $X$ is $\Tsix$, it is normal ($\Tfour$) and $\Rzero$ (Theorem~\ref{thm:perfectly-normal-implies-r0}); combining $\Tzero$, $\Rzero$, and $\Tfour$ yields that $X$ is $\Tone$, regular, and Hausdorff (Propositions~\ref{prop:elem-sep-hierarchy}, \ref{prop:r0-t0-bridges}, and Corollary~\ref{thm:normal-r0-implies-completely-regular}).
+
+Next, we show that $X$ is \emph{hereditarily Lindel\"of} (every subspace has the Lindel\"of property). For any open subset $U \subseteq X$, its closed complement $X \setminus U$ is a $G_\delta$ set by $\Tsix$, so $U = \bigcup_{n \in \N} F_n$ is a countable union of closed subsets $F_n \subseteq X$. Since $X$ is compact, each $F_n$ is compact, so every open cover of $U$ admits a countable subcover. Consequently, given any subspace $Y \subseteq X$ and any open cover $\{U_i \cap Y\}_{i \in I}$ of $Y$ (with $U_i$ open in $X$), the open union $U = \bigcup_{i \in I} U_i$ is covered by countably many $U_i$, which therefore cover $Y$.
+
+Third, $X$ is \emph{countable}. Let $O$ be the union of all countable open subsets of $X$. Since $O$ is an open subspace of the hereditarily Lindel\"of space $X$, $O$ is covered by countably many countable open subsets and is hence itself countable and open. Suppose for contradiction that the closed set $K = X \setminus O$ is nonempty. Because $X$ is scattered, $K$ has an isolated point $p \in K$, so there exists an open set $U \subseteq X$ with $U \cap K = \{p\}$. Then $U = (U \cap O) \cup \{p\}$ is a countable open subset of $X$, forcing $p \in U \subseteq O$, a contradiction. Thus $K = \emptyset$ and $X = O$ is countable.
+
+Fourth, $X$ is \emph{first countable}. Fix $x \in X$. Since $\{x\}$ is closed in the $\Tone$ space $X$ and $X$ is $\Tsix$, we may write $\{x\} = \bigcap_{n \in \N} W_n$ with each $W_n \subseteq X$ open. By regularity, choose inductively a decreasing sequence of open neighbourhoods $G_n$ of $x$ with $\cl{G_n} \subseteq W_n \cap G_{n-1}$ (taking $G_{-1} = X$). Then $\bigcap_{n \in \N} \cl{G_n} = \{x\}$. For any open neighbourhood $U$ of $x$, the decreasing closed sets $\cl{G_n} \setminus U$ have empty intersection, so by compactness of $X$ some $\cl{G_n} \setminus U = \emptyset$, giving $x \in G_n \subseteq U$. Hence $\{G_n : n \in \N\}$ is a countable neighbourhood base at $x$.
+
+Combining countability with first countability, the union of countable neighbourhood bases over all $x \in X$ is a countable base for $X$, so $X$ is second countable. Being regular, Hausdorff, and second countable, $X$ is metrizable by Urysohn's metrization theorem~\cite{willard,engelking}.
+\end{proof}

@@ -548,10 +548,10 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
     """
     if len(s.sparse.conditional_recipes) < CONDITIONAL_SHARD_THRESHOLD:
         return {}, {}
-    from copy import deepcopy
     from .content import expr_spaces
     from .content_lean import (
-        _lit, axiom_statement, needed_hand_written_modules, slice_lean_name,
+        _lit, axiom_statement, generated_linter_options, needed_hand_written_modules,
+        slice_lean_name,
     )
     from .conditional_lean import render_logic_pool, render_rules
     from .construction_lean import SharedProof, _required_context
@@ -572,7 +572,7 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
         lines = []
         extra_space_mods: set[str] = set()
         for i, entry in buckets[shard_idx]:
-            scratch = deepcopy(c)
+            scratch = c.scratch_copy()
             row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
             for sp_id in expr_spaces(expr):
                 sp = c.spaces[sp_id]
@@ -588,7 +588,7 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
                 typ,
             )
             index_to_info[i] = (shard_mod, qualified_typ)
-            pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool)
+            pr = SharedProof(scratch, entry.axioms, logic_pool=shared_logic_pool, term_mode=True)
             names = [pr.prove(sid, pid) for pid in s.properties]
             shared_rules.update(pr.rules)
             hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
@@ -632,13 +632,15 @@ set_option linter.unreachableTactic false
 set_option linter.unusedVariables false
 set_option maxRecDepth 20000
 set_option Elab.async false
-
+{linters}
 @[expose] public section
 
 open Set Filter Topology Cardinal
 
 namespace {ns}
 """
+    linters = generated_linter_options(
+        "Per-command style linters for hand-written source are a large share of these modules' cost.")
     core_decls = "\n".join(
         render_logic_pool(shared_logic_pool, private=False)
         + render_rules(c, shared_rules, private=False)
@@ -649,6 +651,7 @@ namespace {ns}
             imports="\n".join(dict.fromkeys(core_imports)),
             title=f"Shared conditional proof templates for `{s.id}`",
             ns=core_mod,
+            linters=linters,
         ) + core_decls + f"\nend {core_mod}\n"
     }
     for shard_idx, (body, extra_space_mods) in shard_bodies.items():
@@ -664,6 +667,7 @@ namespace {ns}
                 imports="\n".join(dict.fromkeys(shard_imports)),
                 title=f"Conditional witness shard {shard_idx:02d} for `{s.id}`",
                 ns=shard_mod,
+                linters=linters,
             )
             + f"open {core_mod}\n\n"
             + body
@@ -678,7 +682,6 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     These kernel-checked equalities, not the manifest's status or claimed digests,
     establish that the compiled cover and witnesses describe this exact study.
     """
-    from copy import deepcopy
     from .content import parse_expr
     from .content_lean import _expr, _lit, axiom_statement
     from .conditional_lean import render_logic_pool, render_rules
@@ -734,7 +737,7 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
         return lines + [f'end «sparse.{s.id}»', '']
     conditional, rules, logic_pool = [], set(), {}
     for i, entry in enumerate(s.sparse.conditional_recipes):
-        scratch = deepcopy(c)
+        scratch = c.scratch_copy()
         row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
         sid = register_recipe(scratch, expr)
         conditional += _required_context(scratch, [sid], entry.axioms,

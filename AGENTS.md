@@ -35,8 +35,9 @@ derived from them (`docs/agents/design.md`).
   (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`).
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
-  pass with no errors and no warnings (check from a clean build of our library: `rm -rf lean/.lake/build`), and
-  `lake lint` must pass. Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+  pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
+  the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and `lake lint` must pass.
+  Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
@@ -133,7 +134,7 @@ references/, work/         gitignored: reference copies; scratch work and agents
 
 ```sh
 uv sync
-uv run pytest                                          # unit tests + data-integrity tests
+uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
 uv run pytest -m 'not integration'                      # broad synthetic development checks
 uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
 uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
@@ -170,7 +171,7 @@ uv run tools/new_space.py <id> --check | --promote             # check a staged 
 uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
 uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
 uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
-uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
+uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N]   # the static site (default _site/); Lean-verified results only
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
 (cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
@@ -206,8 +207,8 @@ note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** th
 `lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned
 parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the
 mathematics of the prose** (each definition against the Lean type, each result against its declaration, every
-sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with a
-clean build and every applicable check; then **push, continue work and monitor CI asynchronously**.
+sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with an
+incremental `lake build --wfail`, `lake lint` and every applicable check; then **land it through a pull request, continue work and monitor CI asynchronously**.
 
 Lessons: briefs mark each claim as verified or expected, and workers check expected claims before building on
 them; descriptions say only what is proved or linked (no non-homeomorphism or "unlike X" claim without a result);
@@ -218,22 +219,26 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 
 ## Git
 
-- Commit each coherent unit of work directly to `main` as it lands (a checkpoint), without asking, unless the
+- `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
+  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --squash --auto`,
+  which squash-merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
+  "Lean (lake build --wfail, lake lint)") pass.
+- Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
-- Push `main` to the public repository at verified checkpoints: clean `lake build` and `lake lint`,
-  `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
+- Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
+  (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
   Default full pytest supplies the equivalent local content/generator/site gates; previously
-  successful clean Lean checks can be reused for identical Lean inputs as described above.
-- **CI never blocks further goal work after local verification.** After pushing, release the
+  successful Lean checks can be reused for identical Lean inputs as described above.
+- **CI never blocks further goal work after local verification.** After opening the pull request with
+  auto-merge, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
   checkpoints (handbacks, later pushes, final handoff), without a blocking watch or idle polling
   loop. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
-  pending at handoff. Batch plan-only follow-ups into the next substantial push rather than
+  pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
-- No branches or pull requests are used at present. Never force-push. Do not create other repositories or contact
-  upstream projects.
+- Never force-push `main`. Do not create other repositories or contact upstream projects.
 - Never commit anything under `work/` or `references/`.
 
 ## Licensing

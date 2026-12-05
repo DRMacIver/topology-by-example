@@ -129,6 +129,32 @@ def test_expression_cache_reuses_subtrees_and_is_invalidated(toy, monkeypatch):
     assert evaluate(toy, outer).get("alpha") is True
 
 
+def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
+    from topology_by_example.content import derived_cases, induced_clauses
+
+    for sid in toy.spaces:  # fill every memo the content keeps
+        space_row(toy, sid)
+        for pid in toy.properties:
+            derived_cases(toy, sid, pid)
+    induced_clauses(toy)
+    scratch = toy.scratch_copy()
+    assert type(scratch) is type(toy)
+    fields = dataclasses.fields(toy)
+    for f in fields:
+        if f.init:
+            original, copied = getattr(toy, f.name), getattr(scratch, f.name)
+            assert copied == original, f.name
+            if not isinstance(original, (str, bool, int, float, type(None), Path)):
+                assert copied is not original, f.name
+    # A new memo or stateful attribute must be added here deliberately, after deciding what
+    # scratch_copy should do with it: these are left empty on the copy and recomputed.
+    assert {f.name for f in fields if not f.init} == {"_induced"}
+    memos = set(vars(toy)) - {f.name for f in fields}
+    assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache"}
+    assert scratch._induced is None
+    assert set(vars(scratch)) - {f.name for f in fields} == set()
+
+
 def test_status_is_weakest_dependency(toy):
     # top's gamma is claimed; anything derived from it is at most claimed
     assert space_row(toy, "top").derivations["gamma"].status == "claimed"
@@ -597,9 +623,10 @@ def test_render_slices(toy):
     assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
     assert text.count("    (![") == 8
     assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
-    # both checks of the full table go through the kernel (the elaborator's `decide` exceeds the
-    # recursion limit on a 512-row table)
-    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList := by\n  decide +kernel" in text
+    # both checks of the full table are emitted, and go through the kernel (the elaborator's `decide`
+    # exceeds the recursion limit on a 512-row table)
+    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList :=" in text
+    assert text.count("decide +kernel") == 2
     assert ("example : toyTable.all (fun e ↦ TopologyByExample.Slices.Toy.data.solve e.1 == e.2) = true := by\n"
             "  decide +kernel") in text
 
@@ -1311,7 +1338,8 @@ def test_render_slice_with_open_rows(copy):
     assert "    .witness [0] -- 111: witness" in text
     assert "    .witness [1, 2], -- 010: witness" in text
     assert (f"example : (Row.all 3).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =\n"
-            "    toyTable := by\n  decide +kernel") in text
+            "    toyTable := by") in text
+    assert "decide +kernel" in text
     assert f"({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=" in text
     assert "  ⟨_, fun r ↦ Toy.correct (r := r)⟩" in text
     assert f"example : ∀ r : Row 3, r ∉ {ns}.openRows →" in text

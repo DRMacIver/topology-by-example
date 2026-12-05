@@ -24,7 +24,7 @@ from topology_by_example.content_lean import (
     SLICE_GENERATED,
     SLICE_GENERATED_MODULE,
     render,
-    render_slices,
+    render_slice_files,
     slice_module_path,
 )
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
@@ -55,6 +55,12 @@ def refs():
 @pytest.fixture(scope="module")
 def cells(content, refs):
     return grid(content, refs, book_claims())
+
+
+@pytest.fixture(scope="module")
+def slice_files(content):
+    """The rendered slice check and its conditional modules (rendering is slow; do it once)."""
+    return render_slice_files(content)
 
 
 def test_families_and_their_members(content):
@@ -196,7 +202,7 @@ def test_families_and_their_members(content):
                                   'cardinality-less-than-c',
                                   'realcompact'],
      'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'pseudocompact', 'realcompact'],
-     'indiscrete-naturals': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'indiscrete-naturals': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
                              'biconnected',
@@ -206,7 +212,7 @@ def test_families_and_their_members(content):
                              'countable',
                              'has-dispersion-point',
                              'sequentially-compact'],
-     'indiscrete-pair': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'indiscrete-pair': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'finite', 'arc-connected', 'locally-arc-connected',
                          'biconnected',
@@ -230,7 +236,7 @@ def test_families_and_their_members(content):
                           'finite-cantor-bendixson-rank',
                           'has-dispersion-point',
                           'sequentially-discrete'],
-     'indiscrete-three': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'indiscrete-three': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'functionally-hausdorff', 'linearly-orderable', 'metrizable', 'submetrizable', 't2',
         'totally-separated', 'urysohn',
         'finite', 'arc-connected', 'locally-arc-connected',
@@ -245,7 +251,7 @@ def test_families_and_their_members(content):
                           'sequentially-compact',
                           'totally-disconnected',
                           'unique-sequential-limits'],
-     'right-order-bounded-real': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'right-order-bounded-real': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
                                   'cardinality-c',
@@ -259,7 +265,7 @@ def test_families_and_their_members(content):
                                   'sequentially-discrete',
                                   't1',
                                   'unique-sequential-limits'],
-     'right-order-omega-plus-one-plus-reverse-omega': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'right-order-omega-plus-one-plus-reverse-omega': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
                                                        'cardinality-c',
@@ -273,7 +279,7 @@ def test_families_and_their_members(content):
                                                        'sequentially-discrete',
                                                        't1',
                                                        'unique-sequential-limits'],
-     'right-order-rational-unit-interval': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'right-order-rational-unit-interval': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
                                             'cardinality-c',
@@ -433,10 +439,8 @@ def test_lean_root_imports_generated_check():
     assert f"import {SLICE_GENERATED_MODULE}" in root
 
 
-def test_generated_slice_check_up_to_date(content):
-    from topology_by_example.content_lean import render_slice_files
-
-    expected, cond_sources = render_slice_files(content)
+def test_generated_slice_check_up_to_date(slice_files):
+    expected, cond_sources = slice_files
     assert SLICE_GENERATED.is_file(), f"{SLICE_GENERATED} is missing; run `uv run {GENERATOR}`"
     assert SLICE_GENERATED.read_text(encoding="utf-8") == expected, (
         f"{SLICE_GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
@@ -455,17 +459,17 @@ def test_generated_slice_check_up_to_date(content):
     )
 
 
-def test_s1_is_formalised(content):
+def test_s1_is_formalised(slice_files):
     """S1 has a Lean module, so the slice check covers its data and all 64 rows."""
     assert slice_module_path("s1").is_file()
-    text = render_slices(content)
+    text, _ = slice_files
     assert ("example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by\n"
             "  decide +kernel") in text
     s1 = text.split("section S1", 1)[1].split("end S1", 1)[0]
     assert s1.count("-- 0") >= 1 and s1.count(": refuted by ") == 44 and s1.count(": witness") == 20
 
 
-def test_second_study(content):
+def test_second_study(content, slice_files):
     """The compactness study: published, with its Lean module S2 checked against the content on
     all 128 rows (22 realised, 106 refuted by its seven implications), and eight examples."""
     from topology_by_example.slices import check_slice, slice_theorems
@@ -477,7 +481,7 @@ def test_second_study(content):
     kinds = [r.kind for r in rep.results.values()]
     assert len(kinds) == 128 and kinds.count("witness") == 22 and kinds.count("refuted") == 106
     assert len(slice_theorems(content, s)) == 7 and len(s.base_spaces) == 8
-    text = render_slices(content)
+    text, _ = slice_files
     s2 = text.split("section S2", 1)[1].split("end S2", 1)[0]
     assert s2.count(": refuted by ") == 106 and s2.count(": witness") == 22
 

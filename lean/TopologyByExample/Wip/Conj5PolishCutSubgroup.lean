@@ -1,0 +1,395 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Combinatorics.Hindman
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Finsupp.Fintype
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.Basic.Denumerable
+
+/-!
+# A nonsplittable Boolean subgroup with no finite supports
+
+This is an algebraic construction motivated by the Polish connectedness problem.
+It does not construct a topological counterexample. Infinite-dimensional subspaces
+of a countable Boolean vector space give characteristic functions whose finite
+linear combinations have no nonzero finite support. Hindman's theorem makes this
+family impossible to split by a partition of the coordinates.
+
+This file was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+noncomputable section
+
+open Set Function
+open scoped BigOperators Pointwise
+
+namespace TopologyByExample.Conj5PolishCutSubgroup
+
+/-- The scalar field of the construction. -/
+abbrev Scalar := ZMod 2
+
+/-- The countable Boolean vector space indexing coordinates. -/
+abbrev Vector := ℕ →₀ Scalar
+
+/-- Zero is omitted from the actual coordinate set. -/
+abbrev Coordinate := {v : Vector // v ≠ 0}
+
+instance : Infinite Coordinate := by
+  let e : ℕ → Coordinate := fun n ↦ ⟨Finsupp.single n 1, by simp⟩
+  apply Infinite.of_injective e
+  intro i j h
+  exact Finsupp.single_left_injective (one_ne_zero : (1 : Scalar) ≠ 0)
+    (congrArg Subtype.val h)
+
+private theorem scalar_cases (a : Scalar) : a = 0 ∨ a = 1 := by
+  fin_cases a
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+section FiniteAvoidance
+
+variable {M : Type*} [AddCommGroup M] [Module Scalar M]
+
+/-- The span of finitely many vectors over the finite field is finite as a set. -/
+theorem finite_span {S : Set M} (hS : S.Finite) :
+    (Submodule.span Scalar S : Set M).Finite := by
+  classical
+  let : Fintype S := hS.fintype
+  have he : (Submodule.span Scalar S : Set M) =
+      range (fun c : S →₀ Scalar ↦ c.sum fun i a ↦ a • i.val) := by
+    ext x
+    simpa only [Subtype.range_coe, SetLike.mem_coe, mem_range] using
+      (Finsupp.mem_span_range_iff_exists_finsupp (v := (Subtype.val : S → M)) (x := x))
+  rw [he]
+  exact finite_range _
+
+/-- A finite subspace can meet finitely many infinite subspaces while avoiding a prescribed
+finite set of nonzero vectors. -/
+theorem exists_finite_subspace_avoiding
+    (s : Finset (Submodule Scalar M)) (hs : ∀ L ∈ s, (L : Set M).Infinite)
+    (D : Set M) (hD : D.Finite) (hD0 : (0 : M) ∉ D) :
+    ∃ W : Submodule Scalar M, (W : Set M).Finite ∧ Disjoint (W : Set M) D ∧
+      ∀ L ∈ s, ∃ v : M, v ≠ 0 ∧ v ∈ W ∧ v ∈ L := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    refine ⟨⊥, ?_, ?_, by simp⟩
+    · simp
+    · simpa only [Submodule.bot_coe, disjoint_singleton_left] using hD0
+  | @insert L s hLs ih =>
+    obtain ⟨W, hW, hWD, hmeet⟩ := ih (fun K hK ↦ hs K (Finset.mem_insert_of_mem hK))
+    obtain ⟨v, hvL, hv⟩ := (hs L (Finset.mem_insert_self _ _)).exists_notMem_finite
+      (hW.union (hD.add hW))
+    have hvW : v ∉ W := fun hh ↦ hv (Or.inl hh)
+    have hv0 : v ≠ 0 := fun hh ↦ hvW (hh ▸ W.zero_mem)
+    let W' := Submodule.span Scalar (insert v (W : Set M))
+    have hWW' : W ≤ W' := by
+      intro w hw
+      exact Submodule.subset_span (mem_insert_of_mem v hw)
+    have hvW' : v ∈ W' := Submodule.subset_span (mem_insert v _)
+    refine ⟨W', finite_span (hW.insert v), ?_, ?_⟩
+    · rw [disjoint_left]
+      intro d hdW' hdD
+      obtain ⟨a, w, hw, he⟩ := Submodule.mem_span_insert.mp hdW'
+      have hwW : w ∈ W := by simpa using hw
+      rcases scalar_cases a with rfl | rfl
+      · have he' : d = w := by simpa only [zero_smul, zero_add] using he
+        have hdW : d ∈ W := he'.symm ▸ hwW
+        exact disjoint_left.mp hWD hdW hdD
+      · have he' : d = v + w := by simpa using he
+        apply hv
+        right
+        refine ⟨d, hdD, w, hwW, ?_⟩
+        change d + w = v
+        rw [he', add_assoc, ZModModule.add_self, add_zero]
+    · intro K hK
+      rcases Finset.mem_insert.mp hK with rfl | hK
+      · exact ⟨v, hv0, hvW', hvL⟩
+      · obtain ⟨w, hw0, hwW, hwK⟩ := hmeet K hK
+        exact ⟨w, hw0, hWW' hwW, hwK⟩
+
+end FiniteAvoidance
+
+section Indicators
+
+variable {M : Type*} [AddCommGroup M] [Module Scalar M]
+
+/-- Infinite subspaces are the generators of the indicator construction. -/
+def InfiniteSubspace (M : Type*) [AddCommGroup M] [Module Scalar M] :=
+  {L : Submodule Scalar M // (L : Set M).Infinite}
+
+/-- The characteristic function of a subspace, with values in the two-element field. -/
+def indicator (L : Submodule Scalar M) (x : M) : Scalar := by
+  classical
+  exact if x ∈ L then 1 else 0
+
+/-- The linear space generated by all indicators of infinite subspaces. -/
+def fullSubgroup (M : Type*) [AddCommGroup M] [Module Scalar M] :
+    Submodule Scalar (M → Scalar) :=
+  Submodule.span Scalar (range fun L : InfiniteSubspace M ↦ indicator L.val)
+
+/-- Translation by a nonzero common vector pairs the terms of a coset sum. -/
+theorem sum_indicator_coset_eq_zero (W L : Submodule Scalar M)
+    (hW : (W : Set M).Finite) {v : M} (hv0 : v ≠ 0) (hvW : v ∈ W) (hvL : v ∈ L)
+    (a : M) : ∑ w ∈ hW.toFinset, indicator L (a + w) = 0 := by
+  classical
+  apply Finset.sum_involution (fun w _ ↦ w + v)
+  · intro w _
+    have hm : a + (w + v) ∈ L ↔ a + w ∈ L := by
+      constructor
+      · intro hh
+        have ht := L.add_mem hh hvL
+        simpa [add_assoc, ZModModule.add_self] using ht
+      · intro hh
+        simpa [add_assoc] using L.add_mem hh hvL
+    simp only [indicator, hm]
+    exact ZModModule.add_self _
+  · intro w _ _ he
+    apply hv0
+    exact add_left_cancel (show w + v = w + 0 by simpa using he)
+  · intro w hw
+    exact hW.mem_toFinset.mpr (W.add_mem (hW.mem_toFinset.mp hw) hvW)
+  · intro w _
+    simp only [add_assoc, ZModModule.add_self, add_zero]
+
+/-- A finite linear combination of infinite-subspace indicators cannot have nonzero finite
+support. -/
+theorem eq_zero_of_mem_fullSubgroup_of_finite_support {f : M → Scalar}
+    (hf : f ∈ fullSubgroup M) (hfin : (Function.support f).Finite) : f = 0 := by
+  classical
+  obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hf
+  funext a
+  by_contra ha
+  have ha' : f a ≠ 0 := ha
+  let D : Set M := (fun b ↦ b - a) '' (Function.support f \ {a})
+  have hD : D.Finite := hfin.sdiff.image _
+  have hD0 : (0 : M) ∉ D := by
+    rintro ⟨b, ⟨_, hb⟩, he⟩
+    exact hb (sub_eq_zero.mp he)
+  obtain ⟨W, hW, hWD, hmeet⟩ := exists_finite_subspace_avoiding
+    (c.support.image fun L ↦ L.val)
+    (by
+      intro L hL
+      obtain ⟨K, _, rfl⟩ := Finset.mem_image.mp hL
+      exact K.property)
+    D hD hD0
+  have hsum : ∑ w ∈ hW.toFinset, f (a + w) = 0 := by
+    rw [← hc]
+    simp only [Finsupp.sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_eq_zero
+    intro L hL
+    rw [← Finset.mul_sum]
+    obtain ⟨v, hv0, hvW, hvL⟩ := hmeet L.val (Finset.mem_image_of_mem _ hL)
+    rw [sum_indicator_coset_eq_zero W L.val hW hv0 hvW hvL]
+    exact mul_zero _
+  have hsingle : ∑ w ∈ hW.toFinset, f (a + w) = f a := by
+    simpa using Finset.sum_eq_single (s := hW.toFinset) (f := fun w ↦ f (a + w)) 0
+      (by
+        intro w hw hw0
+        by_contra hh
+        have hd : w ∈ D := by
+          refine ⟨a + w, ⟨hh, ?_⟩, ?_⟩
+          · simpa only [mem_singleton_iff, add_eq_left] using hw0
+          · dsimp
+            abel
+        exact disjoint_left.mp hWD (hW.mem_toFinset.mp hw) hd)
+      (by simp [W.zero_mem])
+  exact ha' (hsingle.symm.trans hsum)
+
+end Indicators
+
+section CoordinateRestriction
+
+/-- Restrict a function to the nonzero coordinates. -/
+def restriction : (Vector → Scalar) →ₗ[Scalar] (Coordinate → Scalar) where
+  toFun f v := f v.val
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- The subgroup used in the splitting counterexample. -/
+def subgroup : Submodule Scalar (Coordinate → Scalar) :=
+  (fullSubgroup Vector).map restriction
+
+/-- The constructed subgroup has no nonzero element of finite support. -/
+theorem eq_zero_of_mem_subgroup_of_finite_support {f : Coordinate → Scalar}
+    (hf : f ∈ subgroup) (hfin : (Function.support f).Finite) : f = 0 := by
+  classical
+  obtain ⟨g, hg, rfl⟩ := hf
+  have hsupport : Function.support g ⊆
+      Subtype.val '' Function.support (restriction g) ∪ {0} := by
+    intro v hv
+    by_cases hv0 : v = 0
+    · exact Or.inr hv0
+    · exact Or.inl ⟨⟨v, hv0⟩, hv, rfl⟩
+  have hgfin : (Function.support g).Finite :=
+    ((hfin.image Subtype.val).union (finite_singleton 0)).subset hsupport
+  rw [eq_zero_of_mem_fullSubgroup_of_finite_support hg hgfin]
+  exact map_zero restriction
+
+end CoordinateRestriction
+
+section Hindman
+
+private theorem exists_finset_sum_of_FS {M : Type*} [AddCommMonoid M]
+    {a : Stream' M} {v : M} (h : Hindman.FS a v) :
+    ∃ s : Finset ℕ, s.Nonempty ∧ (∑ i ∈ s, a.get i) = v := by
+  classical
+  induction h with
+  | head a => exact ⟨{0}, by simp, Finset.sum_singleton _ _⟩
+  | of_tail a v h ih =>
+    obtain ⟨s, hs, he⟩ := ih
+    refine ⟨s.map ⟨Nat.succ, Nat.succ_injective⟩, hs.map, ?_⟩
+    simpa only [Finset.sum_map, Function.Embedding.coeFn_mk, Stream'.get_tail, Nat.succ_eq_add_one]
+      using he
+  | cons a v h ih =>
+    obtain ⟨s, hs, he⟩ := ih
+    refine ⟨insert 0 (s.map ⟨Nat.succ, Nat.succ_injective⟩), Finset.insert_nonempty _ _, ?_⟩
+    rw [Finset.sum_insert (by simp)]
+    simpa only [Finset.sum_map, Function.Embedding.coeFn_mk, Stream'.get_tail,
+      Nat.succ_eq_add_one, Stream'.head] using congrArg (a.head + ·) he
+
+private def basisStream : Stream' Vector := fun n ↦ Finsupp.single n 1
+
+private theorem basisStream_FS_ne_zero {v : Vector} (hv : Hindman.FS basisStream v) : v ≠ 0 := by
+  classical
+  obtain ⟨s, hs, rfl⟩ := exists_finset_sum_of_FS hv
+  obtain ⟨i, hi⟩ := hs
+  intro he
+  have hi' := congrArg (fun w : Vector ↦ w i) he
+  change (∑ j ∈ s, Finsupp.single j (1 : Scalar)) i = 0 at hi'
+  simp [Finsupp.single_apply, hi] at hi'
+
+/-- If every nonempty finite sum of a stream is nonzero, the stream is injective. -/
+theorem injective_of_FS_ne_zero (a : Stream' Vector)
+    (ha : ∀ v, Hindman.FS a v → v ≠ 0) : Function.Injective a := by
+  intro i j he
+  rcases lt_trichotomy i j with hij | hij | hij
+  · exfalso
+    apply ha _ (Hindman.FS.add_two a i j hij)
+    change a i + a j = 0
+    rw [he, ZModModule.add_self]
+  · exact hij
+  · exfalso
+    apply ha _ (Hindman.FS.add_two a j i hij)
+    change a j + a i = 0
+    rw [he, ZModModule.add_self]
+
+/-- Over the two-element field, nonzero members of a stream's span are finite sums. -/
+theorem FS_of_mem_span_range (a : Stream' Vector) {v : Vector}
+    (hv : v ∈ Submodule.span Scalar (range a)) (hv0 : v ≠ 0) : Hindman.FS a v := by
+  classical
+  obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hv
+  have he : (∑ i ∈ c.support, a.get i) = v := by
+    rw [← hc]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hci : c i = 1 := (scalar_cases (c i)).resolve_left (Finsupp.mem_support_iff.mp hi)
+    simp only [hci, one_smul]
+    rfl
+  have hn : c.support.Nonempty := by
+    by_contra hh
+    rw [Finset.not_nonempty_iff_eq_empty.mp hh, Finset.sum_empty] at he
+    exact hv0 he.symm
+  rw [← he]
+  exact Hindman.FS.finsetSum a c.support hn
+
+/-- Every coloring of the nonzero vectors has an infinite subspace with monochromatic
+nonzero part. -/
+theorem exists_monochromatic_infinite_subspace (χ : Coordinate → Bool) :
+    ∃ L : InfiniteSubspace Vector, ∃ b : Bool,
+      ∀ v : Coordinate, v.val ∈ L.val → χ v = b := by
+  classical
+  let C (b : Bool) : Set Vector := {v | ∃ h : v ≠ 0, χ ⟨v, h⟩ = b}
+  have hcover : ∀ v, Hindman.FS basisStream v → v ∈ ⋃₀ range C := by
+    intro v hv
+    have hv0 := basisStream_FS_ne_zero hv
+    exact mem_sUnion.mpr ⟨C (χ ⟨v, hv0⟩), mem_range_self _, hv0, rfl⟩
+  obtain ⟨T, hT, a, ha⟩ := Hindman.FS_partition_regular basisStream (range C)
+    (finite_range _) hcover
+  obtain ⟨b, rfl⟩ := hT
+  have hane : ∀ v, Hindman.FS a v → v ≠ 0 := fun v hv ↦ (ha v hv).choose
+  let L : Submodule Scalar Vector := Submodule.span Scalar (range a)
+  have hL : (L : Set Vector).Infinite :=
+    (infinite_range_of_injective (injective_of_FS_ne_zero a hane)).mono
+      Submodule.subset_span
+  refine ⟨⟨L, hL⟩, b, ?_⟩
+  intro v hv
+  exact (ha v.val (FS_of_mem_span_range a hv v.property)).choose_spec
+
+/-- No partition of the coordinate set meets both sides of every nonzero support in the
+constructed subgroup. This is an algebraic statement, with no topological realization asserted. -/
+theorem exists_nonzero_monochromatic_support (χ : Coordinate → Bool) :
+    ∃ f ∈ subgroup, f ≠ 0 ∧ ∃ b : Bool, ∀ v, f v ≠ 0 → χ v = b := by
+  classical
+  obtain ⟨L, b, hL⟩ := exists_monochromatic_infinite_subspace χ
+  let f : Coordinate → Scalar := restriction (indicator L.val)
+  have hf : f ∈ subgroup := by
+    exact ⟨indicator L.val, Submodule.subset_span (mem_range_self L), rfl⟩
+  have hf0 : f ≠ 0 := by
+    obtain ⟨v, hv, hv0⟩ := L.property.exists_notMem_finite (finite_singleton 0)
+    change v ∈ L.val at hv
+    have he : f ⟨v, hv0⟩ = 1 := by
+      change (if v ∈ L.val then (1 : Scalar) else 0) = 1
+      simp only [hv, ite_true]
+    intro hh
+    have hz : f ⟨v, hv0⟩ = 0 := congrFun hh _
+    exact one_ne_zero (he.symm.trans hz)
+  refine ⟨f, hf, hf0, b, ?_⟩
+  intro v hv
+  apply hL v
+  by_contra hnot
+  exact hv (by simp [f, restriction, indicator, hnot])
+
+/-- A single subgroup witnesses the failure of two-sided coordinate splitting despite having
+no nonzero element with finite support. -/
+theorem exists_finFree_nonsplittable_subgroup :
+    ∃ H : Submodule Scalar (Coordinate → Scalar),
+      (∀ f ∈ H, (Function.support f).Finite → f = 0) ∧
+      ∀ χ : Coordinate → Bool,
+        ∃ f ∈ H, f ≠ 0 ∧ ∃ b : Bool, ∀ v, f v ≠ 0 → χ v = b := by
+  exact ⟨subgroup, fun _ hf hs ↦ eq_zero_of_mem_subgroup_of_finite_support hf hs,
+    exists_nonzero_monochromatic_support⟩
+
+/-- The algebraic counterexample can be indexed by the natural numbers. -/
+theorem exists_nat_finFree_nonsplittable_subgroup :
+    ∃ H : Submodule Scalar (ℕ → Scalar),
+      (∀ f ∈ H, (Function.support f).Finite → f = 0) ∧
+      ∀ χ : ℕ → Bool,
+        ∃ f ∈ H, f ≠ 0 ∧ ∃ b : Bool, ∀ n, f n ≠ 0 → χ n = b := by
+  classical
+  let e : ℕ ≃ Coordinate := Classical.choice inferInstance
+  let T : (Coordinate → Scalar) ≃ₗ[Scalar] (ℕ → Scalar) :=
+    LinearEquiv.funCongrLeft Scalar Scalar e
+  refine ⟨subgroup.map T.toLinearMap, ?_, ?_⟩
+  · intro f hf hfin
+    obtain ⟨g, hg, rfl⟩ := hf
+    have hgfin : (Function.support g).Finite := by
+      apply (hfin.image e).subset
+      intro v hv
+      change g v ≠ 0 at hv
+      refine ⟨e.symm v, ?_, e.apply_symm_apply v⟩
+      change g (e (e.symm v)) ≠ 0
+      simpa only [e.apply_symm_apply] using hv
+    rw [eq_zero_of_mem_subgroup_of_finite_support hg hgfin]
+    exact map_zero T
+  · intro χ
+    obtain ⟨g, hg, hg0, b, hb⟩ := exists_nonzero_monochromatic_support (χ ∘ e.symm)
+    refine ⟨T g, ⟨g, hg, rfl⟩, ?_, b, ?_⟩
+    · intro hh
+      exact hg0 (T.injective (hh.trans (map_zero T).symm))
+    · intro n hn
+      simpa only [Function.comp_apply, e.symm_apply_apply] using hb (e n) hn
+
+end Hindman
+
+end TopologyByExample.Conj5PolishCutSubgroup

@@ -132,7 +132,12 @@
 <li id="c-{{ sid }}-{{ o.rv.row }}" data-combo="{{ o.rv.row }}">
   <p class="example">{% if o.kind == "witness" or site.drafts %}{{ site.expr_html(o.expression, root) }}{% if o.rv.requires and not o.basic %} <span class="req">(assuming {% for a in o.rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}{% endif %}{% if o.kind != "witness" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(o.awaiting) }}{% endif %}</p>
   <p class="combo-values">{{ site.values_html(sid, o.rv.values) }}</p>
-  {% if site.c.slices[sid].sparse and o.kind == "witness" %}<p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>{% endif %}
+  {% if site.c.slices[sid].sparse and o.kind == "witness" %}
+    <p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>
+    {% for cd in site.studies[sid].sparse_conditionals.get(o.rv.row, []) if cd.witness_kind == "witness" %}
+      <p>{{ site.conditional_html(cd, root) }}</p>
+    {% endfor %}
+  {% endif %}
 </li>
 {% endmacro %}
 

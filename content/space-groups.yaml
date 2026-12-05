@@ -99,3 +99,8 @@
   spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,
            franklin-rajagopalan-initial-plus-naturals, franklin-rajagopalan-plus-compactification,
            franklin-rajagopalan-plank, franklin-rajagopalan-power, franklin-rajagopalan-power-plus-compactification]
+- id: dispersion-and-clopens
+  name: Dispersion sets and clopen structure
+  spaces: [complete-erdos-dispersion-space, complete-metric-biconnected-space,
+           oscillatory-punctiform-graph, compact-clopen-transversal,
+           clopen-dispersion-tree, dispersion-point-double]

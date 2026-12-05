@@ -3,7 +3,7 @@
 **Status, 4 December 2026:** the existence theorem is Lean-verified, with CH
 as its sole hypothesis. The final declaration is
 `TopologyByExample.Conj5Complete.exists_counterexample` in
-[`Conj5Complete.lean`](../../lean/TopologyByExample/Wip/Conj5Complete.lean).
+[`Conj5Complete.lean`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnected.lean).
 Section 6 records the implementation's explicit strip and metric normalization,
 which replace the corresponding choices in the paper argument below.
 No canonical theorem, space, or study resolution has been registered from it.
@@ -712,8 +712,8 @@ this note, including nonseparability and connectedness of every finite
 puncture. An independent check of the compiled theorem found no additional
 hypotheses, and its axiom list is exactly `propext`, `Classical.choice`, and
 `Quot.sound`. See the [formalization record](conjecture-5-formalization.md) for
-module links and validation. The canonical study remains unchanged, and the
-separable question remains outside this result.
+module links and validation. The construction has since been integrated into
+the canonical library and site. The separable question remains outside this result.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

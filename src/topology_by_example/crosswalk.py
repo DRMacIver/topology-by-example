@@ -24,6 +24,7 @@ import yaml
 from . import REPO_ROOT
 from .pibase import PiBase
 from .sources import Source
+from .yaml_load import safe_load_yaml
 
 CROSSWALKS_DIR = REPO_ROOT / "data" / "crosswalks"
 STEEN_SEEBACH_PIBASE = CROSSWALKS_DIR / "steen-seebach--pi-base"
@@ -193,7 +194,7 @@ def _load(path: Path, parser, cw: Crosswalk, key) -> dict:
         cw.problems.append(f"{path.name}: missing")
         return out
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = safe_load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         cw.problems.append(f"{path.name}: invalid YAML: {exc}")
         return out

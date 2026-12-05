@@ -12,6 +12,9 @@
 </section>
 
 {{ m.study_summary(rid) }}
+{% if rid in site.monograph_by_slice %}{% set mono = site.monograph_by_slice[rid] %}
+<p class="monograph-link">This classification is presented in <a href="{{ root }}{{ mono.href }}"><cite>{{ mono.full_title }}</cite> (PDF, v{{ mono.version }}, {{ mono.date }})</a>.</p>
+{% endif %}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
 {{ m.hierarchy(rid) }}
