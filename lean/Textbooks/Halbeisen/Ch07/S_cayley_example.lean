@@ -13,10 +13,10 @@ goes from the vertex `ψφ` to the vertex `φψφ` and is labelled `φ`; the sec
 vertex `φ` and is labelled `ψ`. The Lean statements use the glossary's `CayleyEdge` on the type `HGroup` of
 elements of `H`, with the two generators given as `HausdorffGen`. The three vertices are named definitions
 (`cayleyPsiPhi`, `cayleyPhiPsiPhi`, `cayleyPsiSqPhi`), built from the generators by the group operations of `H`,
-and each example is stated about its named vertices. The second edge uses `ψ³ = ι`, which is part of the proof
-and is not yet formalized. The item's proof is omitted in the book as obvious, and no proof is given here yet.
-No degenerate-case hypothesis is needed, no labelling is involved (so the lightface convention does not apply),
-and no part of the item is deferred.
+and each example is stated about its named vertices. The first edge is a direct consequence of associativity of
+the group operation. The second edge uses `ψ³ = ι`, which is checked by a matrix computation for `ψ` in the
+private lemma `hausdorffPsi_pow_three`. No degenerate-case hypothesis is needed, no labelling is involved (so
+the lightface convention does not apply), and no part of the item is deferred.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -39,16 +39,32 @@ noncomputable def cayleyPhiPsiPhi : HGroup := HausdorffGen.phi.toH * HausdorffGe
 and `φ` in `H`. new (the named vertex of the example). -/
 noncomputable def cayleyPsiSqPhi : HGroup := HausdorffGen.psi.toH ^ 2 * HausdorffGen.phi.toH
 
+/-- Helper for 7.S.cayley_example: the generator `ψ` cubed is the identity of `SO(3)`, which is the book's
+`ψ³ = ι`. The matrix of `ψ` is the rotation by `2π/3`, so its cube is the identity. -/
+private theorem hausdorffPsi_pow_three : hausdorffPsi ^ 3 = 1 := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have h3' : Real.sqrt 3 * Real.sqrt 3 * Real.sqrt 3 = 3 * Real.sqrt 3 := by rw [h3]
+  have hcube : hausdorffPsi ^ 3 = hausdorffPsi * hausdorffPsi * hausdorffPsi := by
+    rw [pow_succ, pow_two]
+  rw [hcube]
+  apply Subtype.ext
+  show hausdorffPsiMat * hausdorffPsiMat * hausdorffPsiMat = 1
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [hausdorffPsiMat, Matrix.mul_apply, Fin.sum_univ_three] <;> nlinarith [h3, h3']
+
 /-- Halbeisen 7.S.cayley_example. In the Cayley graph of `H`, there is an edge from the vertex `ψφ` to the vertex
 `φψφ` labelled `φ`. -/
 theorem cayley_edge_psi_phi_to_phi_psi_phi :
     CayleyEdge cayleyPsiPhi cayleyPhiPsiPhi HausdorffGen.phi := by
-  sorry
+  show hausdorffPhi * hausdorffPsi * hausdorffPhi = hausdorffPhi * (hausdorffPsi * hausdorffPhi)
+  exact mul_assoc _ _ _
 
 /-- Halbeisen 7.S.cayley_example. In the Cayley graph of `H`, there is an edge from the vertex `ψ²φ` to the
 vertex `φ` labelled `ψ`. -/
 theorem cayley_edge_psi_sq_phi_to_phi :
     CayleyEdge cayleyPsiSqPhi HausdorffGen.phi.toH HausdorffGen.psi := by
-  sorry
+  show hausdorffPhi = hausdorffPsi * (hausdorffPsi ^ 2 * hausdorffPhi)
+  rw [← mul_assoc, ← pow_succ', show 2 + 1 = 3 from rfl, hausdorffPsi_pow_three, one_mul]
 
 end Halbeisen
