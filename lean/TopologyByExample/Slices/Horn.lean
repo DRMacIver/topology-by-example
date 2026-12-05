@@ -160,6 +160,32 @@ theorem allBelowNat_eq_true {k : ℕ} {f : ℕ → Bool} :
     exact ⟨fun h s hs ↦ (Nat.lt_succ_iff_lt_or_eq.mp hs).elim (h.2 s) (· ▸ h.1),
       fun h ↦ ⟨h k k.lt_succ_self, fun s hs ↦ h s (Nat.lt_succ_of_lt hs)⟩⟩
 
+/-- `countBelowNat k f` counts the natural numbers below `k` at which `f` holds. It is
+`Nat.count` specialised to a boolean predicate and written by structural recursion, which kernel
+evaluation computes about twice as fast. -/
+def countBelowNat (k : ℕ) (f : ℕ → Bool) : ℕ :=
+  match k with
+  | 0 => 0
+  | k + 1 => countBelowNat k f + (f k).toNat
+
+theorem countBelowNat_eq_card (k : ℕ) (f : ℕ → Bool) :
+    countBelowNat k f = ((Finset.range k).filter fun s ↦ f s = true).card := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [countBelowNat, ih, Finset.range_add_one, Finset.filter_insert]
+    cases hk : f k
+    · simp
+    · simp [Finset.card_insert_of_notMem]
+
+theorem countBelowNat_congr {k : ℕ} {f g : ℕ → Bool} (h : ∀ s < k, f s = g s) :
+    countBelowNat k f = countBelowNat k g := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [countBelowNat, countBelowNat, ih fun s hs ↦ h s (Nat.lt_succ_of_lt hs),
+      h k k.lt_succ_self]
+
 namespace Row
 
 /-- The row whose values are the binary digits of `s`, least significant first. -/
@@ -213,19 +239,6 @@ theorem and_mask_eq_mask_iff {s : ℕ} {l : List (Fin n)} :
     · obtain ⟨i, hi, rfl⟩ := (testBit_mask l j).1 hm
       simp [h i hi]
 
-/-- `s` has no bit of `mask l` set exactly when it has none of the bits of the properties
-in `l`. -/
-theorem and_mask_eq_zero_iff {s : ℕ} {l : List (Fin n)} :
-    s &&& mask l = 0 ↔ ∀ i ∈ l, s.testBit i = false := by
-  refine ⟨fun h i hi ↦ ?_, fun h ↦ Nat.eq_of_testBit_eq fun j ↦ ?_⟩
-  · have := congrArg (Nat.testBit · i) h
-    simpa [Nat.testBit_and, (testBit_mask l i).2 ⟨i, hi, rfl⟩] using this
-  · rw [Nat.testBit_and, Nat.zero_testBit]
-    cases hm : (mask l).testBit j
-    · simp
-    · obtain ⟨i, hi, rfl⟩ := (testBit_mask l j).1 hm
-      simp [h i hi]
-
 end Row
 
 /-- `Clause.eval` on the row of the binary digits of `s`, with the hypotheses checked against
@@ -240,6 +253,166 @@ theorem Clause.evalNat_eq (c : Clause n) (s : ℕ) : c.evalNat s = c.eval (Row.o
     rfl
   simp only [evalNat, eval, bne, this]
   rfl
+
+namespace Row
+
+/-- The number whose binary digits, least significant first, are the values of the row. -/
+def toNat (r : Row n) : ℕ := ofBits (List.ofFn r)
+
+theorem testBit_toNat (r : Row n) (j : ℕ) :
+    r.toNat.testBit j = if h : j < n then r ⟨j, h⟩ else false := by
+  rw [toNat, testBit_ofBits]
+  split_ifs with h <;> simp [h]
+
+theorem toNat_lt (r : Row n) : r.toNat < 2 ^ n := by
+  simpa [toNat] using ofBits_lt (List.ofFn r)
+
+@[simp]
+theorem ofNat_toNat (r : Row n) : ofNat n r.toNat = r :=
+  funext fun i ↦ by simp [ofNat, testBit_toNat]
+
+theorem toNat_ofNat {s : ℕ} (hs : s < 2 ^ n) : (ofNat n s).toNat = s :=
+  Nat.eq_of_testBit_eq fun j ↦ by
+    rw [testBit_toNat]
+    split_ifs with h
+    · rfl
+    · exact (Nat.testBit_lt_two_pow
+        (hs.trans_le (Nat.pow_le_pow_right Nat.two_pos (not_lt.1 h)))).symm
+
+theorem toNat_injective : Function.Injective (toNat (n := n)) := fun r s h ↦ by
+  rw [← ofNat_toNat r, h, ofNat_toNat]
+
+theorem toNat_inf (r s : Row n) : (r ⊓ s).toNat = r.toNat &&& s.toNat :=
+  Nat.eq_of_testBit_eq fun j ↦ by
+    simp only [testBit_toNat, Nat.testBit_and, Pi.inf_apply]
+    split_ifs <;> rfl
+
+/-- `r ≤ t`, read on the numbers of the rows: the bits of `s` are among those of `t`. -/
+theorem leB_ofNat {s : ℕ} (hs : s < 2 ^ n) (t : Row n) :
+    (ofNat n s).leB t = (s &&& t.toNat == s) := by
+  rw [Bool.eq_iff_iff, leB_eq_true, beq_iff_eq]
+  constructor
+  · intro h
+    refine Nat.eq_of_testBit_eq fun j ↦ ?_
+    rw [Nat.testBit_and, testBit_toNat]
+    split_ifs with hj
+    · cases hsj : s.testBit j
+      · rfl
+      · simpa using h ⟨j, hj⟩ hsj
+    · simp [Nat.testBit_lt_two_pow (hs.trans_le (Nat.pow_le_pow_right Nat.two_pos (not_lt.1 hj)))]
+  · intro h i hi
+    have := congrArg (Nat.testBit · i) h
+    simp only [Nat.testBit_and, testBit_toNat, i.isLt, dite_true] at this
+    simp only [ofNat] at hi
+    simpa [hi] using this
+
+end Row
+
+/-! ### Sets of rows as bit masks
+
+A set of rows over `n` properties is held as a number below `2 ^ 2 ^ n`, the bit `s` of which
+is set when the row `Row.ofNat n s` is in the set. Kernel evaluation computes the set of the rows
+that satisfy every clause of a slice with a few operations on such numbers, much faster than it
+checks the clauses row by row. -/
+
+namespace Row
+
+/-- The set of every row over `n` properties. -/
+def bitsUniv (n : ℕ) : ℕ := 2 ^ 2 ^ n - 1
+
+theorem testBit_bitsUniv (n s : ℕ) : (bitsUniv n).testBit s = decide (s < 2 ^ n) :=
+  Nat.testBit_two_pow_sub_one _ _
+
+/-- The set of the rows over `n` properties whose value at the property `i` is true. -/
+def bitsTrue : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | n + 1, i => if i = n then bitsUniv n <<< 2 ^ n else bitsTrue n i ||| bitsTrue n i <<< 2 ^ n
+
+theorem testBit_bitsTrue {n i : ℕ} (hi : i < n) (s : ℕ) :
+    (bitsTrue n i).testBit s = (decide (s < 2 ^ n) && s.testBit i) := by
+  induction n generalizing s with
+  | zero => exact absurd hi (Nat.not_lt_zero i)
+  | succ n ih =>
+    rw [bitsTrue]
+    split_ifs with h
+    · subst h
+      rw [Nat.testBit_shiftLeft, testBit_bitsUniv]
+      by_cases hs : 2 ^ i ≤ s
+      · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hs
+        by_cases ht : t < 2 ^ i
+        · have : 2 ^ i + t < 2 ^ i * 2 := by omega
+          simp [ht, Nat.pow_succ, Nat.testBit_two_pow_add_eq, Nat.testBit_lt_two_pow ht, this]
+        · have : ¬2 ^ i + t < 2 ^ i * 2 := by omega
+          simp [Nat.pow_succ, ht, this]
+      · have hs' : s < 2 ^ i := not_le.1 hs
+        simp [hs, Nat.testBit_lt_two_pow hs']
+    · have hi' : i < n := lt_of_le_of_ne (Nat.lt_succ_iff.1 hi) h
+      rw [Nat.testBit_or, Nat.testBit_shiftLeft, ih hi', ih hi']
+      by_cases hs : 2 ^ n ≤ s
+      · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hs
+        have : 2 ^ n + t < 2 ^ n * 2 ↔ t < 2 ^ n := by omega
+        simp [Nat.testBit_two_pow_add_gt hi', Nat.pow_succ, this]
+      · have hs' : s < 2 ^ n := not_le.1 hs
+        have : s < 2 ^ n * 2 := by omega
+        simp [hs, hs', Nat.pow_succ, this]
+
+/-- The set of the rows that have every property of the list `l`. -/
+def bitsAll (l : List (Fin n)) : ℕ :=
+  l.foldr (fun (i : Fin n) acc ↦ acc &&& bitsTrue n i) (bitsUniv n)
+
+theorem testBit_bitsAll (l : List (Fin n)) (s : ℕ) :
+    (bitsAll l).testBit s = (decide (s < 2 ^ n) && l.all (ofNat n s)) := by
+  induction l with
+  | nil => simp [bitsAll, testBit_bitsUniv]
+  | cons i l ih =>
+    simp only [bitsAll, List.foldr_cons] at ih ⊢
+    rw [Nat.testBit_and, ih, testBit_bitsTrue i.isLt, List.all_cons, ofNat]
+    cases decide (s < 2 ^ n) <;> simp [Bool.and_comm]
+
+/-- The set of the rows that have the values `cells` (pairs of a property and its value). -/
+def bitsCells (cells : List (Fin n × Bool)) : ℕ :=
+  cells.foldr (fun l acc ↦ acc &&& if l.2 then bitsTrue n l.1 else bitsUniv n ^^^ bitsTrue n l.1)
+    (bitsUniv n)
+
+theorem testBit_bitsCells (cells : List (Fin n × Bool)) (s : ℕ) :
+    (bitsCells cells).testBit s =
+      (decide (s < 2 ^ n) && decide (∀ l ∈ cells, ofNat n s l.1 = l.2)) := by
+  induction cells with
+  | nil => simp [bitsCells, testBit_bitsUniv]
+  | cons l cells ih =>
+    simp only [bitsCells, List.foldr_cons] at ih ⊢
+    rw [Nat.testBit_and, ih]
+    obtain ⟨i, b⟩ := l
+    cases hs : decide (s < 2 ^ n)
+    · simp
+    · cases b <;>
+        simp [testBit_bitsTrue i.isLt, Nat.testBit_xor, testBit_bitsUniv, hs, ofNat,
+          Bool.and_comm]
+
+end Row
+
+/-- The set of the rows that satisfy the clause. -/
+def Clause.bits (c : Clause n) : ℕ :=
+  (Row.bitsUniv n ^^^ Row.bitsAll c.hyps) ||| c.concl.elim 0 fun j ↦ Row.bitsTrue n j
+
+theorem Clause.testBit_bits (c : Clause n) (s : ℕ) :
+    c.bits.testBit s = (decide (s < 2 ^ n) && c.eval (Row.ofNat n s)) := by
+  rw [bits, Nat.testBit_or, Nat.testBit_xor, Row.testBit_bitsUniv, Row.testBit_bitsAll, eval]
+  rcases c with ⟨hyps, _ | j⟩
+  · cases decide (s < 2 ^ n) <;> simp
+  · cases hs : decide (s < 2 ^ n) <;>
+      simp [Row.testBit_bitsTrue j.isLt, hs, Row.ofNat]
+
+/-- `Expr.row` on the numbers of the rows: a node has the bitwise and of its arguments'
+numbers. -/
+def Expr.rowNat {ι : Type} (R : ι → ℕ) : Expr ι → ℕ
+  | .base i => R i
+  | .node e f => rowNat R e &&& rowNat R f
+
+theorem Expr.toNat_row {ι : Type} (R : ι → Row n) :
+    ∀ e : Expr ι, (e.row R).toNat = e.rowNat fun i ↦ (R i).toNat
+  | .base _ => rfl
+  | .node e f => by rw [row, Row.toNat_inf, toNat_row R e, toNat_row R f, rowNat]
 
 /-- The combinatorial data of a slice with `n` properties and `m` base spaces. -/
 structure SliceData (n m : ℕ) : Type where
@@ -268,6 +441,23 @@ variable (D : SliceData n m)
 def Consistent (r : Row n) : Prop := ∀ c ∈ D.clauses, c.eval r = true
 
 instance (r : Row n) : Decidable (D.Consistent r) := inferInstanceAs (Decidable (∀ _ ∈ _, _))
+
+/-- The set of the consistent rows, as a bit mask (see `Row.bitsUniv`). -/
+def consistentBits : ℕ := D.clauses.foldr (fun c acc ↦ acc &&& c.bits) (Row.bitsUniv n)
+
+theorem testBit_consistentBits (s : ℕ) :
+    D.consistentBits.testBit s = (decide (s < 2 ^ n) && decide (D.Consistent (Row.ofNat n s))) := by
+  have key : ∀ l : List (Clause n), (l.foldr (fun c acc ↦ acc &&& c.bits)
+      (Row.bitsUniv n)).testBit s = true ↔ s < 2 ^ n ∧ ∀ c ∈ l, c.eval (Row.ofNat n s) = true := by
+    intro l
+    induction l with
+    | nil => simp [Row.testBit_bitsUniv]
+    | cons c cs ih =>
+      rw [List.foldr_cons, Nat.testBit_and, Bool.and_eq_true, ih, Clause.testBit_bits]
+      simp only [Bool.and_eq_true, decide_eq_true_eq, List.forall_mem_cons]
+      tauto
+  rw [Bool.eq_iff_iff, consistentBits, key, Bool.and_eq_true, decide_eq_true_eq,
+    decide_eq_true_eq, Consistent]
 
 /-- Every clause of the slice is a theorem about spaces in `Type u`. -/
 def Valid (P : Fin n → SpaceProperty.{u}) : Prop := ∀ c ∈ D.clauses, c.Valid P
@@ -300,16 +490,53 @@ def solve (r : Row n) : Outcome n m :=
 expression, which is the meet of the base rows above it (or the top row). -/
 def Covers : Prop := ∀ r : Row n, D.Consistent r → (D.witnessExpr r).row D.baseRow = r
 
-/-- A boolean check of `D.Covers`, by enumerating every row. -/
+/-- `D.above` on the row of the binary digits of `s`, with the base rows compared as numbers. -/
+def aboveNat (s : ℕ) : List (Fin m) :=
+  (List.finRange m).filter fun b ↦ b != D.top && s &&& (D.baseRow b).toNat == s
+
+/-- `D.witnessExpr` on the row of the binary digits of `s`, through `D.aboveNat`. -/
+def witnessExprNat (s : ℕ) : Expr (Fin m) :=
+  if (List.finRange n).all (Row.ofNat n s) then .base D.top
+  else match D.aboveNat s with
+    | [] => .base D.top
+    | b :: bs => .nodeList b bs
+
+theorem witnessExprNat_eq {s : ℕ} (hs : s < 2 ^ n) :
+    D.witnessExprNat s = D.witnessExpr (Row.ofNat n s) := by
+  have : D.aboveNat s = D.above (Row.ofNat n s) := by
+    simp only [aboveNat, above, Row.leB_ofNat hs]
+  rw [witnessExprNat, witnessExpr, this]
+
+/-- Whether the row of the witness expression of `Row.ofNat n s` is that row, computed on the
+numbers of the rows. -/
+def witnessCoversNat (s : ℕ) : Bool :=
+  (D.witnessExprNat s).rowNat (fun b ↦ (D.baseRow b).toNat) == s
+
+theorem witnessCoversNat_eq_true_iff {s : ℕ} (hs : s < 2 ^ n) :
+    D.witnessCoversNat s = true ↔
+      (D.witnessExpr (Row.ofNat n s)).row D.baseRow = Row.ofNat n s := by
+  rw [witnessCoversNat, witnessExprNat_eq D hs, ← Expr.toNat_row, beq_iff_eq,
+    ← Row.toNat_injective.eq_iff, Row.toNat_ofNat hs]
+
+/-- A boolean check of `D.Covers`, by enumerating every row. Rows are enumerated as the numbers
+below `2 ^ n` (`Row.ofNat`); the consistent ones are read off `D.consistentBits`, and their
+witness expressions are checked on the numbers of the base rows, so that kernel evaluation is
+fast. -/
 def coversB : Bool :=
-  (Row.all n).all fun r ↦ !decide (D.Consistent r) ||
-    ((D.witnessExpr r).row D.baseRow).toList == r.toList
+  allBelowNat (2 ^ n) fun s ↦ !D.consistentBits.testBit s || D.witnessCoversNat s
 
 theorem coversB_eq_true_iff : D.coversB = true ↔ D.Covers := by
-  simp only [coversB, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true,
-    decide_eq_false_iff_not, beq_iff_eq, Row.toList_inj, Covers]
-  exact ⟨fun h r hr ↦ (h r (Row.mem_all r)).resolve_left (not_not.2 hr),
-    fun h r _ ↦ or_iff_not_imp_left.2 fun hr ↦ h r (not_not.1 hr)⟩
+  simp only [coversB, allBelowNat_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true,
+    testBit_consistentBits, Covers]
+  constructor
+  · intro h r hr
+    obtain ⟨s, hs, rfl⟩ := Row.exists_lt_ofNat_eq r
+    refine (h s hs).elim (fun h' ↦ ?_) (witnessCoversNat_eq_true_iff D hs).1
+    simp [hs, hr] at h'
+  · intro h s hs
+    by_cases hr : D.Consistent (Row.ofNat n s)
+    · exact .inr ((witnessCoversNat_eq_true_iff D hs).2 (h _ hr))
+    · simp [hr]
 
 instance : Decidable D.Covers := decidable_of_iff _ D.coversB_eq_true_iff
 
@@ -498,43 +725,36 @@ def Determines (cells : List (Fin n × Bool)) (r : Row n) : Prop :=
   ∀ s : Row n, D.Consistent s → (∀ l ∈ cells, s l.1 = l.2) → s = r
 
 variable (D) in
-/-- A boolean check of `D.Determines cells r`, by enumerating every row. Rows are enumerated as
-the numbers below `2 ^ n`, read as bit masks (`Row.ofNat`), and the values `cells` and the
-hypotheses of each clause are checked against masks, so that kernel evaluation is fast. -/
+/-- A boolean check of `D.Determines cells r`. The consistent rows with the values `cells` are
+computed as a set of rows held as a bit mask (`D.consistentBits`, `Row.bitsCells`), which must
+have no element other than `r`, so that kernel evaluation is fast. -/
 def determinesB (cells : List (Fin n × Bool)) (r : Row n) : Bool :=
-  let pos := Row.mask ((cells.filter (·.2)).map (·.1))
-  let neg := Row.mask ((cells.filter (!·.2)).map (·.1))
-  allBelowNat (2 ^ n) fun s ↦
-    !(s &&& pos == pos && s &&& neg == 0 && D.clauses.all (·.evalNat s)) ||
-      (List.finRange n).all fun i ↦ s.testBit i == r i
+  D.consistentBits &&& Row.bitsCells cells ||| 1 <<< r.toNat == 1 <<< r.toNat
 
 theorem determinesB_eq_true_iff {cells : List (Fin n × Bool)} {r : Row n} :
     D.determinesB cells r = true ↔ D.Determines cells r := by
-  have key (s : ℕ) : (s &&& Row.mask ((cells.filter (·.2)).map (·.1)) ==
-      Row.mask ((cells.filter (·.2)).map (·.1)) &&
-      s &&& Row.mask ((cells.filter (!·.2)).map (·.1)) == 0 &&
-      D.clauses.all (·.evalNat s)) = true ↔
-      D.Consistent (Row.ofNat n s) ∧ ∀ l ∈ cells, Row.ofNat n s l.1 = l.2 := by
-    simp only [Bool.and_eq_true, beq_iff_eq, Row.and_mask_eq_mask_iff,
-      Row.and_mask_eq_zero_iff, List.all_eq_true, Clause.evalNat_eq, List.forall_mem_map,
-      List.mem_filter, and_imp]
-    rw [and_comm]
-    refine and_congr Iff.rfl ⟨fun ⟨hp, hn⟩ ⟨i, b⟩ hl ↦ ?_, fun h ↦ ⟨fun l hl hb ↦ ?_,
-      fun l hl hb ↦ ?_⟩⟩
-    · cases b
-      · exact hn _ hl rfl
-      · exact hp _ hl rfl
-    · simpa [hb, Row.ofNat] using h l hl
-    · simpa [Row.ofNat] using (h l hl).trans (by simpa using hb)
-  have imp (a b : Bool) : (!a || b) = true ↔ (a = true → b = true) := by
-    cases a <;> cases b <;> decide
-  simp only [determinesB, allBelowNat_eq_true, imp, key]
+  have key (s : ℕ) : (D.consistentBits &&& Row.bitsCells cells).testBit s = true ↔
+      s < 2 ^ n ∧ D.Consistent (Row.ofNat n s) ∧ ∀ l ∈ cells, Row.ofNat n s l.1 = l.2 := by
+    rw [Nat.testBit_and, testBit_consistentBits, Row.testBit_bitsCells]
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    tauto
+  rw [determinesB, beq_iff_eq]
   constructor
   · intro h t ht hl
-    obtain ⟨s, hs, rfl⟩ := Row.exists_lt_ofNat_eq t
-    simpa [List.all_eq_true, funext_iff, Row.ofNat] using h s hs ⟨ht, hl⟩
-  · intro h s _ hs
-    simpa [List.all_eq_true, funext_iff, Row.ofNat] using h _ hs.1 hs.2
+    have := congrArg (Nat.testBit · t.toNat) h
+    simp only [Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow] at this
+    by_contra hne
+    have hb := (key t.toNat).2 ⟨t.toNat_lt, by simpa using ht, by simpa using hl⟩
+    simp only [hb, Bool.true_or, Bool.true_eq, decide_eq_true_eq] at this
+    exact hne (Row.toNat_injective this.symm)
+  · intro h
+    refine Nat.eq_of_testBit_eq fun j ↦ ?_
+    rw [Nat.testBit_or]
+    cases hj : (D.consistentBits &&& Row.bitsCells cells).testBit j
+    · rfl
+    · obtain ⟨hs, hc, hl⟩ := (key j).1 hj
+      rw [← Row.toNat_ofNat hs, h _ hc hl]
+      simp
 
 instance (cells : List (Fin n × Bool)) (r : Row n) : Decidable (D.Determines cells r) :=
   decidable_of_iff _ determinesB_eq_true_iff

@@ -202,13 +202,42 @@ def test_rule_without_binders_leaves_schema_propositions_to_unification():
 @pytest.mark.parametrize("source", [
     # An unrecognised tactic keeps the tactic proof.
     "theorem fact4 : T2Space (A) := by\n  first\n  | infer_instance\n  |\n    exact fact3",
-    # Axiom hypotheses are outside the recognised vocabulary.
-    RULE_FACT.replace("    let X : Type _ := A\n", "    let X : Type _ := A\n    let a1 : CH := h9\n"),
-    # Declarations with binders are left alone.
+    # An axiom bound to anything but an axiom hypothesis or a named step is not recognised.
+    RULE_FACT.replace("    let X : Type _ := A\n", "    let X : Type _ := A\n    let a1 : CH := ch_proof\n"),
+    # Declarations with binders other than the expected axiom context are left alone.
     RULE_FACT.replace("theorem fact2 :", "theorem fact2 (branchAxiom1 : CH) :"),
 ])
 def test_unrecognised_facts_keep_their_tactic_proofs(source):
     assert module._term_mode(source) == source
+
+
+def test_conditional_facts_become_terms_with_their_axiom_context():
+    """The engine's conditional facts: axioms are substituted, `tauto` steps are kept."""
+    from topology_by_example.construction_lean import term_mode_declaration
+
+    source = """theorem fact2 (branchAxiom1 : CH) : P (A) := by
+  have h3 : ¬SH := by
+    classical
+    tauto
+  have h4 : (Q (A)) → (P (A)) := by
+    clear * - branchAxiom1 h3
+    let a1 : CH := branchAxiom1
+    let a2 : ¬SH := h3
+    let X : Type _ := A
+    intro h1
+    exact («conditional_rule.r» (a1 := a1) (a2 := a2) (X := X) (h1 := h1) : P (A))
+  have h2 : P (A) := propLogic0 (P (A)) (Q (A)) h4 (fact1 branchAxiom1)
+  exact h2"""
+    assert term_mode_declaration(source, " (branchAxiom1 : CH)") == (
+        "theorem fact2 (branchAxiom1 : CH) : P (A) :=\n"
+        "  have h3 : ¬SH := by\n"
+        "    classical\n"
+        "    tauto\n"
+        "  propLogic0 (P (A)) (Q (A)) (fun h1 ↦ («conditional_rule.r» (a1 := branchAxiom1) "
+        "(a2 := h3) (X := (A)) (h1 := h1) : P (A))) (fact1 branchAxiom1)"
+    )
+    # Without the matching axiom context the declaration is left alone.
+    assert term_mode_declaration(source) == source
 
 
 def test_family_values_keep_their_tactic_blocks_as_terms():

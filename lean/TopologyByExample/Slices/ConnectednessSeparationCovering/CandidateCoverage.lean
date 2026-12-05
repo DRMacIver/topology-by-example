@@ -175,6 +175,7 @@ set_option linter.overlappingInstances false
 set_option linter.concreteInstances false
 set_option linter.unusedDecidableInType false
 set_option linter.unusedFintypeInType false
+set_option linter.style.whitespace false
 open TopologyByExample.Slices TopologyByExample.Slices.Sparse
 set_option maxRecDepth 20000
 set_option maxErrors 1

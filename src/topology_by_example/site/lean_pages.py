@@ -37,6 +37,7 @@ Registration is supplied by the site's sparse manifests, never inferred from sou
 
 from __future__ import annotations
 
+import dataclasses
 import html
 import re
 from dataclasses import dataclass, field
@@ -110,6 +111,14 @@ class Module:
     certificate_mode: bool = False
     endpoint_names: frozenset[str] = frozenset()
     raw_source: bytes | None = field(default=None, repr=False)
+    #: for a large generated module presented compactly (:func:`compact_module`): the anchors of
+    #: the declarations whose statements are shown (those the site links to)
+    endpoint_anchors: frozenset[str] = frozenset()
+    compact: bool = False  # presented by compact_module
+
+    def is_endpoint(self, d: Decl) -> bool:
+        """Is the declaration's statement shown on a certificate-mode page?"""
+        return d.name in self.endpoint_names or d.anchor in self.endpoint_anchors
 
     @property
     def decls(self) -> list[Decl]:
@@ -128,7 +137,7 @@ class Module:
     @property
     def endpoints(self) -> list[Decl]:
         """Registered endpoint declarations, in source order."""
-        return [d for d in self.decls if d.name in self.endpoint_names]
+        return [d for d in self.decls if self.is_endpoint(d)]
 
     @property
     def title(self) -> str:
@@ -599,6 +608,30 @@ def load_library(lean_dir: Path, repo_root: Path, *,
     if missing:
         raise ValueError("registered certificate modules not found: " + ", ".join(sorted(missing)))
     return sorted(out, key=lambda m: m.name)
+
+
+#: the generated check modules (``lean/TopologyByExample/Generated/``: the content check, the study
+#: checks and their conditional shards), which get compact pages unless the build asks for full
+#: pages (``SiteConfig.full_lean_pages``)
+COMPACT_PREFIX = f"{LIBRARY}.Generated."
+
+
+def compact_module(module: Module, anchors: Collection[str], raw: bytes) -> None:
+    """Present a generated check module compactly: its docstrings, the declarations at ``anchors``
+    (those the site links to) as on a full page (statement, and proof or definition collapsed), an
+    index of every declaration (each keeps its anchor), and the exact source as a download."""
+    items = []
+    for item in module.items:
+        if item.kind == "context":
+            continue
+        if item.decl is not None and item.decl.anchor not in anchors:
+            item.decl = dataclasses.replace(item.decl, statement="", proof=None, doc=None)
+        items.append(item)
+    module.items = items
+    module.certificate_mode = True
+    module.compact = True
+    module.endpoint_anchors = frozenset(anchors)
+    module.raw_source = raw
 
 
 def write_certificate_sources(modules: Collection[Module], out: Path) -> list[Path]:

@@ -356,6 +356,18 @@ David R. MacIver, who reviews it and is responsible for it.
 -- Generated lines are not wrapped, and the per-row tables are long.
 set_option linter.style.longLine false
 set_option linter.longDeclaration false
+-- Per-command style linters for hand-written source are a large share of this module's cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
+set_option linter.style.whitespace false
 
 @[expose] public section
 
@@ -554,8 +566,9 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList := by
-  decide +kernel
+example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList :=
+  -- Compared through the numbers of the rows, which kernel evaluation computes faster.
+  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)
 -- The Lean algorithm agrees with the Python one on every row.
 example : s2Table.all (fun e ↦ TopologyByExample.Slices.S2.data.solve e.1 == e.2) = true := by
   decide +kernel
@@ -7892,8 +7905,9 @@ def s6Table : List (Row 10 × Outcome 10 13) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s6Table.map (·.1.toList) = (Row.all 10).map Row.toList := by
-  decide +kernel
+example : s6Table.map (·.1.toList) = (Row.all 10).map Row.toList :=
+  -- Compared through the numbers of the rows, which kernel evaluation computes faster.
+  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)
 -- The Lean algorithm agrees with the Python one on every row.
 example : s6Table.all (fun e ↦ TopologyByExample.Slices.S6.data.solve e.1 == e.2) = true := by
   decide +kernel
@@ -10083,6 +10097,8 @@ def s3Table : List OutcomeCode := [
 -- (`Row.all` lists the rows in Python's order, as the table of a study without open rows checks).
 example : (Row.all 11).map (fun r ↦ (TopologyByExample.Slices.S3.data.solveExcept TopologyByExample.Slices.S3.openRows r).code TopologyByExample.Slices.S3.data) =
     s3Table := by
+  -- Rows as the binary digits of numbers, which kernel evaluation handles faster.
+  rw [SliceData.map_code_solveExcept_all]
   decide +kernel
 
 /-! ### The algorithm's correctness and completeness theorems -/
@@ -12309,6 +12325,8 @@ def s5Table : List OutcomeCode := [
 -- (`Row.all` lists the rows in Python's order, as the table of a study without open rows checks).
 example : (Row.all 11).map (fun r ↦ (TopologyByExample.Slices.S5.data.solveExcept TopologyByExample.Slices.S5.openRows r).code TopologyByExample.Slices.S5.data) =
     s5Table := by
+  -- Rows as the binary digits of numbers, which kernel evaluation handles faster.
+  rw [SliceData.map_code_solveExcept_all]
   decide +kernel
 
 /-! ### The algorithm's correctness and completeness theorems -/
@@ -12496,8 +12514,9 @@ def s1Table : List (Row 6 × Outcome 6 8) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s1Table.map (·.1.toList) = (Row.all 6).map Row.toList := by
-  decide +kernel
+example : s1Table.map (·.1.toList) = (Row.all 6).map Row.toList :=
+  -- Compared through the numbers of the rows, which kernel evaluation computes faster.
+  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)
 -- The Lean algorithm agrees with the Python one on every row.
 example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by
   decide +kernel
@@ -13110,8 +13129,9 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s4Table.map (·.1.toList) = (Row.all 9).map Row.toList := by
-  decide +kernel
+example : s4Table.map (·.1.toList) = (Row.all 9).map Row.toList :=
+  -- Compared through the numbers of the rows, which kernel evaluation computes faster.
+  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)
 -- The Lean algorithm agrees with the Python one on every row.
 example : s4Table.all (fun e ↦ TopologyByExample.Slices.S4.data.solve e.1 == e.2) = true := by
   decide +kernel

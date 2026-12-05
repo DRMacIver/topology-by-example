@@ -187,6 +187,18 @@ working under the direction of David R. MacIver, who reviews it and is responsib
 set_option linter.style.longLine false
 -- Exhaustive finite tables and case proofs can exceed the hand-written declaration limit.
 set_option linter.longDeclaration false
+-- Per-command style linters for hand-written source are a large share of these modules' cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
+set_option linter.style.whitespace false
 open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
 @[expose] public section

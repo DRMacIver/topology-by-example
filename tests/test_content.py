@@ -623,9 +623,10 @@ def test_render_slices(toy):
     assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
     assert text.count("    (![") == 8
     assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
-    # both checks of the full table go through the kernel (the elaborator's `decide` exceeds the
-    # recursion limit on a 512-row table)
-    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList := by\n  decide +kernel" in text
+    # both checks of the full table are emitted, and go through the kernel (the elaborator's `decide`
+    # exceeds the recursion limit on a 512-row table)
+    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList :=" in text
+    assert text.count("decide +kernel") == 2
     assert ("example : toyTable.all (fun e ↦ TopologyByExample.Slices.Toy.data.solve e.1 == e.2) = true := by\n"
             "  decide +kernel") in text
 
@@ -1337,7 +1338,8 @@ def test_render_slice_with_open_rows(copy):
     assert "    .witness [0] -- 111: witness" in text
     assert "    .witness [1, 2], -- 010: witness" in text
     assert (f"example : (Row.all 3).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =\n"
-            "    toyTable := by\n  decide +kernel") in text
+            "    toyTable := by") in text
+    assert "decide +kernel" in text
     assert f"({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=" in text
     assert "  ⟨_, fun r ↦ Toy.correct (r := r)⟩" in text
     assert f"example : ∀ r : Row 3, r ∉ {ns}.openRows →" in text

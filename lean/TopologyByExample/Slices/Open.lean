@@ -58,9 +58,13 @@ every row and complete on every row outside `O`.
 
 ## Performance
 
-For a slice with eleven properties (2048 rows), seventeen clauses and eighteen base rows, `by
-decide` proves `CoversExcept` in a few seconds, with no reformulation; see the timings in the
-project's notes.
+The boolean checks enumerate the rows as the binary digits of the numbers below `2 ^ n`
+(`Row.ofNat`) and read the consistent ones off a set of rows held as a bit mask
+(`SliceData.consistentBits`), so that for a slice with eleven properties (2048 rows) kernel
+evaluation proves `CoversExcept`, `ConsistentExtensions` or a count of consistent rows
+(`SliceData.length_filter_consistent`) in well under a second. `Row.all_eq_map_ofNat` and
+`SliceData.map_code_solveExcept_all` bring the same representation to checks over
+`Row.all n`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -120,7 +124,86 @@ theorem card_filter_eq_length (p : Row n → Prop) [DecidablePred p] :
     simp [mem_all]
   rw [this, List.toFinset_card_of_nodup ((nodup_all n).filter _)]
 
+/-- The number of rows with a property, counted over the numbers below `2 ^ n`, read as bit masks
+(`Row.ofNat`): kernel evaluation computes the right-hand side much faster than the left. -/
+theorem length_filter_all (p : Row n → Bool) :
+    ((all n).filter p).length = countBelowNat (2 ^ n) fun s ↦ p (ofNat n s) := by
+  have h := card_filter_eq_length fun r ↦ p r = true
+  simp only [Bool.decide_eq_true] at h
+  rw [← h, countBelowNat_eq_card]
+  symm
+  refine Finset.card_bij (fun s _ ↦ ofNat n s) (fun s hs ↦ ?_) (fun s hs t ht hst ↦ ?_)
+    (fun r hr ↦ ?_)
+  · simpa using (Finset.mem_filter.1 hs).2
+  · rw [← toNat_ofNat (Finset.mem_range.1 (Finset.mem_filter.1 hs).1),
+      ← toNat_ofNat (Finset.mem_range.1 (Finset.mem_filter.1 ht).1), hst]
+  · exact ⟨r.toNat, by simpa using ⟨r.toNat_lt, (Finset.mem_filter.1 hr).2⟩, ofNat_toNat r⟩
+
+/-- `Fin.cons` of a value and the row of the binary digits of `s` is the row of the binary
+digits of `Nat.bit b s`. -/
+theorem cons_ofNat (b : Bool) (s : ℕ) :
+    (Fin.cons b (ofNat n s) : Row (n + 1)) = ofNat (n + 1) (Nat.bit b s) := by
+  funext i
+  refine Fin.cases ?_ (fun j ↦ ?_) i
+  · simp [ofNat]
+  · simp [ofNat, Nat.testBit_bit_succ]
+
+/-- The numbers below `2 * k`, listed as the pairs `2 * s`, `2 * s + 1` for `s < k`. -/
+private theorem range_two_mul (k : ℕ) :
+    List.range (2 * k) = (List.range k).flatMap fun s ↦ [Nat.bit false s, Nat.bit true s] := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [show 2 * (k + 1) = 2 * k + 1 + 1 by omega, List.range_succ, List.range_succ, ih,
+      List.range_succ, List.flatMap_append, List.append_assoc]
+    simp [Nat.bit_val]
+
+/-- `Row.all n` lists the rows of the binary digits of the numbers below `2 ^ n`, in order. -/
+theorem all_eq_map_ofNat : ∀ n, all n = (List.range (2 ^ n)).map (ofNat n)
+  | 0 => by
+    simp only [all, pow_zero, List.range_one, List.map_cons, List.map_nil, List.cons.injEq,
+      and_true]
+    exact funext fun i ↦ i.elim0
+  | n + 1 => by
+    rw [all, all_eq_map_ofNat n, pow_succ', range_two_mul, List.flatMap_map, List.map_flatMap]
+    simp [cons_ofNat]
+
+/-- A list of pairs whose first components are the rows of `Row.all n`, compared through the
+numbers of the rows. -/
+theorem map_toList_fst_eq_map_toList_all {α : Type} {l : List (Row n × α)}
+    (h : l.map (·.1.toNat) = List.range (2 ^ n)) :
+    l.map (·.1.toList) = (all n).map toList := by
+  have : l.map (·.1) = all n := by
+    rw [all_eq_map_ofNat]
+    apply List.map_injective_iff.2 toNat_injective
+    rw [List.map_map, List.map_map]
+    refine h.trans ?_
+    rw [List.map_congr_left (f := toNat ∘ ofNat n) (g := id)
+      fun s hs ↦ toNat_ofNat (List.mem_range.1 hs), List.map_id]
+  rw [← this, List.map_map]
+  rfl
+
 end Row
+
+namespace SliceData
+
+variable (D : SliceData n m)
+
+/-- The number of consistent rows, read off `D.consistentBits`. -/
+theorem length_filter_consistent :
+    ((Row.all n).filter fun r ↦ decide (D.Consistent r)).length =
+      countBelowNat (2 ^ n) D.consistentBits.testBit := by
+  rw [Row.length_filter_all]
+  exact countBelowNat_congr fun s hs ↦ by simp [testBit_consistentBits, hs]
+
+/-- The number of consistent rows that are not in `O`, read off `D.consistentBits`. -/
+theorem length_filter_consistent_not_memB (O : List (Row n)) :
+    ((Row.all n).filter fun r ↦ decide (D.Consistent r) && !Row.memB O r).length =
+      countBelowNat (2 ^ n) fun s ↦ D.consistentBits.testBit s && !Row.memB O (Row.ofNat n s) := by
+  rw [Row.length_filter_all]
+  exact countBelowNat_congr fun s hs ↦ by simp [testBit_consistentBits, hs]
+
+end SliceData
 
 /-! ### Outcomes -/
 
@@ -178,28 +261,63 @@ def solveExcept (O : List (Row n)) (r : Row n) : OpenOutcome n m :=
   | .refuted c => .refuted c
   | .witness e => if Row.memB O r then .open else .witness e
 
+/-- `D.solve` on the row of the binary digits of `s`, with clauses checked against masks and the
+witness expression computed by `D.witnessExprNat`. -/
+def solveNat (s : ℕ) : Outcome n m :=
+  match D.clauses.find? fun c ↦ !c.evalNat s with
+  | some c => .refuted c
+  | none => .witness (D.witnessExprNat s)
+
+theorem solveNat_eq {s : ℕ} (hs : s < 2 ^ n) : D.solveNat s = D.solve (Row.ofNat n s) := by
+  simp only [solveNat, solve, firstViolated, Clause.evalNat_eq, D.witnessExprNat_eq hs]
+  rfl
+
+/-- `D.solveExcept O` on the row of the binary digits of `s`, through `D.solveNat`. -/
+def solveExceptNat (O : List (Row n)) (s : ℕ) : OpenOutcome n m :=
+  match D.solveNat s with
+  | .refuted c => .refuted c
+  | .witness e => if Row.memB O (Row.ofNat n s) then .open else .witness e
+
+theorem solveExceptNat_eq {O : List (Row n)} {s : ℕ} (hs : s < 2 ^ n) :
+    D.solveExceptNat O s = D.solveExcept O (Row.ofNat n s) := by
+  rw [solveExceptNat, solveExcept, D.solveNat_eq hs]
+
+/-- The codes of the outcomes of `D.solveExcept O` on every row, computed through
+`D.solveExceptNat`: kernel evaluation computes the right-hand side much faster. -/
+theorem map_code_solveExcept_all (O : List (Row n)) :
+    (Row.all n).map (fun r ↦ (D.solveExcept O r).code D) =
+      (List.range (2 ^ n)).map fun s ↦ (D.solveExceptNat O s).code D := by
+  rw [Row.all_eq_map_ofNat, List.map_map]
+  exact List.map_congr_left fun s hs ↦ by
+    simp [D.solveExceptNat_eq (List.mem_range.1 hs)]
+
 /-- The combinatorial fact behind completeness outside `O`: every consistent row that is not set
 aside is the row of its witness expression. -/
 def CoversExcept (O : List (Row n)) : Prop :=
   ∀ r : Row n, D.Consistent r → r ∉ O → (D.witnessExpr r).row D.baseRow = r
 
-/-- A boolean check of `D.CoversExcept O`, by enumerating every row. -/
+/-- A boolean check of `D.CoversExcept O`, by enumerating every row, as `SliceData.coversB`
+does. -/
 def coversExceptB (O : List (Row n)) : Bool :=
-  (Row.all n).all fun r ↦ !decide (D.Consistent r) || Row.memB O r ||
-    ((D.witnessExpr r).row D.baseRow).toList == r.toList
+  allBelowNat (2 ^ n) fun s ↦ !D.consistentBits.testBit s || D.witnessCoversNat s ||
+    Row.memB O (Row.ofNat n s)
 
 theorem coversExceptB_eq_true_iff {O : List (Row n)} :
     D.coversExceptB O = true ↔ D.CoversExcept O := by
-  simp only [coversExceptB, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not,
-    Bool.not_true, decide_eq_false_iff_not, Row.memB_eq_true, beq_iff_eq, Row.toList_inj,
-    CoversExcept]
-  refine ⟨fun h r hr hO ↦ ?_, fun h r _ ↦ ?_⟩
-  · rcases h r (Row.mem_all r) with (h | h) | h
-    exacts [absurd hr h, absurd h hO, h]
-  · by_cases hr : D.Consistent r
-    · by_cases hO : r ∈ O
-      exacts [.inl (.inr hO), .inr (h r hr hO)]
-    · exact .inl (.inl hr)
+  simp only [coversExceptB, allBelowNat_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not,
+    Bool.not_true, testBit_consistentBits, Row.memB_eq_true, CoversExcept]
+  constructor
+  · intro h r hr hO
+    obtain ⟨s, hs, rfl⟩ := Row.exists_lt_ofNat_eq r
+    rcases h s hs with (h | h) | h
+    · simp [hs, hr] at h
+    · exact (D.witnessCoversNat_eq_true_iff hs).1 h
+    · exact absurd h hO
+  · intro h s hs
+    by_cases hr : D.Consistent (Row.ofNat n s)
+    · by_cases hO : Row.ofNat n s ∈ O
+      exacts [.inr hO, .inl (.inr ((D.witnessCoversNat_eq_true_iff hs).2 (h _ hr hO)))]
+    · exact .inl (.inl (by simp [hr]))
 
 instance (O : List (Row n)) : Decidable (D.CoversExcept O) :=
   decidable_of_iff _ D.coversExceptB_eq_true_iff
@@ -212,19 +330,37 @@ theorem coversExcept_nil_iff : D.CoversExcept [] ↔ D.Covers := by
 def ConsistentExtensions (cells : List (Fin n × Bool)) (O : List (Row n)) : Prop :=
   ∀ r : Row n, r ∈ O ↔ D.Consistent r ∧ r.Extends cells
 
-/-- A boolean check of `D.ConsistentExtensions cells O`, by enumerating every row. -/
+/-- A boolean check of `D.ConsistentExtensions cells O`: every row of `O` is consistent and
+extends `cells`, and every row that is consistent and extends `cells`, enumerated as the numbers
+below `2 ^ n` and read off a set of rows held as a bit mask (`SliceData.consistentBits`,
+`Row.bitsCells`), is in `O`. -/
 def consistentExtensionsB (cells : List (Fin n × Bool)) (O : List (Row n)) : Bool :=
-  (Row.all n).all fun r ↦ Row.memB O r == (decide (D.Consistent r) && decide (r.Extends cells))
+  O.all (fun r ↦ decide (D.Consistent r) && decide (r.Extends cells)) &&
+    allBelowNat (2 ^ n) fun s ↦
+      !(D.consistentBits &&& Row.bitsCells cells).testBit s || Row.memB O (Row.ofNat n s)
 
 theorem consistentExtensionsB_eq_true_iff {cells : List (Fin n × Bool)} {O : List (Row n)} :
     D.consistentExtensionsB cells O = true ↔ D.ConsistentExtensions cells O := by
-  simp only [consistentExtensionsB, List.all_eq_true, beq_iff_eq, ConsistentExtensions]
-  refine ⟨fun h r ↦ ?_, fun h r _ ↦ ?_⟩
-  · have := h r (Row.mem_all r)
-    rw [← Row.memB_eq_true, this]
-    simp
-  · rw [Bool.eq_iff_iff, Row.memB_eq_true, h r]
-    simp
+  have key (s : ℕ) : (D.consistentBits &&& Row.bitsCells cells).testBit s = true ↔
+      s < 2 ^ n ∧ D.Consistent (Row.ofNat n s) ∧ (Row.ofNat n s).Extends cells := by
+    rw [Nat.testBit_and, testBit_consistentBits, Row.testBit_bitsCells]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, Row.Extends]
+    tauto
+  simp only [consistentExtensionsB, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq,
+    allBelowNat_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true,
+    Row.memB_eq_true, ConsistentExtensions]
+  constructor
+  · rintro ⟨h₁, h₂⟩ r
+    refine ⟨h₁ r, fun ⟨hc, he⟩ ↦ ?_⟩
+    obtain ⟨s, hs, rfl⟩ := Row.exists_lt_ofNat_eq r
+    refine (h₂ s hs).resolve_left fun h ↦ ?_
+    simpa [h] using (key s).2 ⟨hs, hc, he⟩
+  · intro h
+    refine ⟨fun r hr ↦ (h r).1 hr, fun s hs ↦ ?_⟩
+    by_cases hb : (D.consistentBits &&& Row.bitsCells cells).testBit s = true
+    · obtain ⟨-, hc, he⟩ := (key s).1 hb
+      exact .inr ((h _).2 ⟨hc, he⟩)
+    · exact .inl (by simpa using hb)
 
 instance (cells : List (Fin n × Bool)) (O : List (Row n)) :
     Decidable (D.ConsistentExtensions cells O) :=

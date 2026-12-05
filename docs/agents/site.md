@@ -36,8 +36,35 @@ The current seventh study has 454 / 30 / 593 in these categories and ZFC bounds
 Registered sparse certificate modules use bounded Lean presentation: public
 endpoint statements, an anchor/line index for every declaration, and an exact raw
 source download. Internal certificate proofs are not syntax-highlighted into
-HTML. Ordinary modules keep the complete reading view. Browser tests query only
+HTML. Browser tests query only
 the sparse candidates plus selected outside assignments, never their Boolean cube.
+
+Ordinary modules keep the complete reading view, except (since 2026-12-05, superseding "every
+other module in full") the generated check modules, those under `lean/TopologyByExample/Generated/`
+(`lean_pages.COMPACT_PREFIX`: `ContentCheck`, `SliceCheck` and every `SliceCheckConditional*`
+module, whatever its size; registered certificates keep their own presentation). Each gets a
+compact page (`lean_pages.compact_module`): its docstrings; every declaration the site links to
+shown as on a full page (docstring, highlighted statement, proof or definition collapsed, with its
+links); an index of every declaration with its anchor and source line; and the exact source as a
+download. "Links to" (`Site._compact_lean_modules`) means a "See it in Lean" target or a recorded
+use, or a name in code or a docstring shown on any Lean page, including the declarations shown on
+compact pages themselves (taken to a fixpoint: a `SliceCheck` proof that names
+`…Covering02.conditionalWitness0` shows that witness, with its proof, on the shard's page). So
+every link to a declaration of a compact page lands on its shown statement (tested). A shard that
+nothing names shows only its docstrings and index. Measured on 2026-12-05 this took the
+published output from 292 MB to 253 MB (`ContentCheck` 9.3 → 3.2 MB, `SliceCheck` 8.4 → 2.8 MB,
+the conditional shard `…04` 7.7 → 0.76 MB, `…Core` 1.5 → 0.22 MB); `build --full-lean-pages` (`SiteConfig.full_lean_pages`) restores the full pages.
+
+**Parallel build.** `build_site(..., jobs=N)` / `site build --jobs N` renders the pages and
+parses each one for the check in N processes (`site/parallel.py`); the parent merges the pages,
+replays in page order what rendering records in the exclusions, and resolves links across pages
+(`check.check_output`, whose page count is `BuildResult.checked_pages`). Output files,
+exclusions and check results are the same for every N (tested on the fixture; `jobs=1` is the
+old in-process path). The default is `$TBX_SITE_JOBS` if set, else the CPUs, at most 12, for a
+site of at least 200 pages. Workers are forked when no other thread runs (the CLI; the Pages
+workflow), sharing the computed `Site`; otherwise (a pytest-xdist worker has execnet's reader
+thread) they are spawned and receive the `Site` pickled without its renderer and template
+environment (`Site.__getstate__`).
 
 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing

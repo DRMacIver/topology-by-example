@@ -144,6 +144,7 @@ theorem mem_normalOpenRows_of_mem_openRows {r : Row 11} (h : r ∈ openRows)
 theorem card_consistent_not_mem_nonNormalOpenRows :
     ((Row.all 11).filter fun r ↦
       decide (data.Consistent r) && !Row.memB nonNormalOpenRows r).length = 120 := by
+  rw [data.length_filter_consistent_not_memB]
   decide +kernel
 
 /-! ### Under `𝔱 = ℵ₁` -/
