@@ -16,7 +16,6 @@ from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
-from topology_by_example.site.check import check_site_and_resources
 from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
@@ -31,32 +30,17 @@ def content():
 
 
 @pytest.fixture(scope="module")
-def checked_build(tmp_path_factory):
-    """Keep the builder's real link-check result instead of scanning the same output twice, and
-    the external-resource scan of that output, made from the same parse of each page."""
-    checks = []
-    resources = []
-
-    def record_check(out):
-        problems, external = check_site_and_resources(out)
-        checks.append((out, tuple(problems)))
-        resources.append((out, tuple(external)))
-        return problems
-
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(site_build, "check_site", record_check)
-        result = build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True))
-    return result, checks, resources
-
-
-@pytest.fixture(scope="module")
-def built(checked_build):
-    return checked_build[0]
+def built(tmp_path_factory):
+    """The publishing build. The builder checks its links (failing on any problem) and, asked to,
+    scans what its pages load from the same parse of each page."""
+    return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
+                      scan_resources=True)
 
 
 @pytest.fixture(scope="module")
 def drafts_built(tmp_path_factory):
-    """One complete drafts build shared by the rendering and browser-parity checks."""
+    """A complete drafts build of the real content: every page rendered and written, and every link
+    and anchor checked (the builder fails on any problem)."""
     return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
 
 
@@ -76,16 +60,16 @@ def space_html(built, sid: str) -> str:
 
 
 @pytest.mark.integration
-def test_links_resolve(built, checked_build):
-    # The builder must actually check this output exactly once, with no problems.
-    assert checked_build[1] == [(built.out, ())]
+def test_links_resolve(built):
+    # The builder checked every page of this output (it fails on any problem).
+    assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
 
 
 @pytest.mark.integration
-def test_self_contained(built, checked_build):
+def test_self_contained(built):
     """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
     (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
-    assert checked_build[2] == [(built.out, ())]
+    assert built.external_resources == ()
 
 
 @pytest.mark.integration
@@ -219,8 +203,8 @@ def test_front_page_lists(built, content):
         page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if s.sparse is not None:
-            assert "1362 combinations have examples in ZFC" in block
-            assert "105 further combinations have conditional examples" in block
+            assert "1438 combinations have examples in ZFC" in block
+            assert "29 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
             assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
@@ -328,25 +312,25 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'researched_open', 'independent', 'coverage_verified', 'incomplete', 'realised',
     )} == {
         'n': 30, 'total': 2 ** 30, 'candidates': 1467, 'outside': 2 ** 30 - 1467,
-        'occurring': 1362, 'conditional_only': 105, 'checked_resolved': 1467,
-        'without_checked_resolution': 0, 'unresolved': 105,
+        'occurring': 1438, 'conditional_only': 29, 'checked_resolved': 1467,
+        'without_checked_resolution': 0, 'unresolved': 29,
         'researched_open': 0, 'independent': 0, 'coverage_verified': True,
-        'incomplete': False, 'realised': {'min': 1362, 'max': 1467},
+        'incomplete': False, 'realised': {'min': 1438, 'max': 1467},
     }
     assert {tuple(x['axioms']): (x['witness_patterns'], x['conditional_only'])
             for x in summary['conditional_contexts']} == {
-        ('diamond',): (78, 77), ('binary-souslin-tree',): (13, 13), ('ch',): (16, 15),
+        ('diamond',): (67, 2), ('binary-souslin-tree',): (13, 12), ('ch',): (27, 15),
     }
     page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
-    assert len(conditional) == 105 and len(unresolved) == 0
+    assert len(conditional) == 29 and len(unresolved) == 0
     assert conditional == {v.row for v in site.sparse_conditional_rows(SPARSE_STUDY)}
     assert unresolved == {v.row for v in site.sparse_unresolved_rows(SPARSE_STUDY)}
     assert not (conditional & unresolved or conditional & unconditional or unresolved & unconditional)
     assert conditional | unresolved | unconditional == set(site.c.slices[SPARSE_STUDY].sparse.candidates.values())
-    assert 'occurring in ZFC lies between 1362 and 1467' in page
+    assert 'occurring in ZFC lies between 1438 and 1467' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' not in page
 
@@ -374,7 +358,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
-    assert {m.name for m in site.lean_modules if m.certificate_mode} == set(expected)
+    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == set(expected)
     sections = {}
     for name, endpoints in expected.items():
         mod = site.lean_module[name]
@@ -795,10 +779,11 @@ def test_drafts_build(drafts_built, content):
     """A drafts build of the real content has every study and its banner. (Studies in progress are
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
     res = drafts_built
+    assert res.checked_pages == sum(1 for _ in res.out.rglob("*.html")) > 1000
     for sid in content.slices:
         assert (res.out / "studies" / f"{sid}.html").is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
-    assert "drafts-banner" in (res.out / "index.html").read_text(encoding="utf-8")
+    assert all("drafts-banner" in html for html in res.site.pages.values())
     assert res.site.front_studies[0] == "s1"
 
 
@@ -936,7 +921,7 @@ def test_grid_columns_are_grouped_by_study(built):
     assert groups[2][1] == expected
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "2", "25", "3", "3", "6", "1", "3", "3"]
+        "11", "2", "25", "3", "3", "6", "1", "4", "3"]
 
 
 @pytest.mark.integration
@@ -1009,3 +994,48 @@ def test_product_study_copy(built):
     about = html_lib.unescape(re.sub(r"<[^>]+>", "", (built.out / "about.html").read_text(encoding="utf-8")))
     assert ("built from a few basic examples as their disjoint sum (as their binary product in Connectedness and "
             "disconnectedness)") in " ".join(about.split())
+
+
+@pytest.mark.integration
+def test_generated_lean_modules_are_compact(built):
+    """The generated check modules get compact pages: every declaration the site links to, from a
+    content page or from code or a docstring shown on any Lean page, shown as on a full page
+    (statement, proof collapsed, its links), an index of every declaration (each keeping its anchor)
+    and the exact source as a download. Every link to a declaration of a compact page lands on a
+    shown declaration."""
+    import os
+
+    site = built.site
+    compact = {m.page: m for m in site.lean_modules if m.compact}
+    assert {m.name for m in compact.values()} == {
+        m.name for m in site.lean_modules if m.name.startswith(site_build.COMPACT_PREFIX)}
+    check = site.lean_module["TopologyByExample.Generated.ContentCheck"]
+    assert check.compact and check.endpoints
+    html = (built.out / check.page).read_text(encoding="utf-8")
+    assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
+    assert (built.out / check.raw_page).read_bytes() == (site.repo_root / check.path).read_bytes()
+    assert all(f'id="{d.anchor}"' in html for d in check.decls)
+    shown = {}
+    for page in compact:
+        text = (built.out / page).read_text(encoding="utf-8")
+        shown[page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', text, re.S))
+    # a shown statement keeps its proof, collapsed as on a full page, with its links
+    slice_check = site.lean_module["TopologyByExample.Generated.SliceCheck"]
+    with_proof = [d for d in slice_check.endpoints if d.proof and not site.show_body_inline(d)]
+    assert with_proof
+    for d in with_proof:
+        sec = shown[slice_check.page][d.anchor]
+        assert '<details class="lean-proof">' in sec and re.search(r'<details class="lean-proof">.*<a href=', sec, re.S)
+    # every link to a declaration of a compact page, from any page, lands on a shown declaration
+    anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
+    missed, followed = [], 0
+    for p in built.out.rglob("*.html"):
+        rel = p.relative_to(built.out).as_posix()
+        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', p.read_text(encoding="utf-8")):
+            target = os.path.normpath(os.path.join(os.path.dirname(rel), href[0])) if href[0] else rel
+            frag = unquote(href[1])
+            if target in compact and frag in anchors[target]:
+                followed += 1
+                if frag not in shown[target]:
+                    missed.append((rel, target, frag))
+    assert followed > 1000 and missed == []

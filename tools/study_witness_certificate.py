@@ -11,7 +11,6 @@ import argparse
 from dataclasses import replace
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -32,7 +31,7 @@ from topology_by_example.content_lean import (
     _lit, _expr, generated_linter_options, hand_written_modules, needed_hand_written_modules,
 )
 from topology_by_example.conditional_lean import render_logic_pool, render_rules
-from topology_by_example.construction_lean import SharedProof
+from topology_by_example.construction_lean import SharedProof, term_mode_declaration
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 
@@ -40,159 +39,9 @@ from topology_by_example.recipe_validation import validate_unconditional_recipe
 from topology_by_example.sparse_studies import register_recipe, recipe_type
 
 
-_ALIAS = re.compile(r"let ([XYZW]) : Type _ := (.+)")
-_CONDITION = re.compile(r"let (c\d+) : .+ := (h\d+)")
-_INSTANCE = re.compile(r"let : .+ := h\d+")
-_INTRO = re.compile(r"intro (h\d+(?: h\d+)*)")
-_RULE_EXACT = re.compile(r"exact \((«[^»]+»(?: \([a-zA-Z]\w* := \w+\))*) : (.+)\)")
-_TACTIC_HAVE = re.compile(r"have (h\d+) : (.+) := by")
-_HAVE = re.compile(r"have (h\d+) : (.+?) := (.+)")
-
-
-def _balanced(text):
-    depth = 0
-    for ch in text:
-        if ch in "([{⟨":
-            depth += 1
-        elif ch in ")]}⟩":
-            depth -= 1
-            if depth < 0:
-                return False
-    return depth == 0
-
-
-def _groups(text):
-    """Split a space-separated sequence of parenthesised arguments, or None."""
-    groups, depth, start = [], 0, 0
-    for i, ch in enumerate(text):
-        if ch == "(":
-            depth += 1
-        elif ch == ")":
-            depth -= 1
-            if depth == 0:
-                groups.append(text[start:i + 1])
-                start = i + 2
-    if " ".join(groups) != text or any(not g.startswith("(") for g in groups):
-        return None
-    return groups
-
-
-def _rule_term(block):
-    """The term for one tactic-mode application of a checked rule template, or None.
-
-    The block is the one `ConditionalProof` emits: it clears the context, names the
-    carriers, rebinds condition and hypothesis instances, and applies the template.
-    As a term, carriers are substituted for their names, instance rebindings are left
-    to the binders (a binder or `have` of class type is already a local instance), and
-    named conditions are passed directly.
-    """
-    aliases, conditions, binders = {}, {}, None
-    for line in block[:-1]:
-        if line.startswith("clear * -") or _INSTANCE.fullmatch(line):
-            continue
-        if m := _ALIAS.fullmatch(line):
-            aliases[m[1]] = m[2]
-        elif m := _CONDITION.fullmatch(line):
-            conditions[m[1]] = m[2]
-        elif (m := _INTRO.fullmatch(line)) and binders is None:
-            binders = m[1].split()
-        else:
-            return None
-    m = _RULE_EXACT.fullmatch(block[-1])
-    if m is None or not _balanced(m[2]):
-        return None
-    proof, conclusion = m[1], m[2]
-    for name, value in [*((v, f"({t})") for v, t in aliases.items()), *conditions.items()]:
-        proof = proof.replace(f"({name} := {name})", f"({name} := {value})")
-    if re.search(r":= (?:[XYZW]|[ac]\d+)\)", proof) or re.search(r"\b[XYZW]\b", conclusion):
-        return None
-    term = f"({proof} : {conclusion})"
-    if binders:
-        names = [h if f"({h} := {h})" in proof else "_" for h in binders]
-        term = f"fun {' '.join(names)} ↦ {term}"
-    return term
-
-
-def _term_mode(declaration):
-    """Rewrite one generated tactic-mode fact as an equivalent term, where recognised.
-
-    The statement is untouched. Anything outside the small tactic vocabulary that
-    `ConditionalProof` emits for unconditional facts is returned unchanged, so the
-    tactic proof remains the fallback. Term-mode `have` elaborates without the goal
-    bookkeeping of the tactic framework, and a rule application that feeds a single
-    propositional schema is inlined into it, where the schema's explicit propositions
-    give the binders their types.
-    """
-    head, sep, body = declaration.partition(" := by\n")
-    m = re.fullmatch(r"theorem (fact\d+) : (.+)", head)
-    if not sep or m is None:
-        return declaration
-    target = m[2]
-    statements = []
-    for line in body.split("\n"):
-        if line.startswith("  ") and not line.startswith("   "):
-            statements.append([line[2:]])
-        elif line.startswith("    ") and statements:
-            statements[-1].append(line[2:])
-        else:
-            return declaration
-    steps = []  # (name or None, rendered lines, inlinable term or None)
-    for i, (first, *rest) in enumerate(statements):
-        if m := _TACTIC_HAVE.fullmatch(first):
-            if any(not line.startswith("  ") for line in rest):
-                return declaration
-            term = _rule_term([line[2:] for line in rest])
-            if term is None or not _balanced(m[2]):
-                return declaration
-            steps.append((m[1], [f"have {m[1]} : {m[2]} := {term}"], term))
-        elif (m := _HAVE.fullmatch(first)) and _balanced(m[2]):
-            steps.append((m[1], [first, *rest], None))
-        elif _INSTANCE.fullmatch(first) and not rest:
-            steps.append((None, [first], None))
-        elif first.startswith("exact ") and i == len(statements) - 1 and not rest:
-            steps.append((None, [first.removeprefix("exact ")], None))
-        else:
-            return declaration
-    # A rule term used once, by the next step's single-line schema application, is inlined there.
-    out = []
-    for i, (name, lines, term) in enumerate(steps):
-        later = [line for _, ls, _ in steps[i + 1:] for line in ls]
-        uses = sum(len(re.findall(rf"(?<![\w.]){name}(?![\w.'])", line)) for line in later)
-        nxt = steps[i + 1][1] if i + 1 < len(steps) else []
-        m = re.fullmatch(rf"(.* := propLogic\d+ )(.*?) ?(?<![\w.]){name}((?: [\w.]+)*)", nxt[0]) \
-            if term is not None and uses == 1 and len(nxt) == 1 else None
-        if m:
-            props = _groups(m[2])
-            if props is None:
-                return declaration
-            # Without binders the ascribed rule fixes the schema's propositions by unification.
-            if not term.startswith("fun "):
-                props = ["_"] * len(props)
-            steps[i + 1] = (steps[i + 1][0], [m[1] + " ".join([*props, f"({term})"]) + m[3]], None)
-            continue
-        out.append((name, lines))
-    # `have h : target := v` followed by `h` is `v`.
-    if len(out) >= 2 and out[-1][1] == [out[-2][0]]:
-        m = _HAVE.fullmatch(out[-2][1][0])
-        if m and m[2] == target:
-            out[-2:] = [(None, [m[3], *out[-2][1][1:]])]
-    # A condition whose rebinding was dropped is used only as a local instance.
-    text = "\n".join(line for _, lines in out for line in lines)
-    for i, (name, lines) in enumerate(out):
-        if name and len(re.findall(rf"(?<![\w.]){name}(?![\w.'])", text)) == 1:
-            out[i] = (name, [lines[0].replace(f"have {name} :", f"have _{name} :", 1), *lines[1:]])
-    return f"{head} :=\n" + "\n".join("  " + line for _, lines in out for line in lines)
-
-
-class _TermProof(SharedProof):
-    """Shared witness facts, each written as a term where the tactic script is recognised."""
-
-    def prove(self, sid, pid):
-        count = len(self.declarations)
-        name = super().prove(sid, pid)
-        if len(self.declarations) > count:
-            self.declarations[-1] = _term_mode(self.declarations[-1])
-        return name
+# The term-mode rewriting of shared facts lives in the proof engine; this name is kept for
+# the tests of its output.
+_term_mode = term_mode_declaration
 
 
 def counting_declarations(witnesses, n):
@@ -453,7 +302,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
     witness_shard: dict[int, int] = {}
 
     for shard_idx in sorted(buckets):
-        prover = _TermProof(scratch, logic_pool=shared_logic_pool)
+        prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
         shard_bodies = []
         extra_space_mods: set[str] = set()
         for index, pattern, recipe, expression, sid in buckets[shard_idx]:
@@ -514,6 +363,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16):
         "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
         "-/\n"
         + GENERATED_STYLE
+        + _GENERATED_LINTERS
         + "open Set Filter Topology Cardinal\n"
         + "set_option maxRecDepth 20000\n"
         + "namespace StudyWitnessCertificate.Core\n"
