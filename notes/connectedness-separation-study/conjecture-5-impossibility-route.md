@@ -255,8 +255,9 @@ Neither branch is excluded here. Moreover, the Baire property of P has not
 been proved. Openness of the parameterized domains is insufficient. Coding
 binary continuous functions on a fixed dense sequence in T requires a
 coanalytic extension condition at every point of T. This yields a Σ¹₂ upper
-bound for disconnectedness of T∪A, and a safe Σ¹₃ upper bound for P; these
-bounds alone do not supply the Baire property in ZFC. The finite-change
+bound for disconnectedness of T∪A, and a safe Σ¹₃ upper bound for P.
+Section 18 improves the latter bound to Π¹₂ by coding component separation
+directly; neither bound supplies the Baire property in ZFC. The finite-change
 invariance itself is unconditional and does not depend on these coding claims.
 
 ## 8. A minimal closed counterexample would reduce to a widely connected one
@@ -708,6 +709,177 @@ and does not make it closed or finite. The proof therefore strengthens
 the universal intersection restriction without yet producing a dispersion
 point or settling the conjecture. It has received independent mathematical
 checks and remains informal.
+
+## 17. Two disjoint countable cores or a free ultrafilter
+
+The intersection theorem gives a further alternative. Either some
+nondegenerate connected Polish subspace of X without a dispersion point
+has two disjoint countable dispersion sets, or, after deleting at most one
+point, there is a countable dispersion set D and a free ultrafilter U on D
+with the following exact property:
+
+    (X∖D) ∪ A is totally disconnected  ⇔  A∉U,       for A⊂D.
+
+When A∈U, the restoration has a nondegenerate component without a dispersion
+point. In this alternative, the subsets of D which disperse X are exactly
+the members of U. Neither alternative is presently excluded.
+
+Start with any countable dispersion set D supplied by §2, put T=X∖D, and
+define
+
+    Y_A = T ∪ A,
+    P = {A⊂D : Y_A has a nondegenerate component without a dispersion point}.
+
+Every Y_A is Polish and has at most one nondegenerate component. The family
+P is upward closed and invariant under finite changes, as in §7. It contains
+all cofinite subsets of D and no finite subset. If A∉P, deleting at most
+one point makes Y_A totally disconnected: either it already is, or its
+unique nondegenerate component has a dispersion point.
+
+Suppose A,B∈P but I=A∩B∉P. Choose a set F of at most one point for which
+Y_I∖F is totally disconnected. Let C_A,C_B be the indicated components.
+Their finite punctures remain nondegenerate connected Polish spaces without
+dispersion points. Apply §16 to C_A∖F and C_B∖F. It supplies a countable set
+E in their intersection which disperses one of these punctured components;
+call that component C.
+There is a second countable dispersion set in C,
+
+    Q = C ∩ (D∖I).
+
+Indeed, C∖Q⊂Y_I∖F is totally disconnected. Also E⊂Y_I∖F, so E and Q are
+disjoint. This produces the first alternative.
+
+If neither A nor D∖A belongs to P, delete the at most two dispersion points
+of their possible nondegenerate components. The residual ambient space
+remains a Polish counterexample, and the residual parts of A and D∖A are
+two disjoint countable dispersion sets. Thus, unless the first alternative
+already holds, P is closed under finite intersections and contains at least
+one side of every complementary pair. Since it does not contain the empty
+set, it contains exactly one side. It is therefore a free ultrafilter.
+
+There is one remaining normalization in this ultrafilter case. All
+nondegenerate components arising from P-small restorations have the same
+dispersion point p, if any exist. For two such components, their connected
+union lies in the restoration for the union of their two small supports.
+That union of supports is still small. Its nondegenerate component has a
+dispersion point, which must also be the unique dispersion point of both
+smaller connected subspaces. Hence the point is common to the entire
+family.
+
+Delete this p if necessary. Small restorations now become totally
+disconnected, while large restorations retain nondegenerate components
+without dispersion points by finite-removal connectedness. Restrict the
+ultrafilter to the residual D and rename the resulting space and core X,D.
+This proves the displayed equivalence. Finally,
+
+    X∖A = (X∖D) ∪ (D∖A)
+
+shows that A⊂D disperses X exactly when A belongs to the ultrafilter.
+
+This normal form also controls arbitrary connected subsets, not just
+Polish ones. If C⊂X is nondegenerate and connected, then C∩D∈U: otherwise
+the restoration with support C∩D would be totally disconnected while
+containing C. Thus C contains a countable dispersion set for the entire
+ambient space. Every finite family of nondegenerate connected subsets has
+an ultrafilter-large, hence infinite, common trace on D.
+
+In particular, the normalized space contains no nondegenerate connected
+subspace with a dispersion point. If such a subspace C had dispersion
+point p, partition C∖{p} into two nonempty clopen parts H,K. Connectedness
+of C implies that H∪{p} and K∪{p} are both connected: a clopen part of
+either one missing p would be clopen in C. These two nondegenerate
+connected subsets intersect only at p, contradicting the infinite common
+trace just proved.
+
+This alternative does not justify choosing a minimal countable dispersion
+set. At a decreasing limit of dispersion sets, all earlier complements
+can be totally disconnected, leaving no nondegenerate connected subspaces
+to which §16 could be applied before the limit. Nor has the ultrafilter
+been shown to have the Baire property. The argument is a universal
+restriction on a hypothetical counterexample, not an impossibility proof.
+It remains informal.
+
+## 18. Countable transfinite certificates for component separation
+
+There is a better descriptive bound for the restoration family in §17:
+P is Π¹₂, with the Polish space and countable core allowed as parameters.
+Consequently, if P is an ultrafilter, it is Δ¹₂. This does not establish
+the Baire property in ZFC.
+
+First consider two points x,y of a Borel subspace Y of a fixed Polish
+space. They belong to different components exactly when there is a
+countable well-ordered sequence of relatively closed subsets of Y with
+the following properties:
+
+* the first set is Y and every set contains x;
+* at a successor stage, the new set is clopen in the preceding set;
+* at a limit stage, the set is the intersection of its predecessors;
+* the last set excludes y.
+
+Such a sequence cannot separate points of one connected component: that
+component remains in the chosen side at each successor and survives every
+intersection. Conversely, iterate the operation of taking the
+quasicomponent of x inside the current closed set, using intersections
+at limits. This stabilizes at a countable stage. A strict decrease removes
+a basic open set meeting the old closed set but missing the new one, and
+the same basic open set cannot witness two decreases. A countable base
+therefore rules out strict decreases through all countable ordinals.
+At stabilization the surviving set has no nontrivial clopen partition,
+so it is the connected component of x.
+
+Each quasicomponent in this process is an intersection of countably many
+clopen sets: apply Lindelöfness to the union of their complements in the
+current second-countable space. Replace that step by the successive finite
+intersections of these clopen sets, followed by their limit. The resulting
+sequence is still indexed by a countable ordinal and has precisely the
+certificate form above. No uniform bound on the ordinals for different
+pairs or domains is being asserted.
+
+The certificate has a coanalytic validity condition. Code its countable
+well-order, the ambient closed sets whose traces give the successive
+relatively closed sets, and the closed opposite sides of successor
+partitions. Well-foundedness is coanalytic. The successor partition
+equalities and limit intersection equalities are universal conditions on
+points of the fixed Polish ambient space, with Borel membership tests.
+All the remaining requirements are Borel or of the same universal form.
+Existence of a certificate is therefore Σ¹₂, and being in the same
+component is Π¹₂. This construction is uniform in the Borel family of
+restorations Y_A=T∪A and their single-point punctures.
+
+Fix an enumeration of the countable dispersion set D. Let Q(Y) mean that
+two distinct points of D∩Y lie in the same connected component of Y.
+This is a countable union of Π¹₂ conditions and hence Π¹₂. For the
+restorations one has the exact equivalence
+
+    A∈P  ⇔  Q(Y_A) and, for every x∈X, Q(Y_A∖{x}).
+
+For the forward implication, the nondegenerate component without a
+dispersion point remains connected and without a dispersion point after
+any puncture. It meets D infinitely: a finite D-trace would be a finite
+dispersion set for that component, forcing it to have a dispersion point.
+Thus the required two points of D exist after every puncture.
+
+Conversely, Q(Y_A) supplies a nondegenerate component, unique by
+biconnectedness. If that component had dispersion point p, then Y_A∖{p}
+would be totally disconnected and Q would fail there. The component must
+therefore have no dispersion point. Quantifying universally over x in
+the displayed formula preserves Π¹₂, proving the claimed bound for P.
+This argument does not require finite-trace pruning of the original core.
+
+In the ultrafilter case, complementation on D takes P to its complement.
+Since complementation is continuous, the complement of P is also Π¹₂;
+thus P is both Σ¹₂ and Π¹₂. This is a definability restriction, not a
+regularity conclusion. A free ultrafilter cannot have the Baire property:
+finite-change invariance would make it meager or comeager, whereas
+complementation exchanges it with its set-theoretic complement. Either
+possibility contradicts the Baire theorem for 2^D. Accordingly, whenever
+the restoration family has the Baire property, §17 yields a Polish
+subcandidate with two disjoint countable dispersion sets. That case
+remains unresolved.
+
+The certificate argument and the bound have received independent
+mathematical checks. They are informal; neither component incidence nor
+the assignment of a maximal component has been shown Borel.
 
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
