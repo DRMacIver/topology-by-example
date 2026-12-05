@@ -121,17 +121,52 @@ end Toy
         scoped_heartbeats('/-- Unfinished documentation.\n')
 
 
+# Per-command style linters that purely generated Lean may switch off (`GENERATED_STYLE_LINTERS`;
+# the owner approved switching off the whitespace linter in generated files on 2026-12-05).
+STYLE_LINTERS = {
+    'dupNamespace', 'unnecessarySeqFocus', 'style.docString', 'style.nameCheck',
+    'internalConstructors', 'tacticAnalysis', 'overlappingInstances', 'concreteInstances',
+    'unusedDecidableInType', 'unusedFintypeInType', 'style.whitespace',
+}
+# Generated-only exceptions: unwrapped lines and long tables, the tactic-shape linters of the
+# shards, and the interface module's documented private-module exception.
+APPROVED_LINTERS = STYLE_LINTERS | {
+    'style.longLine', 'longDeclaration', 'unusedTactic', 'unreachableTactic', 'privateModule'}
+_DISABLED = re.compile(r'^set_option (?:weak\.)?linter\.(\S+) false(?: in)?$', re.M)
+
+
+def approved_linters(name):
+    """Linters a generated file may switch off. Only `ContentCheck` (family conditions bound by
+    name) and the conditional shards (uniform axiom contexts) also switch off `unusedVariables`."""
+    if name == 'ContentCheck.lean' or name.startswith('SliceCheckConditional'):
+        return APPROVED_LINTERS | {'unusedVariables'}
+    return APPROVED_LINTERS
+
+
+def check_disabled_linters(name, source):
+    disabled = set(_DISABLED.findall(source))
+    assert disabled <= approved_linters(name), (name, disabled - approved_linters(name))
+    assert 'mathlibStandardSet' not in source, name
+
+
+def test_generated_style_linters_are_only_style_linters():
+    from topology_by_example.content_lean import GENERATED_STYLE_LINTERS
+
+    assert set(GENERATED_STYLE_LINTERS) <= STYLE_LINTERS
+
+
+def test_committed_generated_lean_switches_off_only_approved_linters():
+    lean = Path(__file__).parents[1] / 'lean/TopologyByExample'
+    files = [*lean.glob('Generated/*.lean'),
+             *lean.glob('Slices/ConnectednessSeparationCovering/*.lean')]
+    assert files
+    for path in files:
+        check_disabled_linters(path.name, path.read_text(encoding='utf-8'))
+
+
 def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
     from study_generated_lean import GENERATED_STYLE, HEARTBEATS
     from study_interface_check import render as render_interface
-    from topology_by_example.content_lean import GENERATED_STYLE_LINTERS
-
-    # The shared list of per-command style linters (the owner approved switching off the
-    # whitespace linter in generated files on 2026-12-05), the generated-only line-length
-    # exceptions, the tactic-shape linters of the witness shards and the interface module's
-    # documented private-module exception.
-    approved = {*GENERATED_STYLE_LINTERS, 'style.longLine', 'longDeclaration',
-                'unusedTactic', 'unreachableTactic', 'privateModule'}
 
     inventory = {'properties': ['alpha', 'beta', 'gamma'],
                  'rows': [{'pattern': '110', 'verified_witnesses': ['s110']}]}
@@ -142,10 +177,7 @@ def test_all_generated_resource_limits_are_scoped_and_explained(toy_content):
         assert not re.search(r'^set_option maxHeartbeats 0$', source, re.M), name
         assert source.count('set_option maxHeartbeats 0 in\n') == source.count(HEARTBEATS), name
         assert not re.search(r'^ +(?:open|namespace|set_option|def|theorem|/--)\b', source, re.M), name
-        # Only the approved style linters may be switched off; never the standard set wholesale.
-        disabled = set(re.findall(r'^set_option (?:weak\.)?linter\.(\S+) false$', source, re.M))
-        assert disabled <= approved, (name, disabled - approved)
-        assert 'mathlibStandardSet' not in source, name
+        check_disabled_linters(name, source)
         public_definition_docs(source)
 
 

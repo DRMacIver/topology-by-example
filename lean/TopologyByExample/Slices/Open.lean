@@ -148,7 +148,8 @@ theorem cons_ofNat (b : Bool) (s : ℕ) :
   · simp [ofNat]
   · simp [ofNat, Nat.testBit_bit_succ]
 
-theorem range_two_mul (k : ℕ) :
+/-- The numbers below `2 * k`, listed as the pairs `2 * s`, `2 * s + 1` for `s < k`. -/
+private theorem range_two_mul (k : ℕ) :
     List.range (2 * k) = (List.range k).flatMap fun s ↦ [Nat.bit false s, Nat.bit true s] := by
   induction k with
   | zero => rfl
