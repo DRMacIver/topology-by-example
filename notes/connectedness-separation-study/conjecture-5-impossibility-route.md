@@ -566,6 +566,77 @@ zero-dimensional. Those distinctions remain obstacles to an impossibility
 proof. The argument is informal and has received two independent
 mathematical checks.
 
+## 15. Localizing the countable core: a precise alternative
+
+Fix X,D,P in the form supplied by §14. The next localization question is
+whether a countable subset of P can be a dispersion set. There is the
+following alternative, allowing at most one further puncture in its first
+branch:
+
+* X, or X with one point outside P deleted, has a countable dispersion set
+  contained in P; or
+* X has a nondegenerate Polish biconnected subspace Y such that every
+  countable deletion from P∩Y leaves Y connected and without a dispersion
+  point.
+
+To prove this, first suppose no countable A⊂P disperses X. For each such A,
+let C_A be the unique nondegenerate component of X∖A. If C_A has dispersion
+point q, then A∪{q} disperses X: every nondegenerate connected subset of X∖A
+lies in that component. When q∈P this gives the first branch in X itself.
+When q∉P, puncture q instead. The resulting ambient space remains Polish,
+biconnected and without a dispersion point, and A⊂P disperses it.
+
+Otherwise all the C_A lack dispersion points. Set K_A=closure_X(C_A).
+These closed sets decrease when A increases. The same Lindelöf argument as
+in §2 supplies a countable A*⊂P for which K*=K_(A*) is the least K_A. For
+every countable A⊂P one has
+
+    C_A = K_A ∖ A,
+
+because C_A is closed in X∖A. Hence, with Y=C_(A*), any countable B⊂P∩Y
+satisfies
+
+    Y ∖ B = K* ∖ (A*∪B) = C_(A*∪B).
+
+This is connected and has no dispersion point, proving the second branch.
+The subspace Y is Polish because it is a component of the Polish space
+X∖A*. Its inherited countable core D∩Y need not be dense in Y. The set P∩Y
+is closed and totally disconnected and remains a dispersion set, but its
+relative perfectness and empty interior are not being inferred.
+
+In this second branch, every countable closed separator S of Y meets Y∖P
+infinitely. Delete the countable set S∩P first; the result remains connected
+and without a dispersion point. If S∖P were finite, deleting it would
+disconnect that space, contrary to finite-removal connectedness. This gives
+infinite traces in the open totally disconnected part, not a splitting or
+transversal theorem for those traces.
+
+There is also an exact limit to what a partition of P alone achieves here.
+Partition P∩Y into two Bernstein sets P_0,P_1, each meeting every nonempty
+compact perfect subset of P∩Y. This is possible since P∩Y is an uncountable
+Polish space: if it were countable, deleting it would leave a connected
+nondegenerate totally disconnected space. Put
+
+    Y_i = (Y∖P) ∪ P_i.
+
+Both Y_i are connected and lack dispersion points. Each is dense in Y:
+an open set missing Y∖P is an uncountable open Polish subspace of the
+connected space Y, and contains a compact perfect subset of P∩Y. A
+separation of Y_i would have a closed interface in Y disjoint from Y_i.
+That interface lies in P∩Y and must be countable, since an uncountable
+closed Polish set contains a compact perfect subset. The interface would
+then contradict connectedness after countable P-deletion. The same argument
+for Y_i∖{q}, inside Y∖{q}, uses connectedness after a countable P-deletion
+followed by one puncture, and proves the no-dispersion-point assertion.
+
+This does not contradict biconnectedness: the two sets share all of Y∖P.
+They are also not Polish, since their traces on the closed set P∩Y are
+non-Borel Bernstein sets. A proof must still control the common open totally
+disconnected part. Neither this localization alternative nor the Bernstein
+extension supplies the missing countable closed core or two disjoint
+connected subsets. The alternative and the extension have received
+independent mathematical checks and remain informal.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
