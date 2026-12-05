@@ -344,5 +344,18 @@ theorem, even for a Polish ambient space. These are independently reviewed
 paper proofs; no additional Lean claims or resolution of the separable
 question is asserted.
 
+The owner redirected the active separable work toward a universal impossibility
+proof on 5 December. The [impossibility-route note](conjecture-5-impossibility-route.md)
+records the equivalent finite-deletion target and independently reviewed
+countable-core reductions. One point deletion eliminates all finite traces
+of connected subsets on a dispersion set. A Cantor–Bendixson argument then
+reduces any hypothetical counterexample with a closed countable dispersion
+set to an increasing union of open co-countable totally disconnected
+subspaces. In the discrete-core case a continuous height gives a further
+alternative between high dispersion levels and nested closed connected
+subspaces with empty intersection. None of these limit alternatives has
+been excluded. This work remains informal; the separable question is still
+unresolved and the Lean inputs are unchanged.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
