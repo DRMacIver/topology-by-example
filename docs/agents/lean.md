@@ -50,8 +50,8 @@ changed its `cron` line (or created the workflow); GitHub also disables schedule
 repository after 60 days without activity.
 
 Keep the own-library cache during ordinary development and build changed module endpoints.
-A clean build and full lint belong to a completed integration batch with changed Lean
-inputs, not each lemma. Reuse the recorded clean result when sources, generated assertions,
+A full `lake build --wfail` and lint belong to a completed integration batch with changed Lean
+inputs, not each lemma. Reuse the recorded result when sources, generated assertions,
 build/lint configuration and pinned dependencies are unchanged (for example, Python-only
 or plan-only work). The [validation matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
 sets the cadence. After a targeted build, endpoint environment lint is

@@ -201,8 +201,8 @@ note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** th
 `lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned
 parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the
 mathematics of the prose** (each definition against the Lean type, each result against its declaration, every
-sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with a
-clean build and every applicable check; then **land it through a pull request, continue work and monitor CI asynchronously**.
+sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with an
+incremental `lake build --wfail`, `lake lint` and every applicable check; then **land it through a pull request, continue work and monitor CI asynchronously**.
 
 Lessons: briefs mark each claim as verified or expected, and workers check expected claims before building on
 them; descriptions say only what is proved or linked (no non-homeomorphism or "unlike X" claim without a result);
@@ -220,10 +220,10 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
-- Open a pull request for `main` at verified checkpoints: clean `lake build` and `lake lint`,
-  `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
+- Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
+  (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
   Default full pytest supplies the equivalent local content/generator/site gates; previously
-  successful clean Lean checks can be reused for identical Lean inputs as described above.
+  successful Lean checks can be reused for identical Lean inputs as described above.
 - **CI never blocks further goal work after local verification.** After opening the pull request with
   auto-merge, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
