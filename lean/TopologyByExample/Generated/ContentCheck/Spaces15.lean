@@ -68,6 +68,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -352,6 +353,9 @@ example : Cardinal.mk (ℕ → Bool) = Cardinal.continuum :=
 -- cantor-set: countable = false
 example : ¬(Countable (ℕ → Bool)) :=
     TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
+-- cantor-set: linearly-orderable = true
+example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
 -- Result cantor-set/middle-thirds: Homeomorphic to the middle-thirds set
 noncomputable example := @TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet
 assert_standard_axioms TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "87bf5b19f3bf12014d35cfb337bcc3a06f52b0038ebf1084dbf0e68592b1cebf",
+  "input_sha256": "0e013a6de27624e8323bc31a3ed6c30bbdf6ee1ff60763818e8379781d5df64a",
   "properties": [
     "t0",
     "t1",
@@ -8753,24 +8753,24 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "787c0f8cf588f2258bba12046bea0628d22315b553f1e94e24ef721e7b033500",
-    "WitnessCore.lean": "dcfa475b1f40f37e0af0cee56a2f4a02d00ea117bdd67103a9abe5905bc5dfdb",
+    "CandidateCoverage.lean": "17ea82b4aa63bc72fe02588194c832bfeb898f6fc5b36953775cc0c1eb9f0c3f",
+    "WitnessCore.lean": "5089b99c01c8afc591633ac34ae5d49615d7998f9061318f02600e69a88ba9a6",
     "WitnessShard00.lean": "254b8c773520d0d5ba4ec1d1a847af6970d6afce89982410c4e8615f4168d937",
-    "WitnessShard01.lean": "d3329813a8151a0762a9fcd9c5539fa31a8371b177ea1b1138b4c0649a1a141e",
+    "WitnessShard01.lean": "e108c4277e6a78f99511186c813c35675d4189f48ed498c5341a9ff3539f429d",
     "WitnessShard02.lean": "fcf3f573b26d97c3c8cbece9407edb8088f0721df05e69f5b26fa4b265e00d41",
-    "WitnessShard03.lean": "04062614c8d54551d851fb59bd72011c5cbfbe203a4453720fc6c1d93639e4b2",
-    "WitnessShard04.lean": "fb4146ba98990e17e0ef798a7e1833e67420969f4c4aab63662321f044e853cd",
+    "WitnessShard03.lean": "11f30cc8c92b3b007490263830c2ff277aefd6b122fb47cb07d29acf246c6f7a",
+    "WitnessShard04.lean": "e32b4cbc9dff446bef87dc50e832cbb68326ef47f728522789c526f0be0fd7ba",
     "WitnessShard05.lean": "7041dcb4ef9d1ac4de3793c5db71bb358aac478481cdb8bb00b845179eda25c3",
     "WitnessShard06.lean": "b3e024586d6f25784589400accabf20cdab3060ff3fe1d9013fa50d3aee79a5c",
-    "WitnessShard07.lean": "5bb37365e78c7838af882374f03a923da08202e18f237637e8abcd4152d12cd7",
+    "WitnessShard07.lean": "6e26b12c41c4a5749892378ed015d7924a121bba5d89af3be46424cded1cdc0f",
     "WitnessShard08.lean": "146a662fff770037da0e6a740d70404f944b7731d83381cb6858f68b14cc41ce",
-    "WitnessShard09.lean": "51032347cb8ad0f1bde546fa2e4254bc946e66f8a913ad01ddc9511e95fddc2f",
-    "WitnessShard10.lean": "3bbcb5ccc05fbd65bce234417ec4fd56a51a2119ea29125987e098faedd75ae4",
+    "WitnessShard09.lean": "6afb9d04864ea053756d40c93c5afa60b527ca9d3dd31f9cc687ee450f4e3782",
+    "WitnessShard10.lean": "f91c55ba43cb2f95e22acce15fcfd7221b27ad1ad47c10db06f1619b54e59b30",
     "WitnessShard11.lean": "7ce591dbb3ae049cc21a97cc5ec868928e21bd39df6177ce73a04eadd0d4e4b7",
-    "WitnessShard12.lean": "579092ef25e65e3dc8bf53593e27f4e950f04cda0e21ee8777e045781b0b0cbd",
-    "WitnessShard13.lean": "2b813a3620b282eabc34d57ae8173e677c2b6724aa1b1b5ed64b07bfba1f3077",
-    "WitnessShard14.lean": "8597ff48e7633c7db4e769c9479b8cf7a47e11e06b0283ac524b510b773b2bde",
-    "WitnessShard15.lean": "7f009cdfc00be9f38da999de27a7779a22e445095e7ff681c8357b16a9781006",
+    "WitnessShard12.lean": "75a38880cbcf9e320a108fa613bfd5ba429d06c6647cf02cdbf3ce912ac3aa50",
+    "WitnessShard13.lean": "711f43f35246bdbc0135194999f1c617366088d08344130f1d5dddc74d311a95",
+    "WitnessShard14.lean": "0af33af7001d1b941aeae49a2daf7d593c87b26c7f25b99bf67c435caefd0955",
+    "WitnessShard15.lean": "03945639bdbe39570a92c8a9b6f3744fcf598ee8896253998d9c2227e1f98514",
     "AllWitnessRows.lean": "d7a7122f4bcffbf84ce64a19d7ec7fd616ee9e86e5fafb85c013a624b2ad2c5e",
     "StudyClassification.lean": "d78271d301ecd9f788f526a3952667b30fa55df6674a65422b849bb14b119ae8"
   },
@@ -8780,7 +8780,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "c78b476920ed22cfa07aac93bbcdfc96ce7f890d09b332e2a75cf1bc26a5264d",
+        "body_sha256": "038e84d804d3b81abbd36568c64cbd5a52426a7d7fc862f46dd1464fdc555d38",
         "imports": [
           {
             "kind": "public import",
@@ -8944,7 +8944,15 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffClassicalTheorems"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffCore"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
           },
           {
             "kind": "public import",
@@ -9415,7 +9423,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d1f6fd96291bcf5ffed16934db212eeea7cf26d6e169520371bf152e3b669a45",
+        "body_sha256": "6db063aa0396df4615f754b292029f5cf78eb6716a84adc24e5d4c57ff681ae6",
         "imports": [
           {
             "kind": "public import",
@@ -9592,6 +9600,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffClasses"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffClassicalTheorems"
           },
           {
             "kind": "public import",
@@ -11009,7 +11021,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "2fc0800fdaa1a254d8aa06a695681e5e5f328e0da3b76e61651df3a8e47e4269",
+        "body_sha256": "b64b6c5b1ec248a4df0d9dcf7a2381a27952dc3f73f8ec4062fcf51ec13de90d",
         "imports": [
           {
             "kind": "public import",
@@ -11566,6 +11578,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
           },
           {
             "kind": "public import",
@@ -12799,7 +12815,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "c3d1c7d218cb82414d2a614564011d970d4c8b36beb28a0e38e1d011683e3e99",
+        "body_sha256": "9ad607a2a36ffd3c9eab391e4511333a3b066c9bd0f017ab01b8cbe2136fa0d5",
         "imports": [
           {
             "kind": "public import",
@@ -13586,7 +13602,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "ee7316ef5d10e8cb98ee74a99c5287de9642e9296047ef99c87d3743d0d51908",
+        "body_sha256": "7e17c5db40a03cf0b38a0a10d9b24f41a8d26962cf87c2ab17610c5ad9d15d2a",
         "imports": [
           {
             "kind": "public import",
@@ -14067,6 +14083,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
           },
           {
             "kind": "public import",
@@ -16147,7 +16167,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "43db7911fe6ab2e70670ab30e9380a2e33f09140cf1311c634141c7ea53eb775",
+        "body_sha256": "6466fe70971672291f5620393bc49e65f4e3e11c0da2892f2a205994c27b76ea",
         "imports": [
           {
             "kind": "public import",
@@ -16608,6 +16628,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
           },
           {
             "kind": "public import",
@@ -17761,7 +17785,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "a06bf25e589e476fb71126b8a0b0145f4c1d55397539761e7d04b4f3d7497c49",
+        "body_sha256": "663d86615a679174d668d89eb5dfdcdc734960d85328aa797d1f65e5b776e049",
         "imports": [
           {
             "kind": "public import",
@@ -18568,7 +18592,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "8dac6c127f2260e54c8843bfec08eade105739b151f98421b3c1cfa5d05ec971",
+        "body_sha256": "27131ef99a057d8347f482fab8525997cdef9af8e7f0793894519b60743e56cc",
         "imports": [
           {
             "kind": "public import",
@@ -19017,6 +19041,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
           },
           {
             "kind": "public import",
@@ -20154,7 +20182,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "cac43c2abe4ca95996a858c79fab65a6d954b133a522288bc006d49e0f1f5147",
+        "body_sha256": "adba11fc5ea3383f31c9d74aed8ab9a5983b3341eb47b252614f5e37fef062ce",
         "imports": [
           {
             "kind": "public import",
@@ -20985,7 +21013,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e3482f43beedaade3072e9c76376ed789338350b009fa6a0e57dbc19e78e1d8d",
+        "body_sha256": "ec53354f00c4126934ae37d5b7663568865679d194c7998c2c2d889077b1d28e",
         "imports": [
           {
             "kind": "public import",
@@ -21429,6 +21457,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactParacompactProfiles"
           },
           {
@@ -21792,7 +21824,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d439b76630dec99bc39fa8fe30dda81626020915f8270b3d6eba7418628b2b1c",
+        "body_sha256": "aa294f990ddb62b4dd6261f18a98f06439919ae40fd5f189e4479c7a9e19bde8",
         "imports": [
           {
             "kind": "public import",
@@ -22264,6 +22296,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
           },
           {
@@ -22631,7 +22667,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "77fc7a364a2dd86f39b7855338fa0b89d68c5f7cbf1903a90fd81325c3ff489d",
+        "body_sha256": "0f3b95c0074e66513f88a726c9afea9ec4958e494702653c205a9eede4768495",
         "imports": [
           {
             "kind": "public import",

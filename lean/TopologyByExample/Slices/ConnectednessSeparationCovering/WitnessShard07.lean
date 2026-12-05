@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -21463,1357 +21464,1371 @@ private theorem fact4755 : CompletelyRegularSpace (sp14) :=
   propLogic81 _ _ _ _ _ ((«conditional_rule.wedge-completely-regular» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyRegularSpace (ℕ → Bool)) → (CompletelyRegularSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyRegularSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyRegularSpace (sp14)) → (CompletelyRegularSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyRegularSpace (sp14)) → (CompletelyRegularSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1623 fact4754
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4756 : NormalSpace (ℕ → Bool) :=
-  propLogic16 (CompactSpace (ℕ → Bool)) (NormalSpace (ℕ → Bool)) (T2Space (ℕ → Bool)) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (ℕ → Bool)) : NormalSpace (ℕ → Bool))) fact1629 fact4735
+private theorem fact4756 : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder := TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4757 : CompactSpace (OnePoint TopologyByExample.RationalSequence) :=
+private theorem fact4757 : CompletelyNormalSpace (ℕ → Bool) := by
+  first
+  | infer_instance
+  |
+    have h9630 : (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (CompletelyNormalSpace (ℕ → Bool)) := by
+      clear * - 
+      let X : Type _ := ℕ → Bool
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace (ℕ → Bool))
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace (ℕ → Bool))
+    have h9629 : CompletelyNormalSpace (ℕ → Bool) := propLogic0 (CompletelyNormalSpace (ℕ → Bool)) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) h9630 fact4756
+    exact h9629
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4758 : NormalSpace (ℕ → Bool) :=
+  propLogic4 (CompletelyNormalSpace (ℕ → Bool)) (NormalSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (ℕ → Bool)) : NormalSpace (ℕ → Bool))) fact4757
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4759 : CompactSpace (OnePoint TopologyByExample.RationalSequence) :=
   propLogic19 _ ((«conditional_rule.one-point-compactification-compact» (X := (TopologyByExample.RationalSequence)) : ((CompactSpace (OnePoint TopologyByExample.RationalSequence)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4758 : CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic83 _ _ ((«conditional_rule.pathless-cone-compact» (X := (OnePoint TopologyByExample.RationalSequence)) : (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) ↔ (CompactSpace (OnePoint TopologyByExample.RationalSequence)))) fact4757
+private theorem fact4760 : CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic83 _ _ ((«conditional_rule.pathless-cone-compact» (X := (OnePoint TopologyByExample.RationalSequence)) : (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) ↔ (CompactSpace (OnePoint TopologyByExample.RationalSequence)))) fact4759
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4759 : NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic16 (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (T2Space (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4758 fact4738
+private theorem fact4761 : NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic16 (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (T2Space (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4760 fact4738
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4760 : NormalSpace (sp14) :=
-  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (ℕ → Bool)) → (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14)) → (NormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14)) → (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4756 fact4759
+private theorem fact4762 : NormalSpace (sp14) :=
+  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (ℕ → Bool)) → (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14)) → (NormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (NormalSpace (sp14)) → (NormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4758 fact4761
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4761 : TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence := TopologyByExample.RationalSequence.instSeparableSpace
+private theorem fact4763 : TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence := TopologyByExample.RationalSequence.instSeparableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4762 : ∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.RationalSequence.exists_closed_discrete_continuum_le
+private theorem fact4764 : ∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.RationalSequence.exists_closed_discrete_continuum_le
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4763 : ¬(NormalSpace TopologyByExample.RationalSequence) :=
-  propLogic7 (∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (NormalSpace TopologyByExample.RationalSequence) (TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence) (fun _ h2 ↦ («conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.RationalSequence)) (h2 := h2) : ¬(NormalSpace TopologyByExample.RationalSequence))) fact4761 fact4762
+private theorem fact4765 : ¬(NormalSpace TopologyByExample.RationalSequence) :=
+  propLogic7 (∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (NormalSpace TopologyByExample.RationalSequence) (TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence) (fun _ h2 ↦ («conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.RationalSequence)) (h2 := h2) : ¬(NormalSpace TopologyByExample.RationalSequence))) fact4763 fact4764
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4764 : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic41 _ _ ((«conditional_rule.one-point-compactification-not-completely-normal» (X := (TopologyByExample.RationalSequence)) : ((CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence)) → (NormalSpace TopologyByExample.RationalSequence)))) fact4763
+private theorem fact4766 : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic41 _ _ ((«conditional_rule.one-point-compactification-not-completely-normal» (X := (TopologyByExample.RationalSequence)) : ((CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence)) → (NormalSpace TopologyByExample.RationalSequence)))) fact4765
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4765 : ¬(CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic23 _ _ ((«conditional_rule.pathless-cone-completely-normal-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence))))) fact4764
+private theorem fact4767 : ¬(CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic23 _ _ ((«conditional_rule.pathless-cone-completely-normal-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (OnePoint TopologyByExample.RationalSequence))))) fact4766
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4766 : ¬(CompletelyNormalSpace (sp14)) :=
-  propLogic79 _ _ _ _ _ ((«conditional_rule.wedge-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (ℕ → Bool)) → (CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14)) → (CompletelyNormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14)) → (CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4765
+private theorem fact4768 : ¬(CompletelyNormalSpace (sp14)) :=
+  propLogic79 _ _ _ _ _ ((«conditional_rule.wedge-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (ℕ → Bool)) → (CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14)) → (CompletelyNormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompletelyNormalSpace (sp14)) → (CompletelyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4767
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4767 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) :=
-  propLogic7 (∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) (TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence) (fun _ h2 ↦ («conditional_rule.jones-lemma-implies-not-countably-paracompact» (X := (TopologyByExample.RationalSequence)) (h2 := h2) : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence))) fact4761 fact4762
+private theorem fact4769 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) :=
+  propLogic7 (∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) (TopologicalSpace.SeparableSpace TopologyByExample.RationalSequence) (fun _ h2 ↦ («conditional_rule.jones-lemma-implies-not-countably-paracompact» (X := (TopologyByExample.RationalSequence)) (h2 := h2) : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence))) fact4763 fact4764
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4768 : ¬(PerfectlyNormalSpace TopologyByExample.RationalSequence) :=
-  propLogic2 (TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) (PerfectlyNormalSpace TopologyByExample.RationalSequence) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.RationalSequence)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence)) fact4767
+private theorem fact4770 : ¬(PerfectlyNormalSpace TopologyByExample.RationalSequence) :=
+  propLogic2 (TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence) (PerfectlyNormalSpace TopologyByExample.RationalSequence) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.RationalSequence)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.RationalSequence)) fact4769
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4769 : ¬(PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic41 _ _ ((«conditional_rule.one-point-compactification-perfectly-normal» (X := (TopologyByExample.RationalSequence)) : ((PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence)) → (PerfectlyNormalSpace TopologyByExample.RationalSequence)))) fact4768
+private theorem fact4771 : ¬(PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic41 _ _ ((«conditional_rule.one-point-compactification-perfectly-normal» (X := (TopologyByExample.RationalSequence)) : ((PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence)) → (PerfectlyNormalSpace TopologyByExample.RationalSequence)))) fact4770
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4770 : ¬(PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic23 _ _ ((«conditional_rule.pathless-cone-perfectly-normal-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence))))) fact4769
+private theorem fact4772 : ¬(PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic23 _ _ ((«conditional_rule.pathless-cone-perfectly-normal-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (OnePoint TopologyByExample.RationalSequence))))) fact4771
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4771 : ¬(PerfectlyNormalSpace (sp14)) :=
-  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-perfectly-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (ℕ → Bool)) → (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14)) → (PerfectlyNormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14)) → (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4770
+private theorem fact4773 : ¬(PerfectlyNormalSpace (sp14)) :=
+  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-perfectly-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (ℕ → Bool)) → (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14)) → (PerfectlyNormalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PerfectlyNormalSpace (sp14)) → (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4772
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4772 : ¬(PreconnectedSpace (sp14)) :=
+private theorem fact4774 : ¬(PreconnectedSpace (sp14)) :=
   propLogic84 _ _ _ _ _ ((«conditional_rule.wedge-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PreconnectedSpace (ℕ → Bool)) → (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PreconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PreconnectedSpace (sp14)) → (PreconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (PreconnectedSpace (sp14)) → (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1649
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4773 : ¬(TopologyByExample.PathPreconnectedSpace (sp14)) :=
+private theorem fact4775 : ¬(TopologyByExample.PathPreconnectedSpace (sp14)) :=
   propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.PathPreconnectedSpace (ℕ → Bool)) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.PathPreconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.PathPreconnectedSpace (sp14)) → (TopologyByExample.PathPreconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.PathPreconnectedSpace (sp14)) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1653
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4774 : ¬(TopologyByExample.ArcConnectedSpace (ℕ → Bool)) :=
+private theorem fact4776 : ¬(TopologyByExample.ArcConnectedSpace (ℕ → Bool)) :=
   propLogic3 (TopologyByExample.ArcConnectedSpace (ℕ → Bool)) (TopologyByExample.PathPreconnectedSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (ℕ → Bool)) : TopologyByExample.PathPreconnectedSpace (ℕ → Bool))) fact1653
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4775 : ¬(TopologyByExample.ArcConnectedSpace (sp14)) :=
-  propLogic84 _ _ _ _ _ ((«conditional_rule.wedge-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (ℕ → Bool)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14)) → (TopologyByExample.ArcConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4774
+private theorem fact4777 : ¬(TopologyByExample.ArcConnectedSpace (sp14)) :=
+  propLogic84 _ _ _ _ _ ((«conditional_rule.wedge-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (ℕ → Bool)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14)) → (TopologyByExample.ArcConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ArcConnectedSpace (sp14)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4776
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4776 : ¬(LocallyConnectedSpace (sp14)) :=
+private theorem fact4778 : ¬(LocallyConnectedSpace (sp14)) :=
   propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (ℕ → Bool)) → (LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (sp14)) → (LocallyConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (sp14)) → (LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1658
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4777 : ¬(LocallyPathConnectedSpace (sp14)) :=
+private theorem fact4779 : ¬(LocallyPathConnectedSpace (sp14)) :=
   propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-locally-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyPathConnectedSpace (ℕ → Bool)) → (LocallyPathConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyPathConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyPathConnectedSpace (sp14)) → (LocallyPathConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyPathConnectedSpace (sp14)) → (LocallyPathConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1661
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4778 : ¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) :=
+private theorem fact4780 : ¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) :=
   propLogic3 (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) (LocallyPathConnectedSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (ℕ → Bool)) : LocallyPathConnectedSpace (ℕ → Bool))) fact1661
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4779 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp14)) :=
-  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-locally-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14)) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4778
+private theorem fact4781 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp14)) :=
+  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-locally-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14)) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.LocallyArcConnectedSpace (sp14)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4780
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4780 : ¬(TopologyByExample.BiconnectedSpace (sp14)) :=
-  propLogic3 (TopologyByExample.BiconnectedSpace (sp14)) (PreconnectedSpace (sp14)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp14)) : PreconnectedSpace (sp14))) fact4772
+private theorem fact4782 : ¬(TopologyByExample.BiconnectedSpace (sp14)) :=
+  propLogic3 (TopologyByExample.BiconnectedSpace (sp14)) (PreconnectedSpace (sp14)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp14)) : PreconnectedSpace (sp14))) fact4774
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4781 : ¬(TopologyByExample.HasDispersionPoint (sp14)) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace (sp14)) (TopologyByExample.HasDispersionPoint (sp14)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp14)) : TopologyByExample.BiconnectedSpace (sp14))) fact4780
+private theorem fact4783 : ¬(TopologyByExample.HasDispersionPoint (sp14)) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace (sp14)) (TopologyByExample.HasDispersionPoint (sp14)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp14)) : TopologyByExample.BiconnectedSpace (sp14))) fact4782
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4782 : ¬(TopologyByExample.StronglyConnectedSpace Bool) :=
+private theorem fact4784 : ¬(TopologyByExample.StronglyConnectedSpace Bool) :=
   propLogic2 (PreconnectedSpace Bool) (TopologyByExample.StronglyConnectedSpace Bool) (fun _ ↦ («conditional_rule.strongly-connected-implies-connected» (X := (Bool)) : PreconnectedSpace Bool)) fact1648
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4783 : ¬(TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-strongly-connected» (X := (Bool)) : (TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) ↔ (TopologyByExample.StronglyConnectedSpace Bool))) fact4782
+private theorem fact4785 : ¬(TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-strongly-connected» (X := (Bool)) : (TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) ↔ (TopologyByExample.StronglyConnectedSpace Bool))) fact4784
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4784 : ¬(TopologyByExample.StronglyConnectedSpace (sp14)) :=
-  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-strongly-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14)) → (TopologyByExample.StronglyConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4783
+private theorem fact4786 : ¬(TopologyByExample.StronglyConnectedSpace (sp14)) :=
+  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-strongly-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (ℕ → Bool)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14)) → (TopologyByExample.StronglyConnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.StronglyConnectedSpace (sp14)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4785
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4785 : Countable Bool :=
+private theorem fact4787 : Countable Bool :=
   propLogic0 (Countable Bool) (Finite Bool) (fun _ ↦ («conditional_rule.finite-implies-countable» (X := (Bool)) : Countable Bool)) fact1627
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4786 : TopologyByExample.TotallyPathDisconnectedSpace Bool :=
-  propLogic61 (Countable Bool) (T1Space Bool) (TopologyByExample.TotallyPathDisconnectedSpace Bool) (fun _ _ ↦ («conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (Bool)) : TopologyByExample.TotallyPathDisconnectedSpace Bool)) fact4785 fact1602
+private theorem fact4788 : TopologyByExample.TotallyPathDisconnectedSpace Bool :=
+  propLogic61 (Countable Bool) (T1Space Bool) (TopologyByExample.TotallyPathDisconnectedSpace Bool) (fun _ _ ↦ («conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (Bool)) : TopologyByExample.TotallyPathDisconnectedSpace Bool)) fact4787 fact1602
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4787 : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-totally-path-disconnected» (X := (Bool)) : (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace Bool))) fact4786
+private theorem fact4789 : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-totally-path-disconnected» (X := (Bool)) : (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace Bool))) fact4788
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4788 : TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.RationalSequence) :=
+private theorem fact4790 : TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.RationalSequence) :=
   propLogic48 _ _ ((«conditional_rule.one-point-compactification-scattered» (X := (TopologyByExample.RationalSequence)) : (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.RationalSequence))) fact4725
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4789 : TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic61 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.RationalSequence)) (T1Space (OnePoint TopologyByExample.RationalSequence)) (TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint TopologyByExample.RationalSequence)) : TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence))) fact4788 fact4732
+private theorem fact4791 : TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic61 (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.RationalSequence)) (T1Space (OnePoint TopologyByExample.RationalSequence)) (TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint TopologyByExample.RationalSequence)) : TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence))) fact4790 fact4732
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4790 : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic4 (TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence))) fact4789
+private theorem fact4792 : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic4 (TotallyDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence))) fact4791
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4791 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic4 (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.pathless-cone-paths» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4790
+private theorem fact4793 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic4 (TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.pathless-cone-paths» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4792
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4792 : TopologyByExample.TotallyPathDisconnectedSpace (sp14) :=
-  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14)) → (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4787 fact4791
+private theorem fact4794 : TopologyByExample.TotallyPathDisconnectedSpace (sp14) :=
+  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14)) → (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.TotallyPathDisconnectedSpace (sp14)) → (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4789 fact4793
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4793 : PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+private theorem fact4795 : PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
   propLogic19 _ ((«conditional_rule.pathless-cone-connected» (X := (OnePoint TopologyByExample.RationalSequence)) : ((PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4794 : TotallySeparatedSpace TopologyByExample.RationalSequence := TopologyByExample.RationalSequence.instTotallySeparatedSpace
+private theorem fact4796 : TotallySeparatedSpace TopologyByExample.RationalSequence := TopologyByExample.RationalSequence.instTotallySeparatedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4795 : TotallyDisconnectedSpace TopologyByExample.RationalSequence :=
-  propLogic0 (TotallyDisconnectedSpace TopologyByExample.RationalSequence) (TotallySeparatedSpace TopologyByExample.RationalSequence) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RationalSequence)) : TotallyDisconnectedSpace TopologyByExample.RationalSequence)) fact4794
+private theorem fact4797 : TotallyDisconnectedSpace TopologyByExample.RationalSequence :=
+  propLogic0 (TotallyDisconnectedSpace TopologyByExample.RationalSequence) (TotallySeparatedSpace TopologyByExample.RationalSequence) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RationalSequence)) : TotallyDisconnectedSpace TopologyByExample.RationalSequence)) fact4796
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4796 : ZeroDimensionalSpace TopologyByExample.RationalSequence :=
-  propLogic135 (T2Space TopologyByExample.RationalSequence) (TotallyDisconnectedSpace TopologyByExample.RationalSequence) (WeaklyLocallyCompactSpace TopologyByExample.RationalSequence) (ZeroDimensionalSpace TopologyByExample.RationalSequence) (fun _ _ _ ↦ («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.RationalSequence)) : ZeroDimensionalSpace TopologyByExample.RationalSequence)) fact4730 fact4795 fact4736
+private theorem fact4798 : ZeroDimensionalSpace TopologyByExample.RationalSequence :=
+  propLogic135 (T2Space TopologyByExample.RationalSequence) (TotallyDisconnectedSpace TopologyByExample.RationalSequence) (WeaklyLocallyCompactSpace TopologyByExample.RationalSequence) (ZeroDimensionalSpace TopologyByExample.RationalSequence) (fun _ _ _ ↦ («conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.RationalSequence)) : ZeroDimensionalSpace TopologyByExample.RationalSequence)) fact4730 fact4797 fact4736
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4797 : ¬(LocallyConnectedSpace TopologyByExample.RationalSequence) :=
-  propLogic10 (LocallyConnectedSpace TopologyByExample.RationalSequence) (PerfectlyNormalSpace TopologyByExample.RationalSequence) (ZeroDimensionalSpace TopologyByExample.RationalSequence) (fun _ _ ↦ («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.RationalSequence)) : PerfectlyNormalSpace TopologyByExample.RationalSequence)) fact4796 fact4768
+private theorem fact4799 : ¬(LocallyConnectedSpace TopologyByExample.RationalSequence) :=
+  propLogic10 (LocallyConnectedSpace TopologyByExample.RationalSequence) (PerfectlyNormalSpace TopologyByExample.RationalSequence) (ZeroDimensionalSpace TopologyByExample.RationalSequence) (fun _ _ ↦ («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.RationalSequence)) : PerfectlyNormalSpace TopologyByExample.RationalSequence)) fact4798 fact4770
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4798 : ¬(LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic41 _ _ ((«conditional_rule.one-point-compactification-locally-connected» (X := (TopologyByExample.RationalSequence)) : ((LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence)) → (LocallyConnectedSpace TopologyByExample.RationalSequence)))) fact4797
+private theorem fact4800 : ¬(LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic41 _ _ ((«conditional_rule.one-point-compactification-locally-connected» (X := (TopologyByExample.RationalSequence)) : ((LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence)) → (LocallyConnectedSpace TopologyByExample.RationalSequence)))) fact4799
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4799 : ¬(LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic23 _ _ ((«conditional_rule.pathless-cone-locally-connected-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence))))) fact4798
+private theorem fact4801 : ¬(LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic23 _ _ ((«conditional_rule.pathless-cone-locally-connected-reflection» (X := (OnePoint TopologyByExample.RationalSequence)) : ((LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (LocallyConnectedSpace (OnePoint TopologyByExample.RationalSequence))))) fact4800
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4800 : ¬(DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic3 (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4799
+private theorem fact4802 : ¬(DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic3 (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : LocallyConnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4801
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4801 : ¬(TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic24 (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4793 fact4800
+private theorem fact4803 : ¬(TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic24 (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4795 fact4802
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4802 : ¬(TotallyDisconnectedSpace (sp14)) :=
-  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-totally-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (ℕ → Bool)) → (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14)) → (TotallyDisconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14)) → (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4801
+private theorem fact4804 : ¬(TotallyDisconnectedSpace (sp14)) :=
+  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-totally-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (ℕ → Bool)) → (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14)) → (TotallyDisconnectedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallyDisconnectedSpace (sp14)) → (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4803
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4803 : ¬(TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic2 (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4801
+private theorem fact4805 : ¬(TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic2 (TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : TotallyDisconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4803
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4804 : ¬(TotallySeparatedSpace (sp14)) :=
-  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-totally-separated» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (ℕ → Bool)) → (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14)) → (TotallySeparatedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14)) → (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4803
+private theorem fact4806 : ¬(TotallySeparatedSpace (sp14)) :=
+  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-totally-separated» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (ℕ → Bool)) → (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14)) → (TotallySeparatedSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TotallySeparatedSpace (sp14)) → (TotallySeparatedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4805
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4805 : ¬(IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic3 (IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4770
+private theorem fact4807 : ¬(IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic3 (IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4772
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4806 : ¬(ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic24 (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4793 fact4805
+private theorem fact4808 : ¬(ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic24 (PreconnectedSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : IndiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4795 fact4807
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4807 : ¬(ZeroDimensionalSpace (sp14)) :=
-  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-zero-dimensional» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (ℕ → Bool)) → (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14)) → (ZeroDimensionalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14)) → (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4806
+private theorem fact4809 : ¬(ZeroDimensionalSpace (sp14)) :=
+  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-zero-dimensional» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (ℕ → Bool)) → (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14)) → (ZeroDimensionalSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ZeroDimensionalSpace (sp14)) → (ZeroDimensionalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4808
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4808 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
+private theorem fact4810 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
   propLogic145 _ _ ((«conditional_rule.countable-power-scattered» (X := (Bool)) : ((TopologyByExample.ScatteredSpace (ℕ → Bool)) → (Subsingleton Bool)) ∧ ((Subsingleton Bool) → (TopologyByExample.ScatteredSpace (ℕ → Bool))))) fact1642
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4809 : ¬(TopologyByExample.ScatteredSpace (sp14)) :=
-  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (ℕ → Bool)) → (TopologyByExample.ScatteredSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14)) → (TopologyByExample.ScatteredSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14)) → (TopologyByExample.ScatteredSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4808
+private theorem fact4811 : ¬(TopologyByExample.ScatteredSpace (sp14)) :=
+  propLogic85 _ _ _ _ _ ((«conditional_rule.wedge-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (ℕ → Bool)) → (TopologyByExample.ScatteredSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14)) → (TopologyByExample.ScatteredSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.ScatteredSpace (sp14)) → (TopologyByExample.ScatteredSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4810
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4810 : ¬(DiscreteTopology (sp14)) :=
+private theorem fact4812 : ¬(DiscreteTopology (sp14)) :=
   propLogic84 _ _ _ _ _ ((«conditional_rule.wedge-discrete» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (DiscreteTopology (ℕ → Bool)) → (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (DiscreteTopology (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (DiscreteTopology (sp14)) → (DiscreteTopology (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (DiscreteTopology (sp14)) → (DiscreteTopology (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1643
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4811 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4770
+private theorem fact4813 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : PerfectlyNormalSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4772
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4812 : ¬(TopologicalSpace.MetrizableSpace (sp14)) :=
-  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (ℕ → Bool)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14)) → (TopologicalSpace.MetrizableSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4811
+private theorem fact4814 : ¬(TopologicalSpace.MetrizableSpace (sp14)) :=
+  propLogic78 _ _ _ _ _ ((«conditional_rule.wedge-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (ℕ → Bool)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14)) → (TopologicalSpace.MetrizableSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.MetrizableSpace (sp14)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4813
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4813 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
-  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4811
+private theorem fact4815 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : TopologicalSpace.MetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) fact4813
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4814 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) :=
-  propLogic79 _ _ _ _ _ ((«conditional_rule.wedge-completely-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) → (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4813
+private theorem fact4816 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) :=
+  propLogic79 _ _ _ _ _ ((«conditional_rule.wedge-completely-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) → (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) → (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4815
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4815 : SigmaCompactSpace (ℕ → Bool) :=
+private theorem fact4817 : SigmaCompactSpace (ℕ → Bool) :=
   propLogic178 _ _ ((«conditional_rule.countable-power-sigma-compact» (X := (Bool)) : ((SigmaCompactSpace (ℕ → Bool)) → (CompactSpace Bool)) ∧ ((CompactSpace Bool) → (SigmaCompactSpace (ℕ → Bool))))) fact1628
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4816 : TopologyByExample.MetacompactSpace (ℕ → Bool) :=
-  propLogic40 (TopologyByExample.MetacompactSpace (ℕ → Bool)) (SigmaCompactSpace (ℕ → Bool)) (T2Space (ℕ → Bool)) (fun _ _ ↦ («conditional_rule.sigma-compact-t2-implies-metacompact» (X := (ℕ → Bool)) : TopologyByExample.MetacompactSpace (ℕ → Bool))) fact4815 fact4735
+private theorem fact4818 : TopologyByExample.MetacompactSpace (ℕ → Bool) :=
+  propLogic40 (TopologyByExample.MetacompactSpace (ℕ → Bool)) (SigmaCompactSpace (ℕ → Bool)) (T2Space (ℕ → Bool)) (fun _ _ ↦ («conditional_rule.sigma-compact-t2-implies-metacompact» (X := (ℕ → Bool)) : TopologyByExample.MetacompactSpace (ℕ → Bool))) fact4817 fact4735
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4817 : TopologyByExample.CountablyMetacompactSpace (ℕ → Bool) :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) (TopologyByExample.MetacompactSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metacompact-implies-countably-metacompact» (X := (ℕ → Bool)) : TopologyByExample.CountablyMetacompactSpace (ℕ → Bool))) fact4816
+private theorem fact4819 : TopologyByExample.CountablyMetacompactSpace (ℕ → Bool) :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) (TopologyByExample.MetacompactSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metacompact-implies-countably-metacompact» (X := (ℕ → Bool)) : TopologyByExample.CountablyMetacompactSpace (ℕ → Bool))) fact4818
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4818 : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
+private theorem fact4820 : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4819 : CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic0 (CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence)) (SeqCompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.sequentially-compact-implies-countably-compact» (X := (OnePoint TopologyByExample.RationalSequence)) : CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4818
+private theorem fact4821 : CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic0 (CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence)) (SeqCompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.sequentially-compact-implies-countably-compact» (X := (OnePoint TopologyByExample.RationalSequence)) : CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4820
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4820 : TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic4 (CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4819
+private theorem fact4822 : TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic4 (CountablyCompactSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4821
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4821 : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4820
+private theorem fact4823 : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (OnePoint TopologyByExample.RationalSequence)) : TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4822
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4822 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic140 _ _ ((«conditional_rule.pathless-cone-countably-metacompact» (X := (OnePoint TopologyByExample.RationalSequence)) : ((TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact4821
+private theorem fact4824 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic140 _ _ ((«conditional_rule.pathless-cone-countably-metacompact» (X := (OnePoint TopologyByExample.RationalSequence)) : ((TopologyByExample.CountablyMetacompactSpace (OnePoint TopologyByExample.RationalSequence)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact4823
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4823 : TopologyByExample.CountablyMetacompactSpace (sp14) :=
-  propLogic81 _ _ _ _ _ ((«conditional_rule.wedge-countably-metacompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14)) → (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4817 fact4822
+private theorem fact4825 : TopologyByExample.CountablyMetacompactSpace (sp14) :=
+  propLogic81 _ _ _ _ _ ((«conditional_rule.wedge-countably-metacompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14)) → (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (TopologyByExample.CountablyMetacompactSpace (sp14)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4819 fact4824
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4824 : CompactSpace (sp14) :=
-  propLogic81 _ _ _ _ _ ((«conditional_rule.wedge-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (ℕ → Bool)) → (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14)) → (CompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14)) → (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1629 fact4758
+private theorem fact4826 : CompactSpace (sp14) :=
+  propLogic81 _ _ _ _ _ ((«conditional_rule.wedge-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (ℕ → Bool)) → (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14)) → (CompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (CompactSpace (sp14)) → (CompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact1629 fact4760
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4825 : TopologicalSpace.MetrizableSpace (ℕ → Bool) :=
+private theorem fact4827 : TopologicalSpace.MetrizableSpace (ℕ → Bool) :=
   propLogic83 _ _ ((«conditional_rule.countable-power-metrizable» (X := (Bool)) : (TopologicalSpace.MetrizableSpace (ℕ → Bool)) ↔ (TopologicalSpace.MetrizableSpace Bool))) fact1600
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4826 : ParacompactSpace (ℕ → Bool) :=
-  propLogic4 (TopologicalSpace.MetrizableSpace (ℕ → Bool)) (ParacompactSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (ℕ → Bool)) : ParacompactSpace (ℕ → Bool))) fact4825
+private theorem fact4828 : ParacompactSpace (ℕ → Bool) :=
+  propLogic4 (TopologicalSpace.MetrizableSpace (ℕ → Bool)) (ParacompactSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (ℕ → Bool)) : ParacompactSpace (ℕ → Bool))) fact4827
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4827 : ParacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
-  propLogic4 (CompactSpace (OnePoint TopologyByExample.RationalSequence)) (ParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : ParacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4757
+private theorem fact4829 : ParacompactSpace (OnePoint TopologyByExample.RationalSequence) :=
+  propLogic4 (CompactSpace (OnePoint TopologyByExample.RationalSequence)) (ParacompactSpace (OnePoint TopologyByExample.RationalSequence)) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : ParacompactSpace (OnePoint TopologyByExample.RationalSequence))) fact4759
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4828 : ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
-  propLogic83 _ _ ((«conditional_rule.pathless-cone-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) ↔ (ParacompactSpace (OnePoint TopologyByExample.RationalSequence)))) fact4827
+private theorem fact4830 : ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)) :=
+  propLogic83 _ _ ((«conditional_rule.pathless-cone-paracompact» (X := (OnePoint TopologyByExample.RationalSequence)) : (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) ↔ (ParacompactSpace (OnePoint TopologyByExample.RationalSequence)))) fact4829
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4829 : ParacompactSpace (sp14) :=
-  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-paracompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (ℕ → Bool)) → (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14)) → (ParacompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14)) → (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4826 fact4828
+private theorem fact4831 : ParacompactSpace (sp14) :=
+  propLogic80 _ _ _ _ _ ((«conditional_rule.wedge-paracompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) : ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (ℕ → Bool)) → (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14)) → (ParacompactSpace (ℕ → Bool))) ∧ ((TopologyByExample.HasClosedPoint (ℕ → Bool)) → (TopologyByExample.HasClosedPoint (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) → (ParacompactSpace (sp14)) → (ParacompactSpace (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))))) fact1604 fact4721 fact4828 fact4830
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4830 : T1Space TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.t1Space
+private theorem fact4832 : T1Space TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4831 : T0Space TopologyByExample.CompactDispersionCantor :=
-  propLogic0 (T0Space TopologyByExample.CompactDispersionCantor) (T1Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.CompactDispersionCantor)) : T0Space TopologyByExample.CompactDispersionCantor)) fact4830
+private theorem fact4833 : T0Space TopologyByExample.CompactDispersionCantor :=
+  propLogic0 (T0Space TopologyByExample.CompactDispersionCantor) (T1Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.CompactDispersionCantor)) : T0Space TopologyByExample.CompactDispersionCantor)) fact4832
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4832 : T0Space (sp31) :=
-  propLogic165 (T0Space (sp31)) (T0Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-t0.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : T0Space (sp31))) fact4831 fact4831
+private theorem fact4834 : T0Space (sp31) :=
+  propLogic165 (T0Space (sp31)) (T0Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-t0.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : T0Space (sp31))) fact4833 fact4833
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4833 : T1Space (sp31) :=
-  propLogic165 (T1Space (sp31)) (T1Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-t1.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : T1Space (sp31))) fact4830 fact4830
+private theorem fact4835 : T1Space (sp31) :=
+  propLogic165 (T1Space (sp31)) (T1Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-t1.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : T1Space (sp31))) fact4832 fact4832
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4834 : CompactSpace TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.compactSpace
+private theorem fact4836 : CompactSpace TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4835 : TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.hasDispersionPoint
+private theorem fact4837 : TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4836 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic0 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4835
+private theorem fact4838 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic0 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4837
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4837 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) := TopologyByExample.CompactDispersionCantor.not_stronglyConnectedSpace
+private theorem fact4839 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) := TopologyByExample.CompactDispersionCantor.not_stronglyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4838 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic230 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4834 fact4836 fact4837
+private theorem fact4840 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic230 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4836 fact4838 fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4839 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=
-  propLogic24 (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (T2Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4834 fact4838
+private theorem fact4841 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=
+  propLogic24 (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (T2Space TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4836 fact4840
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4840 : ¬(T2Space (sp31)) :=
-  have _h9780 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9781 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-t2» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (T2Space (sp31)) ↔ (T2Space TopologyByExample.CompactDispersionCantor) ∧ (T2Space TopologyByExample.CompactDispersionCantor))) fact4839
+private theorem fact4842 : ¬(T2Space (sp31)) :=
+  have _h9782 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9783 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-t2» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (T2Space (sp31)) ↔ (T2Space TopologyByExample.CompactDispersionCantor) ∧ (T2Space TopologyByExample.CompactDispersionCantor))) fact4841
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4841 : ¬(T25Space TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (T2Space TopologyByExample.CompactDispersionCantor) (T25Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4839
+private theorem fact4843 : ¬(T25Space TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (T2Space TopologyByExample.CompactDispersionCantor) (T25Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4841
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4842 : ¬(T25Space (sp31)) :=
-  have _h9786 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9787 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-urysohn» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (T25Space (sp31)) ↔ (T25Space TopologyByExample.CompactDispersionCantor) ∧ (T25Space TopologyByExample.CompactDispersionCantor))) fact4841
+private theorem fact4844 : ¬(T25Space (sp31)) :=
+  have _h9788 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9789 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-urysohn» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (T25Space (sp31)) ↔ (T25Space TopologyByExample.CompactDispersionCantor) ∧ (T25Space TopologyByExample.CompactDispersionCantor))) fact4843
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4843 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) (T25Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.CompactDispersionCantor)) : T25Space TopologyByExample.CompactDispersionCantor)) fact4841
+private theorem fact4845 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) (T25Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.CompactDispersionCantor)) : T25Space TopologyByExample.CompactDispersionCantor)) fact4843
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4844 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp31)) :=
-  have _h9792 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9793 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-functionally-hausdorff» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.FunctionallyHausdorffSpace (sp31)) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor))) fact4843
+private theorem fact4846 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp31)) :=
+  have _h9794 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9795 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-functionally-hausdorff» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.FunctionallyHausdorffSpace (sp31)) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactDispersionCantor))) fact4845
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4845 : SigmaCompactSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (SigmaCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.CompactDispersionCantor)) : SigmaCompactSpace TopologyByExample.CompactDispersionCantor)) fact4834
+private theorem fact4847 : SigmaCompactSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (SigmaCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.CompactDispersionCantor)) : SigmaCompactSpace TopologyByExample.CompactDispersionCantor)) fact4836
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4846 : LindelofSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic0 (LindelofSpace TopologyByExample.CompactDispersionCantor) (SigmaCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.CompactDispersionCantor)) : LindelofSpace TopologyByExample.CompactDispersionCantor)) fact4845
+private theorem fact4848 : LindelofSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic0 (LindelofSpace TopologyByExample.CompactDispersionCantor) (SigmaCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.CompactDispersionCantor)) : LindelofSpace TopologyByExample.CompactDispersionCantor)) fact4847
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4847 : ¬(RegularSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic20 (LindelofSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (RegularSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.regular-lindelof-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4846 fact4838
+private theorem fact4849 : ¬(RegularSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic20 (LindelofSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (RegularSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.regular-lindelof-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4848 fact4840
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4848 : ¬(RegularSpace (sp31)) :=
-  have _h9802 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9803 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-regular» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (RegularSpace (sp31)) ↔ (RegularSpace TopologyByExample.CompactDispersionCantor) ∧ (RegularSpace TopologyByExample.CompactDispersionCantor))) fact4847
+private theorem fact4850 : ¬(RegularSpace (sp31)) :=
+  have _h9804 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9805 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-regular» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (RegularSpace (sp31)) ↔ (RegularSpace TopologyByExample.CompactDispersionCantor) ∧ (RegularSpace TopologyByExample.CompactDispersionCantor))) fact4849
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4849 : ¬(CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) (RegularSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.CompactDispersionCantor)) : RegularSpace TopologyByExample.CompactDispersionCantor)) fact4847
+private theorem fact4851 : ¬(CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) (RegularSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.CompactDispersionCantor)) : RegularSpace TopologyByExample.CompactDispersionCantor)) fact4849
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4850 : ¬(CompletelyRegularSpace (sp31)) :=
-  have _h9808 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9809 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-completely-regular» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (CompletelyRegularSpace (sp31)) ↔ (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) ∧ (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor))) fact4849
+private theorem fact4852 : ¬(CompletelyRegularSpace (sp31)) :=
+  have _h9810 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9811 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-completely-regular» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (CompletelyRegularSpace (sp31)) ↔ (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor) ∧ (CompletelyRegularSpace TopologyByExample.CompactDispersionCantor))) fact4851
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4851 : ¬(NormalSpace (sp31)) :=
-  have _h9812 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic41 _ _ ((«conditional_rule.product-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((NormalSpace (sp31)) → (NormalSpace TopologyByExample.CompactDispersionCantor)))) fact4838
+private theorem fact4853 : ¬(NormalSpace (sp31)) :=
+  have _h9814 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic41 _ _ ((«conditional_rule.product-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((NormalSpace (sp31)) → (NormalSpace TopologyByExample.CompactDispersionCantor)))) fact4840
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4852 : ¬(CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4838
+private theorem fact4854 : ¬(CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)) : NormalSpace TopologyByExample.CompactDispersionCantor)) fact4840
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4853 : ¬(CompletelyNormalSpace (sp31)) :=
-  have _h9817 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic41 _ _ ((«conditional_rule.product-completely-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((CompletelyNormalSpace (sp31)) → (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor)))) fact4852
+private theorem fact4855 : ¬(CompletelyNormalSpace (sp31)) :=
+  have _h9819 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic41 _ _ ((«conditional_rule.product-completely-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((CompletelyNormalSpace (sp31)) → (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor)))) fact4854
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4854 : ¬(PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) (PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CompactDispersionCantor)) : CompletelyNormalSpace TopologyByExample.CompactDispersionCantor)) fact4852
+private theorem fact4856 : ¬(PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) (PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CompactDispersionCantor)) : CompletelyNormalSpace TopologyByExample.CompactDispersionCantor)) fact4854
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4855 : ¬(PerfectlyNormalSpace (sp31)) :=
-  have _h9822 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic41 _ _ ((«conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((PerfectlyNormalSpace (sp31)) → (PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor)))) fact4854
+private theorem fact4857 : ¬(PerfectlyNormalSpace (sp31)) :=
+  have _h9824 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic41 _ _ ((«conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((PerfectlyNormalSpace (sp31)) → (PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor)))) fact4856
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4856 : PreconnectedSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic4 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.CompactDispersionCantor)) : PreconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4836
+private theorem fact4858 : PreconnectedSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic4 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.CompactDispersionCantor)) : PreconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4838
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4857 : PreconnectedSpace (sp31) :=
-  propLogic165 (PreconnectedSpace (sp31)) (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-connected.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : PreconnectedSpace (sp31))) fact4856 fact4856
+private theorem fact4859 : PreconnectedSpace (sp31) :=
+  propLogic165 (PreconnectedSpace (sp31)) (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-connected.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : PreconnectedSpace (sp31))) fact4858 fact4858
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4858 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4836 fact4837
+private theorem fact4860 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4838 fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4859 : ¬(TopologyByExample.PathPreconnectedSpace (sp31)) :=
-  have _h9831 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9832 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-path-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.PathPreconnectedSpace (sp31)) ↔ (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor))) fact4858
+private theorem fact4861 : ¬(TopologyByExample.PathPreconnectedSpace (sp31)) :=
+  have _h9833 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9834 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-path-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.PathPreconnectedSpace (sp31)) ↔ (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactDispersionCantor))) fact4860
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4860 : ¬(TopologyByExample.ArcConnectedSpace (sp31)) :=
-  propLogic3 (TopologyByExample.ArcConnectedSpace (sp31)) (TopologyByExample.PathPreconnectedSpace (sp31)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp31)) : TopologyByExample.PathPreconnectedSpace (sp31))) fact4859
+private theorem fact4862 : ¬(TopologyByExample.ArcConnectedSpace (sp31)) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace (sp31)) (TopologyByExample.PathPreconnectedSpace (sp31)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp31)) : TopologyByExample.PathPreconnectedSpace (sp31))) fact4861
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4861 : ¬(LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic37 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4835 fact4837
+private theorem fact4863 : ¬(LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic37 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4837 fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4862 : ¬(LocallyConnectedSpace (sp31)) :=
-  have _h9839 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9840 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (LocallyConnectedSpace (sp31)) ↔ (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4861
+private theorem fact4864 : ¬(LocallyConnectedSpace (sp31)) :=
+  have _h9841 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9842 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (LocallyConnectedSpace (sp31)) ↔ (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4863
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4863 : ¬(LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) : LocallyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4861
+private theorem fact4865 : ¬(LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) : LocallyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4863
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4864 : ¬(LocallyPathConnectedSpace (sp31)) :=
-  have _h9845 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9846 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-locally-path-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (LocallyPathConnectedSpace (sp31)) ↔ (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4863
+private theorem fact4866 : ¬(LocallyPathConnectedSpace (sp31)) :=
+  have _h9847 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9848 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-locally-path-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (LocallyPathConnectedSpace (sp31)) ↔ (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (LocallyPathConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4865
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4865 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp31)) :=
-  propLogic3 (TopologyByExample.LocallyArcConnectedSpace (sp31)) (LocallyPathConnectedSpace (sp31)) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp31)) : LocallyPathConnectedSpace (sp31))) fact4864
+private theorem fact4867 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp31)) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace (sp31)) (LocallyPathConnectedSpace (sp31)) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp31)) : LocallyPathConnectedSpace (sp31))) fact4866
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4866 : ¬(DiscreteTopology TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (DiscreteTopology TopologyByExample.CompactDispersionCantor) (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) : LocallyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4861
+private theorem fact4868 : ¬(DiscreteTopology TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (DiscreteTopology TopologyByExample.CompactDispersionCantor) (LocallyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.CompactDispersionCantor)) : LocallyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4863
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4867 : ¬(Subsingleton TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (DiscreteTopology TopologyByExample.CompactDispersionCantor) (Subsingleton TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.CompactDispersionCantor)) : DiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4866
+private theorem fact4869 : ¬(Subsingleton TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (DiscreteTopology TopologyByExample.CompactDispersionCantor) (Subsingleton TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.CompactDispersionCantor)) : DiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4868
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4868 : ¬(TopologyByExample.BiconnectedSpace (sp31)) :=
-  propLogic167 _ _ ((«conditional_rule.biconnected-product-has-subsingleton-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.BiconnectedSpace (sp31)) → (Subsingleton TopologyByExample.CompactDispersionCantor) ∨ (Subsingleton TopologyByExample.CompactDispersionCantor)))) fact4867 fact4867
+private theorem fact4870 : ¬(TopologyByExample.BiconnectedSpace (sp31)) :=
+  propLogic167 _ _ ((«conditional_rule.biconnected-product-has-subsingleton-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.BiconnectedSpace (sp31)) → (Subsingleton TopologyByExample.CompactDispersionCantor) ∨ (Subsingleton TopologyByExample.CompactDispersionCantor)))) fact4869 fact4869
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4869 : ¬(TopologyByExample.HasDispersionPoint (sp31)) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace (sp31)) (TopologyByExample.HasDispersionPoint (sp31)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp31)) : TopologyByExample.BiconnectedSpace (sp31))) fact4868
+private theorem fact4871 : ¬(TopologyByExample.HasDispersionPoint (sp31)) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace (sp31)) (TopologyByExample.HasDispersionPoint (sp31)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp31)) : TopologyByExample.BiconnectedSpace (sp31))) fact4870
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4870 : ¬(TopologyByExample.StronglyConnectedSpace (sp31)) :=
-  have _h9859 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9860 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.StronglyConnectedSpace (sp31)) ↔ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4837
+private theorem fact4872 : ¬(TopologyByExample.StronglyConnectedSpace (sp31)) :=
+  have _h9861 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9862 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.StronglyConnectedSpace (sp31)) ↔ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor))) fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4871 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic15 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (T1Space TopologyByExample.CompactDispersionCantor) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4830 fact4835
+private theorem fact4873 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic15 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) (T1Space TopologyByExample.CompactDispersionCantor) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor)) fact4832 fact4837
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4872 : TopologyByExample.TotallyPathDisconnectedSpace (sp31) :=
-  propLogic165 (TopologyByExample.TotallyPathDisconnectedSpace (sp31)) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.TotallyPathDisconnectedSpace (sp31))) fact4871 fact4871
+private theorem fact4874 : TopologyByExample.TotallyPathDisconnectedSpace (sp31) :=
+  propLogic165 (TopologyByExample.TotallyPathDisconnectedSpace (sp31)) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.TotallyPathDisconnectedSpace (sp31))) fact4873 fact4873
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4873 : ¬(TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic24 (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (DiscreteTopology TopologyByExample.CompactDispersionCantor) (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactDispersionCantor)) : DiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4856 fact4866
+private theorem fact4875 : ¬(TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (DiscreteTopology TopologyByExample.CompactDispersionCantor) (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactDispersionCantor)) : DiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4858 fact4868
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4874 : ¬(TotallyDisconnectedSpace (sp31)) :=
-  have _h9869 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9870 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-totally-disconnected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TotallyDisconnectedSpace (sp31)) ↔ (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor))) fact4873
+private theorem fact4876 : ¬(TotallyDisconnectedSpace (sp31)) :=
+  have _h9871 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9872 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-totally-disconnected» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TotallyDisconnectedSpace (sp31)) ↔ (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor) ∧ (TotallyDisconnectedSpace TopologyByExample.CompactDispersionCantor))) fact4875
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4875 : ¬(TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (T2Space TopologyByExample.CompactDispersionCantor) (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4839
+private theorem fact4877 : ¬(TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (T2Space TopologyByExample.CompactDispersionCantor) (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4841
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4876 : ¬(TotallySeparatedSpace (sp31)) :=
-  have _h9875 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9876 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-totally-separated» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TotallySeparatedSpace (sp31)) ↔ (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) ∧ (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor))) fact4875
+private theorem fact4878 : ¬(TotallySeparatedSpace (sp31)) :=
+  have _h9877 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9878 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-totally-separated» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TotallySeparatedSpace (sp31)) ↔ (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor) ∧ (TotallySeparatedSpace TopologyByExample.CompactDispersionCantor))) fact4877
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4877 : ¬(PreirreducibleSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (PreirreducibleSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.hyperconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4837
+private theorem fact4879 : ¬(PreirreducibleSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (PreirreducibleSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.hyperconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4878 : ¬(IndiscreteTopology TopologyByExample.CompactDispersionCantor) :=
-  propLogic2 (PreirreducibleSpace TopologyByExample.CompactDispersionCantor) (IndiscreteTopology TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.indiscrete-implies-hyperconnected» (X := (TopologyByExample.CompactDispersionCantor)) : PreirreducibleSpace TopologyByExample.CompactDispersionCantor)) fact4877
+private theorem fact4880 : ¬(IndiscreteTopology TopologyByExample.CompactDispersionCantor) :=
+  propLogic2 (PreirreducibleSpace TopologyByExample.CompactDispersionCantor) (IndiscreteTopology TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.indiscrete-implies-hyperconnected» (X := (TopologyByExample.CompactDispersionCantor)) : PreirreducibleSpace TopologyByExample.CompactDispersionCantor)) fact4879
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4879 : ¬(ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic24 (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (IndiscreteTopology TopologyByExample.CompactDispersionCantor) (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompactDispersionCantor)) : IndiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4856 fact4878
+private theorem fact4881 : ¬(ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.CompactDispersionCantor) (IndiscreteTopology TopologyByExample.CompactDispersionCantor) (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompactDispersionCantor)) : IndiscreteTopology TopologyByExample.CompactDispersionCantor)) fact4858 fact4880
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4880 : ¬(ZeroDimensionalSpace (sp31)) :=
-  have _h9885 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9886 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-zero-dimensional» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (ZeroDimensionalSpace (sp31)) ↔ (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) ∧ (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor))) fact4879
+private theorem fact4882 : ¬(ZeroDimensionalSpace (sp31)) :=
+  have _h9887 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9888 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-zero-dimensional» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (ZeroDimensionalSpace (sp31)) ↔ (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor) ∧ (ZeroDimensionalSpace TopologyByExample.CompactDispersionCantor))) fact4881
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4881 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4836 fact4837
+private theorem fact4883 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic37 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4838 fact4839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4882 : ¬(TopologyByExample.ScatteredSpace (sp31)) :=
-  have _h9891 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9892 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-scattered» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.ScatteredSpace (sp31)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor))) fact4881
+private theorem fact4884 : ¬(TopologyByExample.ScatteredSpace (sp31)) :=
+  have _h9893 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9894 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-scattered» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologyByExample.ScatteredSpace (sp31)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CompactDispersionCantor))) fact4883
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4883 : ¬(DiscreteTopology (sp31)) :=
-  have _h9895 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic41 _ _ ((«conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((DiscreteTopology (sp31)) → (DiscreteTopology TopologyByExample.CompactDispersionCantor)))) fact4866
+private theorem fact4885 : ¬(DiscreteTopology (sp31)) :=
+  have _h9897 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic41 _ _ ((«conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((DiscreteTopology (sp31)) → (DiscreteTopology TopologyByExample.CompactDispersionCantor)))) fact4868
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4884 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) (T2Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4839
+private theorem fact4886 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) (T2Space TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.CompactDispersionCantor)) : T2Space TopologyByExample.CompactDispersionCantor)) fact4841
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4885 : ¬(TopologicalSpace.MetrizableSpace (sp31)) :=
-  have _h9900 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9901 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologicalSpace.MetrizableSpace (sp31)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor))) fact4884
+private theorem fact4887 : ¬(TopologicalSpace.MetrizableSpace (sp31)) :=
+  have _h9902 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9903 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologicalSpace.MetrizableSpace (sp31)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor))) fact4886
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4886 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) : TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor)) fact4884
+private theorem fact4888 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) : TopologicalSpace.MetrizableSpace TopologyByExample.CompactDispersionCantor)) fact4886
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4887 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp31)) :=
-  have _h9906 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  have _h9907 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
-  propLogic104 _ _ ((«conditional_rule.product-completely-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp31)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor))) fact4886
+private theorem fact4889 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp31)) :=
+  have _h9908 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  have _h9909 : Nonempty TopologyByExample.CompactDispersionCantor := inferInstance
+  propLogic104 _ _ ((«conditional_rule.product-completely-metrizable» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp31)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactDispersionCantor))) fact4888
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4888 : CountablyCompactSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (CountablyCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CompactDispersionCantor)) : CountablyCompactSpace TopologyByExample.CompactDispersionCantor)) fact4834
+private theorem fact4890 : CountablyCompactSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (CountablyCompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CompactDispersionCantor)) : CountablyCompactSpace TopologyByExample.CompactDispersionCantor)) fact4836
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4889 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic4 (CountablyCompactSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor)) fact4888
+private theorem fact4891 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic4 (CountablyCompactSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor)) fact4890
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4890 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor)) fact4889
+private theorem fact4892 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor)) fact4891
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4891 : TopologyByExample.CountablyMetacompactSpace (sp31) :=
-  propLogic168 _ _ _ ((«conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) → (CompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace (sp31))) ∧ ((CompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace (sp31))))) fact4834 fact4890
+private theorem fact4893 : TopologyByExample.CountablyMetacompactSpace (sp31) :=
+  propLogic168 _ _ _ ((«conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) → (CompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace (sp31))) ∧ ((CompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactDispersionCantor) → (TopologyByExample.CountablyMetacompactSpace (sp31))))) fact4836 fact4892
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4892 : CompactSpace (sp31) :=
-  propLogic165 (CompactSpace (sp31)) (CompactSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-compact.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : CompactSpace (sp31))) fact4834 fact4834
+private theorem fact4894 : CompactSpace (sp31) :=
+  propLogic165 (CompactSpace (sp31)) (CompactSpace TopologyByExample.CompactDispersionCantor) (fun _ _ ↦ («conditional_rule.product-compact.forward» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : CompactSpace (sp31))) fact4836 fact4836
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4893 : ParacompactSpace TopologyByExample.CompactDispersionCantor :=
-  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (ParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) : ParacompactSpace TopologyByExample.CompactDispersionCantor)) fact4834
+private theorem fact4895 : ParacompactSpace TopologyByExample.CompactDispersionCantor :=
+  propLogic4 (CompactSpace TopologyByExample.CompactDispersionCantor) (ParacompactSpace TopologyByExample.CompactDispersionCantor) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) : ParacompactSpace TopologyByExample.CompactDispersionCantor)) fact4836
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4894 : ParacompactSpace (sp31) :=
-  propLogic149 _ _ _ ((«conditional_rule.product-compact-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((CompactSpace TopologyByExample.CompactDispersionCantor) → (ParacompactSpace TopologyByExample.CompactDispersionCantor) → (ParacompactSpace (sp31))))) fact4834 fact4893
+private theorem fact4896 : ParacompactSpace (sp31) :=
+  propLogic149 _ _ _ ((«conditional_rule.product-compact-paracompact» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((CompactSpace TopologyByExample.CompactDispersionCantor) → (ParacompactSpace TopologyByExample.CompactDispersionCantor) → (ParacompactSpace (sp31))))) fact4836 fact4895
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4895 : T1Space TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instT1Space
+private theorem fact4897 : T1Space TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instT1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4896 : T0Space TopologyByExample.TwoLimitSequence :=
-  propLogic0 (T0Space TopologyByExample.TwoLimitSequence) (T1Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.TwoLimitSequence)) : T0Space TopologyByExample.TwoLimitSequence)) fact4895
+private theorem fact4898 : T0Space TopologyByExample.TwoLimitSequence :=
+  propLogic0 (T0Space TopologyByExample.TwoLimitSequence) (T1Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.TwoLimitSequence)) : T0Space TopologyByExample.TwoLimitSequence)) fact4897
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4897 : T0Space (sp76) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-t0» (X := (TopologyByExample.TwoLimitSequence)) : (T0Space (sp76)) ↔ (T0Space TopologyByExample.TwoLimitSequence))) fact4896
+private theorem fact4899 : T0Space (sp76) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-t0» (X := (TopologyByExample.TwoLimitSequence)) : (T0Space (sp76)) ↔ (T0Space TopologyByExample.TwoLimitSequence))) fact4898
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4898 : T1Space (sp76) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-t1» (X := (TopologyByExample.TwoLimitSequence)) : (T1Space (sp76)) ↔ (T1Space TopologyByExample.TwoLimitSequence))) fact4895
+private theorem fact4900 : T1Space (sp76) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-t1» (X := (TopologyByExample.TwoLimitSequence)) : (T1Space (sp76)) ↔ (T1Space TopologyByExample.TwoLimitSequence))) fact4897
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4899 : ¬(T2Space TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_t2Space
+private theorem fact4901 : ¬(T2Space TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4900 : ¬(T2Space (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-t2» (X := (TopologyByExample.TwoLimitSequence)) : (T2Space (sp76)) ↔ (T2Space TopologyByExample.TwoLimitSequence))) fact4899
+private theorem fact4902 : ¬(T2Space (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-t2» (X := (TopologyByExample.TwoLimitSequence)) : (T2Space (sp76)) ↔ (T2Space TopologyByExample.TwoLimitSequence))) fact4901
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4901 : ¬(T25Space TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (T2Space TopologyByExample.TwoLimitSequence) (T25Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4899
+private theorem fact4903 : ¬(T25Space TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (T2Space TopologyByExample.TwoLimitSequence) (T25Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4901
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4902 : ¬(T25Space (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-urysohn» (X := (TopologyByExample.TwoLimitSequence)) : (T25Space (sp76)) ↔ (T25Space TopologyByExample.TwoLimitSequence))) fact4901
+private theorem fact4904 : ¬(T25Space (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-urysohn» (X := (TopologyByExample.TwoLimitSequence)) : (T25Space (sp76)) ↔ (T25Space TopologyByExample.TwoLimitSequence))) fact4903
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4903 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence) (T25Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.TwoLimitSequence)) : T25Space TopologyByExample.TwoLimitSequence)) fact4901
+private theorem fact4905 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence) (T25Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.TwoLimitSequence)) : T25Space TopologyByExample.TwoLimitSequence)) fact4903
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4904 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-functionally-hausdorff» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.FunctionallyHausdorffSpace (sp76)) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence))) fact4903
+private theorem fact4906 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-functionally-hausdorff» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.FunctionallyHausdorffSpace (sp76)) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TwoLimitSequence))) fact4905
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4905 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_semiregularSpace
+private theorem fact4907 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_semiregularSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4906 : ¬(RegularSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (RegularSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.TwoLimitSequence)) : TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence)) fact4905
+private theorem fact4908 : ¬(RegularSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (RegularSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.TwoLimitSequence)) : TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence)) fact4907
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4907 : ¬(RegularSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-regular» (X := (TopologyByExample.TwoLimitSequence)) : (RegularSpace (sp76)) ↔ (RegularSpace TopologyByExample.TwoLimitSequence))) fact4906
+private theorem fact4909 : ¬(RegularSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-regular» (X := (TopologyByExample.TwoLimitSequence)) : (RegularSpace (sp76)) ↔ (RegularSpace TopologyByExample.TwoLimitSequence))) fact4908
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4908 : ¬(CompletelyRegularSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (CompletelyRegularSpace TopologyByExample.TwoLimitSequence) (RegularSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.TwoLimitSequence)) : RegularSpace TopologyByExample.TwoLimitSequence)) fact4906
+private theorem fact4910 : ¬(CompletelyRegularSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (CompletelyRegularSpace TopologyByExample.TwoLimitSequence) (RegularSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.TwoLimitSequence)) : RegularSpace TopologyByExample.TwoLimitSequence)) fact4908
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4909 : ¬(CompletelyRegularSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-completely-regular» (X := (TopologyByExample.TwoLimitSequence)) : (CompletelyRegularSpace (sp76)) ↔ (CompletelyRegularSpace TopologyByExample.TwoLimitSequence))) fact4908
+private theorem fact4911 : ¬(CompletelyRegularSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-completely-regular» (X := (TopologyByExample.TwoLimitSequence)) : (CompletelyRegularSpace (sp76)) ↔ (CompletelyRegularSpace TopologyByExample.TwoLimitSequence))) fact4910
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4910 : R0Space TopologyByExample.TwoLimitSequence :=
-  propLogic0 (R0Space TopologyByExample.TwoLimitSequence) (T1Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.TwoLimitSequence)) : R0Space TopologyByExample.TwoLimitSequence)) fact4895
+private theorem fact4912 : R0Space TopologyByExample.TwoLimitSequence :=
+  propLogic0 (R0Space TopologyByExample.TwoLimitSequence) (T1Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.t1-implies-r0» (X := (TopologyByExample.TwoLimitSequence)) : R0Space TopologyByExample.TwoLimitSequence)) fact4897
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4911 : ¬(NormalSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic11 (CompletelyRegularSpace TopologyByExample.TwoLimitSequence) (NormalSpace TopologyByExample.TwoLimitSequence) (R0Space TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.TwoLimitSequence)) : CompletelyRegularSpace TopologyByExample.TwoLimitSequence)) fact4910 fact4908
+private theorem fact4913 : ¬(NormalSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic11 (CompletelyRegularSpace TopologyByExample.TwoLimitSequence) (NormalSpace TopologyByExample.TwoLimitSequence) (R0Space TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.TwoLimitSequence)) : CompletelyRegularSpace TopologyByExample.TwoLimitSequence)) fact4912 fact4910
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4912 : ¬(NormalSpace (sp76)) :=
-  propLogic23 _ _ ((«conditional_rule.countable-power-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((NormalSpace (sp76)) → (NormalSpace TopologyByExample.TwoLimitSequence)))) fact4911
+private theorem fact4914 : ¬(NormalSpace (sp76)) :=
+  propLogic23 _ _ ((«conditional_rule.countable-power-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((NormalSpace (sp76)) → (NormalSpace TopologyByExample.TwoLimitSequence)))) fact4913
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4913 : ¬(CompletelyNormalSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (CompletelyNormalSpace TopologyByExample.TwoLimitSequence) (NormalSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.TwoLimitSequence)) : NormalSpace TopologyByExample.TwoLimitSequence)) fact4911
+private theorem fact4915 : ¬(CompletelyNormalSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.TwoLimitSequence) (NormalSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.TwoLimitSequence)) : NormalSpace TopologyByExample.TwoLimitSequence)) fact4913
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4914 : ¬(CompletelyNormalSpace (sp76)) :=
-  propLogic23 _ _ ((«conditional_rule.countable-power-completely-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((CompletelyNormalSpace (sp76)) → (CompletelyNormalSpace TopologyByExample.TwoLimitSequence)))) fact4913
+private theorem fact4916 : ¬(CompletelyNormalSpace (sp76)) :=
+  propLogic23 _ _ ((«conditional_rule.countable-power-completely-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((CompletelyNormalSpace (sp76)) → (CompletelyNormalSpace TopologyByExample.TwoLimitSequence)))) fact4915
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4915 : ¬(PerfectlyNormalSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (CompletelyNormalSpace TopologyByExample.TwoLimitSequence) (PerfectlyNormalSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.TwoLimitSequence)) : CompletelyNormalSpace TopologyByExample.TwoLimitSequence)) fact4913
+private theorem fact4917 : ¬(PerfectlyNormalSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (CompletelyNormalSpace TopologyByExample.TwoLimitSequence) (PerfectlyNormalSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.TwoLimitSequence)) : CompletelyNormalSpace TopologyByExample.TwoLimitSequence)) fact4915
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4916 : ¬(PerfectlyNormalSpace (sp76)) :=
-  propLogic23 _ _ ((«conditional_rule.countable-power-perfectly-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((PerfectlyNormalSpace (sp76)) → (PerfectlyNormalSpace TopologyByExample.TwoLimitSequence)))) fact4915
+private theorem fact4918 : ¬(PerfectlyNormalSpace (sp76)) :=
+  propLogic23 _ _ ((«conditional_rule.countable-power-perfectly-normal» (X := (TopologyByExample.TwoLimitSequence)) : ((PerfectlyNormalSpace (sp76)) → (PerfectlyNormalSpace TopologyByExample.TwoLimitSequence)))) fact4917
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4917 : TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instTotallyDisconnectedSpace
+private theorem fact4919 : TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instTotallyDisconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4918 : ¬(ExtremallyDisconnected TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_extremallyDisconnected
+private theorem fact4920 : ¬(ExtremallyDisconnected TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_extremallyDisconnected
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4919 : ¬(DiscreteTopology TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (DiscreteTopology TopologyByExample.TwoLimitSequence) (ExtremallyDisconnected TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : ExtremallyDisconnected TopologyByExample.TwoLimitSequence)) fact4918
+private theorem fact4921 : ¬(DiscreteTopology TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (DiscreteTopology TopologyByExample.TwoLimitSequence) (ExtremallyDisconnected TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : ExtremallyDisconnected TopologyByExample.TwoLimitSequence)) fact4920
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4920 : ¬(PreconnectedSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic10 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (DiscreteTopology TopologyByExample.TwoLimitSequence) (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.TwoLimitSequence)) : DiscreteTopology TopologyByExample.TwoLimitSequence)) fact4917 fact4919
+private theorem fact4922 : ¬(PreconnectedSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic10 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (DiscreteTopology TopologyByExample.TwoLimitSequence) (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.TwoLimitSequence)) : DiscreteTopology TopologyByExample.TwoLimitSequence)) fact4919 fact4921
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4921 : ¬(PreconnectedSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-connected» (X := (TopologyByExample.TwoLimitSequence)) : (PreconnectedSpace (sp76)) ↔ (PreconnectedSpace TopologyByExample.TwoLimitSequence))) fact4920
+private theorem fact4923 : ¬(PreconnectedSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-connected» (X := (TopologyByExample.TwoLimitSequence)) : (PreconnectedSpace (sp76)) ↔ (PreconnectedSpace TopologyByExample.TwoLimitSequence))) fact4922
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4922 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.TwoLimitSequence)) : PreconnectedSpace TopologyByExample.TwoLimitSequence)) fact4920
+private theorem fact4924 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.TwoLimitSequence)) : PreconnectedSpace TopologyByExample.TwoLimitSequence)) fact4922
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4923 : ¬(TopologyByExample.PathPreconnectedSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-path-connected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.PathPreconnectedSpace (sp76)) ↔ (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence))) fact4922
+private theorem fact4925 : ¬(TopologyByExample.PathPreconnectedSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-path-connected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.PathPreconnectedSpace (sp76)) ↔ (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence))) fact4924
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4924 : ¬(TopologyByExample.ArcConnectedSpace (sp76)) :=
-  propLogic3 (TopologyByExample.ArcConnectedSpace (sp76)) (TopologyByExample.PathPreconnectedSpace (sp76)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp76)) : TopologyByExample.PathPreconnectedSpace (sp76))) fact4923
+private theorem fact4926 : ¬(TopologyByExample.ArcConnectedSpace (sp76)) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace (sp76)) (TopologyByExample.PathPreconnectedSpace (sp76)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp76)) : TopologyByExample.PathPreconnectedSpace (sp76))) fact4925
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4925 : ¬(LocallyConnectedSpace (sp76)) :=
-  propLogic143 _ _ _ ((«conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.TwoLimitSequence)) : ((LocallyConnectedSpace (sp76)) → (LocallyConnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyConnectedSpace (sp76)) → (PreconnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyConnectedSpace TopologyByExample.TwoLimitSequence) → (PreconnectedSpace TopologyByExample.TwoLimitSequence) → (LocallyConnectedSpace (sp76))))) fact4920
+private theorem fact4927 : ¬(LocallyConnectedSpace (sp76)) :=
+  propLogic143 _ _ _ ((«conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.TwoLimitSequence)) : ((LocallyConnectedSpace (sp76)) → (LocallyConnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyConnectedSpace (sp76)) → (PreconnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyConnectedSpace TopologyByExample.TwoLimitSequence) → (PreconnectedSpace TopologyByExample.TwoLimitSequence) → (LocallyConnectedSpace (sp76))))) fact4922
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4926 : ¬(LocallyPathConnectedSpace (sp76)) :=
-  propLogic144 _ _ _ ((«conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.TwoLimitSequence)) : ((LocallyPathConnectedSpace (sp76)) → (LocallyPathConnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyPathConnectedSpace (sp76)) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyPathConnectedSpace TopologyByExample.TwoLimitSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) → (LocallyPathConnectedSpace (sp76))))) fact4922
+private theorem fact4928 : ¬(LocallyPathConnectedSpace (sp76)) :=
+  propLogic144 _ _ _ ((«conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.TwoLimitSequence)) : ((LocallyPathConnectedSpace (sp76)) → (LocallyPathConnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyPathConnectedSpace (sp76)) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence)) ∧ ((LocallyPathConnectedSpace TopologyByExample.TwoLimitSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.TwoLimitSequence) → (LocallyPathConnectedSpace (sp76))))) fact4924
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4927 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp76)) :=
-  propLogic3 (TopologyByExample.LocallyArcConnectedSpace (sp76)) (LocallyPathConnectedSpace (sp76)) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp76)) : LocallyPathConnectedSpace (sp76))) fact4926
+private theorem fact4929 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp76)) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace (sp76)) (LocallyPathConnectedSpace (sp76)) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp76)) : LocallyPathConnectedSpace (sp76))) fact4928
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4928 : ¬(TopologyByExample.BiconnectedSpace (sp76)) :=
-  propLogic3 (TopologyByExample.BiconnectedSpace (sp76)) (PreconnectedSpace (sp76)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp76)) : PreconnectedSpace (sp76))) fact4921
+private theorem fact4930 : ¬(TopologyByExample.BiconnectedSpace (sp76)) :=
+  propLogic3 (TopologyByExample.BiconnectedSpace (sp76)) (PreconnectedSpace (sp76)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp76)) : PreconnectedSpace (sp76))) fact4923
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4929 : ¬(TopologyByExample.HasDispersionPoint (sp76)) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace (sp76)) (TopologyByExample.HasDispersionPoint (sp76)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp76)) : TopologyByExample.BiconnectedSpace (sp76))) fact4928
+private theorem fact4931 : ¬(TopologyByExample.HasDispersionPoint (sp76)) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace (sp76)) (TopologyByExample.HasDispersionPoint (sp76)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp76)) : TopologyByExample.BiconnectedSpace (sp76))) fact4930
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4930 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.TwoLimitSequence)) : PreconnectedSpace TopologyByExample.TwoLimitSequence)) fact4920
+private theorem fact4932 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (PreconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.TwoLimitSequence)) : PreconnectedSpace TopologyByExample.TwoLimitSequence)) fact4922
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4931 : ¬(TopologyByExample.StronglyConnectedSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-strongly-connected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.StronglyConnectedSpace (sp76)) ↔ (TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence))) fact4930
+private theorem fact4933 : ¬(TopologyByExample.StronglyConnectedSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-strongly-connected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.StronglyConnectedSpace (sp76)) ↔ (TopologyByExample.StronglyConnectedSpace TopologyByExample.TwoLimitSequence))) fact4932
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4932 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence :=
-  propLogic4 (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence)) fact4917
+private theorem fact4934 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence :=
+  propLogic4 (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence)) fact4919
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4933 : TopologyByExample.TotallyPathDisconnectedSpace (sp76) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-totally-path-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.TotallyPathDisconnectedSpace (sp76)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence))) fact4932
+private theorem fact4935 : TopologyByExample.TotallyPathDisconnectedSpace (sp76) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-totally-path-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : (TopologyByExample.TotallyPathDisconnectedSpace (sp76)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.TwoLimitSequence))) fact4934
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4934 : TotallyDisconnectedSpace (sp76) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-totally-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : (TotallyDisconnectedSpace (sp76)) ↔ (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence))) fact4917
+private theorem fact4936 : TotallyDisconnectedSpace (sp76) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-totally-disconnected» (X := (TopologyByExample.TwoLimitSequence)) : (TotallyDisconnectedSpace (sp76)) ↔ (TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence))) fact4919
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4935 : ¬(TotallySeparatedSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (T2Space TopologyByExample.TwoLimitSequence) (TotallySeparatedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4899
+private theorem fact4937 : ¬(TotallySeparatedSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (T2Space TopologyByExample.TwoLimitSequence) (TotallySeparatedSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4901
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4936 : ¬(TotallySeparatedSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-totally-separated» (X := (TopologyByExample.TwoLimitSequence)) : (TotallySeparatedSpace (sp76)) ↔ (TotallySeparatedSpace TopologyByExample.TwoLimitSequence))) fact4935
+private theorem fact4938 : ¬(TotallySeparatedSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-totally-separated» (X := (TopologyByExample.TwoLimitSequence)) : (TotallySeparatedSpace (sp76)) ↔ (TotallySeparatedSpace TopologyByExample.TwoLimitSequence))) fact4937
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4937 : ¬(ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic20 (T0Space TopologyByExample.TwoLimitSequence) (TotallySeparatedSpace TopologyByExample.TwoLimitSequence) (ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoLimitSequence)) : TotallySeparatedSpace TopologyByExample.TwoLimitSequence)) fact4896 fact4935
+private theorem fact4939 : ¬(ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic20 (T0Space TopologyByExample.TwoLimitSequence) (TotallySeparatedSpace TopologyByExample.TwoLimitSequence) (ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoLimitSequence)) : TotallySeparatedSpace TopologyByExample.TwoLimitSequence)) fact4898 fact4937
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4938 : ¬(ZeroDimensionalSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-zero-dimensional» (X := (TopologyByExample.TwoLimitSequence)) : (ZeroDimensionalSpace (sp76)) ↔ (ZeroDimensionalSpace TopologyByExample.TwoLimitSequence))) fact4937
+private theorem fact4940 : ¬(ZeroDimensionalSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-zero-dimensional» (X := (TopologyByExample.TwoLimitSequence)) : (ZeroDimensionalSpace (sp76)) ↔ (ZeroDimensionalSpace TopologyByExample.TwoLimitSequence))) fact4939
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4939 : ¬(Subsingleton TopologyByExample.TwoLimitSequence) :=
-  propLogic2 (DiscreteTopology TopologyByExample.TwoLimitSequence) (Subsingleton TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.TwoLimitSequence)) : DiscreteTopology TopologyByExample.TwoLimitSequence)) fact4919
+private theorem fact4941 : ¬(Subsingleton TopologyByExample.TwoLimitSequence) :=
+  propLogic2 (DiscreteTopology TopologyByExample.TwoLimitSequence) (Subsingleton TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.TwoLimitSequence)) : DiscreteTopology TopologyByExample.TwoLimitSequence)) fact4921
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4940 : ¬(TopologyByExample.ScatteredSpace (sp76)) :=
-  propLogic145 _ _ ((«conditional_rule.countable-power-scattered» (X := (TopologyByExample.TwoLimitSequence)) : ((TopologyByExample.ScatteredSpace (sp76)) → (Subsingleton TopologyByExample.TwoLimitSequence)) ∧ ((Subsingleton TopologyByExample.TwoLimitSequence) → (TopologyByExample.ScatteredSpace (sp76))))) fact4939
+private theorem fact4942 : ¬(TopologyByExample.ScatteredSpace (sp76)) :=
+  propLogic145 _ _ ((«conditional_rule.countable-power-scattered» (X := (TopologyByExample.TwoLimitSequence)) : ((TopologyByExample.ScatteredSpace (sp76)) → (Subsingleton TopologyByExample.TwoLimitSequence)) ∧ ((Subsingleton TopologyByExample.TwoLimitSequence) → (TopologyByExample.ScatteredSpace (sp76))))) fact4941
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4941 : ¬(DiscreteTopology (sp76)) :=
-  propLogic145 _ _ ((«conditional_rule.countable-power-discrete» (X := (TopologyByExample.TwoLimitSequence)) : ((DiscreteTopology (sp76)) → (Subsingleton TopologyByExample.TwoLimitSequence)) ∧ ((Subsingleton TopologyByExample.TwoLimitSequence) → (DiscreteTopology (sp76))))) fact4939
+private theorem fact4943 : ¬(DiscreteTopology (sp76)) :=
+  propLogic145 _ _ ((«conditional_rule.countable-power-discrete» (X := (TopologyByExample.TwoLimitSequence)) : ((DiscreteTopology (sp76)) → (Subsingleton TopologyByExample.TwoLimitSequence)) ∧ ((Subsingleton TopologyByExample.TwoLimitSequence) → (DiscreteTopology (sp76))))) fact4941
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4942 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) (T2Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4899
+private theorem fact4944 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) (T2Space TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.TwoLimitSequence)) : T2Space TopologyByExample.TwoLimitSequence)) fact4901
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4943 : ¬(TopologicalSpace.MetrizableSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : (TopologicalSpace.MetrizableSpace (sp76)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence))) fact4942
+private theorem fact4945 : ¬(TopologicalSpace.MetrizableSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : (TopologicalSpace.MetrizableSpace (sp76)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence))) fact4944
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4944 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence) (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence)) fact4942
+private theorem fact4946 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence) (TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : TopologicalSpace.MetrizableSpace TopologyByExample.TwoLimitSequence)) fact4944
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4945 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp76)) :=
-  propLogic25 _ _ ((«conditional_rule.countable-power-completely-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp76)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence))) fact4944
+private theorem fact4947 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp76)) :=
+  propLogic25 _ _ ((«conditional_rule.countable-power-completely-metrizable» (X := (TopologyByExample.TwoLimitSequence)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp76)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TwoLimitSequence))) fact4946
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4946 : CompactSpace TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instCompactSpace
+private theorem fact4948 : CompactSpace TopologyByExample.TwoLimitSequence := TopologyByExample.TwoLimitSequence.instCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4947 : CompactSpace (sp76) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-compact» (X := (TopologyByExample.TwoLimitSequence)) : (CompactSpace (sp76)) ↔ (CompactSpace TopologyByExample.TwoLimitSequence))) fact4946
+private theorem fact4949 : CompactSpace (sp76) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-compact» (X := (TopologyByExample.TwoLimitSequence)) : (CompactSpace (sp76)) ↔ (CompactSpace TopologyByExample.TwoLimitSequence))) fact4948
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4948 : CountablyCompactSpace (sp76) :=
-  propLogic4 (CompactSpace (sp76)) (CountablyCompactSpace (sp76)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (sp76)) : CountablyCompactSpace (sp76))) fact4947
+private theorem fact4950 : CountablyCompactSpace (sp76) :=
+  propLogic4 (CompactSpace (sp76)) (CountablyCompactSpace (sp76)) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (sp76)) : CountablyCompactSpace (sp76))) fact4949
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4949 : TopologyByExample.CountablyParacompactSpace (sp76) :=
-  propLogic4 (CountablyCompactSpace (sp76)) (TopologyByExample.CountablyParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp76)) : TopologyByExample.CountablyParacompactSpace (sp76))) fact4948
+private theorem fact4951 : TopologyByExample.CountablyParacompactSpace (sp76) :=
+  propLogic4 (CountablyCompactSpace (sp76)) (TopologyByExample.CountablyParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp76)) : TopologyByExample.CountablyParacompactSpace (sp76))) fact4950
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4950 : TopologyByExample.CountablyMetacompactSpace (sp76) :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace (sp76)) (TopologyByExample.CountablyParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp76)) : TopologyByExample.CountablyMetacompactSpace (sp76))) fact4949
+private theorem fact4952 : TopologyByExample.CountablyMetacompactSpace (sp76) :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace (sp76)) (TopologyByExample.CountablyParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp76)) : TopologyByExample.CountablyMetacompactSpace (sp76))) fact4951
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4951 : ParacompactSpace (sp76) :=
-  propLogic4 (CompactSpace (sp76)) (ParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (sp76)) : ParacompactSpace (sp76))) fact4947
+private theorem fact4953 : ParacompactSpace (sp76) :=
+  propLogic4 (CompactSpace (sp76)) (ParacompactSpace (sp76)) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (sp76)) : ParacompactSpace (sp76))) fact4949
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4952 : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.scatteredSpace
+private theorem fact4954 : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.scatteredSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4953 : T0Space TopologyByExample.KhalimskyOmegaOne :=
-  propLogic4 (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (T0Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.scattered-implies-t0» (X := (TopologyByExample.KhalimskyOmegaOne)) : T0Space TopologyByExample.KhalimskyOmegaOne)) fact4952
+private theorem fact4955 : T0Space TopologyByExample.KhalimskyOmegaOne :=
+  propLogic4 (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (T0Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.scattered-implies-t0» (X := (TopologyByExample.KhalimskyOmegaOne)) : T0Space TopologyByExample.KhalimskyOmegaOne)) fact4954
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4954 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_totallyPathDisconnectedSpace
+private theorem fact4956 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_totallyPathDisconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4955 : ¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4954
+private theorem fact4957 : ¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4956
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4956 : ¬(T1Space TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic37 (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (T1Space TopologyByExample.KhalimskyOmegaOne) (TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4952 fact4955
+private theorem fact4958 : ¬(T1Space TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic37 (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (T1Space TopologyByExample.KhalimskyOmegaOne) (TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4954 fact4957
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4957 : CompactSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.CompactParacompactProfiles.khalimskyOmegaOne_compactSpace
+private theorem fact4959 : CompactSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.CompactParacompactProfiles.khalimskyOmegaOne_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4958 : ¬(NormalSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_normalSpace
+private theorem fact4960 : ¬(NormalSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_normalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4959 : ¬(T2Space TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic24 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (T2Space TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4957 fact4958
+private theorem fact4961 : ¬(T2Space TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic24 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (T2Space TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4959 fact4960
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4960 : ¬(T25Space TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic2 (T2Space TopologyByExample.KhalimskyOmegaOne) (T25Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4959
+private theorem fact4962 : ¬(T25Space TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic2 (T2Space TopologyByExample.KhalimskyOmegaOne) (T25Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4961
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4961 : PreconnectedSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.preconnectedSpace
+private theorem fact4963 : PreconnectedSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.preconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4962 : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne :=
-  propLogic135 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4957 fact4961 fact4952
+private theorem fact4964 : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne :=
+  propLogic135 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4959 fact4963 fact4954
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4963 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_biconnectedSpace
+private theorem fact4965 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4964 : ¬(Subsingleton TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) (Subsingleton TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4963
+private theorem fact4966 : ¬(Subsingleton TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) (Subsingleton TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4965
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4965 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic22 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (Subsingleton TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.KhalimskyOmegaOne)) : Subsingleton TopologyByExample.KhalimskyOmegaOne)) fact4962 fact4964
+private theorem fact4967 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic22 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (Subsingleton TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.KhalimskyOmegaOne)) : Subsingleton TopologyByExample.KhalimskyOmegaOne)) fact4964 fact4966
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4966 : ParacompactSpace TopologyByExample.KhalimskyOmegaOne :=
-  propLogic4 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : ParacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4957
+private theorem fact4968 : ParacompactSpace TopologyByExample.KhalimskyOmegaOne :=
+  propLogic4 (CompactSpace TopologyByExample.KhalimskyOmegaOne) (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : ParacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4959
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4967 : ¬(RegularSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic44 (NormalSpace TopologyByExample.KhalimskyOmegaOne) (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) (RegularSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.paracompact-regular-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4966 fact4958
+private theorem fact4969 : ¬(RegularSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic44 (NormalSpace TopologyByExample.KhalimskyOmegaOne) (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) (RegularSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.paracompact-regular-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4968 fact4960
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4968 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_pathPreconnectedSpace
+private theorem fact4970 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) := TopologyByExample.KhalimskyOmegaOne.not_pathPreconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4969 : ¬(IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.indiscrete-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4968
+private theorem fact4971 : ¬(IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.indiscrete-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4970
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4970 : ¬(CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic39 (CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne) (IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.KhalimskyOmegaOne)) : IndiscreteTopology TopologyByExample.KhalimskyOmegaOne)) fact4962 fact4969
+private theorem fact4972 : ¬(CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic39 (CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne) (IndiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.KhalimskyOmegaOne)) : IndiscreteTopology TopologyByExample.KhalimskyOmegaOne)) fact4964 fact4971
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4971 : ¬(CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4958
+private theorem fact4973 : ¬(CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4960
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4972 : ¬(PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic2 (CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) (PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4971
+private theorem fact4974 : ¬(PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic2 (CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne) (PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4973
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4973 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4968
+private theorem fact4975 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4970
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4974 : LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.locallyConnectedSpace
+private theorem fact4976 : LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4975 : ¬(LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic37 (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4961 fact4968
+private theorem fact4977 : ¬(LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic37 (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4963 fact4970
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4976 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4975
+private theorem fact4978 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4977
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4977 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4963
+private theorem fact4979 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4965
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4978 : ¬(TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic2 (T2Space TopologyByExample.KhalimskyOmegaOne) (TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4959
+private theorem fact4980 : ¬(TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic2 (T2Space TopologyByExample.KhalimskyOmegaOne) (TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4961
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4979 : ¬(ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic24 (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.locally-connected-zero-dimensional-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4974 fact4975
+private theorem fact4981 : ¬(ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic24 (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.locally-connected-zero-dimensional-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4976 fact4977
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4980 : ¬(TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.fully-t4-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4958
+private theorem fact4982 : ¬(TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) (NormalSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.fully-t4-implies-normal» (X := (TopologyByExample.KhalimskyOmegaOne)) : NormalSpace TopologyByExample.KhalimskyOmegaOne)) fact4960
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4981 : ¬(DiscreteTopology TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (DiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne)) fact4980
+private theorem fact4983 : ¬(DiscreteTopology TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (DiscreteTopology TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.FullyT4Space TopologyByExample.KhalimskyOmegaOne)) fact4982
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4982 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne) (T2Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4959
+private theorem fact4984 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic3 (TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne) (T2Space TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) : T2Space TopologyByExample.KhalimskyOmegaOne)) fact4961
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4983 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne) :=
-  propLogic43 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne) (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.completely-metrizable-locally-connected-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4974 fact4975
+private theorem fact4985 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne) :=
+  propLogic43 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne) (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) (LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne) (fun _ _ ↦ («conditional_rule.completely-metrizable-locally-connected-implies-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) : LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) fact4976 fact4977
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4984 : CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.countablyCompactSpace
+private theorem fact4986 : CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne := TopologyByExample.KhalimskyOmegaOne.countablyCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4985 : TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne :=
-  propLogic4 (CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4984
+private theorem fact4987 : TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne :=
+  propLogic4 (CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4986
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4986 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4985
+private theorem fact4988 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne) (TopologyByExample.CountablyParacompactSpace TopologyByExample.KhalimskyOmegaOne) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.KhalimskyOmegaOne)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne)) fact4987
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4987 : T0Space (sp57) :=
+private theorem fact4989 : T0Space (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-t0» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (T0Space (sp57)) ↔ (T0Space TopologyByExample.WarsawCircle) ∧ (T0Space TopologyByExample.WarsawCircle))) fact405 fact405
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4988 : T1Space (sp57) :=
+private theorem fact4990 : T1Space (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-t1» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (T1Space (sp57)) ↔ (T1Space TopologyByExample.WarsawCircle) ∧ (T1Space TopologyByExample.WarsawCircle))) fact404 fact404
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4989 : T2Space (sp57) :=
+private theorem fact4991 : T2Space (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-t2» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (T2Space (sp57)) ↔ (T2Space TopologyByExample.WarsawCircle) ∧ (T2Space TopologyByExample.WarsawCircle))) fact403 fact403
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4990 : T25Space (sp57) :=
+private theorem fact4992 : T25Space (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-urysohn» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (T25Space (sp57)) ↔ (T25Space TopologyByExample.WarsawCircle) ∧ (T25Space TopologyByExample.WarsawCircle))) fact1753 fact1753
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4991 : TopologyByExample.FunctionallyHausdorffSpace (sp57) :=
+private theorem fact4993 : TopologyByExample.FunctionallyHausdorffSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologyByExample.FunctionallyHausdorffSpace (sp57)) ↔ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.WarsawCircle) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.WarsawCircle))) fact1752 fact1752
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4992 : RegularSpace (sp57) :=
+private theorem fact4994 : RegularSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-regular» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (RegularSpace (sp57)) ↔ (RegularSpace TopologyByExample.WarsawCircle) ∧ (RegularSpace TopologyByExample.WarsawCircle))) fact1756 fact1756
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4993 : CompletelyRegularSpace (sp57) :=
+private theorem fact4995 : CompletelyRegularSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-completely-regular» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (CompletelyRegularSpace (sp57)) ↔ (CompletelyRegularSpace TopologyByExample.WarsawCircle) ∧ (CompletelyRegularSpace TopologyByExample.WarsawCircle))) fact1774 fact1774
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4994 : NormalSpace (sp57) :=
+private theorem fact4996 : NormalSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-normal» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (NormalSpace (sp57)) ↔ (NormalSpace TopologyByExample.WarsawCircle) ∧ (NormalSpace TopologyByExample.WarsawCircle))) fact1808 fact1808
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4995 : CompletelyNormalSpace (sp57) :=
+private theorem fact4997 : CompletelyNormalSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-completely-normal» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (CompletelyNormalSpace (sp57)) ↔ (CompletelyNormalSpace TopologyByExample.WarsawCircle) ∧ (CompletelyNormalSpace TopologyByExample.WarsawCircle))) fact432 fact432
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4996 : PerfectlyNormalSpace (sp57) :=
+private theorem fact4998 : PerfectlyNormalSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (PerfectlyNormalSpace (sp57)) ↔ (PerfectlyNormalSpace TopologyByExample.WarsawCircle) ∧ (PerfectlyNormalSpace TopologyByExample.WarsawCircle))) fact431 fact431
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4997 : ¬(PreconnectedSpace (sp57)) :=
-  have _h10098 : Nonempty TopologyByExample.WarsawCircle := inferInstance
-  have _h10099 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+private theorem fact4999 : ¬(PreconnectedSpace (sp57)) :=
+  have _h10100 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+  have _h10101 : Nonempty TopologyByExample.WarsawCircle := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : ((PreconnectedSpace (sp57)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4998 : ¬(TopologyByExample.PathPreconnectedSpace (sp57)) :=
-  have _h10102 : Nonempty TopologyByExample.WarsawCircle := inferInstance
-  have _h10103 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+private theorem fact5000 : ¬(TopologyByExample.PathPreconnectedSpace (sp57)) :=
+  have _h10104 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+  have _h10105 : Nonempty TopologyByExample.WarsawCircle := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-path-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : ((TopologyByExample.PathPreconnectedSpace (sp57)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact4999 : ¬(TopologyByExample.ArcConnectedSpace (sp57)) :=
-  propLogic3 (TopologyByExample.ArcConnectedSpace (sp57)) (TopologyByExample.PathPreconnectedSpace (sp57)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp57)) : TopologyByExample.PathPreconnectedSpace (sp57))) fact4998
+private theorem fact5001 : ¬(TopologyByExample.ArcConnectedSpace (sp57)) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace (sp57)) (TopologyByExample.PathPreconnectedSpace (sp57)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp57)) : TopologyByExample.PathPreconnectedSpace (sp57))) fact5000
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5000 : ¬(LocallyConnectedSpace (sp57)) :=
+private theorem fact5002 : ¬(LocallyConnectedSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-locally-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (LocallyConnectedSpace (sp57)) ↔ (LocallyConnectedSpace TopologyByExample.WarsawCircle) ∧ (LocallyConnectedSpace TopologyByExample.WarsawCircle))) fact460
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5001 : ¬(LocallyPathConnectedSpace (sp57)) :=
+private theorem fact5003 : ¬(LocallyPathConnectedSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (LocallyPathConnectedSpace (sp57)) ↔ (LocallyPathConnectedSpace TopologyByExample.WarsawCircle) ∧ (LocallyPathConnectedSpace TopologyByExample.WarsawCircle))) fact1775
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5002 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp57)) :=
+private theorem fact5004 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologyByExample.LocallyArcConnectedSpace (sp57)) ↔ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WarsawCircle) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WarsawCircle))) fact1978
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5003 : ¬(TopologyByExample.BiconnectedSpace (sp57)) :=
-  propLogic3 (TopologyByExample.BiconnectedSpace (sp57)) (PreconnectedSpace (sp57)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp57)) : PreconnectedSpace (sp57))) fact4997
+private theorem fact5005 : ¬(TopologyByExample.BiconnectedSpace (sp57)) :=
+  propLogic3 (TopologyByExample.BiconnectedSpace (sp57)) (PreconnectedSpace (sp57)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp57)) : PreconnectedSpace (sp57))) fact4999
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5004 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp57)) :=
+private theorem fact5006 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologyByExample.TotallyPathDisconnectedSpace (sp57)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.WarsawCircle) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.WarsawCircle))) fact463
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5005 : ¬(TopologyByExample.HasDispersionPoint (sp57)) :=
-  propLogic22 (TopologyByExample.HasDispersionPoint (sp57)) (T1Space (sp57)) (TopologyByExample.TotallyPathDisconnectedSpace (sp57)) (fun _ _ ↦ («conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (sp57)) : TopologyByExample.TotallyPathDisconnectedSpace (sp57))) fact4988 fact5004
+private theorem fact5007 : ¬(TopologyByExample.HasDispersionPoint (sp57)) :=
+  propLogic22 (TopologyByExample.HasDispersionPoint (sp57)) (T1Space (sp57)) (TopologyByExample.TotallyPathDisconnectedSpace (sp57)) (fun _ _ ↦ («conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (sp57)) : TopologyByExample.TotallyPathDisconnectedSpace (sp57))) fact4990 fact5006
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5006 : ¬(TopologyByExample.StronglyConnectedSpace (sp57)) :=
-  have _h10120 : Nonempty TopologyByExample.WarsawCircle := inferInstance
-  have _h10121 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+private theorem fact5008 : ¬(TopologyByExample.StronglyConnectedSpace (sp57)) :=
+  have _h10122 : Nonempty TopologyByExample.WarsawCircle := inferInstance
+  have _h10123 : Nonempty TopologyByExample.WarsawCircle := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : ((TopologyByExample.StronglyConnectedSpace (sp57)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5007 : ¬(TotallyDisconnectedSpace (sp57)) :=
+private theorem fact5009 : ¬(TotallyDisconnectedSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TotallyDisconnectedSpace (sp57)) ↔ (TotallyDisconnectedSpace TopologyByExample.WarsawCircle) ∧ (TotallyDisconnectedSpace TopologyByExample.WarsawCircle))) fact477
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5008 : ¬(TotallySeparatedSpace TopologyByExample.WarsawCircle) :=
+private theorem fact5010 : ¬(TotallySeparatedSpace TopologyByExample.WarsawCircle) :=
   propLogic2 (TotallyDisconnectedSpace TopologyByExample.WarsawCircle) (TotallySeparatedSpace TopologyByExample.WarsawCircle) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.WarsawCircle)) : TotallyDisconnectedSpace TopologyByExample.WarsawCircle)) fact477
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5009 : ¬(TotallySeparatedSpace (sp57)) :=
-  propLogic104 _ _ ((«conditional_rule.sum-totally-separated» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TotallySeparatedSpace (sp57)) ↔ (TotallySeparatedSpace TopologyByExample.WarsawCircle) ∧ (TotallySeparatedSpace TopologyByExample.WarsawCircle))) fact5008
+private theorem fact5011 : ¬(TotallySeparatedSpace (sp57)) :=
+  propLogic104 _ _ ((«conditional_rule.sum-totally-separated» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TotallySeparatedSpace (sp57)) ↔ (TotallySeparatedSpace TopologyByExample.WarsawCircle) ∧ (TotallySeparatedSpace TopologyByExample.WarsawCircle))) fact5010
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5010 : ¬(ZeroDimensionalSpace TopologyByExample.WarsawCircle) :=
+private theorem fact5012 : ¬(ZeroDimensionalSpace TopologyByExample.WarsawCircle) :=
   propLogic24 (PreconnectedSpace TopologyByExample.WarsawCircle) (IndiscreteTopology TopologyByExample.WarsawCircle) (ZeroDimensionalSpace TopologyByExample.WarsawCircle) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.WarsawCircle)) : IndiscreteTopology TopologyByExample.WarsawCircle)) fact476 fact1776
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5011 : ¬(ZeroDimensionalSpace (sp57)) :=
-  propLogic104 _ _ ((«conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (ZeroDimensionalSpace (sp57)) ↔ (ZeroDimensionalSpace TopologyByExample.WarsawCircle) ∧ (ZeroDimensionalSpace TopologyByExample.WarsawCircle))) fact5010
+private theorem fact5013 : ¬(ZeroDimensionalSpace (sp57)) :=
+  propLogic104 _ _ ((«conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (ZeroDimensionalSpace (sp57)) ↔ (ZeroDimensionalSpace TopologyByExample.WarsawCircle) ∧ (ZeroDimensionalSpace TopologyByExample.WarsawCircle))) fact5012
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5012 : ¬(TopologyByExample.ScatteredSpace (sp57)) :=
+private theorem fact5014 : ¬(TopologyByExample.ScatteredSpace (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-scattered» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologyByExample.ScatteredSpace (sp57)) ↔ (TopologyByExample.ScatteredSpace TopologyByExample.WarsawCircle) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.WarsawCircle))) fact4234
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5013 : ¬(DiscreteTopology (sp57)) :=
+private theorem fact5015 : ¬(DiscreteTopology (sp57)) :=
   propLogic104 _ _ ((«conditional_rule.sum-discrete» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (DiscreteTopology (sp57)) ↔ (DiscreteTopology TopologyByExample.WarsawCircle) ∧ (DiscreteTopology TopologyByExample.WarsawCircle))) fact461
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5014 : TopologicalSpace.MetrizableSpace (sp57) :=
+private theorem fact5016 : TopologicalSpace.MetrizableSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-metrizable» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologicalSpace.MetrizableSpace (sp57)) ↔ (TopologicalSpace.MetrizableSpace TopologyByExample.WarsawCircle) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.WarsawCircle))) fact402 fact402
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5015 : TopologicalSpace.IsCompletelyMetrizableSpace (sp57) :=
+private theorem fact5017 : TopologicalSpace.IsCompletelyMetrizableSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp57)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle))) fact401 fact401
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5016 : TopologyByExample.CountablyMetacompactSpace (sp57) :=
+private theorem fact5018 : TopologyByExample.CountablyMetacompactSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (TopologyByExample.CountablyMetacompactSpace (sp57)) ↔ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.WarsawCircle) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.WarsawCircle))) fact1789 fact1789
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5017 : CompactSpace (sp57) :=
+private theorem fact5019 : CompactSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-compact» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (CompactSpace (sp57)) ↔ (CompactSpace TopologyByExample.WarsawCircle) ∧ (CompactSpace TopologyByExample.WarsawCircle))) fact1772 fact1772
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5018 : ParacompactSpace (sp57) :=
+private theorem fact5020 : ParacompactSpace (sp57) :=
   propLogic103 _ _ ((«conditional_rule.sum-paracompact» (X := (TopologyByExample.WarsawCircle)) (Y := (TopologyByExample.WarsawCircle)) : (ParacompactSpace (sp57)) ↔ (ParacompactSpace TopologyByExample.WarsawCircle) ∧ (ParacompactSpace TopologyByExample.WarsawCircle))) fact4248 fact4248
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5019 : T0Space (sp64) :=
+private theorem fact5021 : T0Space (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-t0» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (T0Space (sp64)) ↔ (T0Space (ℕ → Bool)) ∧ (T0Space TopologyByExample.PseudoArcConstruction.Space))) fact4724 fact190
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5020 : T1Space (sp64) :=
+private theorem fact5022 : T1Space (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (T1Space (sp64)) ↔ (T1Space (ℕ → Bool)) ∧ (T1Space TopologyByExample.PseudoArcConstruction.Space))) fact1603 fact186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5021 : T2Space (sp64) :=
+private theorem fact5023 : T2Space (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (T2Space (sp64)) ↔ (T2Space (ℕ → Bool)) ∧ (T2Space TopologyByExample.PseudoArcConstruction.Space))) fact4735 fact198
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5022 : T25Space (sp64) :=
+private theorem fact5024 : T25Space (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-urysohn» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (T25Space (sp64)) ↔ (T25Space (ℕ → Bool)) ∧ (T25Space TopologyByExample.PseudoArcConstruction.Space))) fact4741 fact210
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5023 : TopologyByExample.FunctionallyHausdorffSpace (sp64) :=
+private theorem fact5025 : TopologyByExample.FunctionallyHausdorffSpace (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-functionally-hausdorff» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.FunctionallyHausdorffSpace (sp64)) ↔ (TopologyByExample.FunctionallyHausdorffSpace (ℕ → Bool)) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.PseudoArcConstruction.Space))) fact4746 fact209
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5024 : RegularSpace (sp64) :=
+private theorem fact5026 : RegularSpace (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-regular» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (RegularSpace (sp64)) ↔ (RegularSpace (ℕ → Bool)) ∧ (RegularSpace TopologyByExample.PseudoArcConstruction.Space))) fact1616 fact219
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5025 : CompletelyRegularSpace (sp64) :=
+private theorem fact5027 : CompletelyRegularSpace (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-completely-regular» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (CompletelyRegularSpace (sp64)) ↔ (CompletelyRegularSpace (ℕ → Bool)) ∧ (CompletelyRegularSpace TopologyByExample.PseudoArcConstruction.Space))) fact1623 fact224
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5026 : NormalSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (NormalSpace (sp64)) ↔ (NormalSpace (ℕ → Bool)) ∧ (NormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact4756 fact228
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5027 : PerfectlyNormalSpace (ℕ → Bool) :=
-  propLogic4 (TopologicalSpace.MetrizableSpace (ℕ → Bool)) (PerfectlyNormalSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ → Bool)) : PerfectlyNormalSpace (ℕ → Bool))) fact4825
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5028 : CompletelyNormalSpace (ℕ → Bool) :=
-  propLogic0 (CompletelyNormalSpace (ℕ → Bool)) (PerfectlyNormalSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℕ → Bool)) : CompletelyNormalSpace (ℕ → Bool))) fact5027
+private theorem fact5028 : NormalSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (NormalSpace (sp64)) ↔ (NormalSpace (ℕ → Bool)) ∧ (NormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact4758 fact228
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact5029 : CompletelyNormalSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (CompletelyNormalSpace (sp64)) ↔ (CompletelyNormalSpace (ℕ → Bool)) ∧ (CompletelyNormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact5028 fact234
+  propLogic32 _ _ _ ((«conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (CompletelyNormalSpace (sp64)) ↔ (CompletelyNormalSpace (ℕ → Bool)) ∧ (CompletelyNormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact4757 fact234
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5030 : PerfectlyNormalSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (PerfectlyNormalSpace (sp64)) ↔ (PerfectlyNormalSpace (ℕ → Bool)) ∧ (PerfectlyNormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact5027 fact233
+private theorem fact5030 : PerfectlyNormalSpace (ℕ → Bool) :=
+  propLogic4 (TopologicalSpace.MetrizableSpace (ℕ → Bool)) (PerfectlyNormalSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ → Bool)) : PerfectlyNormalSpace (ℕ → Bool))) fact4827
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5031 : ¬(PreconnectedSpace (sp64)) :=
+private theorem fact5031 : PerfectlyNormalSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (PerfectlyNormalSpace (sp64)) ↔ (PerfectlyNormalSpace (ℕ → Bool)) ∧ (PerfectlyNormalSpace TopologyByExample.PseudoArcConstruction.Space))) fact5030 fact233
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact5032 : ¬(PreconnectedSpace (sp64)) :=
   have _h10172 : Nonempty (ℕ → Bool) := inferInstance
   have _h10173 : Nonempty TopologyByExample.PseudoArcConstruction.Space := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : ((PreconnectedSpace (sp64)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5032 : ¬(TopologyByExample.PathPreconnectedSpace (sp64)) :=
+private theorem fact5033 : ¬(TopologyByExample.PathPreconnectedSpace (sp64)) :=
   have _h10176 : Nonempty (ℕ → Bool) := inferInstance
   have _h10177 : Nonempty TopologyByExample.PseudoArcConstruction.Space := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : ((TopologyByExample.PathPreconnectedSpace (sp64)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5033 : ¬(TopologyByExample.ArcConnectedSpace (sp64)) :=
-  propLogic3 (TopologyByExample.ArcConnectedSpace (sp64)) (TopologyByExample.PathPreconnectedSpace (sp64)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp64)) : TopologyByExample.PathPreconnectedSpace (sp64))) fact5032
+private theorem fact5034 : ¬(TopologyByExample.ArcConnectedSpace (sp64)) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace (sp64)) (TopologyByExample.PathPreconnectedSpace (sp64)) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (sp64)) : TopologyByExample.PathPreconnectedSpace (sp64))) fact5033
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5034 : ¬(LocallyConnectedSpace (sp64)) :=
+private theorem fact5035 : ¬(LocallyConnectedSpace (sp64)) :=
   propLogic30 _ _ _ ((«conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (LocallyConnectedSpace (sp64)) ↔ (LocallyConnectedSpace (ℕ → Bool)) ∧ (LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact1658
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5035 : ¬(LocallyPathConnectedSpace (sp64)) :=
+private theorem fact5036 : ¬(LocallyPathConnectedSpace (sp64)) :=
   propLogic30 _ _ _ ((«conditional_rule.sum-locally-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (LocallyPathConnectedSpace (sp64)) ↔ (LocallyPathConnectedSpace (ℕ → Bool)) ∧ (LocallyPathConnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact1661
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5036 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp64)) :=
-  propLogic30 _ _ _ ((«conditional_rule.sum-locally-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.LocallyArcConnectedSpace (sp64)) ↔ (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact4778
+private theorem fact5037 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp64)) :=
+  propLogic30 _ _ _ ((«conditional_rule.sum-locally-arc-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.LocallyArcConnectedSpace (sp64)) ↔ (TopologyByExample.LocallyArcConnectedSpace (ℕ → Bool)) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact4780
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5037 : ¬(TopologyByExample.BiconnectedSpace (sp64)) :=
-  propLogic3 (TopologyByExample.BiconnectedSpace (sp64)) (PreconnectedSpace (sp64)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp64)) : PreconnectedSpace (sp64))) fact5031
+private theorem fact5038 : ¬(TopologyByExample.BiconnectedSpace (sp64)) :=
+  propLogic3 (TopologyByExample.BiconnectedSpace (sp64)) (PreconnectedSpace (sp64)) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (sp64)) : PreconnectedSpace (sp64))) fact5032
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5038 : ¬(TopologyByExample.HasDispersionPoint (sp64)) :=
-  propLogic2 (TopologyByExample.BiconnectedSpace (sp64)) (TopologyByExample.HasDispersionPoint (sp64)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp64)) : TopologyByExample.BiconnectedSpace (sp64))) fact5037
+private theorem fact5039 : ¬(TopologyByExample.HasDispersionPoint (sp64)) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace (sp64)) (TopologyByExample.HasDispersionPoint (sp64)) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (sp64)) : TopologyByExample.BiconnectedSpace (sp64))) fact5038
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5039 : ¬(TopologyByExample.StronglyConnectedSpace (sp64)) :=
+private theorem fact5040 : ¬(TopologyByExample.StronglyConnectedSpace (sp64)) :=
   have _h10192 : Nonempty (ℕ → Bool) := inferInstance
   have _h10193 : Nonempty TopologyByExample.PseudoArcConstruction.Space := inferInstance
   propLogic18 _ ((«conditional_rule.sum-not-strongly-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : ((TopologyByExample.StronglyConnectedSpace (sp64)) → False)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5040 : TopologyByExample.TotallyPathDisconnectedSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.TotallyPathDisconnectedSpace (sp64)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact4787 fact185
+private theorem fact5041 : TopologyByExample.TotallyPathDisconnectedSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.TotallyPathDisconnectedSpace (sp64)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact4789 fact185
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5041 : ¬(TotallyDisconnectedSpace (sp64)) :=
+private theorem fact5042 : ¬(TotallyDisconnectedSpace (sp64)) :=
   propLogic28 _ _ _ ((«conditional_rule.sum-totally-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TotallyDisconnectedSpace (sp64)) ↔ (TotallyDisconnectedSpace (ℕ → Bool)) ∧ (TotallyDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space))) fact1000
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5042 : ¬(TotallySeparatedSpace (sp64)) :=
+private theorem fact5043 : ¬(TotallySeparatedSpace (sp64)) :=
   propLogic28 _ _ _ ((«conditional_rule.sum-totally-separated» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TotallySeparatedSpace (sp64)) ↔ (TotallySeparatedSpace (ℕ → Bool)) ∧ (TotallySeparatedSpace TopologyByExample.PseudoArcConstruction.Space))) fact1002
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5043 : ¬(ZeroDimensionalSpace (sp64)) :=
+private theorem fact5044 : ¬(ZeroDimensionalSpace (sp64)) :=
   propLogic28 _ _ _ ((«conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (ZeroDimensionalSpace (sp64)) ↔ (ZeroDimensionalSpace (ℕ → Bool)) ∧ (ZeroDimensionalSpace TopologyByExample.PseudoArcConstruction.Space))) fact1006
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5044 : ¬(TopologyByExample.ScatteredSpace (sp64)) :=
-  propLogic30 _ _ _ ((«conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.ScatteredSpace (sp64)) ↔ (TopologyByExample.ScatteredSpace (ℕ → Bool)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.PseudoArcConstruction.Space))) fact4808
+private theorem fact5045 : ¬(TopologyByExample.ScatteredSpace (sp64)) :=
+  propLogic30 _ _ _ ((«conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.ScatteredSpace (sp64)) ↔ (TopologyByExample.ScatteredSpace (ℕ → Bool)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.PseudoArcConstruction.Space))) fact4810
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5045 : ¬(DiscreteTopology (sp64)) :=
+private theorem fact5046 : ¬(DiscreteTopology (sp64)) :=
   propLogic30 _ _ _ ((«conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (DiscreteTopology (sp64)) ↔ (DiscreteTopology (ℕ → Bool)) ∧ (DiscreteTopology TopologyByExample.PseudoArcConstruction.Space))) fact1643
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5046 : TopologicalSpace.MetrizableSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologicalSpace.MetrizableSpace (sp64)) ↔ (TopologicalSpace.MetrizableSpace (ℕ → Bool)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.PseudoArcConstruction.Space))) fact4825 fact197
+private theorem fact5047 : TopologicalSpace.MetrizableSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologicalSpace.MetrizableSpace (sp64)) ↔ (TopologicalSpace.MetrizableSpace (ℕ → Bool)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.PseudoArcConstruction.Space))) fact4827 fact197
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5047 : TopologicalSpace.IsCompletelyMetrizableSpace Bool :=
+private theorem fact5048 : TopologicalSpace.IsCompletelyMetrizableSpace Bool :=
   propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace Bool) (DiscreteTopology Bool) (fun _ ↦ («conditional_rule.discrete-implies-completely-metrizable» (X := (Bool)) : TopologicalSpace.IsCompletelyMetrizableSpace Bool)) fact1599
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5048 : TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool) :=
-  propLogic83 _ _ ((«conditional_rule.countable-power-completely-metrizable» (X := (Bool)) : (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace Bool))) fact5047
+private theorem fact5049 : TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool) :=
+  propLogic83 _ _ ((«conditional_rule.countable-power-completely-metrizable» (X := (Bool)) : (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace Bool))) fact5048
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5049 : TopologicalSpace.IsCompletelyMetrizableSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp64)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PseudoArcConstruction.Space))) fact5048 fact4190
+private theorem fact5050 : TopologicalSpace.IsCompletelyMetrizableSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologicalSpace.IsCompletelyMetrizableSpace (sp64)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → Bool)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PseudoArcConstruction.Space))) fact5049 fact4190
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5050 : TopologyByExample.CountablyMetacompactSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-countably-metacompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.CountablyMetacompactSpace (sp64)) ↔ (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.PseudoArcConstruction.Space))) fact4817 fact3558
+private theorem fact5051 : TopologyByExample.CountablyMetacompactSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-countably-metacompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (TopologyByExample.CountablyMetacompactSpace (sp64)) ↔ (TopologyByExample.CountablyMetacompactSpace (ℕ → Bool)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.PseudoArcConstruction.Space))) fact4819 fact3558
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5051 : CompactSpace (sp64) :=
+private theorem fact5052 : CompactSpace (sp64) :=
   propLogic32 _ _ _ ((«conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (CompactSpace (sp64)) ↔ (CompactSpace (ℕ → Bool)) ∧ (CompactSpace TopologyByExample.PseudoArcConstruction.Space))) fact1629 fact222
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5052 : ParacompactSpace (sp64) :=
-  propLogic32 _ _ _ ((«conditional_rule.sum-paracompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (ParacompactSpace (sp64)) ↔ (ParacompactSpace (ℕ → Bool)) ∧ (ParacompactSpace TopologyByExample.PseudoArcConstruction.Space))) fact4826 fact3569
+private theorem fact5053 : ParacompactSpace (sp64) :=
+  propLogic32 _ _ _ ((«conditional_rule.sum-paracompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)) : (ParacompactSpace (sp64)) ↔ (ParacompactSpace (ℕ → Bool)) ∧ (ParacompactSpace TopologyByExample.PseudoArcConstruction.Space))) fact4828 fact3569
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5053 : Subsingleton Empty := inferInstance
+private theorem fact5054 : Subsingleton Empty := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5054 : DiscreteTopology Empty :=
-  propLogic0 (DiscreteTopology Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (Empty)) : DiscreteTopology Empty)) fact5053
+private theorem fact5055 : DiscreteTopology Empty :=
+  propLogic0 (DiscreteTopology Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (Empty)) : DiscreteTopology Empty)) fact5054
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5055 : TopologyByExample.ScatteredSpace Empty :=
-  propLogic4 (DiscreteTopology Empty) (TopologyByExample.ScatteredSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-scattered» (X := (Empty)) : TopologyByExample.ScatteredSpace Empty)) fact5054
+private theorem fact5056 : TopologyByExample.ScatteredSpace Empty :=
+  propLogic4 (DiscreteTopology Empty) (TopologyByExample.ScatteredSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-scattered» (X := (Empty)) : TopologyByExample.ScatteredSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5056 : T0Space Empty :=
-  propLogic4 (TopologyByExample.ScatteredSpace Empty) (T0Space Empty) (fun _ ↦ («conditional_rule.scattered-implies-t0» (X := (Empty)) : T0Space Empty)) fact5055
+private theorem fact5057 : T0Space Empty :=
+  propLogic4 (TopologyByExample.ScatteredSpace Empty) (T0Space Empty) (fun _ ↦ («conditional_rule.scattered-implies-t0» (X := (Empty)) : T0Space Empty)) fact5056
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5057 : TopologicalSpace.MetrizableSpace Empty :=
-  propLogic4 (DiscreteTopology Empty) (TopologicalSpace.MetrizableSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (Empty)) : TopologicalSpace.MetrizableSpace Empty)) fact5054
+private theorem fact5058 : TopologicalSpace.MetrizableSpace Empty :=
+  propLogic4 (DiscreteTopology Empty) (TopologicalSpace.MetrizableSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (Empty)) : TopologicalSpace.MetrizableSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5058 : T2Space Empty :=
-  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (T2Space Empty) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (Empty)) : T2Space Empty)) fact5057
+private theorem fact5059 : T2Space Empty :=
+  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (T2Space Empty) (fun _ ↦ («conditional_rule.metrizable-implies-t2» (X := (Empty)) : T2Space Empty)) fact5058
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5059 : T1Space Empty :=
-  propLogic0 (T1Space Empty) (T2Space Empty) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (Empty)) : T1Space Empty)) fact5058
+private theorem fact5060 : T1Space Empty :=
+  propLogic0 (T1Space Empty) (T2Space Empty) (fun _ ↦ («conditional_rule.t2-implies-t1» (X := (Empty)) : T1Space Empty)) fact5059
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5060 : RegularSpace Empty :=
-  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (RegularSpace Empty) (fun _ ↦ («conditional_rule.metrizable-implies-regular» (X := (Empty)) : RegularSpace Empty)) fact5057
+private theorem fact5061 : RegularSpace Empty :=
+  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (RegularSpace Empty) (fun _ ↦ («conditional_rule.metrizable-implies-regular» (X := (Empty)) : RegularSpace Empty)) fact5058
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5061 : T25Space Empty :=
-  propLogic15 (RegularSpace Empty) (T0Space Empty) (T25Space Empty) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (Empty)) : T25Space Empty)) fact5056 fact5060
+private theorem fact5062 : T25Space Empty :=
+  propLogic15 (RegularSpace Empty) (T0Space Empty) (T25Space Empty) (fun _ _ ↦ («conditional_rule.t0-regular-implies-urysohn» (X := (Empty)) : T25Space Empty)) fact5057 fact5061
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5062 : ZeroDimensionalSpace Empty :=
-  propLogic4 (DiscreteTopology Empty) (ZeroDimensionalSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-zero-dimensional» (X := (Empty)) : ZeroDimensionalSpace Empty)) fact5054
+private theorem fact5063 : ZeroDimensionalSpace Empty :=
+  propLogic4 (DiscreteTopology Empty) (ZeroDimensionalSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-zero-dimensional» (X := (Empty)) : ZeroDimensionalSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5063 : CompletelyRegularSpace Empty :=
-  propLogic0 (CompletelyRegularSpace Empty) (ZeroDimensionalSpace Empty) (fun _ ↦ («conditional_rule.zero-dimensional-implies-completely-regular» (X := (Empty)) : CompletelyRegularSpace Empty)) fact5062
+private theorem fact5064 : CompletelyRegularSpace Empty :=
+  propLogic0 (CompletelyRegularSpace Empty) (ZeroDimensionalSpace Empty) (fun _ ↦ («conditional_rule.zero-dimensional-implies-completely-regular» (X := (Empty)) : CompletelyRegularSpace Empty)) fact5063
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5064 : TopologyByExample.FunctionallyHausdorffSpace Empty :=
-  propLogic16 (CompletelyRegularSpace Empty) (TopologyByExample.FunctionallyHausdorffSpace Empty) (T0Space Empty) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (Empty)) : TopologyByExample.FunctionallyHausdorffSpace Empty)) fact5063 fact5056
+private theorem fact5065 : TopologyByExample.FunctionallyHausdorffSpace Empty :=
+  propLogic16 (CompletelyRegularSpace Empty) (TopologyByExample.FunctionallyHausdorffSpace Empty) (T0Space Empty) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (Empty)) : TopologyByExample.FunctionallyHausdorffSpace Empty)) fact5064 fact5057
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5065 : IndiscreteTopology Empty :=
-  propLogic0 (IndiscreteTopology Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-indiscrete» (X := (Empty)) : IndiscreteTopology Empty)) fact5053
+private theorem fact5066 : IndiscreteTopology Empty :=
+  propLogic0 (IndiscreteTopology Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-indiscrete» (X := (Empty)) : IndiscreteTopology Empty)) fact5054
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5066 : TopologyByExample.UltraconnectedSpace Empty :=
-  propLogic4 (IndiscreteTopology Empty) (TopologyByExample.UltraconnectedSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-ultraconnected» (X := (Empty)) : TopologyByExample.UltraconnectedSpace Empty)) fact5065
+private theorem fact5067 : TopologyByExample.UltraconnectedSpace Empty :=
+  propLogic4 (IndiscreteTopology Empty) (TopologyByExample.UltraconnectedSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-ultraconnected» (X := (Empty)) : TopologyByExample.UltraconnectedSpace Empty)) fact5066
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5067 : NormalSpace Empty :=
-  propLogic0 (NormalSpace Empty) (TopologyByExample.UltraconnectedSpace Empty) (fun _ ↦ («conditional_rule.ultraconnected-implies-normal» (X := (Empty)) : NormalSpace Empty)) fact5066
+private theorem fact5068 : NormalSpace Empty :=
+  propLogic0 (NormalSpace Empty) (TopologyByExample.UltraconnectedSpace Empty) (fun _ ↦ («conditional_rule.ultraconnected-implies-normal» (X := (Empty)) : NormalSpace Empty)) fact5067
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5068 : PerfectlyNormalSpace Empty :=
-  propLogic4 (IndiscreteTopology Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := (Empty)) : PerfectlyNormalSpace Empty)) fact5065
+private theorem fact5069 : PerfectlyNormalSpace Empty :=
+  propLogic4 (IndiscreteTopology Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-perfectly-normal» (X := (Empty)) : PerfectlyNormalSpace Empty)) fact5066
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5069 : CompletelyNormalSpace Empty :=
-  propLogic0 (CompletelyNormalSpace Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (Empty)) : CompletelyNormalSpace Empty)) fact5068
+private theorem fact5070 : CompletelyNormalSpace Empty :=
+  propLogic0 (CompletelyNormalSpace Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (Empty)) : CompletelyNormalSpace Empty)) fact5069
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5070 : TopologyByExample.BiconnectedSpace Empty :=
-  propLogic0 (TopologyByExample.BiconnectedSpace Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (Empty)) : TopologyByExample.BiconnectedSpace Empty)) fact5053
+private theorem fact5071 : TopologyByExample.BiconnectedSpace Empty :=
+  propLogic0 (TopologyByExample.BiconnectedSpace Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-biconnected» (X := (Empty)) : TopologyByExample.BiconnectedSpace Empty)) fact5054
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5071 : PreconnectedSpace Empty :=
-  propLogic4 (TopologyByExample.BiconnectedSpace Empty) (PreconnectedSpace Empty) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (Empty)) : PreconnectedSpace Empty)) fact5070
+private theorem fact5072 : PreconnectedSpace Empty :=
+  propLogic4 (TopologyByExample.BiconnectedSpace Empty) (PreconnectedSpace Empty) (fun _ ↦ («conditional_rule.biconnected-implies-connected» (X := (Empty)) : PreconnectedSpace Empty)) fact5071
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5072 : TopologyByExample.ArcConnectedSpace Empty :=
-  propLogic0 (TopologyByExample.ArcConnectedSpace Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-arc-connected» (X := (Empty)) : TopologyByExample.ArcConnectedSpace Empty)) fact5053
+private theorem fact5073 : TopologyByExample.ArcConnectedSpace Empty :=
+  propLogic0 (TopologyByExample.ArcConnectedSpace Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-arc-connected» (X := (Empty)) : TopologyByExample.ArcConnectedSpace Empty)) fact5054
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5073 : TopologyByExample.PathPreconnectedSpace Empty :=
-  propLogic4 (TopologyByExample.ArcConnectedSpace Empty) (TopologyByExample.PathPreconnectedSpace Empty) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (Empty)) : TopologyByExample.PathPreconnectedSpace Empty)) fact5072
+private theorem fact5074 : TopologyByExample.PathPreconnectedSpace Empty :=
+  propLogic4 (TopologyByExample.ArcConnectedSpace Empty) (TopologyByExample.PathPreconnectedSpace Empty) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (Empty)) : TopologyByExample.PathPreconnectedSpace Empty)) fact5073
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5074 : LocallyConnectedSpace Empty :=
-  propLogic4 (DiscreteTopology Empty) (LocallyConnectedSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (Empty)) : LocallyConnectedSpace Empty)) fact5054
+private theorem fact5075 : LocallyConnectedSpace Empty :=
+  propLogic4 (DiscreteTopology Empty) (LocallyConnectedSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-locally-connected» (X := (Empty)) : LocallyConnectedSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5075 : LocallyPathConnectedSpace Empty :=
-  propLogic4 (IndiscreteTopology Empty) (LocallyPathConnectedSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-locally-path-connected» (X := (Empty)) : LocallyPathConnectedSpace Empty)) fact5065
+private theorem fact5076 : LocallyPathConnectedSpace Empty :=
+  propLogic4 (IndiscreteTopology Empty) (LocallyPathConnectedSpace Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-locally-path-connected» (X := (Empty)) : LocallyPathConnectedSpace Empty)) fact5066
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5076 : TopologyByExample.LocallyArcConnectedSpace Empty :=
-  propLogic4 (DiscreteTopology Empty) (TopologyByExample.LocallyArcConnectedSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-locally-arc-connected» (X := (Empty)) : TopologyByExample.LocallyArcConnectedSpace Empty)) fact5054
+private theorem fact5077 : TopologyByExample.LocallyArcConnectedSpace Empty :=
+  propLogic4 (DiscreteTopology Empty) (TopologyByExample.LocallyArcConnectedSpace Empty) (fun _ ↦ («conditional_rule.discrete-implies-locally-arc-connected» (X := (Empty)) : TopologyByExample.LocallyArcConnectedSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5077 : ¬(TopologyByExample.HasDispersionPoint Empty) := TopologyByExample.not_hasDispersionPoint_of_isEmpty
+private theorem fact5078 : ¬(TopologyByExample.HasDispersionPoint Empty) := TopologyByExample.not_hasDispersionPoint_of_isEmpty
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5078 : PreirreducibleSpace Empty :=
-  propLogic0 (PreirreducibleSpace Empty) (IndiscreteTopology Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-hyperconnected» (X := (Empty)) : PreirreducibleSpace Empty)) fact5065
+private theorem fact5079 : PreirreducibleSpace Empty :=
+  propLogic0 (PreirreducibleSpace Empty) (IndiscreteTopology Empty) (fun _ ↦ («conditional_rule.indiscrete-implies-hyperconnected» (X := (Empty)) : PreirreducibleSpace Empty)) fact5066
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5079 : TopologyByExample.StronglyConnectedSpace Empty :=
-  propLogic4 (PreirreducibleSpace Empty) (TopologyByExample.StronglyConnectedSpace Empty) (fun _ ↦ («conditional_rule.hyperconnected-implies-strongly-connected» (X := (Empty)) : TopologyByExample.StronglyConnectedSpace Empty)) fact5078
+private theorem fact5080 : TopologyByExample.StronglyConnectedSpace Empty :=
+  propLogic4 (PreirreducibleSpace Empty) (TopologyByExample.StronglyConnectedSpace Empty) (fun _ ↦ («conditional_rule.hyperconnected-implies-strongly-connected» (X := (Empty)) : TopologyByExample.StronglyConnectedSpace Empty)) fact5079
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5080 : TopologyByExample.TotallyPathDisconnectedSpace Empty :=
-  propLogic61 (TopologyByExample.BiconnectedSpace Empty) (T2Space Empty) (TopologyByExample.TotallyPathDisconnectedSpace Empty) (fun _ _ ↦ («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (Empty)) : TopologyByExample.TotallyPathDisconnectedSpace Empty)) fact5070 fact5058
+private theorem fact5081 : TopologyByExample.TotallyPathDisconnectedSpace Empty :=
+  propLogic61 (TopologyByExample.BiconnectedSpace Empty) (T2Space Empty) (TopologyByExample.TotallyPathDisconnectedSpace Empty) (fun _ _ ↦ («conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (Empty)) : TopologyByExample.TotallyPathDisconnectedSpace Empty)) fact5071 fact5059
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5081 : TotallySeparatedSpace Empty :=
-  propLogic101 (T0Space Empty) (TotallySeparatedSpace Empty) (ZeroDimensionalSpace Empty) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (Empty)) : TotallySeparatedSpace Empty)) fact5062 fact5056
+private theorem fact5082 : TotallySeparatedSpace Empty :=
+  propLogic101 (T0Space Empty) (TotallySeparatedSpace Empty) (ZeroDimensionalSpace Empty) (fun _ _ ↦ («conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (Empty)) : TotallySeparatedSpace Empty)) fact5063 fact5057
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5082 : TotallyDisconnectedSpace Empty :=
-  propLogic0 (TotallyDisconnectedSpace Empty) (TotallySeparatedSpace Empty) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (Empty)) : TotallyDisconnectedSpace Empty)) fact5081
+private theorem fact5083 : TotallyDisconnectedSpace Empty :=
+  propLogic0 (TotallyDisconnectedSpace Empty) (TotallySeparatedSpace Empty) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (Empty)) : TotallyDisconnectedSpace Empty)) fact5082
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5083 : TopologicalSpace.IsCompletelyMetrizableSpace Empty :=
-  propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace Empty) (DiscreteTopology Empty) (fun _ ↦ («conditional_rule.discrete-implies-completely-metrizable» (X := (Empty)) : TopologicalSpace.IsCompletelyMetrizableSpace Empty)) fact5054
+private theorem fact5084 : TopologicalSpace.IsCompletelyMetrizableSpace Empty :=
+  propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace Empty) (DiscreteTopology Empty) (fun _ ↦ («conditional_rule.discrete-implies-completely-metrizable» (X := (Empty)) : TopologicalSpace.IsCompletelyMetrizableSpace Empty)) fact5055
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5084 : TopologyByExample.CountablyParacompactSpace Empty :=
-  propLogic0 (TopologyByExample.CountablyParacompactSpace Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (Empty)) : TopologyByExample.CountablyParacompactSpace Empty)) fact5068
+private theorem fact5085 : TopologyByExample.CountablyParacompactSpace Empty :=
+  propLogic0 (TopologyByExample.CountablyParacompactSpace Empty) (PerfectlyNormalSpace Empty) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (Empty)) : TopologyByExample.CountablyParacompactSpace Empty)) fact5069
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5085 : TopologyByExample.CountablyMetacompactSpace Empty :=
-  propLogic0 (TopologyByExample.CountablyMetacompactSpace Empty) (TopologyByExample.CountablyParacompactSpace Empty) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (Empty)) : TopologyByExample.CountablyMetacompactSpace Empty)) fact5084
+private theorem fact5086 : TopologyByExample.CountablyMetacompactSpace Empty :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace Empty) (TopologyByExample.CountablyParacompactSpace Empty) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (Empty)) : TopologyByExample.CountablyMetacompactSpace Empty)) fact5085
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5086 : Finite Empty :=
-  propLogic0 (Finite Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-finite» (X := (Empty)) : Finite Empty)) fact5053
+private theorem fact5087 : Finite Empty :=
+  propLogic0 (Finite Empty) (Subsingleton Empty) (fun _ ↦ («conditional_rule.subsingleton-implies-finite» (X := (Empty)) : Finite Empty)) fact5054
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5087 : CompactSpace Empty :=
-  propLogic0 (CompactSpace Empty) (Finite Empty) (fun _ ↦ («conditional_rule.finite-implies-compact» (X := (Empty)) : CompactSpace Empty)) fact5086
+private theorem fact5088 : CompactSpace Empty :=
+  propLogic0 (CompactSpace Empty) (Finite Empty) (fun _ ↦ («conditional_rule.finite-implies-compact» (X := (Empty)) : CompactSpace Empty)) fact5087
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact5088 : ParacompactSpace Empty :=
-  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (ParacompactSpace Empty) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (Empty)) : ParacompactSpace Empty)) fact5057
+private theorem fact5089 : ParacompactSpace Empty :=
+  propLogic4 (TopologicalSpace.MetrizableSpace Empty) (ParacompactSpace Empty) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (Empty)) : ParacompactSpace Empty)) fact5058
 -- 111100000000000000000000000000: sum(radial-plane, roy-lattice-space)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -23765,11 +23780,11 @@ theorem existsRow1369 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 111111110000000000010000000111: wedge(cantor-set, pathless-cone(rational-sequence-compactification))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1375 : (T0Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T1Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T25Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (RegularSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(PreconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (CompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (ParacompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) := ⟨fact4729, fact4734, fact4739, fact4744, fact4750, fact4753, fact4755, fact4760, fact4766, fact4771, fact4772, fact4773, fact4775, fact4776, fact4777, fact4779, fact4780, fact4781, fact4784, fact4792, fact4802, fact4804, fact4807, fact4809, fact4810, fact4812, fact4814, fact4823, fact4824, fact4829⟩
+theorem witness1375 : (T0Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T1Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (T25Space (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (RegularSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(PreconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (CompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) ∧ (ParacompactSpace (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence)))) := ⟨fact4729, fact4734, fact4739, fact4744, fact4750, fact4753, fact4755, fact4762, fact4768, fact4773, fact4774, fact4775, fact4777, fact4778, fact4779, fact4781, fact4782, fact4783, fact4786, fact4794, fact4804, fact4806, fact4809, fact4811, fact4812, fact4814, fact4816, fact4825, fact4826, fact4831⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1375 : Core.studyRow (TopologyByExample.ClosedPointWedge (ℕ → Bool) (TopologyByExample.PathlessCone (OnePoint TopologyByExample.RationalSequence))) = (fun i ↦ (940048639 : Nat).testBit i.val) :=
-  Core.mk_realises 940048639 (dec_true fact4729) (dec_true fact4734) (dec_true fact4739) (dec_true fact4744) (dec_true fact4750) (dec_true fact4753) (dec_true fact4755) (dec_true fact4760) (dec_false fact4766) (dec_false fact4771) (dec_false fact4772) (dec_false fact4773) (dec_false fact4775) (dec_false fact4776) (dec_false fact4777) (dec_false fact4779) (dec_false fact4780) (dec_false fact4781) (dec_false fact4784) (dec_true fact4792) (dec_false fact4802) (dec_false fact4804) (dec_false fact4807) (dec_false fact4809) (dec_false fact4810) (dec_false fact4812) (dec_false fact4814) (dec_true fact4823) (dec_true fact4824) (dec_true fact4829)
+  Core.mk_realises 940048639 (dec_true fact4729) (dec_true fact4734) (dec_true fact4739) (dec_true fact4744) (dec_true fact4750) (dec_true fact4753) (dec_true fact4755) (dec_true fact4762) (dec_false fact4768) (dec_false fact4773) (dec_false fact4774) (dec_false fact4775) (dec_false fact4777) (dec_false fact4778) (dec_false fact4779) (dec_false fact4781) (dec_false fact4782) (dec_false fact4783) (dec_false fact4786) (dec_true fact4794) (dec_false fact4804) (dec_false fact4806) (dec_false fact4809) (dec_false fact4811) (dec_false fact4812) (dec_false fact4814) (dec_false fact4816) (dec_true fact4825) (dec_true fact4826) (dec_true fact4831)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1375 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (940048639 : Nat).testBit i.val) :=
@@ -23777,11 +23792,11 @@ theorem existsRow1375 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 110000000010000000010000000111: product(compact-dispersion-cantor, compact-dispersion-cantor)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1378 : (T0Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (T1Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(T2Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(T25Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(RegularSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(NormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (PreconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(DiscreteTopology ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (CompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (ParacompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) := ⟨fact4832, fact4833, fact4840, fact4842, fact4844, fact4848, fact4850, fact4851, fact4853, fact4855, fact4857, fact4859, fact4860, fact4862, fact4864, fact4865, fact4868, fact4869, fact4870, fact4872, fact4874, fact4876, fact4880, fact4882, fact4883, fact4885, fact4887, fact4891, fact4892, fact4894⟩
+theorem witness1378 : (T0Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (T1Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(T2Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(T25Space ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(RegularSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(NormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (PreconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(DiscreteTopology ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (CompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) ∧ (ParacompactSpace ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor))) := ⟨fact4834, fact4835, fact4842, fact4844, fact4846, fact4850, fact4852, fact4853, fact4855, fact4857, fact4859, fact4861, fact4862, fact4864, fact4866, fact4867, fact4870, fact4871, fact4872, fact4874, fact4876, fact4878, fact4882, fact4884, fact4885, fact4887, fact4889, fact4893, fact4894, fact4896⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1378 : Core.studyRow ((TopologyByExample.CompactDispersionCantor) × (TopologyByExample.CompactDispersionCantor)) = (fun i ↦ (940049411 : Nat).testBit i.val) :=
-  Core.mk_realises 940049411 (dec_true fact4832) (dec_true fact4833) (dec_false fact4840) (dec_false fact4842) (dec_false fact4844) (dec_false fact4848) (dec_false fact4850) (dec_false fact4851) (dec_false fact4853) (dec_false fact4855) (dec_true fact4857) (dec_false fact4859) (dec_false fact4860) (dec_false fact4862) (dec_false fact4864) (dec_false fact4865) (dec_false fact4868) (dec_false fact4869) (dec_false fact4870) (dec_true fact4872) (dec_false fact4874) (dec_false fact4876) (dec_false fact4880) (dec_false fact4882) (dec_false fact4883) (dec_false fact4885) (dec_false fact4887) (dec_true fact4891) (dec_true fact4892) (dec_true fact4894)
+  Core.mk_realises 940049411 (dec_true fact4834) (dec_true fact4835) (dec_false fact4842) (dec_false fact4844) (dec_false fact4846) (dec_false fact4850) (dec_false fact4852) (dec_false fact4853) (dec_false fact4855) (dec_false fact4857) (dec_true fact4859) (dec_false fact4861) (dec_false fact4862) (dec_false fact4864) (dec_false fact4866) (dec_false fact4867) (dec_false fact4870) (dec_false fact4871) (dec_false fact4872) (dec_true fact4874) (dec_false fact4876) (dec_false fact4878) (dec_false fact4882) (dec_false fact4884) (dec_false fact4885) (dec_false fact4887) (dec_false fact4889) (dec_true fact4893) (dec_true fact4894) (dec_true fact4896)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1378 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (940049411 : Nat).testBit i.val) :=
@@ -23789,11 +23804,11 @@ theorem existsRow1378 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 110000000000000000011000000111: countable-power(two-limit-sequence)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1394 : (T0Space (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (T1Space (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (¬(T2Space (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(T25Space (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(RegularSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(CompletelyRegularSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(NormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(CompletelyNormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PerfectlyNormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PreconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(LocallyConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(LocallyPathConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (TotallyDisconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (¬(TotallySeparatedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(ZeroDimensionalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(DiscreteTopology (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (CompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (ParacompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) := ⟨fact4897, fact4898, fact4900, fact4902, fact4904, fact4907, fact4909, fact4912, fact4914, fact4916, fact4921, fact4923, fact4924, fact4925, fact4926, fact4927, fact4928, fact4929, fact4931, fact4933, fact4934, fact4936, fact4938, fact4940, fact4941, fact4943, fact4945, fact4950, fact4947, fact4951⟩
+theorem witness1394 : (T0Space (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (T1Space (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (¬(T2Space (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(T25Space (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(RegularSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(CompletelyRegularSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(NormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(CompletelyNormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PerfectlyNormalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PreconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(LocallyConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(LocallyPathConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (TotallyDisconnectedSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (¬(TotallySeparatedSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(ZeroDimensionalSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(DiscreteTopology (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (CompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) ∧ (ParacompactSpace (ℕ → (TopologyByExample.TwoLimitSequence))) := ⟨fact4899, fact4900, fact4902, fact4904, fact4906, fact4909, fact4911, fact4914, fact4916, fact4918, fact4923, fact4925, fact4926, fact4927, fact4928, fact4929, fact4930, fact4931, fact4933, fact4935, fact4936, fact4938, fact4940, fact4942, fact4943, fact4945, fact4947, fact4952, fact4949, fact4953⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1394 : Core.studyRow (ℕ → (TopologyByExample.TwoLimitSequence)) = (fun i ↦ (941096963 : Nat).testBit i.val) :=
-  Core.mk_realises 941096963 (dec_true fact4897) (dec_true fact4898) (dec_false fact4900) (dec_false fact4902) (dec_false fact4904) (dec_false fact4907) (dec_false fact4909) (dec_false fact4912) (dec_false fact4914) (dec_false fact4916) (dec_false fact4921) (dec_false fact4923) (dec_false fact4924) (dec_false fact4925) (dec_false fact4926) (dec_false fact4927) (dec_false fact4928) (dec_false fact4929) (dec_false fact4931) (dec_true fact4933) (dec_true fact4934) (dec_false fact4936) (dec_false fact4938) (dec_false fact4940) (dec_false fact4941) (dec_false fact4943) (dec_false fact4945) (dec_true fact4950) (dec_true fact4947) (dec_true fact4951)
+  Core.mk_realises 941096963 (dec_true fact4899) (dec_true fact4900) (dec_false fact4902) (dec_false fact4904) (dec_false fact4906) (dec_false fact4909) (dec_false fact4911) (dec_false fact4914) (dec_false fact4916) (dec_false fact4918) (dec_false fact4923) (dec_false fact4925) (dec_false fact4926) (dec_false fact4927) (dec_false fact4928) (dec_false fact4929) (dec_false fact4930) (dec_false fact4931) (dec_false fact4933) (dec_true fact4935) (dec_true fact4936) (dec_false fact4938) (dec_false fact4940) (dec_false fact4942) (dec_false fact4943) (dec_false fact4945) (dec_false fact4947) (dec_true fact4952) (dec_true fact4949) (dec_true fact4953)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1394 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (941096963 : Nat).testBit i.val) :=
@@ -23801,11 +23816,11 @@ theorem existsRow1394 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 100000000010010000100001000111: khalimsky-omega-one
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1419 : (T0Space TopologyByExample.KhalimskyOmegaOne) ∧ (¬(T1Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(T2Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(T25Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne) ∧ (CompactSpace TopologyByExample.KhalimskyOmegaOne) ∧ (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) := ⟨fact4953, fact4956, fact4959, fact4960, fact4965, fact4967, fact4970, fact4958, fact4971, fact4972, fact4961, fact4968, fact4973, fact4974, fact4975, fact4976, fact4963, fact4977, fact4962, fact4954, fact4955, fact4978, fact4979, fact4952, fact4981, fact4982, fact4983, fact4986, fact4957, fact4966⟩
+theorem witness1419 : (T0Space TopologyByExample.KhalimskyOmegaOne) ∧ (¬(T1Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(T2Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(T25Space TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(CompletelyNormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (PreconnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TotallySeparatedSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.KhalimskyOmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.KhalimskyOmegaOne) ∧ (CompactSpace TopologyByExample.KhalimskyOmegaOne) ∧ (ParacompactSpace TopologyByExample.KhalimskyOmegaOne) := ⟨fact4955, fact4958, fact4961, fact4962, fact4967, fact4969, fact4972, fact4960, fact4973, fact4974, fact4963, fact4970, fact4975, fact4976, fact4977, fact4978, fact4965, fact4979, fact4964, fact4956, fact4957, fact4980, fact4981, fact4954, fact4983, fact4984, fact4985, fact4988, fact4959, fact4968⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1419 : Core.studyRow (TopologyByExample.KhalimskyOmegaOne) = (fun i ↦ (948184065 : Nat).testBit i.val) :=
-  Core.mk_realises 948184065 (dec_true fact4953) (dec_false fact4956) (dec_false fact4959) (dec_false fact4960) (dec_false fact4965) (dec_false fact4967) (dec_false fact4970) (dec_false fact4958) (dec_false fact4971) (dec_false fact4972) (dec_true fact4961) (dec_false fact4968) (dec_false fact4973) (dec_true fact4974) (dec_false fact4975) (dec_false fact4976) (dec_false fact4963) (dec_false fact4977) (dec_true fact4962) (dec_false fact4954) (dec_false fact4955) (dec_false fact4978) (dec_false fact4979) (dec_true fact4952) (dec_false fact4981) (dec_false fact4982) (dec_false fact4983) (dec_true fact4986) (dec_true fact4957) (dec_true fact4966)
+  Core.mk_realises 948184065 (dec_true fact4955) (dec_false fact4958) (dec_false fact4961) (dec_false fact4962) (dec_false fact4967) (dec_false fact4969) (dec_false fact4972) (dec_false fact4960) (dec_false fact4973) (dec_false fact4974) (dec_true fact4963) (dec_false fact4970) (dec_false fact4975) (dec_true fact4976) (dec_false fact4977) (dec_false fact4978) (dec_false fact4965) (dec_false fact4979) (dec_true fact4964) (dec_false fact4956) (dec_false fact4957) (dec_false fact4980) (dec_false fact4981) (dec_true fact4954) (dec_false fact4983) (dec_false fact4984) (dec_false fact4985) (dec_true fact4988) (dec_true fact4959) (dec_true fact4968)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1419 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (948184065 : Nat).testBit i.val) :=
@@ -23813,11 +23828,11 @@ theorem existsRow1419 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 111111111100000000000000011111: sum(warsaw-circle, warsaw-circle)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1434 : (T0Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T1Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T2Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T25Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (RegularSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompletelyRegularSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (NormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompletelyNormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (PerfectlyNormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (¬(PreconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(DiscreteTopology ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (TopologicalSpace.MetrizableSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (ParacompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) := ⟨fact4987, fact4988, fact4989, fact4990, fact4991, fact4992, fact4993, fact4994, fact4995, fact4996, fact4997, fact4998, fact4999, fact5000, fact5001, fact5002, fact5003, fact5005, fact5006, fact5004, fact5007, fact5009, fact5011, fact5012, fact5013, fact5014, fact5015, fact5016, fact5017, fact5018⟩
+theorem witness1434 : (T0Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T1Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T2Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (T25Space ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (RegularSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompletelyRegularSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (NormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompletelyNormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (PerfectlyNormalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (¬(PreconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (¬(DiscreteTopology ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)))) ∧ (TopologicalSpace.MetrizableSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (CompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) ∧ (ParacompactSpace ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle))) := ⟨fact4989, fact4990, fact4991, fact4992, fact4993, fact4994, fact4995, fact4996, fact4997, fact4998, fact4999, fact5000, fact5001, fact5002, fact5003, fact5004, fact5005, fact5007, fact5008, fact5006, fact5009, fact5011, fact5013, fact5014, fact5015, fact5016, fact5017, fact5018, fact5019, fact5020⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1434 : Core.studyRow ((TopologyByExample.WarsawCircle) ⊕ (TopologyByExample.WarsawCircle)) = (fun i ↦ (1040188415 : Nat).testBit i.val) :=
-  Core.mk_realises 1040188415 (dec_true fact4987) (dec_true fact4988) (dec_true fact4989) (dec_true fact4990) (dec_true fact4991) (dec_true fact4992) (dec_true fact4993) (dec_true fact4994) (dec_true fact4995) (dec_true fact4996) (dec_false fact4997) (dec_false fact4998) (dec_false fact4999) (dec_false fact5000) (dec_false fact5001) (dec_false fact5002) (dec_false fact5003) (dec_false fact5005) (dec_false fact5006) (dec_false fact5004) (dec_false fact5007) (dec_false fact5009) (dec_false fact5011) (dec_false fact5012) (dec_false fact5013) (dec_true fact5014) (dec_true fact5015) (dec_true fact5016) (dec_true fact5017) (dec_true fact5018)
+  Core.mk_realises 1040188415 (dec_true fact4989) (dec_true fact4990) (dec_true fact4991) (dec_true fact4992) (dec_true fact4993) (dec_true fact4994) (dec_true fact4995) (dec_true fact4996) (dec_true fact4997) (dec_true fact4998) (dec_false fact4999) (dec_false fact5000) (dec_false fact5001) (dec_false fact5002) (dec_false fact5003) (dec_false fact5004) (dec_false fact5005) (dec_false fact5007) (dec_false fact5008) (dec_false fact5006) (dec_false fact5009) (dec_false fact5011) (dec_false fact5013) (dec_false fact5014) (dec_false fact5015) (dec_true fact5016) (dec_true fact5017) (dec_true fact5018) (dec_true fact5019) (dec_true fact5020)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1434 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1040188415 : Nat).testBit i.val) :=
@@ -23825,11 +23840,11 @@ theorem existsRow1434 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 111111111100000000010000011111: sum(cantor-set, pseudo-arc)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1439 : (T0Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T1Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T2Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T25Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (RegularSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompletelyRegularSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (NormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompletelyNormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (PerfectlyNormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (¬(PreconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(LocallyConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(LocallyPathConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (¬(TotallyDisconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TotallySeparatedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(ZeroDimensionalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(DiscreteTopology ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (TopologicalSpace.MetrizableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (ParacompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) := ⟨fact5019, fact5020, fact5021, fact5022, fact5023, fact5024, fact5025, fact5026, fact5029, fact5030, fact5031, fact5032, fact5033, fact5034, fact5035, fact5036, fact5037, fact5038, fact5039, fact5040, fact5041, fact5042, fact5043, fact5044, fact5045, fact5046, fact5049, fact5050, fact5051, fact5052⟩
+theorem witness1439 : (T0Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T1Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T2Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (T25Space ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (RegularSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompletelyRegularSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (NormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompletelyNormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (PerfectlyNormalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (¬(PreconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(LocallyConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(LocallyPathConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (¬(TotallyDisconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TotallySeparatedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(ZeroDimensionalSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (¬(DiscreteTopology ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)))) ∧ (TopologicalSpace.MetrizableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (CompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) ∧ (ParacompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) := ⟨fact5021, fact5022, fact5023, fact5024, fact5025, fact5026, fact5027, fact5028, fact5029, fact5031, fact5032, fact5033, fact5034, fact5035, fact5036, fact5037, fact5038, fact5039, fact5040, fact5041, fact5042, fact5043, fact5044, fact5045, fact5046, fact5047, fact5050, fact5051, fact5052, fact5053⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1439 : Core.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)) = (fun i ↦ (1040712703 : Nat).testBit i.val) :=
-  Core.mk_realises 1040712703 (dec_true fact5019) (dec_true fact5020) (dec_true fact5021) (dec_true fact5022) (dec_true fact5023) (dec_true fact5024) (dec_true fact5025) (dec_true fact5026) (dec_true fact5029) (dec_true fact5030) (dec_false fact5031) (dec_false fact5032) (dec_false fact5033) (dec_false fact5034) (dec_false fact5035) (dec_false fact5036) (dec_false fact5037) (dec_false fact5038) (dec_false fact5039) (dec_true fact5040) (dec_false fact5041) (dec_false fact5042) (dec_false fact5043) (dec_false fact5044) (dec_false fact5045) (dec_true fact5046) (dec_true fact5049) (dec_true fact5050) (dec_true fact5051) (dec_true fact5052)
+  Core.mk_realises 1040712703 (dec_true fact5021) (dec_true fact5022) (dec_true fact5023) (dec_true fact5024) (dec_true fact5025) (dec_true fact5026) (dec_true fact5027) (dec_true fact5028) (dec_true fact5029) (dec_true fact5031) (dec_false fact5032) (dec_false fact5033) (dec_false fact5034) (dec_false fact5035) (dec_false fact5036) (dec_false fact5037) (dec_false fact5038) (dec_false fact5039) (dec_false fact5040) (dec_true fact5041) (dec_false fact5042) (dec_false fact5043) (dec_false fact5044) (dec_false fact5045) (dec_false fact5046) (dec_true fact5047) (dec_true fact5050) (dec_true fact5051) (dec_true fact5052) (dec_true fact5053)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1439 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1040712703 : Nat).testBit i.val) :=
@@ -23837,11 +23852,11 @@ theorem existsRow1439 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 111111111111111110111111111111: empty-space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1444 : (T0Space Empty) ∧ (T1Space Empty) ∧ (T2Space Empty) ∧ (T25Space Empty) ∧ (TopologyByExample.FunctionallyHausdorffSpace Empty) ∧ (RegularSpace Empty) ∧ (CompletelyRegularSpace Empty) ∧ (NormalSpace Empty) ∧ (CompletelyNormalSpace Empty) ∧ (PerfectlyNormalSpace Empty) ∧ (PreconnectedSpace Empty) ∧ (TopologyByExample.PathPreconnectedSpace Empty) ∧ (TopologyByExample.ArcConnectedSpace Empty) ∧ (LocallyConnectedSpace Empty) ∧ (LocallyPathConnectedSpace Empty) ∧ (TopologyByExample.LocallyArcConnectedSpace Empty) ∧ (TopologyByExample.BiconnectedSpace Empty) ∧ (¬(TopologyByExample.HasDispersionPoint Empty)) ∧ (TopologyByExample.StronglyConnectedSpace Empty) ∧ (TopologyByExample.TotallyPathDisconnectedSpace Empty) ∧ (TotallyDisconnectedSpace Empty) ∧ (TotallySeparatedSpace Empty) ∧ (ZeroDimensionalSpace Empty) ∧ (TopologyByExample.ScatteredSpace Empty) ∧ (DiscreteTopology Empty) ∧ (TopologicalSpace.MetrizableSpace Empty) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace Empty) ∧ (TopologyByExample.CountablyMetacompactSpace Empty) ∧ (CompactSpace Empty) ∧ (ParacompactSpace Empty) := ⟨fact5056, fact5059, fact5058, fact5061, fact5064, fact5060, fact5063, fact5067, fact5069, fact5068, fact5071, fact5073, fact5072, fact5074, fact5075, fact5076, fact5070, fact5077, fact5079, fact5080, fact5082, fact5081, fact5062, fact5055, fact5054, fact5057, fact5083, fact5085, fact5087, fact5088⟩
+theorem witness1444 : (T0Space Empty) ∧ (T1Space Empty) ∧ (T2Space Empty) ∧ (T25Space Empty) ∧ (TopologyByExample.FunctionallyHausdorffSpace Empty) ∧ (RegularSpace Empty) ∧ (CompletelyRegularSpace Empty) ∧ (NormalSpace Empty) ∧ (CompletelyNormalSpace Empty) ∧ (PerfectlyNormalSpace Empty) ∧ (PreconnectedSpace Empty) ∧ (TopologyByExample.PathPreconnectedSpace Empty) ∧ (TopologyByExample.ArcConnectedSpace Empty) ∧ (LocallyConnectedSpace Empty) ∧ (LocallyPathConnectedSpace Empty) ∧ (TopologyByExample.LocallyArcConnectedSpace Empty) ∧ (TopologyByExample.BiconnectedSpace Empty) ∧ (¬(TopologyByExample.HasDispersionPoint Empty)) ∧ (TopologyByExample.StronglyConnectedSpace Empty) ∧ (TopologyByExample.TotallyPathDisconnectedSpace Empty) ∧ (TotallyDisconnectedSpace Empty) ∧ (TotallySeparatedSpace Empty) ∧ (ZeroDimensionalSpace Empty) ∧ (TopologyByExample.ScatteredSpace Empty) ∧ (DiscreteTopology Empty) ∧ (TopologicalSpace.MetrizableSpace Empty) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace Empty) ∧ (TopologyByExample.CountablyMetacompactSpace Empty) ∧ (CompactSpace Empty) ∧ (ParacompactSpace Empty) := ⟨fact5057, fact5060, fact5059, fact5062, fact5065, fact5061, fact5064, fact5068, fact5070, fact5069, fact5072, fact5074, fact5073, fact5075, fact5076, fact5077, fact5071, fact5078, fact5080, fact5081, fact5083, fact5082, fact5063, fact5056, fact5055, fact5058, fact5084, fact5086, fact5088, fact5089⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1444 : Core.studyRow (Empty) = (fun i ↦ (1073610751 : Nat).testBit i.val) :=
-  Core.mk_realises 1073610751 (dec_true fact5056) (dec_true fact5059) (dec_true fact5058) (dec_true fact5061) (dec_true fact5064) (dec_true fact5060) (dec_true fact5063) (dec_true fact5067) (dec_true fact5069) (dec_true fact5068) (dec_true fact5071) (dec_true fact5073) (dec_true fact5072) (dec_true fact5074) (dec_true fact5075) (dec_true fact5076) (dec_true fact5070) (dec_false fact5077) (dec_true fact5079) (dec_true fact5080) (dec_true fact5082) (dec_true fact5081) (dec_true fact5062) (dec_true fact5055) (dec_true fact5054) (dec_true fact5057) (dec_true fact5083) (dec_true fact5085) (dec_true fact5087) (dec_true fact5088)
+  Core.mk_realises 1073610751 (dec_true fact5057) (dec_true fact5060) (dec_true fact5059) (dec_true fact5062) (dec_true fact5065) (dec_true fact5061) (dec_true fact5064) (dec_true fact5068) (dec_true fact5070) (dec_true fact5069) (dec_true fact5072) (dec_true fact5074) (dec_true fact5073) (dec_true fact5075) (dec_true fact5076) (dec_true fact5077) (dec_true fact5071) (dec_false fact5078) (dec_true fact5080) (dec_true fact5081) (dec_true fact5083) (dec_true fact5082) (dec_true fact5063) (dec_true fact5056) (dec_true fact5055) (dec_true fact5058) (dec_true fact5084) (dec_true fact5086) (dec_true fact5088) (dec_true fact5089)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1444 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1073610751 : Nat).testBit i.val) :=

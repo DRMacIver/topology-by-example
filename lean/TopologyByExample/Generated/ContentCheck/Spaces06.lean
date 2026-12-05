@@ -76,6 +76,8 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
@@ -840,12 +842,18 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay
 -- long-circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.arcConnectedSpace
+-- long-circle: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.CompactHausdorff.longCircle_not_countablyTight
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
 -- long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_locallyPathConnectedSpace
+-- long-circle: radial = true
+example : TopologyByExample.RadialSpace (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.CompactHausdorff.longCircle_radial
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace

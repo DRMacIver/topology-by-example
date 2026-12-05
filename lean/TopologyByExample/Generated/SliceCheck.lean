@@ -84,7 +84,11 @@ public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CompactUncountableStar
@@ -283,20 +287,32 @@ public import TopologyByExample.Spaces.VanDouwenCompact
 public import TopologyByExample.Spaces.VanDouwenTopology
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -308,6 +324,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -324,8 +341,10 @@ public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
@@ -356,6 +375,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -418,9 +438,9 @@ open Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 
-example : Fin 1687 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Candidates.candidates
-example : Fin 37 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows
-example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 37 1687 := TopologyByExample.Slices.CompactHausdorff.Classification.classify
+example : Fin 1433 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Candidates.candidates
+example : Fin 82 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows
+example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 82 1433 := TopologyByExample.Slices.CompactHausdorff.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (Finite X) (Classical.propDecidable _) := rfl
@@ -785,3177 +805,2759 @@ example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨136
 example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨137, by decide⟩ =
     (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨138, by decide⟩ =
-    (fun j : Fin 28 ↦ (16256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨139, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨140, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨141, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨142, by decide⟩ =
-    (fun j : Fin 28 ↦ (100679552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨143, by decide⟩ =
-    (fun j : Fin 28 ↦ (234897280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨144, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨145, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨146, by decide⟩ =
-    (fun j : Fin 28 ↦ (101728128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨147, by decide⟩ =
-    (fun j : Fin 28 ↦ (147328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨148, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨149, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨150, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨151, by decide⟩ =
-    (fun j : Fin 28 ↦ (100810624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨152, by decide⟩ =
-    (fun j : Fin 28 ↦ (235028352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨153, by decide⟩ =
-    (fun j : Fin 28 ↦ (8535936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨154, by decide⟩ =
-    (fun j : Fin 28 ↦ (142753664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨155, by decide⟩ =
-    (fun j : Fin 28 ↦ (75644800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨156, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨157, by decide⟩ =
-    (fun j : Fin 28 ↦ (109199232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨158, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨159, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨160, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨161, by decide⟩ =
-    (fun j : Fin 28 ↦ (101859200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨162, by decide⟩ =
-    (fun j : Fin 28 ↦ (9584512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨163, by decide⟩ =
-    (fun j : Fin 28 ↦ (76693376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨164, by decide⟩ =
-    (fun j : Fin 28 ↦ (110247808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨165, by decide⟩ =
-    (fun j : Fin 28 ↦ (212864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨166, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨167, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨168, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨169, by decide⟩ =
-    (fun j : Fin 28 ↦ (100876160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨170, by decide⟩ =
-    (fun j : Fin 28 ↦ (235093888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨171, by decide⟩ =
-    (fun j : Fin 28 ↦ (8601472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨172, by decide⟩ =
-    (fun j : Fin 28 ↦ (142819200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨173, by decide⟩ =
-    (fun j : Fin 28 ↦ (75710336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨174, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨175, by decide⟩ =
-    (fun j : Fin 28 ↦ (109264768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨176, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨177, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨178, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨179, by decide⟩ =
-    (fun j : Fin 28 ↦ (101924736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨180, by decide⟩ =
-    (fun j : Fin 28 ↦ (9650048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨181, by decide⟩ =
-    (fun j : Fin 28 ↦ (76758912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨182, by decide⟩ =
-    (fun j : Fin 28 ↦ (110313344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨183, by decide⟩ =
     (fun j : Fin 28 ↦ (64 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨184, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨139, by decide⟩ =
     (fun j : Fin 28 ↦ (134217792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨185, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨140, by decide⟩ =
     (fun j : Fin 28 ↦ (1048640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨186, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨141, by decide⟩ =
     (fun j : Fin 28 ↦ (131136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨187, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨142, by decide⟩ =
     (fun j : Fin 28 ↦ (134348864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨188, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨143, by decide⟩ =
     (fun j : Fin 28 ↦ (1179712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨189, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨144, by decide⟩ =
     (fun j : Fin 28 ↦ (196672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨190, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨145, by decide⟩ =
     (fun j : Fin 28 ↦ (134414400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨191, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨146, by decide⟩ =
     (fun j : Fin 28 ↦ (1245248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨192, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨147, by decide⟩ =
     (fun j : Fin 28 ↦ (16448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨193, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨148, by decide⟩ =
     (fun j : Fin 28 ↦ (134234176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨194, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨149, by decide⟩ =
     (fun j : Fin 28 ↦ (4210752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨195, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨150, by decide⟩ =
     (fun j : Fin 28 ↦ (138428480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨196, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨151, by decide⟩ =
     (fun j : Fin 28 ↦ (1065024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨197, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨152, by decide⟩ =
     (fun j : Fin 28 ↦ (5259328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨198, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨153, by decide⟩ =
     (fun j : Fin 28 ↦ (7356480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨199, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨154, by decide⟩ =
     (fun j : Fin 28 ↦ (8256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨200, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨155, by decide⟩ =
     (fun j : Fin 28 ↦ (134225984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨201, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨156, by decide⟩ =
     (fun j : Fin 28 ↦ (16785472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨202, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨157, by decide⟩ =
     (fun j : Fin 28 ↦ (151003200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨203, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨158, by decide⟩ =
     (fun j : Fin 28 ↦ (1056832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨204, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨159, by decide⟩ =
     (fun j : Fin 28 ↦ (17834048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨205, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨160, by decide⟩ =
     (fun j : Fin 28 ↦ (139328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨206, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨161, by decide⟩ =
     (fun j : Fin 28 ↦ (134357056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨207, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨162, by decide⟩ =
     (fun j : Fin 28 ↦ (16916544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨208, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨163, by decide⟩ =
     (fun j : Fin 28 ↦ (151134272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨209, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨164, by decide⟩ =
     (fun j : Fin 28 ↦ (1187904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨210, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨165, by decide⟩ =
     (fun j : Fin 28 ↦ (17965120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨211, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨166, by decide⟩ =
     (fun j : Fin 28 ↦ (204864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨212, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨167, by decide⟩ =
     (fun j : Fin 28 ↦ (134422592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨213, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨168, by decide⟩ =
     (fun j : Fin 28 ↦ (16982080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨214, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨169, by decide⟩ =
     (fun j : Fin 28 ↦ (151199808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨215, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨170, by decide⟩ =
     (fun j : Fin 28 ↦ (1253440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨216, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨171, by decide⟩ =
     (fun j : Fin 28 ↦ (18030656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨217, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨172, by decide⟩ =
     (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨218, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨173, by decide⟩ =
     (fun j : Fin 28 ↦ (134242368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨219, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨174, by decide⟩ =
     (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨220, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨175, by decide⟩ =
     (fun j : Fin 28 ↦ (151019584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨221, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨176, by decide⟩ =
     (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨222, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨177, by decide⟩ =
     (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨223, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨178, by decide⟩ =
     (fun j : Fin 28 ↦ (12352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨224, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨179, by decide⟩ =
     (fun j : Fin 28 ↦ (134230080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨225, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨180, by decide⟩ =
     (fun j : Fin 28 ↦ (16789568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨226, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨181, by decide⟩ =
     (fun j : Fin 28 ↦ (151007296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨227, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨182, by decide⟩ =
     (fun j : Fin 28 ↦ (1060928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨228, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨183, by decide⟩ =
     (fun j : Fin 28 ↦ (17838144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨229, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨230, by decide⟩ =
-    (fun j : Fin 28 ↦ (18362432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨231, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨184, by decide⟩ =
     (fun j : Fin 28 ↦ (143424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨232, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨185, by decide⟩ =
     (fun j : Fin 28 ↦ (134361152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨233, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨186, by decide⟩ =
     (fun j : Fin 28 ↦ (16920640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨234, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨187, by decide⟩ =
     (fun j : Fin 28 ↦ (151138368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨235, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨188, by decide⟩ =
     (fun j : Fin 28 ↦ (1192000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨236, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨189, by decide⟩ =
     (fun j : Fin 28 ↦ (17969216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨237, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨238, by decide⟩ =
-    (fun j : Fin 28 ↦ (18493504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨239, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨190, by decide⟩ =
     (fun j : Fin 28 ↦ (208960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨240, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨191, by decide⟩ =
     (fun j : Fin 28 ↦ (134426688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨241, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨192, by decide⟩ =
     (fun j : Fin 28 ↦ (16986176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨242, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨193, by decide⟩ =
     (fun j : Fin 28 ↦ (151203904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨243, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨194, by decide⟩ =
     (fun j : Fin 28 ↦ (1257536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨244, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨195, by decide⟩ =
     (fun j : Fin 28 ↦ (18034752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨245, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨246, by decide⟩ =
-    (fun j : Fin 28 ↦ (18559040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨247, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨196, by decide⟩ =
     (fun j : Fin 28 ↦ (14400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨248, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨197, by decide⟩ =
     (fun j : Fin 28 ↦ (134232128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨249, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨198, by decide⟩ =
     (fun j : Fin 28 ↦ (16791616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨250, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨199, by decide⟩ =
     (fun j : Fin 28 ↦ (151009344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨251, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨200, by decide⟩ =
     (fun j : Fin 28 ↦ (1062976 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨252, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨201, by decide⟩ =
     (fun j : Fin 28 ↦ (17840192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨253, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨254, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨255, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨202, by decide⟩ =
     (fun j : Fin 28 ↦ (145472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨256, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨203, by decide⟩ =
     (fun j : Fin 28 ↦ (134363200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨257, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨204, by decide⟩ =
     (fun j : Fin 28 ↦ (16922688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨258, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨205, by decide⟩ =
     (fun j : Fin 28 ↦ (151140416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨259, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨206, by decide⟩ =
     (fun j : Fin 28 ↦ (1194048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨260, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨207, by decide⟩ =
     (fun j : Fin 28 ↦ (17971264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨261, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨262, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨263, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨208, by decide⟩ =
     (fun j : Fin 28 ↦ (211008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨264, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨209, by decide⟩ =
     (fun j : Fin 28 ↦ (134428736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨265, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨210, by decide⟩ =
     (fun j : Fin 28 ↦ (16988224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨266, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨211, by decide⟩ =
     (fun j : Fin 28 ↦ (151205952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨267, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨212, by decide⟩ =
     (fun j : Fin 28 ↦ (1259584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨268, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨213, by decide⟩ =
     (fun j : Fin 28 ↦ (18036800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨269, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨270, by decide⟩ =
-    (fun j : Fin 28 ↦ (18561088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨271, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨214, by decide⟩ =
     (fun j : Fin 28 ↦ (1088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨272, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨215, by decide⟩ =
     (fun j : Fin 28 ↦ (134218816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨273, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨216, by decide⟩ =
     (fun j : Fin 28 ↦ (1049664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨274, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨217, by decide⟩ =
     (fun j : Fin 28 ↦ (132160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨275, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨218, by decide⟩ =
     (fun j : Fin 28 ↦ (134349888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨276, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨219, by decide⟩ =
     (fun j : Fin 28 ↦ (1180736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨277, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨220, by decide⟩ =
     (fun j : Fin 28 ↦ (197696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨278, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨221, by decide⟩ =
     (fun j : Fin 28 ↦ (134415424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨279, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨222, by decide⟩ =
     (fun j : Fin 28 ↦ (1246272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨280, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨223, by decide⟩ =
     (fun j : Fin 28 ↦ (9280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨281, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨224, by decide⟩ =
     (fun j : Fin 28 ↦ (134227008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨282, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨225, by decide⟩ =
     (fun j : Fin 28 ↦ (16786496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨283, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨226, by decide⟩ =
     (fun j : Fin 28 ↦ (151004224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨284, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨227, by decide⟩ =
     (fun j : Fin 28 ↦ (1057856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨285, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨228, by decide⟩ =
     (fun j : Fin 28 ↦ (17835072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨286, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨229, by decide⟩ =
     (fun j : Fin 28 ↦ (140352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨287, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨230, by decide⟩ =
     (fun j : Fin 28 ↦ (134358080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨288, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨231, by decide⟩ =
     (fun j : Fin 28 ↦ (16917568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨289, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨232, by decide⟩ =
     (fun j : Fin 28 ↦ (151135296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨290, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨233, by decide⟩ =
     (fun j : Fin 28 ↦ (1188928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨291, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨234, by decide⟩ =
     (fun j : Fin 28 ↦ (17966144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨292, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨235, by decide⟩ =
     (fun j : Fin 28 ↦ (205888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨293, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨236, by decide⟩ =
     (fun j : Fin 28 ↦ (134423616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨294, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨237, by decide⟩ =
     (fun j : Fin 28 ↦ (16983104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨295, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨238, by decide⟩ =
     (fun j : Fin 28 ↦ (151200832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨296, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨239, by decide⟩ =
     (fun j : Fin 28 ↦ (1254464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨297, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨240, by decide⟩ =
     (fun j : Fin 28 ↦ (18031680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨298, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨241, by decide⟩ =
     (fun j : Fin 28 ↦ (13376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨299, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨242, by decide⟩ =
     (fun j : Fin 28 ↦ (134231104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨300, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨243, by decide⟩ =
     (fun j : Fin 28 ↦ (16790592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨301, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨244, by decide⟩ =
     (fun j : Fin 28 ↦ (151008320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨302, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨245, by decide⟩ =
     (fun j : Fin 28 ↦ (1061952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨303, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨246, by decide⟩ =
     (fun j : Fin 28 ↦ (17839168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨304, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨305, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨306, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨247, by decide⟩ =
     (fun j : Fin 28 ↦ (144448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨307, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨248, by decide⟩ =
     (fun j : Fin 28 ↦ (134362176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨308, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨249, by decide⟩ =
     (fun j : Fin 28 ↦ (16921664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨309, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨250, by decide⟩ =
     (fun j : Fin 28 ↦ (151139392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨310, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨251, by decide⟩ =
     (fun j : Fin 28 ↦ (1193024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨311, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨252, by decide⟩ =
     (fun j : Fin 28 ↦ (17970240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨312, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨313, by decide⟩ =
-    (fun j : Fin 28 ↦ (18494528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨314, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨253, by decide⟩ =
     (fun j : Fin 28 ↦ (209984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨315, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨254, by decide⟩ =
     (fun j : Fin 28 ↦ (134427712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨316, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨255, by decide⟩ =
     (fun j : Fin 28 ↦ (16987200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨317, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨256, by decide⟩ =
     (fun j : Fin 28 ↦ (151204928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨318, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨257, by decide⟩ =
     (fun j : Fin 28 ↦ (1258560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨319, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨258, by decide⟩ =
     (fun j : Fin 28 ↦ (18035776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨320, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨321, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨322, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨259, by decide⟩ =
     (fun j : Fin 28 ↦ (13888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨323, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨260, by decide⟩ =
     (fun j : Fin 28 ↦ (134231616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨324, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨261, by decide⟩ =
     (fun j : Fin 28 ↦ (16791104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨325, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨262, by decide⟩ =
     (fun j : Fin 28 ↦ (151008832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨326, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨263, by decide⟩ =
     (fun j : Fin 28 ↦ (1062464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨327, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨264, by decide⟩ =
     (fun j : Fin 28 ↦ (17839680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨328, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨329, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨330, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨265, by decide⟩ =
     (fun j : Fin 28 ↦ (144960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨331, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨266, by decide⟩ =
     (fun j : Fin 28 ↦ (134362688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨332, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨267, by decide⟩ =
     (fun j : Fin 28 ↦ (16922176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨333, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨268, by decide⟩ =
     (fun j : Fin 28 ↦ (151139904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨334, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨269, by decide⟩ =
     (fun j : Fin 28 ↦ (1193536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨335, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨270, by decide⟩ =
     (fun j : Fin 28 ↦ (17970752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨336, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨337, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨338, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨271, by decide⟩ =
     (fun j : Fin 28 ↦ (210496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨339, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨272, by decide⟩ =
     (fun j : Fin 28 ↦ (134428224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨340, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨273, by decide⟩ =
     (fun j : Fin 28 ↦ (16987712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨341, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨274, by decide⟩ =
     (fun j : Fin 28 ↦ (151205440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨342, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨275, by decide⟩ =
     (fun j : Fin 28 ↦ (1259072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨343, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨276, by decide⟩ =
     (fun j : Fin 28 ↦ (18036288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨344, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨345, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨346, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨277, by decide⟩ =
     (fun j : Fin 28 ↦ (16192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨347, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨278, by decide⟩ =
     (fun j : Fin 28 ↦ (134233920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨348, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨279, by decide⟩ =
     (fun j : Fin 28 ↦ (67125056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨349, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨280, by decide⟩ =
     (fun j : Fin 28 ↦ (201342784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨350, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨281, by decide⟩ =
     (fun j : Fin 28 ↦ (16793408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨351, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨282, by decide⟩ =
     (fun j : Fin 28 ↦ (151011136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨352, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨283, by decide⟩ =
     (fun j : Fin 28 ↦ (83902272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨353, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨284, by decide⟩ =
     (fun j : Fin 28 ↦ (218120000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨354, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨285, by decide⟩ =
     (fun j : Fin 28 ↦ (1064768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨355, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨286, by decide⟩ =
     (fun j : Fin 28 ↦ (68173632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨356, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨287, by decide⟩ =
     (fun j : Fin 28 ↦ (17841984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨357, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨288, by decide⟩ =
     (fun j : Fin 28 ↦ (84950848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨358, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨359, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨360, by decide⟩ =
-    (fun j : Fin 28 ↦ (18366272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨361, by decide⟩ =
-    (fun j : Fin 28 ↦ (85475136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨362, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨289, by decide⟩ =
     (fun j : Fin 28 ↦ (147264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨363, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨290, by decide⟩ =
     (fun j : Fin 28 ↦ (134364992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨364, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨291, by decide⟩ =
     (fun j : Fin 28 ↦ (67256128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨365, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨292, by decide⟩ =
     (fun j : Fin 28 ↦ (201473856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨366, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨293, by decide⟩ =
     (fun j : Fin 28 ↦ (16924480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨367, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨294, by decide⟩ =
     (fun j : Fin 28 ↦ (151142208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨368, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨295, by decide⟩ =
     (fun j : Fin 28 ↦ (84033344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨369, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨296, by decide⟩ =
     (fun j : Fin 28 ↦ (218251072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨370, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨297, by decide⟩ =
     (fun j : Fin 28 ↦ (1195840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨371, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨298, by decide⟩ =
     (fun j : Fin 28 ↦ (68304704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨372, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨299, by decide⟩ =
     (fun j : Fin 28 ↦ (17973056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨373, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨300, by decide⟩ =
     (fun j : Fin 28 ↦ (85081920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨374, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨375, by decide⟩ =
-    (fun j : Fin 28 ↦ (68828992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨376, by decide⟩ =
-    (fun j : Fin 28 ↦ (18497344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨377, by decide⟩ =
-    (fun j : Fin 28 ↦ (85606208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨378, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨301, by decide⟩ =
     (fun j : Fin 28 ↦ (212800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨379, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨302, by decide⟩ =
     (fun j : Fin 28 ↦ (134430528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨380, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨303, by decide⟩ =
     (fun j : Fin 28 ↦ (67321664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨381, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨304, by decide⟩ =
     (fun j : Fin 28 ↦ (201539392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨382, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨305, by decide⟩ =
     (fun j : Fin 28 ↦ (16990016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨383, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨306, by decide⟩ =
     (fun j : Fin 28 ↦ (151207744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨384, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨307, by decide⟩ =
     (fun j : Fin 28 ↦ (84098880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨385, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨308, by decide⟩ =
     (fun j : Fin 28 ↦ (218316608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨386, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨309, by decide⟩ =
     (fun j : Fin 28 ↦ (1261376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨387, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨310, by decide⟩ =
     (fun j : Fin 28 ↦ (68370240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨388, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨311, by decide⟩ =
     (fun j : Fin 28 ↦ (18038592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨389, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨312, by decide⟩ =
     (fun j : Fin 28 ↦ (85147456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨390, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨391, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨392, by decide⟩ =
-    (fun j : Fin 28 ↦ (18562880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨393, by decide⟩ =
-    (fun j : Fin 28 ↦ (85671744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨394, by decide⟩ =
-    (fun j : Fin 28 ↦ (16320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨395, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨396, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨397, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨398, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨399, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨400, by decide⟩ =
-    (fun j : Fin 28 ↦ (147392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨401, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨402, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨403, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨404, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨405, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨406, by decide⟩ =
-    (fun j : Fin 28 ↦ (212928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨407, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨408, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨409, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨410, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨411, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨412, by decide⟩ =
-    (fun j : Fin 28 ↦ (245696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨413, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨414, by decide⟩ =
-    (fun j : Fin 28 ↦ (67354560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨415, by decide⟩ =
-    (fun j : Fin 28 ↦ (201572288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨416, by decide⟩ =
-    (fun j : Fin 28 ↦ (8634304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨417, by decide⟩ =
-    (fun j : Fin 28 ↦ (142852032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨418, by decide⟩ =
-    (fun j : Fin 28 ↦ (75743168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨419, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨420, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨421, by decide⟩ =
-    (fun j : Fin 28 ↦ (68403136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨422, by decide⟩ =
-    (fun j : Fin 28 ↦ (9682880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨423, by decide⟩ =
-    (fun j : Fin 28 ↦ (76791744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨424, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨313, by decide⟩ =
     (fun j : Fin 28 ↦ (8 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨425, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨314, by decide⟩ =
     (fun j : Fin 28 ↦ (134217736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨426, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨315, by decide⟩ =
     (fun j : Fin 28 ↦ (1048584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨427, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨316, by decide⟩ =
     (fun j : Fin 28 ↦ (131080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨428, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨317, by decide⟩ =
     (fun j : Fin 28 ↦ (134348808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨429, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨318, by decide⟩ =
     (fun j : Fin 28 ↦ (1179656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨430, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨319, by decide⟩ =
     (fun j : Fin 28 ↦ (196616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨431, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨320, by decide⟩ =
     (fun j : Fin 28 ↦ (134414344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨432, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨321, by decide⟩ =
     (fun j : Fin 28 ↦ (1245192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨433, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨322, by decide⟩ =
     (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨434, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨323, by decide⟩ =
     (fun j : Fin 28 ↦ (134234120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨435, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨324, by decide⟩ =
     (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨436, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨325, by decide⟩ =
     (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨437, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨326, by decide⟩ =
     (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨438, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨327, by decide⟩ =
     (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨439, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨328, by decide⟩ =
     (fun j : Fin 28 ↦ (7356424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨440, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨329, by decide⟩ =
     (fun j : Fin 28 ↦ (8200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨441, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨330, by decide⟩ =
     (fun j : Fin 28 ↦ (134225928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨442, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨331, by decide⟩ =
     (fun j : Fin 28 ↦ (1056776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨443, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨332, by decide⟩ =
     (fun j : Fin 28 ↦ (139272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨444, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨333, by decide⟩ =
     (fun j : Fin 28 ↦ (134357000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨445, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨334, by decide⟩ =
     (fun j : Fin 28 ↦ (1187848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨446, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨335, by decide⟩ =
     (fun j : Fin 28 ↦ (204808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨447, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨336, by decide⟩ =
     (fun j : Fin 28 ↦ (134422536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨448, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨337, by decide⟩ =
     (fun j : Fin 28 ↦ (1253384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨449, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨338, by decide⟩ =
     (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨450, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨339, by decide⟩ =
     (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨451, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨340, by decide⟩ =
     (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨452, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨341, by decide⟩ =
     (fun j : Fin 28 ↦ (12296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨453, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨342, by decide⟩ =
     (fun j : Fin 28 ↦ (134230024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨454, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨343, by decide⟩ =
     (fun j : Fin 28 ↦ (1060872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨455, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨344, by decide⟩ =
     (fun j : Fin 28 ↦ (1585160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨456, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨345, by decide⟩ =
     (fun j : Fin 28 ↦ (143368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨457, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨346, by decide⟩ =
     (fun j : Fin 28 ↦ (134361096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨458, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨347, by decide⟩ =
     (fun j : Fin 28 ↦ (1191944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨459, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨348, by decide⟩ =
     (fun j : Fin 28 ↦ (1716232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨460, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨349, by decide⟩ =
     (fun j : Fin 28 ↦ (208904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨461, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨350, by decide⟩ =
     (fun j : Fin 28 ↦ (134426632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨462, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨351, by decide⟩ =
     (fun j : Fin 28 ↦ (1257480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨463, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨352, by decide⟩ =
     (fun j : Fin 28 ↦ (1781768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨464, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨353, by decide⟩ =
     (fun j : Fin 28 ↦ (14344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨465, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨354, by decide⟩ =
     (fun j : Fin 28 ↦ (134232072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨466, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨355, by decide⟩ =
     (fun j : Fin 28 ↦ (1062920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨467, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨356, by decide⟩ =
     (fun j : Fin 28 ↦ (1587208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨468, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨357, by decide⟩ =
     (fun j : Fin 28 ↦ (145416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨469, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨358, by decide⟩ =
     (fun j : Fin 28 ↦ (134363144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨470, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨359, by decide⟩ =
     (fun j : Fin 28 ↦ (8534024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨471, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨360, by decide⟩ =
     (fun j : Fin 28 ↦ (142751752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨472, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨361, by decide⟩ =
     (fun j : Fin 28 ↦ (1193992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨473, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨362, by decide⟩ =
     (fun j : Fin 28 ↦ (9582600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨474, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨363, by decide⟩ =
     (fun j : Fin 28 ↦ (1718280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨475, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨364, by decide⟩ =
     (fun j : Fin 28 ↦ (10106888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨476, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨365, by decide⟩ =
     (fun j : Fin 28 ↦ (210952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨477, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨366, by decide⟩ =
     (fun j : Fin 28 ↦ (134428680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨478, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨367, by decide⟩ =
     (fun j : Fin 28 ↦ (8599560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨479, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨368, by decide⟩ =
     (fun j : Fin 28 ↦ (142817288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨480, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨369, by decide⟩ =
     (fun j : Fin 28 ↦ (1259528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨481, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨370, by decide⟩ =
     (fun j : Fin 28 ↦ (9648136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨482, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨371, by decide⟩ =
     (fun j : Fin 28 ↦ (1783816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨483, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨372, by decide⟩ =
     (fun j : Fin 28 ↦ (10172424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨484, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨373, by decide⟩ =
     (fun j : Fin 28 ↦ (1032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨485, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨374, by decide⟩ =
     (fun j : Fin 28 ↦ (134218760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨486, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨375, by decide⟩ =
     (fun j : Fin 28 ↦ (1049608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨487, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨376, by decide⟩ =
     (fun j : Fin 28 ↦ (132104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨488, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨377, by decide⟩ =
     (fun j : Fin 28 ↦ (134349832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨489, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨378, by decide⟩ =
     (fun j : Fin 28 ↦ (1180680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨490, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨379, by decide⟩ =
     (fun j : Fin 28 ↦ (197640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨491, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨380, by decide⟩ =
     (fun j : Fin 28 ↦ (134415368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨492, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨381, by decide⟩ =
     (fun j : Fin 28 ↦ (1246216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨493, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨382, by decide⟩ =
     (fun j : Fin 28 ↦ (9224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨494, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨383, by decide⟩ =
     (fun j : Fin 28 ↦ (134226952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨495, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨384, by decide⟩ =
     (fun j : Fin 28 ↦ (1057800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨496, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨385, by decide⟩ =
     (fun j : Fin 28 ↦ (140296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨497, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨386, by decide⟩ =
     (fun j : Fin 28 ↦ (134358024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨498, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨387, by decide⟩ =
     (fun j : Fin 28 ↦ (1188872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨499, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨388, by decide⟩ =
     (fun j : Fin 28 ↦ (205832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨500, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨389, by decide⟩ =
     (fun j : Fin 28 ↦ (134423560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨501, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨390, by decide⟩ =
     (fun j : Fin 28 ↦ (1254408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨502, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨391, by decide⟩ =
     (fun j : Fin 28 ↦ (13320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨503, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨392, by decide⟩ =
     (fun j : Fin 28 ↦ (134231048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨504, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨393, by decide⟩ =
     (fun j : Fin 28 ↦ (1061896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨505, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨394, by decide⟩ =
     (fun j : Fin 28 ↦ (1586184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨506, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨395, by decide⟩ =
     (fun j : Fin 28 ↦ (144392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨507, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨396, by decide⟩ =
     (fun j : Fin 28 ↦ (134362120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨508, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨397, by decide⟩ =
     (fun j : Fin 28 ↦ (1192968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨509, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨398, by decide⟩ =
     (fun j : Fin 28 ↦ (1717256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨510, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨399, by decide⟩ =
     (fun j : Fin 28 ↦ (209928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨511, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨400, by decide⟩ =
     (fun j : Fin 28 ↦ (134427656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨512, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨401, by decide⟩ =
     (fun j : Fin 28 ↦ (1258504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨513, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨402, by decide⟩ =
     (fun j : Fin 28 ↦ (1782792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨514, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨403, by decide⟩ =
     (fun j : Fin 28 ↦ (13832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨515, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨404, by decide⟩ =
     (fun j : Fin 28 ↦ (134231560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨516, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨405, by decide⟩ =
     (fun j : Fin 28 ↦ (1062408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨517, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨406, by decide⟩ =
     (fun j : Fin 28 ↦ (1586696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨518, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨407, by decide⟩ =
     (fun j : Fin 28 ↦ (144904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨519, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨408, by decide⟩ =
     (fun j : Fin 28 ↦ (134362632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨520, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨409, by decide⟩ =
     (fun j : Fin 28 ↦ (1193480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨521, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨410, by decide⟩ =
     (fun j : Fin 28 ↦ (1717768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨522, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨411, by decide⟩ =
     (fun j : Fin 28 ↦ (210440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨523, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨412, by decide⟩ =
     (fun j : Fin 28 ↦ (134428168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨524, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨413, by decide⟩ =
     (fun j : Fin 28 ↦ (1259016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨525, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨414, by decide⟩ =
     (fun j : Fin 28 ↦ (1783304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨526, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨415, by decide⟩ =
     (fun j : Fin 28 ↦ (16136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨527, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨416, by decide⟩ =
     (fun j : Fin 28 ↦ (134233864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨528, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨417, by decide⟩ =
     (fun j : Fin 28 ↦ (67125000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨529, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨418, by decide⟩ =
     (fun j : Fin 28 ↦ (201342728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨530, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨419, by decide⟩ =
     (fun j : Fin 28 ↦ (100679432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨531, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨420, by decide⟩ =
     (fun j : Fin 28 ↦ (234897160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨532, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨421, by decide⟩ =
     (fun j : Fin 28 ↦ (1064712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨533, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨422, by decide⟩ =
     (fun j : Fin 28 ↦ (68173576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨534, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨423, by decide⟩ =
     (fun j : Fin 28 ↦ (101728008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨535, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨424, by decide⟩ =
     (fun j : Fin 28 ↦ (1589000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨536, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨425, by decide⟩ =
     (fun j : Fin 28 ↦ (68697864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨537, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨426, by decide⟩ =
     (fun j : Fin 28 ↦ (102252296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨538, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨427, by decide⟩ =
     (fun j : Fin 28 ↦ (147208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨539, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨428, by decide⟩ =
     (fun j : Fin 28 ↦ (134364936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨540, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨429, by decide⟩ =
     (fun j : Fin 28 ↦ (67256072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨541, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨430, by decide⟩ =
     (fun j : Fin 28 ↦ (201473800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨542, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨431, by decide⟩ =
     (fun j : Fin 28 ↦ (100810504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨543, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨432, by decide⟩ =
     (fun j : Fin 28 ↦ (235028232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨544, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨433, by decide⟩ =
     (fun j : Fin 28 ↦ (1195784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨545, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨434, by decide⟩ =
     (fun j : Fin 28 ↦ (68304648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨546, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨435, by decide⟩ =
     (fun j : Fin 28 ↦ (101859080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨547, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨436, by decide⟩ =
     (fun j : Fin 28 ↦ (1720072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨548, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨437, by decide⟩ =
     (fun j : Fin 28 ↦ (68828936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨549, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨438, by decide⟩ =
     (fun j : Fin 28 ↦ (102383368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨550, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨439, by decide⟩ =
     (fun j : Fin 28 ↦ (212744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨551, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨440, by decide⟩ =
     (fun j : Fin 28 ↦ (134430472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨552, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨441, by decide⟩ =
     (fun j : Fin 28 ↦ (67321608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨553, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨442, by decide⟩ =
     (fun j : Fin 28 ↦ (201539336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨554, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨443, by decide⟩ =
     (fun j : Fin 28 ↦ (100876040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨555, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨444, by decide⟩ =
     (fun j : Fin 28 ↦ (235093768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨556, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨445, by decide⟩ =
     (fun j : Fin 28 ↦ (1261320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨557, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨446, by decide⟩ =
     (fun j : Fin 28 ↦ (68370184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨558, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨447, by decide⟩ =
     (fun j : Fin 28 ↦ (101924616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨559, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨448, by decide⟩ =
     (fun j : Fin 28 ↦ (1785608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨560, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨449, by decide⟩ =
     (fun j : Fin 28 ↦ (68894472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨561, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨450, by decide⟩ =
     (fun j : Fin 28 ↦ (102448904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨562, by decide⟩ =
-    (fun j : Fin 28 ↦ (16264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨563, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨564, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨565, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨566, by decide⟩ =
-    (fun j : Fin 28 ↦ (100679560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨567, by decide⟩ =
-    (fun j : Fin 28 ↦ (234897288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨568, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨569, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨570, by decide⟩ =
-    (fun j : Fin 28 ↦ (101728136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨571, by decide⟩ =
-    (fun j : Fin 28 ↦ (147336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨572, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨573, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨574, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨575, by decide⟩ =
-    (fun j : Fin 28 ↦ (100810632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨576, by decide⟩ =
-    (fun j : Fin 28 ↦ (235028360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨577, by decide⟩ =
-    (fun j : Fin 28 ↦ (8535944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨578, by decide⟩ =
-    (fun j : Fin 28 ↦ (142753672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨579, by decide⟩ =
-    (fun j : Fin 28 ↦ (75644808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨580, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨581, by decide⟩ =
-    (fun j : Fin 28 ↦ (109199240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨582, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨583, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨584, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨585, by decide⟩ =
-    (fun j : Fin 28 ↦ (101859208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨586, by decide⟩ =
-    (fun j : Fin 28 ↦ (9584520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨587, by decide⟩ =
-    (fun j : Fin 28 ↦ (76693384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨588, by decide⟩ =
-    (fun j : Fin 28 ↦ (110247816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨589, by decide⟩ =
-    (fun j : Fin 28 ↦ (212872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨590, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨591, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨592, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨593, by decide⟩ =
-    (fun j : Fin 28 ↦ (100876168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨594, by decide⟩ =
-    (fun j : Fin 28 ↦ (235093896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨595, by decide⟩ =
-    (fun j : Fin 28 ↦ (8601480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨596, by decide⟩ =
-    (fun j : Fin 28 ↦ (142819208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨597, by decide⟩ =
-    (fun j : Fin 28 ↦ (75710344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨598, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨599, by decide⟩ =
-    (fun j : Fin 28 ↦ (109264776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨600, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨601, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨602, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨603, by decide⟩ =
-    (fun j : Fin 28 ↦ (101924744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨604, by decide⟩ =
-    (fun j : Fin 28 ↦ (9650056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨605, by decide⟩ =
-    (fun j : Fin 28 ↦ (76758920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨606, by decide⟩ =
-    (fun j : Fin 28 ↦ (110313352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨607, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨451, by decide⟩ =
     (fun j : Fin 28 ↦ (72 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨608, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨452, by decide⟩ =
     (fun j : Fin 28 ↦ (134217800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨609, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨453, by decide⟩ =
     (fun j : Fin 28 ↦ (1048648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨610, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨454, by decide⟩ =
     (fun j : Fin 28 ↦ (131144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨611, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨455, by decide⟩ =
     (fun j : Fin 28 ↦ (134348872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨612, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨456, by decide⟩ =
     (fun j : Fin 28 ↦ (1179720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨613, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨457, by decide⟩ =
     (fun j : Fin 28 ↦ (196680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨614, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨458, by decide⟩ =
     (fun j : Fin 28 ↦ (134414408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨615, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨459, by decide⟩ =
     (fun j : Fin 28 ↦ (1245256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨616, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨460, by decide⟩ =
     (fun j : Fin 28 ↦ (16456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨617, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨461, by decide⟩ =
     (fun j : Fin 28 ↦ (134234184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨618, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨462, by decide⟩ =
     (fun j : Fin 28 ↦ (4210760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨619, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨463, by decide⟩ =
     (fun j : Fin 28 ↦ (138428488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨620, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨464, by decide⟩ =
     (fun j : Fin 28 ↦ (1065032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨621, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨465, by decide⟩ =
     (fun j : Fin 28 ↦ (5259336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨622, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨466, by decide⟩ =
     (fun j : Fin 28 ↦ (7356488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨623, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨467, by decide⟩ =
     (fun j : Fin 28 ↦ (8264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨624, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨468, by decide⟩ =
     (fun j : Fin 28 ↦ (134225992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨625, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨469, by decide⟩ =
     (fun j : Fin 28 ↦ (1056840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨626, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨470, by decide⟩ =
     (fun j : Fin 28 ↦ (139336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨627, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨471, by decide⟩ =
     (fun j : Fin 28 ↦ (134357064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨628, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨472, by decide⟩ =
     (fun j : Fin 28 ↦ (1187912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨629, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨473, by decide⟩ =
     (fun j : Fin 28 ↦ (204872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨630, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨474, by decide⟩ =
     (fun j : Fin 28 ↦ (134422600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨631, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨475, by decide⟩ =
     (fun j : Fin 28 ↦ (1253448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨632, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨476, by decide⟩ =
     (fun j : Fin 28 ↦ (24648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨633, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨477, by decide⟩ =
     (fun j : Fin 28 ↦ (134242376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨634, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨478, by decide⟩ =
     (fun j : Fin 28 ↦ (1073224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨635, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨479, by decide⟩ =
     (fun j : Fin 28 ↦ (12360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨636, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨480, by decide⟩ =
     (fun j : Fin 28 ↦ (134230088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨637, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨481, by decide⟩ =
     (fun j : Fin 28 ↦ (1060936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨638, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨639, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨482, by decide⟩ =
     (fun j : Fin 28 ↦ (143432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨640, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨483, by decide⟩ =
     (fun j : Fin 28 ↦ (134361160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨641, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨484, by decide⟩ =
     (fun j : Fin 28 ↦ (1192008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨642, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨643, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨485, by decide⟩ =
     (fun j : Fin 28 ↦ (208968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨644, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨486, by decide⟩ =
     (fun j : Fin 28 ↦ (134426696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨645, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨487, by decide⟩ =
     (fun j : Fin 28 ↦ (1257544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨646, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨647, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨488, by decide⟩ =
     (fun j : Fin 28 ↦ (14408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨648, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨489, by decide⟩ =
     (fun j : Fin 28 ↦ (134232136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨649, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨490, by decide⟩ =
     (fun j : Fin 28 ↦ (1062984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨650, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨651, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨491, by decide⟩ =
     (fun j : Fin 28 ↦ (145480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨652, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨492, by decide⟩ =
     (fun j : Fin 28 ↦ (134363208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨653, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨493, by decide⟩ =
     (fun j : Fin 28 ↦ (1194056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨654, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨655, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨494, by decide⟩ =
     (fun j : Fin 28 ↦ (211016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨656, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨495, by decide⟩ =
     (fun j : Fin 28 ↦ (134428744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨657, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨496, by decide⟩ =
     (fun j : Fin 28 ↦ (1259592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨658, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨659, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨497, by decide⟩ =
     (fun j : Fin 28 ↦ (1096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨660, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨498, by decide⟩ =
     (fun j : Fin 28 ↦ (134218824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨661, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨499, by decide⟩ =
     (fun j : Fin 28 ↦ (1049672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨662, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨500, by decide⟩ =
     (fun j : Fin 28 ↦ (132168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨663, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨501, by decide⟩ =
     (fun j : Fin 28 ↦ (134349896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨664, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨502, by decide⟩ =
     (fun j : Fin 28 ↦ (1180744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨665, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨503, by decide⟩ =
     (fun j : Fin 28 ↦ (197704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨666, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨504, by decide⟩ =
     (fun j : Fin 28 ↦ (134415432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨667, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨505, by decide⟩ =
     (fun j : Fin 28 ↦ (1246280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨668, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨506, by decide⟩ =
     (fun j : Fin 28 ↦ (9288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨669, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨507, by decide⟩ =
     (fun j : Fin 28 ↦ (134227016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨670, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨508, by decide⟩ =
     (fun j : Fin 28 ↦ (1057864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨671, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨509, by decide⟩ =
     (fun j : Fin 28 ↦ (140360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨672, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨510, by decide⟩ =
     (fun j : Fin 28 ↦ (134358088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨673, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨511, by decide⟩ =
     (fun j : Fin 28 ↦ (1188936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨674, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨512, by decide⟩ =
     (fun j : Fin 28 ↦ (205896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨675, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨513, by decide⟩ =
     (fun j : Fin 28 ↦ (134423624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨676, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨514, by decide⟩ =
     (fun j : Fin 28 ↦ (1254472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨677, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨515, by decide⟩ =
     (fun j : Fin 28 ↦ (13384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨678, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨516, by decide⟩ =
     (fun j : Fin 28 ↦ (134231112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨679, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨517, by decide⟩ =
     (fun j : Fin 28 ↦ (1061960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨680, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨681, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨518, by decide⟩ =
     (fun j : Fin 28 ↦ (144456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨682, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨519, by decide⟩ =
     (fun j : Fin 28 ↦ (134362184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨683, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨520, by decide⟩ =
     (fun j : Fin 28 ↦ (1193032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨684, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨685, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨521, by decide⟩ =
     (fun j : Fin 28 ↦ (209992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨686, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨522, by decide⟩ =
     (fun j : Fin 28 ↦ (134427720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨687, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨523, by decide⟩ =
     (fun j : Fin 28 ↦ (1258568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨688, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨689, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨524, by decide⟩ =
     (fun j : Fin 28 ↦ (13896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨690, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨525, by decide⟩ =
     (fun j : Fin 28 ↦ (134231624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨691, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨526, by decide⟩ =
     (fun j : Fin 28 ↦ (1062472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨692, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨693, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨527, by decide⟩ =
     (fun j : Fin 28 ↦ (144968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨694, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨528, by decide⟩ =
     (fun j : Fin 28 ↦ (134362696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨695, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨529, by decide⟩ =
     (fun j : Fin 28 ↦ (1193544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨696, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨697, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨530, by decide⟩ =
     (fun j : Fin 28 ↦ (210504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨698, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨531, by decide⟩ =
     (fun j : Fin 28 ↦ (134428232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨699, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨532, by decide⟩ =
     (fun j : Fin 28 ↦ (1259080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨700, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨701, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨533, by decide⟩ =
     (fun j : Fin 28 ↦ (16200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨702, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨534, by decide⟩ =
     (fun j : Fin 28 ↦ (134233928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨703, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨535, by decide⟩ =
     (fun j : Fin 28 ↦ (67125064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨704, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨536, by decide⟩ =
     (fun j : Fin 28 ↦ (201342792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨705, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨537, by decide⟩ =
     (fun j : Fin 28 ↦ (1064776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨706, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨538, by decide⟩ =
     (fun j : Fin 28 ↦ (68173640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨707, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨708, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨709, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨539, by decide⟩ =
     (fun j : Fin 28 ↦ (147272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨710, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨540, by decide⟩ =
     (fun j : Fin 28 ↦ (134365000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨711, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨541, by decide⟩ =
     (fun j : Fin 28 ↦ (67256136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨712, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨542, by decide⟩ =
     (fun j : Fin 28 ↦ (201473864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨713, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨543, by decide⟩ =
     (fun j : Fin 28 ↦ (1195848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨714, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨544, by decide⟩ =
     (fun j : Fin 28 ↦ (68304712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨715, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨716, by decide⟩ =
-    (fun j : Fin 28 ↦ (68829000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨717, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨545, by decide⟩ =
     (fun j : Fin 28 ↦ (212808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨718, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨546, by decide⟩ =
     (fun j : Fin 28 ↦ (134430536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨719, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨547, by decide⟩ =
     (fun j : Fin 28 ↦ (67321672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨720, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨548, by decide⟩ =
     (fun j : Fin 28 ↦ (201539400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨721, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨549, by decide⟩ =
     (fun j : Fin 28 ↦ (1261384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨722, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨550, by decide⟩ =
     (fun j : Fin 28 ↦ (68370248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨723, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨724, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨725, by decide⟩ =
-    (fun j : Fin 28 ↦ (16328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨726, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨727, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨728, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨729, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨730, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨731, by decide⟩ =
-    (fun j : Fin 28 ↦ (147400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨732, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨733, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨734, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨735, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195976 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨736, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨737, by decide⟩ =
-    (fun j : Fin 28 ↦ (212936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨738, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨739, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨740, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨741, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨742, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨743, by decide⟩ =
-    (fun j : Fin 28 ↦ (245704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨744, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨745, by decide⟩ =
-    (fun j : Fin 28 ↦ (67354568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨746, by decide⟩ =
-    (fun j : Fin 28 ↦ (201572296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨747, by decide⟩ =
-    (fun j : Fin 28 ↦ (8634312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨748, by decide⟩ =
-    (fun j : Fin 28 ↦ (142852040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨749, by decide⟩ =
-    (fun j : Fin 28 ↦ (75743176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨750, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨751, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨752, by decide⟩ =
-    (fun j : Fin 28 ↦ (68403144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨753, by decide⟩ =
-    (fun j : Fin 28 ↦ (9682888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨754, by decide⟩ =
-    (fun j : Fin 28 ↦ (76791752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨755, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨551, by decide⟩ =
     (fun j : Fin 28 ↦ (104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨756, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨552, by decide⟩ =
     (fun j : Fin 28 ↦ (134217832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨757, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨553, by decide⟩ =
     (fun j : Fin 28 ↦ (1048680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨758, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨554, by decide⟩ =
     (fun j : Fin 28 ↦ (131176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨759, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨555, by decide⟩ =
     (fun j : Fin 28 ↦ (134348904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨760, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨556, by decide⟩ =
     (fun j : Fin 28 ↦ (1179752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨761, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨557, by decide⟩ =
     (fun j : Fin 28 ↦ (196712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨762, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨558, by decide⟩ =
     (fun j : Fin 28 ↦ (134414440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨763, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨559, by decide⟩ =
     (fun j : Fin 28 ↦ (1245288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨764, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨560, by decide⟩ =
     (fun j : Fin 28 ↦ (16488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨765, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨561, by decide⟩ =
     (fun j : Fin 28 ↦ (134234216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨766, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨562, by decide⟩ =
     (fun j : Fin 28 ↦ (4210792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨767, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨563, by decide⟩ =
     (fun j : Fin 28 ↦ (138428520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨768, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨564, by decide⟩ =
     (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨769, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨565, by decide⟩ =
     (fun j : Fin 28 ↦ (5259368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨770, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨566, by decide⟩ =
     (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨771, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨567, by decide⟩ =
     (fun j : Fin 28 ↦ (8296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨772, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨568, by decide⟩ =
     (fun j : Fin 28 ↦ (134226024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨773, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨569, by decide⟩ =
     (fun j : Fin 28 ↦ (16785512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨774, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨570, by decide⟩ =
     (fun j : Fin 28 ↦ (151003240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨775, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨571, by decide⟩ =
     (fun j : Fin 28 ↦ (1056872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨776, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨572, by decide⟩ =
     (fun j : Fin 28 ↦ (17834088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨777, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨573, by decide⟩ =
     (fun j : Fin 28 ↦ (139368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨778, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨574, by decide⟩ =
     (fun j : Fin 28 ↦ (134357096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨779, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨575, by decide⟩ =
     (fun j : Fin 28 ↦ (16916584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨780, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨576, by decide⟩ =
     (fun j : Fin 28 ↦ (151134312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨781, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨577, by decide⟩ =
     (fun j : Fin 28 ↦ (1187944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨782, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨578, by decide⟩ =
     (fun j : Fin 28 ↦ (17965160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨783, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨579, by decide⟩ =
     (fun j : Fin 28 ↦ (204904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨784, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨580, by decide⟩ =
     (fun j : Fin 28 ↦ (134422632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨785, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨581, by decide⟩ =
     (fun j : Fin 28 ↦ (16982120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨786, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨582, by decide⟩ =
     (fun j : Fin 28 ↦ (151199848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨787, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨583, by decide⟩ =
     (fun j : Fin 28 ↦ (1253480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨788, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨584, by decide⟩ =
     (fun j : Fin 28 ↦ (18030696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨789, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨585, by decide⟩ =
     (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨790, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨586, by decide⟩ =
     (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨791, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨587, by decide⟩ =
     (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨792, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨588, by decide⟩ =
     (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨793, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨589, by decide⟩ =
     (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨794, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨590, by decide⟩ =
     (fun j : Fin 28 ↦ (17850472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨795, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨591, by decide⟩ =
     (fun j : Fin 28 ↦ (12392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨796, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨592, by decide⟩ =
     (fun j : Fin 28 ↦ (134230120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨797, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨593, by decide⟩ =
     (fun j : Fin 28 ↦ (16789608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨798, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨594, by decide⟩ =
     (fun j : Fin 28 ↦ (151007336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨799, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨595, by decide⟩ =
     (fun j : Fin 28 ↦ (1060968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨800, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨596, by decide⟩ =
     (fun j : Fin 28 ↦ (17838184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨801, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨597, by decide⟩ =
     (fun j : Fin 28 ↦ (1585256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨802, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨598, by decide⟩ =
     (fun j : Fin 28 ↦ (18362472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨803, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨599, by decide⟩ =
     (fun j : Fin 28 ↦ (143464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨804, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨600, by decide⟩ =
     (fun j : Fin 28 ↦ (134361192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨805, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨601, by decide⟩ =
     (fun j : Fin 28 ↦ (16920680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨806, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨602, by decide⟩ =
     (fun j : Fin 28 ↦ (151138408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨807, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨603, by decide⟩ =
     (fun j : Fin 28 ↦ (1192040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨808, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨604, by decide⟩ =
     (fun j : Fin 28 ↦ (17969256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨809, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨605, by decide⟩ =
     (fun j : Fin 28 ↦ (1716328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨810, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨606, by decide⟩ =
     (fun j : Fin 28 ↦ (18493544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨811, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨607, by decide⟩ =
     (fun j : Fin 28 ↦ (209000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨812, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨608, by decide⟩ =
     (fun j : Fin 28 ↦ (134426728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨813, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨609, by decide⟩ =
     (fun j : Fin 28 ↦ (16986216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨814, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨610, by decide⟩ =
     (fun j : Fin 28 ↦ (151203944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨815, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨611, by decide⟩ =
     (fun j : Fin 28 ↦ (1257576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨816, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨612, by decide⟩ =
     (fun j : Fin 28 ↦ (18034792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨817, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨613, by decide⟩ =
     (fun j : Fin 28 ↦ (1781864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨818, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨614, by decide⟩ =
     (fun j : Fin 28 ↦ (18559080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨819, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨615, by decide⟩ =
     (fun j : Fin 28 ↦ (14440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨820, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨616, by decide⟩ =
     (fun j : Fin 28 ↦ (134232168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨821, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨617, by decide⟩ =
     (fun j : Fin 28 ↦ (16791656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨822, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨618, by decide⟩ =
     (fun j : Fin 28 ↦ (151009384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨823, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨619, by decide⟩ =
     (fun j : Fin 28 ↦ (1063016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨824, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨620, by decide⟩ =
     (fun j : Fin 28 ↦ (17840232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨825, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨621, by decide⟩ =
     (fun j : Fin 28 ↦ (1587304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨826, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨622, by decide⟩ =
     (fun j : Fin 28 ↦ (18364520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨827, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨623, by decide⟩ =
     (fun j : Fin 28 ↦ (145512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨828, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨624, by decide⟩ =
     (fun j : Fin 28 ↦ (134363240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨829, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨625, by decide⟩ =
     (fun j : Fin 28 ↦ (16922728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨830, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨626, by decide⟩ =
     (fun j : Fin 28 ↦ (151140456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨831, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨627, by decide⟩ =
     (fun j : Fin 28 ↦ (1194088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨832, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨628, by decide⟩ =
     (fun j : Fin 28 ↦ (17971304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨833, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨629, by decide⟩ =
     (fun j : Fin 28 ↦ (1718376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨834, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨630, by decide⟩ =
     (fun j : Fin 28 ↦ (18495592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨835, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨631, by decide⟩ =
     (fun j : Fin 28 ↦ (211048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨836, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨632, by decide⟩ =
     (fun j : Fin 28 ↦ (134428776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨837, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨633, by decide⟩ =
     (fun j : Fin 28 ↦ (16988264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨838, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨634, by decide⟩ =
     (fun j : Fin 28 ↦ (151205992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨839, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨635, by decide⟩ =
     (fun j : Fin 28 ↦ (1259624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨840, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨636, by decide⟩ =
     (fun j : Fin 28 ↦ (18036840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨841, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨637, by decide⟩ =
     (fun j : Fin 28 ↦ (1783912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨842, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨638, by decide⟩ =
     (fun j : Fin 28 ↦ (18561128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨843, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨639, by decide⟩ =
     (fun j : Fin 28 ↦ (1128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨844, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨640, by decide⟩ =
     (fun j : Fin 28 ↦ (134218856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨845, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨641, by decide⟩ =
     (fun j : Fin 28 ↦ (1049704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨846, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨642, by decide⟩ =
     (fun j : Fin 28 ↦ (263272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨847, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨643, by decide⟩ =
     (fun j : Fin 28 ↦ (134481000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨848, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨644, by decide⟩ =
     (fun j : Fin 28 ↦ (1311848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨849, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨645, by decide⟩ =
     (fun j : Fin 28 ↦ (132200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨850, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨646, by decide⟩ =
     (fun j : Fin 28 ↦ (134349928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨851, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨647, by decide⟩ =
     (fun j : Fin 28 ↦ (1180776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨852, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨648, by decide⟩ =
     (fun j : Fin 28 ↦ (394344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨853, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨649, by decide⟩ =
     (fun j : Fin 28 ↦ (134612072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨854, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨650, by decide⟩ =
     (fun j : Fin 28 ↦ (1442920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨855, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨651, by decide⟩ =
     (fun j : Fin 28 ↦ (197736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨856, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨652, by decide⟩ =
     (fun j : Fin 28 ↦ (134415464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨857, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨653, by decide⟩ =
     (fun j : Fin 28 ↦ (1246312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨858, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨654, by decide⟩ =
     (fun j : Fin 28 ↦ (459880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨859, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨655, by decide⟩ =
     (fun j : Fin 28 ↦ (134677608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨860, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨656, by decide⟩ =
     (fun j : Fin 28 ↦ (1508456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨861, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨657, by decide⟩ =
     (fun j : Fin 28 ↦ (9320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨862, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨658, by decide⟩ =
     (fun j : Fin 28 ↦ (134227048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨863, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨659, by decide⟩ =
     (fun j : Fin 28 ↦ (16786536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨864, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨660, by decide⟩ =
     (fun j : Fin 28 ↦ (151004264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨865, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨661, by decide⟩ =
     (fun j : Fin 28 ↦ (1057896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨866, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨662, by decide⟩ =
     (fun j : Fin 28 ↦ (17835112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨867, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨663, by decide⟩ =
     (fun j : Fin 28 ↦ (271464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨868, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨664, by decide⟩ =
     (fun j : Fin 28 ↦ (134489192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨869, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨665, by decide⟩ =
     (fun j : Fin 28 ↦ (17048680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨870, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨666, by decide⟩ =
     (fun j : Fin 28 ↦ (151266408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨871, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨667, by decide⟩ =
     (fun j : Fin 28 ↦ (1320040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨872, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨668, by decide⟩ =
     (fun j : Fin 28 ↦ (18097256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨873, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨669, by decide⟩ =
     (fun j : Fin 28 ↦ (140392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨874, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨670, by decide⟩ =
     (fun j : Fin 28 ↦ (134358120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨875, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨671, by decide⟩ =
     (fun j : Fin 28 ↦ (16917608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨876, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨672, by decide⟩ =
     (fun j : Fin 28 ↦ (151135336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨877, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨673, by decide⟩ =
     (fun j : Fin 28 ↦ (1188968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨878, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨674, by decide⟩ =
     (fun j : Fin 28 ↦ (17966184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨879, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨675, by decide⟩ =
     (fun j : Fin 28 ↦ (402536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨880, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨676, by decide⟩ =
     (fun j : Fin 28 ↦ (134620264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨881, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨677, by decide⟩ =
     (fun j : Fin 28 ↦ (17179752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨882, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨678, by decide⟩ =
     (fun j : Fin 28 ↦ (151397480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨883, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨679, by decide⟩ =
     (fun j : Fin 28 ↦ (1451112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨884, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨680, by decide⟩ =
     (fun j : Fin 28 ↦ (18228328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨885, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨681, by decide⟩ =
     (fun j : Fin 28 ↦ (205928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨886, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨682, by decide⟩ =
     (fun j : Fin 28 ↦ (134423656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨887, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨683, by decide⟩ =
     (fun j : Fin 28 ↦ (16983144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨888, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨684, by decide⟩ =
     (fun j : Fin 28 ↦ (151200872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨889, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨685, by decide⟩ =
     (fun j : Fin 28 ↦ (1254504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨890, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨686, by decide⟩ =
     (fun j : Fin 28 ↦ (18031720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨891, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨687, by decide⟩ =
     (fun j : Fin 28 ↦ (468072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨892, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨688, by decide⟩ =
     (fun j : Fin 28 ↦ (134685800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨893, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨689, by decide⟩ =
     (fun j : Fin 28 ↦ (17245288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨894, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨690, by decide⟩ =
     (fun j : Fin 28 ↦ (151463016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨895, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨691, by decide⟩ =
     (fun j : Fin 28 ↦ (1516648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨896, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨692, by decide⟩ =
     (fun j : Fin 28 ↦ (18293864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨897, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨693, by decide⟩ =
     (fun j : Fin 28 ↦ (13416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨898, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨694, by decide⟩ =
     (fun j : Fin 28 ↦ (134231144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨899, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨695, by decide⟩ =
     (fun j : Fin 28 ↦ (16790632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨900, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨696, by decide⟩ =
     (fun j : Fin 28 ↦ (151008360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨901, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨697, by decide⟩ =
     (fun j : Fin 28 ↦ (1061992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨902, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨698, by decide⟩ =
     (fun j : Fin 28 ↦ (17839208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨903, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨699, by decide⟩ =
     (fun j : Fin 28 ↦ (1586280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨904, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨700, by decide⟩ =
     (fun j : Fin 28 ↦ (18363496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨905, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨701, by decide⟩ =
     (fun j : Fin 28 ↦ (275560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨906, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨702, by decide⟩ =
     (fun j : Fin 28 ↦ (134493288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨907, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨703, by decide⟩ =
     (fun j : Fin 28 ↦ (17052776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨908, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨704, by decide⟩ =
     (fun j : Fin 28 ↦ (151270504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨909, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨705, by decide⟩ =
     (fun j : Fin 28 ↦ (1324136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨910, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨706, by decide⟩ =
     (fun j : Fin 28 ↦ (18101352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨911, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨707, by decide⟩ =
     (fun j : Fin 28 ↦ (1848424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨912, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨708, by decide⟩ =
     (fun j : Fin 28 ↦ (18625640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨913, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨709, by decide⟩ =
     (fun j : Fin 28 ↦ (144488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨914, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨710, by decide⟩ =
     (fun j : Fin 28 ↦ (134362216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨915, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨711, by decide⟩ =
     (fun j : Fin 28 ↦ (16921704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨916, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨712, by decide⟩ =
     (fun j : Fin 28 ↦ (151139432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨917, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨713, by decide⟩ =
     (fun j : Fin 28 ↦ (1193064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨918, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨714, by decide⟩ =
     (fun j : Fin 28 ↦ (17970280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨919, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨715, by decide⟩ =
     (fun j : Fin 28 ↦ (1717352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨920, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨716, by decide⟩ =
     (fun j : Fin 28 ↦ (18494568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨921, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨717, by decide⟩ =
     (fun j : Fin 28 ↦ (406632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨922, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨718, by decide⟩ =
     (fun j : Fin 28 ↦ (134624360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨923, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨719, by decide⟩ =
     (fun j : Fin 28 ↦ (17183848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨924, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨720, by decide⟩ =
     (fun j : Fin 28 ↦ (151401576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨925, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨721, by decide⟩ =
     (fun j : Fin 28 ↦ (1455208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨926, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨722, by decide⟩ =
     (fun j : Fin 28 ↦ (18232424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨927, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨723, by decide⟩ =
     (fun j : Fin 28 ↦ (1979496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨928, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨724, by decide⟩ =
     (fun j : Fin 28 ↦ (18756712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨929, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨725, by decide⟩ =
     (fun j : Fin 28 ↦ (210024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨930, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨726, by decide⟩ =
     (fun j : Fin 28 ↦ (134427752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨931, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨727, by decide⟩ =
     (fun j : Fin 28 ↦ (16987240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨932, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨728, by decide⟩ =
     (fun j : Fin 28 ↦ (151204968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨933, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨729, by decide⟩ =
     (fun j : Fin 28 ↦ (1258600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨934, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨730, by decide⟩ =
     (fun j : Fin 28 ↦ (18035816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨935, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨731, by decide⟩ =
     (fun j : Fin 28 ↦ (1782888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨936, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨732, by decide⟩ =
     (fun j : Fin 28 ↦ (18560104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨937, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨733, by decide⟩ =
     (fun j : Fin 28 ↦ (472168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨938, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨734, by decide⟩ =
     (fun j : Fin 28 ↦ (134689896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨939, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨735, by decide⟩ =
     (fun j : Fin 28 ↦ (17249384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨940, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨736, by decide⟩ =
     (fun j : Fin 28 ↦ (151467112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨941, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨737, by decide⟩ =
     (fun j : Fin 28 ↦ (1520744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨942, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨738, by decide⟩ =
     (fun j : Fin 28 ↦ (18297960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨943, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨739, by decide⟩ =
     (fun j : Fin 28 ↦ (2045032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨944, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨740, by decide⟩ =
     (fun j : Fin 28 ↦ (18822248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨945, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨741, by decide⟩ =
     (fun j : Fin 28 ↦ (13928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨946, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨742, by decide⟩ =
     (fun j : Fin 28 ↦ (134231656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨947, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨743, by decide⟩ =
     (fun j : Fin 28 ↦ (16791144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨948, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨744, by decide⟩ =
     (fun j : Fin 28 ↦ (151008872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨949, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨745, by decide⟩ =
     (fun j : Fin 28 ↦ (1062504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨950, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨746, by decide⟩ =
     (fun j : Fin 28 ↦ (17839720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨951, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨747, by decide⟩ =
     (fun j : Fin 28 ↦ (1586792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨952, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨748, by decide⟩ =
     (fun j : Fin 28 ↦ (18364008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨953, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨749, by decide⟩ =
     (fun j : Fin 28 ↦ (276072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨954, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨750, by decide⟩ =
     (fun j : Fin 28 ↦ (134493800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨955, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨751, by decide⟩ =
     (fun j : Fin 28 ↦ (17053288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨956, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨752, by decide⟩ =
     (fun j : Fin 28 ↦ (151271016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨957, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨753, by decide⟩ =
     (fun j : Fin 28 ↦ (1324648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨958, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨754, by decide⟩ =
     (fun j : Fin 28 ↦ (18101864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨959, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨755, by decide⟩ =
     (fun j : Fin 28 ↦ (1848936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨960, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨756, by decide⟩ =
     (fun j : Fin 28 ↦ (18626152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨961, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨757, by decide⟩ =
     (fun j : Fin 28 ↦ (145000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨962, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨758, by decide⟩ =
     (fun j : Fin 28 ↦ (134362728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨963, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨759, by decide⟩ =
     (fun j : Fin 28 ↦ (16922216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨964, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨760, by decide⟩ =
     (fun j : Fin 28 ↦ (151139944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨965, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨761, by decide⟩ =
     (fun j : Fin 28 ↦ (1193576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨966, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨762, by decide⟩ =
     (fun j : Fin 28 ↦ (17970792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨967, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨763, by decide⟩ =
     (fun j : Fin 28 ↦ (1717864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨968, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨764, by decide⟩ =
     (fun j : Fin 28 ↦ (18495080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨969, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨765, by decide⟩ =
     (fun j : Fin 28 ↦ (407144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨970, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨766, by decide⟩ =
     (fun j : Fin 28 ↦ (134624872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨971, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨767, by decide⟩ =
     (fun j : Fin 28 ↦ (17184360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨972, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨768, by decide⟩ =
     (fun j : Fin 28 ↦ (151402088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨973, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨769, by decide⟩ =
     (fun j : Fin 28 ↦ (1455720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨974, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨770, by decide⟩ =
     (fun j : Fin 28 ↦ (18232936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨975, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨771, by decide⟩ =
     (fun j : Fin 28 ↦ (1980008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨976, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨772, by decide⟩ =
     (fun j : Fin 28 ↦ (18757224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨977, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨773, by decide⟩ =
     (fun j : Fin 28 ↦ (210536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨978, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨774, by decide⟩ =
     (fun j : Fin 28 ↦ (134428264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨979, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨775, by decide⟩ =
     (fun j : Fin 28 ↦ (16987752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨980, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨776, by decide⟩ =
     (fun j : Fin 28 ↦ (151205480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨981, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨777, by decide⟩ =
     (fun j : Fin 28 ↦ (1259112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨982, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨778, by decide⟩ =
     (fun j : Fin 28 ↦ (18036328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨983, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨779, by decide⟩ =
     (fun j : Fin 28 ↦ (1783400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨984, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨780, by decide⟩ =
     (fun j : Fin 28 ↦ (18560616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨985, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨781, by decide⟩ =
     (fun j : Fin 28 ↦ (472680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨986, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨782, by decide⟩ =
     (fun j : Fin 28 ↦ (134690408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨987, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨783, by decide⟩ =
     (fun j : Fin 28 ↦ (17249896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨988, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨784, by decide⟩ =
     (fun j : Fin 28 ↦ (151467624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨989, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨785, by decide⟩ =
     (fun j : Fin 28 ↦ (1521256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨990, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨786, by decide⟩ =
     (fun j : Fin 28 ↦ (18298472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨991, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨787, by decide⟩ =
     (fun j : Fin 28 ↦ (2045544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨992, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨788, by decide⟩ =
     (fun j : Fin 28 ↦ (18822760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨993, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨789, by decide⟩ =
     (fun j : Fin 28 ↦ (16232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨994, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨790, by decide⟩ =
     (fun j : Fin 28 ↦ (134233960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨995, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨791, by decide⟩ =
     (fun j : Fin 28 ↦ (16793448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨996, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨792, by decide⟩ =
     (fun j : Fin 28 ↦ (151011176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨997, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨793, by decide⟩ =
     (fun j : Fin 28 ↦ (1064808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨998, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨794, by decide⟩ =
     (fun j : Fin 28 ↦ (17842024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨999, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨795, by decide⟩ =
     (fun j : Fin 28 ↦ (1589096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1000, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨796, by decide⟩ =
     (fun j : Fin 28 ↦ (18366312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1001, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨797, by decide⟩ =
     (fun j : Fin 28 ↦ (278376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1002, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨798, by decide⟩ =
     (fun j : Fin 28 ↦ (134496104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1003, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨799, by decide⟩ =
     (fun j : Fin 28 ↦ (17055592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1004, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨800, by decide⟩ =
     (fun j : Fin 28 ↦ (151273320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1005, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨801, by decide⟩ =
     (fun j : Fin 28 ↦ (1326952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1006, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨802, by decide⟩ =
     (fun j : Fin 28 ↦ (18104168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1007, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨803, by decide⟩ =
     (fun j : Fin 28 ↦ (1851240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1008, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨804, by decide⟩ =
     (fun j : Fin 28 ↦ (18628456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1009, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨805, by decide⟩ =
     (fun j : Fin 28 ↦ (147304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1010, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨806, by decide⟩ =
     (fun j : Fin 28 ↦ (134365032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1011, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨807, by decide⟩ =
     (fun j : Fin 28 ↦ (16924520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1012, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨808, by decide⟩ =
     (fun j : Fin 28 ↦ (151142248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1013, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨809, by decide⟩ =
     (fun j : Fin 28 ↦ (1195880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1014, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨810, by decide⟩ =
     (fun j : Fin 28 ↦ (17973096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1015, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨811, by decide⟩ =
     (fun j : Fin 28 ↦ (1720168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1016, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨812, by decide⟩ =
     (fun j : Fin 28 ↦ (18497384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1017, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨813, by decide⟩ =
     (fun j : Fin 28 ↦ (409448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1018, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨814, by decide⟩ =
     (fun j : Fin 28 ↦ (134627176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1019, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨815, by decide⟩ =
     (fun j : Fin 28 ↦ (17186664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1020, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨816, by decide⟩ =
     (fun j : Fin 28 ↦ (151404392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1021, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨817, by decide⟩ =
     (fun j : Fin 28 ↦ (1458024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1022, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨818, by decide⟩ =
     (fun j : Fin 28 ↦ (18235240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1023, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨819, by decide⟩ =
     (fun j : Fin 28 ↦ (1982312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1024, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨820, by decide⟩ =
     (fun j : Fin 28 ↦ (18759528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1025, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨821, by decide⟩ =
     (fun j : Fin 28 ↦ (212840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1026, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨822, by decide⟩ =
     (fun j : Fin 28 ↦ (134430568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1027, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨823, by decide⟩ =
     (fun j : Fin 28 ↦ (16990056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1028, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨824, by decide⟩ =
     (fun j : Fin 28 ↦ (151207784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1029, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨825, by decide⟩ =
     (fun j : Fin 28 ↦ (1261416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1030, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨826, by decide⟩ =
     (fun j : Fin 28 ↦ (18038632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1031, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨827, by decide⟩ =
     (fun j : Fin 28 ↦ (1785704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1032, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨828, by decide⟩ =
     (fun j : Fin 28 ↦ (18562920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1033, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨829, by decide⟩ =
     (fun j : Fin 28 ↦ (474984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1034, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨830, by decide⟩ =
     (fun j : Fin 28 ↦ (134692712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1035, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨831, by decide⟩ =
     (fun j : Fin 28 ↦ (17252200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1036, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨832, by decide⟩ =
     (fun j : Fin 28 ↦ (151469928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1037, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨833, by decide⟩ =
     (fun j : Fin 28 ↦ (1523560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1038, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨834, by decide⟩ =
     (fun j : Fin 28 ↦ (18300776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1039, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨835, by decide⟩ =
     (fun j : Fin 28 ↦ (2047848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1040, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨836, by decide⟩ =
     (fun j : Fin 28 ↦ (18825064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1041, by decide⟩ =
-    (fun j : Fin 28 ↦ (16360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1042, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1043, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1044, by decide⟩ =
-    (fun j : Fin 28 ↦ (278504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1045, by decide⟩ =
-    (fun j : Fin 28 ↦ (134496232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1046, by decide⟩ =
-    (fun j : Fin 28 ↦ (1327080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1047, by decide⟩ =
-    (fun j : Fin 28 ↦ (147432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1048, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1049, by decide⟩ =
-    (fun j : Fin 28 ↦ (1196008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1050, by decide⟩ =
-    (fun j : Fin 28 ↦ (409576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1051, by decide⟩ =
-    (fun j : Fin 28 ↦ (134627304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1052, by decide⟩ =
-    (fun j : Fin 28 ↦ (1458152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1053, by decide⟩ =
-    (fun j : Fin 28 ↦ (212968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1054, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1055, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1056, by decide⟩ =
-    (fun j : Fin 28 ↦ (475112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1057, by decide⟩ =
-    (fun j : Fin 28 ↦ (134692840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1058, by decide⟩ =
-    (fun j : Fin 28 ↦ (1523688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1059, by decide⟩ =
-    (fun j : Fin 28 ↦ (245736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1060, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1061, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1062, by decide⟩ =
-    (fun j : Fin 28 ↦ (507880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1063, by decide⟩ =
-    (fun j : Fin 28 ↦ (134725608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1064, by decide⟩ =
-    (fun j : Fin 28 ↦ (8896488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1065, by decide⟩ =
-    (fun j : Fin 28 ↦ (1556456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1066, by decide⟩ =
-    (fun j : Fin 28 ↦ (9945064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1067, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨837, by decide⟩ =
     (fun j : Fin 28 ↦ (12 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1068, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨838, by decide⟩ =
     (fun j : Fin 28 ↦ (134217740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1069, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨839, by decide⟩ =
     (fun j : Fin 28 ↦ (1048588 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1070, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨840, by decide⟩ =
     (fun j : Fin 28 ↦ (131084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1071, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨841, by decide⟩ =
     (fun j : Fin 28 ↦ (134348812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1072, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨842, by decide⟩ =
     (fun j : Fin 28 ↦ (1179660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1073, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨843, by decide⟩ =
     (fun j : Fin 28 ↦ (196620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1074, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨844, by decide⟩ =
     (fun j : Fin 28 ↦ (134414348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1075, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨845, by decide⟩ =
     (fun j : Fin 28 ↦ (1245196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1076, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨846, by decide⟩ =
     (fun j : Fin 28 ↦ (8204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1077, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨847, by decide⟩ =
     (fun j : Fin 28 ↦ (134225932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1078, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨848, by decide⟩ =
     (fun j : Fin 28 ↦ (1056780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1079, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨849, by decide⟩ =
     (fun j : Fin 28 ↦ (139276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1080, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨850, by decide⟩ =
     (fun j : Fin 28 ↦ (134357004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1081, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨851, by decide⟩ =
     (fun j : Fin 28 ↦ (1187852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1082, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨852, by decide⟩ =
     (fun j : Fin 28 ↦ (204812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1083, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨853, by decide⟩ =
     (fun j : Fin 28 ↦ (134422540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1084, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨854, by decide⟩ =
     (fun j : Fin 28 ↦ (1253388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1085, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨855, by decide⟩ =
     (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1086, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨856, by decide⟩ =
     (fun j : Fin 28 ↦ (134230028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1087, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨857, by decide⟩ =
     (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1088, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨858, by decide⟩ =
     (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1089, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨859, by decide⟩ =
     (fun j : Fin 28 ↦ (143372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1090, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨860, by decide⟩ =
     (fun j : Fin 28 ↦ (134361100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1091, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨861, by decide⟩ =
     (fun j : Fin 28 ↦ (1191948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1092, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨862, by decide⟩ =
     (fun j : Fin 28 ↦ (1716236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1093, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨863, by decide⟩ =
     (fun j : Fin 28 ↦ (208908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1094, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨864, by decide⟩ =
     (fun j : Fin 28 ↦ (134426636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1095, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨865, by decide⟩ =
     (fun j : Fin 28 ↦ (1257484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1096, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨866, by decide⟩ =
     (fun j : Fin 28 ↦ (1781772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1097, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨867, by decide⟩ =
     (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1098, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨868, by decide⟩ =
     (fun j : Fin 28 ↦ (134232076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1099, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨869, by decide⟩ =
     (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1100, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨870, by decide⟩ =
     (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1101, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨871, by decide⟩ =
     (fun j : Fin 28 ↦ (145420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1102, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨872, by decide⟩ =
     (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1103, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨873, by decide⟩ =
     (fun j : Fin 28 ↦ (8534028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1104, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨874, by decide⟩ =
     (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1105, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨875, by decide⟩ =
     (fun j : Fin 28 ↦ (1193996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1106, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨876, by decide⟩ =
     (fun j : Fin 28 ↦ (9582604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1107, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨877, by decide⟩ =
     (fun j : Fin 28 ↦ (1718284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1108, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨878, by decide⟩ =
     (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1109, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨879, by decide⟩ =
     (fun j : Fin 28 ↦ (210956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1110, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨880, by decide⟩ =
     (fun j : Fin 28 ↦ (134428684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1111, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨881, by decide⟩ =
     (fun j : Fin 28 ↦ (8599564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1112, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨882, by decide⟩ =
     (fun j : Fin 28 ↦ (142817292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1113, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨883, by decide⟩ =
     (fun j : Fin 28 ↦ (1259532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1114, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨884, by decide⟩ =
     (fun j : Fin 28 ↦ (9648140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1115, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨885, by decide⟩ =
     (fun j : Fin 28 ↦ (1783820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1116, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨886, by decide⟩ =
     (fun j : Fin 28 ↦ (10172428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1117, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨887, by decide⟩ =
     (fun j : Fin 28 ↦ (1036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1118, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨888, by decide⟩ =
     (fun j : Fin 28 ↦ (134218764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1119, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨889, by decide⟩ =
     (fun j : Fin 28 ↦ (1049612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1120, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨890, by decide⟩ =
     (fun j : Fin 28 ↦ (132108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1121, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨891, by decide⟩ =
     (fun j : Fin 28 ↦ (134349836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1122, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨892, by decide⟩ =
     (fun j : Fin 28 ↦ (1180684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1123, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨893, by decide⟩ =
     (fun j : Fin 28 ↦ (197644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1124, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨894, by decide⟩ =
     (fun j : Fin 28 ↦ (134415372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1125, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨895, by decide⟩ =
     (fun j : Fin 28 ↦ (1246220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1126, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨896, by decide⟩ =
     (fun j : Fin 28 ↦ (9228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1127, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨897, by decide⟩ =
     (fun j : Fin 28 ↦ (134226956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1128, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨898, by decide⟩ =
     (fun j : Fin 28 ↦ (1057804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1129, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨899, by decide⟩ =
     (fun j : Fin 28 ↦ (140300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1130, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨900, by decide⟩ =
     (fun j : Fin 28 ↦ (134358028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1131, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨901, by decide⟩ =
     (fun j : Fin 28 ↦ (1188876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1132, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨902, by decide⟩ =
     (fun j : Fin 28 ↦ (205836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1133, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨903, by decide⟩ =
     (fun j : Fin 28 ↦ (134423564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1134, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨904, by decide⟩ =
     (fun j : Fin 28 ↦ (1254412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1135, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨905, by decide⟩ =
     (fun j : Fin 28 ↦ (13324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1136, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨906, by decide⟩ =
     (fun j : Fin 28 ↦ (134231052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1137, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨907, by decide⟩ =
     (fun j : Fin 28 ↦ (1061900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1138, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨908, by decide⟩ =
     (fun j : Fin 28 ↦ (1586188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1139, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨909, by decide⟩ =
     (fun j : Fin 28 ↦ (144396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1140, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨910, by decide⟩ =
     (fun j : Fin 28 ↦ (134362124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1141, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨911, by decide⟩ =
     (fun j : Fin 28 ↦ (1192972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1142, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨912, by decide⟩ =
     (fun j : Fin 28 ↦ (1717260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1143, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨913, by decide⟩ =
     (fun j : Fin 28 ↦ (209932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1144, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨914, by decide⟩ =
     (fun j : Fin 28 ↦ (134427660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1145, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨915, by decide⟩ =
     (fun j : Fin 28 ↦ (1258508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1146, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨916, by decide⟩ =
     (fun j : Fin 28 ↦ (1782796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1147, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨917, by decide⟩ =
     (fun j : Fin 28 ↦ (13836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1148, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨918, by decide⟩ =
     (fun j : Fin 28 ↦ (134231564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1149, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨919, by decide⟩ =
     (fun j : Fin 28 ↦ (1062412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1150, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨920, by decide⟩ =
     (fun j : Fin 28 ↦ (1586700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1151, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨921, by decide⟩ =
     (fun j : Fin 28 ↦ (144908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1152, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨922, by decide⟩ =
     (fun j : Fin 28 ↦ (134362636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1153, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨923, by decide⟩ =
     (fun j : Fin 28 ↦ (1193484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1154, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨924, by decide⟩ =
     (fun j : Fin 28 ↦ (1717772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1155, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨925, by decide⟩ =
     (fun j : Fin 28 ↦ (210444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1156, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨926, by decide⟩ =
     (fun j : Fin 28 ↦ (134428172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1157, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨927, by decide⟩ =
     (fun j : Fin 28 ↦ (1259020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1158, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨928, by decide⟩ =
     (fun j : Fin 28 ↦ (1783308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1159, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨929, by decide⟩ =
     (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1160, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨930, by decide⟩ =
     (fun j : Fin 28 ↦ (134233868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1161, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨931, by decide⟩ =
     (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1162, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨932, by decide⟩ =
     (fun j : Fin 28 ↦ (201342732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1163, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨933, by decide⟩ =
     (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1164, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨934, by decide⟩ =
     (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1165, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨935, by decide⟩ =
     (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1166, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨936, by decide⟩ =
     (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1167, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨937, by decide⟩ =
     (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1168, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨938, by decide⟩ =
     (fun j : Fin 28 ↦ (1589004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1169, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨939, by decide⟩ =
     (fun j : Fin 28 ↦ (68697868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1170, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨940, by decide⟩ =
     (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1171, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨941, by decide⟩ =
     (fun j : Fin 28 ↦ (147212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1172, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨942, by decide⟩ =
     (fun j : Fin 28 ↦ (134364940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1173, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨943, by decide⟩ =
     (fun j : Fin 28 ↦ (67256076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1174, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨944, by decide⟩ =
     (fun j : Fin 28 ↦ (201473804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1175, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨945, by decide⟩ =
     (fun j : Fin 28 ↦ (100810508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1176, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨946, by decide⟩ =
     (fun j : Fin 28 ↦ (235028236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1177, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨947, by decide⟩ =
     (fun j : Fin 28 ↦ (1195788 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1178, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨948, by decide⟩ =
     (fun j : Fin 28 ↦ (68304652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1179, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨949, by decide⟩ =
     (fun j : Fin 28 ↦ (101859084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1180, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨950, by decide⟩ =
     (fun j : Fin 28 ↦ (1720076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1181, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨951, by decide⟩ =
     (fun j : Fin 28 ↦ (68828940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1182, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨952, by decide⟩ =
     (fun j : Fin 28 ↦ (102383372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1183, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨953, by decide⟩ =
     (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1184, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨954, by decide⟩ =
     (fun j : Fin 28 ↦ (134430476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1185, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨955, by decide⟩ =
     (fun j : Fin 28 ↦ (67321612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1186, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨956, by decide⟩ =
     (fun j : Fin 28 ↦ (201539340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1187, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨957, by decide⟩ =
     (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1188, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨958, by decide⟩ =
     (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1189, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨959, by decide⟩ =
     (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1190, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨960, by decide⟩ =
     (fun j : Fin 28 ↦ (68370188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1191, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨961, by decide⟩ =
     (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1192, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨962, by decide⟩ =
     (fun j : Fin 28 ↦ (1785612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1193, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨963, by decide⟩ =
     (fun j : Fin 28 ↦ (68894476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1194, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨964, by decide⟩ =
     (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1195, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨965, by decide⟩ =
     (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1196, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨966, by decide⟩ =
     (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1197, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨967, by decide⟩ =
     (fun j : Fin 28 ↦ (67125132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1198, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨968, by decide⟩ =
     (fun j : Fin 28 ↦ (201342860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1199, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨969, by decide⟩ =
     (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1200, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨970, by decide⟩ =
     (fun j : Fin 28 ↦ (234897292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1201, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨971, by decide⟩ =
     (fun j : Fin 28 ↦ (1064844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1202, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨972, by decide⟩ =
     (fun j : Fin 28 ↦ (68173708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1203, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨973, by decide⟩ =
     (fun j : Fin 28 ↦ (101728140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1204, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨974, by decide⟩ =
     (fun j : Fin 28 ↦ (147340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1205, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨975, by decide⟩ =
     (fun j : Fin 28 ↦ (134365068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1206, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨976, by decide⟩ =
     (fun j : Fin 28 ↦ (67256204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1207, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨977, by decide⟩ =
     (fun j : Fin 28 ↦ (201473932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1208, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨978, by decide⟩ =
     (fun j : Fin 28 ↦ (100810636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1209, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨979, by decide⟩ =
     (fun j : Fin 28 ↦ (235028364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1210, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨980, by decide⟩ =
     (fun j : Fin 28 ↦ (8535948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1211, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨981, by decide⟩ =
     (fun j : Fin 28 ↦ (142753676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1212, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨982, by decide⟩ =
     (fun j : Fin 28 ↦ (75644812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1213, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1214, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨983, by decide⟩ =
     (fun j : Fin 28 ↦ (109199244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1215, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1216, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨984, by decide⟩ =
     (fun j : Fin 28 ↦ (1195916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1217, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨985, by decide⟩ =
     (fun j : Fin 28 ↦ (68304780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1218, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨986, by decide⟩ =
     (fun j : Fin 28 ↦ (101859212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1219, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨987, by decide⟩ =
     (fun j : Fin 28 ↦ (9584524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1220, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨988, by decide⟩ =
     (fun j : Fin 28 ↦ (76693388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1221, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨989, by decide⟩ =
     (fun j : Fin 28 ↦ (110247820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1222, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨990, by decide⟩ =
     (fun j : Fin 28 ↦ (212876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1223, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨991, by decide⟩ =
     (fun j : Fin 28 ↦ (134430604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1224, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨992, by decide⟩ =
     (fun j : Fin 28 ↦ (67321740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1225, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨993, by decide⟩ =
     (fun j : Fin 28 ↦ (201539468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1226, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨994, by decide⟩ =
     (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1227, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨995, by decide⟩ =
     (fun j : Fin 28 ↦ (235093900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1228, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨996, by decide⟩ =
     (fun j : Fin 28 ↦ (8601484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1229, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨997, by decide⟩ =
     (fun j : Fin 28 ↦ (142819212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1230, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨998, by decide⟩ =
     (fun j : Fin 28 ↦ (75710348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1231, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1232, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨999, by decide⟩ =
     (fun j : Fin 28 ↦ (109264780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1233, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1234, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1000, by decide⟩ =
     (fun j : Fin 28 ↦ (1261452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1235, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1001, by decide⟩ =
     (fun j : Fin 28 ↦ (68370316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1236, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1002, by decide⟩ =
     (fun j : Fin 28 ↦ (101924748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1237, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1003, by decide⟩ =
     (fun j : Fin 28 ↦ (9650060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1238, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1004, by decide⟩ =
     (fun j : Fin 28 ↦ (76758924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1239, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1005, by decide⟩ =
     (fun j : Fin 28 ↦ (110313356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1240, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1006, by decide⟩ =
     (fun j : Fin 28 ↦ (76 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1241, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1007, by decide⟩ =
     (fun j : Fin 28 ↦ (134217804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1242, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1008, by decide⟩ =
     (fun j : Fin 28 ↦ (1048652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1243, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1009, by decide⟩ =
     (fun j : Fin 28 ↦ (131148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1244, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1010, by decide⟩ =
     (fun j : Fin 28 ↦ (134348876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1245, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1011, by decide⟩ =
     (fun j : Fin 28 ↦ (1179724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1246, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1012, by decide⟩ =
     (fun j : Fin 28 ↦ (196684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1247, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1013, by decide⟩ =
     (fun j : Fin 28 ↦ (134414412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1248, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1014, by decide⟩ =
     (fun j : Fin 28 ↦ (1245260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1249, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1015, by decide⟩ =
     (fun j : Fin 28 ↦ (8268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1250, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1016, by decide⟩ =
     (fun j : Fin 28 ↦ (134225996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1251, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1017, by decide⟩ =
     (fun j : Fin 28 ↦ (1056844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1252, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1018, by decide⟩ =
     (fun j : Fin 28 ↦ (139340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1253, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1019, by decide⟩ =
     (fun j : Fin 28 ↦ (134357068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1254, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1020, by decide⟩ =
     (fun j : Fin 28 ↦ (1187916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1255, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1021, by decide⟩ =
     (fun j : Fin 28 ↦ (204876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1256, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1022, by decide⟩ =
     (fun j : Fin 28 ↦ (134422604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1257, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1023, by decide⟩ =
     (fun j : Fin 28 ↦ (1253452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1258, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1024, by decide⟩ =
     (fun j : Fin 28 ↦ (12364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1259, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1025, by decide⟩ =
     (fun j : Fin 28 ↦ (134230092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1260, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1026, by decide⟩ =
     (fun j : Fin 28 ↦ (1060940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1261, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1262, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1027, by decide⟩ =
     (fun j : Fin 28 ↦ (143436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1263, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1028, by decide⟩ =
     (fun j : Fin 28 ↦ (134361164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1264, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1029, by decide⟩ =
     (fun j : Fin 28 ↦ (1192012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1265, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1266, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1030, by decide⟩ =
     (fun j : Fin 28 ↦ (208972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1267, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1031, by decide⟩ =
     (fun j : Fin 28 ↦ (134426700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1268, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1032, by decide⟩ =
     (fun j : Fin 28 ↦ (1257548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1269, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1270, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1033, by decide⟩ =
     (fun j : Fin 28 ↦ (14412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1271, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1034, by decide⟩ =
     (fun j : Fin 28 ↦ (134232140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1272, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1035, by decide⟩ =
     (fun j : Fin 28 ↦ (1062988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1273, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1274, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1036, by decide⟩ =
     (fun j : Fin 28 ↦ (145484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1275, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1037, by decide⟩ =
     (fun j : Fin 28 ↦ (134363212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1276, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1038, by decide⟩ =
     (fun j : Fin 28 ↦ (1194060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1277, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1278, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1039, by decide⟩ =
     (fun j : Fin 28 ↦ (211020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1279, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1040, by decide⟩ =
     (fun j : Fin 28 ↦ (134428748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1280, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1041, by decide⟩ =
     (fun j : Fin 28 ↦ (1259596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1281, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1282, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1042, by decide⟩ =
     (fun j : Fin 28 ↦ (1100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1283, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1043, by decide⟩ =
     (fun j : Fin 28 ↦ (134218828 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1284, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1044, by decide⟩ =
     (fun j : Fin 28 ↦ (1049676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1285, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1045, by decide⟩ =
     (fun j : Fin 28 ↦ (132172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1286, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1046, by decide⟩ =
     (fun j : Fin 28 ↦ (134349900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1287, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1047, by decide⟩ =
     (fun j : Fin 28 ↦ (1180748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1288, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1048, by decide⟩ =
     (fun j : Fin 28 ↦ (197708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1289, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1049, by decide⟩ =
     (fun j : Fin 28 ↦ (134415436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1290, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1050, by decide⟩ =
     (fun j : Fin 28 ↦ (1246284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1291, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1051, by decide⟩ =
     (fun j : Fin 28 ↦ (9292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1292, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1052, by decide⟩ =
     (fun j : Fin 28 ↦ (134227020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1293, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1053, by decide⟩ =
     (fun j : Fin 28 ↦ (1057868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1294, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1054, by decide⟩ =
     (fun j : Fin 28 ↦ (140364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1295, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1055, by decide⟩ =
     (fun j : Fin 28 ↦ (134358092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1296, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1056, by decide⟩ =
     (fun j : Fin 28 ↦ (1188940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1297, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1057, by decide⟩ =
     (fun j : Fin 28 ↦ (205900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1298, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1058, by decide⟩ =
     (fun j : Fin 28 ↦ (134423628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1299, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1059, by decide⟩ =
     (fun j : Fin 28 ↦ (1254476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1300, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1060, by decide⟩ =
     (fun j : Fin 28 ↦ (13388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1301, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1061, by decide⟩ =
     (fun j : Fin 28 ↦ (134231116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1302, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1062, by decide⟩ =
     (fun j : Fin 28 ↦ (1061964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1303, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1304, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1063, by decide⟩ =
     (fun j : Fin 28 ↦ (144460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1305, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1064, by decide⟩ =
     (fun j : Fin 28 ↦ (134362188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1306, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1065, by decide⟩ =
     (fun j : Fin 28 ↦ (1193036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1307, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1308, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1066, by decide⟩ =
     (fun j : Fin 28 ↦ (209996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1309, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1067, by decide⟩ =
     (fun j : Fin 28 ↦ (134427724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1310, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1068, by decide⟩ =
     (fun j : Fin 28 ↦ (1258572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1311, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1312, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1069, by decide⟩ =
     (fun j : Fin 28 ↦ (13900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1313, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1070, by decide⟩ =
     (fun j : Fin 28 ↦ (134231628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1314, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1071, by decide⟩ =
     (fun j : Fin 28 ↦ (1062476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1315, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1316, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1072, by decide⟩ =
     (fun j : Fin 28 ↦ (144972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1317, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1073, by decide⟩ =
     (fun j : Fin 28 ↦ (134362700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1318, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1074, by decide⟩ =
     (fun j : Fin 28 ↦ (1193548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1319, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1320, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1075, by decide⟩ =
     (fun j : Fin 28 ↦ (210508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1321, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1076, by decide⟩ =
     (fun j : Fin 28 ↦ (134428236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1322, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1077, by decide⟩ =
     (fun j : Fin 28 ↦ (1259084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1323, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1324, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1078, by decide⟩ =
     (fun j : Fin 28 ↦ (16204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1325, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1079, by decide⟩ =
     (fun j : Fin 28 ↦ (134233932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1326, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1080, by decide⟩ =
     (fun j : Fin 28 ↦ (67125068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1327, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1081, by decide⟩ =
     (fun j : Fin 28 ↦ (201342796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1328, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1082, by decide⟩ =
     (fun j : Fin 28 ↦ (1064780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1329, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1083, by decide⟩ =
     (fun j : Fin 28 ↦ (68173644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1330, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1331, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1332, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1084, by decide⟩ =
     (fun j : Fin 28 ↦ (147276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1333, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1085, by decide⟩ =
     (fun j : Fin 28 ↦ (134365004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1334, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1086, by decide⟩ =
     (fun j : Fin 28 ↦ (67256140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1335, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1087, by decide⟩ =
     (fun j : Fin 28 ↦ (201473868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1336, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1088, by decide⟩ =
     (fun j : Fin 28 ↦ (1195852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1337, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1089, by decide⟩ =
     (fun j : Fin 28 ↦ (68304716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1338, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1339, by decide⟩ =
-    (fun j : Fin 28 ↦ (68829004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1340, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1090, by decide⟩ =
     (fun j : Fin 28 ↦ (212812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1341, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1091, by decide⟩ =
     (fun j : Fin 28 ↦ (134430540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1342, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1092, by decide⟩ =
     (fun j : Fin 28 ↦ (67321676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1343, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1093, by decide⟩ =
     (fun j : Fin 28 ↦ (201539404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1344, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1094, by decide⟩ =
     (fun j : Fin 28 ↦ (1261388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1345, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1095, by decide⟩ =
     (fun j : Fin 28 ↦ (68370252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1346, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1347, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1348, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1096, by decide⟩ =
     (fun j : Fin 28 ↦ (16332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1349, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1097, by decide⟩ =
     (fun j : Fin 28 ↦ (134234060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1350, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1098, by decide⟩ =
     (fun j : Fin 28 ↦ (67125196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1351, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1099, by decide⟩ =
     (fun j : Fin 28 ↦ (201342924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1352, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1100, by decide⟩ =
     (fun j : Fin 28 ↦ (1064908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1353, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1101, by decide⟩ =
     (fun j : Fin 28 ↦ (68173772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1354, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1102, by decide⟩ =
     (fun j : Fin 28 ↦ (147404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1355, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1103, by decide⟩ =
     (fun j : Fin 28 ↦ (134365132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1356, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1104, by decide⟩ =
     (fun j : Fin 28 ↦ (67256268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1357, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1105, by decide⟩ =
     (fun j : Fin 28 ↦ (201473996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1358, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1106, by decide⟩ =
     (fun j : Fin 28 ↦ (1195980 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1359, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1107, by decide⟩ =
     (fun j : Fin 28 ↦ (68304844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1360, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1108, by decide⟩ =
     (fun j : Fin 28 ↦ (212940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1361, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1109, by decide⟩ =
     (fun j : Fin 28 ↦ (134430668 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1362, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1110, by decide⟩ =
     (fun j : Fin 28 ↦ (67321804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1363, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1111, by decide⟩ =
     (fun j : Fin 28 ↦ (201539532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1364, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1112, by decide⟩ =
     (fun j : Fin 28 ↦ (1261516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1365, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1113, by decide⟩ =
     (fun j : Fin 28 ↦ (68370380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1366, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1114, by decide⟩ =
     (fun j : Fin 28 ↦ (245708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1367, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1115, by decide⟩ =
     (fun j : Fin 28 ↦ (134463436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1368, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1116, by decide⟩ =
     (fun j : Fin 28 ↦ (67354572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1369, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1117, by decide⟩ =
     (fun j : Fin 28 ↦ (201572300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1370, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1118, by decide⟩ =
     (fun j : Fin 28 ↦ (8634316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1371, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1119, by decide⟩ =
     (fun j : Fin 28 ↦ (142852044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1372, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1120, by decide⟩ =
     (fun j : Fin 28 ↦ (75743180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1373, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1374, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1121, by decide⟩ =
     (fun j : Fin 28 ↦ (1294284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1375, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1122, by decide⟩ =
     (fun j : Fin 28 ↦ (68403148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1376, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1123, by decide⟩ =
     (fun j : Fin 28 ↦ (9682892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1377, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1124, by decide⟩ =
     (fun j : Fin 28 ↦ (76791756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1378, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1125, by decide⟩ =
     (fun j : Fin 28 ↦ (108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1379, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1126, by decide⟩ =
     (fun j : Fin 28 ↦ (134217836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1380, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1127, by decide⟩ =
     (fun j : Fin 28 ↦ (1048684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1381, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1128, by decide⟩ =
     (fun j : Fin 28 ↦ (131180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1382, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1129, by decide⟩ =
     (fun j : Fin 28 ↦ (134348908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1383, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1130, by decide⟩ =
     (fun j : Fin 28 ↦ (1179756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1384, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1131, by decide⟩ =
     (fun j : Fin 28 ↦ (196716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1385, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1132, by decide⟩ =
     (fun j : Fin 28 ↦ (134414444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1386, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1133, by decide⟩ =
     (fun j : Fin 28 ↦ (1245292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1387, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1134, by decide⟩ =
     (fun j : Fin 28 ↦ (8300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1388, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1135, by decide⟩ =
     (fun j : Fin 28 ↦ (134226028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1389, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1136, by decide⟩ =
     (fun j : Fin 28 ↦ (16785516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1390, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1137, by decide⟩ =
     (fun j : Fin 28 ↦ (151003244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1391, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1138, by decide⟩ =
     (fun j : Fin 28 ↦ (1056876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1392, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1139, by decide⟩ =
     (fun j : Fin 28 ↦ (17834092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1393, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1140, by decide⟩ =
     (fun j : Fin 28 ↦ (139372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1394, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1141, by decide⟩ =
     (fun j : Fin 28 ↦ (134357100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1395, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1142, by decide⟩ =
     (fun j : Fin 28 ↦ (16916588 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1396, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1143, by decide⟩ =
     (fun j : Fin 28 ↦ (151134316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1397, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1144, by decide⟩ =
     (fun j : Fin 28 ↦ (1187948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1398, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1145, by decide⟩ =
     (fun j : Fin 28 ↦ (17965164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1399, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1146, by decide⟩ =
     (fun j : Fin 28 ↦ (204908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1400, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1147, by decide⟩ =
     (fun j : Fin 28 ↦ (134422636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1401, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1148, by decide⟩ =
     (fun j : Fin 28 ↦ (16982124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1402, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1149, by decide⟩ =
     (fun j : Fin 28 ↦ (151199852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1403, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1150, by decide⟩ =
     (fun j : Fin 28 ↦ (1253484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1404, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1151, by decide⟩ =
     (fun j : Fin 28 ↦ (18030700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1405, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1152, by decide⟩ =
     (fun j : Fin 28 ↦ (12396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1406, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1153, by decide⟩ =
     (fun j : Fin 28 ↦ (134230124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1407, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1154, by decide⟩ =
     (fun j : Fin 28 ↦ (16789612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1408, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1155, by decide⟩ =
     (fun j : Fin 28 ↦ (151007340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1409, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1156, by decide⟩ =
     (fun j : Fin 28 ↦ (1060972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1410, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1157, by decide⟩ =
     (fun j : Fin 28 ↦ (17838188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1411, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1158, by decide⟩ =
     (fun j : Fin 28 ↦ (1585260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1412, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1159, by decide⟩ =
     (fun j : Fin 28 ↦ (18362476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1413, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1160, by decide⟩ =
     (fun j : Fin 28 ↦ (143468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1414, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1161, by decide⟩ =
     (fun j : Fin 28 ↦ (134361196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1415, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1162, by decide⟩ =
     (fun j : Fin 28 ↦ (16920684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1416, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1163, by decide⟩ =
     (fun j : Fin 28 ↦ (151138412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1417, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1164, by decide⟩ =
     (fun j : Fin 28 ↦ (1192044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1418, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1165, by decide⟩ =
     (fun j : Fin 28 ↦ (17969260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1419, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1166, by decide⟩ =
     (fun j : Fin 28 ↦ (1716332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1420, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1167, by decide⟩ =
     (fun j : Fin 28 ↦ (18493548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1421, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1168, by decide⟩ =
     (fun j : Fin 28 ↦ (209004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1422, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1169, by decide⟩ =
     (fun j : Fin 28 ↦ (134426732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1423, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1170, by decide⟩ =
     (fun j : Fin 28 ↦ (16986220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1424, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1171, by decide⟩ =
     (fun j : Fin 28 ↦ (151203948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1425, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1172, by decide⟩ =
     (fun j : Fin 28 ↦ (1257580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1426, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1173, by decide⟩ =
     (fun j : Fin 28 ↦ (18034796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1427, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1174, by decide⟩ =
     (fun j : Fin 28 ↦ (1781868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1428, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1175, by decide⟩ =
     (fun j : Fin 28 ↦ (18559084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1429, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1176, by decide⟩ =
     (fun j : Fin 28 ↦ (14444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1430, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1177, by decide⟩ =
     (fun j : Fin 28 ↦ (134232172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1431, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1178, by decide⟩ =
     (fun j : Fin 28 ↦ (16791660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1432, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1179, by decide⟩ =
     (fun j : Fin 28 ↦ (151009388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1433, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1180, by decide⟩ =
     (fun j : Fin 28 ↦ (1063020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1434, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1181, by decide⟩ =
     (fun j : Fin 28 ↦ (17840236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1435, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1182, by decide⟩ =
     (fun j : Fin 28 ↦ (1587308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1436, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1183, by decide⟩ =
     (fun j : Fin 28 ↦ (18364524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1437, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1184, by decide⟩ =
     (fun j : Fin 28 ↦ (145516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1438, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1185, by decide⟩ =
     (fun j : Fin 28 ↦ (134363244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1439, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1186, by decide⟩ =
     (fun j : Fin 28 ↦ (16922732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1440, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1187, by decide⟩ =
     (fun j : Fin 28 ↦ (151140460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1441, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1188, by decide⟩ =
     (fun j : Fin 28 ↦ (1194092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1442, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1189, by decide⟩ =
     (fun j : Fin 28 ↦ (17971308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1443, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1190, by decide⟩ =
     (fun j : Fin 28 ↦ (1718380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1444, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1191, by decide⟩ =
     (fun j : Fin 28 ↦ (18495596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1445, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1192, by decide⟩ =
     (fun j : Fin 28 ↦ (211052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1446, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1193, by decide⟩ =
     (fun j : Fin 28 ↦ (134428780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1447, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1194, by decide⟩ =
     (fun j : Fin 28 ↦ (16988268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1448, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1195, by decide⟩ =
     (fun j : Fin 28 ↦ (151205996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1449, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1196, by decide⟩ =
     (fun j : Fin 28 ↦ (1259628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1450, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1197, by decide⟩ =
     (fun j : Fin 28 ↦ (18036844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1451, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1198, by decide⟩ =
     (fun j : Fin 28 ↦ (1783916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1452, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1199, by decide⟩ =
     (fun j : Fin 28 ↦ (18561132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1453, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1200, by decide⟩ =
     (fun j : Fin 28 ↦ (1132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1454, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1201, by decide⟩ =
     (fun j : Fin 28 ↦ (134218860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1455, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1202, by decide⟩ =
     (fun j : Fin 28 ↦ (1049708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1456, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1203, by decide⟩ =
     (fun j : Fin 28 ↦ (263276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1457, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1204, by decide⟩ =
     (fun j : Fin 28 ↦ (134481004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1458, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1205, by decide⟩ =
     (fun j : Fin 28 ↦ (1311852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1459, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1206, by decide⟩ =
     (fun j : Fin 28 ↦ (132204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1460, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1207, by decide⟩ =
     (fun j : Fin 28 ↦ (134349932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1461, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1208, by decide⟩ =
     (fun j : Fin 28 ↦ (1180780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1462, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1209, by decide⟩ =
     (fun j : Fin 28 ↦ (394348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1463, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1210, by decide⟩ =
     (fun j : Fin 28 ↦ (134612076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1464, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1211, by decide⟩ =
     (fun j : Fin 28 ↦ (1442924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1465, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1212, by decide⟩ =
     (fun j : Fin 28 ↦ (197740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1466, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1213, by decide⟩ =
     (fun j : Fin 28 ↦ (134415468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1467, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1214, by decide⟩ =
     (fun j : Fin 28 ↦ (1246316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1468, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1215, by decide⟩ =
     (fun j : Fin 28 ↦ (459884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1469, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1216, by decide⟩ =
     (fun j : Fin 28 ↦ (134677612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1470, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1217, by decide⟩ =
     (fun j : Fin 28 ↦ (1508460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1471, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1218, by decide⟩ =
     (fun j : Fin 28 ↦ (9324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1472, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1219, by decide⟩ =
     (fun j : Fin 28 ↦ (134227052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1473, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1220, by decide⟩ =
     (fun j : Fin 28 ↦ (16786540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1474, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1221, by decide⟩ =
     (fun j : Fin 28 ↦ (151004268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1475, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1222, by decide⟩ =
     (fun j : Fin 28 ↦ (1057900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1476, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1223, by decide⟩ =
     (fun j : Fin 28 ↦ (17835116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1477, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1224, by decide⟩ =
     (fun j : Fin 28 ↦ (271468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1478, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1225, by decide⟩ =
     (fun j : Fin 28 ↦ (134489196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1479, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1226, by decide⟩ =
     (fun j : Fin 28 ↦ (17048684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1480, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1227, by decide⟩ =
     (fun j : Fin 28 ↦ (151266412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1481, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1228, by decide⟩ =
     (fun j : Fin 28 ↦ (1320044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1482, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1229, by decide⟩ =
     (fun j : Fin 28 ↦ (18097260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1483, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1230, by decide⟩ =
     (fun j : Fin 28 ↦ (140396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1484, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1231, by decide⟩ =
     (fun j : Fin 28 ↦ (134358124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1485, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1232, by decide⟩ =
     (fun j : Fin 28 ↦ (16917612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1486, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1233, by decide⟩ =
     (fun j : Fin 28 ↦ (151135340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1487, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1234, by decide⟩ =
     (fun j : Fin 28 ↦ (1188972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1488, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1235, by decide⟩ =
     (fun j : Fin 28 ↦ (17966188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1489, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1236, by decide⟩ =
     (fun j : Fin 28 ↦ (402540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1490, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1237, by decide⟩ =
     (fun j : Fin 28 ↦ (134620268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1491, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1238, by decide⟩ =
     (fun j : Fin 28 ↦ (17179756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1492, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1239, by decide⟩ =
     (fun j : Fin 28 ↦ (151397484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1493, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1240, by decide⟩ =
     (fun j : Fin 28 ↦ (1451116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1494, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1241, by decide⟩ =
     (fun j : Fin 28 ↦ (18228332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1495, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1242, by decide⟩ =
     (fun j : Fin 28 ↦ (205932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1496, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1243, by decide⟩ =
     (fun j : Fin 28 ↦ (134423660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1497, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1244, by decide⟩ =
     (fun j : Fin 28 ↦ (16983148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1498, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1245, by decide⟩ =
     (fun j : Fin 28 ↦ (151200876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1499, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1246, by decide⟩ =
     (fun j : Fin 28 ↦ (1254508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1500, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1247, by decide⟩ =
     (fun j : Fin 28 ↦ (18031724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1501, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1248, by decide⟩ =
     (fun j : Fin 28 ↦ (468076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1502, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1249, by decide⟩ =
     (fun j : Fin 28 ↦ (134685804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1503, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1250, by decide⟩ =
     (fun j : Fin 28 ↦ (17245292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1504, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1251, by decide⟩ =
     (fun j : Fin 28 ↦ (151463020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1505, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1252, by decide⟩ =
     (fun j : Fin 28 ↦ (1516652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1506, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1253, by decide⟩ =
     (fun j : Fin 28 ↦ (18293868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1507, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1254, by decide⟩ =
     (fun j : Fin 28 ↦ (13420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1508, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1255, by decide⟩ =
     (fun j : Fin 28 ↦ (134231148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1509, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1256, by decide⟩ =
     (fun j : Fin 28 ↦ (16790636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1510, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1257, by decide⟩ =
     (fun j : Fin 28 ↦ (151008364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1511, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1258, by decide⟩ =
     (fun j : Fin 28 ↦ (1061996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1512, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1259, by decide⟩ =
     (fun j : Fin 28 ↦ (17839212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1513, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1260, by decide⟩ =
     (fun j : Fin 28 ↦ (1586284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1514, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1261, by decide⟩ =
     (fun j : Fin 28 ↦ (18363500 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1515, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1262, by decide⟩ =
     (fun j : Fin 28 ↦ (275564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1516, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1263, by decide⟩ =
     (fun j : Fin 28 ↦ (134493292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1517, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1264, by decide⟩ =
     (fun j : Fin 28 ↦ (17052780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1518, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1265, by decide⟩ =
     (fun j : Fin 28 ↦ (151270508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1519, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1266, by decide⟩ =
     (fun j : Fin 28 ↦ (1324140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1520, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1267, by decide⟩ =
     (fun j : Fin 28 ↦ (18101356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1521, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1268, by decide⟩ =
     (fun j : Fin 28 ↦ (1848428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1522, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1269, by decide⟩ =
     (fun j : Fin 28 ↦ (18625644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1523, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1270, by decide⟩ =
     (fun j : Fin 28 ↦ (144492 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1524, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1271, by decide⟩ =
     (fun j : Fin 28 ↦ (134362220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1525, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1272, by decide⟩ =
     (fun j : Fin 28 ↦ (16921708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1526, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1273, by decide⟩ =
     (fun j : Fin 28 ↦ (151139436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1527, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1274, by decide⟩ =
     (fun j : Fin 28 ↦ (1193068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1528, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1275, by decide⟩ =
     (fun j : Fin 28 ↦ (17970284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1529, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1276, by decide⟩ =
     (fun j : Fin 28 ↦ (1717356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1530, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1277, by decide⟩ =
     (fun j : Fin 28 ↦ (18494572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1531, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1278, by decide⟩ =
     (fun j : Fin 28 ↦ (406636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1532, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1279, by decide⟩ =
     (fun j : Fin 28 ↦ (134624364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1533, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1280, by decide⟩ =
     (fun j : Fin 28 ↦ (17183852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1534, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1281, by decide⟩ =
     (fun j : Fin 28 ↦ (151401580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1535, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1282, by decide⟩ =
     (fun j : Fin 28 ↦ (1455212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1536, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1283, by decide⟩ =
     (fun j : Fin 28 ↦ (18232428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1537, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1284, by decide⟩ =
     (fun j : Fin 28 ↦ (1979500 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1538, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1285, by decide⟩ =
     (fun j : Fin 28 ↦ (18756716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1539, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1286, by decide⟩ =
     (fun j : Fin 28 ↦ (210028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1540, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1287, by decide⟩ =
     (fun j : Fin 28 ↦ (134427756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1541, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1288, by decide⟩ =
     (fun j : Fin 28 ↦ (16987244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1542, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1289, by decide⟩ =
     (fun j : Fin 28 ↦ (151204972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1543, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1290, by decide⟩ =
     (fun j : Fin 28 ↦ (1258604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1544, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1291, by decide⟩ =
     (fun j : Fin 28 ↦ (18035820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1545, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1292, by decide⟩ =
     (fun j : Fin 28 ↦ (1782892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1546, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1293, by decide⟩ =
     (fun j : Fin 28 ↦ (18560108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1547, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1294, by decide⟩ =
     (fun j : Fin 28 ↦ (472172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1548, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1295, by decide⟩ =
     (fun j : Fin 28 ↦ (134689900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1549, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1296, by decide⟩ =
     (fun j : Fin 28 ↦ (17249388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1550, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1297, by decide⟩ =
     (fun j : Fin 28 ↦ (151467116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1551, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1298, by decide⟩ =
     (fun j : Fin 28 ↦ (1520748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1552, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1299, by decide⟩ =
     (fun j : Fin 28 ↦ (18297964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1553, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1300, by decide⟩ =
     (fun j : Fin 28 ↦ (2045036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1554, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1301, by decide⟩ =
     (fun j : Fin 28 ↦ (18822252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1555, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1302, by decide⟩ =
     (fun j : Fin 28 ↦ (13932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1556, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1303, by decide⟩ =
     (fun j : Fin 28 ↦ (134231660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1557, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1304, by decide⟩ =
     (fun j : Fin 28 ↦ (16791148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1558, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1305, by decide⟩ =
     (fun j : Fin 28 ↦ (151008876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1559, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1306, by decide⟩ =
     (fun j : Fin 28 ↦ (1062508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1560, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1307, by decide⟩ =
     (fun j : Fin 28 ↦ (17839724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1561, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1308, by decide⟩ =
     (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1562, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1309, by decide⟩ =
     (fun j : Fin 28 ↦ (18364012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1563, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1310, by decide⟩ =
     (fun j : Fin 28 ↦ (276076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1564, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1311, by decide⟩ =
     (fun j : Fin 28 ↦ (134493804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1565, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1312, by decide⟩ =
     (fun j : Fin 28 ↦ (17053292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1566, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1313, by decide⟩ =
     (fun j : Fin 28 ↦ (151271020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1567, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1314, by decide⟩ =
     (fun j : Fin 28 ↦ (1324652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1568, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1315, by decide⟩ =
     (fun j : Fin 28 ↦ (18101868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1569, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1316, by decide⟩ =
     (fun j : Fin 28 ↦ (1848940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1570, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1317, by decide⟩ =
     (fun j : Fin 28 ↦ (18626156 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1571, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1318, by decide⟩ =
     (fun j : Fin 28 ↦ (145004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1572, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1319, by decide⟩ =
     (fun j : Fin 28 ↦ (134362732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1573, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1320, by decide⟩ =
     (fun j : Fin 28 ↦ (16922220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1574, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1321, by decide⟩ =
     (fun j : Fin 28 ↦ (151139948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1575, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1322, by decide⟩ =
     (fun j : Fin 28 ↦ (1193580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1576, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1323, by decide⟩ =
     (fun j : Fin 28 ↦ (17970796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1577, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1324, by decide⟩ =
     (fun j : Fin 28 ↦ (1717868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1578, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1325, by decide⟩ =
     (fun j : Fin 28 ↦ (18495084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1579, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1326, by decide⟩ =
     (fun j : Fin 28 ↦ (407148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1580, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1327, by decide⟩ =
     (fun j : Fin 28 ↦ (134624876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1581, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1328, by decide⟩ =
     (fun j : Fin 28 ↦ (17184364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1582, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1329, by decide⟩ =
     (fun j : Fin 28 ↦ (151402092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1583, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1330, by decide⟩ =
     (fun j : Fin 28 ↦ (1455724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1584, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1331, by decide⟩ =
     (fun j : Fin 28 ↦ (18232940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1585, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1332, by decide⟩ =
     (fun j : Fin 28 ↦ (1980012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1586, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1333, by decide⟩ =
     (fun j : Fin 28 ↦ (18757228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1587, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1334, by decide⟩ =
     (fun j : Fin 28 ↦ (210540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1588, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1335, by decide⟩ =
     (fun j : Fin 28 ↦ (134428268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1589, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1336, by decide⟩ =
     (fun j : Fin 28 ↦ (16987756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1590, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1337, by decide⟩ =
     (fun j : Fin 28 ↦ (151205484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1591, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1338, by decide⟩ =
     (fun j : Fin 28 ↦ (1259116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1592, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1339, by decide⟩ =
     (fun j : Fin 28 ↦ (18036332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1593, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1340, by decide⟩ =
     (fun j : Fin 28 ↦ (1783404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1594, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1341, by decide⟩ =
     (fun j : Fin 28 ↦ (18560620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1595, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1342, by decide⟩ =
     (fun j : Fin 28 ↦ (472684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1596, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1343, by decide⟩ =
     (fun j : Fin 28 ↦ (134690412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1597, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1344, by decide⟩ =
     (fun j : Fin 28 ↦ (17249900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1598, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1345, by decide⟩ =
     (fun j : Fin 28 ↦ (151467628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1599, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1346, by decide⟩ =
     (fun j : Fin 28 ↦ (1521260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1600, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1347, by decide⟩ =
     (fun j : Fin 28 ↦ (18298476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1601, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1348, by decide⟩ =
     (fun j : Fin 28 ↦ (2045548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1602, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1349, by decide⟩ =
     (fun j : Fin 28 ↦ (18822764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1603, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1350, by decide⟩ =
     (fun j : Fin 28 ↦ (16236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1604, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1351, by decide⟩ =
     (fun j : Fin 28 ↦ (134233964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1605, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1352, by decide⟩ =
     (fun j : Fin 28 ↦ (16793452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1606, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1353, by decide⟩ =
     (fun j : Fin 28 ↦ (151011180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1607, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1354, by decide⟩ =
     (fun j : Fin 28 ↦ (1064812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1608, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1355, by decide⟩ =
     (fun j : Fin 28 ↦ (17842028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1609, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1356, by decide⟩ =
     (fun j : Fin 28 ↦ (1589100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1610, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1357, by decide⟩ =
     (fun j : Fin 28 ↦ (18366316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1611, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1358, by decide⟩ =
     (fun j : Fin 28 ↦ (278380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1612, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1359, by decide⟩ =
     (fun j : Fin 28 ↦ (134496108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1613, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1360, by decide⟩ =
     (fun j : Fin 28 ↦ (17055596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1614, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1361, by decide⟩ =
     (fun j : Fin 28 ↦ (151273324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1615, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1362, by decide⟩ =
     (fun j : Fin 28 ↦ (1326956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1616, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1363, by decide⟩ =
     (fun j : Fin 28 ↦ (18104172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1617, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1364, by decide⟩ =
     (fun j : Fin 28 ↦ (1851244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1618, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1365, by decide⟩ =
     (fun j : Fin 28 ↦ (18628460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1619, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1366, by decide⟩ =
     (fun j : Fin 28 ↦ (147308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1620, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1367, by decide⟩ =
     (fun j : Fin 28 ↦ (134365036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1621, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1368, by decide⟩ =
     (fun j : Fin 28 ↦ (16924524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1622, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1369, by decide⟩ =
     (fun j : Fin 28 ↦ (151142252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1623, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1370, by decide⟩ =
     (fun j : Fin 28 ↦ (1195884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1624, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1371, by decide⟩ =
     (fun j : Fin 28 ↦ (17973100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1625, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1372, by decide⟩ =
     (fun j : Fin 28 ↦ (1720172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1626, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1373, by decide⟩ =
     (fun j : Fin 28 ↦ (18497388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1627, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1374, by decide⟩ =
     (fun j : Fin 28 ↦ (409452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1628, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1375, by decide⟩ =
     (fun j : Fin 28 ↦ (134627180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1629, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1376, by decide⟩ =
     (fun j : Fin 28 ↦ (17186668 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1630, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1377, by decide⟩ =
     (fun j : Fin 28 ↦ (151404396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1631, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1378, by decide⟩ =
     (fun j : Fin 28 ↦ (1458028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1632, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1379, by decide⟩ =
     (fun j : Fin 28 ↦ (18235244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1633, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1380, by decide⟩ =
     (fun j : Fin 28 ↦ (1982316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1634, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1381, by decide⟩ =
     (fun j : Fin 28 ↦ (18759532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1635, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1382, by decide⟩ =
     (fun j : Fin 28 ↦ (212844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1636, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1383, by decide⟩ =
     (fun j : Fin 28 ↦ (134430572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1637, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1384, by decide⟩ =
     (fun j : Fin 28 ↦ (16990060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1638, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1385, by decide⟩ =
     (fun j : Fin 28 ↦ (151207788 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1639, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1386, by decide⟩ =
     (fun j : Fin 28 ↦ (1261420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1640, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1387, by decide⟩ =
     (fun j : Fin 28 ↦ (18038636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1641, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1388, by decide⟩ =
     (fun j : Fin 28 ↦ (1785708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1642, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1389, by decide⟩ =
     (fun j : Fin 28 ↦ (18562924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1643, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1390, by decide⟩ =
     (fun j : Fin 28 ↦ (474988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1644, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1391, by decide⟩ =
     (fun j : Fin 28 ↦ (134692716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1645, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1392, by decide⟩ =
     (fun j : Fin 28 ↦ (17252204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1646, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1393, by decide⟩ =
     (fun j : Fin 28 ↦ (151469932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1647, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1394, by decide⟩ =
     (fun j : Fin 28 ↦ (1523564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1648, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1395, by decide⟩ =
     (fun j : Fin 28 ↦ (18300780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1649, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1396, by decide⟩ =
     (fun j : Fin 28 ↦ (2047852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1650, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1397, by decide⟩ =
     (fun j : Fin 28 ↦ (18825068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1651, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1398, by decide⟩ =
     (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1652, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1399, by decide⟩ =
     (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1653, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1400, by decide⟩ =
     (fun j : Fin 28 ↦ (1064940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1654, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1401, by decide⟩ =
     (fun j : Fin 28 ↦ (278508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1655, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1402, by decide⟩ =
     (fun j : Fin 28 ↦ (134496236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1656, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1403, by decide⟩ =
     (fun j : Fin 28 ↦ (1327084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1657, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1404, by decide⟩ =
     (fun j : Fin 28 ↦ (147436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1658, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1405, by decide⟩ =
     (fun j : Fin 28 ↦ (134365164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1659, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1406, by decide⟩ =
     (fun j : Fin 28 ↦ (1196012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1660, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1407, by decide⟩ =
     (fun j : Fin 28 ↦ (409580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1661, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1408, by decide⟩ =
     (fun j : Fin 28 ↦ (134627308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1662, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1409, by decide⟩ =
     (fun j : Fin 28 ↦ (1458156 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1663, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1410, by decide⟩ =
     (fun j : Fin 28 ↦ (212972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1664, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1411, by decide⟩ =
     (fun j : Fin 28 ↦ (134430700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1665, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1412, by decide⟩ =
     (fun j : Fin 28 ↦ (1261548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1666, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1413, by decide⟩ =
     (fun j : Fin 28 ↦ (475116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1667, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1414, by decide⟩ =
     (fun j : Fin 28 ↦ (134692844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1668, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1415, by decide⟩ =
     (fun j : Fin 28 ↦ (1523692 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1669, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1416, by decide⟩ =
     (fun j : Fin 28 ↦ (245740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1670, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1417, by decide⟩ =
     (fun j : Fin 28 ↦ (134463468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1671, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1418, by decide⟩ =
     (fun j : Fin 28 ↦ (1294316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1672, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1419, by decide⟩ =
     (fun j : Fin 28 ↦ (507884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1673, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1420, by decide⟩ =
     (fun j : Fin 28 ↦ (134725612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1674, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1421, by decide⟩ =
     (fun j : Fin 28 ↦ (8896492 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1675, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1422, by decide⟩ =
     (fun j : Fin 28 ↦ (1556460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1676, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1423, by decide⟩ =
     (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1677, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1424, by decide⟩ =
     (fun j : Fin 28 ↦ (117948412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1678, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1425, by decide⟩ =
     (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1679, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1426, by decide⟩ =
     (fun j : Fin 28 ↦ (126337020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1680, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1427, by decide⟩ =
     (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1681, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1428, by decide⟩ =
     (fun j : Fin 28 ↦ (118996988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1682, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1429, by decide⟩ =
     (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1683, by decide⟩ =
-    (fun j : Fin 28 ↦ (119521278 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1684, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1430, by decide⟩ =
     (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1685, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1431, by decide⟩ =
     (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1686, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1432, by decide⟩ =
     (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨0, by decide⟩ = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises10
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨1, by decide⟩ = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises15
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨2, by decide⟩ = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises27
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨3, by decide⟩ = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((unitInterval) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises1
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨4, by decide⟩ = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises5
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨5, by decide⟩ = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (unitInterval)) = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises21
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨6, by decide⟩ = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises11
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨7, by decide⟩ = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises18
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨8, by decide⟩ = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises3
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨9, by decide⟩ = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises9
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨10, by decide⟩ = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises24
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨11, by decide⟩ = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((OnePoint (ℕ)) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises12
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨12, by decide⟩ = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechRemainder) = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises0
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨13, by decide⟩ = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises4
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨14, by decide⟩ = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises31
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨15, by decide⟩ = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises14
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨16, by decide⟩ = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Unit) ⊕ (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises7
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨17, by decide⟩ = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises16
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨18, by decide⟩ = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) × (TopologyByExample.ConcentricCircles)) = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises29
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨19, by decide⟩ = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Unit) ⊕ (TopologyByExample.CompactUncountableStar)) = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises22
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨20, by decide⟩ = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises30
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨21, by decide⟩ = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises19
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨22, by decide⟩ = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises25
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨23, by decide⟩ = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises20
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨24, by decide⟩ = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises26
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨25, by decide⟩ = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (ℕ)) = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises34
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨26, by decide⟩ = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Bool) = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises35
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨27, by decide⟩ = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises28
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨28, by decide⟩ = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactUncountableStar) × (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises2
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨29, by decide⟩ = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises6
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨30, by decide⟩ = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises13
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨31, by decide⟩ = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ContinuumCube) = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises8
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨32, by decide⟩ = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((unitInterval) × (TopologyByExample.CompactUncountableStar)) = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises17
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨33, by decide⟩ = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CompactUncountableStar) = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises23
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨34, by decide⟩ = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Circle) = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises32
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨35, by decide⟩ = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (unitInterval) = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises33
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨36, by decide⟩ = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises36
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨0, by decide⟩ = (fun j : Fin 28 ↦ (12288 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ ((TopologyByExample.FranklinCompact.Space) ⊕ (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (12288 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises7
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨1, by decide⟩ = (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FranklinCompact.Space) ⊕ (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises45
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨2, by decide⟩ = (fun j : Fin 28 ↦ (14336 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (14336 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises10
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨3, by decide⟩ = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises48
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨4, by decide⟩ = (fun j : Fin 28 ↦ (16128 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16128 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises14
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨5, by decide⟩ = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises54
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨6, by decide⟩ = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises68
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨7, by decide⟩ = (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises73
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨8, by decide⟩ = (fun j : Fin 28 ↦ (16384 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ ((TopologyByExample.BetaNatIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space))) = (fun j : Fin 28 ↦ (16384 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises0
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨9, by decide⟩ = (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ (TopologyByExample.BetaNatIdentifiedPair.Space)) = (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises30
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨10, by decide⟩ = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises5
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨11, by decide⟩ = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises35
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨12, by decide⟩ = (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises26
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨13, by decide⟩ = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises40
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨14, by decide⟩ = (fun j : Fin 28 ↦ (212736 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ ((TopologyByExample.DoubleArrow) ⊕ (Circle × Circle))) = (fun j : Fin 28 ↦ (212736 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises21
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨15, by decide⟩ = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ ((TopologyByExample.DoubleArrow) ⊕ (Circle × Circle))) = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises62
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨16, by decide⟩ = (fun j : Fin 28 ↦ (1060864 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (TopologyByExample.FranklinCompact.Space))) = (fun j : Fin 28 ↦ (1060864 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises8
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨17, by decide⟩ = (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ ((TopologyByExample.FranklinCompact.Space) ⊕ (OnePoint TopologyByExample.OmegaOne))) = (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises46
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨18, by decide⟩ = (fun j : Fin 28 ↦ (1062912 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (1062912 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises11
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨19, by decide⟩ = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises49
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨20, by decide⟩ = (fun j : Fin 28 ↦ (1064704 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (1064704 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises17
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨21, by decide⟩ = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises58
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨22, by decide⟩ = (fun j : Fin 28 ↦ (1064960 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaNatIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (1064960 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises2
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨23, by decide⟩ = (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaNatIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises33
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨24, by decide⟩ = (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaNatIdentifiedPair.Space) = (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises38
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨25, by decide⟩ = (fun j : Fin 28 ↦ (1073152 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (1073152 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises6
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨26, by decide⟩ = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises37
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨27, by decide⟩ = (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises28
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨28, by decide⟩ = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises44
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨29, by decide⟩ = (fun j : Fin 28 ↦ (1261312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (1261312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises23
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨30, by decide⟩ = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises65
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨31, by decide⟩ = (fun j : Fin 28 ↦ (1585152 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1585152 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises9
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨32, by decide⟩ = (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FranklinCompact.Space) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises47
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨33, by decide⟩ = (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.FranklinCompact.Space) = (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises72
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨34, by decide⟩ = (fun j : Fin 28 ↦ (1587200 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((TopologyByExample.FortTwoToC.Space) × (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (1587200 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises12
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨35, by decide⟩ = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((OnePoint (WithDiscreteTopology ℝ)) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises50
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨36, by decide⟩ = (fun j : Fin 28 ↦ (4210688 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (4210688 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises1
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨37, by decide⟩ = (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ (Bool)) = (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises31
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨38, by decide⟩ = (fun j : Fin 28 ↦ (5259264 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.StoneCechRemainder) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (5259264 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises3
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨39, by decide⟩ = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechRemainder) = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises34
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨40, by decide⟩ = (fun j : Fin 28 ↦ (7356416 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechUncountable.Space) = (fun j : Fin 28 ↦ (7356416 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises4
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨41, by decide⟩ = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises39
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨42, by decide⟩ = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises75
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨43, by decide⟩ = (fun j : Fin 28 ↦ (10106880 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedOrdinalCPlus.Space) = (fun j : Fin 28 ↦ (10106880 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises13
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨44, by decide⟩ = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises53
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨45, by decide⟩ = (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises27
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨46, by decide⟩ = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises42
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨47, by decide⟩ = (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CantorCubeTwoToC.Space) = (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises29
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨48, by decide⟩ = (fun j : Fin 28 ↦ (67124992 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ ((TopologyByExample.TodorcevicCorsonCompact.Space) × (Circle × Circle))) = (fun j : Fin 28 ↦ (67124992 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises15
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨49, by decide⟩ = (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.TodorcevicCorsonCompact.Space) × (Circle × Circle)) = (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises55
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨50, by decide⟩ = (fun j : Fin 28 ↦ (68173568 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (68173568 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises18
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨51, by decide⟩ = (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises59
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨52, by decide⟩ = (fun j : Fin 28 ↦ (100679424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (Circle × Circle)) = (fun j : Fin 28 ↦ (100679424 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises16
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨53, by decide⟩ = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises56
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨54, by decide⟩ = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) × (Circle × Circle)) = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises70
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨55, by decide⟩ = (fun j : Fin 28 ↦ (100876032 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (100876032 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises22
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨56, by decide⟩ = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises63
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨57, by decide⟩ = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises71
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨58, by decide⟩ = (fun j : Fin 28 ↦ (101728000 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (101728000 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises19
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨59, by decide⟩ = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises60
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨60, by decide⟩ = (fun j : Fin 28 ↦ (101924608 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (101924608 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises24
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨61, by decide⟩ = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises66
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨62, by decide⟩ = (fun j : Fin 28 ↦ (102252288 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (102252288 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises20
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨63, by decide⟩ = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises61
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨64, by decide⟩ = (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.FortTwoToC.Space) = (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises25
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨65, by decide⟩ = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises67
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨66, by decide⟩ = (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (ℕ → Bool) = (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises78
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨67, by decide⟩ = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (ℕ)) = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises79
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨68, by decide⟩ = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Bool) = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises80
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨69, by decide⟩ = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConeLexicographicSquare) = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises69
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨70, by decide⟩ = (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.Helly.Space) = (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises74
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨71, by decide⟩ = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises36
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨72, by decide⟩ = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises41
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨73, by decide⟩ = (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OpenLongRay) = (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises51
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨74, by decide⟩ = (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaHalfLineRemainder.Space) = (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises32
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨75, by decide⟩ = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises52
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨76, by decide⟩ = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ContinuumCube) = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises43
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨77, by decide⟩ = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.AlexandroffSquare) = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises57
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨78, by decide⟩ = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CompactUncountableStar) = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises64
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨79, by decide⟩ = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Circle) = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises76
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨80, by decide⟩ = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (unitInterval) = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises77
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨81, by decide⟩ = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises81
 example (r : Fin 28 → Bool) : TopologyByExample.Slices.CompactHausdorff.Classification.classify r =
     TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r := rfl
 example (r : Fin 28 → Bool) :
@@ -3963,10 +3565,5162 @@ example (r : Fin 28 → Bool) :
       TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r (TopologyByExample.Slices.CompactHausdorff.Classification.classify r) := TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] (h_amb_0 : CompactSpace X) (h_amb_1 : T2Space X) :
     ∃ i, TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow X = TopologyByExample.Slices.CompactHausdorff.Candidates.candidates i := TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover X h_amb_0 h_amb_1
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 37 1687 := TopologyByExample.Slices.CompactHausdorff.Classification.bounds
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 82 1433 := TopologyByExample.Slices.CompactHausdorff.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.bounds
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.arc-connected-implies-path-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.arc-connected-scattered-implies-subsingleton» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] ↦ (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FirstCountableTopology X] ↦ (TopologyByExample.CompactHausdorff.arhangelskii_firstCountable_compact_t2 : Cardinal.mk X ≤ Cardinal.continuum)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.cardinality-c-implies-cardinality-at-most-c» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.CompactHausdorff.cardinalityContinuum_le h1 : Cardinal.mk X ≤ Cardinal.continuum)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-hausdorff-implies-realcompact» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] ↦ (TopologyByExample.RealcompactSpace.of_compactSpace : TopologyByExample.RealcompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-implies-countably-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] ↦ (inferInstance : CountablyCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-implies-sigma-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] ↦ (inferInstance : SigmaCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-implies-weakly-locally-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] ↦ (inferInstance : WeaklyLocallyCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) ↦ (TopologyByExample.CompactHausdorff.compact_t2_cardinalityAtMostContinuum_weight h3 : TopologyByExample.WeightAtMostContinuum X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-t2-scattered-first-countable-implies-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] ↦ (TopologyByExample.CompactHausdorff.compact_t2_scattered_firstCountable_countable : Countable X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.connected-zero-dimensional-implies-indiscrete» :=
+  fun (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] ↦ (TopologyByExample.indiscreteTopology_of_preconnectedSpace : IndiscreteTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] ↦ (TopologyByExample.CompactHausdorff.containsBetaNat_not_cardinalityAtMostContinuum : ¬(Cardinal.mk X ≤ Cardinal.continuum))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.contains-beta-nat-implies-not-completely-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] ↦ (TopologyByExample.CompactHausdorff.containsBetaNat_not_completelyNormal : ¬(CompletelyNormalSpace X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.contains-beta-nat-implies-not-countable-tightness» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] ↦ (TopologyByExample.CompactHausdorff.containsBetaNat_not_countablyTight : ¬(TopologyByExample.CountablyTightSpace X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] [T2Space X] ↦ (TopologyByExample.CompactHausdorff.containsBetaNat_t2_not_seqCompact : ¬(SeqCompactSpace X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [PreconnectedSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (TopologyByExample.CompactHausdorff.corsonCompact_preconnected_linearlyOrderable_separable h3 : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countable-arc-connected-implies-subsingleton» :=
+  fun (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] ↦ (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [Countable X] ↦ (inferInstance : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] ↦ (TopologyByExample.firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace : FirstCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] ↦ (TopologyByExample.secondCountableTopology_of_sigmaLocallyFiniteBase_of_countablyCompactSpace : SecondCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.discrete-implies-locally-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (inferInstance : LocallyConnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.dyadic-first-countable-implies-metrizable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [FirstCountableTopology X] ↦ (TopologyByExample.CompactHausdorff.dyadic_firstCountable_metrizable : TopologicalSpace.MetrizableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.eberlein-compact-implies-corson-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] ↦ (TopologyByExample.CompactHausdorff.eberleinCompact_corsonCompact : TopologyByExample.CorsonCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» :=
+  fun (X : Type _) [TopologicalSpace X] [ExtremallyDisconnected X] [PreconnectedSpace X] ↦ (TopologyByExample.preirreducibleSpace_of_extremallyDisconnected_of_preconnectedSpace : PreirreducibleSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) ↦ (TopologyByExample.CompactHausdorff.fSpace_compact_t2_infinite_containsBetaNat h4 : TopologyByExample.ContainsBetaNat X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompletelyRegularSpace X] [T2Space X] ↦ (TopologyByExample.CompactHausdorff.fSpace_completelyRegular_t2_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.finite-implies-second-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [Finite X] ↦ (inferInstance : SecondCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.first-countable-implies-frechet-urysohn» :=
+  fun (X : Type _) [TopologicalSpace X] [FirstCountableTopology X] ↦ (inferInstance : FrechetUrysohnSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.frechet-urysohn-implies-radial» :=
+  fun (X : Type _) [TopologicalSpace X] [FrechetUrysohnSpace X] ↦ (TopologyByExample.CompactHausdorff.frechetUrysohn_radial : TopologyByExample.RadialSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.frechet-urysohn-implies-sequential» :=
+  fun (X : Type _) [TopologicalSpace X] [FrechetUrysohnSpace X] ↦ (inferInstance : SequentialSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» :=
+  fun (X : Type _) [TopologicalSpace X] [HereditarilyLindelofSpace X] ↦ (TopologyByExample.countableChainCondition_of_hereditarilyLindelofSpace : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hereditarily-lindelof-regular-implies-hereditarily-paracompact» :=
+  fun (X : Type _) [TopologicalSpace X] [HereditarilyLindelofSpace X] [RegularSpace X] ↦ (TopologyByExample.CompactHausdorff.hereditarilyLindelof_regular_hereditarilyParacompact : TopologyByExample.HereditarilyParacompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] ↦ (TopologyByExample.CompactHausdorff.hereditarilyParacompact_t2_completelyNormal : CompletelyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hereditarily-separable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] ↦ (TopologyByExample.CompactHausdorff.hereditarilySeparable_separable : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hyperconnected-regular-implies-indiscrete» :=
+  fun (X : Type _) [TopologicalSpace X] [PreirreducibleSpace X] [RegularSpace X] ↦ (TopologyByExample.indiscreteTopology_of_preirreducibleSpace_of_regularSpace : IndiscreteTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.indiscrete-implies-locally-path-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] ↦ (inferInstance : LocallyPathConnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.indiscrete-implies-second-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] ↦ (inferInstance : SecondCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» :=
+  fun (X : Type _) [TopologicalSpace X] [LindelofSpace X] [PerfectlyNormalSpace X] ↦ (TopologyByExample.hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace : HereditarilyLindelofSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-connected-implies-locally-connected» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [PreconnectedSpace X] ↦ (TopologyByExample.locallyConnectedSpace_of_exists_linearOrder h1 : LocallyConnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [CountablyCompactSpace X] ↦ (TopologyByExample.seqCompactSpace_of_exists_linearOrder h1 : SeqCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-implies-completely-normal» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace : CompletelyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-implies-radial» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (TopologyByExample.CompactHausdorff.linearlyOrderable_radial h1 : TopologyByExample.RadialSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.locally-path-connected-implies-locally-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [LocallyPathConnectedSpace X] ↦ (inferInstance : LocallyConnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-first-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : FirstCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-perfectly-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : PerfectlyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : RegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-sigma-locally-finite-base» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (TopologyByExample.sigmaLocallyFiniteBase_of_metrizableSpace : TopologyByExample.SigmaLocallyFiniteBase X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-t2» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : T2Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» :=
+  fun (X : Type _) [TopologicalSpace X] [T1Space X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) ↦ (TopologyByExample.CompactHausdorff.not_hasNontrivialConvergentSequence_t1_sequentiallyDiscrete h2 : TopologyByExample.SequentiallyDiscreteSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.path-connected-implies-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] ↦ (inferInstance : PreconnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.perfectly-normal-implies-completely-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [PerfectlyNormalSpace X] ↦ (inferInstance : CompletelyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-cardinality-at-most-c» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_prod_iff : (Cardinal.mk (X × Y) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) ∧ (Cardinal.mk Y ≤ Cardinal.continuum))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-cardinality-at-most-c.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : Cardinal.mk Y ≤ Cardinal.continuum) ↦ (TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_prod h1 h2 : Cardinal.mk (X × Y) ≤ Cardinal.continuum)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.compactSpace_prod_iff : (CompactSpace (X × Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-compact.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y] ↦ (inferInstance : CompactSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-compact-perfectly-normal-second-countable-second» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (fun _ _ _ _ _ _ _ ↦ TopologyByExample.perfectlyNormalSpace_prod_of_secondCountable_right : ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology Y) → (PerfectlyNormalSpace (X × Y))))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-completely-regular» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.completelyRegularSpace_prod_iff : (CompletelyRegularSpace (X × Y)) ↔ (CompletelyRegularSpace X) ∧ (CompletelyRegularSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-completely-regular.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [CompletelyRegularSpace X] [CompletelyRegularSpace Y] ↦ (inferInstance : CompletelyRegularSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-connected» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.preconnectedSpace_prod_iff : (PreconnectedSpace (X × Y)) ↔ (PreconnectedSpace X) ∧ (PreconnectedSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-connected.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [PreconnectedSpace X] [PreconnectedSpace Y] ↦ (inferInstance : PreconnectedSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-corson-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.CompactHausdorff.corsonCompactSpace_prod_iff : (TopologyByExample.CorsonCompactSpace (X × Y)) ↔ (TopologyByExample.CorsonCompactSpace X) ∧ (TopologyByExample.CorsonCompactSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-corson-compact.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.CorsonCompactSpace Y] ↦ (TopologyByExample.CompactHausdorff.corsonCompactSpace_prod : TopologyByExample.CorsonCompactSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-countable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.countable_prod_iff : (Countable (X × Y)) ↔ (Countable X) ∧ (Countable Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-countable.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Countable X] [Countable Y] ↦ (inferInstance : Countable (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-dyadic» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.CompactHausdorff.dyadicSpace_prod_iff : (TopologyByExample.DyadicSpace (X × Y)) ↔ (TopologyByExample.DyadicSpace X) ∧ (TopologyByExample.DyadicSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-dyadic.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.DyadicSpace X] [TopologyByExample.DyadicSpace Y] ↦ (TopologyByExample.CompactHausdorff.dyadicSpace_prod : TopologyByExample.DyadicSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-eberlein-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.CompactHausdorff.eberleinCompactSpace_prod_iff : (TopologyByExample.EberleinCompactSpace (X × Y)) ↔ (TopologyByExample.EberleinCompactSpace X) ∧ (TopologyByExample.EberleinCompactSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-eberlein-compact.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.EberleinCompactSpace X] [TopologyByExample.EberleinCompactSpace Y] ↦ (TopologyByExample.CompactHausdorff.eberleinCompactSpace_prod : TopologyByExample.EberleinCompactSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-extremally-disconnected-first-factor» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] ↦ (fun _ ↦ TopologyByExample.extremallyDisconnected_of_prod_left (Y := Y) : ((ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected X)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-first-countable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] ↦ (inferInstance : FirstCountableTopology (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-has-nontrivial-convergent-sequence» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (⟨fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.1 h⟩ : ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence Y) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (X × Y)) → (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (TopologyByExample.HasNontrivialConvergentSequence Y)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-lindelof-compact-factor» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (⟨fun _ _ ↦ TopologyByExample.lindelofSpace_prod_of_compactSpace, fun _ _ ↦ TopologyByExample.lindelofSpace_prod_of_compactSpace_left⟩ : ((LindelofSpace X) → (CompactSpace Y) → (LindelofSpace (X × Y))) ∧ ((CompactSpace X) → (LindelofSpace Y) → (LindelofSpace (X × Y))))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-locally-connected» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.locallyConnectedSpace_prod_iff : (LocallyConnectedSpace (X × Y)) ↔ (LocallyConnectedSpace X) ∧ (LocallyConnectedSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-locally-connected.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [LocallyConnectedSpace X] [LocallyConnectedSpace Y] ↦ (inferInstance : LocallyConnectedSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-metrizable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.metrizableSpace_prod_iff : (TopologicalSpace.MetrizableSpace (X × Y)) ↔ (TopologicalSpace.MetrizableSpace X) ∧ (TopologicalSpace.MetrizableSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-metrizable.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.MetrizableSpace Y] ↦ (inferInstance : TopologicalSpace.MetrizableSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-regular» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.regularSpace_prod_iff : (RegularSpace (X × Y)) ↔ (RegularSpace X) ∧ (RegularSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-regular.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [RegularSpace X] [RegularSpace Y] ↦ (inferInstance : RegularSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-scattered» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.scatteredSpace_prod_iff : (TopologyByExample.ScatteredSpace (X × Y)) ↔ (TopologyByExample.ScatteredSpace X) ∧ (TopologyByExample.ScatteredSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-scattered.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.ScatteredSpace X] [TopologyByExample.ScatteredSpace Y] ↦ (inferInstance : TopologyByExample.ScatteredSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-second-countable-first-factor» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] ↦ (fun _ ↦ TopologyByExample.secondCountableTopology_of_prod_left (Y := Y) : ((SecondCountableTopology (X × Y)) → (SecondCountableTopology X)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-separable-first-factor» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] ↦ (fun _ ↦ TopologyByExample.separableSpace_of_prod_left (Y := Y) : ((TopologicalSpace.SeparableSpace (X × Y)) → (TopologicalSpace.SeparableSpace X)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-sequentially-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [SeqCompactSpace X] [SeqCompactSpace Y] ↦ (TopologyByExample.instSeqCompactSpaceProd : SeqCompactSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-t2» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.t2Space_prod_iff : (T2Space (X × Y)) ↔ (T2Space X) ∧ (T2Space Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-t2.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] ↦ (inferInstance : T2Space (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-weight-at-most-c» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.CompactHausdorff.weightAtMostContinuum_prod_iff : (TopologyByExample.WeightAtMostContinuum (X × Y)) ↔ (TopologyByExample.WeightAtMostContinuum X) ∧ (TopologyByExample.WeightAtMostContinuum Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-weight-at-most-c.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.WeightAtMostContinuum X] [TopologyByExample.WeightAtMostContinuum Y] ↦ (TopologyByExample.CompactHausdorff.weightAtMostContinuum_prod : TopologyByExample.WeightAtMostContinuum (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-zero-dimensional» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.zeroDimensionalSpace_prod_iff : (ZeroDimensionalSpace (X × Y)) ↔ (ZeroDimensionalSpace X) ∧ (ZeroDimensionalSpace Y))
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.product-zero-dimensional.forward» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] ↦ (inferInstance : ZeroDimensionalSpace (X × Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.radial-compact-t2-implies-sequentially-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [CompactSpace X] [T2Space X] ↦ (TopologyByExample.CompactHausdorff.radial_compact_t2_seqCompact : SeqCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.realcompact-implies-completely-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] ↦ (inferInstance : CompletelyRegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] ↦ (TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace : CompletelyRegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.second-countable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] ↦ (inferInstance : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.second-countable-implies-weight-at-most-c» :=
+  fun (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] ↦ (TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum : TopologyByExample.WeightAtMostContinuum X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.separable-implies-countable-chain-condition» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] ↦ (TopologyByExample.countableChainCondition_of_separableSpace : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.separable-regular-implies-weight-at-most-c» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [RegularSpace X] ↦ (TopologyByExample.CompactHausdorff.separable_regular_weightAtMostContinuum : TopologyByExample.WeightAtMostContinuum X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sequential-countably-compact-implies-sequentially-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] ↦ (inferInstance : SeqCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sequential-implies-countable-tightness» :=
+  fun (X : Type _) [TopologicalSpace X] [SequentialSpace X] ↦ (TopologyByExample.CompactHausdorff.sequential_countablyTight : TopologyByExample.CountablyTightSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» :=
+  fun (X : Type _) [TopologicalSpace X] [SeqCompactSpace X] (h2 : ¬(Finite X)) ↦ (TopologyByExample.CompactHausdorff.seqCompact_infinite_hasNontrivialConvergentSequence h2 : TopologyByExample.HasNontrivialConvergentSequence X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [FrechetUrysohnSpace X] ↦ (TopologyByExample.SequentiallyDiscreteSpace.discreteTopology : DiscreteTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sigma-compact-implies-lindelof» :=
+  fun (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] ↦ (inferInstance : LindelofSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.subsingleton-implies-discrete» :=
+  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] ↦ (inferInstance : DiscreteTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-cardinality-at-most-c» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_sum_iff : (Cardinal.mk (X ⊕ Y) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) ∧ (Cardinal.mk Y ≤ Cardinal.continuum))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.compactSpace_sum_iff : (CompactSpace (X ⊕ Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-completely-normal» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.completelyNormalSpace_sum_iff : (CompletelyNormalSpace (X ⊕ Y)) ↔ (CompletelyNormalSpace X) ∧ (CompletelyNormalSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-contains-beta-nat» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (⟨fun h ↦ TopologyByExample.CompactHausdorff.containsBetaNat_sum_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.containsBetaNat_sum_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.containsBetaNat_sum_iff.1 h⟩ : ((TopologyByExample.ContainsBetaNat X) → (TopologyByExample.ContainsBetaNat (X ⊕ Y))) ∧ ((TopologyByExample.ContainsBetaNat Y) → (TopologyByExample.ContainsBetaNat (X ⊕ Y))) ∧ ((TopologyByExample.ContainsBetaNat (X ⊕ Y)) → (TopologyByExample.ContainsBetaNat X) ∨ (TopologyByExample.ContainsBetaNat Y)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-corson-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.corsonCompactSpace_sum_iff : (TopologyByExample.CorsonCompactSpace (X ⊕ Y)) ↔ (TopologyByExample.CorsonCompactSpace X) ∧ (TopologyByExample.CorsonCompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-countable-chain-condition» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.ccc_sum_iff : (∀ S : Set (Set (X ⊕ Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-countable-tightness» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.countablyTightSpace_sum_iff : (TopologyByExample.CountablyTightSpace (X ⊕ Y)) ↔ (TopologyByExample.CountablyTightSpace X) ∧ (TopologyByExample.CountablyTightSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-countably-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.countablyCompactSpace_sum_iff : (CountablyCompactSpace (X ⊕ Y)) ↔ (CountablyCompactSpace X) ∧ (CountablyCompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-dyadic» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.dyadicSpace_sum_iff : (TopologyByExample.DyadicSpace (X ⊕ Y)) ↔ (TopologyByExample.DyadicSpace X) ∧ (TopologyByExample.DyadicSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-eberlein-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.eberleinCompactSpace_sum_iff : (TopologyByExample.EberleinCompactSpace (X ⊕ Y)) ↔ (TopologyByExample.EberleinCompactSpace X) ∧ (TopologyByExample.EberleinCompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-extremally-disconnected» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.extremallyDisconnected_sum_iff : (ExtremallyDisconnected (X ⊕ Y)) ↔ (ExtremallyDisconnected X) ∧ (ExtremallyDisconnected Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-f-space» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.fSpace_sum_iff : (TopologyByExample.FSpace (X ⊕ Y)) ↔ (TopologyByExample.FSpace X) ∧ (TopologyByExample.FSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-first-countable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.firstCountableTopology_sum_iff : (FirstCountableTopology (X ⊕ Y)) ↔ (FirstCountableTopology X) ∧ (FirstCountableTopology Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-has-nontrivial-convergent-sequence» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (⟨fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.1 h⟩ : ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence Y) → (TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y)) → (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (TopologyByExample.HasNontrivialConvergentSequence Y)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-hereditarily-paracompact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.hereditarilyParacompactSpace_sum_iff : (TopologyByExample.HereditarilyParacompactSpace (X ⊕ Y)) ↔ (TopologyByExample.HereditarilyParacompactSpace X) ∧ (TopologyByExample.HereditarilyParacompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-hereditarily-separable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.hereditarilySeparableSpace_sum_iff : (TopologyByExample.HereditarilySeparableSpace (X ⊕ Y)) ↔ (TopologyByExample.HereditarilySeparableSpace X) ∧ (TopologyByExample.HereditarilySeparableSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-metrizable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.metrizableSpace_sum_iff : (TopologicalSpace.MetrizableSpace (X ⊕ Y)) ↔ (TopologicalSpace.MetrizableSpace X) ∧ (TopologicalSpace.MetrizableSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-not-connected» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] ↦ (TopologyByExample.not_preconnectedSpace_sum : ((PreconnectedSpace (X ⊕ Y)) → False))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-perfectly-normal» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.perfectlyNormalSpace_sum_iff : (PerfectlyNormalSpace (X ⊕ Y)) ↔ (PerfectlyNormalSpace X) ∧ (PerfectlyNormalSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-radial» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.radialSpace_sum_iff : (TopologyByExample.RadialSpace (X ⊕ Y)) ↔ (TopologyByExample.RadialSpace X) ∧ (TopologyByExample.RadialSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-scattered» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.scatteredSpace_sum_iff : (TopologyByExample.ScatteredSpace (X ⊕ Y)) ↔ (TopologyByExample.ScatteredSpace X) ∧ (TopologyByExample.ScatteredSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-second-countable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.secondCountableTopology_sum_iff : (SecondCountableTopology (X ⊕ Y)) ↔ (SecondCountableTopology X) ∧ (SecondCountableTopology Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-separable» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologicalSpace.separableSpace_sum_iff : (TopologicalSpace.SeparableSpace (X ⊕ Y)) ↔ (TopologicalSpace.SeparableSpace X) ∧ (TopologicalSpace.SeparableSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-sequentially-compact» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.seqCompactSpace_sum_iff : (SeqCompactSpace (X ⊕ Y)) ↔ (SeqCompactSpace X) ∧ (SeqCompactSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-t2» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.t2Space_sum_iff : (T2Space (X ⊕ Y)) ↔ (T2Space X) ∧ (T2Space Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-weight-at-most-c» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.weightAtMostContinuum_sum_iff : (TopologyByExample.WeightAtMostContinuum (X ⊕ Y)) ↔ (TopologyByExample.WeightAtMostContinuum X) ∧ (TopologyByExample.WeightAtMostContinuum Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-zero-dimensional» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.zeroDimensionalSpace_sum_iff : (ZeroDimensionalSpace (X ⊕ Y)) ↔ (ZeroDimensionalSpace X) ∧ (ZeroDimensionalSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.t2-implies-t1» :=
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] ↦ (inferInstance : T1Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.t2-weakly-locally-compact-implies-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] ↦ (inferInstance : RegularSpace X)
+
+private theorem propLogic0 (P1 P2 : Prop) : ((P1) → (P2)) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic1 (P1 P2 : Prop) : ((P1) → (P2)) → (P1) → (P2) := by
+  classical
+  tauto
+private theorem propLogic2 (P1 P2 P3 : Prop) : ((P1) → (P3) → (P2)) → (P1) → (P3) → (P2) := by
+  classical
+  tauto
+private theorem propLogic3 (P1 P2 P3 P4 : Prop) : ((P2) → (P4) → (P3) → (P1)) → (P2) → (P4) → (P3) → (P1) := by
+  classical
+  tauto
+private theorem propLogic4 (P1 P2 P3 P4 : Prop) : ((P2) → (P3) → (P1) → (P4)) → (P2) → (P3) → (P1) → (P4) := by
+  classical
+  tauto
+private theorem propLogic5 (P1 P2 P3 : Prop) : ((P1) → (P3) → (P2)) → (P1) → (¬(P2)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic6 (P1 P2 : Prop) : ((P2) → (P1)) → (P2) → (P1) := by
+  classical
+  tauto
+private theorem propLogic7 (P1 P2 P3 : Prop) : ((P2) → (P3) → (P1)) → (P2) → (P3) → (P1) := by
+  classical
+  tauto
+private theorem propLogic8 (P1 P2 P3 : Prop) : ((P2) → (P1) → (P3)) → (P2) → (P1) → (P3) := by
+  classical
+  tauto
+private theorem propLogic9 (P1 P2 P3 : Prop) : ((P3) → (¬(P1)) → (P2)) → (P3) → (¬(P1)) → (P2) := by
+  classical
+  tauto
+private theorem propLogic10 (P1 P2 : Prop) : ((P2) → (¬(P1))) → (P1) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic11 (P1 P2 P3 P4 P5 : Prop) : ((P1) → (P5) → (P4) → (P3) → (P2)) → (P1) → (P5) → (P3) → (¬(P2)) → (¬(P4)) := by
+  classical
+  tauto
+private theorem propLogic12 (P1 P2 P3 : Prop) : ((P1) → (P3) → (P2)) → (P3) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic13 (P1 P2 P3 : Prop) : ((P2) → (P1) → (P3)) → (P1) → (¬(P3)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic14 (P1 P2 P3 P4 P5 : Prop) : ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (P1) → (P5) → (¬(P4)) → (¬(P2)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic15 (P1 P2 P3 : Prop) : ((P1) → (P2) → (P3)) → (P2) → (¬(P3)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic16 (P1 P2 P3 P4 : Prop) : ((P2) → (P1) → (P3) → (P4)) → (P1) → (P3) → (¬(P4)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic17 (P1 P2 : Prop) : ((P2) → (P1)) → (¬(P1)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic18 (P1 P2 P3 : Prop) : ((P3) → (P2) → (P1)) → (P3) → (P2) → (P1) := by
+  classical
+  tauto
+private theorem propLogic19 (P1 P2 : Prop) : ((((P1) → (P2)))) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic20 (P1 P2 P3 : Prop) : (((P1) ↔ (P3) ∧ (P2))) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic21 (P1 P2 P3 : Prop) : (((P1) ↔ (P3) ∧ (P2))) → (¬(P3)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic22 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P1) → (P3)) ∧ ((P2) → (P4) → (P3)))) → (P2) → (P4) → (P3) := by
+  classical
+  tauto
+private theorem propLogic23 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : ((((P2) → (P8) → (P5) → (P1) → (P7) → (P4) → (P6) → (P3)))) → (P2) → (P8) → (P5) → (P1) → (P7) → (P4) → (P6) → (P3) := by
+  classical
+  tauto
+private theorem propLogic24 (P1 P2 P3 : Prop) : ((P3) → (P2) → (P1)) → (P2) → (¬(P1)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic25 (P1 P2 P3 : Prop) : ((P3) → (¬(P1)) → (P2)) → (P3) → (¬(P2)) → (P1) := by
+  classical
+  tauto
+private theorem propLogic26 (P1 P2 P3 : Prop) : ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P2) → (P1) := by
+  classical
+  tauto
+private theorem propLogic27 (P1 P2 P3 : Prop) : ((P1) → (P3) → (¬(P2))) → (P3) → (P2) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic28 (P1 P2 P3 : Prop) : ((P1) → (P2) → (P3)) → (P1) → (¬(P3)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic29 (P1 P2 P3 P4 : Prop) : ((P2) → (P1) → (P4) → (¬(P3))) → (P1) → (P4) → (P3) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic30 (P1 P2 P3 : Prop) : (((P1) ↔ (P3) ∧ (P2))) → (P3) → (P2) → (P1) := by
+  classical
+  tauto
+private theorem propLogic31 (P1 P2 : Prop) : ((P2) → (¬(P1))) → (P2) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic32 (P1 P2 P3 P4 : Prop) : ((P2) → (P4) → (P3) → (P1)) → (P2) → (P4) → (¬(P1)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic33 (P1 P2 P3 P4 : Prop) : ((P2) → (P1) → (P4) → (P3)) → (P1) → (P4) → (¬(P3)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic34 (P1 P2 : Prop) : ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic35 (P1 P2 P3 : Prop) : ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P3) → (P1) := by
+  classical
+  tauto
+private theorem propLogic36 (P1 P2 P3 : Prop) : ((P2) → (P3) → (P1)) → (P3) → (¬(P1)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic37 (P1 : Prop) : ((((P1) → False))) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic38 (P1 P2 P3 : Prop) : ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (¬(P3)) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+
+namespace conditionalProof0
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by exact TopologyByExample.SuslinProductCone.interval_not_separable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h3 : (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h2 : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h3 (fact2 branchAxiom1)
+  exact h2
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h4 : (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h1 : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h4 (fact3 branchAxiom1)
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h6 : (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h5 : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h6 (fact2 branchAxiom1)
+  exact h5
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h10 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h9 : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h10 (fact0 branchAxiom1)
+  exact h9
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h11 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := X) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h8 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h11 (fact6 branchAxiom1) (fact7 branchAxiom1)
+  exact h8
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := by
+  have h12 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum)
+  have h7 : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := propLogic3 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h12 (fact0 branchAxiom1) (fact1 branchAxiom1) (fact8 branchAxiom1)
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h14 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := X) (h3 := h3) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h13 : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic4 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h14 (fact0 branchAxiom1) (fact1 branchAxiom1) (fact9 branchAxiom1)
+  exact h13
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h17 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h16 : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h17 (fact6 branchAxiom1) (fact3 branchAxiom1)
+  exact h16
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h18 : (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := X) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h15 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h18 (fact11 branchAxiom1)
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h23 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h22 : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h23 (fact0 branchAxiom1)
+  exact h22
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h24 : (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h21 : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h24 (fact13 branchAxiom1)
+  exact h21
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h25 : (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := X) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h20 : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h25 (fact14 branchAxiom1) (fact7 branchAxiom1)
+  exact h20
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h26 : (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h19 : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h26 (fact15 branchAxiom1)
+  exact h19
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h28 : (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h27 : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h28 (fact8 branchAxiom1)
+  exact h27
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h30 : (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h29 : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h30 (fact17 branchAxiom1)
+  exact h29
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h32 : (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h31 : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h32 (fact18 branchAxiom1)
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder := by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h34 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h33 : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h34 (fact20 branchAxiom1)
+    exact h33
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h36 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+      first
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h35 : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic8 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h36 (fact20 branchAxiom1) (fact6 branchAxiom1)
+    exact h35
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h38 : (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := X) (h2 := h2) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h37 : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic9 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h38 (fact22 branchAxiom1) (fact4 branchAxiom1)
+  exact h37
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h41 : (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h40 : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h41 (fact7 branchAxiom1)
+  exact h40
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h42 : (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := X) : ¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  have h39 : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic10 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h42 (fact24 branchAxiom1)
+  exact h39
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h46 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h45 : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h46 (fact0 branchAxiom1)
+  exact h45
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h47 : (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h44 : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h47 (fact1 branchAxiom1) (fact26 branchAxiom1)
+  exact h44
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h48 : (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.hereditarily-lindelof-regular-implies-hereditarily-paracompact» (X := X) : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h43 : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h48 (fact15 branchAxiom1) (fact27 branchAxiom1)
+  exact h43
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h50 : (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-separable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h49 : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h50 (fact2 branchAxiom1)
+  exact h49
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h52 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h4
+    exact («conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := X) : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h51 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic11 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h52 (fact0 branchAxiom1) (fact1 branchAxiom1) (fact8 branchAxiom1) (fact5 branchAxiom1)
+  exact h51
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h55 : (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.indiscrete-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h54 : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h55 (fact3 branchAxiom1)
+  exact h54
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h56 : (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h53 : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h56 (fact31 branchAxiom1) (fact32 branchAxiom1)
+  exact h53
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h59 : (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.hyperconnected-regular-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h58 : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic12 (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h59 (fact27 branchAxiom1) (fact32 branchAxiom1)
+  exact h58
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h60 : (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h57 : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic13 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h60 (fact31 branchAxiom1) (fact34 branchAxiom1)
+  exact h57
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h62 : (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h61 : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic14 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h62 (fact0 branchAxiom1) (fact1 branchAxiom1) (fact4 branchAxiom1) (fact25 branchAxiom1)
+  exact h61
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h64 : (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.dyadic-first-countable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h63 : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic15 (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h64 (fact8 branchAxiom1) (fact12 branchAxiom1)
+  exact h63
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h67 : (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    first
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := h3) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h66 : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic16 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h67 (fact31 branchAxiom1) (fact20 branchAxiom1) (fact2 branchAxiom1)
+  exact h66
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h68 : (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.eberlein-compact-implies-corson-compact» (X := X) : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h65 : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic17 (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h68 (fact38 branchAxiom1)
+  exact h65
+end conditionalProof0
+open conditionalProof0 in
+theorem conditionalWitness0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+  ⟨(fact0 branchAxiom1), (fact1 branchAxiom1), (fact4 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact10 branchAxiom1), (fact12 branchAxiom1), (fact2 branchAxiom1), (fact16 branchAxiom1), (fact8 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact23 branchAxiom1), (fact25 branchAxiom1), (fact7 branchAxiom1), (fact28 branchAxiom1), (fact24 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact33 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1), (fact20 branchAxiom1), (fact37 branchAxiom1), (fact39 branchAxiom1), (fact38 branchAxiom1), (fact31 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness0
+
+namespace conditionalProof1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.instCompactSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h2 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace TopologyByExample.CombSpace) → (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : CompactSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h1 : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (CompactSpace TopologyByExample.CombSpace) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h2 (fact0 branchAxiom1) (fact1 branchAxiom1)
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.metrizableSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space TopologyByExample.CombSpace := by
+  have h5 : (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) → (T2Space TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.CombSpace)
+  have h4 : T2Space TopologyByExample.CombSpace := propLogic1 (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) (T2Space TopologyByExample.CombSpace) h5 (fact4 branchAxiom1)
+  exact h4
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h6 : (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space TopologyByExample.CombSpace) → (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-t2.forward» (X := X) (Y := Y) : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h3 : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (T2Space TopologyByExample.CombSpace) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h6 (fact3 branchAxiom1) (fact5 branchAxiom1)
+  exact h3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by exact TopologyByExample.SuslinProductCone.interval_not_separable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h10 : (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h9 : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h10 (fact7 branchAxiom1)
+  exact h9
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h11 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h12 : (((SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) := by
+    clear * - h11
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty TopologyByExample.CombSpace := h11
+    exact («conditional_rule.product-second-countable-first-factor» (X := X) (Y := Y) : ((SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
+  have h8 : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic19 (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h12 (fact8 branchAxiom1)
+  exact h8
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h13 : (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h7 : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic0 (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h13 (fact9 branchAxiom1)
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) := TopologyByExample.CombSpace.not_locallyConnectedSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology TopologyByExample.CombSpace) := by
+  have h18 : (DiscreteTopology TopologyByExample.CombSpace) → (LocallyConnectedSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : DiscreteTopology TopologyByExample.CombSpace := h1
+    exact («conditional_rule.discrete-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.CombSpace)
+  have h17 : ¬(DiscreteTopology TopologyByExample.CombSpace) := propLogic0 (DiscreteTopology TopologyByExample.CombSpace) (LocallyConnectedSpace TopologyByExample.CombSpace) h18 (fact12 branchAxiom1)
+  exact h17
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Subsingleton TopologyByExample.CombSpace) := by
+  have h19 : (Subsingleton TopologyByExample.CombSpace) → (DiscreteTopology TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : Subsingleton TopologyByExample.CombSpace := h1
+    exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.CombSpace)
+  have h16 : ¬(Subsingleton TopologyByExample.CombSpace) := propLogic17 (DiscreteTopology TopologyByExample.CombSpace) (Subsingleton TopologyByExample.CombSpace) h19 (fact13 branchAxiom1)
+  exact h16
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable TopologyByExample.CombSpace) := by
+  have h20 : (Countable TopologyByExample.CombSpace) → (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) → (Subsingleton TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : Countable TopologyByExample.CombSpace := h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.countable-arc-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.CombSpace)
+  have h15 : ¬(Countable TopologyByExample.CombSpace) := propLogic13 (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) (Countable TopologyByExample.CombSpace) (Subsingleton TopologyByExample.CombSpace) h20 (fact11 branchAxiom1) (fact14 branchAxiom1)
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h21 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h22 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h23 : ((Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (Countable TopologyByExample.CombSpace)) := by
+    clear * - h21 h22
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h21
+    let : Nonempty TopologyByExample.CombSpace := h22
+    exact («conditional_rule.product-countable» (X := X) (Y := Y) : (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (Countable TopologyByExample.CombSpace))
+  have h14 : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic20 (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (Countable TopologyByExample.CombSpace) (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h23 (fact15 branchAxiom1)
+  exact h14
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h28 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h27 : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h28 (fact0 branchAxiom1)
+  exact h27
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h29 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := X) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h26 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h29 (fact17 branchAxiom1) (fact18 branchAxiom1)
+  exact h26
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := by
+  have h30 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum)
+  have h25 : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := propLogic3 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h30 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact19 branchAxiom1)
+  exact h25
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology TopologyByExample.CombSpace := by
+  have h33 : (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) → (FirstCountableTopology TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.CombSpace)
+  have h32 : FirstCountableTopology TopologyByExample.CombSpace := propLogic6 (FirstCountableTopology TopologyByExample.CombSpace) (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) h33 (fact4 branchAxiom1)
+  exact h32
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum := by
+  have h34 : (CompactSpace TopologyByExample.CombSpace) → (T2Space TopologyByExample.CombSpace) → (FirstCountableTopology TopologyByExample.CombSpace) → (Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2 h3
+    let : CompactSpace TopologyByExample.CombSpace := h1
+    let : T2Space TopologyByExample.CombSpace := h2
+    let : FirstCountableTopology TopologyByExample.CombSpace := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum)
+  have h31 : Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum := propLogic3 (Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum) (CompactSpace TopologyByExample.CombSpace) (FirstCountableTopology TopologyByExample.CombSpace) (T2Space TopologyByExample.CombSpace) h34 (fact1 branchAxiom1) (fact5 branchAxiom1) (fact21 branchAxiom1)
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum := by
+  have h35 : (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum) → (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    exact («conditional_rule.product-cardinality-at-most-c.forward» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum)
+  have h24 : Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum := propLogic18 (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.CombSpace ≤ Cardinal.continuum) (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) h35 (fact20 branchAxiom1) (fact22 branchAxiom1)
+  exact h24
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h38 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := X) (h3 := h3) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h37 : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic4 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h38 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact20 branchAxiom1)
+  exact h37
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace TopologyByExample.CombSpace := by
+  have h42 : (CompactSpace TopologyByExample.CombSpace) → (CountablyCompactSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : CompactSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace TopologyByExample.CombSpace)
+  have h41 : CountablyCompactSpace TopologyByExample.CombSpace := propLogic1 (CompactSpace TopologyByExample.CombSpace) (CountablyCompactSpace TopologyByExample.CombSpace) h42 (fact1 branchAxiom1)
+  exact h41
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace := by
+  have h44 : (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) → (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := X) : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace)
+  have h43 : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace := propLogic1 (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace) h44 (fact4 branchAxiom1)
+  exact h43
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SecondCountableTopology TopologyByExample.CombSpace := by
+  have h45 : (CountablyCompactSpace TopologyByExample.CombSpace) → (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace) → (SecondCountableTopology TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : CountablyCompactSpace TopologyByExample.CombSpace := h1
+    let : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace := h2
+    exact («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := X) : SecondCountableTopology TopologyByExample.CombSpace)
+  have h40 : SecondCountableTopology TopologyByExample.CombSpace := propLogic2 (CountablyCompactSpace TopologyByExample.CombSpace) (SecondCountableTopology TopologyByExample.CombSpace) (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace) h45 (fact25 branchAxiom1) (fact26 branchAxiom1)
+  exact h40
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace := by
+  have h46 : (SecondCountableTopology TopologyByExample.CombSpace) → (TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : SecondCountableTopology TopologyByExample.CombSpace := h1
+    exact («conditional_rule.second-countable-implies-weight-at-most-c» (X := X) : TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace)
+  have h39 : TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace := propLogic1 (SecondCountableTopology TopologyByExample.CombSpace) (TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace) h46 (fact27 branchAxiom1)
+  exact h39
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h47 : (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace) → (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-weight-at-most-c.forward» (X := X) (Y := Y) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h36 : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.WeightAtMostContinuum TopologyByExample.CombSpace) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h47 (fact24 branchAxiom1) (fact28 branchAxiom1)
+  exact h36
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h51 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h50 : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h51 (fact17 branchAxiom1) (fact8 branchAxiom1)
+  exact h50
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h52 : (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := X) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h49 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h52 (fact30 branchAxiom1)
+  exact h49
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h53 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h54 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h55 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace)) := by
+    clear * - h53 h54
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h53
+    let : Nonempty TopologyByExample.CombSpace := h54
+    exact («conditional_rule.product-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace))
+  have h48 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic21 (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h55 (fact31 branchAxiom1)
+  exact h48
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h57 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h58 : (((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) := by
+    clear * - h57
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty TopologyByExample.CombSpace := h57
+    exact («conditional_rule.product-separable-first-factor» (X := X) (Y := Y) : ((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
+  have h56 : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic19 (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h58 (fact7 branchAxiom1)
+  exact h56
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace TopologyByExample.CombSpace := by
+  have h64 : (CompactSpace TopologyByExample.CombSpace) → (SigmaCompactSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : CompactSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.CombSpace)
+  have h63 : SigmaCompactSpace TopologyByExample.CombSpace := propLogic1 (CompactSpace TopologyByExample.CombSpace) (SigmaCompactSpace TopologyByExample.CombSpace) h64 (fact1 branchAxiom1)
+  exact h63
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace TopologyByExample.CombSpace := by
+  have h65 : (SigmaCompactSpace TopologyByExample.CombSpace) → (LindelofSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : SigmaCompactSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.CombSpace)
+  have h62 : LindelofSpace TopologyByExample.CombSpace := propLogic6 (LindelofSpace TopologyByExample.CombSpace) (SigmaCompactSpace TopologyByExample.CombSpace) h65 (fact34 branchAxiom1)
+  exact h62
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h66 : (((LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace TopologyByExample.CombSpace) → (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (LindelofSpace TopologyByExample.CombSpace) → (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    exact («conditional_rule.product-lindelof-compact-factor» (X := X) (Y := Y) : ((LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace TopologyByExample.CombSpace) → (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (LindelofSpace TopologyByExample.CombSpace) → (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))))
+  have h61 : LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic22 (CompactSpace TopologyByExample.CombSpace) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (LindelofSpace TopologyByExample.CombSpace) (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h66 (fact0 branchAxiom1) (fact35 branchAxiom1)
+  exact h61
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace TopologyByExample.CombSpace := by
+  have h69 : (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) → (PerfectlyNormalSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.CombSpace)
+  have h68 : PerfectlyNormalSpace TopologyByExample.CombSpace := propLogic1 (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) (PerfectlyNormalSpace TopologyByExample.CombSpace) h69 (fact4 branchAxiom1)
+  exact h68
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h70 : (((CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace TopologyByExample.CombSpace) → (T2Space TopologyByExample.CombSpace) → (PerfectlyNormalSpace TopologyByExample.CombSpace) → (SecondCountableTopology TopologyByExample.CombSpace) → (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    exact («conditional_rule.product-compact-perfectly-normal-second-countable-second» (X := X) (Y := Y) : ((CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace TopologyByExample.CombSpace) → (T2Space TopologyByExample.CombSpace) → (PerfectlyNormalSpace TopologyByExample.CombSpace) → (SecondCountableTopology TopologyByExample.CombSpace) → (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))))
+  have h67 : PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic23 (CompactSpace TopologyByExample.CombSpace) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (PerfectlyNormalSpace TopologyByExample.CombSpace) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology TopologyByExample.CombSpace) (T2Space TopologyByExample.CombSpace) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h70 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact18 branchAxiom1) (fact1 branchAxiom1) (fact5 branchAxiom1) (fact37 branchAxiom1) (fact27 branchAxiom1)
+  exact h67
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h71 : (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1 h2
+    let : LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    let : PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h2
+    exact («conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := X) : HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h60 : HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic7 (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (LindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h71 (fact36 branchAxiom1) (fact38 branchAxiom1)
+  exact h60
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact40 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h72 : (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h59 : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h72 (fact39 branchAxiom1)
+  exact h59
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h74 : (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology TopologyByExample.CombSpace) → (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : FirstCountableTopology TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-first-countable» (X := X) (Y := Y) : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h73 : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (FirstCountableTopology TopologyByExample.CombSpace) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h74 (fact19 branchAxiom1) (fact21 branchAxiom1)
+  exact h73
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h76 : (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h75 : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic1 (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h76 (fact41 branchAxiom1)
+  exact h75
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h78 : (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h77 : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic1 (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h78 (fact42 branchAxiom1)
+  exact h77
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h80 : (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h79 : TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic6 (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h80 (fact43 branchAxiom1)
+  exact h79
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h82 : (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.frechet-urysohn-implies-radial» (X := X) : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h81 : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic1 (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h82 (fact42 branchAxiom1)
+  exact h81
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder := by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h85 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+      first
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h84 : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic8 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h85 (fact46 branchAxiom1) (fact17 branchAxiom1)
+    exact h84
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace TopologyByExample.CombSpace := by
+  have h89 : (FirstCountableTopology TopologyByExample.CombSpace) → (FrechetUrysohnSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : FirstCountableTopology TopologyByExample.CombSpace := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace TopologyByExample.CombSpace)
+  have h88 : FrechetUrysohnSpace TopologyByExample.CombSpace := propLogic1 (FirstCountableTopology TopologyByExample.CombSpace) (FrechetUrysohnSpace TopologyByExample.CombSpace) h89 (fact21 branchAxiom1)
+  exact h88
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace TopologyByExample.CombSpace := by
+  have h90 : (FrechetUrysohnSpace TopologyByExample.CombSpace) → (SequentialSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : FrechetUrysohnSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace TopologyByExample.CombSpace)
+  have h87 : SequentialSpace TopologyByExample.CombSpace := propLogic1 (FrechetUrysohnSpace TopologyByExample.CombSpace) (SequentialSpace TopologyByExample.CombSpace) h90 (fact48 branchAxiom1)
+  exact h87
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace TopologyByExample.CombSpace := by
+  have h91 : (SequentialSpace TopologyByExample.CombSpace) → (CountablyCompactSpace TopologyByExample.CombSpace) → (SeqCompactSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : SequentialSpace TopologyByExample.CombSpace := h1
+    let : CountablyCompactSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := X) : SeqCompactSpace TopologyByExample.CombSpace)
+  have h86 : SeqCompactSpace TopologyByExample.CombSpace := propLogic8 (CountablyCompactSpace TopologyByExample.CombSpace) (SequentialSpace TopologyByExample.CombSpace) (SeqCompactSpace TopologyByExample.CombSpace) h91 (fact49 branchAxiom1) (fact25 branchAxiom1)
+  exact h86
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact51 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h92 : (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SeqCompactSpace TopologyByExample.CombSpace) → (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : SeqCompactSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-sequentially-compact» (X := X) (Y := Y) : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h83 : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SeqCompactSpace TopologyByExample.CombSpace) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h92 (fact47 branchAxiom1) (fact50 branchAxiom1)
+  exact h83
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T1Space TopologyByExample.CombSpace := by
+  have h96 : (T2Space TopologyByExample.CombSpace) → (T1Space TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : T2Space TopologyByExample.CombSpace := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.CombSpace)
+  have h95 : T1Space TopologyByExample.CombSpace := propLogic6 (T1Space TopologyByExample.CombSpace) (T2Space TopologyByExample.CombSpace) h96 (fact5 branchAxiom1)
+  exact h95
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) := by
+  have h98 : (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) → (FrechetUrysohnSpace TopologyByExample.CombSpace) → (DiscreteTopology TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace := h1
+    let : FrechetUrysohnSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.CombSpace)
+  have h97 : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) := propLogic24 (DiscreteTopology TopologyByExample.CombSpace) (FrechetUrysohnSpace TopologyByExample.CombSpace) (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) h98 (fact48 branchAxiom1) (fact13 branchAxiom1)
+  exact h97
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace := by
+  have h99 : (T1Space TopologyByExample.CombSpace) → (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace)) → (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : T1Space TopologyByExample.CombSpace := h1
+    exact («conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := X) (h2 := h2) : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace)
+  have h94 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace := propLogic25 (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace) (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CombSpace) (T1Space TopologyByExample.CombSpace) h99 (fact52 branchAxiom1) (fact53 branchAxiom1)
+  exact h94
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact55 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h100 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h101 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h102 : (((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace))) := by
+    clear * - h100 h101
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h100
+    let : Nonempty TopologyByExample.CombSpace := h101
+    exact («conditional_rule.product-has-nontrivial-convergent-sequence» (X := X) (Y := Y) : ((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace)))
+  have h93 : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic26 (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CombSpace) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h102 (fact54 branchAxiom1)
+  exact h93
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact56 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h104 : (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (¬(SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1 h2
+    let : TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    let : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h2
+    exact («conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := X) : ¬(SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))))
+  have h103 : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic27 (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h104 (fact6 branchAxiom1) (fact51 branchAxiom1)
+  exact h103
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h109 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h108 : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h109 (fact0 branchAxiom1)
+  exact h108
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h110 : (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h107 : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h110 (fact3 branchAxiom1) (fact57 branchAxiom1)
+  exact h107
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace TopologyByExample.CombSpace := by
+  have h112 : (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) → (RegularSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.CombSpace)
+  have h111 : RegularSpace TopologyByExample.CombSpace := propLogic1 (TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace) (RegularSpace TopologyByExample.CombSpace) h112 (fact4 branchAxiom1)
+  exact h111
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact60 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h113 : (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace TopologyByExample.CombSpace) → (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-regular.forward» (X := X) (Y := Y) : RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h106 : RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (RegularSpace TopologyByExample.CombSpace) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h113 (fact58 branchAxiom1) (fact59 branchAxiom1)
+  exact h106
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact61 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h114 : (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1 h2
+    let : HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    let : RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h2
+    exact («conditional_rule.hereditarily-lindelof-regular-implies-hereditarily-paracompact» (X := X) : TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h105 : TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic2 (HereditarilyLindelofSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h114 (fact39 branchAxiom1) (fact60 branchAxiom1)
+  exact h105
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact62 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h116 : (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h115 : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic6 (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h116 (fact38 branchAxiom1)
+  exact h115
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact63 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h118 : (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1
+    let : TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    exact («conditional_rule.hereditarily-separable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h117 : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic0 (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h118 (fact33 branchAxiom1)
+  exact h117
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact64 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CombSpace) := by
+  have h121 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) → (TopologyByExample.ScatteredSpace TopologyByExample.CombSpace) → (Subsingleton TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := h1
+    let : TopologyByExample.ScatteredSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.arc-connected-scattered-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.CombSpace)
+  have h120 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CombSpace) := propLogic28 (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) (TopologyByExample.ScatteredSpace TopologyByExample.CombSpace) (Subsingleton TopologyByExample.CombSpace) h121 (fact11 branchAxiom1) (fact14 branchAxiom1)
+  exact h120
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact65 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h122 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h123 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h124 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CombSpace)) := by
+    clear * - h122 h123
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h122
+    let : Nonempty TopologyByExample.CombSpace := h123
+    exact («conditional_rule.product-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.CombSpace))
+  have h119 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic20 (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.ScatteredSpace TopologyByExample.CombSpace) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h124 (fact64 branchAxiom1)
+  exact h119
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact66 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace := by
+  have h129 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace)
+  have h128 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace := propLogic1 (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace) h129 (fact11 branchAxiom1)
+  exact h128
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact67 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace TopologyByExample.CombSpace := by
+  have h130 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace) → (PreconnectedSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.CombSpace)
+  have h127 : PreconnectedSpace TopologyByExample.CombSpace := propLogic6 (PreconnectedSpace TopologyByExample.CombSpace) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace) h130 (fact66 branchAxiom1)
+  exact h127
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact68 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyPathConnectedSpace TopologyByExample.CombSpace) := by
+  have h133 : (LocallyPathConnectedSpace TopologyByExample.CombSpace) → (LocallyConnectedSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : LocallyPathConnectedSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.locally-path-connected-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.CombSpace)
+  have h132 : ¬(LocallyPathConnectedSpace TopologyByExample.CombSpace) := propLogic17 (LocallyConnectedSpace TopologyByExample.CombSpace) (LocallyPathConnectedSpace TopologyByExample.CombSpace) h133 (fact12 branchAxiom1)
+  exact h132
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact69 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology TopologyByExample.CombSpace) := by
+  have h134 : (IndiscreteTopology TopologyByExample.CombSpace) → (LocallyPathConnectedSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : IndiscreteTopology TopologyByExample.CombSpace := h1
+    exact («conditional_rule.indiscrete-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace TopologyByExample.CombSpace)
+  have h131 : ¬(IndiscreteTopology TopologyByExample.CombSpace) := propLogic0 (IndiscreteTopology TopologyByExample.CombSpace) (LocallyPathConnectedSpace TopologyByExample.CombSpace) h134 (fact68 branchAxiom1)
+  exact h131
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact70 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace TopologyByExample.CombSpace) := by
+  have h135 : (PreconnectedSpace TopologyByExample.CombSpace) → (ZeroDimensionalSpace TopologyByExample.CombSpace) → (IndiscreteTopology TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.CombSpace := h1
+    let : ZeroDimensionalSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.CombSpace)
+  have h126 : ¬(ZeroDimensionalSpace TopologyByExample.CombSpace) := propLogic5 (PreconnectedSpace TopologyByExample.CombSpace) (IndiscreteTopology TopologyByExample.CombSpace) (ZeroDimensionalSpace TopologyByExample.CombSpace) h135 (fact67 branchAxiom1) (fact69 branchAxiom1)
+  exact h126
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact71 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h136 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h137 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h138 : ((ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.CombSpace)) := by
+    clear * - h136 h137
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h136
+    let : Nonempty TopologyByExample.CombSpace := h137
+    exact («conditional_rule.product-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.CombSpace))
+  have h125 : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic20 (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (ZeroDimensionalSpace TopologyByExample.CombSpace) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h138 (fact70 branchAxiom1)
+  exact h125
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h143 : (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.indiscrete-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h142 : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h143 (fact8 branchAxiom1)
+  exact h142
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h144 : (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.hyperconnected-regular-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h141 : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic12 (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h144 (fact58 branchAxiom1) (fact73 branchAxiom1)
+  exact h141
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h145 : (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h140 : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic13 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h145 (fact72 branchAxiom1) (fact74 branchAxiom1)
+  exact h140
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact76 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h146 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h147 : (((ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) := by
+    clear * - h146
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty TopologyByExample.CombSpace := h146
+    exact («conditional_rule.product-extremally-disconnected-first-factor» (X := X) (Y := Y) : ((ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
+  have h139 : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic19 (ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h147 (fact75 branchAxiom1)
+  exact h139
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact77 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h152 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.compact-hausdorff-implies-realcompact» (X := X) : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h151 : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h152 (fact0 branchAxiom1) (fact3 branchAxiom1)
+  exact h151
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact78 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h153 : (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.realcompact-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h150 : CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.RealcompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h153 (fact77 branchAxiom1)
+  exact h150
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact79 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace TopologyByExample.CombSpace := by
+  have h156 : (CompactSpace TopologyByExample.CombSpace) → (WeaklyLocallyCompactSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1
+    let : CompactSpace TopologyByExample.CombSpace := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.CombSpace)
+  have h155 : WeaklyLocallyCompactSpace TopologyByExample.CombSpace := propLogic1 (CompactSpace TopologyByExample.CombSpace) (WeaklyLocallyCompactSpace TopologyByExample.CombSpace) h156 (fact1 branchAxiom1)
+  exact h155
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace TopologyByExample.CombSpace := by
+  have h157 : (RegularSpace TopologyByExample.CombSpace) → (WeaklyLocallyCompactSpace TopologyByExample.CombSpace) → (CompletelyRegularSpace TopologyByExample.CombSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : RegularSpace TopologyByExample.CombSpace := h1
+    let : WeaklyLocallyCompactSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.CombSpace)
+  have h154 : CompletelyRegularSpace TopologyByExample.CombSpace := propLogic7 (CompletelyRegularSpace TopologyByExample.CombSpace) (RegularSpace TopologyByExample.CombSpace) (WeaklyLocallyCompactSpace TopologyByExample.CombSpace) h157 (fact59 branchAxiom1) (fact79 branchAxiom1)
+  exact h154
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h158 : (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyRegularSpace TopologyByExample.CombSpace) → (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : CompletelyRegularSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-completely-regular.forward» (X := X) (Y := Y) : CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h149 : CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (CompletelyRegularSpace TopologyByExample.CombSpace) (CompletelyRegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h158 (fact78 branchAxiom1) (fact80 branchAxiom1)
+  exact h149
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h159 : (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1 h2 h3
+    let : TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h1
+    let : CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h2
+    let : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h3
+    exact («conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := X) : ¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))))
+  have h148 : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic29 (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h159 (fact81 branchAxiom1) (fact6 branchAxiom1) (fact55 branchAxiom1)
+  exact h148
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := by
+  have h162 : (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace TopologyByExample.CombSpace) → (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    intro h1 h2
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace TopologyByExample.CombSpace := h2
+    exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h161 : PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := propLogic18 (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (PreconnectedSpace TopologyByExample.CombSpace) (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h162 (fact72 branchAxiom1) (fact67 branchAxiom1)
+  exact h161
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h164 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h165 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h166 : ((LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (LocallyConnectedSpace TopologyByExample.CombSpace)) := by
+    clear * - h164 h165
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h164
+    let : Nonempty TopologyByExample.CombSpace := h165
+    exact («conditional_rule.product-locally-connected» (X := X) (Y := Y) : (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (LocallyConnectedSpace TopologyByExample.CombSpace))
+  have h163 : ¬(LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic20 (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (LocallyConnectedSpace TopologyByExample.CombSpace) (LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h166 (fact12 branchAxiom1)
+  exact h163
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) _ o.toPreorder) := by
+  have h167 : (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) _ o.toPreorder) → (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) → (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)
+    intro h1 h2
+    let : PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) := h2
+    first
+    | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+    | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))
+  have h160 : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) _ o.toPreorder) := propLogic13 (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) _ o.toPreorder) (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) h167 (fact83 branchAxiom1) (fact84 branchAxiom1)
+  exact h160
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h170 : (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.dyadic-first-countable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h169 : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic15 (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h170 (fact19 branchAxiom1) (fact31 branchAxiom1)
+  exact h169
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact87 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h171 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h172 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h173 : ((TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.CombSpace)) := by
+    clear * - h171 h172
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h171
+    let : Nonempty TopologyByExample.CombSpace := h172
+    exact («conditional_rule.product-dyadic» (X := X) (Y := Y) : (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.CombSpace))
+  have h168 : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic21 (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.DyadicSpace TopologyByExample.CombSpace) (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h173 (fact86 branchAxiom1)
+  exact h168
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact88 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h177 : (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    first
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := h3) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h176 : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic16 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h177 (fact72 branchAxiom1) (fact46 branchAxiom1) (fact7 branchAxiom1)
+  exact h176
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact89 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h178 : (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.eberlein-compact-implies-corson-compact» (X := X) : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h175 : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic17 (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h178 (fact88 branchAxiom1)
+  exact h175
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact90 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h179 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h180 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h181 : ((TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.CombSpace)) := by
+    clear * - h179 h180
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h179
+    let : Nonempty TopologyByExample.CombSpace := h180
+    exact («conditional_rule.product-eberlein-compact» (X := X) (Y := Y) : (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.CombSpace))
+  have h174 : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic21 (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.EberleinCompactSpace TopologyByExample.CombSpace) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h181 (fact89 branchAxiom1)
+  exact h174
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact91 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := by
+  have h183 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h184 : Nonempty TopologyByExample.CombSpace := inferInstance
+  have h185 : ((TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.CombSpace)) := by
+    clear * - h183 h184
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.CombSpace
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h183
+    let : Nonempty TopologyByExample.CombSpace := h184
+    exact («conditional_rule.product-corson-compact» (X := X) (Y := Y) : (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.CombSpace))
+  have h182 : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) := propLogic21 (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) (TopologyByExample.CorsonCompactSpace TopologyByExample.CombSpace) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h185 (fact88 branchAxiom1)
+  exact h182
+end conditionalProof1
+open conditionalProof1 in
+theorem conditionalWitness1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace)))) ∧ (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (TopologyByExample.CombSpace))) :=
+  ⟨(fact2 branchAxiom1), (fact6 branchAxiom1), (fact10 branchAxiom1), (fact16 branchAxiom1), (fact23 branchAxiom1), (fact29 branchAxiom1), (fact32 branchAxiom1), (fact33 branchAxiom1), (fact40 branchAxiom1), (fact41 branchAxiom1), (fact42 branchAxiom1), (fact43 branchAxiom1), (fact44 branchAxiom1), (fact45 branchAxiom1), (fact51 branchAxiom1), (fact55 branchAxiom1), (fact56 branchAxiom1), (fact38 branchAxiom1), (fact61 branchAxiom1), (fact62 branchAxiom1), (fact63 branchAxiom1), (fact65 branchAxiom1), (fact71 branchAxiom1), (fact76 branchAxiom1), (fact82 branchAxiom1), (fact85 branchAxiom1), (fact87 branchAxiom1), (fact90 branchAxiom1), (fact91 branchAxiom1), (fact83 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness1
+
+namespace conditionalProof2
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace TopologyByExample.ContinuumCube := TopologyByExample.ContinuumCube.compactSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h2 : ((CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-compact» (X := X) (Y := Y) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompactSpace TopologyByExample.ContinuumCube))
+  have h1 : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic30 (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (CompactSpace TopologyByExample.ContinuumCube) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h2 (fact0 branchAxiom1) (fact1 branchAxiom1)
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space TopologyByExample.ContinuumCube := TopologyByExample.ContinuumCube.t2Space
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h4 : ((T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space TopologyByExample.ContinuumCube))
+  have h3 : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic30 (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (T2Space TopologyByExample.ContinuumCube) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h4 (fact3 branchAxiom1) (fact4 branchAxiom1)
+  exact h3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by exact TopologyByExample.SuslinProductCone.interval_not_separable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h8 : (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h7 : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h8 (fact6 branchAxiom1)
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h9 : ((SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SecondCountableTopology TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-second-countable» (X := X) (Y := Y) : (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SecondCountableTopology TopologyByExample.ContinuumCube))
+  have h6 : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (SecondCountableTopology TopologyByExample.ContinuumCube) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h9 (fact7 branchAxiom1)
+  exact h6
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h10 : (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)
+    intro h1
+    let : Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+  have h5 : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic0 (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) h10 (fact8 branchAxiom1)
+  exact h5
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h13 : ((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-separable» (X := X) (Y := Y) : (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube))
+  have h12 : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h13 (fact6 branchAxiom1)
+  exact h12
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h14 : (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)
+    intro h1
+    let : Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := h1
+    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+  have h11 : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic0 (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) h14 (fact10 branchAxiom1)
+  exact h11
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube := TopologyByExample.CompactHausdorff.continuumCube_containsBetaNat
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) := by
+  have h17 : (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) → (¬(Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := X) : ¬(Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum))
+  have h16 : ¬(Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) := propLogic31 (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) h17 (fact12 branchAxiom1)
+  exact h16
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum) := by
+  have h18 : ((Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum) ↔ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-cardinality-at-most-c» (X := X) (Y := Y) : (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum) ↔ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum))
+  have h15 : ¬(Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum) := propLogic20 (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) h18 (fact13 branchAxiom1)
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h24 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h23 : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h24 (fact0 branchAxiom1)
+  exact h23
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h25 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := X) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h22 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h25 (fact15 branchAxiom1) (fact16 branchAxiom1)
+  exact h22
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := by
+  have h26 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum)
+  have h21 : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := propLogic3 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h26 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact17 branchAxiom1)
+  exact h21
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h27 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := X) (h3 := h3) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h20 : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic4 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h27 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact18 branchAxiom1)
+  exact h20
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube := TopologyByExample.ContinuumCube.separableSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube := by
+  have h31 : (CompactSpace TopologyByExample.ContinuumCube) → (WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : CompactSpace TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube)
+  have h30 : WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube := propLogic1 (CompactSpace TopologyByExample.ContinuumCube) (WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube) h31 (fact1 branchAxiom1)
+  exact h30
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace TopologyByExample.ContinuumCube := by
+  have h32 : (T2Space TopologyByExample.ContinuumCube) → (WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube) → (RegularSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1 h2
+    let : T2Space TopologyByExample.ContinuumCube := h1
+    let : WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace TopologyByExample.ContinuumCube)
+  have h29 : RegularSpace TopologyByExample.ContinuumCube := propLogic7 (RegularSpace TopologyByExample.ContinuumCube) (T2Space TopologyByExample.ContinuumCube) (WeaklyLocallyCompactSpace TopologyByExample.ContinuumCube) h32 (fact4 branchAxiom1) (fact21 branchAxiom1)
+  exact h29
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube := by
+  have h33 : (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube) → (RegularSpace TopologyByExample.ContinuumCube) → (TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1 h2
+    let : TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube := h1
+    let : RegularSpace TopologyByExample.ContinuumCube := h2
+    exact («conditional_rule.separable-regular-implies-weight-at-most-c» (X := X) : TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube)
+  have h28 : TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube := propLogic8 (RegularSpace TopologyByExample.ContinuumCube) (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube) (TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube) h33 (fact20 branchAxiom1) (fact22 branchAxiom1)
+  exact h28
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h34 : ((TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-weight-at-most-c» (X := X) (Y := Y) : (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube))
+  have h19 : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic30 (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumCube) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h34 (fact19 branchAxiom1) (fact23 branchAxiom1)
+  exact h19
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h38 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h37 : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h38 (fact15 branchAxiom1) (fact7 branchAxiom1)
+  exact h37
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h39 : (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := X) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h36 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h39 (fact25 branchAxiom1)
+  exact h36
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h40 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.ContinuumCube))
+  have h35 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologicalSpace.MetrizableSpace TopologyByExample.ContinuumCube) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h40 (fact26 branchAxiom1)
+  exact h35
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h46 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h45 : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h46 (fact0 branchAxiom1)
+  exact h45
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h47 : (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h44 : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h47 (fact28 branchAxiom1)
+  exact h44
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h48 : (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := X) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h43 : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h48 (fact29 branchAxiom1) (fact16 branchAxiom1)
+  exact h43
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h49 : (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h42 : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h49 (fact30 branchAxiom1)
+  exact h42
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h51 : (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube) → (∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.separable-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h50 : ∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube) h51 (fact20 branchAxiom1)
+  exact h50
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h52 : ((∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-countable-chain-condition» (X := X) (Y := Y) : (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
+  have h41 : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic30 (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (∀ S : Set (Set TopologyByExample.ContinuumCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) h52 (fact31 branchAxiom1) (fact32 branchAxiom1)
+  exact h41
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(FirstCountableTopology TopologyByExample.ContinuumCube) := by
+  have h55 : (CompactSpace TopologyByExample.ContinuumCube) → (T2Space TopologyByExample.ContinuumCube) → (FirstCountableTopology TopologyByExample.ContinuumCube) → (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1 h2 h3
+    let : CompactSpace TopologyByExample.ContinuumCube := h1
+    let : T2Space TopologyByExample.ContinuumCube := h2
+    let : FirstCountableTopology TopologyByExample.ContinuumCube := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum)
+  have h54 : ¬(FirstCountableTopology TopologyByExample.ContinuumCube) := propLogic32 (Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) (CompactSpace TopologyByExample.ContinuumCube) (FirstCountableTopology TopologyByExample.ContinuumCube) (T2Space TopologyByExample.ContinuumCube) h55 (fact1 branchAxiom1) (fact4 branchAxiom1) (fact13 branchAxiom1)
+  exact h54
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h56 : ((FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FirstCountableTopology TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-first-countable» (X := X) (Y := Y) : (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FirstCountableTopology TopologyByExample.ContinuumCube))
+  have h53 : ¬(FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (FirstCountableTopology TopologyByExample.ContinuumCube) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h56 (fact34 branchAxiom1)
+  exact h53
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SeqCompactSpace TopologyByExample.ContinuumCube) := TopologyByExample.ContinuumCube.not_seqCompactSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.RadialSpace TopologyByExample.ContinuumCube) := by
+  have h60 : (TopologyByExample.RadialSpace TopologyByExample.ContinuumCube) → (CompactSpace TopologyByExample.ContinuumCube) → (T2Space TopologyByExample.ContinuumCube) → (SeqCompactSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1 h2 h3
+    let : TopologyByExample.RadialSpace TopologyByExample.ContinuumCube := h1
+    let : CompactSpace TopologyByExample.ContinuumCube := h2
+    let : T2Space TopologyByExample.ContinuumCube := h3
+    exact («conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := X) : SeqCompactSpace TopologyByExample.ContinuumCube)
+  have h59 : ¬(TopologyByExample.RadialSpace TopologyByExample.ContinuumCube) := propLogic33 (CompactSpace TopologyByExample.ContinuumCube) (TopologyByExample.RadialSpace TopologyByExample.ContinuumCube) (SeqCompactSpace TopologyByExample.ContinuumCube) (T2Space TopologyByExample.ContinuumCube) h60 (fact1 branchAxiom1) (fact4 branchAxiom1) (fact36 branchAxiom1)
+  exact h59
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h61 : ((TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-radial» (X := X) (Y := Y) : (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace TopologyByExample.ContinuumCube))
+  have h58 : ¬(TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.RadialSpace TopologyByExample.ContinuumCube) (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h61 (fact37 branchAxiom1)
+  exact h58
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h62 : (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)
+    intro h1
+    let : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := h1
+    exact («conditional_rule.frechet-urysohn-implies-radial» (X := X) : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+  have h57 : ¬(FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic0 (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) h62 (fact38 branchAxiom1)
+  exact h57
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact40 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace TopologyByExample.ContinuumCube := by
+  have h66 : (CompactSpace TopologyByExample.ContinuumCube) → (CountablyCompactSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : CompactSpace TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace TopologyByExample.ContinuumCube)
+  have h65 : CountablyCompactSpace TopologyByExample.ContinuumCube := propLogic1 (CompactSpace TopologyByExample.ContinuumCube) (CountablyCompactSpace TopologyByExample.ContinuumCube) h66 (fact1 branchAxiom1)
+  exact h65
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h67 : ((CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CountablyCompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-countably-compact» (X := X) (Y := Y) : (CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CountablyCompactSpace TopologyByExample.ContinuumCube))
+  have h64 : CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic30 (CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (CountablyCompactSpace TopologyByExample.ContinuumCube) (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h67 (fact15 branchAxiom1) (fact40 branchAxiom1)
+  exact h64
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h69 : ((SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-sequentially-compact» (X := X) (Y := Y) : (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace TopologyByExample.ContinuumCube))
+  have h68 : ¬(SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (SeqCompactSpace TopologyByExample.ContinuumCube) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h69 (fact36 branchAxiom1)
+  exact h68
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h70 : (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)
+    intro h1 h2
+    let : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := h1
+    let : CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := h2
+    exact («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := X) : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+  have h63 : ¬(SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic13 (CountablyCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) h70 (fact41 branchAxiom1) (fact42 branchAxiom1)
+  exact h63
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube) := by
+  have h73 : (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) → (¬(TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := X) : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube))
+  have h72 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube) := propLogic34 (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) (TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube) h73 (fact12 branchAxiom1)
+  exact h72
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h74 : ((TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube))
+  have h71 : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumCube) (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h74 (fact44 branchAxiom1)
+  exact h71
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder := by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h78 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+      first
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h77 : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic8 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h78 (fact46 branchAxiom1) (fact15 branchAxiom1)
+    exact h77
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h80 : (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h79 : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h80 (fact7 branchAxiom1)
+  exact h79
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h81 : (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := X) (h2 := h2) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h76 : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic9 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h81 (fact47 branchAxiom1) (fact48 branchAxiom1)
+  exact h76
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h82 : (((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ContinuumCube) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := X) (Y := Y) : ((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ContinuumCube) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ContinuumCube)))
+  have h75 : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic35 (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ContinuumCube) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h82 (fact49 branchAxiom1)
+  exact h75
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact51 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := by
+  have h84 : (((TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-contains-beta-nat» (X := X) (Y := Y) : ((TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube)))
+  have h83 : TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) := propLogic26 (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h84 (fact12 branchAxiom1)
+  exact h83
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompletelyNormalSpace TopologyByExample.ContinuumCube) := TopologyByExample.ContinuumCube.not_completelyNormalSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PerfectlyNormalSpace TopologyByExample.ContinuumCube) := by
+  have h87 : (PerfectlyNormalSpace TopologyByExample.ContinuumCube) → (CompletelyNormalSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.ContinuumCube := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.ContinuumCube)
+  have h86 : ¬(PerfectlyNormalSpace TopologyByExample.ContinuumCube) := propLogic17 (CompletelyNormalSpace TopologyByExample.ContinuumCube) (PerfectlyNormalSpace TopologyByExample.ContinuumCube) h87 (fact52 branchAxiom1)
+  exact h86
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h88 : ((PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.ContinuumCube))
+  have h85 : ¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (PerfectlyNormalSpace TopologyByExample.ContinuumCube) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h88 (fact53 branchAxiom1)
+  exact h85
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact55 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube) := by
+  have h91 : (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube) → (T2Space TopologyByExample.ContinuumCube) → (CompletelyNormalSpace TopologyByExample.ContinuumCube) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ContinuumCube
+    intro h1 h2
+    let : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube := h1
+    let : T2Space TopologyByExample.ContinuumCube := h2
+    exact («conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.ContinuumCube)
+  have h90 : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube) := propLogic36 (CompletelyNormalSpace TopologyByExample.ContinuumCube) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube) (T2Space TopologyByExample.ContinuumCube) h91 (fact4 branchAxiom1) (fact52 branchAxiom1)
+  exact h90
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact56 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h92 : ((TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-hereditarily-paracompact» (X := X) (Y := Y) : (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube))
+  have h89 : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ContinuumCube) (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h92 (fact55 branchAxiom1)
+  exact h89
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h94 : ((CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.ContinuumCube))
+  have h93 : ¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic20 (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (CompletelyNormalSpace TopologyByExample.ContinuumCube) (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h94 (fact52 branchAxiom1)
+  exact h93
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h97 : (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-separable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h96 : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h97 (fact6 branchAxiom1)
+  exact h96
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h98 : ((TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-hereditarily-separable» (X := X) (Y := Y) : (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.ContinuumCube))
+  have h95 : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.HereditarilySeparableSpace TopologyByExample.ContinuumCube) (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h98 (fact58 branchAxiom1)
+  exact h95
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact60 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h102 : (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h101 : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h102 (fact6 branchAxiom1)
+  exact h101
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact61 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h103 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h4
+    exact («conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := X) : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h100 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic11 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h103 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact17 branchAxiom1) (fact60 branchAxiom1)
+  exact h100
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact62 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h104 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.ContinuumCube))
+  have h99 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.ScatteredSpace TopologyByExample.ContinuumCube) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h104 (fact61 branchAxiom1)
+  exact h99
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact63 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact64 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h108 : (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.indiscrete-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h107 : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h108 (fact7 branchAxiom1)
+  exact h107
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact65 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h109 : (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h106 : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h109 (fact63 branchAxiom1) (fact64 branchAxiom1)
+  exact h106
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact66 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h110 : ((ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.ContinuumCube))
+  have h105 : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (ZeroDimensionalSpace TopologyByExample.ContinuumCube) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h110 (fact65 branchAxiom1)
+  exact h105
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact67 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h116 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h115 : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h116 (fact0 branchAxiom1)
+  exact h115
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact68 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h117 : (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h114 : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h117 (fact3 branchAxiom1) (fact67 branchAxiom1)
+  exact h114
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact69 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h118 : (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.hyperconnected-regular-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h113 : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic12 (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h118 (fact68 branchAxiom1) (fact64 branchAxiom1)
+  exact h113
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact70 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h119 : (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h112 : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic13 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h119 (fact63 branchAxiom1) (fact69 branchAxiom1)
+  exact h112
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact71 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h120 : ((ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ExtremallyDisconnected TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-extremally-disconnected» (X := X) (Y := Y) : (ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ExtremallyDisconnected TopologyByExample.ContinuumCube))
+  have h111 : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (ExtremallyDisconnected TopologyByExample.ContinuumCube) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h120 (fact70 branchAxiom1)
+  exact h111
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h125 : (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h124 : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h125 (fact16 branchAxiom1)
+  exact h124
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h126 : (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := X) : ¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  have h123 : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic10 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h126 (fact72 branchAxiom1)
+  exact h123
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h127 : (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h122 : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic14 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h127 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact48 branchAxiom1) (fact73 branchAxiom1)
+  exact h122
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h128 : ((TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.FSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-f-space» (X := X) (Y := Y) : (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.FSpace TopologyByExample.ContinuumCube))
+  have h121 : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.FSpace TopologyByExample.ContinuumCube) (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h128 (fact74 branchAxiom1)
+  exact h121
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact76 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder) := by
+  have h130 : (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder) → (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)
+    intro h1
+    first
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))
+  have h129 : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder) := propLogic17 (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder) h130 (fact57 branchAxiom1)
+  exact h129
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact77 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h133 : (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.dyadic-first-countable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h132 : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic15 (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h133 (fact17 branchAxiom1) (fact26 branchAxiom1)
+  exact h132
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact78 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h134 : ((TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-dyadic» (X := X) (Y := Y) : (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.ContinuumCube))
+  have h131 : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.DyadicSpace TopologyByExample.ContinuumCube) (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h134 (fact77 branchAxiom1)
+  exact h131
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact79 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h138 : (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    first
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := h3) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h137 : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic16 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h138 (fact63 branchAxiom1) (fact46 branchAxiom1) (fact6 branchAxiom1)
+  exact h137
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h139 : (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.eberlein-compact-implies-corson-compact» (X := X) : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h136 : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic17 (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h139 (fact79 branchAxiom1)
+  exact h136
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h140 : ((TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-eberlein-compact» (X := X) (Y := Y) : (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.ContinuumCube))
+  have h135 : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.EberleinCompactSpace TopologyByExample.ContinuumCube) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h140 (fact80 branchAxiom1)
+  exact h135
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h142 : ((TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.ContinuumCube)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    exact («conditional_rule.sum-corson-compact» (X := X) (Y := Y) : (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.ContinuumCube))
+  have h141 : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic21 (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) (TopologyByExample.CorsonCompactSpace TopologyByExample.ContinuumCube) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h142 (fact79 branchAxiom1)
+  exact h141
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := by
+  have h144 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h145 : Nonempty TopologyByExample.ContinuumCube := inferInstance
+  have h146 : (((PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → False)) := by
+    clear * - h144 h145
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.ContinuumCube
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h144
+    let : Nonempty TopologyByExample.ContinuumCube := h145
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) → False))
+  have h143 : ¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) := propLogic37 (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) h146
+  exact h143
+end conditionalProof2
+open conditionalProof2 in
+theorem conditionalWitness2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum)) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) :=
+  ⟨(fact2 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact11 branchAxiom1), (fact14 branchAxiom1), (fact24 branchAxiom1), (fact27 branchAxiom1), (fact10 branchAxiom1), (fact33 branchAxiom1), (fact35 branchAxiom1), (fact39 branchAxiom1), (fact43 branchAxiom1), (fact45 branchAxiom1), (fact38 branchAxiom1), (fact42 branchAxiom1), (fact50 branchAxiom1), (fact51 branchAxiom1), (fact54 branchAxiom1), (fact56 branchAxiom1), (fact57 branchAxiom1), (fact59 branchAxiom1), (fact62 branchAxiom1), (fact66 branchAxiom1), (fact71 branchAxiom1), (fact75 branchAxiom1), (fact76 branchAxiom1), (fact78 branchAxiom1), (fact81 branchAxiom1), (fact82 branchAxiom1), (fact83 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness2
+
+namespace conditionalProof3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace TopologyByExample.Helly.Space := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h2 : ((CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompactSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-compact» (X := X) (Y := Y) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompactSpace TopologyByExample.Helly.Space))
+  have h1 : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (CompactSpace TopologyByExample.Helly.Space) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h2 (fact0 branchAxiom1) (fact1 branchAxiom1)
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space TopologyByExample.Helly.Space := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h4 : ((T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-t2» (X := X) (Y := Y) : (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space TopologyByExample.Helly.Space))
+  have h3 : T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (T2Space TopologyByExample.Helly.Space) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h4 (fact3 branchAxiom1) (fact4 branchAxiom1)
+  exact h3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by exact TopologyByExample.SuslinProductCone.interval_not_separable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h8 : (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h7 : ¬(SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h8 (fact6 branchAxiom1)
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h9 : ((SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SecondCountableTopology TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-second-countable» (X := X) (Y := Y) : (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SecondCountableTopology TopologyByExample.Helly.Space))
+  have h6 : ¬(SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (SecondCountableTopology TopologyByExample.Helly.Space) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h9 (fact7 branchAxiom1)
+  exact h6
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h10 : (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)
+    intro h1
+    let : Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+  have h5 : ¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic0 (Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (SecondCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) h10 (fact8 branchAxiom1)
+  exact h5
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h13 : ((TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-separable» (X := X) (Y := Y) : (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space))
+  have h12 : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h13 (fact6 branchAxiom1)
+  exact h12
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h14 : (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)
+    intro h1
+    let : Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := h1
+    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+  have h11 : ¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic0 (Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) h14 (fact10 branchAxiom1)
+  exact h11
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h19 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h18 : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h19 (fact0 branchAxiom1)
+  exact h18
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h20 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := X) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h17 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic2 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h20 (fact12 branchAxiom1) (fact13 branchAxiom1)
+  exact h17
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := by
+  have h21 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := X) : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum)
+  have h16 : Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum := propLogic3 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h21 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact14 branchAxiom1)
+  exact h16
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk TopologyByExample.Helly.Space = Cardinal.continuum := TopologyByExample.Helly.cardinalityContinuum
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum := by
+  have h23 : (Cardinal.mk TopologyByExample.Helly.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum)
+  have h22 : Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.Helly.Space = Cardinal.continuum) h23 (fact16 branchAxiom1)
+  exact h22
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum := by
+  have h24 : ((Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ↔ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-cardinality-at-most-c» (X := X) (Y := Y) : (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ↔ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum))
+  have h15 : Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum := propLogic30 (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) h24 (fact15 branchAxiom1) (fact17 branchAxiom1)
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h27 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := X) (h3 := h3) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h26 : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic4 (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h27 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1)
+  exact h26
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space := by
+  have h29 : (CompactSpace TopologyByExample.Helly.Space) → (T2Space TopologyByExample.Helly.Space) → (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1 h2 h3
+    let : CompactSpace TopologyByExample.Helly.Space := h1
+    let : T2Space TopologyByExample.Helly.Space := h2
+    exact («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := X) (h3 := h3) : TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space)
+  have h28 : TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space := propLogic4 (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) (CompactSpace TopologyByExample.Helly.Space) (T2Space TopologyByExample.Helly.Space) (TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space) h29 (fact1 branchAxiom1) (fact4 branchAxiom1) (fact17 branchAxiom1)
+  exact h28
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h30 : ((TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-weight-at-most-c» (X := X) (Y := Y) : (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space))
+  have h25 : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.WeightAtMostContinuum TopologyByExample.Helly.Space) (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h30 (fact19 branchAxiom1) (fact20 branchAxiom1)
+  exact h25
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h34 : (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h33 : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h34 (fact12 branchAxiom1) (fact7 branchAxiom1)
+  exact h33
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h35 : (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := X) : TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h32 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h35 (fact22 branchAxiom1)
+  exact h32
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h36 : ((TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-metrizable» (X := X) (Y := Y) : (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.Helly.Space))
+  have h31 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologicalSpace.MetrizableSpace TopologyByExample.Helly.Space) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h36 (fact23 branchAxiom1)
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h42 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h41 : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h42 (fact0 branchAxiom1)
+  exact h41
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h43 : (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h40 : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SigmaCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h43 (fact25 branchAxiom1)
+  exact h40
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h44 : (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := X) : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h39 : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (LindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h44 (fact26 branchAxiom1) (fact13 branchAxiom1)
+  exact h39
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h45 : (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h38 : ∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (HereditarilyLindelofSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h45 (fact27 branchAxiom1)
+  exact h38
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h47 : (TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space) → (∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.separable-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h46 : ∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic6 (∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space) h47 (fact29 branchAxiom1)
+  exact h46
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have h48 : ((∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-countable-chain-condition» (X := X) (Y := Y) : (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
+  have h37 : ∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic30 (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (∀ S : Set (Set TopologyByExample.Helly.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) h48 (fact28 branchAxiom1) (fact30 branchAxiom1)
+  exact h37
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology TopologyByExample.Helly.Space := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h50 : ((FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FirstCountableTopology TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-first-countable» (X := X) (Y := Y) : (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FirstCountableTopology TopologyByExample.Helly.Space))
+  have h49 : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (FirstCountableTopology TopologyByExample.Helly.Space) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h50 (fact14 branchAxiom1) (fact32 branchAxiom1)
+  exact h49
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h52 : (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)
+    intro h1
+    let : FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+  have h51 : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic1 (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) h52 (fact33 branchAxiom1)
+  exact h51
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h54 : (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)
+    intro h1
+    let : FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+  have h53 : SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic1 (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) h54 (fact34 branchAxiom1)
+  exact h53
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h59 : (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h58 : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h59 (fact14 branchAxiom1)
+  exact h58
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h60 : (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h57 : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h60 (fact36 branchAxiom1)
+  exact h57
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact38 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h61 : (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h56 : TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h61 (fact37 branchAxiom1)
+  exact h56
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact39 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FrechetUrysohnSpace TopologyByExample.Helly.Space := by
+  have h65 : (FirstCountableTopology TopologyByExample.Helly.Space) → (FrechetUrysohnSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : FirstCountableTopology TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace TopologyByExample.Helly.Space)
+  have h64 : FrechetUrysohnSpace TopologyByExample.Helly.Space := propLogic1 (FirstCountableTopology TopologyByExample.Helly.Space) (FrechetUrysohnSpace TopologyByExample.Helly.Space) h65 (fact32 branchAxiom1)
+  exact h64
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact40 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SequentialSpace TopologyByExample.Helly.Space := by
+  have h66 : (FrechetUrysohnSpace TopologyByExample.Helly.Space) → (SequentialSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : FrechetUrysohnSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace TopologyByExample.Helly.Space)
+  have h63 : SequentialSpace TopologyByExample.Helly.Space := propLogic1 (FrechetUrysohnSpace TopologyByExample.Helly.Space) (SequentialSpace TopologyByExample.Helly.Space) h66 (fact39 branchAxiom1)
+  exact h63
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space := by
+  have h67 : (SequentialSpace TopologyByExample.Helly.Space) → (TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : SequentialSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space)
+  have h62 : TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space := propLogic6 (TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space) (SequentialSpace TopologyByExample.Helly.Space) h67 (fact40 branchAxiom1)
+  exact h62
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h68 : ((TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space))
+  have h55 : TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.CountablyTightSpace TopologyByExample.Helly.Space) (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h68 (fact38 branchAxiom1) (fact41 branchAxiom1)
+  exact h55
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder := by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h71 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h70 : TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h71 (fact43 branchAxiom1)
+    exact h70
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RadialSpace TopologyByExample.Helly.Space := by
+  have h73 : (FrechetUrysohnSpace TopologyByExample.Helly.Space) → (TopologyByExample.RadialSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : FrechetUrysohnSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.frechet-urysohn-implies-radial» (X := X) : TopologyByExample.RadialSpace TopologyByExample.Helly.Space)
+  have h72 : TopologyByExample.RadialSpace TopologyByExample.Helly.Space := propLogic1 (FrechetUrysohnSpace TopologyByExample.Helly.Space) (TopologyByExample.RadialSpace TopologyByExample.Helly.Space) h73 (fact39 branchAxiom1)
+  exact h72
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h74 : ((TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-radial» (X := X) (Y := Y) : (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace TopologyByExample.Helly.Space))
+  have h69 : TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.RadialSpace TopologyByExample.Helly.Space) (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h74 (fact44 branchAxiom1) (fact45 branchAxiom1)
+  exact h69
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h77 : (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+      first
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h76 : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic8 (CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h77 (fact43 branchAxiom1) (fact12 branchAxiom1)
+    exact h76
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace TopologyByExample.Helly.Space := by
+  have h80 : (CompactSpace TopologyByExample.Helly.Space) → (CountablyCompactSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : CompactSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace TopologyByExample.Helly.Space)
+  have h79 : CountablyCompactSpace TopologyByExample.Helly.Space := propLogic1 (CompactSpace TopologyByExample.Helly.Space) (CountablyCompactSpace TopologyByExample.Helly.Space) h80 (fact1 branchAxiom1)
+  exact h79
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact49 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace TopologyByExample.Helly.Space := by
+  have h81 : (SequentialSpace TopologyByExample.Helly.Space) → (CountablyCompactSpace TopologyByExample.Helly.Space) → (SeqCompactSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1 h2
+    let : SequentialSpace TopologyByExample.Helly.Space := h1
+    let : CountablyCompactSpace TopologyByExample.Helly.Space := h2
+    exact («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := X) : SeqCompactSpace TopologyByExample.Helly.Space)
+  have h78 : SeqCompactSpace TopologyByExample.Helly.Space := propLogic8 (CountablyCompactSpace TopologyByExample.Helly.Space) (SequentialSpace TopologyByExample.Helly.Space) (SeqCompactSpace TopologyByExample.Helly.Space) h81 (fact40 branchAxiom1) (fact48 branchAxiom1)
+  exact h78
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact50 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h82 : ((SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-sequentially-compact» (X := X) (Y := Y) : (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace TopologyByExample.Helly.Space))
+  have h75 : SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic30 (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (SeqCompactSpace TopologyByExample.Helly.Space) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h82 (fact47 branchAxiom1) (fact49 branchAxiom1)
+  exact h75
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact51 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h86 : (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.finite-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h85 : ¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h86 (fact7 branchAxiom1)
+  exact h85
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h87 : (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := X) (h2 := h2) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h84 : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic9 (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h87 (fact47 branchAxiom1) (fact51 branchAxiom1)
+  exact h84
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := by
+  have h88 : (((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Helly.Space) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := X) (Y := Y) : ((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Helly.Space) → (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Helly.Space)))
+  have h83 : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) := propLogic35 (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Helly.Space) (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h88 (fact52 branchAxiom1)
+  exact h83
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h92 : (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h91 : CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic6 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h92 (fact13 branchAxiom1)
+  exact h91
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact55 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h93 : (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := X) : ¬(CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  have h90 : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic10 (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h93 (fact54 branchAxiom1)
+  exact h90
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact56 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) := by
+  have h95 : (TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) → (¬(Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := X) : ¬(Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum))
+  have h94 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) := propLogic10 (Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum) (TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) h95 (fact17 branchAxiom1)
+  exact h94
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h96 : (((TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-contains-beta-nat» (X := X) (Y := Y) : ((TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) → (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ ((TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∨ (TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space)))
+  have h89 : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic38 (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.ContainsBetaNat TopologyByExample.Helly.Space) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h96 (fact55 branchAxiom1) (fact56 branchAxiom1)
+  exact h89
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompletelyNormalSpace TopologyByExample.Helly.Space) := TopologyByExample.Helly.not_completelyNormalSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PerfectlyNormalSpace TopologyByExample.Helly.Space) := by
+  have h99 : (PerfectlyNormalSpace TopologyByExample.Helly.Space) → (CompletelyNormalSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.Helly.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.Helly.Space)
+  have h98 : ¬(PerfectlyNormalSpace TopologyByExample.Helly.Space) := propLogic17 (CompletelyNormalSpace TopologyByExample.Helly.Space) (PerfectlyNormalSpace TopologyByExample.Helly.Space) h99 (fact58 branchAxiom1)
+  exact h98
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact60 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h100 : ((PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-perfectly-normal» (X := X) (Y := Y) : (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (PerfectlyNormalSpace TopologyByExample.Helly.Space))
+  have h97 : ¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic20 (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (PerfectlyNormalSpace TopologyByExample.Helly.Space) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h100 (fact59 branchAxiom1)
+  exact h97
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact61 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space) := by
+  have h103 : (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space) → (T2Space TopologyByExample.Helly.Space) → (CompletelyNormalSpace TopologyByExample.Helly.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Helly.Space
+    intro h1 h2
+    let : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space := h1
+    let : T2Space TopologyByExample.Helly.Space := h2
+    exact («conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.Helly.Space)
+  have h102 : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space) := propLogic36 (CompletelyNormalSpace TopologyByExample.Helly.Space) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space) (T2Space TopologyByExample.Helly.Space) h103 (fact4 branchAxiom1) (fact58 branchAxiom1)
+  exact h102
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact62 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h104 : ((TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-hereditarily-paracompact» (X := X) (Y := Y) : (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space))
+  have h101 : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic20 (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Helly.Space) (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h104 (fact61 branchAxiom1)
+  exact h101
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact63 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h106 : ((CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-completely-normal» (X := X) (Y := Y) : (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace TopologyByExample.Helly.Space))
+  have h105 : ¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic20 (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (CompletelyNormalSpace TopologyByExample.Helly.Space) (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h106 (fact58 branchAxiom1)
+  exact h105
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact64 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h109 : (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.hereditarily-separable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h108 : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h109 (fact6 branchAxiom1)
+  exact h108
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact65 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h110 : ((TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-hereditarily-separable» (X := X) (Y := Y) : (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.Helly.Space))
+  have h107 : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.HereditarilySeparableSpace TopologyByExample.Helly.Space) (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h110 (fact64 branchAxiom1)
+  exact h107
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact66 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h114 : (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h113 : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h114 (fact6 branchAxiom1)
+  exact h113
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact67 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h115 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h4
+    exact («conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := X) : Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h112 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic11 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h115 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact14 branchAxiom1) (fact66 branchAxiom1)
+  exact h112
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact68 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h116 : ((TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-scattered» (X := X) (Y := Y) : (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.Helly.Space))
+  have h111 : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.ScatteredSpace TopologyByExample.Helly.Space) (TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h116 (fact67 branchAxiom1)
+  exact h111
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact69 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact70 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h120 : (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.indiscrete-implies-second-countable» (X := X) : SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h119 : ¬(IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic0 (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (SecondCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h120 (fact7 branchAxiom1)
+  exact h119
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact71 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h121 : (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h118 : ¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic5 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h121 (fact69 branchAxiom1) (fact70 branchAxiom1)
+  exact h118
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h122 : ((ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-zero-dimensional» (X := X) (Y := Y) : (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ZeroDimensionalSpace TopologyByExample.Helly.Space))
+  have h117 : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (ZeroDimensionalSpace TopologyByExample.Helly.Space) (ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h122 (fact71 branchAxiom1)
+  exact h117
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h128 : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h127 : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic1 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h128 (fact0 branchAxiom1)
+  exact h127
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  have h129 : (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h126 : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic7 (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h129 (fact3 branchAxiom1) (fact73 branchAxiom1)
+  exact h126
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h130 : (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.hyperconnected-regular-implies-indiscrete» (X := X) : IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h125 : ¬(PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic12 (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (IndiscreteTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (RegularSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h130 (fact74 branchAxiom1) (fact70 branchAxiom1)
+  exact h125
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact76 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h131 : (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h124 : ¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic13 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (PreirreducibleSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h131 (fact69 branchAxiom1) (fact75 branchAxiom1)
+  exact h124
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact77 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h132 : ((ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ExtremallyDisconnected TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-extremally-disconnected» (X := X) (Y := Y) : (ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (ExtremallyDisconnected TopologyByExample.Helly.Space))
+  have h123 : ¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (ExtremallyDisconnected TopologyByExample.Helly.Space) (ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h132 (fact76 branchAxiom1)
+  exact h123
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact78 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h135 : (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) → (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3 h4
+    let : TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    let : T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h3
+    exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h134 : ¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic14 (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h135 (fact0 branchAxiom1) (fact3 branchAxiom1) (fact51 branchAxiom1) (fact55 branchAxiom1)
+  exact h134
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact79 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h136 : ((TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.FSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-f-space» (X := X) (Y := Y) : (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.FSpace TopologyByExample.Helly.Space))
+  have h133 : ¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.FSpace TopologyByExample.Helly.Space) (TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h136 (fact78 branchAxiom1)
+  exact h133
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder) := by
+  have h138 : (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder) → (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+    clear * -
+    let X : Type _ := (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)
+    intro h1
+    first
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))
+  have h137 : ¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder) := propLogic17 (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder) h138 (fact63 branchAxiom1)
+  exact h137
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h141 : (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2
+    let : TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    exact («conditional_rule.dyadic-first-countable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h140 : ¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic15 (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h141 (fact14 branchAxiom1) (fact23 branchAxiom1)
+  exact h140
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h142 : ((TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-dyadic» (X := X) (Y := Y) : (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.DyadicSpace TopologyByExample.Helly.Space))
+  have h139 : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.DyadicSpace TopologyByExample.Helly.Space) (TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h142 (fact81 branchAxiom1)
+  exact h139
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h146 : (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1 h2 h3
+    let : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    let : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h2
+    first
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := h3) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    | exact («conditional_rule.corson-compact-connected-linearly-orderable-implies-separable» (X := X) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h145 : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic16 (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h146 (fact69 branchAxiom1) (fact43 branchAxiom1) (fact6 branchAxiom1)
+  exact h145
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+  have h147 : (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    intro h1
+    let : TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+    exact («conditional_rule.eberlein-compact-implies-corson-compact» (X := X) : TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+  have h144 : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := propLogic17 (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h147 (fact83 branchAxiom1)
+  exact h144
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h148 : ((TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-eberlein-compact» (X := X) (Y := Y) : (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.Helly.Space))
+  have h143 : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.EberleinCompactSpace TopologyByExample.Helly.Space) (TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h148 (fact84 branchAxiom1)
+  exact h143
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h150 : ((TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.Helly.Space)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    exact («conditional_rule.sum-corson-compact» (X := X) (Y := Y) : (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ↔ (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.Helly.Space))
+  have h149 : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic21 (TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) (TopologyByExample.CorsonCompactSpace TopologyByExample.Helly.Space) (TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) h150 (fact83 branchAxiom1)
+  exact h149
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact87 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := by
+  have h152 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := inferInstance
+  have h153 : Nonempty TopologyByExample.Helly.Space := inferInstance
+  have h154 : (((PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → False)) := by
+    clear * - h152 h153
+    let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+    let Y : Type _ := TopologyByExample.Helly.Space
+    let : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h152
+    let : Nonempty TopologyByExample.Helly.Space := h153
+    exact («conditional_rule.sum-not-connected» (X := X) (Y := Y) : ((PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) → False))
+  have h151 : ¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) := propLogic37 (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) h154
+  exact h151
+end conditionalProof3
+open conditionalProof3 in
+theorem conditionalWitness3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) :=
+  ⟨(fact2 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact11 branchAxiom1), (fact18 branchAxiom1), (fact21 branchAxiom1), (fact24 branchAxiom1), (fact10 branchAxiom1), (fact31 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact35 branchAxiom1), (fact42 branchAxiom1), (fact46 branchAxiom1), (fact50 branchAxiom1), (fact53 branchAxiom1), (fact57 branchAxiom1), (fact60 branchAxiom1), (fact62 branchAxiom1), (fact63 branchAxiom1), (fact65 branchAxiom1), (fact68 branchAxiom1), (fact72 branchAxiom1), (fact77 branchAxiom1), (fact79 branchAxiom1), (fact80 branchAxiom1), (fact82 branchAxiom1), (fact85 branchAxiom1), (fact86 branchAxiom1), (fact87 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness3
+
 end «sparse.compact-hausdorff»
 
 /-! ## Slice `compactness`: Compactness and its variants -/

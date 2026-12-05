@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.FranklinCompact.sequentialSpace
+---
+Let $S \subseteq X$ be sequentially closed. Every point of $\Psi(\mathcal{A})$ has a countable neighbourhood base, so $S \cap \Psi(\mathcal{A})$ is closed in $\Psi(\mathcal{A})$. It remains to show that if $\infty \notin S$, then $S$ is compact in $\Psi(\mathcal{A})$ (hence closed in $X$). First, $S \cap \mathcal{A}$ must be finite: otherwise any sequence of distinct points in $S \cap \mathcal{A}$ converges to $\infty$ (since every compact subset of $\Psi(\mathcal{A})$ meets $\mathcal{A}$ in a finite set), forcing $\infty \in S$. Second, $S \cap \mathbb{N}$ is covered up to a finite set by finitely many members of $\mathcal{A}$: if $S \cap \mathbb{N}$ met the complement of $\bigcup_{A \in S \cap \mathcal{A}} A$ in an infinite set $I$, maximality of $\mathcal{A}$ would give some $B \in \mathcal{A}$ with $B \cap I$ infinite, so a sequence in $B \cap I \subseteq S$ would converge to $B \in \mathcal{A} \setminus S$, contradicting sequential closedness of $S$. Thus $S$ is contained in a finite union of compact basic neighbourhoods together with finitely many points of $\mathbb{N}$, so $S$ is compact and closed in $X$. $\blacksquare$
