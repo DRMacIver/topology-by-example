@@ -340,7 +340,7 @@ def render_topology(c, d):
                 )
                 + "]"
             )
-            s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X]{amb_binders} : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'h_amb_{k}')}\n"
+            s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] (h_amb : {_expr(c, ap, 'X')}) : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], 'h_amb')}\n"
             continue
         if origin.startswith("condition:"):
             _, cid, p = origin.split(":")
@@ -418,7 +418,11 @@ def render_topology(c, d):
                 f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
                 f"{lower or '(Nat.zero_le _)'})"
             )
-            call_args = f"X{amb_args}" if d["origins"][lo].startswith("ambient:") else "X"
+            if d["origins"][lo].startswith("ambient:"):
+                ap = d["origins"][lo].split(":", 1)[1]
+                call_args = f"X h_amb_{amb_index[ap]}"
+            else:
+                call_args = "X"
             return (
                 f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
                 f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} {call_args})"

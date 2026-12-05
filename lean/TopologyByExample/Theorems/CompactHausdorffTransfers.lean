@@ -579,8 +579,7 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
 /-! ### Disjoint-sum (`X ⊕ Y`) transfer theorems -/
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- `#(X ⊕ Y) ≤ 𝔠 ↔ #X ≤ 𝔠 ∧ #Y ≤ 𝔠`. -/
-theorem cardinalityAtMostContinuum_sum_iff :
+private theorem cardinalityAtMostContinuum_sum_iff_sameUniv :
     #(X ⊕ Y) ≤ 𝔠 ↔ #X ≤ 𝔠 ∧ #Y ≤ 𝔠 := by
   rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
   constructor
@@ -590,8 +589,7 @@ theorem cardinalityAtMostContinuum_sum_iff :
     exact (add_le_add hX hY).trans (by
       rw [Cardinal.add_eq_self (le_of_lt Cardinal.aleph0_lt_continuum)])
 
-/-- Weight at most `𝔠` is preserved and reflected by disjoint sums. -/
-theorem weightAtMostContinuum_sum_iff :
+private theorem weightAtMostContinuum_sum_iff_sameUniv :
     WeightAtMostContinuum (X ⊕ Y) ↔ WeightAtMostContinuum X ∧ WeightAtMostContinuum Y := by
   constructor
   · intro ⟨⟨B, hBbas, hBcard⟩⟩
@@ -623,8 +621,7 @@ theorem weightAtMostContinuum_sum_iff :
         _ ≤ 𝔠 + 𝔠 := add_le_add hBXc hBYc
         _ = 𝔠 := Cardinal.add_eq_self (le_of_lt Cardinal.aleph0_lt_continuum)
 
-/-- Countable tightness is preserved and reflected by disjoint sums. -/
-theorem countablyTightSpace_sum_iff :
+private theorem countablyTightSpace_sum_iff_sameUniv :
     CountablyTightSpace (X ⊕ Y) ↔ CountablyTightSpace X ∧ CountablyTightSpace Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
   have hinr := (IsEmbedding.inr (X := X) (Y := Y)).isInducing
@@ -693,8 +690,7 @@ theorem countablyTightSpace_sum_iff :
       rw [hinr.closure_eq_preimage_closure_image] at hyC
       exact hyC
 
-/-- Radiality is preserved and reflected by disjoint sums. -/
-theorem radialSpace_sum_iff :
+private theorem radialSpace_sum_iff_sameUniv :
     RadialSpace (X ⊕ Y) ↔ RadialSpace X ∧ RadialSpace Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
   have hinr := (IsEmbedding.inr (X := X) (Y := Y)).isInducing
@@ -757,8 +753,7 @@ theorem radialSpace_sum_iff :
       exact exists_wellOrdered_subset_of_net (I := S) (f := fun s : S ↦ Sum.inr s.val)
         (fun s ↦ hSsub s.property) (continuous_inr.continuousAt.tendsto.comp hStend)
 
-/-- A disjoint sum has a nontrivial convergent sequence iff at least one summand does. -/
-theorem hasNontrivialConvergentSequence_sum_iff :
+private theorem hasNontrivialConvergentSequence_sum_iff_sameUniv :
     HasNontrivialConvergentSequence (X ⊕ Y) ↔
       HasNontrivialConvergentSequence X ∨ HasNontrivialConvergentSequence Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
@@ -808,8 +803,7 @@ private theorem isEmbedding_ultrafilter_map {q : ℕ → ℕ} (hq : Injective q)
     simpa only [Ultrafilter.map_map, hr.comp_eq_id, Ultrafilter.map_id] using h1
   exact (hcont.isClosedEmbedding hinj).isEmbedding
 
-/-- A disjoint sum contains a copy of `βℕ` iff at least one summand does. -/
-theorem containsBetaNat_sum_iff :
+private theorem containsBetaNat_sum_iff_sameUniv :
     ContainsBetaNat (X ⊕ Y) ↔ ContainsBetaNat X ∨ ContainsBetaNat Y := by
   constructor
   · intro ⟨⟨e, he⟩⟩
@@ -972,8 +966,7 @@ private def subtypeInrImageHomeomorph (T : Set Y) :
     ext ⟨zval, b, hb, rfl⟩
     simp only [mem_preimage, mem_image, Sum.inr.injEq, exists_eq_right]
 
-/-- Hereditary paracompactness is preserved and reflected by disjoint sums. -/
-theorem hereditarilyParacompactSpace_sum_iff :
+private theorem hereditarilyParacompactSpace_sum_iff_sameUniv :
     HereditarilyParacompactSpace (X ⊕ Y) ↔
       HereditarilyParacompactSpace X ∧ HereditarilyParacompactSpace Y := by
   constructor
@@ -991,8 +984,7 @@ theorem hereditarilyParacompactSpace_sum_iff :
       paracompactSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
     exact (Homeomorph.paracompactSpace_iff (subtypeSumHomeomorph S)).2 inferInstance
 
-/-- Hereditary separability is preserved and reflected by disjoint sums. -/
-theorem hereditarilySeparableSpace_sum_iff :
+private theorem hereditarilySeparableSpace_sum_iff_sameUniv :
     HereditarilySeparableSpace (X ⊕ Y) ↔
       HereditarilySeparableSpace X ∧ HereditarilySeparableSpace Y := by
   constructor
@@ -1010,8 +1002,7 @@ theorem hereditarilySeparableSpace_sum_iff :
       separableSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
     exact (Homeomorph.separableSpace_iff (subtypeSumHomeomorph S)).2 inferInstance
 
-/-- Being an F-space is preserved and reflected by disjoint sums. -/
-theorem fSpace_sum_iff :
+private theorem fSpace_sum_iff_sameUniv :
     FSpace (X ⊕ Y) ↔ FSpace X ∧ FSpace Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
   have hinr := (IsEmbedding.inr (X := X) (Y := Y)).isInducing
@@ -1107,8 +1098,7 @@ theorem fSpace_sum_iff :
         exact ⟨b, hbV, hzg⟩
       exact (disjoint_left.1 (hY fy gy hdy)) hy1 hy2
 
-/-- Dyadicity is preserved and reflected by disjoint sums. -/
-theorem dyadicSpace_sum_iff :
+private theorem dyadicSpace_sum_iff_sameUniv :
     DyadicSpace (X ⊕ Y) ↔ DyadicSpace X ∧ DyadicSpace Y := by
   classical
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
@@ -1255,8 +1245,7 @@ theorem dyadicSpace_sum_iff :
             simp [f, f2]
         exact Or.inr ⟨Option (ιX ⊕ ιY), f, hf_cont, hf_surj⟩
 
-/-- Eberlein compactness is preserved and reflected by disjoint sums. -/
-theorem eberleinCompactSpace_sum_iff :
+private theorem eberleinCompactSpace_sum_iff_sameUniv :
     EberleinCompactSpace (X ⊕ Y) ↔ EberleinCompactSpace X ∧ EberleinCompactSpace Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
   have hinr := (IsEmbedding.inr (X := X) (Y := Y)).isInducing
@@ -1334,8 +1323,7 @@ theorem eberleinCompactSpace_sum_iff :
     exact ⟨⟨inferInstance, inferInstance, Option (ΓX ⊕ ΓY), e,
       (he_cont.isClosedEmbedding he_inj).isEmbedding, hc0⟩⟩
 
-/-- Corson compactness is preserved and reflected by disjoint sums. -/
-theorem corsonCompactSpace_sum_iff :
+private theorem corsonCompactSpace_sum_iff_sameUniv :
     CorsonCompactSpace (X ⊕ Y) ↔ CorsonCompactSpace X ∧ CorsonCompactSpace Y := by
   have hinl := (IsEmbedding.inl (X := X) (Y := Y)).isInducing
   have hinr := (IsEmbedding.inr (X := X) (Y := Y)).isInducing
@@ -1406,18 +1394,16 @@ theorem corsonCompactSpace_sum_iff :
 /-! ### Product (`X × Y`) transfer theorems -/
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- The product of two spaces of cardinality at most `𝔠` has cardinality at most `𝔠`. -/
-theorem cardinalityAtMostContinuum_prod (hX : #X ≤ 𝔠) (hY : #Y ≤ 𝔠) :
+private theorem cardinalityAtMostContinuum_prod_sameUniv (hX : #X ≤ 𝔠) (hY : #Y ≤ 𝔠) :
     #(X × Y) ≤ 𝔠 := by
   rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
   exact (mul_le_mul' hX hY).trans (by
     rw [Cardinal.mul_eq_self (le_of_lt Cardinal.aleph0_lt_continuum)])
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- For nonempty spaces, `#(X × Y) ≤ 𝔠 ↔ #X ≤ 𝔠 ∧ #Y ≤ 𝔠`. -/
-theorem cardinalityAtMostContinuum_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem cardinalityAtMostContinuum_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     #(X × Y) ≤ 𝔠 ↔ #X ≤ 𝔠 ∧ #Y ≤ 𝔠 := by
-  refine ⟨fun h ↦ ?_, fun ⟨hX, hY⟩ ↦ cardinalityAtMostContinuum_prod hX hY⟩
+  refine ⟨fun h ↦ ?_, fun ⟨hX, hY⟩ ↦ cardinalityAtMostContinuum_prod_sameUniv hX hY⟩
   obtain ⟨x₀⟩ := ‹Nonempty X›
   obtain ⟨y₀⟩ := ‹Nonempty Y›
   exact ⟨(Cardinal.mk_le_of_injective (f := fun x : X ↦ (x, y₀)) fun _ _ h ↦
@@ -1425,8 +1411,8 @@ theorem cardinalityAtMostContinuum_prod_iff [Nonempty X] [Nonempty Y] :
     (Cardinal.mk_le_of_injective (f := fun y : Y ↦ (x₀, y)) fun _ _ h ↦
       (Prod.mk.inj h).2).trans h⟩
 
-/-- The product of two spaces of weight at most `𝔠` has weight at most `𝔠`. -/
-theorem weightAtMostContinuum_prod [WeightAtMostContinuum X] [WeightAtMostContinuum Y] :
+private theorem weightAtMostContinuum_prod_sameUniv [WeightAtMostContinuum X]
+    [WeightAtMostContinuum Y] :
     WeightAtMostContinuum (X × Y) := by
   obtain ⟨BX, hBX, hBXc⟩ := WeightAtMostContinuum.out (X := X)
   obtain ⟨BY, hBY, hBYc⟩ := WeightAtMostContinuum.out (X := Y)
@@ -1444,11 +1430,9 @@ theorem weightAtMostContinuum_prod [WeightAtMostContinuum X] [WeightAtMostContin
     _ ≤ 𝔠 * 𝔠 := mul_le_mul' hBXc hBYc
     _ = 𝔠 := Cardinal.mul_eq_self (le_of_lt Cardinal.aleph0_lt_continuum)
 
-/-- For nonempty spaces, `WeightAtMostContinuum (X × Y) ↔ WeightAtMostContinuum X ∧
-WeightAtMostContinuum Y`. -/
-theorem weightAtMostContinuum_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem weightAtMostContinuum_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     WeightAtMostContinuum (X × Y) ↔ WeightAtMostContinuum X ∧ WeightAtMostContinuum Y := by
-  refine ⟨fun ⟨⟨B, hB, hBc⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ weightAtMostContinuum_prod⟩
+  refine ⟨fun ⟨⟨B, hB, hBc⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ weightAtMostContinuum_prod_sameUniv⟩
   obtain ⟨x₀⟩ := ‹Nonempty X›
   obtain ⟨y₀⟩ := ‹Nonempty Y›
   have h1 : IsEmbedding (fun x : X ↦ (x, y₀)) := isEmbedding_prodMkLeft y₀
@@ -1460,8 +1444,8 @@ theorem weightAtMostContinuum_prod_iff [Nonempty X] [Nonempty Y] :
       isTopologicalBasis_preimage_inducing h2.isInducing hB,
       Cardinal.mk_image_le.trans hBc⟩⟩⟩
 
-/-- The product of two dyadic spaces is dyadic. -/
-theorem dyadicSpace_prod [DyadicSpace X] [DyadicSpace Y] : DyadicSpace (X × Y) := by
+private theorem dyadicSpace_prod_sameUniv [DyadicSpace X] [DyadicSpace Y] :
+    DyadicSpace (X × Y) := by
   obtain ⟨hCX, hT2X, hDX⟩ := DyadicSpace.out (X := X)
   obtain ⟨hCY, hT2Y, hDY⟩ := DyadicSpace.out (X := Y)
   have : CompactSpace X := hCX
@@ -1484,10 +1468,9 @@ theorem dyadicSpace_prod [DyadicSpace X] [DyadicSpace Y] : DyadicSpace (X × Y) 
         exact ⟨Sum.elim u v, rfl⟩
       exact Or.inr ⟨ιX ⊕ ιY, f, hf_cont, hf_surj⟩
 
-/-- For nonempty spaces, `DyadicSpace (X × Y) ↔ DyadicSpace X ∧ DyadicSpace Y`. -/
-theorem dyadicSpace_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem dyadicSpace_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     DyadicSpace (X × Y) ↔ DyadicSpace X ∧ DyadicSpace Y := by
-  refine ⟨fun ⟨⟨hComp, hT2, hdyad⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ dyadicSpace_prod⟩
+  refine ⟨fun ⟨⟨hComp, hT2, hdyad⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ dyadicSpace_prod_sameUniv⟩
   have : CompactSpace (X × Y) := hComp
   have : T2Space (X × Y) := hT2
   obtain ⟨x₀⟩ := ‹Nonempty X›
@@ -1509,8 +1492,8 @@ theorem dyadicSpace_prod_iff [Nonempty X] [Nonempty Y] :
       ⟨⟨hCY, hT2Y, Or.inr ⟨ι, Prod.snd ∘ f, continuous_snd.comp hf_cont,
         Prod.snd_surjective.comp hf_surj⟩⟩⟩⟩
 
-/-- The product of two Eberlein compacta is Eberlein compact. -/
-theorem eberleinCompactSpace_prod [EberleinCompactSpace X] [EberleinCompactSpace Y] :
+private theorem eberleinCompactSpace_prod_sameUniv [EberleinCompactSpace X]
+    [EberleinCompactSpace Y] :
     EberleinCompactSpace (X × Y) := by
   obtain ⟨hCX, hT2X, ΓX, eX, heX, hc0X⟩ := EberleinCompactSpace.out (X := X)
   obtain ⟨hCY, hT2Y, ΓY, eY, heY, hc0Y⟩ := EberleinCompactSpace.out (X := Y)
@@ -1537,11 +1520,10 @@ theorem eberleinCompactSpace_prod [EberleinCompactSpace X] [EberleinCompactSpace
   exact ⟨⟨inferInstance, inferInstance, ΓX ⊕ ΓY, e,
     (he_cont.isClosedEmbedding he_inj).isEmbedding, hc0⟩⟩
 
-/-- For nonempty spaces, `EberleinCompactSpace (X × Y) ↔ EberleinCompactSpace X ∧
-EberleinCompactSpace Y`. -/
-theorem eberleinCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem eberleinCompactSpace_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     EberleinCompactSpace (X × Y) ↔ EberleinCompactSpace X ∧ EberleinCompactSpace Y := by
-  refine ⟨fun ⟨⟨hComp, hT2, Γ, e, he, hc0⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ eberleinCompactSpace_prod⟩
+  refine ⟨fun ⟨⟨hComp, hT2, Γ, e, he, hc0⟩⟩ ↦ ?_,
+    fun ⟨_, _⟩ ↦ eberleinCompactSpace_prod_sameUniv⟩
   have : CompactSpace (X × Y) := hComp
   have : T2Space (X × Y) := hT2
   obtain ⟨x₀⟩ := ‹Nonempty X›
@@ -1559,8 +1541,7 @@ theorem eberleinCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
   exact ⟨⟨⟨hCX, h1.t2Space, Γ, e ∘ fun x ↦ (x, y₀), he.comp h1, fun x ε hε ↦ hc0 (x, y₀) ε hε⟩⟩,
     ⟨⟨hCY, h2.t2Space, Γ, e ∘ fun y ↦ (x₀, y), he.comp h2, fun y ε hε ↦ hc0 (x₀, y) ε hε⟩⟩⟩
 
-/-- The product of two Corson compacta is Corson compact. -/
-theorem corsonCompactSpace_prod [CorsonCompactSpace X] [CorsonCompactSpace Y] :
+private theorem corsonCompactSpace_prod_sameUniv [CorsonCompactSpace X] [CorsonCompactSpace Y] :
     CorsonCompactSpace (X × Y) := by
   obtain ⟨hCX, hT2X, ΓX, eX, heX, hsuppX⟩ := CorsonCompactSpace.out (X := X)
   obtain ⟨hCY, hT2Y, ΓY, eY, heY, hsuppY⟩ := CorsonCompactSpace.out (X := Y)
@@ -1587,11 +1568,9 @@ theorem corsonCompactSpace_prod [CorsonCompactSpace X] [CorsonCompactSpace Y] :
   exact ⟨⟨inferInstance, inferInstance, ΓX ⊕ ΓY, e,
     (he_cont.isClosedEmbedding he_inj).isEmbedding, hsupp⟩⟩
 
-/-- For nonempty spaces, `CorsonCompactSpace (X × Y) ↔ CorsonCompactSpace X ∧
-CorsonCompactSpace Y`. -/
-theorem corsonCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem corsonCompactSpace_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     CorsonCompactSpace (X × Y) ↔ CorsonCompactSpace X ∧ CorsonCompactSpace Y := by
-  refine ⟨fun ⟨⟨hComp, hT2, Γ, e, he, hsupp⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ corsonCompactSpace_prod⟩
+  refine ⟨fun ⟨⟨hComp, hT2, Γ, e, he, hsupp⟩⟩ ↦ ?_, fun ⟨_, _⟩ ↦ corsonCompactSpace_prod_sameUniv⟩
   have : CompactSpace (X × Y) := hComp
   have : T2Space (X × Y) := hT2
   obtain ⟨x₀⟩ := ‹Nonempty X›
@@ -1609,22 +1588,19 @@ theorem corsonCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
   exact ⟨⟨⟨hCX, h1.t2Space, Γ, e ∘ fun x ↦ (x, y₀), he.comp h1, fun x ↦ hsupp (x, y₀)⟩⟩,
     ⟨⟨hCY, h2.t2Space, Γ, e ∘ fun y ↦ (x₀, y), he.comp h2, fun y ↦ hsupp (x₀, y)⟩⟩⟩
 
-/-- If `X` contains `βℕ` and `Y` is nonempty, then `X × Y` contains `βℕ`. -/
-theorem containsBetaNat_prod_left [Nonempty Y] [ContainsBetaNat X] :
+private theorem containsBetaNat_prod_left_sameUniv [Nonempty Y] [ContainsBetaNat X] :
     ContainsBetaNat (X × Y) := by
   obtain ⟨y₀⟩ := ‹Nonempty Y›
   obtain ⟨e, he⟩ := ContainsBetaNat.out (X := X)
   exact ⟨⟨(fun x ↦ (x, y₀)) ∘ e, (isEmbedding_prodMkLeft y₀).comp he⟩⟩
 
-/-- If `Y` contains `βℕ` and `X` is nonempty, then `X × Y` contains `βℕ`. -/
-theorem containsBetaNat_prod_right [Nonempty X] [ContainsBetaNat Y] :
+private theorem containsBetaNat_prod_right_sameUniv [Nonempty X] [ContainsBetaNat Y] :
     ContainsBetaNat (X × Y) := by
   obtain ⟨x₀⟩ := ‹Nonempty X›
   obtain ⟨e, he⟩ := ContainsBetaNat.out (X := Y)
   exact ⟨⟨(fun y ↦ (x₀, y)) ∘ e, (isEmbedding_prodMkRight x₀).comp he⟩⟩
 
-/-- For nonempty spaces, `X × Y` has a nontrivial convergent sequence iff `X` or `Y` does. -/
-theorem hasNontrivialConvergentSequence_prod_iff [Nonempty X] [Nonempty Y] :
+private theorem hasNontrivialConvergentSequence_prod_iff_sameUniv [Nonempty X] [Nonempty Y] :
     HasNontrivialConvergentSequence (X × Y) ↔
       HasNontrivialConvergentSequence X ∨ HasNontrivialConvergentSequence Y := by
   classical
@@ -1679,5 +1655,242 @@ theorem hasNontrivialConvergentSequence_prod_iff [Nonempty X] [Nonempty Y] :
         hftend.prodMk_nhds tendsto_const_nhds⟩⟩
     · refine ⟨⟨fun n ↦ (x₀, g n), (x₀, y), fun m n h ↦ hginj (Prod.mk.inj h).2,
         tendsto_const_nhds.prodMk_nhds hgtend⟩⟩
+
+/-! ### Universe-polymorphic wrappers for disjoint sums and products -/
+
+section CrossUniverse
+
+variable {A : Type u} {B : Type v} [TopologicalSpace A] [TopologicalSpace B]
+
+private def uliftSumHomeomorph : (ULift.{v} A ⊕ ULift.{u} B) ≃ₜ (A ⊕ B) :=
+  Homeomorph.sumCongr Homeomorph.ulift Homeomorph.ulift
+
+private def uliftProdHomeomorph : (ULift.{v} A × ULift.{u} B) ≃ₜ (A × B) :=
+  Homeomorph.prodCongr Homeomorph.ulift Homeomorph.ulift
+
+omit [TopologicalSpace A] [TopologicalSpace B] in
+/-- `#(A ⊕ B) ≤ 𝔠 ↔ #A ≤ 𝔠 ∧ #B ≤ 𝔠`. -/
+theorem cardinalityAtMostContinuum_sum_iff :
+    #(A ⊕ B) ≤ 𝔠 ↔ #A ≤ 𝔠 ∧ #B ≤ 𝔠 := by
+  let _ : TopologicalSpace A := ⊥
+  let _ : TopologicalSpace B := ⊥
+  rw [← cardinalityAtMostContinuum_iff (uliftSumHomeomorph (A := A) (B := B)),
+    cardinalityAtMostContinuum_sum_iff_sameUniv,
+    cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := A)),
+    cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := B))]
+
+/-- Weight at most `𝔠` is preserved and reflected by disjoint sums. -/
+theorem weightAtMostContinuum_sum_iff :
+    WeightAtMostContinuum (A ⊕ B) ↔ WeightAtMostContinuum A ∧ WeightAtMostContinuum B := by
+  rw [← Homeomorph.weightAtMostContinuum_iff (uliftSumHomeomorph (A := A) (B := B)),
+    weightAtMostContinuum_sum_iff_sameUniv,
+    Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := B))]
+
+/-- Countable tightness is preserved and reflected by disjoint sums. -/
+theorem countablyTightSpace_sum_iff :
+    CountablyTightSpace (A ⊕ B) ↔ CountablyTightSpace A ∧ CountablyTightSpace B := by
+  rw [← Homeomorph.countablyTightSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    countablyTightSpace_sum_iff_sameUniv,
+    Homeomorph.countablyTightSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.countablyTightSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Radiality is preserved and reflected by disjoint sums. -/
+theorem radialSpace_sum_iff :
+    RadialSpace (A ⊕ B) ↔ RadialSpace A ∧ RadialSpace B := by
+  rw [← Homeomorph.radialSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    radialSpace_sum_iff_sameUniv,
+    Homeomorph.radialSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.radialSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- A disjoint sum has a nontrivial convergent sequence iff at least one summand does. -/
+theorem hasNontrivialConvergentSequence_sum_iff :
+    HasNontrivialConvergentSequence (A ⊕ B) ↔
+      HasNontrivialConvergentSequence A ∨ HasNontrivialConvergentSequence B := by
+  rw [← Homeomorph.hasNontrivialConvergentSequence_iff (uliftSumHomeomorph (A := A) (B := B)),
+    hasNontrivialConvergentSequence_sum_iff_sameUniv,
+    Homeomorph.hasNontrivialConvergentSequence_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.hasNontrivialConvergentSequence_iff (Homeomorph.ulift (X := B))]
+
+/-- A disjoint sum contains a copy of `βℕ` iff at least one summand does. -/
+theorem containsBetaNat_sum_iff :
+    ContainsBetaNat (A ⊕ B) ↔ ContainsBetaNat A ∨ ContainsBetaNat B := by
+  rw [← Homeomorph.containsBetaNat_iff (uliftSumHomeomorph (A := A) (B := B)),
+    containsBetaNat_sum_iff_sameUniv,
+    Homeomorph.containsBetaNat_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.containsBetaNat_iff (Homeomorph.ulift (X := B))]
+
+/-- Hereditary paracompactness is preserved and reflected by disjoint sums. -/
+theorem hereditarilyParacompactSpace_sum_iff :
+    HereditarilyParacompactSpace (A ⊕ B) ↔
+      HereditarilyParacompactSpace A ∧ HereditarilyParacompactSpace B := by
+  rw [← Homeomorph.hereditarilyParacompactSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    hereditarilyParacompactSpace_sum_iff_sameUniv,
+    Homeomorph.hereditarilyParacompactSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.hereditarilyParacompactSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Hereditary separability is preserved and reflected by disjoint sums. -/
+theorem hereditarilySeparableSpace_sum_iff :
+    HereditarilySeparableSpace (A ⊕ B) ↔
+      HereditarilySeparableSpace A ∧ HereditarilySeparableSpace B := by
+  rw [← Homeomorph.hereditarilySeparableSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    hereditarilySeparableSpace_sum_iff_sameUniv,
+    Homeomorph.hereditarilySeparableSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.hereditarilySeparableSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Being an F-space is preserved and reflected by disjoint sums. -/
+theorem fSpace_sum_iff :
+    FSpace (A ⊕ B) ↔ FSpace A ∧ FSpace B := by
+  rw [← Homeomorph.fSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    fSpace_sum_iff_sameUniv,
+    Homeomorph.fSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.fSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Dyadicity is preserved and reflected by disjoint sums. -/
+theorem dyadicSpace_sum_iff :
+    DyadicSpace (A ⊕ B) ↔ DyadicSpace A ∧ DyadicSpace B := by
+  rw [← Homeomorph.dyadicSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    dyadicSpace_sum_iff_sameUniv,
+    Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Eberlein compactness is preserved and reflected by disjoint sums. -/
+theorem eberleinCompactSpace_sum_iff :
+    EberleinCompactSpace (A ⊕ B) ↔ EberleinCompactSpace A ∧ EberleinCompactSpace B := by
+  rw [← Homeomorph.eberleinCompactSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    eberleinCompactSpace_sum_iff_sameUniv,
+    Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- Corson compactness is preserved and reflected by disjoint sums. -/
+theorem corsonCompactSpace_sum_iff :
+    CorsonCompactSpace (A ⊕ B) ↔ CorsonCompactSpace A ∧ CorsonCompactSpace B := by
+  rw [← Homeomorph.corsonCompactSpace_iff (uliftSumHomeomorph (A := A) (B := B)),
+    corsonCompactSpace_sum_iff_sameUniv,
+    Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := B))]
+
+omit [TopologicalSpace A] [TopologicalSpace B] in
+/-- The product of two spaces of cardinality at most `𝔠` has cardinality at most `𝔠`. -/
+theorem cardinalityAtMostContinuum_prod (hA : #A ≤ 𝔠) (hB : #B ≤ 𝔠) :
+    #(A × B) ≤ 𝔠 := by
+  let _ : TopologicalSpace A := ⊥
+  let _ : TopologicalSpace B := ⊥
+  rw [← cardinalityAtMostContinuum_iff (uliftProdHomeomorph (A := A) (B := B))]
+  exact cardinalityAtMostContinuum_prod_sameUniv
+    ((cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := A))).2 hA)
+    ((cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := B))).2 hB)
+
+omit [TopologicalSpace A] [TopologicalSpace B] in
+/-- For nonempty spaces, `#(A × B) ≤ 𝔠 ↔ #A ≤ 𝔠 ∧ #B ≤ 𝔠`. -/
+theorem cardinalityAtMostContinuum_prod_iff [Nonempty A] [Nonempty B] :
+    #(A × B) ≤ 𝔠 ↔ #A ≤ 𝔠 ∧ #B ≤ 𝔠 := by
+  let _ : TopologicalSpace A := ⊥
+  let _ : TopologicalSpace B := ⊥
+  rw [← cardinalityAtMostContinuum_iff (uliftProdHomeomorph (A := A) (B := B)),
+    cardinalityAtMostContinuum_prod_iff_sameUniv,
+    cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := A)),
+    cardinalityAtMostContinuum_iff (Homeomorph.ulift (X := B))]
+
+/-- The product of two spaces of weight at most `𝔠` has weight at most `𝔠`. -/
+theorem weightAtMostContinuum_prod [WeightAtMostContinuum A] [WeightAtMostContinuum B] :
+    WeightAtMostContinuum (A × B) := by
+  have : WeightAtMostContinuum (ULift.{v} A) :=
+    (Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := A))).2 inferInstance
+  have : WeightAtMostContinuum (ULift.{u} B) :=
+    (Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := B))).2 inferInstance
+  exact (Homeomorph.weightAtMostContinuum_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    weightAtMostContinuum_prod_sameUniv
+
+/-- For nonempty spaces, `WeightAtMostContinuum (A × B) ↔ WeightAtMostContinuum A ∧
+WeightAtMostContinuum B`. -/
+theorem weightAtMostContinuum_prod_iff [Nonempty A] [Nonempty B] :
+    WeightAtMostContinuum (A × B) ↔ WeightAtMostContinuum A ∧ WeightAtMostContinuum B := by
+  rw [← Homeomorph.weightAtMostContinuum_iff (uliftProdHomeomorph (A := A) (B := B)),
+    weightAtMostContinuum_prod_iff_sameUniv,
+    Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.weightAtMostContinuum_iff (Homeomorph.ulift (X := B))]
+
+/-- The product of two dyadic spaces is dyadic. -/
+theorem dyadicSpace_prod [DyadicSpace A] [DyadicSpace B] : DyadicSpace (A × B) := by
+  have : DyadicSpace (ULift.{v} A) :=
+    (Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := A))).2 inferInstance
+  have : DyadicSpace (ULift.{u} B) :=
+    (Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := B))).2 inferInstance
+  exact (Homeomorph.dyadicSpace_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    dyadicSpace_prod_sameUniv
+
+/-- For nonempty spaces, `DyadicSpace (A × B) ↔ DyadicSpace A ∧ DyadicSpace B`. -/
+theorem dyadicSpace_prod_iff [Nonempty A] [Nonempty B] :
+    DyadicSpace (A × B) ↔ DyadicSpace A ∧ DyadicSpace B := by
+  rw [← Homeomorph.dyadicSpace_iff (uliftProdHomeomorph (A := A) (B := B)),
+    dyadicSpace_prod_iff_sameUniv,
+    Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.dyadicSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- The product of two Eberlein compacta is Eberlein compact. -/
+theorem eberleinCompactSpace_prod [EberleinCompactSpace A] [EberleinCompactSpace B] :
+    EberleinCompactSpace (A × B) := by
+  have : EberleinCompactSpace (ULift.{v} A) :=
+    (Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := A))).2 inferInstance
+  have : EberleinCompactSpace (ULift.{u} B) :=
+    (Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := B))).2 inferInstance
+  exact (Homeomorph.eberleinCompactSpace_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    eberleinCompactSpace_prod_sameUniv
+
+/-- For nonempty spaces, `EberleinCompactSpace (A × B) ↔ EberleinCompactSpace A ∧
+EberleinCompactSpace B`. -/
+theorem eberleinCompactSpace_prod_iff [Nonempty A] [Nonempty B] :
+    EberleinCompactSpace (A × B) ↔ EberleinCompactSpace A ∧ EberleinCompactSpace B := by
+  rw [← Homeomorph.eberleinCompactSpace_iff (uliftProdHomeomorph (A := A) (B := B)),
+    eberleinCompactSpace_prod_iff_sameUniv,
+    Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.eberleinCompactSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- The product of two Corson compacta is Corson compact. -/
+theorem corsonCompactSpace_prod [CorsonCompactSpace A] [CorsonCompactSpace B] :
+    CorsonCompactSpace (A × B) := by
+  have : CorsonCompactSpace (ULift.{v} A) :=
+    (Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := A))).2 inferInstance
+  have : CorsonCompactSpace (ULift.{u} B) :=
+    (Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := B))).2 inferInstance
+  exact (Homeomorph.corsonCompactSpace_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    corsonCompactSpace_prod_sameUniv
+
+/-- For nonempty spaces, `CorsonCompactSpace (A × B) ↔ CorsonCompactSpace A ∧
+CorsonCompactSpace B`. -/
+theorem corsonCompactSpace_prod_iff [Nonempty A] [Nonempty B] :
+    CorsonCompactSpace (A × B) ↔ CorsonCompactSpace A ∧ CorsonCompactSpace B := by
+  rw [← Homeomorph.corsonCompactSpace_iff (uliftProdHomeomorph (A := A) (B := B)),
+    corsonCompactSpace_prod_iff_sameUniv,
+    Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.corsonCompactSpace_iff (Homeomorph.ulift (X := B))]
+
+/-- If `A` contains `βℕ` and `B` is nonempty, then `A × B` contains `βℕ`. -/
+theorem containsBetaNat_prod_left [Nonempty B] [ContainsBetaNat A] :
+    ContainsBetaNat (A × B) := by
+  have : ContainsBetaNat (ULift.{v} A) :=
+    (Homeomorph.containsBetaNat_iff (Homeomorph.ulift (X := A))).2 inferInstance
+  exact (Homeomorph.containsBetaNat_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    containsBetaNat_prod_left_sameUniv
+
+/-- If `B` contains `βℕ` and `A` is nonempty, then `A × B` contains `βℕ`. -/
+theorem containsBetaNat_prod_right [Nonempty A] [ContainsBetaNat B] :
+    ContainsBetaNat (A × B) := by
+  have : ContainsBetaNat (ULift.{u} B) :=
+    (Homeomorph.containsBetaNat_iff (Homeomorph.ulift (X := B))).2 inferInstance
+  exact (Homeomorph.containsBetaNat_iff (uliftProdHomeomorph (A := A) (B := B))).1
+    containsBetaNat_prod_right_sameUniv
+
+/-- For nonempty spaces, `A × B` has a nontrivial convergent sequence iff `A` or `B` does. -/
+theorem hasNontrivialConvergentSequence_prod_iff [Nonempty A] [Nonempty B] :
+    HasNontrivialConvergentSequence (A × B) ↔
+      HasNontrivialConvergentSequence A ∨ HasNontrivialConvergentSequence B := by
+  rw [← Homeomorph.hasNontrivialConvergentSequence_iff (uliftProdHomeomorph (A := A) (B := B)),
+    hasNontrivialConvergentSequence_prod_iff_sameUniv,
+    Homeomorph.hasNontrivialConvergentSequence_iff (Homeomorph.ulift (X := A)),
+    Homeomorph.hasNontrivialConvergentSequence_iff (Homeomorph.ulift (X := B))]
+
+end CrossUniverse
 
 end TopologyByExample.CompactHausdorff

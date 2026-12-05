@@ -78,11 +78,154 @@ theorem onePoint_not_hereditarilyParacompact_of_not_paracompact
     (OnePoint.isOpenEmbedding_coe (X := X)).isEmbedding.toHomeomorph
   exact h ((Homeomorph.paracompactSpace_iff e).2 inferInstance)
 
+/-- Characterization of open sets in `WithTop ℕ` with its order topology. -/
+private theorem isOpen_withTopNat_iff (U : Set (WithTop ℕ)) :
+    @IsOpen (WithTop ℕ) (Preorder.topology (WithTop ℕ)) U ↔
+      (⊤ ∈ U → {n : ℕ | (n : WithTop ℕ) ∉ U}.Finite) := by
+  let _ : TopologicalSpace (WithTop ℕ) := Preorder.topology (WithTop ℕ)
+  have : OrderTopology (WithTop ℕ) := ⟨rfl⟩
+  constructor
+  · intro hUo htop
+    have hnhds : U ∈ 𝓝 (⊤ : WithTop ℕ) := hUo.mem_nhds htop
+    rw [nhds_top_order] at hnhds
+    have hbas : (⨅ l ∈ (Iio (⊤ : WithTop ℕ)), 𝓟 (Ioi l)).HasBasis (· ∈ Iio (⊤ : WithTop ℕ)) Ioi :=
+      Filter.hasBasis_biInf_principal
+        (fun a ha b hb ↦ ⟨max a b, mem_Iio.2 (max_lt (mem_Iio.1 ha) (mem_Iio.1 hb)),
+          Ioi_subset_Ioi le_sup_left, Ioi_subset_Ioi le_sup_right⟩)
+        ⟨((0 : ℕ) : WithTop ℕ), mem_Iio.2 (WithTop.coe_lt_top 0)⟩
+    obtain ⟨a, ha_lt, ha_sub⟩ := hbas.mem_iff.1 hnhds
+    rcases a with _ | N
+    · exact False.elim (lt_irrefl (⊤ : WithTop ℕ) ha_lt)
+    · refine (finite_Iic N).subset fun n hn ↦ ?_
+      change n ≤ N
+      by_contra hgt
+      have hlt : ((N : ℕ) : WithTop ℕ) < (n : WithTop ℕ) :=
+        WithTop.coe_lt_coe.2 (lt_of_not_ge hgt)
+      exact hn (ha_sub hlt)
+  · intro hfin
+    rw [isOpen_iff_forall_mem_open]
+    intro x hxU
+    cases x with
+    | top =>
+      let F : Set ℕ := {n : ℕ | (n : WithTop ℕ) ∉ U}
+      have hFfin : F.Finite := hfin hxU
+      let N : ℕ := hFfin.toFinset.sup id
+      refine ⟨Ioi (N : WithTop ℕ), ?_, isOpen_Ioi, WithTop.coe_lt_top N⟩
+      intro y hy
+      cases y with
+      | top => exact hxU
+      | coe m =>
+        have hlt : N < m := WithTop.coe_lt_coe.1 hy
+        by_contra hm
+        have hle : m ≤ N := Finset.le_sup (f := id) (hFfin.mem_toFinset.2 hm)
+        exact not_lt_of_ge hle hlt
+    | coe n =>
+      cases n with
+      | zero =>
+        refine ⟨Iio ((1 : ℕ) : WithTop ℕ), ?_, isOpen_Iio, WithTop.coe_lt_coe.2 Nat.zero_lt_one⟩
+        intro y hy
+        cases y with
+        | top => exact False.elim ((WithTop.coe_lt_top 1).not_gt hy)
+        | coe m =>
+          have hm : m = 0 := Nat.lt_one_iff.1 (WithTop.coe_lt_coe.1 hy)
+          subst hm
+          exact hxU
+      | succ k =>
+        refine ⟨Ioo ((k : ℕ) : WithTop ℕ) ((k + 2 : ℕ) : WithTop ℕ), ?_, isOpen_Ioo,
+          ⟨WithTop.coe_lt_coe.2 (Nat.lt_succ_self k),
+            WithTop.coe_lt_coe.2 (Nat.lt_succ_self (k + 1))⟩⟩
+        intro y hy
+        cases y with
+        | top => exact False.elim ((WithTop.coe_lt_top (k + 2)).not_gt hy.2)
+        | coe m =>
+          have h1 : k < m := WithTop.coe_lt_coe.1 hy.1
+          have h2 : m < k + 2 := WithTop.coe_lt_coe.1 hy.2
+          have hm : m = k + 1 := by omega
+          subst hm
+          exact hxU
+
+/-- The one-point compactification of a countable discrete space is linearly orderable. -/
+theorem onePoint_countable_discrete_linearlyOrderable
+    {X : Type u} [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+    ∃ o : LinearOrder (OnePoint X), @OrderTopology (OnePoint X) _ o.toPreorder := by
+  by_cases hfin : Finite X
+  · have : Finite (OnePoint X) := inferInstanceAs (Finite (Option X))
+    have : T1Space (OnePoint X) := inferInstance
+    exact finite_t1_linearlyOrderable
+  · have : Infinite X := not_finite_iff_infinite.1 hfin
+    have hcard : #X = #(ULift.{u} ℕ) := by
+      rw [Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0]
+      exact le_antisymm Cardinal.mk_le_aleph0 (Cardinal.aleph0_le_mk X)
+    obtain ⟨eU⟩ := Cardinal.eq.1 hcard
+    let eX : X ≃ ℕ := eU.trans Equiv.ulift
+    let _ : TopologicalSpace (WithTop ℕ) := Preorder.topology (WithTop ℕ)
+    have : OrderTopology (WithTop ℕ) := ⟨rfl⟩
+    let e : OnePoint X ≃ₜ WithTop ℕ :=
+      { toFun := fun z ↦ match z with
+          | ∞ => ⊤
+          | OnePoint.some x => (eX x : WithTop ℕ)
+        invFun := fun w ↦ match w with
+          | ⊤ => ∞
+          | (n : ℕ) => OnePoint.some (eX.symm n)
+        left_inv := fun z ↦ by
+          cases z with
+          | infty => rfl
+          | coe x => simp [eX.symm_apply_apply]
+        right_inv := fun w ↦ by
+          cases w with
+          | top => rfl
+          | coe n => simp [eX.apply_symm_apply]
+        continuous_toFun := by
+          rw [continuous_def]
+          intro U hUo
+          have hUfin : ⊤ ∈ U → {n : ℕ | (n : WithTop ℕ) ∉ U}.Finite :=
+            (isOpen_withTopNat_iff U).1 hUo
+          by_cases htop : ⊤ ∈ U
+          · rw [OnePoint.isOpen_iff_of_mem (show ∞ ∈ (fun z ↦ match z with
+                | ∞ => ⊤ | OnePoint.some x => (eX x : WithTop ℕ)) ⁻¹' U from htop)]
+            refine ⟨isClosed_discrete _, ?_⟩
+            have hfin' : ((OnePoint.some ⁻¹' (fun z ↦ match z with
+                | ∞ => ⊤ | OnePoint.some x => (eX x : WithTop ℕ)) ⁻¹' U)ᶜ : Set X).Finite := by
+              have heq : (OnePoint.some ⁻¹' (fun z ↦ match z with
+                  | ∞ => ⊤ | OnePoint.some x => (eX x : WithTop ℕ)) ⁻¹' U)ᶜ =
+                  eX.symm '' {n : ℕ | (n : WithTop ℕ) ∉ U} := by
+                ext x
+                simp only [mem_compl_iff, mem_preimage, mem_image, mem_ofPred_eq]
+                constructor
+                · intro hx; exact ⟨eX x, hx, eX.symm_apply_apply x⟩
+                · rintro ⟨n, hn, rfl⟩; simpa [eX.apply_symm_apply] using hn
+              rw [heq]
+              exact (hUfin htop).image _
+            exact hfin'.isCompact
+          · rw [OnePoint.isOpen_iff_of_notMem (show ∞ ∉ (fun z ↦ match z with
+                | ∞ => ⊤ | OnePoint.some x => (eX x : WithTop ℕ)) ⁻¹' U from htop)]
+            exact isOpen_discrete _
+        continuous_invFun := by
+          rw [continuous_def]
+          intro V hVo
+          rw [isOpen_withTopNat_iff]
+          intro hinf
+          have hinf' : ∞ ∈ V := hinf
+          have hcomp : IsCompact (OnePoint.some ⁻¹' V)ᶜ :=
+            ((OnePoint.isOpen_iff_of_mem hinf').1 hVo).2
+          have hfinX : ((OnePoint.some ⁻¹' V)ᶜ : Set X).Finite := hcomp.finite_of_discrete
+          have heq : {n : ℕ | (n : WithTop ℕ) ∉ (fun w ↦ match w with
+              | ⊤ => ∞ | (n : ℕ) => OnePoint.some (eX.symm n)) ⁻¹' V} =
+              eX '' (OnePoint.some ⁻¹' V)ᶜ := by
+            ext n
+            simp only [mem_ofPred_eq, mem_preimage, mem_image, mem_compl_iff]
+            constructor
+            · intro hn; exact ⟨eX.symm n, hn, eX.apply_symm_apply n⟩
+            · rintro ⟨x, hx, rfl⟩; simpa [eX.symm_apply_apply] using hx
+          rw [heq]
+          exact hfinX.image _ }
+    exact (Homeomorph.linearlyOrderable_iff e).2 ⟨inferInstance, inferInstance⟩
+
 /-! ### Unit interval, Cantor set, and Circle -/
 
 /-- The unit interval `[0, 1]` is linearly orderable. -/
 theorem unitInterval_linearlyOrderable :
-    ∃ o : LinearOrder unitInterval, letI := o; OrderTopology unitInterval :=
+    ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- If a space contains a connected subspace `C` with at least three points such that `C \ {b}`

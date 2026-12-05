@@ -537,7 +537,7 @@ example : ¬(∀ S : Set (Set TopologyByExample.LongLine), (∀ s ∈ S, IsOpen 
 example : FirstCountableTopology TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instFirstCountableTopology
 -- long-line: linearly-orderable = true
-example : ∃ o : LinearOrder TopologyByExample.LongLine, letI := o; OrderTopology TopologyByExample.LongLine :=
+example : ∃ o : LinearOrder TopologyByExample.LongLine, @OrderTopology TopologyByExample.LongLine _ o.toPreorder :=
     TopologyByExample.LongLine.exists_linearOrder_orderTopology
 -- long-line: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=

@@ -899,7 +899,7 @@ example : FirstCountableTopology TopologyByExample.OpenLongRay :=
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_fullyT4Space
 -- open-long-ray: linearly-orderable = true
-example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, letI := o; OrderTopology TopologyByExample.OpenLongRay :=
+example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology
 -- open-long-ray: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenLongRay :=

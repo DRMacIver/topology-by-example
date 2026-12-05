@@ -1,0 +1,36 @@
+id: compact-hausdorff
+name: Compact Hausdorff spaces
+status: research
+ambient:
+  - compact
+  - t2
+properties:
+  - finite
+  - countable
+  - cardinality-at-most-c
+  - weight-at-most-c
+  - metrizable
+  - separable
+  - countable-chain-condition
+  - first-countable
+  - frechet-urysohn
+  - sequential
+  - countable-tightness
+  - radial
+  - sequentially-compact
+  - has-nontrivial-convergent-sequence
+  - contains-beta-nat
+  - perfectly-normal
+  - hereditarily-paracompact
+  - completely-normal
+  - hereditarily-separable
+  - scattered
+  - zero-dimensional
+  - extremally-disconnected
+  - f-space
+  - linearly-orderable
+  - dyadic
+  - eberlein-compact
+  - corson-compact
+  - connected
+witness_file: witnesses.txt

@@ -71,6 +71,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -207,7 +209,7 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) :
     inferInstance
 -- Family value countable-ordinal-spaces/linearly-orderable: linearly-orderable = true
 example (α : Ordinal.{0}) :
-    ∃ o : LinearOrder (Set.Iio α), letI := o; OrderTopology (Set.Iio α) :=
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder :=
     TopologyByExample.OrdinalSpace.linearlyOrderable
 -- Family value countable-ordinal-spaces/nonempty: nonempty = true when above-omega
 example (α : Ordinal.{0}) (h_above_omega : Ordinal.omega0 < α) :
@@ -320,12 +322,27 @@ noncomputable example : TopologicalSpace TopologyByExample.CompactUncountableSta
 -- compact-uncountable-star: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUncountableStar :=
     TopologyByExample.CompactUncountableStar.arcConnectedSpace
+-- compact-uncountable-star: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.CompactUncountableStar ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.compactUncountableStar_cardinalityAtMostContinuum
 -- compact-uncountable-star: compact = true
 example : CompactSpace TopologyByExample.CompactUncountableStar :=
     TopologyByExample.CompactUncountableStar.compactSpace
 -- compact-uncountable-star: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.CompactUncountableStar :=
     TopologyByExample.CompactUncountableStar.completelyNormalSpace
+-- compact-uncountable-star: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CompactUncountableStar), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CompactHausdorff.compactUncountableStar_not_ccc
+-- compact-uncountable-star: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.CompactUncountableStar :=
+    TopologyByExample.CompactHausdorff.compactUncountableStar_eberleinCompact
+-- compact-uncountable-star: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CompactUncountableStar) :=
+    TopologyByExample.CompactHausdorff.compactUncountableStar_not_firstCountable
+-- compact-uncountable-star: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactUncountableStar :=
+    TopologyByExample.CompactHausdorff.compactUncountableStar_hereditarilyParacompact
 -- compact-uncountable-star: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUncountableStar :=
     TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
@@ -355,6 +372,12 @@ example : CompactSpace TopologyByExample.ContinuumCube :=
 -- continuum-cube: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.ContinuumCube) :=
     TopologyByExample.ContinuumCube.not_completelyNormalSpace
+-- continuum-cube: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube :=
+    TopologyByExample.CompactHausdorff.continuumCube_containsBetaNat
+-- continuum-cube: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.ContinuumCube :=
+    TopologyByExample.CompactHausdorff.continuumCube_dyadic
 -- continuum-cube: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ContinuumCube :=
     TopologyByExample.ContinuumCube.locallyArcConnectedSpace
@@ -420,7 +443,7 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
   exact inferInstance
 -- countable-limit-ordinal: linearly-orderable = true, from countable-ordinal-spaces/linearly-orderable, for every parameter of the hypothesis
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_limit : (Order.IsSuccLimit α)) :
-    ∃ o : LinearOrder (Set.Iio α), letI := o; OrderTopology (Set.Iio α) := by
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder := by
   exact TopologyByExample.OrdinalSpace.linearlyOrderable
 -- countable-limit-ordinal: nonempty = true, from countable-ordinal-spaces/nonempty, for every parameter of the hypothesis
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_limit : (Order.IsSuccLimit α)) :
@@ -464,7 +487,7 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
   exact inferInstance
 -- countable-successor-ordinal: linearly-orderable = true, from countable-ordinal-spaces/linearly-orderable, for every parameter of the hypothesis
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
-    ∃ o : LinearOrder (Set.Iio α), letI := o; OrderTopology (Set.Iio α) := by
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder := by
   exact TopologyByExample.OrdinalSpace.linearlyOrderable
 -- countable-successor-ordinal: nonempty = true, from countable-ordinal-spaces/nonempty, for every parameter of the hypothesis
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
@@ -1372,12 +1395,27 @@ noncomputable example : TopologicalSpace TopologyByExample.UncountablePetalBouqu
 -- uncountable-petal-bouquet: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountablePetalBouquet :=
     TopologyByExample.UncountablePetalBouquet.arcConnectedSpace
+-- uncountable-petal-bouquet: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.UncountablePetalBouquet ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.uncountablePetalBouquet_cardinalityAtMostContinuum
 -- uncountable-petal-bouquet: compact = true
 example : CompactSpace TopologyByExample.UncountablePetalBouquet :=
     TopologyByExample.UncountablePetalBouquet.compactSpace
 -- uncountable-petal-bouquet: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.UncountablePetalBouquet :=
     TopologyByExample.UncountablePetalBouquet.completelyNormalSpace
+-- uncountable-petal-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.UncountablePetalBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CompactHausdorff.uncountablePetalBouquet_not_ccc
+-- uncountable-petal-bouquet: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.UncountablePetalBouquet :=
+    TopologyByExample.CompactHausdorff.uncountablePetalBouquet_eberleinCompact
+-- uncountable-petal-bouquet: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UncountablePetalBouquet) :=
+    TopologyByExample.CompactHausdorff.uncountablePetalBouquet_not_firstCountable
+-- uncountable-petal-bouquet: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.UncountablePetalBouquet :=
+    TopologyByExample.CompactHausdorff.uncountablePetalBouquet_hereditarilyParacompact
 -- uncountable-petal-bouquet: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UncountablePetalBouquet :=
     TopologyByExample.UncountablePetalBouquet.locallyArcConnectedSpace
@@ -1405,7 +1443,7 @@ example : Cardinal.mk TopologyByExample.WeakHilbert.Space = Cardinal.continuum :
 example : HereditarilyLindelofSpace TopologyByExample.WeakHilbert.Space :=
     TopologyByExample.WeakHilbert.hereditarilyLindelofSpace
 -- weak-hilbert-space: linearly-orderable = false
-example : ¬(∃ o : LinearOrder TopologyByExample.WeakHilbert.Space, letI := o; OrderTopology TopologyByExample.WeakHilbert.Space) :=
+example : ¬(∃ o : LinearOrder TopologyByExample.WeakHilbert.Space, @OrderTopology TopologyByExample.WeakHilbert.Space _ o.toPreorder) :=
     TopologyByExample.WeakHilbert.not_linearlyOrderable
 -- weak-hilbert-space: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WeakHilbert.Space :=

@@ -4,7 +4,7 @@ aliases: [LOTS, linearly ordered topological space, orderable]
 role: secondary
 cross_ids:
   pi-base: P000133
-lean: "∃ o : LinearOrder X, letI := o; OrderTopology X"
+lean: "∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder"
 lean_invariant: TopologyByExample.Homeomorph.linearlyOrderable_iff
 forms:
   adjective: linearly orderable
