@@ -301,10 +301,14 @@ def IsPairwiseAlmostOrthogonal (A : Set (Set (Set ℕ))) : Prop :=
   ∀ X ∈ A, ∀ Y ∈ A, X ≠ Y → IsAlmostOrthogonal X Y
 
 /-- Halbeisen 12.D.maximal_almost_orthogonal. A family `𝒜^*` of partitions is a maximal almost orthogonal
-family (mao) when it lies in `(ω)^ω`, is pairwise almost orthogonal, and no strictly larger subfamily of
-`(ω)^ω` is pairwise almost orthogonal. new. -/
+family (mao) when it is infinite, lies in `(ω)^ω`, is pairwise almost orthogonal, and no strictly larger
+subfamily of `(ω)^ω` is pairwise almost orthogonal. The book presents mao families as the dual form of mad
+families (Related Result 103), and mad families are infinite (`IsMADFamily`); the infiniteness condition
+carries that convention over. Without it, a single partition compatible with every partition in `(ω)^ω`
+(for instance the partition into singletons, which is finer than all of them) would form a mao family of
+one member. new. -/
 def IsMaximalAlmostOrthogonal (A : Set (Set (Set ℕ))) : Prop :=
-  A ⊆ omegaInfPartitions ∧ IsPairwiseAlmostOrthogonal A ∧
+  A.Infinite ∧ A ⊆ omegaInfPartitions ∧ IsPairwiseAlmostOrthogonal A ∧
     ∀ B : Set (Set (Set ℕ)), B ⊆ omegaInfPartitions → IsPairwiseAlmostOrthogonal B → A ⊆ B → B = A
 
 /-- Halbeisen 12.D.shatters. A family `H` of mao families shatters a partition `X` when some member `𝒜`
