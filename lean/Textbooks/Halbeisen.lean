@@ -12,3 +12,5 @@ import Halbeisen.Ch11
 import Halbeisen.Ch12
 import Halbeisen.Ch13
 import Halbeisen.Ch14
+import Halbeisen.Ch15
+import Halbeisen.Ch20

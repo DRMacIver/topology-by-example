@@ -17,7 +17,12 @@ import Halbeisen.Glossary.Ch11
 import Halbeisen.Glossary.Ch12
 import Halbeisen.Glossary.Ch13
 import Halbeisen.Glossary.Ch14
+import Halbeisen.Glossary.Ch15
+import Halbeisen.Glossary.Ch16
 import Halbeisen.Glossary.Ch20
+import Halbeisen.Glossary.Ch21
+import Halbeisen.Glossary.Ch28
+import Halbeisen.Glossary.Ch29
 
 /-!
 # Halbeisen glossary (all chapters)
