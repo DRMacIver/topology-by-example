@@ -26,22 +26,58 @@ namespace Halbeisen
 
 universe u
 
+/-- The singleton `{∅}` is not the empty set, since it has the member `∅`. -/
+private theorem singleton_empty_ne_empty : ({∅} : ZFSet.{u}) ≠ ∅ := by
+  intro h
+  have hm : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.2 rfl
+  rw [h] at hm
+  exact ZFSet.notMem_empty _ hm
+
+/-- The singleton `{{∅}}` is not the singleton `{∅}`: equal singletons have equal members, and
+`{∅}` is not empty. -/
+private theorem singleton_singleton_ne : ({{∅}} : ZFSet.{u}) ≠ ({∅} : ZFSet.{u}) := by
+  intro h
+  exact singleton_empty_ne_empty (ZFSet.singleton_inj.1 h)
+
 /-- Halbeisen 16.S.nonextensional_example. The model `M = {∅, {{∅}}}` satisfies the formula
 `∀z (z ∈ ∅ ↔ z ∈ {{∅}})`: every member `z` of `M` lies outside `{{∅}}`, and `∅` has no members. -/
 theorem nonextensionalExample_forall_mem_iff_empty_singleton :
     ∀ z ∈ nonextensionalExample.{u}, (z ∈ (∅ : ZFSet.{u}) ↔ z ∈ ({{∅}} : ZFSet.{u})) := by
-  sorry
+  intro z hz
+  simp only [nonextensionalExample, ZFSet.mem_insert_iff, ZFSet.mem_singleton] at hz
+  rcases hz with rfl | rfl
+  · constructor
+    · intro h
+      exact absurd h (ZFSet.notMem_empty _)
+    · intro h
+      rw [ZFSet.mem_singleton] at h
+      exact absurd h.symm singleton_empty_ne_empty
+  · constructor
+    · intro h
+      exact absurd h (ZFSet.notMem_empty _)
+    · intro h
+      rw [ZFSet.mem_singleton] at h
+      exact absurd h singleton_singleton_ne
 
 /-- Halbeisen 16.S.nonextensional_example. The model `M = {∅, {{∅}}}` does not satisfy `∅ = {{∅}}`:
 the two sets are different, since `{{∅}}` has a member and `∅` does not. -/
 theorem nonextensionalExample_empty_ne_singleton :
     (∅ : ZFSet.{u}) ≠ ({{∅}} : ZFSet.{u}) := by
-  sorry
+  intro h
+  have hm : ({∅} : ZFSet.{u}) ∈ ({{∅}} : ZFSet.{u}) := ZFSet.mem_singleton.2 rfl
+  rw [← h] at hm
+  exact ZFSet.notMem_empty _ hm
 
 /-- Halbeisen 16.S.nonextensional_example. The set model `M = {∅, {{∅}}}` is not extensional: the two
 members `∅` and `{{∅}}` of `M` have the same members in `M`, but they are different sets. -/
 theorem nonextensionalExample_not_isExtensionalSetModel :
     ¬ IsExtensionalSetModel nonextensionalExample.{u} := by
-  sorry
+  intro h
+  have hA : (∅ : ZFSet.{u}) ∈ nonextensionalExample.{u} := by
+    simp [nonextensionalExample]
+  have hB : ({{∅}} : ZFSet.{u}) ∈ nonextensionalExample.{u} := by
+    simp [nonextensionalExample]
+  exact nonextensionalExample_empty_ne_singleton ((h _ hA _ hB).2
+    nonextensionalExample_forall_mem_iff_empty_singleton)
 
 end Halbeisen

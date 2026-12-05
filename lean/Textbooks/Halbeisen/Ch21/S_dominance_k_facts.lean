@@ -26,19 +26,19 @@ namespace Halbeisen
 /-- Halbeisen 21.S.dominance_k_facts. The relation `f ≤_0 g` holds exactly when `f n ≤ g n` for every
 natural number `n`. -/
 theorem dominance_k_zero_iff_forall (f g : ℕ → ℕ) :
-    LeFrom 0 f g ↔ ∀ n : ℕ, f n ≤ g n := by
-  sorry
+    LeFrom 0 f g ↔ ∀ n : ℕ, f n ≤ g n :=
+  ⟨fun h n => h n (Nat.zero_le n), fun h n _ => h n⟩
 
 /-- Halbeisen 21.S.dominance_k_facts. The relation `f ≤_0 g` holds exactly when `f ≤ g` in the pointwise
 order on functions from `ℕ` to `ℕ`. -/
 theorem dominance_k_zero_iff_pi_le (f g : ℕ → ℕ) :
-    LeFrom 0 f g ↔ f ≤ g := by
-  sorry
+    LeFrom 0 f g ↔ f ≤ g :=
+  (dominance_k_zero_iff_forall f g).trans Pi.le_def.symm
 
 /-- Halbeisen 21.S.dominance_k_facts. The eventual non-strict domination `f ≤* g` holds exactly when
 `f ≤_k g` for some natural number `k`. -/
 theorem dominance_k_eventuallyLE_iff_exists_leFrom (f g : ℕ → ℕ) :
-    EventuallyLE f g ↔ ∃ k : ℕ, LeFrom k f g := by
-  sorry
+    EventuallyLE f g ↔ ∃ k : ℕ, LeFrom k f g :=
+  Iff.rfl
 
 end Halbeisen
