@@ -25,9 +25,3 @@ rev = "d747d5237e0ed5c590edf2e8a9bf17702373c0a4"
 
 [[lean_lib]]
 name = "TopologyByExample"
-
-# Tier-2 bulk textbook imports (outside defaultTargets; relaxed style linters).
-[[lean_lib]]
-name = "Engelking"
-srcDir = "Textbooks"
-leanOptions = { weak.linter.mathlibStandardSet = false }

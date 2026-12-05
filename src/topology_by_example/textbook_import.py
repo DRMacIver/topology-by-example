@@ -219,13 +219,11 @@ def audit_textbook(
 
 
 def lakefile_stanza(book_pascal: str) -> str:
-    """Return the recommended ``lean/lakefile.toml`` library stanza for a raw Tier-2 textbook."""
+    """Return the recommended ``lean/Textbooks/lakefile.toml`` library stanza for a raw Tier-2 textbook."""
     return (
-        f"\n# Tier-2 bulk textbook import (not in defaultTargets; relaxed style linters).\n"
+        f"\n# Tier-2 bulk textbook import (isolated in lean/Textbooks/lakefile.toml).\n"
         f"[[lean_lib]]\n"
         f'name = "{book_pascal}"\n'
-        f'srcDir = "Textbooks"\n'
-        f"leanOptions = {{ weak.linter.mathlibStandardSet = false }}\n"
     )
 
 
@@ -482,7 +480,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Scaffolded Tier-2 textbook at {info['dir']}:")
         print(f"  manifest: {info['manifest']}")
         print(f"  bridge:   {info['bridge']}")
-        print("\nAdd this stanza to lean/lakefile.toml when ready to build:")
+        print("\nAdd this stanza to lean/Textbooks/lakefile.toml when ready to build:")
         print(info["lakefile_stanza"])
         return 0
 

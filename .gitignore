@@ -21,6 +21,7 @@ htmlcov/
 
 # Lean / Lake build output and fetched dependencies (incl. the Mathlib cache)
 lean/.lake/
+lean/Textbooks/.lake/
 
 # OS / editor
 .DS_Store
