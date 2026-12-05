@@ -379,8 +379,51 @@ The endpoint uses only `propext`, `Classical.choice` and `Quot.sound`.
 Its SHA-256 is
 `1d7465c273187ee78f1b8ae49cbd0b85556ff8ffa53ffee8009cb458c67219b0`.
 This follows the isolated-Wip row of the validation matrix; the library-root
-imports, canonical content and study counts have not changed. The other
-reductions in the impossibility note remain informal.
+imports, canonical content and study counts have not changed.
+
+### Verification of the intersection dispersion theorem
+
+Completed 5 December 2026. The theorem
+[`TopologyByExample.exists_countable_dispersion_subset_inter_of_polish_biconnected`](../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+formalizes §16 of the [impossibility note](conjecture-5-impossibility-route.md).
+For two connected Polish subspaces C₀,C₁ of a biconnected space X, it gives
+a countable D⊂C₀∩C₁ such that C₀∖D or C₁∖D is totally disconnected.
+The ambient space need not be Polish or satisfy any additional separation
+axiom. The subspaces need not be closed, nondegenerate, or without
+dispersion points.
+
+Four new modules remain isolated under `Wip/`:
+
+* `Conj5IntersectionDispersionRobust` proves the least-closure extraction
+  and its exact connectedness conclusion after all prescribed countable
+  deletions.
+* `Conj5IntersectionDispersionBernstein` supplies the cardinal recursion
+  for disjoint sets meeting the required continuum-sized closed sets.
+* `Conj5IntersectionDispersionPair` allocates the overlap and applies the
+  closed-separator criterion to produce the contradictory pair of
+  disjoint nondegenerate connected subsets.
+* `Conj5IntersectionDispersion` assembles the set/subtype statement.
+
+The targeted endpoint build with `--wfail` and endpoint environment lint
+passed on the final files. Two separately restated signature checks
+compiled, including an independent review of the proof and its hypotheses.
+Axiom reports for the endpoint, the robust-subspace theorem and the
+two-space contradiction contain exactly `propext`, `Classical.choice` and
+`Quot.sound`. There is no additional set-theoretic hypothesis: the
+Bernstein recursion uses neither CH nor regularity of the continuum.
+
+The verified input fingerprint is
+`708bf339220a29eeece12b38e78f9354dab47ab53afb18a1c8673449cf5af87a`.
+It is SHA-256 over sorted repository-relative paths and contents, each
+followed by a NUL byte, for the 16 own-library modules in the endpoint's
+transitive import closure and `lean/lakefile.toml`,
+`lean/lake-manifest.json`, and `lean/lean-toolchain`.
+
+This is an isolated-Wip verification: library-root imports, canonical
+content, generated assertions and study counts remain unchanged. A clean
+canonical build and full Python suite were not rerun for this checkpoint.
+The other separable reductions remain informal, and the separable
+conjecture is still unresolved.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

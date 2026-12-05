@@ -3,8 +3,8 @@
 **Status, 5 December 2026.** The separable question remains unresolved. The
 owner has requested that the main effort now address a universal impossibility
 proof rather than continue excluding individual constructions. The countable
-dispersion theorem in §2 is Lean-verified. The later reductions remain informal;
-none resolves the separable question.
+dispersion theorem in §2 and intersection theorem in §16 are Lean-verified.
+The other reductions remain informal; none resolves the separable question.
 
 ## 1. The universal target
 
@@ -707,8 +707,19 @@ them. This holds even when their intersection is uncountable. It does
 not say that this new set disperses both subspaces or the ambient space,
 and does not make it closed or finite. The proof therefore strengthens
 the universal intersection restriction without yet producing a dispersion
-point or settling the conjecture. It has received independent mathematical
-checks and remains informal.
+point or settling the conjecture.
+
+The theorem is now formalized in
+[`Conj5IntersectionDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+as `exists_countable_dispersion_subset_inter_of_polish_biconnected`.
+The Lean statement also covers degenerate connected subspaces, where the
+empty dispersion set suffices. It assumes only biconnectedness of the
+ambient space and Polishness and preconnectedness of the two subspaces.
+Its targeted warning-free build, endpoint lint and independent signature
+check pass; its axioms are exactly `propext`, `Classical.choice` and
+`Quot.sound`. The
+[formalization record](conjecture-5-formalization.md#verification-of-the-intersection-dispersion-theorem)
+gives the validation scope and input fingerprint.
 
 ## 17. Two disjoint countable cores or a free ultrafilter
 
